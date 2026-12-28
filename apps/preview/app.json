@@ -21,6 +21,11 @@
       ],
       "expo-video"
     ],
+    "experiments": {
+      "chunking": {
+        "mode": "granular"
+      }
+    },
     "ios": {
       "bundleIdentifier": "com.yosefisabag.touchmade",
       "icon": {

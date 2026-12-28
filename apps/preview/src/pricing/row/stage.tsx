@@ -1,8 +1,12 @@
-import { useReducer, useSyncExternalStore } from 'react'
+import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { Icon } from 'touchmade/icon'
 
 import words from '@/copy/pricing.json'
+import { useLatePartsTogether } from '@/docs/late-part'
+import { useWasBuiltAhead } from '@/docs/stage/use-was-built-ahead'
 import { writeFacts } from '@/legal/facts'
+import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
+import type { AppScreenId } from '@/pricing/booking-app/screen-loaders'
 import { screenCount } from '@/pricing/booking-app/screens'
 import { firstStory, goOnWithStory } from '@/pricing/booking-app/story'
 import { NameBar } from '@/pricing/name-bar'
@@ -36,6 +40,20 @@ function assumeWide() {
   return false
 }
 
+function listScreenIds(places: readonly number[]) {
+  const ids: AppScreenId[] = []
+
+  for (const place of places) {
+    const rowPlace = readRowPlace(place)
+
+    if (rowPlace.kind == 'screen') {
+      ids.push(rowPlace.screen.id)
+    }
+  }
+
+  return ids
+}
+
 export function Stage({ own }: StageProps) {
   const {
     rowElement,
@@ -55,6 +73,26 @@ export function Stage({ own }: StageProps) {
 
   const [story, goOnWith] = useReducer(goOnWithStory, firstStory)
   const isNarrow = useSyncExternalStore(followWindow, readIsNarrow, assumeWide)
+
+  const wasBuiltAhead = useWasBuiltAhead()
+  const [firstPlaces] = useState(shownPlaces)
+  const firstPlace = shownPlaces.at(0) ?? 0
+  const lastPlace = shownPlaces.at(-1) ?? 0
+
+  useLatePartsTogether({
+    parts: loadedScreens,
+    names: listScreenIds(firstPlaces),
+  })
+
+  // The next phone on each side comes into the row soon.
+  useEffect(
+    function loadNeighbors() {
+      for (const id of listScreenIds([firstPlace - 1, lastPlace + 1])) {
+        loadedScreens.loadAhead(id)
+      }
+    },
+    [firstPlace, lastPlace],
+  )
 
   const count = String(screenCount)
   const isOpen = openPlace != null
@@ -92,6 +130,9 @@ export function Stage({ own }: StageProps) {
                 onStep={goOnWith}
                 isCurrent={place == keyboardPlace && isOpen == false}
                 isOpen={place == openPlace}
+                isShownFirst={
+                  wasBuiltAhead == false && firstPlaces.includes(place)
+                }
                 place={place}
                 onWalk={walk}
               />

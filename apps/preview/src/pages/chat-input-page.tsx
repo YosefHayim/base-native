@@ -1,5 +1,6 @@
 import copy from '@/copy/chat-input.json'
 import { ComponentPage } from '@/docs/component-page'
+import { chatInputPlayground } from '@/docs/playgrounds/chat-input'
 import { ChatInputPreview } from '@/pages/chat-input-preview'
 import { ChatInputShowcase } from '@/pages/chat-input-showcase'
 
@@ -7,6 +8,7 @@ export function ChatInputPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={chatInputPlayground}
       previewPath="/preview/chat-input"
       reference={{
         apiRows: copy.api,

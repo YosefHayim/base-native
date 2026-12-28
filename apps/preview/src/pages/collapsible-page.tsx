@@ -1,5 +1,6 @@
 import copy from '@/copy/collapsible.json'
 import { ComponentPage } from '@/docs/component-page'
+import { collapsiblePlayground } from '@/docs/playgrounds/collapsible'
 import { CollapsiblePreview } from '@/pages/collapsible-preview'
 import { CollapsibleShowcase } from '@/pages/collapsible-showcase'
 
@@ -7,6 +8,7 @@ export function CollapsiblePage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={collapsiblePlayground}
       previewPath="/preview/collapsible"
       reference={{
         apiRows: copy.api,

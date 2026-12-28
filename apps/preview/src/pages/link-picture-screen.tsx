@@ -1,4 +1,4 @@
-import { type ReactNode, useState, useSyncExternalStore } from 'react'
+import { type ReactNode, use, useState, useSyncExternalStore } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import { BrandMark } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
@@ -10,8 +10,8 @@ import {
   catalogueEntries,
   pickLiveEntries,
 } from '@/docs/catalogue'
-import { catalogueSamples } from '@/docs/catalogue-samples'
 import { docsColors } from '@/docs/docs-colors'
+import { loadedSamples } from '@/docs/loaded-samples'
 import en from '@/en.json'
 import { SettingsPiece } from '@/home/settings-piece'
 import { CalendarShowcase } from '@/pages/calendar-showcase'
@@ -58,7 +58,11 @@ interface ComponentPictureProps {
 }
 
 function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
-  const Sample = catalogueSamples[entry.href]
+  use(loadedSamples.load(entry.href))
+
+  const [Sample] = useState(function readLoadedSample() {
+    return loadedSamples.find(entry.href)
+  })
   const [sampleHeight, setSampleHeight] = useState(0)
 
   // A sample of a screen is the upper part of a phone, so it stands on the edge.
@@ -86,7 +90,7 @@ function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
         ]}
         onLayout={measureSample}
       >
-        <Sample />
+        {Sample != null && <Sample />}
       </View>
     </PictureFrame>
   )

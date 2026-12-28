@@ -1,97 +1,52 @@
-import type { ComponentType } from 'react'
-import type words from '@/copy/pricing.json'
-import {
-  Cards,
-  DeleteAccount,
-  PastVisits,
-  Profile,
-  Settings,
-} from './account-screens'
-import {
-  AddToCalendar,
-  Booked,
-  ChooseService,
-  ChooseStaff,
-  ChooseTime,
-  ConfirmAndPay,
-} from './booking-screens'
-import {
-  ClientCard,
-  DaysOff,
-  OpeningHours,
-  Prices,
-  Takings,
-  Team,
-} from './business-screens'
-import { Clients, Diary, Inbox, VisitRequest, Week } from './owner-screens'
-import { PictureOfService } from './picture-screen'
-import {
-  AllowNotifications,
-  EmailCode,
-  ForgotPassword,
-  SignIn,
-  SignUp,
-  Tour,
-  Welcome,
-} from './start-screens'
-import type { AppScreenProps } from './story'
-import {
-  Chat,
-  MoveVisit,
-  Offline,
-  Reminder,
-  Review,
-  YourVisit,
-} from './visit-screens'
+import type { AppScreenId } from './screen-loaders'
 
 export interface AppScreen {
-  id: keyof typeof words.names
-  Screen: ComponentType<AppScreenProps>
+  id: AppScreenId
   // The time and the signs are white, over a screen in the color.
   hasLightSigns?: boolean
 }
 
 // In the order in which a client meets them.
 export const clientScreens: readonly AppScreen[] = [
-  { id: 'welcome', Screen: Welcome, hasLightSigns: true },
-  { id: 'tour', Screen: Tour },
-  { id: 'sign-up', Screen: SignUp },
-  { id: 'email-code', Screen: EmailCode },
-  { id: 'notify', Screen: AllowNotifications },
-  { id: 'services', Screen: ChooseService, hasLightSigns: true },
-  { id: 'staff', Screen: ChooseStaff },
-  { id: 'time', Screen: ChooseTime },
-  { id: 'pay', Screen: ConfirmAndPay },
-  { id: 'booked', Screen: Booked },
-  { id: 'calendar', Screen: AddToCalendar },
-  { id: 'reminder', Screen: Reminder, hasLightSigns: true },
-  { id: 'sign-in', Screen: SignIn },
-  { id: 'forgot', Screen: ForgotPassword },
-  { id: 'visit', Screen: YourVisit },
-  { id: 'move', Screen: MoveVisit },
-  { id: 'chat', Screen: Chat },
-  { id: 'offline', Screen: Offline },
-  { id: 'review', Screen: Review },
-  { id: 'profile', Screen: Profile },
-  { id: 'past', Screen: PastVisits },
-  { id: 'cards', Screen: Cards },
-  { id: 'settings', Screen: Settings },
-  { id: 'delete', Screen: DeleteAccount },
+  { id: 'welcome', hasLightSigns: true },
+  { id: 'tour' },
+  { id: 'sign-up' },
+  { id: 'email-code' },
+  { id: 'notify' },
+  { id: 'services', hasLightSigns: true },
+  { id: 'staff' },
+  { id: 'time' },
+  { id: 'pay' },
+  { id: 'booked' },
+  { id: 'calendar' },
+  { id: 'reminder', hasLightSigns: true },
+  { id: 'sign-in' },
+  { id: 'forgot' },
+  { id: 'visit' },
+  { id: 'move' },
+  { id: 'chat' },
+  { id: 'offline' },
+  { id: 'review' },
+  { id: 'profile' },
+  { id: 'past' },
+  { id: 'cards' },
+  { id: 'settings' },
+  { id: 'delete' },
 ]
 
 export const ownerScreens: readonly AppScreen[] = [
-  { id: 'diary', Screen: Diary },
-  { id: 'request', Screen: VisitRequest },
-  { id: 'week', Screen: Week },
-  { id: 'clients', Screen: Clients },
-  { id: 'client', Screen: ClientCard },
-  { id: 'inbox', Screen: Inbox },
-  { id: 'takings', Screen: Takings },
-  { id: 'prices', Screen: Prices },
-  { id: 'picture', Screen: PictureOfService },
-  { id: 'hours', Screen: OpeningHours },
-  { id: 'days-off', Screen: DaysOff },
-  { id: 'team', Screen: Team },
+  { id: 'diary' },
+  { id: 'request' },
+  { id: 'week' },
+  { id: 'clients' },
+  { id: 'client' },
+  { id: 'inbox' },
+  { id: 'takings' },
+  { id: 'prices' },
+  { id: 'picture' },
+  { id: 'hours' },
+  { id: 'days-off' },
+  { id: 'team' },
 ]
 
 export const screenCount = clientScreens.length + ownerScreens.length

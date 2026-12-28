@@ -4,7 +4,9 @@ import {
   ItemActions,
   ItemContent,
   ItemDescription,
+  ItemGroup,
   ItemMedia,
+  ItemSeparator,
   ItemTitle,
 } from 'touchmade/item'
 import { Label } from 'touchmade/label'
@@ -18,6 +20,7 @@ const rowSize = { width: 316, maxWidth: '100%' } as const
 export const itemPlayground = createPlayground({
   control: Item,
   apiRows: copy.api,
+  otherKitParts: [ItemGroup, ItemSeparator],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/label': { Label },

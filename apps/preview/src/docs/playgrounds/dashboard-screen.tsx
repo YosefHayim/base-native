@@ -1,4 +1,7 @@
+import { Avatar } from 'touchmade/avatar'
 import { DashboardScreen } from 'touchmade/dashboard-screen'
+import { Entrance } from 'touchmade/entrance'
+import { ScreenRow } from 'touchmade/screen-row'
 
 import copy from '@/copy/dashboard-screen.json'
 import en from '@/en.json'
@@ -14,6 +17,7 @@ const opensScreen = {
 export const dashboardScreenPlayground = createPlayground({
   control: DashboardScreen,
   apiRows: copy.api,
+  otherKitParts: [Avatar, Entrance, ScreenRow],
   importsByPath: { 'touchmade/dashboard-screen': { DashboardScreen } },
   isScreen: true,
   start: (

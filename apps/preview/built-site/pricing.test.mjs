@@ -120,12 +120,14 @@ function describePricing() {
     async function readScripts(path) {
       await page.goto(`${site.address}${path}`)
 
-      const scripts = await page.locator('script[src]').all()
-      const addresses = await Promise.all(
-        scripts.map(function readAddress(script) {
-          return script.getAttribute('src')
-        }),
-      )
+      // At once: the scripts that come after the page leave no element behind.
+      const addresses = await page.evaluate(function listAddresses() {
+        return [...document.querySelectorAll('script[src]')].map(
+          function readAddress(script) {
+            return script.getAttribute('src')
+          },
+        )
+      })
       const ownAddresses = addresses.filter(function isOwn(address) {
         return address.startsWith('/_expo/')
       })
@@ -377,7 +379,8 @@ function describePricing() {
       return before.x != after.x
     }
 
-    expect(await moves()).toBe(true)
+    // On a slow computer the page takes a moment to wake up.
+    await expect.poll(moves).toBe(true)
 
     await page.getByRole('button', { name: 'Stop the row' }).tap()
     await expect.poll(moves).toBe(false)

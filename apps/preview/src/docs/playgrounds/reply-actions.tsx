@@ -1,5 +1,7 @@
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { Markdown } from 'touchmade/markdown'
 import { ReplyActions } from 'touchmade/reply-actions'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/reply-actions.json'
 
@@ -13,6 +15,7 @@ const answerWidth = { width: 280, maxWidth: '100%' } as const
 export const replyActionsPlayground = createPlayground({
   control: ReplyActions,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent, StreamingText],
   importsByPath: {
     'touchmade/markdown': { Markdown },
     'touchmade/reply-actions': { ReplyActions },

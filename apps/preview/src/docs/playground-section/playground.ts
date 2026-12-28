@@ -10,6 +10,8 @@ export interface Playground {
   apiRows: readonly ApiRow[]
   importsByPath: Readonly<Record<string, Readonly<object>>>
   start: ReactNode
+  // The rest of the kit that the example of the page is made of.
+  otherKitParts?: readonly unknown[]
   leavesOut?: readonly string[]
   alsoTries?: readonly string[]
   kinds?: Readonly<Partial<Record<string, SettingKind>>>

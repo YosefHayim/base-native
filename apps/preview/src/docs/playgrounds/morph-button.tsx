@@ -1,4 +1,6 @@
+import { Checkbox } from 'touchmade/checkbox'
 import { MorphButton } from 'touchmade/morph-button'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/morph-button.json'
 
@@ -10,6 +12,7 @@ import {
 export const morphButtonPlayground = createPlayground({
   control: MorphButton,
   apiRows: copy.api,
+  otherKitParts: [Checkbox, TextField],
   importsByPath: {
     'touchmade/morph-button': { MorphButton },
   },

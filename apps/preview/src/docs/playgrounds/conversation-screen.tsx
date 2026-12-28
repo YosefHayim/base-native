@@ -3,6 +3,7 @@ import { ConversationScreen } from 'touchmade/conversation-screen'
 import copy from '@/copy/conversation-screen.json'
 import en from '@/en.json'
 
+import { messagesKitParts } from '@/walks/messages-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
@@ -17,6 +18,7 @@ const refuse = exampleApp.saysNo({ message: copy.stillClosed })
 export const conversationScreenPlayground = createPlayground({
   control: ConversationScreen,
   apiRows: copy.api,
+  otherKitParts: messagesKitParts,
   importsByPath: { 'touchmade/conversation-screen': { ConversationScreen } },
   isScreen: true,
   start: (

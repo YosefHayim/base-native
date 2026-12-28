@@ -1,5 +1,6 @@
 import copy from '@/copy/date-picker.json'
 import { ComponentPage } from '@/docs/component-page'
+import { datePickerPlayground } from '@/docs/playgrounds/date-picker'
 import { DatePickerPreview } from '@/pages/date-picker-preview'
 import { DatePickerShowcase } from '@/pages/date-picker-showcase'
 
@@ -8,6 +9,7 @@ export function DatePickerPage() {
     <ComponentPage
       answers={copy.answers}
       description={copy.description}
+      playground={datePickerPlayground}
       previewPath="/preview/date-picker"
       reference={{
         apiRows: copy.api,

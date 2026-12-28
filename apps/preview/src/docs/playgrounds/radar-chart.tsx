@@ -1,4 +1,5 @@
 import { RadarChart } from 'touchmade/radar-chart'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/radar-chart.json'
 
@@ -18,6 +19,7 @@ const looks = {
 export const radarChartPlayground = createPlayground({
   control: RadarChart,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: { 'touchmade/radar-chart': { RadarChart } },
   start: <RadarChart scores={scores} style={looks.chart} />,
 })

@@ -27,7 +27,7 @@ const WAKING_LENGTH = 70
 
 // The page is built for a laptop before anybody opened it. What a wider window
 // shows comes with the code, so the first download stays small.
-const BUILT_WINDOW_WIDTH = 1300
+export const BUILT_WINDOW_WIDTH = 1300
 const BUILT_ZOOM = 0.88
 
 // How often the whole row has passed since this part was first in its place.
@@ -81,8 +81,11 @@ export function listNearColumns(
   })
 }
 
-// The columns that the built page already shows.
-export function listFirstColumns(columns: readonly RowColumn[]): number[] {
+// The columns that a page shows when it opens.
+export function listFirstColumns(
+  columns: readonly RowColumn[],
+  windowWidth: number,
+): number[] {
   const places: PartPlace[] = []
   let rowLength = 0
 
@@ -93,11 +96,7 @@ export function listFirstColumns(columns: readonly RowColumn[]): number[] {
     rowLength += width + COLUMN_GAP * BUILT_ZOOM
   }
 
-  return listNearColumns(
-    places,
-    { shift: FIRST_SHIFT, rowLength },
-    BUILT_WINDOW_WIDTH,
-  )
+  return listNearColumns(places, { shift: FIRST_SHIFT, rowLength }, windowWidth)
 }
 
 function measureColumn(column: RowColumn): number {

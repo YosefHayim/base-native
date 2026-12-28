@@ -1,4 +1,6 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
+
+import { useIsNear } from './use-is-near'
 
 interface LateSampleProps {
   // The room it takes until it is drawn, so nothing below moves.
@@ -9,39 +11,22 @@ interface LateSampleProps {
 // About two windows, so a sample is there before anybody scrolls to it.
 const ROOM_AROUND_WINDOW = '1600px'
 
-// The page of all components would be 5 MB with every sample in it, and Google
-// reads only the first 2 MB. So a sample far down is drawn on the way to it.
+// For a large drawing whose script the page has anyway: it is drawn on the way
+// to it, because Google reads only the first 2 MB of a page. A sample with a
+// script of its own is a GallerySample.
 export function LateSample({ height = 0, children }: LateSampleProps) {
-  const placeRef = useRef<HTMLDivElement>(null)
-  const [isNearWindow, setIsNearWindow] = useState(false)
+  const place = useRef<HTMLDivElement>(null)
+  const isNear = useIsNear(place, ROOM_AROUND_WINDOW)
+  const [isDrawn, setIsDrawn] = useState(false)
 
-  useEffect(function drawOnTheWay() {
-    const place = placeRef.current
+  // It stays from then on.
+  if (isNear && isDrawn == false) {
+    setIsDrawn(true)
+  }
 
-    if (place == null) {
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      function drawWhenNear(places) {
-        if (places.at(-1)?.isIntersecting) {
-          observer.disconnect()
-          setIsNearWindow(true)
-        }
-      },
-      { scrollMargin: ROOM_AROUND_WINDOW },
-    )
-
-    observer.observe(place)
-
-    return function stopWaiting() {
-      observer.disconnect()
-    }
-  }, [])
-
-  if (isNearWindow) {
+  if (isDrawn) {
     return children
   }
 
-  return <div ref={placeRef} style={{ height }} />
+  return <div ref={place} style={{ height }} />
 }

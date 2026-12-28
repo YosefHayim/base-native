@@ -1,3 +1,4 @@
+import { Glass } from 'touchmade/glass'
 import { Item, ItemGroup, ItemTitle } from 'touchmade/item'
 import { MovingBackground } from 'touchmade/moving-background'
 import { ParallaxHeader } from 'touchmade/parallax-header'
@@ -12,6 +13,7 @@ const wholePicture = { flex: 1 }
 export const parallaxHeaderPlayground = createPlayground({
   control: ParallaxHeader,
   apiRows: copy.api,
+  otherKitParts: [Glass],
   importsByPath: {
     'touchmade/item': { Item, ItemGroup, ItemTitle },
     'touchmade/moving-background': { MovingBackground },

@@ -1,7 +1,9 @@
+import { LegalScreen } from 'touchmade/legal-screen'
 import { type PaywallPlan, PaywallScreen } from 'touchmade/paywall-screen'
-
+import { SuccessScreen } from 'touchmade/success-screen'
 import copy from '@/copy/paywall-screen.json'
 import en from '@/en.json'
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -23,6 +25,7 @@ const plans: PaywallPlan[] = [
 export const paywallScreenPlayground = createPlayground({
   control: PaywallScreen,
   apiRows: copy.api,
+  otherKitParts: [...settingsKitParts, LegalScreen, SuccessScreen],
   importsByPath: { 'touchmade/paywall-screen': { PaywallScreen } },
   isScreen: true,
   start: (

@@ -1,5 +1,6 @@
 import copy from '@/copy/link-preview.json'
 import { ComponentPage } from '@/docs/component-page'
+import { linkPreviewPlayground } from '@/docs/playgrounds/link-preview'
 import { LinkPreviewPreview } from '@/pages/link-preview-preview'
 import { LinkPreviewShowcase } from '@/pages/link-preview-showcase'
 
@@ -7,6 +8,7 @@ export function LinkPreviewPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={linkPreviewPlayground}
       previewPath="/preview/link-preview"
       reference={{
         apiRows: copy.api,

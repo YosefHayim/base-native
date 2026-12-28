@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 import { docsColors } from './docs-colors'
 import type { DocsLink } from './docs-groups'
 import { HoverLink } from './hover-link'
+import { listVisitor } from './list-visitor'
 import { Sign } from './signs/sign'
 
 interface DocsNavLinkProps {
@@ -59,8 +60,16 @@ export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
         return
       }
 
+      const arrivalTime = performance.now()
+
+      function showCurrentPage() {
+        if (listVisitor.hasMovedSince(arrivalTime) == false) {
+          scrollListToCurrentPage()
+        }
+      }
+
       // A folded group first has to open.
-      const timer = setTimeout(scrollListToCurrentPage, GROUP_OPENS_IN)
+      const timer = setTimeout(showCurrentPage, GROUP_OPENS_IN)
 
       return function stopTimer() {
         clearTimeout(timer)

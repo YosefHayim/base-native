@@ -1,4 +1,5 @@
 import { PieChart } from 'touchmade/pie-chart'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/pie-chart.json'
 
@@ -14,6 +15,7 @@ const slices = [
 export const pieChartPlayground = createPlayground({
   control: PieChart,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: { 'touchmade/pie-chart': { PieChart } },
   start: <PieChart slices={slices} layout="legend" />,
 })

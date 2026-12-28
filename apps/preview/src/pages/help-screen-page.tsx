@@ -1,5 +1,6 @@
 import copy from '@/copy/help-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { helpScreenPlayground } from '@/docs/playgrounds/help-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
 
@@ -9,6 +10,7 @@ export function HelpScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={helpScreenPlayground}
       previewPath="/preview/help-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('HelpWords', copy.words)],

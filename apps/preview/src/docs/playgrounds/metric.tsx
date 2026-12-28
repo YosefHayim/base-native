@@ -1,4 +1,5 @@
 import { Metric } from 'touchmade/metric'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/metric.json'
 
@@ -7,6 +8,7 @@ import { createPlayground } from '../playground-section/playground'
 export const metricPlayground = createPlayground({
   control: Metric,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: { 'touchmade/metric': { Metric } },
   start: (
     <Metric

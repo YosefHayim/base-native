@@ -1,4 +1,6 @@
 import { SectionFooter } from 'touchmade/section-footer'
+import { Stepper } from 'touchmade/stepper'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/section-footer.json'
 
@@ -10,6 +12,7 @@ import {
 export const sectionFooterPlayground = createPlayground({
   control: SectionFooter,
   apiRows: copy.api,
+  otherKitParts: [Stepper, Switch],
   importsByPath: { 'touchmade/section-footer': { SectionFooter } },
   start: (
     <SectionFooter

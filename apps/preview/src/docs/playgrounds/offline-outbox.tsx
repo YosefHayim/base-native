@@ -1,4 +1,5 @@
 import { OfflineOutbox } from 'touchmade/offline-outbox'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/offline-outbox.json'
 
@@ -10,6 +11,7 @@ export const offlineOutboxPlayground = createPlayground({
   control: OfflineOutbox,
   apiRows: copy.api,
   dataTypes: { items: 'OutboxItem[]' },
+  otherKitParts: [Switch],
   importsByPath: {
     'touchmade/offline-outbox': { OfflineOutbox },
   },

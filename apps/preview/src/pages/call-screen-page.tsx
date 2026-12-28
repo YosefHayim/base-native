@@ -6,6 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 import copy from '@/copy/call-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MessagesPhone } from '@/docs/messages-phone'
+import { callScreenPlayground } from '@/docs/playgrounds/call-screen'
 import { describeWords } from '@/docs/screen-words'
 
 import { CallScreenPreview } from './call-screen-preview'
@@ -14,6 +15,7 @@ export function CallScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={callScreenPlayground}
       previewPath="/preview/call-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('CallWords', copy.words)],

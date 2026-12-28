@@ -1,3 +1,4 @@
+import { RatingStars } from 'touchmade/rating-stars'
 import { ReviewSummary } from 'touchmade/review-summary'
 
 import copy from '@/copy/review-summary.json'
@@ -10,6 +11,7 @@ import {
 export const reviewSummaryPlayground = createPlayground({
   control: ReviewSummary,
   apiRows: copy.api,
+  otherKitParts: [RatingStars],
   importsByPath: {
     'touchmade/review-summary': { ReviewSummary },
   },
