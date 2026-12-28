@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 import { readClockLabel, VideoPlayer } from 'touchmade/video-player'
 
-import copy from '@/copy/video-player.json'
+import { FilmPlayer } from '@/sound/film-player'
+import { films } from '@/sound/films'
 
 const CLIP_WAIT_MILLISECONDS = 8000
 
@@ -11,8 +12,8 @@ function ClipStory() {
     <VideoPlayer
       showThumbnailOverlay
       size="md"
-      thumbnailUrl={copy.thumbnailUrl}
-      videoUrl={copy.sampleUrl}
+      thumbnailUrl={films.marble.posterAddress}
+      videoUrl={films.marble.address}
     />
   )
 }
@@ -130,7 +131,32 @@ async function checkSoundButtonsDiffer({ canvas, userEvent }: PlayStep) {
 
 export const SoundButtonsDiffer: Story = {
   render: function LargeClipStory() {
-    return <VideoPlayer size="lg" videoUrl={copy.sampleUrl} />
+    return <VideoPlayer size="lg" videoUrl={films.marble.address} />
   },
   play: checkSoundButtonsDiffer,
+}
+
+async function pauseFromOutside(step: PlayStep) {
+  const { canvas } = step
+  const film = document.querySelector('video')
+
+  await expect(film?.readyState).toBe(HTMLMediaElement.HAVE_NOTHING)
+  await expect(canvas.getByText('0:15')).toBeVisible()
+
+  await pressPlay(step)
+  await expect(canvas.queryByRole('button', { name: 'Play' })).toBeNull()
+
+  film?.pause()
+  await waitFor(async function buttonFollows() {
+    await expect(
+      canvas.getAllByRole('button', { name: 'Play' })[0],
+    ).toBeVisible()
+  })
+}
+
+export const LoadsOnThePressAndFollowsAPauseFromOutside: Story = {
+  render: function FilmStory() {
+    return <FilmPlayer film={films.marble} />
+  },
+  play: pauseFromOutside,
 }

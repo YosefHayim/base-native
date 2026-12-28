@@ -21,6 +21,8 @@ interface ClipTimeEvent {
 interface PlayableClip {
   play: () => Promise<void>
   pause: () => void
+  paused: boolean
+  ended: boolean
   currentTime: number
   duration: number
   muted: boolean
@@ -54,6 +56,8 @@ export function VideoSurface({
   isPlaying,
   onEnded,
   onFullscreen,
+  onLoadingChange,
+  onPaused,
   onPlayFailed,
   onSeekStep,
   onTime,
@@ -61,6 +65,8 @@ export function VideoSurface({
   onTogglePlay,
   onVolumeStep,
   playbackRate,
+  posterUrl,
+  preload,
   seekSeconds,
   seekToken,
   videoUrl,
@@ -157,7 +163,7 @@ export function VideoSurface({
         } catch (error) {
           const wasCancelled = isCancelled
 
-          if (wasCancelled) {
+          if (wasCancelled || isStoppedBeforeStart(error)) {
             return
           }
 
@@ -182,6 +188,25 @@ export function VideoSurface({
     },
     [isPlaying],
   )
+
+  function stopLoading() {
+    onLoadingChange(false)
+  }
+
+  function startLoading() {
+    onLoadingChange(true)
+  }
+
+  function handlePause(event: ClipTimeEvent) {
+    const { ended, paused } = event.currentTarget
+
+    stopLoading()
+
+    // At the end a browser pauses first, and then tells the end.
+    if (paused && ended == false) {
+      onPaused()
+    }
+  }
 
   useEffect(
     function syncSeek() {
@@ -325,7 +350,8 @@ export function VideoSurface({
       {createElement('video', {
         ref: clipRef,
         playsInline: true,
-        preload: 'metadata',
+        poster: posterUrl ?? undefined,
+        preload,
         src: videoUrl,
         tabIndex: 0,
         style: {
@@ -338,7 +364,10 @@ export function VideoSurface({
         onEnded,
         onDurationChange: handleTime,
         onLoadedMetadata: handleTime,
+        onPause: handlePause,
+        onPlaying: stopLoading,
         onTimeUpdate: handleTime,
+        onWaiting: startLoading,
       })}
     </View>
   )
@@ -353,6 +382,11 @@ function describeLooks(design: Design) {
   })
 
   return looks
+}
+
+// A film that is paused while it still loads gives up its start. No problem.
+function isStoppedBeforeStart(error: unknown): boolean {
+  return error instanceof DOMException && error.name == 'AbortError'
 }
 
 function readClip(holder: {

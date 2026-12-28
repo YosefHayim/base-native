@@ -1,16 +1,38 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { AudioPlayer } from 'touchmade/audio-player'
+import { Button } from 'touchmade/button'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/audio-player.json'
+import { AudioPlayerPreview } from '@/pages/audio-player-preview'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
+
+// An hour of talk, without its sound.
+function TalkPlayer() {
+  return (
+    <AudioPlayer
+      chapters={talkChapters}
+      defaultPosition={748}
+      levels={[0.2, 0.8, 0.4]}
+      positionLabel={copy.sampleLabel}
+      seconds={2556}
+    />
+  )
+}
+
+const talkChapters = [
+  { id: 'letter', title: 'A letter from the coast guard', start: 0 },
+  { id: 'stairs', title: '212 stairs, twice a night', start: 412 },
+  { id: 'storm', title: 'The winter storm of 1987', start: 1105 },
+]
 
 const meta = {
   title: 'Audio player',
-  component: AudioPlayerShowcase,
-} satisfies Meta<typeof AudioPlayerShowcase>
+  component: TalkPlayer,
+} satisfies Meta<typeof TalkPlayer>
 
 export default meta
 
@@ -19,6 +41,169 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const heardSeek = fn()
+const heardVolume = fn()
+
+function showLoadingPlayer() {
+  return (
+    <AudioPlayer
+      levels={[0.2, 0.8, 0.4]}
+      loading
+      playing
+      position={10}
+      positionLabel={copy.sampleLabel}
+      seconds={60}
+    />
+  )
+}
+
+async function waitForTheSound(step: PlayStep) {
+  const { canvas } = step
+  const pause = canvas.getByRole('button', { name: 'Pause' })
+
+  await expect(pause).toHaveAttribute('aria-busy', 'true')
+  await new Promise(function listen(resolve) {
+    setTimeout(resolve, 1200)
+  })
+  await expect(findWave(step)).toHaveAttribute('aria-valuenow', '10')
+}
+
+function showLoudPlayer() {
+  return <LoudPlayer />
+}
+
+function LoudPlayer() {
+  const [volume, setVolume] = useState(0.6)
+
+  function changeVolume(nextVolume: number) {
+    heardVolume(nextVolume)
+    setVolume(nextVolume)
+  }
+
+  return (
+    <AudioPlayer
+      levels={[0.2, 0.8, 0.4]}
+      onVolumeChange={changeVolume}
+      seconds={60}
+      volume={volume}
+    />
+  )
+}
+
+async function muteAndBack({ canvas, userEvent }: PlayStep) {
+  const line = canvas.getByRole('slider', { name: 'Volume' })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Mute' }))
+  await expect(heardVolume).toHaveBeenLastCalledWith(0)
+  await waitFor(async function lineIsEmpty() {
+    await expect(line).toHaveAttribute('aria-valuenow', '0')
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Unmute' }))
+  await expect(heardVolume).toHaveBeenLastCalledWith(0.6)
+  await waitFor(async function lineIsBack() {
+    await expect(line).toHaveAttribute('aria-valuenow', '60')
+  })
+}
+
+// The sounds that were made on this page, playing or not.
+const madeSounds: HTMLAudioElement[] = []
+
+function rememberSounds() {
+  const BrowserAudio = window.Audio
+
+  madeSounds.length = 0
+  window.Audio = class RememberedAudio extends BrowserAudio {
+    constructor(address?: string) {
+      super(address)
+      this.muted = true
+      madeSounds.push(this)
+    }
+  }
+
+  return function forgetSounds() {
+    window.Audio = BrowserAudio
+  }
+}
+
+function findPlayingSounds() {
+  return madeSounds.filter(function isPlaying(sound) {
+    return sound.paused == false && sound.currentTime > 0
+  })
+}
+
+async function pressFirstPlay({ canvas, userEvent }: PlayStep) {
+  const [firstPlay] = canvas.getAllByRole('button', { name: 'Play' })
+
+  if (firstPlay == null) {
+    throw new Error('play button missing')
+  }
+
+  await userEvent.click(firstPlay)
+}
+
+async function playOnlyOne(step: PlayStep) {
+  const { canvas } = step
+
+  await expect(madeSounds).toHaveLength(0)
+
+  await pressFirstPlay(step)
+  await waitFor(async function firstPlays() {
+    await expect(findPlayingSounds()).toHaveLength(1)
+  }, SLOW)
+
+  await pressFirstPlay(step)
+  await waitFor(async function onlySecondPlays() {
+    await expect(findPlayingSounds()).toEqual([madeSounds[1]])
+  }, SLOW)
+  await expect(canvas.getAllByRole('button', { name: 'Pause' })).toHaveLength(1)
+}
+
+function LeavingPage() {
+  const [isOnPage, setIsOnPage] = useState(true)
+
+  function leavePage() {
+    setIsOnPage(false)
+  }
+
+  return (
+    <View>
+      {isOnPage && <AudioPlayerShowcase />}
+      <Button label="Leave" onPress={leavePage} />
+    </View>
+  )
+}
+
+function showLeavingPage() {
+  return <LeavingPage />
+}
+
+async function stopOnLeaving({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Play' }))
+  await waitFor(async function songPlays() {
+    await expect(findPlayingSounds()).toHaveLength(1)
+  }, SLOW)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Leave' }))
+  await expect(madeSounds[0]?.paused).toBe(true)
+}
+
+async function moveInTheSong(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Play' }))
+  await waitFor(async function songPlays() {
+    await expect(findPlayingSounds()).toHaveLength(1)
+  }, SLOW)
+
+  findWave(step).focus()
+  await userEvent.keyboard('{Home}')
+  await waitFor(async function soundIsAtTheStart() {
+    await expect(madeSounds[0]?.currentTime).toBeLessThan(3)
+  }, SLOW)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Speed, 1×' }))
+  await expect(madeSounds[0]?.playbackRate).toBe(1.25)
+}
 
 function findWave({ canvas }: PlayStep) {
   return canvas.getByRole('slider', { name: copy.sampleLabel })
@@ -93,7 +278,7 @@ function showNarrowPlayer() {
   return (
     <DirectionProvider direction="rtl" entrance="none" style={looks.narrow}>
       <AudioPlayer
-        chapters={copy.showcaseChapters}
+        chapters={talkChapters}
         levels={[0.2, 0.8, 0.4]}
         positionLabel={copy.sampleLabel}
         seconds={3000}
@@ -218,6 +403,38 @@ const looks = StyleSheet.create({
     width: 188,
   },
 })
+
+export const TheClockWaitsForTheSound: Story = {
+  render: showLoadingPlayer,
+  play: waitForTheSound,
+}
+
+export const MutingRemembersTheVolume: Story = {
+  render: showLoudPlayer,
+  play: muteAndBack,
+}
+
+export const NothingLoadsBeforeAPressAndOnlyOnePlays: Story = {
+  beforeEach: rememberSounds,
+  render: function showExamples() {
+    return <AudioPlayerPreview />
+  },
+  play: playOnlyOne,
+}
+
+export const LeavingThePageStopsTheSound: Story = {
+  beforeEach: rememberSounds,
+  render: showLeavingPage,
+  play: stopOnLeaving,
+}
+
+export const TheSoundFollowsTheWaveAndTheSpeed: Story = {
+  beforeEach: rememberSounds,
+  render: function showSong() {
+    return <AudioPlayerShowcase />
+  },
+  play: moveInTheSong,
+}
 
 export const EveryButtonStaysLargeInLittleRoom: Story = {
   render: showNarrowPlayer,

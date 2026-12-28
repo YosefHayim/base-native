@@ -4,11 +4,12 @@ import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { usePretendSound } from '@/pages/mini-player-sound'
+import { tracks } from '@/sound/tracks'
+import { useSound } from '@/sound/use-sound'
 
 export function LyricsPreview() {
-  const large = usePretendSound({ seconds: 16, startPosition: 4.6 })
-  const hebrew = usePretendSound({ seconds: 20, startPosition: 6 })
+  const large = useSound({ track: tracks.umbrella, startPosition: 21.8 })
+  const hebrew = useSound({ track: tracks.ferry, startPosition: 6 })
 
   function singLarge(seconds: number) {
     large.setPosition(seconds)
@@ -27,7 +28,7 @@ export function LyricsPreview() {
           <Lyrics
             lines={copy.exampleLines}
             onSeek={singLarge}
-            playing={large.isPlaying}
+            playing={large.isPlaying && large.isLoading == false}
             position={large.position}
             size="lg"
             style={looks.large}
@@ -42,7 +43,7 @@ export function LyricsPreview() {
               label={copy.hebrewLabel}
               lines={copy.hebrewLines}
               onSeek={singHebrew}
-              playing={hebrew.isPlaying}
+              playing={hebrew.isPlaying && hebrew.isLoading == false}
               position={hebrew.position}
               style={looks.half}
             />
@@ -52,7 +53,7 @@ export function LyricsPreview() {
         <SampleCase api={copy.smallApi} name={copy.smallName} span="half">
           <Lyrics
             lines={copy.showcaseLines}
-            position={79.4}
+            position={18.6}
             size="sm"
             style={looks.half}
           />

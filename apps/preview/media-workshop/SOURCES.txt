@@ -1,0 +1,31 @@
+Where the music and the films of touchmade.dev come from
+
+Everything in public/media was made for this website, by the scripts in this
+folder. No samples, no recordings, no stock footage and no voices of other
+people or of an operating system are in it, so nobody has to be paid or named.
+
+Music (make_music.py, instruments.py)
+  eleven-small-windows.m4a   46 s, E flat major, 84 beats a minute
+  borrowed-umbrella.m4a      45 s, D major, 116 beats a minute
+  ferry-without-a-name.m4a   46 s, E major, 70 beats a minute
+  whistled-note.m4a          10 s, the voice note: the tune of Borrowed
+                             Umbrella, whistled
+  Every sound is calculated: keys, bells, bass, drums, water and the whistle.
+  save_tracks.py brings each to the same loudness (-16 LUFS), saves it with the
+  encoder of macOS and writes how loud every eighth of a second is into
+  src/sound/track-levels.json. The waves on the website are drawn from that.
+
+Films (make-films.mjs, films.glsl, films-choreography.mjs)
+  marble.mp4   15 s, 960 x 540
+  sea.mp4       8 s, 540 x 960, repeats without a seam
+  train.mp4     8 s, 540 x 960, repeats without a seam
+  snow.mp4      8 s, 540 x 960, repeats without a seam
+  Every picture is calculated by a shader in a browser and put together with
+  ffmpeg. The sounds come from make_music.py. The .jpg files are pictures of
+  the films themselves.
+
+Make them again
+  python3 make_music.py <folder>
+  python3 save_tracks.py <folder>
+  node make-films.mjs <folder>
+  This needs Python with numpy and scipy, ffmpeg and a Mac.

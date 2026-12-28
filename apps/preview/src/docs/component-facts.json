@@ -67,8 +67,8 @@
       "needsSvg": false
     },
     "npx touchmade add audio-player": {
-      "files": 31,
-      "kilobytes": 132,
+      "files": 41,
+      "kilobytes": 194,
       "needsSvg": true
     },
     "npx touchmade add avatar": {
@@ -762,8 +762,8 @@
       "needsSvg": true
     },
     "npx touchmade add lyrics": {
-      "files": 29,
-      "kilobytes": 128,
+      "files": 31,
+      "kilobytes": 135,
       "needsSvg": true
     },
     "npx touchmade add map-stops": {
@@ -832,8 +832,8 @@
       "needsSvg": true
     },
     "npx touchmade add mini-player": {
-      "files": 32,
-      "kilobytes": 148,
+      "files": 36,
+      "kilobytes": 164,
       "needsSvg": true
     },
     "npx touchmade add mobile-app-store-buttons": {
@@ -1567,18 +1567,18 @@
       "needsSvg": true
     },
     "npx touchmade add video-player": {
-      "files": 20,
-      "kilobytes": 92,
+      "files": 25,
+      "kilobytes": 113,
       "needsSvg": true
     },
     "npx touchmade add video-trimmer": {
-      "files": 32,
-      "kilobytes": 148,
+      "files": 34,
+      "kilobytes": 154,
       "needsSvg": true
     },
     "npx touchmade add voice-note": {
-      "files": 25,
-      "kilobytes": 126,
+      "files": 27,
+      "kilobytes": 134,
       "needsSvg": true
     },
     "npx touchmade add voice-orb": {
