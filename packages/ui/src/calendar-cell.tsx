@@ -62,6 +62,8 @@ export function CalendarCell({
       accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, selected: isChosen }}
+      // A browser reads "selected" only for a tab or a row, not for a button.
+      aria-pressed={isChosen}
       disabled={isDisabled}
       onKeyDown={keyboard?.onArrowKey}
       onPress={onPress}

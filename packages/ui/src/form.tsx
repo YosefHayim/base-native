@@ -1,14 +1,24 @@
-import { createContext, type ReactNode, useContext, useId } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+} from 'react'
 import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { tieNoteToField } from './field-note'
 import { Text } from './text'
 
 interface FormFieldShare {
@@ -78,19 +88,24 @@ export function FormField({
   const id = useId()
 
   const fieldShare: FormFieldShare = { name, error, id }
+  const controlRef = useRef<ViewInstance | null>(null)
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
     return (
       <sharedFormField.Provider value={fieldShare}>
-        {children}
+        <sharedFormControl.Provider value={controlRef}>
+          {children}
+        </sharedFormControl.Provider>
       </sharedFormField.Provider>
     )
   }
 
   return (
     <sharedFormField.Provider value={fieldShare}>
-      <View style={style}>{children}</View>
+      <sharedFormControl.Provider value={controlRef}>
+        <View style={style}>{children}</View>
+      </sharedFormControl.Provider>
     </sharedFormField.Provider>
   )
 }
@@ -126,13 +141,13 @@ export function FormLabel({ children, style }: FormLabelProps) {
 }
 
 export function FormControl({ children, style }: FormControlProps) {
-  const isStyleMissing = style == null
+  const controlRef = useContext(sharedFormControl)
 
-  if (isStyleMissing) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
+  return (
+    <View ref={controlRef} style={style}>
+      {children}
+    </View>
+  )
 }
 
 export function FormDescription({ children, style }: FormDescriptionProps) {
@@ -150,24 +165,54 @@ function FormMessageFromField({ style }: FormMessageFromFieldProps) {
   const looks = useLooks(describeLooks)
   const fieldShare = useFormField()
 
+  const messageId = useTiedMessage(fieldShare.error)
   const isErrorMissing = fieldShare.error == null
 
   if (isErrorMissing) {
     return null
   }
 
-  return <Text style={[looks.message, style]}>{fieldShare.error}</Text>
+  return (
+    <Text nativeID={messageId} style={[looks.message, style]}>
+      {fieldShare.error}
+    </Text>
+  )
 }
 
 export function FormMessage({ children, style }: FormMessageProps) {
   const looks = useLooks(describeLooks)
+  const messageId = useTiedMessage(children)
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
     return <FormMessageFromField style={style} />
   }
 
-  return <Text style={[looks.message, style]}>{children}</Text>
+  return (
+    <Text nativeID={messageId} style={[looks.message, style]}>
+      {children}
+    </Text>
+  )
+}
+
+// A screen reader then says the message together with the field.
+function useTiedMessage(message: ReactNode): string {
+  const messageId = useId()
+  const controlRef = useContext(sharedFormControl)
+  const isShown = message != null
+
+  useEffect(
+    function tieMessageToField() {
+      if (isShown == false) {
+        return
+      }
+
+      return tieNoteToField(controlRef?.current, messageId)
+    },
+    [isShown, controlRef, messageId],
+  )
+
+  return messageId
 }
 
 const FULL_WIDTH = '100%'
@@ -228,5 +273,9 @@ export function useFormField(): FormFieldShare {
 }
 
 const sharedFormField = createContext<FormFieldShare | null>(null)
+// The box around the control, so a message finds the control it is about.
+const sharedFormControl = createContext<RefObject<ViewInstance | null> | null>(
+  null,
+)
 
 prepareLooks(describeLooks)

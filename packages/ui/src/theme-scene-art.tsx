@@ -9,6 +9,7 @@ import Svg, {
 } from 'react-native-svg'
 import { drawBox, drawPolygon } from './spread-outlines'
 import {
+  drawArtOutline,
   drawPageOutline,
   type PageCut,
   type PlacedScenePicture,
@@ -82,12 +83,14 @@ export function SceneArtLayer({
       )}
 
       {picture.art.map(function showArt(art, place) {
+        const name = `theme-scene-${place}`
+
         return (
           <Art
-            key={`${art.place}-${art.theme}`}
+            key={name}
             art={art}
             colors={colors}
-            name={`theme-scene-${place}`}
+            name={name}
             picture={picture}
             size={size}
           />
@@ -141,7 +144,7 @@ export function PageEdge({ cut, color, size }: PageEdgeProps) {
 }
 
 function Art({ art, picture, size, colors, name }: ArtProps) {
-  const outline = drawPageOutline(art.place, picture, size)
+  const outline = drawArtOutline(art, picture, size)
   const themeColors = colors[art.theme]
 
   const shapes = art.shapes.map(function showShape(shape, place) {

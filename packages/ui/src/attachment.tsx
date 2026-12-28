@@ -124,6 +124,7 @@ export function AttachmentGroup({ children, style }: AttachmentGroupProps) {
     <ScrollView
       contentContainerStyle={looks.groupContent}
       horizontal
+      keyboardShouldPersistTaps="handled"
       showsHorizontalScrollIndicator={false}
       style={[looks.group, style]}
     >

@@ -11,6 +11,7 @@ import { docsColors } from './docs-colors'
 import { componentLinks, type DocsLink } from './docs-groups'
 import { githubUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
+import { LateSample } from './samples/late-sample'
 import { SampleFrame } from './samples/sample-frame'
 import { pickSimilarComponents } from './similar-components'
 import { WindowBox } from './window-box'
@@ -44,7 +45,9 @@ export function SimilarComponents() {
           >
             <View inert={true}>
               <SampleFrame>
-                <Sample />
+                <LateSample>
+                  <Sample />
+                </LateSample>
               </SampleFrame>
             </View>
             <View style={looks.cardName}>

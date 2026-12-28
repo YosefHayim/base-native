@@ -12,6 +12,11 @@ export type SceneName = keyof typeof copy.sceneNames
 // In the order of the wall. The names are there before the scenes are.
 export const SCENE_NAMES: readonly SceneName[] = [
   'skeleton',
+  'archer',
+  'samurai',
+  'ninja',
+  'record',
+  'tablecloth',
   'screw',
   'swallow',
   'air-cushion',
@@ -23,9 +28,13 @@ export const SCENE_NAMES: readonly SceneName[] = [
   'octopus',
   'sign',
   'letter',
+  'clap',
+  'fishing',
+  'astronaut',
+  'pixels',
 ]
 
-// Twelve scenes are heavy, and only the page of the theme button shows them. So
+// The scenes are heavy, and only the page of the theme button shows them. So
 // they come after that page, and no other page ever loads them.
 export function useAllScenes() {
   const [scenes, setScenes] = useState<AllScenes>(loadedScenes)

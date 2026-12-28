@@ -14,6 +14,7 @@ import { AspectRatio } from './aspect-ratio'
 import { LoadingMark } from './audio-player-marks'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { writeDuration } from './duration-text'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
 import { Text } from './text'
@@ -786,12 +787,7 @@ export function readClockLabel(seconds: number): string {
     return '0:00'
   }
 
-  const wholeSeconds = Math.max(0, Math.floor(seconds))
-  const minutes = Math.floor(wholeSeconds / 60)
-  const remain = wholeSeconds % 60
-  const padded = String(remain).padStart(2, '0')
-
-  return `${minutes}:${padded}`
+  return writeDuration(seconds)
 }
 
 export function readNextPlaybackRate(rate: PlaybackRate): PlaybackRate {

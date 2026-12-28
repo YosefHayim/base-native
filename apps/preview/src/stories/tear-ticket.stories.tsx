@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor } from 'storybook/test'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, waitFor } from 'storybook/test'
+import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
 import { TearTicketPreview } from '@/pages/tear-ticket-preview'
 import { TearTicketShowcase } from '@/pages/tear-ticket-showcase'
-import { dragSlowly } from '@/stories/drag'
+import { dragSlowly, waitMilliseconds } from '@/stories/drag'
 
 const meta = {
   title: 'Tear ticket',
@@ -57,6 +60,46 @@ async function tearByHand({ canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByText(copy.coatStamp)).toBeInTheDocument()
 }
 
+// The way for a hand that cannot drag.
+async function tearByHolding({ canvas, userEvent }: PlayStep) {
+  const stub = canvas.getByRole('button', { name: copy.coatTear })
+
+  stub.scrollIntoView({ block: 'center' })
+
+  await userEvent.pointer({ target: stub, keys: '[MouseLeft>]' })
+  await waitFor(
+    function expectStamp() {
+      expect(canvas.getByText(copy.coatStamp)).toBeVisible()
+    },
+    { timeout: 4000 },
+  )
+  await userEvent.pointer({ target: stub, keys: '[/MouseLeft]' })
+
+  // It stays torn after the finger is gone.
+  await waitMilliseconds(600)
+  await expect(canvas.getByText(copy.coatStamp)).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: copy.coatTear })).toBeNull()
+}
+
+// Somebody who pulls a little and waits hasn't decided yet.
+async function waitHalfway({ canvas, userEvent }: PlayStep) {
+  const stub = canvas.getByRole('button', { name: copy.coatTear })
+  const start = { clientX: 100, clientY: 100, pageX: 100, pageY: 100 }
+  const aLittleFurther = { ...start, clientX: 120, pageX: 120 }
+
+  await userEvent.pointer([
+    { target: stub, keys: '[MouseLeft>]', coords: start },
+    { target: stub, coords: aLittleFurther },
+  ])
+  await waitMilliseconds(1500)
+  await expect(canvas.queryByText(copy.coatStamp)).toBeNull()
+  await userEvent.pointer({
+    target: stub,
+    keys: '[/MouseLeft]',
+    coords: aLittleFurther,
+  })
+}
+
 async function tearWithAScreenReader({ canvas }: PlayStep) {
   // A screen reader presses like this, without a mouse or a finger.
   canvas.getByRole('button', { name: copy.ferryTear }).click()
@@ -90,6 +133,60 @@ async function followTheApp({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByText(copy.appStamp)).toBeNull()
 }
 
+// The door refuses the ticket, so it never becomes torn.
+function RefusedTicket() {
+  const [tries, setTries] = useState(0)
+
+  function askAtTheDoor() {
+    setTries(tries + 1)
+  }
+
+  return (
+    <View style={looks.door}>
+      <TearTicket
+        stub={<Text>Row 4</Text>}
+        torn={false}
+        onTornChange={askAtTheDoor}
+      >
+        <Text>Harbour concert</Text>
+      </TearTicket>
+      <Text>{`Asked at the door: ${tries}`}</Text>
+    </View>
+  )
+}
+
+function showRefusedTicket() {
+  return <RefusedTicket />
+}
+
+async function askOnceForOneHold({ canvas, userEvent }: PlayStep) {
+  const stub = canvas.getByRole('button')
+  const box = stub.getBoundingClientRect()
+  const clientX = box.left + 4
+  const clientY = box.top + 4
+  const pulled = { buttons: 1, clientX: clientX + 300, clientY: clientY + 300 }
+
+  fireEvent.mouseDown(stub, { buttons: 1, clientX, clientY })
+  await canvas.findByText('Asked at the door: 1', {}, { timeout: 4000 })
+
+  // The finger is still down, and now it pulls as well.
+  fireEvent.mouseMove(stub, { ...pulled, clientX: clientX + 60, clientY })
+  await waitMilliseconds(100)
+  fireEvent.mouseMove(stub, { ...pulled, clientY })
+  await waitMilliseconds(100)
+  fireEvent.mouseUp(stub, pulled)
+  await waitMilliseconds(100)
+  await expect(canvas.getByText('Asked at the door: 1')).toBeVisible()
+
+  stub.focus()
+  await userEvent.keyboard('{Enter>5/}')
+  await expect(canvas.getByText('Asked at the door: 2')).toBeVisible()
+}
+
+const looks = StyleSheet.create({
+  door: { width: 360, gap: 16, padding: 24 },
+})
+
 function showExamples() {
   return <TearTicketPreview />
 }
@@ -97,6 +194,21 @@ function showExamples() {
 export const UsedAtTheDoor: Story = { play: useTicketWithTheKeyboard }
 
 export const TornByHand: Story = { render: showExamples, play: tearByHand }
+
+export const TornByHolding: Story = {
+  render: showExamples,
+  play: tearByHolding,
+}
+
+export const OneTryForOneHold: Story = {
+  render: showRefusedTicket,
+  play: askOnceForOneHold,
+}
+
+export const WholeWhilePulledALittle: Story = {
+  render: showExamples,
+  play: waitHalfway,
+}
 
 export const TornWithAScreenReader: Story = {
   render: showExamples,

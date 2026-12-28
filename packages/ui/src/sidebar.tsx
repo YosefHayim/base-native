@@ -14,6 +14,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  type TextInputProps,
   type TextStyle,
   useWindowDimensions,
   View,
@@ -184,7 +185,15 @@ interface SidebarInsetProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SidebarInputProps {
+interface SidebarInputProps
+  extends Pick<
+    TextInputProps,
+    | 'value'
+    | 'defaultValue'
+    | 'onChangeText'
+    | 'placeholder'
+    | 'accessibilityLabel'
+  > {
   style?: StyleProp<TextStyle>
 }
 
@@ -660,11 +669,17 @@ export function SidebarInset({ children, style }: SidebarInsetProps) {
   return <View style={[looks.inset, style]}>{children}</View>
 }
 
-export function SidebarInput({ style }: SidebarInputProps) {
+export function SidebarInput({ style, ...writing }: SidebarInputProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
 
   return (
-    <TextInput focusedLook={looks.inputFocused} style={[looks.input, style]} />
+    <TextInput
+      focusedLook={looks.inputFocused}
+      placeholderTextColor={design.mutedForeground}
+      style={[looks.input, style]}
+      {...writing}
+    />
   )
 }
 

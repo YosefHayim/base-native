@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from 'touchmade/accordion'
+import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/accordion.json'
@@ -100,4 +101,42 @@ async function openReturns({ canvas, userEvent }: PlayStep) {
 
 export const Open: Story = {
   play: openReturns,
+}
+
+function AccordionWithALink() {
+  return (
+    <Accordion collapsible type="single">
+      <AccordionItem value={copy.firstSectionKey}>
+        <AccordionTrigger>{copy.firstTitle}</AccordionTrigger>
+        <AccordionContent>
+          <Button label={copy.secondTitle} variant="link" />
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
+
+async function reachTheLinkOnlyWhileOpen({ canvas, userEvent }: PlayStep) {
+  const section = canvas.getByRole('button', { name: copy.firstTitle })
+  const linkName = { name: copy.secondTitle }
+
+  await expect(canvas.queryByRole('button', linkName)).toBeNull()
+
+  section.focus()
+  await userEvent.keyboard('{Enter}')
+
+  const link = await canvas.findByRole('button', linkName)
+
+  await userEvent.tab()
+  await expect(link).toHaveFocus()
+
+  await userEvent.click(section)
+  await waitFor(async function expectHidden() {
+    await expect(canvas.queryByRole('button', linkName)).toBeNull()
+  })
+}
+
+export const AClosedPartCannotBeReached: Story = {
+  render: AccordionWithALink,
+  play: reachTheLinkOnlyWhileOpen,
 }

@@ -27,6 +27,7 @@ import {
   readHeldGoal,
   readRestingGoal,
 } from './moving-marker-shape'
+import { writeLabelId } from './spoken-name'
 import {
   readSwitchPlaces,
   readSwitchShare,
@@ -54,6 +55,8 @@ interface ClassicThumbProps {
 interface SwitchProps {
   // What a screen reader says. Nothing is shown.
   label?: string
+  // A Label with the same htmlFor names the switch. An iPhone needs label.
+  id?: string
   checked: boolean
   onCheckedChange: (nextIsOn: boolean) => void
   disabled?: boolean
@@ -64,6 +67,7 @@ interface SwitchProps {
 
 export function Switch({
   label,
+  id,
   checked: isOn,
   onCheckedChange,
   disabled: isDisabled = false,
@@ -152,8 +156,10 @@ export function Switch({
           accessibilityRole="switch"
           accessibilityState={{ checked: isOn, disabled: isDisabled }}
           aria-checked={isOn}
+          aria-labelledby={writeLabelId(id)}
           disabled={isDisabled}
           hitSlop={TOUCH_MARGIN}
+          nativeID={id}
           onPress={handlePress}
           onPressIn={liftThumb}
           onPressOut={lowerThumb}

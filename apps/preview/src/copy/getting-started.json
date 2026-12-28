@@ -1,8 +1,10 @@
 {
   "title": "Getting started",
+  "searchTitle": "Add components to your React Native or Expo app",
+  "searchDescription": "What your React Native or Expo app needs, the command that adds a component, and how all of them get your own colors, dates and words.",
   "description": "From an empty folder to a control you own in three steps.",
   "needsTitle": "What you need",
-  "needsLine": "An app made with Expo 58 or Expo 59. 63 of the 322 controls need nothing else. The others draw icons or charts with react-native-svg.",
+  "needsLine": "An app made with Expo 58 or Expo 59. 63 of the 323 controls need nothing else. The others draw icons or charts with react-native-svg.",
   "needsCommand": "npx expo install react-native-svg",
   "addTitle": "Add a control",
   "addLine": "Run this in the root of your app.",

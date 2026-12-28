@@ -352,6 +352,10 @@ export function Slider({
 
       const nextThumbs = replaceThumb(shownThumbs, thumbPlace, nextThumb)
 
+      if (nextThumbs[thumbPlace] == spot.thumb) {
+        return
+      }
+
       publishThumbs(session.current, nextThumbs)
     }
 
@@ -653,9 +657,10 @@ export function clampThumb(
     return min
   }
 
-  const isAboveMax = candidate > max
+  // The maximum need not be on a step, so it never snaps away from itself.
+  const isAtOrAboveMax = candidate >= max
 
-  if (isAboveMax) {
+  if (isAtOrAboveMax) {
     return max
   }
 
@@ -674,7 +679,8 @@ export function clampThumb(
     return max
   }
 
-  return snapped
+  // Adding up steps such as 0.1 leaves a tiny rest that the app would get.
+  return Number(snapped.toFixed(10))
 }
 
 // The sideways arrows follow what is seen: from right to left the value grows
@@ -738,7 +744,17 @@ function moveThumb({ thumb, by, min, max, step }: ThumbMove): number {
     return clampThumb(thumb + by * hundredth, min, max, step)
   }
 
-  return clampThumb(thumb + by * step, min, max, step)
+  // The rest of a small step such as 0.1 must not count as part of a step.
+  const stepsFromMin = Number(((thumb - min) / step).toFixed(6))
+
+  // From a number between two steps, such as a maximum, this is the nearest one.
+  let nextSteps = Math.floor(stepsFromMin) + 1
+
+  if (by == -1) {
+    nextSteps = Math.ceil(stepsFromMin) - 1
+  }
+
+  return clampThumb(min + nextSteps * step, min, max, step)
 }
 
 function readThumbName(
@@ -964,18 +980,31 @@ function readThumbFromPointer(pointer: ThumbPointer): number {
   return clampThumb(candidate, pointer.min, pointer.max, pointer.step)
 }
 
+// Null while the finger rests on two thumbs: only its way tells which is meant.
 function readDraggedIndex(
   thumbs: readonly number[],
   thumbIndex: number | null,
   nextThumb: number,
-): number {
+): number | null {
   const isAlreadyDragging = thumbIndex != null
 
   if (isAlreadyDragging) {
     return thumbIndex
   }
 
-  return findNearestThumbIndex(thumbs, nextThumb)
+  const nearestIndex = findNearestThumbIndex(thumbs, nextThumb)
+  const nearestThumb = thumbs[nearestIndex] ?? nextThumb
+  const lastIndexOnSpot = thumbs.lastIndexOf(nearestThumb)
+
+  if (nextThumb > nearestThumb) {
+    return lastIndexOnSpot
+  }
+
+  if (nextThumb == nearestThumb && lastIndexOnSpot != nearestIndex) {
+    return null
+  }
+
+  return nearestIndex
 }
 
 function findNearestThumbIndex(
@@ -1015,16 +1044,22 @@ function findNearestThumbIndex(
   return nearest.index
 }
 
-function replaceThumb(
+// A thumb stops at its neighbours, so the lowest value stays the lowest.
+export function replaceThumb(
   thumbs: readonly number[],
   thumbIndex: number,
   nextThumb: number,
 ): readonly number[] {
+  const lowestAllowed = thumbs[thumbIndex - 1] ?? Number.NEGATIVE_INFINITY
+  const highestAllowed = thumbs[thumbIndex + 1] ?? Number.POSITIVE_INFINITY
+  const raisedThumb = Math.max(nextThumb, lowestAllowed)
+  const keptThumb = Math.min(raisedThumb, highestAllowed)
+
   function swapDraggedThumb(thumb: number, thumbPlace: number) {
     const isDragged = thumbPlace == thumbIndex
 
     if (isDragged) {
-      return nextThumb
+      return keptThumb
     }
 
     return thumb
@@ -1033,7 +1068,7 @@ function replaceThumb(
   return thumbs.map(swapDraggedThumb)
 }
 
-function readThumbDrag(drag: ThumbDrag): DraggedThumb | null {
+export function readThumbDrag(drag: ThumbDrag): DraggedThumb | null {
   const isThereNoThumb = drag.thumbs.length == 0
 
   if (isThereNoThumb) {
@@ -1061,6 +1096,11 @@ function readThumbDrag(drag: ThumbDrag): DraggedThumb | null {
   })
 
   const thumbIndex = readDraggedIndex(drag.thumbs, drag.thumbIndex, nextThumb)
+
+  if (thumbIndex == null) {
+    return null
+  }
+
   const nextThumbs = replaceThumb(drag.thumbs, thumbIndex, nextThumb)
 
   return { nextThumbs, thumbIndex }

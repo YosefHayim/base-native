@@ -74,6 +74,14 @@ interface StepperFace {
   pressed: boolean
 }
 
+interface AmountStep {
+  amount: number
+  direction: 'up' | 'down'
+  leastAmount: number
+  mostAmount: number
+  amountStep: number
+}
+
 export function Stepper({
   value,
   defaultValue,
@@ -190,13 +198,14 @@ export function Stepper({
     onValueChange(nextAmount)
   }
 
-  function moveAmount(amountShift: number): boolean {
-    const steppedAmount = clampStepperAmount(
-      workingAmount + amountShift,
-      min,
-      max,
-      step,
-    )
+  function moveAmount(direction: AmountStep['direction']): boolean {
+    const steppedAmount = readNextAmount({
+      amount: workingAmount,
+      direction,
+      leastAmount: min,
+      mostAmount: max,
+      amountStep: step,
+    })
 
     setTypedAmount(null)
 
@@ -239,7 +248,7 @@ export function Stepper({
       return
     }
 
-    const hasDecreased = moveAmount(-step)
+    const hasDecreased = moveAmount('down')
 
     if (hasDecreased == false) {
       return
@@ -253,39 +262,13 @@ export function Stepper({
       return
     }
 
-    const hasIncreased = moveAmount(step)
+    const hasIncreased = moveAmount('up')
 
     if (hasIncreased == false) {
       return
     }
 
     playAmountChange()
-  }
-
-  function handleTypeAmount(nextTypedAmount: string) {
-    const draftAmount = readTypedStepperAmount(nextTypedAmount)
-    const isDraftMissing = draftAmount == null
-
-    if (isDraftMissing) {
-      setTypedAmount(nextTypedAmount)
-
-      return
-    }
-
-    const isBelowLeast = draftAmount < min
-    const isAboveMost = draftAmount > max
-    const isOutside = isBelowLeast || isAboveMost
-
-    if (isOutside == false) {
-      setTypedAmount(nextTypedAmount)
-
-      return
-    }
-
-    const nextAmount = clampStepperAmount(draftAmount, min, max, step)
-
-    setTypedAmount(String(nextAmount))
-    changeAmount(nextAmount)
   }
 
   function handleFocusAmount() {
@@ -435,7 +418,7 @@ export function Stepper({
             underlineColorAndroid="transparent"
             value={amountLabel}
             onBlur={handleBlurAmount}
-            onChangeText={handleTypeAmount}
+            onChangeText={setTypedAmount}
             onFocus={handleFocusAmount}
           />
 
@@ -550,6 +533,35 @@ function describeLooks(design: Design) {
 
 type Looks = ReturnType<typeof describeLooks>
 
+// From a number between two steps, such as a highest number, this is the nearest
+// step in that direction.
+export function readNextAmount({
+  amount,
+  direction,
+  leastAmount,
+  mostAmount,
+  amountStep,
+}: AmountStep): number {
+  if (amountStep == 0) {
+    return amount
+  }
+
+  // The rest of a small step such as 0.1 must not count as part of a step.
+  const stepsFromLeast = Number(
+    ((amount - leastAmount) / amountStep).toFixed(6),
+  )
+
+  let nextSteps = Math.floor(stepsFromLeast) + 1
+
+  if (direction == 'down') {
+    nextSteps = Math.ceil(stepsFromLeast) - 1
+  }
+
+  const nextAmount = leastAmount + nextSteps * amountStep
+
+  return clampStepperAmount(nextAmount, leastAmount, mostAmount, amountStep)
+}
+
 export function clampStepperAmount(
   candidate: number,
   leastAmount: number,
@@ -593,9 +605,10 @@ export function clampStepperAmount(
     return leastAmount
   }
 
-  const isAboveMost = candidate > mostAmount
+  // The highest number need not be on a step, so it never snaps away from itself.
+  const isAtOrAboveMost = candidate >= mostAmount
 
-  if (isAboveMost) {
+  if (isAtOrAboveMost) {
     return mostAmount
   }
 
@@ -619,27 +632,8 @@ export function clampStepperAmount(
     return leastAmount
   }
 
-  return roundStepperAmount(snappedAmount, amountStep)
-}
-
-function roundStepperAmount(amount: number, amountStep: number): number {
-  const scale = readStepScale(amountStep)
-
-  return Math.round(amount * scale) / scale
-}
-
-function readStepScale(amountStep: number): number {
-  const stepLabel = String(amountStep)
-  const decimalIndex = stepLabel.indexOf('.')
-  const hasNoDecimal = decimalIndex == -1
-
-  if (hasNoDecimal) {
-    return 1
-  }
-
-  const decimalPlaces = stepLabel.length - decimalIndex - 1
-
-  return 10 ** decimalPlaces
+  // Adding up steps such as 0.1 leaves a tiny rest that would be shown.
+  return Number(snappedAmount.toFixed(10))
 }
 
 function readTypedStepperAmount(typedAmount: string): number | null {

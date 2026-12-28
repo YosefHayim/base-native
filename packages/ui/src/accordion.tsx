@@ -346,9 +346,9 @@ function describeLooks(design: Design) {
     panel: {
       paddingBottom: design.buttonPaddingSmall,
     },
+    // With a height of 0 a keyboard and a screen reader still get into it.
     closed: {
-      height: 0,
-      overflow: 'hidden',
+      display: 'none',
     },
     // A View does not pass color down to its text.
     panelText: {

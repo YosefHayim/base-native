@@ -15,12 +15,14 @@ import { useIsRightToLeft } from './shared-direction'
 import { useTimeScale } from './use-reduced-motion'
 
 interface ProgressProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   value: number | null
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-export function Progress({ value, style, entrance }: ProgressProps) {
+export function Progress({ label, value, style, entrance }: ProgressProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
@@ -91,6 +93,7 @@ export function Progress({ value, style, entrance }: ProgressProps) {
   return (
     <Entrance preset={entrance} style={[looks.track, style]}>
       <View
+        accessibilityLabel={label}
         accessibilityRole="progressbar"
         accessibilityValue={{
           min: EMPTY_PROGRESS,
