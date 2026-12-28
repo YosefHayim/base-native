@@ -570,6 +570,16 @@ function pickFocusLook(
   return null
 }
 
+// A field with chips has no arrow, so while its list is open only its line is
+// darker.
+function pickChipsLook(shared: ComboboxShared, looks: Looks) {
+  if (shared.isFieldFocused && shared.isOpen) {
+    return looks.chipsOpen
+  }
+
+  return pickFocusLook(shared, looks)
+}
+
 function pickArrowColor(isOpen: boolean, design: Design) {
   if (isOpen) {
     return design.foreground
@@ -795,7 +805,7 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
   const shared = useComboboxShared()
 
   return (
-    <View style={[looks.chips, pickFocusLook(shared, looks), style]}>
+    <View style={[looks.chips, pickChipsLook(shared, looks), style]}>
       {children}
     </View>
   )
@@ -972,6 +982,9 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
       backgroundColor: design.background,
+    },
+    chipsOpen: {
+      borderColor: design.focusRing,
     },
     fieldFocused: {
       borderColor: design.focusRing,

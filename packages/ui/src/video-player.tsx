@@ -667,6 +667,9 @@ function describeLooks(design: Design) {
       left: 0,
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
+      outlineColor: design.viewerInk,
     },
     loading: {
       position: 'absolute',

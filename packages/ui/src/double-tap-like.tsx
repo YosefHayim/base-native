@@ -389,6 +389,8 @@ function describeLooks(design: Design) {
     touch: {
       ...StyleSheet.absoluteFill,
       userSelect: 'none',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     pointer: {
       cursor: 'pointer',

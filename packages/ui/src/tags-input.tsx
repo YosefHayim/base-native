@@ -337,10 +337,10 @@ function ChosenTag({
 
   function pickRemoveLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [looks.remove, looks.removePressed]
+      return [looks.remove, looks.removePressed, { outlineColor: crossColor }]
     }
 
-    return looks.remove
+    return [looks.remove, { outlineColor: crossColor }]
   }
 
   return (

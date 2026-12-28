@@ -594,6 +594,8 @@ function describeLooks(design: Design) {
       gap: 12,
       paddingStart: 14,
       paddingEnd: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     actionAfter: {
       borderTopWidth: 1,

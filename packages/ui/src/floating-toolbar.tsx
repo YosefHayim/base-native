@@ -680,6 +680,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: radius,
       borderCurve: 'continuous',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
   })
 

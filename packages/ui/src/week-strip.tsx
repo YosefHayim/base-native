@@ -834,16 +834,20 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       borderWidth: 1.5,
       borderColor: design.transparent,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     today: {
       borderColor: design.border,
     },
     inkedDay: {
       borderColor: design.transparent,
+      outlineColor: design.primaryForeground,
     },
     chosenDay: {
       borderColor: design.primary,
       backgroundColor: design.primary,
+      outlineColor: design.primaryForeground,
     },
     pillTrack: {
       position: 'absolute',

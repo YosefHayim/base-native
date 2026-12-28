@@ -588,6 +588,8 @@ function describeLooks(design: Design) {
       alignItems: 'flex-start',
       padding: NAME_PADDING,
       borderRadius: 7,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     unseen: {
       opacity: 0,

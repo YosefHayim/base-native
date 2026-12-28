@@ -490,6 +490,17 @@ export function Button({
     return moment != 'rest' || isGivingWay || isBodyAtRest == false
   }
 
+  // On a dark or colored ground the app gives the ring its color with the style.
+  function pickFaceLook(face: ButtonFaceProps) {
+    const { outlineColor } = StyleSheet.flatten(style) ?? {}
+
+    if (outlineColor == null) {
+      return pickPressedLook(face)
+    }
+
+    return [...pickPressedLook(face), { outlineColor }]
+  }
+
   function pickPressedLook({ pressed }: ButtonFaceProps) {
     if (isBodyShown({ pressed })) {
       return pickBodilessLook()
@@ -765,7 +776,7 @@ export function Button({
         onPress={handlePress}
         onPressIn={handlePressIn}
         ref={buttonNode}
-        style={pickPressedLook}
+        style={pickFaceLook}
       >
         {renderButtonFace}
       </Pressable>

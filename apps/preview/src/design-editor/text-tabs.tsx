@@ -57,6 +57,8 @@ function describeLooks(design: Design) {
       paddingHorizontal: 8,
       paddingVertical: 6,
       borderRadius: design.radiusMedium,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     chosenTab: {
       backgroundColor: design.secondary,

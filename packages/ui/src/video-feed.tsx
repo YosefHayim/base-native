@@ -430,6 +430,8 @@ function describeLooks(design: Design) {
       height: 38,
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -3,
     },
     pressedArrow: {
       backgroundColor: ARROW_SHADE,

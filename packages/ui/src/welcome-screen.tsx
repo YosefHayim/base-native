@@ -435,6 +435,8 @@ function describeLooks(design: Design) {
       gap: 28,
       paddingTop: 12,
       paddingBottom: 28,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     picture: {
       flex: 1,

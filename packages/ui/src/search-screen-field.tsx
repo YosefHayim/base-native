@@ -254,6 +254,8 @@ function describeLooks(design: Design) {
       height: TOUCH_SIDE,
       minWidth: TOUCH_SIDE,
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     pressed: {
       opacity: 0.6,

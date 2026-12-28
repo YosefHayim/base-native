@@ -817,6 +817,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 12,
+      outlineColor: design.primaryForeground,
     },
     undoLabel: {
       color: design.primaryForeground,

@@ -125,7 +125,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
               accessibilityLabel={`${authorName}, ${message.time}: ${message.text}`}
               accessibilityRole="button"
               aria-expanded={isChosen}
-              style={looks.textPlace}
+              style={[looks.textPlace, isMine && looks.ringMine]}
               onLongPress={function chooseMessage() {
                 actions.onChoose(message.id)
               }}
@@ -215,7 +215,7 @@ function AnsweredQuote({
       accessibilityHint={words.goToAnswered}
       accessibilityLabel={`${name}: ${message.text}`}
       accessibilityRole="button"
-      style={looks.quote}
+      style={[looks.quote, isMine && looks.ringMine]}
       onPress={function goToAnswered() {
         onGoTo(message.id)
       }}
@@ -353,6 +353,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingVertical: 10,
       paddingHorizontal: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     // The last one of a person points to who said it.
     plateLastMine: {
@@ -379,6 +381,10 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_SIDE,
       marginTop: 10,
       marginHorizontal: 14,
+    },
+    // The usual ring is dark, and the own message can be dark too.
+    ringMine: {
+      outlineColor: design.primaryForeground,
     },
     quoteLine: {
       width: 3,

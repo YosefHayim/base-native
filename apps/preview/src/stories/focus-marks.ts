@@ -1,5 +1,7 @@
 import { expect, waitFor } from 'storybook/test'
 
+import { readContrast } from '../../../../packages/ui/src/brand-colors'
+
 const TEXT_BOXES = [
   'textarea',
   'input[type=text]',
@@ -16,20 +18,168 @@ const EVERYTHING_FOR_THE_KEYS = ['button', 'a[href]', '[tabindex="0"]']
 // How many frames around the words can show that somebody types there.
 const FRAMES_AROUND_A_FIELD = 5
 
-// Runs after every story: a part never shows the ring of the browser itself, and
-// a field answers with a mark on the shape around its words.
+// What the web accessibility rules (WCAG AA) ask of a line that shows a control.
+const VISIBLE_LINE_CONTRAST = 3
+const COLOR_CHANGE_MILLISECONDS = 250
+
+// Runs after every story: a part never shows the ring of the browser itself, its
+// ring is not cut off and can be seen, and a field answers with a mark on the
+// shape around its words.
 export async function expectOwnFocusMarks() {
+  const ringFaults: string[] = []
+
   for (const part of listShownParts(EVERYTHING_FOR_THE_KEYS)) {
     part.focus({ preventScroll: true })
 
-    expect(getComputedStyle(part).outlineStyle, describePart(part)).not.toBe(
-      'auto',
-    )
+    if (findRingFaults(part).length > 0) {
+      // A color on its way to the next one is no fault.
+      await waitForColors()
+      ringFaults.push(...findRingFaults(part))
+    }
   }
+
+  expect(ringFaults).toEqual([])
 
   for (const field of listShownParts(TEXT_BOXES)) {
     await expectMarkAround(field)
   }
+}
+
+function waitForColors() {
+  return new Promise(function wait(resolve) {
+    setTimeout(resolve, COLOR_CHANGE_MILLISECONDS)
+  })
+}
+
+function findRingFaults(part: HTMLElement) {
+  const faults: string[] = []
+
+  // Some parts give the focus on, or go away with it.
+  if (document.activeElement != part) {
+    return faults
+  }
+
+  const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(part)
+
+  if (outlineStyle == 'auto') {
+    faults.push(`${describePart(part)} shows the ring of the browser`)
+  }
+
+  if (outlineStyle == 'none' || outlineWidth == '0px') {
+    return faults
+  }
+
+  if (outlineColor == 'rgba(0, 0, 0, 0)') {
+    faults.push(`${describePart(part)} has a ring without a color`)
+    return faults
+  }
+
+  const shownShare = readShownRingShare(part)
+
+  if (shownShare < 0.5) {
+    faults.push(
+      `${describePart(part)} shows ${Math.round(shownShare * 100)}% of its ring`,
+    )
+  }
+
+  const ground = findGround(part)
+
+  if (ground != null) {
+    const contrast = readContrast(readSolidColor(outlineColor), ground)
+
+    if (contrast < VISIBLE_LINE_CONTRAST) {
+      faults.push(
+        `${describePart(part)} has a ring of ${contrast.toFixed(2)} on ${ground}`,
+      )
+    }
+  }
+
+  return faults
+}
+
+function readRingReach(part: HTMLElement) {
+  const { outlineOffset, outlineWidth } = getComputedStyle(part)
+
+  return Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth)
+}
+
+function readShownRingShare(part: HTMLElement) {
+  const cutSides = listCutSides(part)
+  const { width, height } = part.getBoundingClientRect()
+  let cutLength = 0
+
+  for (const side of cutSides) {
+    if (side == 'left' || side == 'right') {
+      cutLength += height
+    } else {
+      cutLength += width
+    }
+  }
+
+  return 1 - cutLength / (2 * (width + height))
+}
+
+// A panel that hides what stands out of it also hides a ring that stands out.
+function listCutSides(part: HTMLElement) {
+  const reach = readRingReach(part)
+  const box = part.getBoundingClientRect()
+  const cutSides = new Set<string>()
+  let panel = part.parentElement
+
+  while (panel != null && panel != document.body && reach > 0) {
+    const edge = panel.getBoundingClientRect()
+    const { overflowX, overflowY } = getComputedStyle(panel)
+
+    if (overflowX != 'visible') {
+      if (box.left >= edge.left && box.left - reach < edge.left) {
+        cutSides.add('left')
+      }
+
+      if (box.right <= edge.right && box.right + reach > edge.right) {
+        cutSides.add('right')
+      }
+    }
+
+    if (overflowY != 'visible') {
+      if (box.top >= edge.top && box.top - reach < edge.top) {
+        cutSides.add('top')
+      }
+
+      if (box.bottom <= edge.bottom && box.bottom + reach > edge.bottom) {
+        cutSides.add('bottom')
+      }
+    }
+
+    panel = panel.parentElement
+  }
+
+  return [...cutSides]
+}
+
+// The solid color under the ring. Nothing is known about a picture or a color
+// that lets the page through.
+function findGround(part: HTMLElement) {
+  let ground: HTMLElement | null = part
+
+  if (Number.parseFloat(getComputedStyle(part).outlineOffset) >= 0) {
+    ground = part.parentElement
+  }
+
+  while (ground != null) {
+    const color = getComputedStyle(ground).backgroundColor
+
+    if (color.startsWith('rgb(')) {
+      return readSolidColor(color)
+    }
+
+    if (color != 'rgba(0, 0, 0, 0)') {
+      return null
+    }
+
+    ground = ground.parentElement
+  }
+
+  return null
 }
 
 async function expectMarkAround(field: HTMLElement) {
@@ -40,7 +190,8 @@ async function expectMarkAround(field: HTMLElement) {
     return
   }
 
-  const lookBefore = describeFrames(field)
+  const frames = listFrames(field)
+  const looksBefore = frames.map(describeLook)
 
   field.focus({ preventScroll: true })
 
@@ -53,11 +204,12 @@ async function expectMarkAround(field: HTMLElement) {
     'auto',
   )
 
+  // Only the look of what was there before counts. A list that opens is no mark.
   await waitFor(function showsTheMark() {
     expect(
-      describeFrames(field),
+      frames.map(describeLook),
       `${describePart(field)} shows no focus`,
-    ).not.toBe(lookBefore)
+    ).not.toEqual(looksBefore)
   })
 }
 
@@ -88,12 +240,12 @@ function waitForDrawing() {
   })
 }
 
-function describeFrames(field: HTMLElement) {
-  const looks: string[] = []
+function listFrames(field: HTMLElement) {
+  const frames: Element[] = []
 
   // A code field lies unseen over its digits, so a ring on it shows nothing.
   if (Number(getComputedStyle(field).opacity) > 0.1) {
-    looks.push(describeLook(field))
+    frames.push(field)
   }
 
   let frame = field.parentElement
@@ -103,18 +255,15 @@ function describeFrames(field: HTMLElement) {
       break
     }
 
-    looks.push(describeLook(frame))
-
-    for (const part of frame.querySelectorAll(
+    const partsInFrame = frame.querySelectorAll(
       ':scope > div, :scope > * path, :scope > div > div > div',
-    )) {
-      looks.push(describeLook(part))
-    }
+    )
 
+    frames.push(frame, ...partsInFrame)
     frame = frame.parentElement
   }
 
-  return looks.join('\n')
+  return frames
 }
 
 function describeLook(part: Element) {
@@ -136,4 +285,17 @@ function describePart(part: HTMLElement) {
   const name = part.getAttribute('aria-label') ?? part.textContent
 
   return `<${part.tagName.toLowerCase()}> “${name}”`
+}
+
+// The canvas writes every solid color as six hex digits.
+function readSolidColor(color: string): string {
+  const picture = document.createElement('canvas').getContext('2d')
+
+  if (picture == null) {
+    throw new Error('The browser can’t draw a picture')
+  }
+
+  picture.fillStyle = color
+
+  return String(picture.fillStyle)
 }

@@ -84,6 +84,24 @@ async function showsWhatWasFound(step: PlayStep) {
   })
 }
 
+async function walksFromTheChosenCountry(step: PlayStep) {
+  const search = await openCountries(step)
+  const chosen = await screen.findByRole('button', {
+    name: 'United States, +1',
+  })
+
+  await waitFor(function marksTheChosenCountry() {
+    expect(search).toHaveFocus()
+    expect(getComputedStyle(chosen).outlineStyle).toBe('solid')
+  })
+  await step.userEvent.keyboard('{ArrowDown}{Enter}')
+  await expect(
+    await step.canvas.findByRole('button', {
+      name: 'Country: Uruguay, +598',
+    }),
+  ).toBeVisible()
+}
+
 export const PastedNumber: Story = {
   play: pasteAForeignNumber,
 }
@@ -94,6 +112,10 @@ export const ChosenCountry: Story = {
 
 export const OpenListStartsInItsSearch: Story = {
   play: typesAtOnce,
+}
+
+export const ArrowsStartAtTheChosenCountry: Story = {
+  play: walksFromTheChosenCountry,
 }
 
 export const FoundCountriesShowAtOnce: Story = {

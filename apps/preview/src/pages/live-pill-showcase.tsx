@@ -140,6 +140,7 @@ function DeliveryCard({ step }: DeliveryCardProps) {
           label={pickCallLabel(isCalling)}
           onPress={startOrEndCall}
           size="sm"
+          style={looks.call}
           variant="secondary"
         />
       </View>
@@ -496,6 +497,9 @@ const looks = StyleSheet.create({
   },
   card: {
     gap: 14,
+  },
+  call: {
+    outlineColor: design.viewerInk,
   },
   map: {
     aspectRatio: 300 / 124,

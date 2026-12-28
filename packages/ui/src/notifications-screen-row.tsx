@@ -438,6 +438,8 @@ function describeLooks(design: Design) {
       paddingTop: 14,
       paddingBottom: 13,
       paddingEnd: NOTIFICATION_SIDE_GAP,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     pressed: {
       backgroundColor: design.accent,

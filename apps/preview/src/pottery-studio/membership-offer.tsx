@@ -66,7 +66,12 @@ export function MembershipOffer() {
         })}
       </View>
 
-      <Button entrance="none" label={copy.memberJoin} variant="secondary" />
+      <Button
+        entrance="none"
+        label={copy.memberJoin}
+        style={looks.join}
+        variant="secondary"
+      />
     </Card>
   )
 }
@@ -87,6 +92,9 @@ function describeLooks(design: Design) {
     card: {
       borderColor: design.primary,
       backgroundColor: design.primary,
+    },
+    join: {
+      outlineColor: design.primaryForeground,
     },
     title: {
       color: design.primaryForeground,

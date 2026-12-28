@@ -282,6 +282,8 @@ const looks = StyleSheet.create({
   },
   usagePlace: {
     maxHeight: 420,
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -4,
   },
   usageCode: {
     paddingVertical: 18,

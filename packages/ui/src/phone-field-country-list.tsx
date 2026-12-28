@@ -93,11 +93,12 @@ function CountryChoice({
   const listRef = useRef<FlatList<PhoneCountry>>(null)
 
   const [search, setSearch] = useState('')
-  const [highlightedPlace, setHighlightedPlace] = useState(0)
+
+  const chosenPlace = Math.max(countries.indexOf(chosenCountry), 0)
+  const [highlightedPlace, setHighlightedPlace] = useState(chosenPlace)
 
   const foundCountries = searchPhoneCountries(countries, search)
   const highlightedCountry = foundCountries[highlightedPlace]
-  const chosenPlace = countries.indexOf(chosenCountry)
   let firstPlace = Math.max(chosenPlace - ROWS_ABOVE_CHOSEN, 0)
   let listName = 'all'
 
@@ -110,12 +111,18 @@ function CountryChoice({
 
   function changeSearch(nextSearch: string) {
     setSearch(nextSearch)
-    setHighlightedPlace(0)
     listRef.current?.scrollToOffset({ offset: 0, animated: false })
+
+    if (nextSearch == '') {
+      setHighlightedPlace(chosenPlace)
+      return
+    }
+
+    setHighlightedPlace(0)
   }
 
   function chooseHighlighted() {
-    if (highlightedCountry != null && search != '') {
+    if (highlightedCountry != null) {
       onChoose(highlightedCountry)
     }
   }
@@ -160,7 +167,7 @@ function CountryChoice({
       <CountryRow
         country={country}
         isChosen={country == chosenCountry}
-        isHighlighted={search != '' && country == highlightedCountry}
+        isHighlighted={country == highlightedCountry}
         onChoose={onChoose}
       />
     )

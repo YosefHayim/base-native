@@ -469,6 +469,7 @@ export function DevelopingPhoto({
                     label={words.tryAgain}
                     onPress={tryAgain}
                     size="sm"
+                    style={looks.tryAgain}
                     variant="secondary"
                   />
                 )}
@@ -673,6 +674,9 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       gap: 12,
       padding: 12,
+    },
+    tryAgain: {
+      outlineColor: CHEMISTRY_INK,
     },
     failureWords: {
       color: CHEMISTRY_INK,

@@ -86,18 +86,15 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       backgroundColor: design.background,
-      outlineColor: design.transparent,
-      outlineStyle: 'solid',
-      outlineWidth: 1,
     },
     shortPlan: {
       minHeight: 48,
       paddingVertical: 4,
     },
-    // The second half of the line is an outline, so nothing moves when chosen.
+    // The second half of the line is a shadow, so nothing moves when chosen.
     chosenPlan: {
       borderColor: design.primary,
-      outlineColor: design.primary,
+      boxShadow: `0 0 0 1px ${design.primary}`,
     },
     mark: {
       width: MARK_SIDE,

@@ -1,4 +1,4 @@
-import { type Ref, useState } from 'react'
+import type { Ref } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -30,18 +30,9 @@ export function ScreenTextArea({
 }: ScreenTextAreaProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const [isFocused, setIsFocused] = useState(false)
 
   const lettersLeft = maxLength - [...text].length
   const isTooLong = lettersLeft < 0
-
-  function enter() {
-    setIsFocused(true)
-  }
-
-  function leave() {
-    setIsFocused(false)
-  }
 
   return (
     <View style={looks.whole}>
@@ -60,15 +51,10 @@ export function ScreenTextArea({
         placeholder={placeholder}
         placeholderTextColor={design.mutedForeground}
         ref={ref}
-        style={[
-          looks.input,
-          isFocused && looks.inputFocused,
-          problem != null && looks.inputWrong,
-        ]}
+        focusedLook={[looks.inputFocused, problem != null && looks.inputWrong]}
+        style={[looks.input, problem != null && looks.inputWrong]}
         value={text}
-        onBlur={leave}
         onChangeText={onChangeText}
-        onFocus={enter}
       />
 
       <View accessibilityLiveRegion="polite">

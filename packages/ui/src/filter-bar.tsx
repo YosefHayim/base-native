@@ -545,6 +545,8 @@ function describeLooks(design: Design) {
     remove: {
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     pressed: {
       backgroundColor: design.secondaryPressed,

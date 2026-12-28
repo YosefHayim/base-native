@@ -274,6 +274,8 @@ function describeLooks(design: Design) {
       cursor: 'pointer',
       ...neverScrolls,
       userSelect: 'none',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -3,
     },
     quiet: {
       pointerEvents: 'none',
