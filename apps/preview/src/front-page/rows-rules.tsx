@@ -56,7 +56,6 @@ const rows = [
   // With the letters of another system a part can be a line shorter. It still
   // fills its place.
   '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px);min-height:calc(var(--part-height)*1px)}',
-  '[data-side=day] [data-body]{display:flex;flex-direction:column;justify-content:flex-end}',
   '[dir=rtl] [data-body]{direction:rtl}',
   '[data-slot]:focus-visible{outline:2px solid var(--tm-focusRing);outline-offset:8px;border-radius:24px}',
 ]
