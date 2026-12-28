@@ -2,6 +2,8 @@ interface StackEntry {
   id: number
   // The screen that makes room once this one has arrived.
   replacesId?: number | undefined
+  // Once this one has arrived, every screen below it is gone for good.
+  startsOver?: boolean | undefined
 }
 
 export interface StackState<Entry extends StackEntry> {
@@ -14,6 +16,11 @@ export interface StackState<Entry extends StackEntry> {
 // Every rule asks which screen was pressed. A screen that another one already
 // covers can't open or close anything, so a double press counts once.
 export const stackRules = {
+  // Already false while a screen that starts over is still on its way.
+  canGoBack<Entry extends StackEntry>(stack: StackState<Entry>) {
+    return stack.open.length > 1 && stack.open.at(-1)?.startsOver != true
+  },
+
   openOver<Entry extends StackEntry>(
     stack: StackState<Entry>,
     pressedId: number,
@@ -32,7 +39,7 @@ export const stackRules = {
   ): StackState<Entry> {
     const topEntry = stack.open.at(-1)
 
-    if (topEntry?.id != pressedId || stack.open.length == 1) {
+    if (topEntry?.id != pressedId || stackRules.canGoBack(stack) == false) {
       return stack
     }
 
@@ -50,7 +57,17 @@ export const stackRules = {
       return id == arrivedId
     })
 
-    if (arrivedEntry?.replacesId == null) {
+    if (arrivedEntry == null) {
+      return stack
+    }
+
+    if (arrivedEntry.startsOver) {
+      const arrivedPlace = stack.open.indexOf(arrivedEntry)
+
+      return { ...stack, open: stack.open.slice(arrivedPlace) }
+    }
+
+    if (arrivedEntry.replacesId == null) {
       return stack
     }
 

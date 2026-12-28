@@ -6,6 +6,7 @@ interface NamedEntry {
   id: number
   name: string
   replacesId?: number
+  startsOver?: boolean
 }
 
 const inbox = { id: 1, name: 'inbox' }
@@ -52,4 +53,24 @@ test('Back skips a screen that was replaced', function skipsReplaced() {
   const afterArriving = stackRules.finishArriving<NamedEntry>(stack, newChat.id)
 
   expect(afterArriving.open).toEqual([inbox, newChat])
+})
+
+test('Back never returns behind a screen that started over', function startsOver() {
+  const home = { id: 4, name: 'home', startsOver: true }
+  const arriving = stackRules.openOver<NamedEntry>(chatOverInbox, chat.id, home)
+
+  expect(stackRules.canGoBack(chatOverInbox)).toBe(true)
+  expect(stackRules.canGoBack(arriving)).toBe(false)
+  expect(stackRules.close(arriving, home.id)).toBe(arriving)
+  expect(stackRules.finishArriving(arriving, home.id).open).toEqual([home])
+})
+
+test('what opens after starting over leads back to it', function goesOn() {
+  const home = { id: 4, name: 'home', startsOver: true }
+  const settings = { id: 5, name: 'settings' }
+  const stack = { open: [inbox, home, settings], leaving: [] }
+  const afterArriving = stackRules.finishArriving<NamedEntry>(stack, home.id)
+
+  expect(afterArriving.open).toEqual([home, settings])
+  expect(stackRules.close(afterArriving, settings.id).open).toEqual([home])
 })

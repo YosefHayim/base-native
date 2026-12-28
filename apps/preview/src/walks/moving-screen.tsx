@@ -46,7 +46,8 @@ interface MovingScreenProps {
   onArrived?: (() => void) | undefined
   onLeaving: () => void
   onGone: () => void
-  onSwipeBack?: (() => void) | undefined
+  // Says whether the screen left. One that stays comes back to its place.
+  onSwipeBack?: (() => boolean) | undefined
   children: ReactNode
 }
 

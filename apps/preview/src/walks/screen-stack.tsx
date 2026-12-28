@@ -19,6 +19,7 @@ import { type StackState, stackRules } from './stack-rules'
 interface OpenScreen<Screen> {
   id: number
   replacesId?: number | undefined
+  startsOver?: boolean
   screen: Screen
   movement: ScreenMovement
   motion: ScreenMotion
@@ -30,12 +31,25 @@ export interface ScreenMoves<Screen> {
   open: (screen: Screen, movement?: ScreenMovement) => void
   // Back then skips the screen that was replaced.
   replace: (screen: Screen) => void
+  // Nothing before it can be reached any more, as after signing in or paying.
+  startOver: (screen: Screen, movement?: ScreenMovement) => void
   goBack: () => void
+}
+
+interface LeavingRules<Screen> {
+  // False keeps a screen that the back button of a phone or a browser, or a pull
+  // from the edge, would close. The buttons on the screen itself still work.
+  canLeave?: (screen: Screen) => boolean
+  // Show here why it stays.
+  onStay?: (screen: Screen) => void
 }
 
 // The screens of an app, one over the other. Give it the first screen, or a few
 // when the app starts somewhere deeper.
-export function useScreenStack<Screen>(firstScreens: readonly Screen[]) {
+export function useScreenStack<Screen>(
+  firstScreens: readonly Screen[],
+  { canLeave, onStay }: LeavingRules<Screen> = {},
+) {
   const [stack, setStack] = useState<StackState<OpenScreen<Screen>>>(
     function openFirstScreens() {
       const firstEntries = firstScreens.map(function openFirst(screen, place) {
@@ -86,12 +100,30 @@ export function useScreenStack<Screen>(firstScreens: readonly Screen[]) {
           return stackRules.openOver(current, entry.id, nextEntry)
         })
       },
+      startOver(screen, movement = 'push') {
+        const nextEntry = { ...createEntry(screen, movement), startsOver: true }
+
+        setStack(function openNext(current) {
+          return stackRules.openOver(current, entry.id, nextEntry)
+        })
+      },
       goBack() {
         setStack(function closeTop(current) {
           return stackRules.close(current, entry.id)
         })
       },
     }
+  }
+
+  // Says whether the screen left.
+  function leave(entry: OpenScreen<Screen>) {
+    if (canLeave?.(entry.screen) == false) {
+      onStay?.(entry.screen)
+      return false
+    }
+
+    pickMoves(entry).goBack()
+    return true
   }
 
   const topEntry = stack.open.at(-1)
@@ -102,17 +134,14 @@ export function useScreenStack<Screen>(firstScreens: readonly Screen[]) {
     topScreen: topEntry?.screen,
     firstTopId,
     isAtStart: topEntry?.id == firstTopId,
-    canGoBack: stack.open.length > 1,
+    canGoBack: stackRules.canGoBack(stack),
     pickMoves,
+    leave,
     // Closes the screen in front, for the back button of a phone or a browser.
     close(screenId: number | undefined) {
-      setStack(function closeTop(current) {
-        if (screenId == null) {
-          return current
-        }
-
-        return stackRules.close(current, screenId)
-      })
+      if (topEntry != null && topEntry.id == screenId) {
+        leave(topEntry)
+      }
     },
     // Without a movement, for what opens while something else covers the app.
     openAtOnce(screen: Screen) {
@@ -220,7 +249,11 @@ export function ScreenStack<Screen>({
             }}
             {...(isSheet && { box: sheetPlace.box })}
             {...(stack.canGoBack &&
-              entry.movement == 'push' && { onSwipeBack: moves.goBack })}
+              entry.movement == 'push' && {
+                onSwipeBack: function swipeAway() {
+                  return stack.leave(entry)
+                },
+              })}
           >
             {showScreen(entry.screen, moves, screenInsets)}
           </MovingScreen>

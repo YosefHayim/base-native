@@ -1,4 +1,4 @@
-import { type RefObject, useRef } from 'react'
+import { type RefObject, useEffect, useEffectEvent, useRef } from 'react'
 import {
   Animated,
   Easing,
@@ -14,8 +14,8 @@ interface SwipeBackQuestion {
   motion: ScreenMotion
   movesLike: MovesLike
   isRightToLeft: boolean
-  // Without it, the screen can't be pulled away.
-  onSwipeBack: (() => void) | undefined
+  // Says whether the screen left. Without it, the screen can't be pulled away.
+  onSwipeBack: (() => boolean) | undefined
 }
 
 // Parts of the screen's width.
@@ -39,6 +39,7 @@ export function useSwipeBack({
   const touch = useRef({ x: 0, y: 0, time: 0 })
   // On a page the phone can be drawn smaller, so its real place is measured.
   const place = useRef({ left: 0, width: 1 })
+  const isPulled = useRef(false)
   const canPull = onSwipeBack != null && movesLike != 'web'
 
   // How much of the screen was pulled away, from 0 to 1.
@@ -78,6 +79,23 @@ export function useSwipeBack({
     ]).start()
   }
 
+  const stopPulling = useEffectEvent(function stopPulling() {
+    if (isPulled.current) {
+      isPulled.current = false
+      stay()
+    }
+  })
+
+  // Another screen can take over while a finger still pulls this one.
+  useEffect(
+    function followCanPull() {
+      if (canPull == false) {
+        stopPulling()
+      }
+    },
+    [canPull],
+  )
+
   return {
     onStartShouldSetResponderCapture({ nativeEvent }: GestureResponderEvent) {
       touch.current = {
@@ -105,7 +123,13 @@ export function useSwipeBack({
     },
 
     onResponderMove(moved: GestureResponderEvent) {
+      if (canPull == false) {
+        return
+      }
+
       const pulledPart = readPulledPart(moved)
+
+      isPulled.current = true
 
       if (movesLike == 'iphone') {
         motion.presence.setValue(1 - pulledPart)
@@ -118,17 +142,18 @@ export function useSwipeBack({
     },
 
     onResponderRelease(released: GestureResponderEvent) {
+      isPulled.current = false
+
       const pulledPart = readPulledPart(released)
       const isFast = Date.now() - touch.current.time < FAST_MILLISECONDS
       const isFarEnough =
         pulledPart > FAR_ENOUGH || (isFast && pulledPart > FAR_ENOUGH_WHEN_FAST)
 
-      if (isFarEnough) {
-        onSwipeBack?.()
-        return
-      }
+      const hasLeft = isFarEnough && onSwipeBack?.() == true
 
-      stay()
+      if (hasLeft == false) {
+        stay()
+      }
     },
 
     onResponderTerminate: stay,
