@@ -70,7 +70,7 @@ function countEmptyParts() {
     const isSeen =
       body.checkVisibility() && right > 0 && left < window.innerWidth
 
-    return isSeen && body.firstElementChild.childElementCount == 0
+    return isSeen && body.childElementCount == 0
   }).length
 }
 

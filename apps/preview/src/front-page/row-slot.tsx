@@ -95,7 +95,6 @@ const LivePart = memo(function LivePart({
         isNear={isAwake}
         name={part.name}
         parts={loadedRowParts}
-        style={{ minHeight: part.height }}
         onArrival={showPart}
       />
     )
