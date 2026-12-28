@@ -54,14 +54,16 @@ export function TextInput({
   ...fieldProps
 }: ComponentProps<typeof PhoneTextInput>) {
   const { font } = useDesign()
+  const direction = useContext(sharedDirection)
+  const look = addSide(direction, style)
 
   if (font == null) {
-    return <PhoneTextInput style={style} {...fieldProps} />
+    return <PhoneTextInput style={look} {...fieldProps} />
   }
 
   return (
     <PhoneTextInput
-      style={addFont({ font, style, isInsideText: false })}
+      style={addFont({ font, style: look, isInsideText: false })}
       {...fieldProps}
     />
   )

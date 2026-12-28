@@ -1,0 +1,23 @@
+import copy from '@/copy/split-view.json'
+import { ComponentPage } from '@/docs/component-page'
+import { SplitViewPreview } from '@/pages/split-view-preview'
+import { SplitViewShowcase } from '@/pages/split-view-showcase'
+
+export function SplitViewPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/split-view"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SplitViewShowcase />}
+      title={copy.title}
+    >
+      <SplitViewPreview />
+    </ComponentPage>
+  )
+}

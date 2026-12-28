@@ -1,0 +1,92 @@
+{
+  "title": "Glow border",
+  "description": "A light that runs around a card, a field or a button: always, while something works, or once. It lies on the border, so nothing inside moves or grows.",
+  "showcaseTitle": "Lease, 14 Mill Street",
+  "showcaseLine": "38 pages, signed on May 3, 2027",
+  "showcaseField": "Ask about this lease",
+  "showcaseQuestion": "When can the rent go up?",
+  "showcaseAsk": "Ask",
+  "showcaseWaiting": "The answer names the page it comes from.",
+  "showcaseLooking": "Reading the lease. You can still change your question.",
+  "showcaseAnswer": "From May 2028, once a year, by at most 3%. You get a letter 60 days before.",
+  "showcaseSource": "Page 12, section 4.2",
+  "sampleTitle": "Lisbon, 2 nights",
+  "sampleLine": "€212",
+  "whenTitle": "When it runs",
+  "whenNote": "Use it while people can still use what is inside. Use the loading cover when nothing may be pressed until the work is done.",
+  "alwaysName": "Always",
+  "alwaysApi": "<GlowBorder>",
+  "alwaysTitle": "On air",
+  "alwaysLine": "Radio Kelder, until 21:00",
+  "workingName": "While something works",
+  "workingApi": "active={isSaving}",
+  "workingTitle": "Photos of June 2027",
+  "workingLine": "Copying 214 photos",
+  "workingDone": "214 photos copied",
+  "workingStart": "Copy again",
+  "workingStop": "Stop",
+  "onceName": "Once",
+  "onceApi": "active={isSaved}\nonce",
+  "onceTitle": "Delivery address",
+  "onceOldAddress": "14 Mill Street, Leiden",
+  "onceNewAddress": "3 Harbour Lane, Leiden",
+  "onceSave": "Change it",
+  "onceBack": "Change it back",
+  "shapeTitle": "Any shape",
+  "shapeNote": "Give radius the corners of what is inside. The light keeps the same speed on a small button and on a wide card.",
+  "buttonName": "A button",
+  "buttonApi": "radius={design.radiusMedium}",
+  "buttonLabel": "Join the call",
+  "roundName": "A round picture",
+  "roundApi": "radius={999}\nthickness={2}",
+  "roundPerson": "Maya Levin",
+  "colorName": "Your color",
+  "colorApi": "color=\"#0f8a5f\"",
+  "colorTitle": "Table 6 is ready",
+  "colorLine": "We hold it for 10 minutes",
+  "installCommand": "npx touchmade add glow-border",
+  "manualImport": "import { GlowBorder } from 'touchmade/glow-border'",
+  "codeSample": "import { Card, CardTitle } from 'touchmade/card'\nimport { GlowBorder } from 'touchmade/glow-border'\n\ninterface PhotoCopyProps {\n  isCopying: boolean\n}\n\nexport function PhotoCopy({ isCopying }: PhotoCopyProps) {\n  return (\n    <GlowBorder active={isCopying}>\n      <Card>\n        <CardTitle>Photos of June 2027</CardTitle>\n      </Card>\n    </GlowBorder>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the light runs around: a card, a field, a button. Required."
+    },
+    {
+      "name": "active",
+      "kind": "boolean",
+      "notes": "Whether the light runs. On by default. A screen reader doesn't hear the light, so say in words what is going on."
+    },
+    {
+      "name": "once",
+      "kind": "boolean",
+      "notes": "The light goes around one time whenever active turns on. Off by default."
+    },
+    {
+      "name": "onEnd",
+      "kind": "() => void",
+      "notes": "Runs after that one time."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "The color of the light. Left out, it is the main color of the design."
+    },
+    {
+      "name": "radius",
+      "kind": "number",
+      "notes": "The corners of what is inside. Left out, they are the corners of a card. 999 is a pill or a circle."
+    },
+    {
+      "name": "thickness",
+      "kind": "number",
+      "notes": "Default 1.5, in points."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

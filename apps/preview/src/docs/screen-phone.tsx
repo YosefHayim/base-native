@@ -1,11 +1,12 @@
-import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { type ReactNode, useContext, useLayoutEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
 
-import { FULL_PHONE_WIDTH, type PhoneKind, PhoneStage } from './phone-stage'
+import { type PhoneKind, PhoneStage } from './phone-stage'
+import { type PhoneGround, ScreenGroundContext } from './stage/stage-state'
 
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
@@ -15,23 +16,95 @@ interface ScreenPhoneProps {
   children: ReactNode
 }
 
-// The edges of the page and of the stage around the phone.
-const ROOM_BESIDE_PHONE = 84
-const NARROWEST_PHONE = 220
-
-// One whole screen on a phone that people can use, and change for the other one.
+// One whole screen on a phone that people can use. The stage of a page picks
+// the phone, and elsewhere the phone has its own switch.
 export function ScreenPhone({
   hint,
   isFull = false,
   hasLightSigns = false,
   children,
 }: ScreenPhoneProps) {
-  const [device, setDevice] = useState<PhoneKind>('iphone')
+  const ground = useContext(ScreenGroundContext)
 
-  const viewport = useWindowDimensions()
-  const roomForPhone = viewport.width - ROOM_BESIDE_PHONE
-  const widestThatFits = Math.min(FULL_PHONE_WIDTH, roomForPhone)
-  const phoneWidth = Math.max(NARROWEST_PHONE, widestThatFits)
+  if (ground == null) {
+    return (
+      <PhoneWithSwitch
+        hasLightSigns={hasLightSigns}
+        hint={hint}
+        isFull={isFull}
+      >
+        {children}
+      </PhoneWithSwitch>
+    )
+  }
+
+  if (ground.kind == 'window') {
+    return <View style={looks.window}>{children}</View>
+  }
+
+  return (
+    <PhoneOnStage
+      ground={ground}
+      hasLightSigns={hasLightSigns}
+      hint={hint}
+      isFull={isFull}
+    >
+      {children}
+    </PhoneOnStage>
+  )
+}
+
+interface PhoneOnStageProps {
+  ground: PhoneGround
+  hint: string | undefined
+  isFull: boolean
+  hasLightSigns: boolean
+  children: ReactNode
+}
+
+function PhoneOnStage({
+  ground,
+  hint,
+  isFull,
+  hasLightSigns,
+  children,
+}: PhoneOnStageProps) {
+  const { device, phoneWidth, onHint } = ground
+
+  // Before the first drawing, so the phone doesn't change its size after it.
+  useLayoutEffect(
+    function tellHint() {
+      onHint(hint)
+    },
+    [hint, onHint],
+  )
+
+  return (
+    <PhoneStage
+      device={device}
+      hasLightSigns={hasLightSigns}
+      isFull={isFull}
+      width={phoneWidth}
+    >
+      {children}
+    </PhoneStage>
+  )
+}
+
+interface PhoneWithSwitchProps {
+  hint: string | undefined
+  isFull: boolean
+  hasLightSigns: boolean
+  children: ReactNode
+}
+
+function PhoneWithSwitch({
+  hint,
+  isFull,
+  hasLightSigns,
+  children,
+}: PhoneWithSwitchProps) {
+  const [device, setDevice] = useState<PhoneKind>('iphone')
 
   function chooseDevice(nextDevice: string) {
     if (nextDevice == 'iphone' || nextDevice == 'android') {
@@ -53,12 +126,7 @@ export function ScreenPhone({
         <ToggleGroupItem value="android">{en.screenAndroid}</ToggleGroupItem>
       </ToggleGroup>
 
-      <PhoneStage
-        device={device}
-        hasLightSigns={hasLightSigns}
-        isFull={isFull}
-        width={phoneWidth}
-      >
+      <PhoneStage device={device} hasLightSigns={hasLightSigns} isFull={isFull}>
         {children}
       </PhoneStage>
 
@@ -68,6 +136,11 @@ export function ScreenPhone({
 }
 
 const looks = StyleSheet.create({
+  window: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
+  },
   place: {
     alignItems: 'center',
     gap: 28,

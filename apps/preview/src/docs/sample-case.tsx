@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { CopyCodeButton } from './copy-code-button'
 import { docsColors, pickCodeFont } from './docs-colors'
+import { useSampleCellWidth } from './sample-cell-width'
 
 const cellGap = 6
 
@@ -61,12 +62,14 @@ export function SampleCase({
   codeToCopy,
   children,
 }: SampleCaseProps) {
-  const viewport = useWindowDimensions()
+  const cellWidth = useSampleCellWidth(span)
 
   return (
-    <View style={[looks.cell, pickCellWidth(span, viewport.width)]}>
+    <View style={[looks.cell, cellWidth]} testID={`sample-cell-${span}`}>
       <View style={looks.tile}>
-        <View style={looks.well}>{children}</View>
+        <View style={looks.well} testID="sample-well">
+          {children}
+        </View>
 
         <View style={looks.caption}>
           <View style={looks.words}>
@@ -119,18 +122,6 @@ const looks = StyleSheet.create({
   cell: {
     padding: cellGap,
   },
-  quarterCell: {
-    width: '25%',
-  },
-  thirdCell: {
-    width: '33.333%',
-  },
-  halfCell: {
-    width: '50%',
-  },
-  fullCell: {
-    width: '100%',
-  },
   tile: {
     flexGrow: 1,
     overflow: 'hidden',
@@ -181,25 +172,3 @@ const looks = StyleSheet.create({
     lineHeight: 18,
   },
 })
-
-function pickCellWidth(span: SampleSpan, windowWidth: number) {
-  const isPhone = windowWidth < 640
-
-  if (span == 'gallery' && isPhone) {
-    return looks.halfCell
-  }
-
-  if (span == 'full' || isPhone) {
-    return looks.fullCell
-  }
-
-  if (span == 'quarter' && windowWidth >= 1240) {
-    return looks.quarterCell
-  }
-
-  if (span == 'third' || span == 'gallery') {
-    return looks.thirdCell
-  }
-
-  return looks.halfCell
-}

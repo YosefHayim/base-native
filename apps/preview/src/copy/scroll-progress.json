@@ -1,0 +1,151 @@
+{
+  "title": "Scroll progress",
+  "description": "A line or a ring that shows how far someone has read. Each section has its own piece, as long as its text, and a list to jump to it. After a far jump there is a way back to where they were.",
+  "showcaseTitle": "A loaf in one day",
+  "showcaseIntro": "Four ingredients, twenty minutes of work, and a lot of waiting.",
+  "showcaseLabel": "Recipe: A loaf in one day",
+  "sections": [
+    {
+      "title": "Flour and water",
+      "paragraphs": [
+        "Mix 400 g of bread flour, 100 g of wholemeal and 360 g of lukewarm water. Stop as soon as no dry flour is left.",
+        "Cover the bowl and leave it for 40 minutes. The flour drinks the water, and half of the kneading is already done."
+      ]
+    },
+    {
+      "title": "Starter and salt",
+      "paragraphs": [
+        "Spread 90 g of active starter over the dough and press it in with wet fingers. Then add 10 g of fine salt."
+      ]
+    },
+    {
+      "title": "Three folds",
+      "paragraphs": [
+        "Now the dough gets its strength. Pull one side up and lay it over the middle, then turn the bowl a quarter. Four times makes one fold.",
+        "Do it again after 30 minutes, and once more 30 minutes later. The dough feels tighter every time, and soon it holds its shape.",
+        "Then leave it alone. In a warm kitchen it needs three hours, in a cool one it takes five. It is ready when it has grown by half and wobbles when you move the bowl."
+      ]
+    },
+    {
+      "title": "Shape",
+      "paragraphs": [
+        "Turn the dough out on a floured table. Fold the sides in, roll it up from the bottom and set it in a basket, seam up.",
+        "An hour in the fridge makes it easier to cut."
+      ]
+    },
+    {
+      "title": "Bake",
+      "paragraphs": [
+        "Heat a heavy pot at 250 °C for 45 minutes. Lift the loaf in, cut it once along its length and close the lid.",
+        "Take the lid off after 20 minutes. Another 20 at 220 °C, until the crust is as dark as you dare. Let it cool for an hour before you cut it."
+      ]
+    }
+  ],
+  "afterTitle": "2 comments",
+  "comments": [
+    { "name": "Mara", "words": "Rye instead of wholemeal works too." },
+    { "name": "Elias", "words": "Mine needed six hours, my kitchen is cold." }
+  ],
+  "looksTitle": "Three looks",
+  "looksNote": "Scroll each one. All of them follow the same text, and end at its last word: comments under it don't count.",
+  "lineName": "A thin line",
+  "lineApi": "variant=\"line\"",
+  "ringName": "A ring that goes back to the top",
+  "ringApi": "variant=\"ring\"",
+  "barName": "The name of the section",
+  "barApi": "variant=\"bar\"",
+  "plainLabel": "Note about the tide",
+  "plainTitle": "Reading the tide",
+  "plainParagraphs": [
+    "Twice a day the sea goes out, and twice it comes back. Between two high tides lie twelve hours and twenty-five minutes, so tomorrow everything happens a little later.",
+    "At full moon and at new moon the water rises highest and falls lowest. In between, when the moon is half, the difference is small.",
+    "The table at the harbor gives the times for the pier. On the beach behind the dunes the water arrives a quarter of an hour later.",
+    "Walk out as the water falls, and turn around before it stands still. The way back is always longer than it looks.",
+    "If fog comes in, stay on the ridge of the sand and follow the sound of the bell buoy."
+  ],
+  "installCommand": "npx touchmade add scroll-progress",
+  "manualImport": "import { ScrollProgress } from 'touchmade/scroll-progress'",
+  "codeSample": "import {\n  ScrollProgress,\n  ScrollProgressGroup,\n  ScrollProgressView,\n  ScrollSection,\n} from 'touchmade/scroll-progress'\nimport { Text } from 'touchmade/text'\n\nconst page = { flex: 1 }\n\nexport function Recipe() {\n  return (\n    <ScrollProgressGroup style={page}>\n      <ScrollProgress variant=\"bar\" />\n      <ScrollProgressView style={page}>\n        <ScrollSection title=\"Flour and water\">\n          <Text>Mix the flour and the water.</Text>\n        </ScrollSection>\n        <ScrollSection title=\"Bake\">\n          <Text>Heat a heavy pot for 45 minutes.</Text>\n        </ScrollSection>\n      </ScrollProgressView>\n    </ScrollProgressGroup>\n  )\n}",
+  "api": [
+    {
+      "name": "ScrollProgress variant",
+      "kind": "line | bar | ring",
+      "notes": "Default line. A thin line, the line over the name of the section with the list of all of them, or a ring around its number. Without sections the ring goes back to the top."
+    },
+    {
+      "name": "ScrollProgress track",
+      "kind": "ScrollProgressTrack",
+      "notes": "Default: the group around it. From useScrollProgress, where no group fits. For a FlatList, spread track.listProps on it."
+    },
+    {
+      "name": "ScrollProgress onSectionChange",
+      "kind": "(title: string) => void",
+      "notes": "Called when someone reads into another section or jumps to it."
+    },
+    {
+      "name": "ScrollProgress words",
+      "kind": "Partial<ScrollProgressWords>",
+      "notes": "Other words for the list, the way back and a screen reader."
+    },
+    {
+      "name": "ScrollProgress style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "ScrollProgress entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    },
+    {
+      "name": "ScrollProgressGroup children",
+      "kind": "ReactNode",
+      "notes": "The line and the text, anywhere inside."
+    },
+    {
+      "name": "ScrollProgressGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the group."
+    },
+    {
+      "name": "ScrollProgressView children",
+      "kind": "ReactNode",
+      "notes": "The text that is read. What stands after the last section doesn't count."
+    },
+    {
+      "name": "ScrollProgressView track",
+      "kind": "ScrollProgressTrack",
+      "notes": "Default: the group around it."
+    },
+    {
+      "name": "ScrollProgressView label",
+      "kind": "string",
+      "notes": "Its name for a screen reader. The keyboard can then scroll it too."
+    },
+    {
+      "name": "ScrollProgressView contentStyle",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the text, such as its padding."
+    },
+    {
+      "name": "ScrollProgressView style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the window it scrolls in."
+    },
+    {
+      "name": "ScrollSection title",
+      "kind": "string",
+      "notes": "Its name in the list. The section draws its own heading. Required."
+    },
+    {
+      "name": "ScrollSection children",
+      "kind": "ReactNode",
+      "notes": "The section."
+    },
+    {
+      "name": "ScrollSection style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the section."
+    }
+  ]
+}

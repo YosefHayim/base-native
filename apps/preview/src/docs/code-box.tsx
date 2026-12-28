@@ -6,6 +6,8 @@ import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
 import { CopyCodeButton } from './copy-code-button'
 import { docsColors, pickCodeFont } from './docs-colors'
 
+export const codeLineHeight = 22
+
 interface CodeBoxProps {
   sample: string
 }
@@ -67,7 +69,7 @@ const looks = StyleSheet.create({
     color: design.codePlain,
     fontFamily: pickCodeFont(),
     fontSize: 13,
-    lineHeight: 22,
+    lineHeight: codeLineHeight,
   },
   codePlain: {
     color: design.codePlain,

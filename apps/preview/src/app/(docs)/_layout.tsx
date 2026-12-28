@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import { DocsShell } from '@/docs/docs-shell'
 import { installDocsDocument } from '@/docs/theme-document'
+import { WebsiteOffer } from '@/offer/website-offer'
 
 installDocsDocument()
 
@@ -17,6 +18,7 @@ export default function DocsLayout() {
       <DocsShell>
         <Slot />
       </DocsShell>
+      <WebsiteOffer />
     </SafeAreaView>
   )
 }

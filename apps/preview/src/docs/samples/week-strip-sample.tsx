@@ -1,5 +1,6 @@
-import { StyleSheet, View } from 'react-native'
 import { WeekStrip } from 'touchmade/week-strip'
+
+import { FittedSample } from './sample-frame'
 
 const chosenDay = new Date(2027, 2, 10)
 
@@ -11,15 +12,8 @@ const marks = [
 
 export function WeekStripSample() {
   return (
-    <View style={looks.frame}>
+    <FittedSample sampleHeight={130} sampleWidth={300}>
       <WeekStrip locale="en-GB" marks={marks} value={chosenDay} />
-    </View>
+    </FittedSample>
   )
 }
-
-const looks = StyleSheet.create({
-  frame: {
-    width: 260,
-    alignSelf: 'center',
-  },
-})

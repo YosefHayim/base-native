@@ -1,0 +1,120 @@
+{
+  "title": "Image",
+  "description": "A picture with a soft preview while it loads, a calm way to try again when it fails, and the important point always in sight. It asks your server for the size it needs.",
+  "walkLabel": "Walker at sunrise on Pico do Arieiro",
+  "walkFocus": { "x": 0.665, "y": 0.52 },
+  "lakeLabel": "Lago di Braies in the morning",
+  "hutLabel": "The hut with its lights on",
+  "starsLabel": "Stars over the ridge",
+  "showcaseTitle": "Sunrise on Pico do Arieiro",
+  "showcaseLine": "8 May 2027, 6.4 km with Inês",
+  "showcaseLoading": "Loading the photos",
+  "showcaseHint": "One is missing. Press it to load it again.",
+  "showcaseWhole": "All photos are here",
+  "showcaseAgain": "Load the photos again",
+  "loadTitle": "While it loads",
+  "loadNote": "A picture that was loaded before appears at once. One that takes time arrives softly, out of the preview your data already has.",
+  "blurName": "A tiny version",
+  "blurApi": "preview={{ uri: photo.tiny }}",
+  "colorName": "Its main color",
+  "colorApi": "previewColor=\"#d9a283\"",
+  "plainName": "Nothing known",
+  "plainApi": "no preview",
+  "brokenTitle": "When it fails",
+  "brokenNote": "The description takes the place of the picture, so what it said isn't lost. In a small box only the button is left.",
+  "brokenName": "Enough room",
+  "brokenApi": "tryAgainLabel",
+  "smallName": "Small ones",
+  "smallApi": "style={{ width: 72, height: 72 }}",
+  "focusTitle": "The same photo in every shape",
+  "focusNote": "Say where the important point is, and it stays in sight in a tall, a square and a wide box.",
+  "tallName": "Tall",
+  "tallApi": "focus={{ x: 0.66, y: 0.52 }}",
+  "wideName": "Wide",
+  "wideApi": "ratio={2.4}",
+  "closeName": "Closer",
+  "closeApi": "zoom={2.2}",
+  "previewColor": "#d9a283",
+  "playgroundAddress": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
+  "playgroundLabel": "Sun over a valley",
+  "installCommand": "npx touchmade add picture",
+  "manualImport": "import { Picture } from 'touchmade/picture'",
+  "codeSample": "import { Image } from 'expo-image'\nimport { Picture, type PictureImage } from 'touchmade/picture'\n\ninterface Photo {\n  id: string\n  description: string\n  tiny: string\n}\n\n// Your own image component, such as the one of expo-image with its cache.\nfunction drawImage({ source, style, fit, onLoad, onError }: PictureImage) {\n  return (\n    <Image\n      contentFit={fit}\n      onError={onError}\n      onLoad={(event) => onLoad(event.source)}\n      source={source as { uri: string }}\n      style={style}\n    />\n  )\n}\n\nexport function PostPhoto({ photo }: { photo: Photo }) {\n  return (\n    <Picture\n      focus={{ x: 0.66, y: 0.5 }}\n      label={photo.description}\n      preview={{ uri: photo.tiny }}\n      ratio={4 / 3}\n      renderImage={drawImage}\n      source={({ width }) => ({\n        uri: `https://photos.example/${photo.id}.jpg?w=${width}`,\n      })}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "source",
+      "kind": "ImageSourcePropType | ((pixels: PictureSize) => ImageSourcePropType)",
+      "notes": "The picture. A function gets the pixels that this box needs on this screen, in a few fixed widths, and returns the address of that size. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the picture shows, for a screen reader, and in its place when it fails. An empty text for a picture that only decorates. Required."
+    },
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Width divided by height, so nothing jumps when the picture comes. The one of the source by default, or 1.5."
+    },
+    {
+      "name": "fit",
+      "kind": "'cover' | 'contain'",
+      "notes": "Fills the box, or shows the whole picture inside it. cover by default."
+    },
+    {
+      "name": "focus",
+      "kind": "{ x: number; y: number }",
+      "notes": "The point that has to stay in sight, from 0 to 1 across and down. The middle by default."
+    },
+    {
+      "name": "zoom",
+      "kind": "number",
+      "notes": "How close the picture is, around the point in focus. 1 by default."
+    },
+    {
+      "name": "preview",
+      "kind": "ImageSourcePropType",
+      "notes": "A tiny version of the picture, shown blurred until the picture is there."
+    },
+    {
+      "name": "previewColor",
+      "kind": "string",
+      "notes": "A color for the box until then. Without a preview and a color it pulses quietly."
+    },
+    {
+      "name": "renderImage",
+      "kind": "(image: PictureImage) => ReactNode",
+      "notes": "Draws the picture with your own image component. Give onLoad the size of the file, or the focus can't be kept."
+    },
+    {
+      "name": "onLoad",
+      "kind": "() => void",
+      "notes": "Runs when the picture is loaded."
+    },
+    {
+      "name": "onError",
+      "kind": "() => void",
+      "notes": "Runs each time it fails, also after another try."
+    },
+    {
+      "name": "brokenLabel",
+      "kind": "string",
+      "notes": "The line below the description when it failed. This image didn't load by default."
+    },
+    {
+      "name": "tryAgainLabel",
+      "kind": "string",
+      "notes": "The button that loads it again. Try again by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style for the outside, such as a width, a height or other corners."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How the box appears. The entrance of your design by default."
+    }
+  ]
+}

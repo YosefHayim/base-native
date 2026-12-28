@@ -13,6 +13,8 @@ interface HoverLinkProps {
   hoveredStyle: StyleProp<ViewStyle>
   children: ReactNode
   accessibilityLabel?: string
+  // Leads to the page that is open.
+  isCurrent?: boolean
 }
 
 // Slot copies the style object, and a stylesheet id does not spread.
@@ -22,6 +24,7 @@ export function HoverLink({
   hoveredStyle,
   children,
   accessibilityLabel,
+  isCurrent = false,
 }: HoverLinkProps) {
   const [isHovered, setIsHovered] = useState(false)
 
@@ -40,6 +43,7 @@ export function HoverLink({
         style={StyleSheet.flatten([style, isHovered && hoveredStyle])}
         onHoverIn={handleHoverIn}
         onHoverOut={handleHoverOut}
+        {...(isCurrent && { 'aria-current': 'page' })}
       >
         {children}
       </Pressable>

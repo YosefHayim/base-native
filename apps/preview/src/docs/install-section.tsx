@@ -1,14 +1,12 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { CodeBox } from './code-box'
-import {
-  type PackageManager,
-  packageManagers,
-  writeInstallCommand,
-} from './install-command'
+import { CommandLine, PackageManagers } from './command-line'
+import { docsColors } from './docs-colors'
+import { type PackageManager, writeInstallCommand } from './install-command'
 
 // Something a control can't do alone, so the app has to add it.
 export interface InstallStep {
@@ -24,54 +22,53 @@ interface InstallSectionProps {
   installStep?: InstallStep | undefined
 }
 
-interface PackageManagerTabProps {
-  packageManager: PackageManager
-  isChosen: boolean
-  onChoose: (packageManager: PackageManager) => void
-}
-
 export function InstallSection({
   npmCommand,
   manualImport,
   installStep,
 }: InstallSectionProps) {
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
-  const command = writeInstallCommand(npmCommand, chosenManager)
-
-  function showTab(packageManager: PackageManager) {
-    return (
-      <PackageManagerTab
-        key={packageManager}
-        isChosen={packageManager == chosenManager}
-        packageManager={packageManager}
-        onChoose={setChosenManager}
-      />
-    )
-  }
 
   return (
     <View style={looks.section}>
-      <View accessibilityRole="tablist" style={looks.tabs}>
-        {packageManagers.map(showTab)}
+      <View style={looks.way}>
+        <View style={looks.words}>
+          <Text aria-level={3} role="heading" style={looks.title}>
+            {en.installCopyTitle}
+          </Text>
+          <Text style={looks.line}>{en.installCopyLine}</Text>
+        </View>
+        <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
+        <CommandLine command={writeInstallCommand(npmCommand, chosenManager)} />
       </View>
 
-      <CodeBox sample={command} />
-
-      <Text style={looks.note}>{en.referenceManual}</Text>
-
-      <CodeBox sample={manualImport} />
+      <View style={[looks.way, looks.nextWay]}>
+        <View style={looks.words}>
+          <Text aria-level={3} role="heading" style={looks.title}>
+            {en.installImportTitle}
+          </Text>
+          <Text style={looks.line}>{en.installImportLine}</Text>
+        </View>
+        <CommandLine command={manualImport} />
+      </View>
 
       {installStep != null && (
-        <View style={looks.step}>
-          <Text aria-level={3} role="heading" style={looks.stepTitle}>
-            {installStep.title}
-          </Text>
-          <Text style={looks.stepNote} testID="install-note">
-            {installStep.note}
-          </Text>
-
-          <CodeBox
-            sample={writeInstallCommand(installStep.npmCommand, chosenManager)}
+        <View style={[looks.way, looks.nextWay]}>
+          <View style={looks.words}>
+            <Text
+              aria-level={3}
+              role="heading"
+              style={looks.title}
+              testID="install-title"
+            >
+              {installStep.title}
+            </Text>
+            <Text style={looks.line} testID="install-note">
+              {installStep.note}
+            </Text>
+          </View>
+          <CommandLine
+            command={writeInstallCommand(installStep.npmCommand, chosenManager)}
           />
           <CodeBox sample={installStep.sample} />
         </View>
@@ -80,79 +77,30 @@ export function InstallSection({
   )
 }
 
-function PackageManagerTab({
-  packageManager,
-  isChosen,
-  onChoose,
-}: PackageManagerTabProps) {
-  function handlePress() {
-    onChoose(packageManager)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="tab"
-      accessibilityState={{ selected: isChosen }}
-      aria-selected={isChosen}
-      style={looks.pressArea}
-      onPress={handlePress}
-    >
-      <View style={[looks.tab, isChosen && looks.chosenTab]}>
-        <Text style={[looks.tabLabel, isChosen && looks.chosenTabLabel]}>
-          {packageManager}
-        </Text>
-      </View>
-    </Pressable>
-  )
-}
-
 const looks = StyleSheet.create({
   section: {
+    gap: 24,
+  },
+  way: {
     gap: 12,
   },
-  tabs: {
-    flexDirection: 'row',
-    gap: 4,
-    marginVertical: -8,
+  nextWay: {
+    paddingTop: 24,
+    borderTopWidth: 1,
+    borderTopColor: docsColors.hairline,
   },
-  pressArea: {
-    minWidth: 44,
-    height: 44,
-    justifyContent: 'center',
+  words: {
+    gap: 2,
   },
-  tab: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: design.radiusMedium,
-  },
-  chosenTab: {
-    backgroundColor: design.secondary,
-  },
-  tabLabel: {
-    color: design.mutedForeground,
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  chosenTabLabel: {
+  title: {
     color: design.foreground,
-  },
-  note: {
-    marginTop: 8,
-    color: design.mutedForeground,
-    fontSize: design.labelSize,
-  },
-  step: {
-    gap: 12,
-    marginTop: 20,
-  },
-  stepTitle: {
-    color: design.foreground,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
+    lineHeight: 22,
   },
-  stepNote: {
-    color: design.foreground,
-    fontSize: design.labelSize,
+  line: {
+    color: design.mutedForeground,
+    fontSize: 14,
     lineHeight: 21,
   },
 })

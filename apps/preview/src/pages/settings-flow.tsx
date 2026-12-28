@@ -1,5 +1,4 @@
 import { useState, useSyncExternalStore } from 'react'
-import { StyleSheet, View } from 'react-native'
 import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 import {
   type EditedProfile,
@@ -12,7 +11,6 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 import deleteCopy from '@/copy/delete-account-screen.json'
 import profileCopy from '@/copy/edit-profile-screen.json'
 import copy from '@/copy/settings-screen.json'
-import { docsColors } from '@/docs/docs-colors'
 import { exampleApp } from '@/docs/example-app'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { SettingsExample, useExampleSettings } from '@/docs/settings-example'
@@ -28,8 +26,8 @@ import { checkExampleUserName } from './profile-flow'
 type SettingsStep =
   'settings' | 'profile' | 'password' | 'delete-account' | 'signed-out'
 
-// The settings with everything they lead to. Appearance changes the phone and
-// the place it stands on.
+// The settings with everything they lead to. Appearance changes the
+// whole phone.
 export function SettingsFlow() {
   const [step, setStep] = useState<SettingsStep>('settings')
   const [profile, setProfile] = useState<EditedProfile>(profileCopy.profile)
@@ -133,28 +131,8 @@ export function SettingsFlow() {
   }
 
   return (
-    <View style={looks.whole}>
-      <ThemeScope themeMode={themeMode}>
-        <View style={looks.place}>
-          <ScreenPhone hint={copy.hint}>{drawStep()}</ScreenPhone>
-        </View>
-      </ThemeScope>
-    </View>
+    <ThemeScope themeMode={themeMode}>
+      <ScreenPhone hint={copy.hint}>{drawStep()}</ScreenPhone>
+    </ThemeScope>
   )
 }
-
-const looks = StyleSheet.create({
-  // Fills the stage of the page up to its edges.
-  whole: {
-    alignSelf: 'stretch',
-    marginHorizontal: -20,
-    marginVertical: -40,
-  },
-  place: {
-    flex: 1,
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 40,
-    backgroundColor: docsColors.stage,
-  },
-})
