@@ -220,7 +220,12 @@ export function Avatar({
   )
 }
 
-export function AvatarImage({ src, alt, style }: AvatarImageProps) {
+export function AvatarImage(props: AvatarImageProps) {
+  // Each new address starts over, also after one that failed.
+  return <AvatarPhoto key={props.src} {...props} />
+}
+
+function AvatarPhoto({ src, alt, style }: AvatarImageProps) {
   const looks = useLooks(describeLooks)
   const [hasFailed, setHasFailed] = useState(false)
   const [hasLoaded, setHasLoaded] = useState(false)

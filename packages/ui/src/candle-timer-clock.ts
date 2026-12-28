@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CandleTimerWords } from './candle-timer-words'
+import { writeDuration } from './duration-text'
 
 export interface CandleMark {
   secondsLeft: number
@@ -21,7 +22,6 @@ interface BurningCandle {
 
 const SECOND = 1000
 const MINUTE_SECONDS = 60
-const HOUR_SECONDS = 60 * MINUTE_SECONDS
 
 // Half a pixel of a large candle, so it gets shorter without steps.
 const STEPS_IN_CANDLE = 400
@@ -204,19 +204,7 @@ export function spreadLabels(
 }
 
 export function formatClockTime(secondsLeft: number): string {
-  const wholeSeconds = Math.ceil(secondsLeft)
-  const hours = Math.floor(wholeSeconds / HOUR_SECONDS)
-  const minutes = Math.floor((wholeSeconds % HOUR_SECONDS) / MINUTE_SECONDS)
-  const seconds = wholeSeconds % MINUTE_SECONDS
-  const shownSeconds = String(seconds).padStart(2, '0')
-
-  if (hours == 0) {
-    return `${minutes}:${shownSeconds}`
-  }
-
-  const shownMinutes = String(minutes).padStart(2, '0')
-
-  return `${hours}:${shownMinutes}:${shownSeconds}`
+  return writeDuration(Math.ceil(secondsLeft))
 }
 
 export function describeMinutesLeft(

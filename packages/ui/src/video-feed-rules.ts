@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 interface Scrub {
   startShare: number
   movedAcross: number
@@ -51,11 +53,7 @@ export function keepShare(share: number): number {
 }
 
 export function writeClock(seconds: number): string {
-  const wholeSeconds = Math.max(Math.floor(seconds), 0)
-  const minutes = Math.floor(wholeSeconds / 60)
-  const restSeconds = String(wholeSeconds % 60).padStart(2, '0')
-
-  return `${minutes}:${restSeconds}`
+  return writeDuration(seconds)
 }
 
 // 1,284 has room below an action, 12,400 is written as 12.4K.
