@@ -129,7 +129,7 @@ const barRules = [
   // The key that leads to a section shows while the mouse is over its name.
   '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
   '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
-  '#installation,#usage,#examples,#api-reference,#similar{scroll-margin-top:52px}',
+  '#installation,#usage,#examples,#answers,#api-reference,#similar{scroll-margin-top:52px}',
   '#docs-scroller{overscroll-behavior:none}',
 ]
 
@@ -145,6 +145,9 @@ const pageEndRules = [
   '@media (width >= 960px){#installation{flex:5 1 0}#usage{flex:6 1 0}}',
   // Every example stands on a small stage of its own.
   '#examples [data-testid=sample-well]{background:radial-gradient(70% 90% at 50% 20%,var(--docs-exampleLight),transparent 78%),var(--docs-exampleWall)}',
+  // The question stands beside its answer, on the column of the setting names.
+  '@media (width >= 960px){#answers [data-testid=answer]{display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);column-gap:20px}}',
+  '#answers [data-testid=answer-words]{text-wrap:pretty}',
   '#api-reference [data-testid=setting],#api-reference [data-testid=setting-names]{display:grid;grid-template-columns:minmax(0,26fr) minmax(0,55fr) minmax(0,19fr);column-gap:20px}',
   '@media (hover:hover){#api-reference [data-testid=setting]:hover{background:var(--docs-stage)}}',
   '@media (width < 640px){#api-reference [data-testid=setting]{grid-template-columns:minmax(0,1fr);row-gap:4px}#api-reference [data-testid=setting-names]{display:none}}',

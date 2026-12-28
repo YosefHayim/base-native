@@ -1,6 +1,6 @@
 {
   "title": "Streak map",
-  "description": "Months of days at a glance, stronger where more was done. Press a day, or slide over the map to read one after the other.",
+  "description": "A contribution graph for habits: months of days, stronger where more was done. Press a day, or slide over the map to read one after the other.",
   "sizesTitle": "Sizes",
   "sizesNote": "As many weeks as fit the width, the newest always in sight.",
   "smallName": "Small",
@@ -19,6 +19,16 @@
   "installCommand": "npx touchmade add streak-map",
   "manualImport": "import { StreakMap } from 'touchmade/streak-map'",
   "codeSample": "import { StreakMap } from 'touchmade/streak-map'\n\nconst workouts = { '2027-03-10': 1, '2027-03-11': 0, '2027-03-12': 3 }\n\nexport function StreakMapSample() {\n  return <StreakMap days={workouts} />\n}",
+  "answers": {
+    "goodFor": "You have one number for each day, like workouts or words learned, and people want to see how regular they were over some months. How much it was on a certain day they read by pressing it.",
+    "betterElsewhere": "It hardly shows if somebody got better, a `Chart` does that. In the first week the map is nearly empty, so for a new user seven circles in a row look friendlier. You will also find `react-native-calendar-heatmap`, which draws a similar map with SVG, but its last release is from 2020.",
+    "realData": "`days` takes one amount for each day, with the day written like `2027-03-12`. A 0 means that nothing was done, a missing day means you don't know, and the two look different. Count the days on the phone of the person, because a run at 23:30 in New York is already the next day in UTC. Pass today as `to`, otherwise the map ends at the last day that has a number.",
+    "realDataCode": "interface Workout {\n  finishedAt: string\n}\n\nfunction writeDay(moment: Date) {\n  const month = String(moment.getMonth() + 1).padStart(2, '0')\n  const date = String(moment.getDate()).padStart(2, '0')\n\n  return `${moment.getFullYear()}-${month}-${date}`\n}\n\nexport function countPerDay(workouts: readonly Workout[]) {\n  const days: Record<string, number> = {}\n\n  for (const workout of workouts) {\n    const finishedAt = new Date(workout.finishedAt)\n    const day = writeDay(finishedAt)\n    const earlierCount = days[day] ?? 0\n\n    days[day] = earlierCount + 1\n  }\n\n  return days\n}",
+    "links": {
+      "Chart": "/components/chart",
+      "react-native-calendar-heatmap": "https://www.npmjs.com/package/react-native-calendar-heatmap"
+    }
+  },
   "api": [
     {
       "name": "days",

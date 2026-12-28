@@ -1,6 +1,6 @@
 {
   "title": "Price range",
-  "description": "Two handles under a picture of all the prices, so nobody picks an empty range. Drag an end, drag the middle, or type the price.",
+  "description": "A price range slider under a picture of all the prices, so nobody picks an empty range. Drag an end, drag the middle, or type the price.",
   "currency": "€",
   "lowestLabel": "From",
   "highestLabel": "To",
@@ -44,6 +44,16 @@
   "installCommand": "npx touchmade add price-range",
   "manualImport": "import { PriceRange } from 'touchmade/price-range'",
   "codeSample": "import { useState } from 'react'\nimport { PriceRange, type PriceRangeValue } from 'touchmade/price-range'\n\nconst staysPerPrice = [2, 6, 14, 23, 19, 12, 8, 5, 3, 1]\n\nfunction writePrice(price: number) {\n  return `€${price}`\n}\n\nexport function StayPrices() {\n  const [prices, setPrices] = useState<PriceRangeValue>([80, 200])\n\n  return (\n    <PriceRange\n      countLabel=\"stays\"\n      counts={staysPerPrice}\n      formatValue={writePrice}\n      label=\"Price per night\"\n      max={240}\n      min={40}\n      onValueChange={setPrices}\n      openEnded\n      step={10}\n      value={prices}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "There are hundreds of offers and people don't know yet what's normal, for a hotel night or a used bike for example. They see where most of the offers are and pull the handles around them.",
+    "betterElsewhere": "Without the number of offers for each price there's nothing to draw above the line, so use a `Slider` with two values. In a shop with twenty products sorting by price is enough. And if people mostly have a limit, ask for the highest price in one `Money field`.",
+    "realData": "Let your server count the offers, one number for each bar from cheap to expensive. Count them for the same search but without the price filter, otherwise the bars outside of the handles disappear. With `openEnded` the last handle means that price and more, so when it stands at the end, leave the upper limit out of the search. The handles report every step, so wait a moment before you search again.",
+    "realDataCode": "import type { PriceRangeValue } from 'touchmade/price-range'\n\nconst LAST_PRICE = 240\n\nexport function describeSearch([lowest, highest]: PriceRangeValue) {\n  if (highest == LAST_PRICE) {\n    return { minPrice: lowest }\n  }\n\n  return { minPrice: lowest, maxPrice: highest }\n}",
+    "links": {
+      "Slider": "/components/slider",
+      "Money field": "/components/money-field"
+    }
+  },
   "api": [
     {
       "name": "label",

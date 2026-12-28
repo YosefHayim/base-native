@@ -1,6 +1,6 @@
 {
   "title": "Dial",
-  "description": "A knob you turn to set a time, a temperature or an amount.",
+  "description": "A circular slider you turn like a knob, to set a time, a temperature or an amount.",
   "showcaseTitle": "Living room",
   "showcaseNow": "18.0° now",
   "showcaseLabel": "Heat to",
@@ -34,6 +34,17 @@
   "installCommand": "npx touchmade add dial",
   "manualImport": "import { Dial } from 'touchmade/dial'",
   "codeSample": "import { useState } from 'react'\nimport { Dial } from 'touchmade/dial'\n\nexport function HeaterDial() {\n  const [degrees, setDegrees] = useState(21.5)\n\n  return (\n    <Dial\n      label=\"Heat to\"\n      max={30}\n      min={5}\n      onValueChange={setDegrees}\n      step={0.5}\n      unit=\"°\"\n      value={degrees}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "One number on the screen matters more than the rest, like the heat in the living room or the minutes of a kitchen timer, and people turn until it feels right.",
+    "betterElsewhere": "In a form with several amounts a `Slider` takes less room, and people can compare the lines below each other. An exact 1,250 is quicker to type into a `Number field`. If it should look like the slider of the phone, use the one of `Expo UI`.",
+    "realData": "`onValueChange` runs at every step while the finger is still turning. Show the number at once, but wait a moment before you send it to the heater, otherwise it gets a command for every degree on the way. If somebody changes the heat at the wall, pass the new number as `value` and the knob turns there.",
+    "realDataCode": "import { useRef, useState } from 'react'\nimport { Dial } from 'touchmade/dial'\n\nconst PAUSE_MILLISECONDS = 400\n\ninterface HeatingProps {\n  sendTemperature: (temperature: number) => void\n}\n\nexport function Heating({ sendTemperature }: HeatingProps) {\n  const [temperature, setTemperature] = useState(21)\n  const nextSending = useRef<ReturnType<typeof setTimeout>>(undefined)\n\n  function changeTemperature(newTemperature: number) {\n    setTemperature(newTemperature)\n    clearTimeout(nextSending.current)\n\n    nextSending.current = setTimeout(function sendAfterPause() {\n      sendTemperature(newTemperature)\n    }, PAUSE_MILLISECONDS)\n  }\n\n  return (\n    <Dial\n      label=\"Living room\"\n      max={28}\n      min={15}\n      onValueChange={changeTemperature}\n      unit=\"°\"\n      value={temperature}\n    />\n  )\n}",
+    "links": {
+      "Slider": "/components/slider",
+      "Number field": "/components/number-field",
+      "Expo UI": "https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/slider/"
+    }
+  },
   "api": [
     {
       "name": "label",

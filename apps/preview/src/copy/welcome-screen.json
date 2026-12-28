@@ -1,6 +1,6 @@
 {
   "title": "Welcome screen",
-  "description": "The first thing people see. One to four pages to swipe: the picture stays under the finger and the words follow. Nobody has to read them all, both buttons are always there.",
+  "description": "The start of your onboarding, the first thing people see. One to four pages to swipe: the picture stays under the finger and the words follow. Nobody has to read them all, both buttons are always there.",
   "hint": "Swipe, pull with the mouse or use the arrow keys. Get started opens the questions, the other button opens sign in.",
   "states": {
     "pages": "Three pages",
@@ -15,6 +15,17 @@
   "installCommand": "npx touchmade add welcome-screen",
   "manualImport": "import { WelcomeScreen } from 'touchmade/welcome-screen'",
   "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { type WelcomePage, WelcomeScreen } from 'touchmade/welcome-screen'\n\nconst pages: WelcomePage[] = [\n  {\n    title: 'One board for the whole studio',\n    line: 'Orders, people and dates, set up the way you work',\n    picture: <BoardPicture />,\n  },\n  {\n    title: 'Works without a signal',\n    line: 'It sends itself when you come back up',\n    picture: <OfflinePicture />,\n  },\n]\n\nexport function WelcomePageRoute() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WelcomeScreen\n      insets={insets}\n      pages={pages}\n      onSignIn={openSignIn}\n      onStart={openQuestions}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "The first start of an app that needs a sentence or two before it makes sense. Somebody with a new phone who already has an account finds sign in on the first page and doesn't have to swipe to the end.",
+    "betterElsewhere": "If people understand your app without it, open the app directly and save them a screen. When you want to know something from them, like a goal or a level, use `First questions`. To explain a button that's already on the screen, a `Feature tour` points at the real one. And if every page should have its own background color, that's built into `react-native-onboarding-swiper`.",
+    "realData": "You only have to remember one thing, that this person has seen it. Save it on the phone when they press one of the two buttons. Read it while the splash screen is still there, `expo-splash-screen` can keep it up until you know. Otherwise the welcome page flashes for a moment in front of people who have used the app for months.",
+    "links": {
+      "First questions": "/components/questions-screen",
+      "Feature tour": "/components/feature-tour",
+      "react-native-onboarding-swiper": "https://www.npmjs.com/package/react-native-onboarding-swiper",
+      "expo-splash-screen": "https://docs.expo.dev/versions/latest/sdk/splash-screen/"
+    }
+  },
   "api": [
     {
       "name": "pages",
