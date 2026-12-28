@@ -22,6 +22,7 @@ export const progressStepsPlayground = createPlayground({
       steps={steps}
     />
   ),
+  leavesOut: ['value'],
   kinds: { defaultValue: { type: 'choice', choices: stepIds } },
   isWide: true,
 })
