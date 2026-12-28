@@ -194,9 +194,15 @@ interface ListGroupProps {
 
 function ListGroup({ group, isOpen }: ListGroupProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const [hasBeenOpen, setHasBeenOpen] = useState(isOpen)
 
   // On the web the links are always there, so a search engine finds them all.
   const hasLinks = isOpen || Platform.OS == 'web'
+
+  // The signs stay while the group folds, and for the next time.
+  if (isOpen && hasBeenOpen == false) {
+    setHasBeenOpen(true)
+  }
 
   function toggle() {
     if (isOpen) {
@@ -234,7 +240,13 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
           <View style={looks.links} testID="group-links">
             {hasLinks &&
               group.links.map(function showLink(link) {
-                return <DocsNavLink key={link.href} link={link} />
+                return (
+                  <DocsNavLink
+                    key={link.href}
+                    hasSign={hasBeenOpen}
+                    link={link}
+                  />
+                )
               })}
           </View>
         </View>
@@ -376,8 +388,8 @@ const looks = StyleSheet.create({
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-    paddingStart: 16,
+    gap: 10,
+    paddingStart: 22,
     paddingEnd: 10,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
@@ -415,8 +427,9 @@ const looks = StyleSheet.create({
   },
   groups: {
     gap: 4,
-    padding: 10,
+    paddingTop: 10,
     paddingBottom: 36,
+    paddingStart: 10,
   },
   empty: {
     paddingHorizontal: 12,
@@ -429,8 +442,8 @@ const looks = StyleSheet.create({
     height: 36,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingStart: 8,
+    gap: 11,
+    paddingStart: 13,
     paddingEnd: 10,
     borderRadius: 10,
   },
@@ -452,16 +465,12 @@ const looks = StyleSheet.create({
     minHeight: 0,
     overflow: 'hidden',
   },
-  // The line at the start is as long as the entries, and no plate touches
-  // another one.
+  // The signs stand below the arrow of the group, and the names below its name.
+  // No plate touches another one.
   links: {
     gap: 3,
     marginTop: 6,
     marginBottom: 12,
-    marginStart: 15,
-    paddingStart: 8,
-    borderStartWidth: 1,
-    borderStartColor: docsColors.hairline,
   },
   drawerEnd: {
     display: 'none',

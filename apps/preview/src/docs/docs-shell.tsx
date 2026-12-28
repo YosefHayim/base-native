@@ -10,6 +10,8 @@ import { DocsFooter } from './docs-footer'
 import { componentLinks } from './docs-groups'
 import { DocsPageBody } from './docs-page-body'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { ListPreview } from './list-preview/list-preview'
+import { PreviewRoom, useIsInPreviewRoom } from './list-preview/preview-room'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PageWait } from './page-wait'
 import { SCROLLER_ID } from './section-glide'
@@ -27,8 +29,15 @@ interface DocsShellProps {
 }
 
 export function DocsShell({ children }: DocsShellProps) {
+  const isInDevice = useIsInDevice()
+  const isInPreviewRoom = useIsInPreviewRoom()
+
+  if (isInPreviewRoom) {
+    return <PreviewRoom>{children}</PreviewRoom>
+  }
+
   // On the phone or the tablet of the stage there is only the component.
-  if (useIsInDevice()) {
+  if (isInDevice) {
     return children
   }
 
@@ -106,6 +115,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
           <View style={[looks.overPage, isFrontPage && looks.belowFloatingBar]}>
             <ComponentList isDrawer={isFrontPage} isDrawerOpen={isMenuOpen} />
+            <ListPreview />
           </View>
 
           <View style={looks.wait}>

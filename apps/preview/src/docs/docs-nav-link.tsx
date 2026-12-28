@@ -1,15 +1,20 @@
 import { usePathname } from 'expo-router'
 import { useEffect } from 'react'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import { docsColors } from './docs-colors'
 import type { DocsLink } from './docs-groups'
 import { HoverLink } from './hover-link'
+import { Sign } from './signs/sign'
 
 interface DocsNavLinkProps {
   link: DocsLink
+  // A folded group doesn't draw its signs, so 322 of them cost nothing.
+  hasSign: boolean
 }
+
+export const SIGN_SIZE = 20
 
 const GROUP_OPENS_IN = 300
 
@@ -44,7 +49,7 @@ export function scrollListToCurrentPage() {
   }
 }
 
-export function DocsNavLink({ link }: DocsNavLinkProps) {
+export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
   const pathname = usePathname()
   const isCurrent = pathname == link.href
 
@@ -71,6 +76,9 @@ export function DocsNavLink({ link }: DocsNavLinkProps) {
       isCurrent={isCurrent}
       style={[looks.link, isCurrent && looks.current]}
     >
+      <View style={looks.sign}>
+        {hasSign && <Sign href={link.href} size={SIGN_SIZE} />}
+      </View>
       <Text
         numberOfLines={1}
         style={[looks.label, isCurrent && looks.currentLabel]}
@@ -83,7 +91,10 @@ export function DocsNavLink({ link }: DocsNavLinkProps) {
 
 const looks = StyleSheet.create({
   link: {
-    paddingVertical: 6,
+    height: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     paddingHorizontal: 10,
     borderRadius: 9,
   },
@@ -93,7 +104,12 @@ const looks = StyleSheet.create({
   current: {
     backgroundColor: docsColors.accentSoft,
   },
+  sign: {
+    width: SIGN_SIZE,
+    height: SIGN_SIZE,
+  },
   label: {
+    flex: 1,
     color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 20,

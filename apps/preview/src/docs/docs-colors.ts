@@ -2,6 +2,8 @@ import { Platform } from 'react-native'
 
 import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
+import { scrollRules } from './scroll-rules'
+import { signRules } from './signs/sign-rules'
 
 const lightDocsColors = {
   accent: '#0a7a4a',
@@ -196,6 +198,8 @@ export function createDocsStyleSheet(): string {
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
+    ...signRules,
+    ...scrollRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',

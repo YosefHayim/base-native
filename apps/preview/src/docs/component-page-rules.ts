@@ -37,7 +37,9 @@ const tipRules = [
 
 const listRules = [
   `#docs-list{transition:opacity .24s,transform .3s ${MOVE},visibility .3s}`,
-  '#docs-list-groups{scrollbar-width:none;mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}',
+  // 12 pixels at the end belong to the scrollbar, in a drawer of any width too.
+  '#docs-list{container-type:inline-size}',
+  '#docs-list-groups>*{width:calc(100cqi - 12px)}',
   `#docs-list [role=group]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ${MOVE},visibility .28s}`,
   '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:visible}',
   `#docs-list [data-testid=group-arrow]{transition:transform .24s ${MOVE}}`,
@@ -100,7 +102,6 @@ const stageRules = [
 const settingsRules = [
   `#stage-settings{backdrop-filter:blur(24px);animation:settingsEnter .36s ${MOVE}}`,
   '@keyframes settingsEnter{from{opacity:0;transform:translateX(40px)}}',
-  '#stage-settings-list{scrollbar-width:thin}',
   '#stage-settings-with-more{mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}',
   `#stage-glide,#stage-dock{transition:transform .36s ${MOVE}}`,
   '@media (width >= 960px){#stage-glide{transform:translateX(var(--stage-shift,0px)) scale(var(--stage-scale,1))}#stage-dock{transform:translateX(var(--stage-shift,0px))}}',
@@ -122,7 +123,7 @@ const barRules = [
   '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
   '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
   '#installation,#usage,#examples,#api-reference,#similar{scroll-margin-top:52px}',
-  '#docs-scroller{scrollbar-gutter:stable;overscroll-behavior:none}',
+  '#docs-scroller{overscroll-behavior:none}',
 ]
 
 // The tiles of the examples, for every window. See sample-cell-width.ts.
