@@ -21,8 +21,14 @@ const CONTROLS_THAT_ONLY_JUMP = [
   'data-table-scroller.web.tsx',
 ]
 
-// This one moves whatever a control gives it, so the control has to ask.
-const ENDLESS_MOVE_FILES = ['endless-move.tsx', 'endless-move.web.tsx']
+// These move whatever a control gives them, so the control has to ask. The theme
+// button never starts a scene for a person who wants less motion.
+const FILES_MOVED_BY_A_CONTROL = [
+  'endless-move.tsx',
+  'endless-move.web.tsx',
+  'theme-scene-pages.tsx',
+  'theme-scene-stage.web.tsx',
+]
 
 function isMoving(source) {
   if (source.includes('<EndlessMove')) {
@@ -53,7 +59,7 @@ const movingControls = readdirSync(folder).filter(
 
     if (
       CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName) ||
-      ENDLESS_MOVE_FILES.includes(fileName)
+      FILES_MOVED_BY_A_CONTROL.includes(fileName)
     ) {
       return false
     }

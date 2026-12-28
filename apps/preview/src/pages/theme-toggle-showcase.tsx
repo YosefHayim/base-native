@@ -9,8 +9,9 @@ import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
 import { PageThemeToggle } from '@/docs/page-theme-toggle'
 import { effectClock } from '@/theme-effects/clock'
-import { EffectBox } from '@/theme-effects/effect-box'
-import { readStartTime } from '@/theme-effects/wall'
+import { EffectBox, SceneBox } from '@/theme-effects/effect-box'
+import { SCENE_NAMES, useAllScenes } from '@/theme-effects/use-all-scenes'
+import { readSceneStartTime, readStartTime } from '@/theme-effects/wall'
 
 interface PauseButtonProps {
   isPaused: boolean
@@ -20,6 +21,7 @@ interface PauseButtonProps {
 export function ThemeToggleShowcase() {
   const isMotionReduced = useReducedMotion()
   const [isPaused, setIsPaused] = useState(false)
+  const findScene = useAllScenes()
 
   useEffect(
     function pauseOrResume() {
@@ -52,12 +54,23 @@ export function ThemeToggleShowcase() {
         role="group"
         style={looks.wall}
       >
+        {SCENE_NAMES.map(function showScene(name, place) {
+          return (
+            <SceneBox
+              key={name}
+              name={name}
+              scene={findScene(name)}
+              startTime={readSceneStartTime(place)}
+            />
+          )
+        })}
+
         {THEME_SPREADS.map(function showBox(spread, place) {
           return (
             <EffectBox
               key={spread}
               spread={spread}
-              startTime={readStartTime(place)}
+              startTime={readStartTime(SCENE_NAMES.length + place)}
             />
           )
         })}

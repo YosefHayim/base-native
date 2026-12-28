@@ -1452,8 +1452,8 @@
       "needsSvg": false
     },
     "npx touchmade add theme-toggle": {
-      "files": 26,
-      "kilobytes": 108,
+      "files": 27,
+      "kilobytes": 112,
       "needsSvg": true
     },
     "npx touchmade add thinking-trail": {
