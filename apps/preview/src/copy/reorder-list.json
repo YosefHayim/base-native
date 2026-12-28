@@ -1,6 +1,6 @@
 {
   "title": "Reorder list",
-  "description": "Hold a row and carry it to its new place. The others make room as it passes.",
+  "description": "A drag and drop list. Hold a row and carry it to its new place. The others make room as it passes.",
   "showcaseTitle": "Saturday bread round",
   "showcaseListLabel": "Stops of the bread round",
   "showcaseStart": "06:30",
@@ -114,6 +114,17 @@
   "installCommand": "npx touchmade add reorder-list",
   "manualImport": "import { ReorderList } from 'touchmade/reorder-list'",
   "codeSample": "import { useState } from 'react'\nimport { ReorderList } from 'touchmade/reorder-list'\n\nconst FIRST_STOPS = [\n  { id: 'load', label: 'Load the van', disabled: true },\n  { id: 'aurora', label: 'Café Aurora', description: 'Due by 07:30' },\n  { id: 'harbour', label: 'Harbour Hotel', description: 'Due by 08:30' },\n]\n\nexport function BreadRound() {\n  const [stops, setStops] = useState(FIRST_STOPS)\n\n  return (\n    <ReorderList items={stops} label=\"Stops\" onItemsChange={setStops} />\n  )\n}",
+  "answers": {
+    "goodFor": "People decide what comes first, for the stops of a delivery round or the songs of a playlist. With a keyboard or a screen reader the rows move up and down without any dragging.",
+    "betterElsewhere": "Every row is drawn, also the ones out of sight. With hundreds of rows use `react-native-draggable-flatlist`, which only draws what's near the screen and needs Reanimated and Gesture Handler. Cards that move from one column to another belong on the `Kanban board`, photos in the `Sortable grid`.",
+    "realData": "`onItemsChange` runs once, when the row is put down, and gives you the whole new order. Send only the ids. If the server says no, put the old order back, otherwise people believe it was saved. When the list stands in a scrolling page on an iPhone, turn the scrolling off while a row is held, `onLiftedChange` tells you when.",
+    "realDataCode": "import { useState } from 'react'\nimport { ReorderList } from 'touchmade/reorder-list'\n\ninterface Song {\n  id: string\n  label: string\n}\n\ninterface PlaylistProps {\n  savedSongs: Song[]\n  saveOrder: (songIds: string[]) => Promise<boolean>\n}\n\nexport function Playlist({ savedSongs, saveOrder }: PlaylistProps) {\n  const [songs, setSongs] = useState(savedSongs)\n\n  async function keepOrder(movedSongs: Song[]) {\n    setSongs(movedSongs)\n\n    const songIds = movedSongs.map(function readId(song) {\n      return song.id\n    })\n    const isSaved = await saveOrder(songIds)\n\n    if (isSaved == false) {\n      setSongs(songs)\n    }\n  }\n\n  return <ReorderList items={songs} label=\"Songs\" onItemsChange={keepOrder} />\n}",
+    "links": {
+      "react-native-draggable-flatlist": "https://www.npmjs.com/package/react-native-draggable-flatlist",
+      "Kanban board": "/components/kanban-board",
+      "Sortable grid": "/components/sortable-grid"
+    }
+  },
   "api": [
     {
       "name": "items",

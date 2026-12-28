@@ -1,4 +1,5 @@
 import type { DocsGroup, DocsLink } from './docs-groups'
+import { isNamed } from './search-words'
 
 export interface FoundComponent {
   link: DocsLink
@@ -30,9 +31,12 @@ export function findComponents(
       return false
     }
 
-    const nameAndGroup = `${component.link.label} ${component.groupTitle}`
+    const groupTitle = component.groupTitle.toLowerCase()
 
-    return nameAndGroup.toLowerCase().includes(searchedWords)
+    return (
+      isNamed(component.link, searchedWords) ||
+      groupTitle.includes(searchedWords)
+    )
   })
 
   return [...nameStartsWithWords, ...mentionsWords]

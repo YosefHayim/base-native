@@ -6,6 +6,7 @@ import { PhoneFieldShowcase } from '@/pages/phone-field-showcase'
 export function PhoneFieldPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/phone-field"
       reference={{

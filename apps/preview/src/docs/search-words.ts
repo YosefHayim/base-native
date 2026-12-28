@@ -5,24 +5,97 @@ const LONGEST_DESCRIPTION = 160
 
 const CLOSING_SENTENCE = 'Copy it into your React Native or Expo app.'
 
-// People look for these components under another name than ours.
-const searchedNames: Readonly<Record<string, string>> = {
-  '/components/command': 'Command palette',
-  '/components/direction': 'Right-to-left layout',
-  '/components/dot': 'Status dot',
-  '/components/empty': 'Empty state',
-  '/components/entrance': 'Entrance animations',
-  '/components/flag': 'Country flags',
-  '/components/icon': 'Icons',
-  '/components/input-otp': 'OTP input',
-  '/components/kbd': 'Keyboard key',
-  '/components/sheet': 'Sheet and bottom sheet',
-} satisfies Partial<Record<CatalogueHref, string>>
+interface NamedPage {
+  // Without the address of the site, such as "/components/button".
+  href: string
+  label: string
+}
+
+interface SearchedNames {
+  // The name in the title of a search result. A title cuts off what is longer
+  // than 27 letters.
+  inTitle: string
+  // What people type as well.
+  others?: readonly string[]
+}
+
+// People look for these components under another name than ours. The titles, the
+// search of the site and the filter of the list all read it here.
+const searchedNames: Readonly<Record<string, SearchedNames>> = {
+  '/components/body-map': {
+    inTitle: 'Body map, body highlighter',
+    others: ['Muscle map'],
+  },
+  '/components/command': { inTitle: 'Command palette' },
+  '/components/confirm-slider': {
+    inTitle: 'Slide to confirm button',
+    others: ['Swipe button'],
+  },
+  '/components/dial': { inTitle: 'Dial, circular slider' },
+  '/components/direction': { inTitle: 'Right-to-left layout' },
+  '/components/dot': { inTitle: 'Status dot' },
+  '/components/empty': { inTitle: 'Empty state' },
+  '/components/entrance': { inTitle: 'Entrance animations' },
+  '/components/feature-tour': { inTitle: 'Feature tour, app tour' },
+  '/components/flag': { inTitle: 'Country flags' },
+  '/components/icon': { inTitle: 'Icons' },
+  '/components/image-comparison': {
+    inTitle: 'Before and after slider',
+    others: ['Before after slider'],
+  },
+  '/components/input-otp': { inTitle: 'OTP input' },
+  '/components/kbd': { inTitle: 'Keyboard key' },
+  '/components/number-ticker': {
+    inTitle: 'Animated number counter',
+    others: ['Animated counter'],
+  },
+  '/components/phone-field': { inTitle: 'Phone number input' },
+  '/components/price-range': { inTitle: 'Price range slider' },
+  '/components/reorder-list': {
+    inTitle: 'Drag and drop reorder list',
+    others: ['Drag and drop list'],
+  },
+  '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
+  '/components/sign-in-screen': {
+    inTitle: 'Sign-in and login screen',
+    others: ['Login screen template'],
+  },
+  '/components/sort-deck': {
+    inTitle: 'Tinder-style swipe cards',
+    others: ['Tinder swipe cards'],
+  },
+  '/components/sortable-grid': {
+    inTitle: 'Draggable, sortable grid',
+    others: ['Drag and drop grid', 'Draggable grid'],
+  },
+  '/components/streak-map': {
+    inTitle: 'Streak contribution graph',
+    others: ['Calendar heatmap'],
+  },
+  '/components/tape-measure': { inTitle: 'Tape measure, ruler picker' },
+  '/components/welcome-screen': { inTitle: 'Welcome, onboarding screen' },
+} satisfies Partial<Record<CatalogueHref, SearchedNames>>
 
 export function writeSearchTitle(controlName: string, path: string) {
-  const searchedName = searchedNames[path] ?? controlName
+  const searchedName = searchedNames[path]?.inTitle ?? controlName
 
   return `${searchedName} for React Native and Expo`
+}
+
+// A page is found under our name and under every name that people type.
+export function isNamed(page: NamedPage, searchedText: string) {
+  const names = [page.label]
+  const searchedNamesOfPage = searchedNames[page.href]
+
+  if (searchedNamesOfPage != null) {
+    const { inTitle, others = [] } = searchedNamesOfPage
+
+    names.push(inTitle, ...others)
+  }
+
+  return names.some(function holdsText(name) {
+    return name.toLowerCase().includes(searchedText)
+  })
 }
 
 function putBackFullStop(sentence: string) {

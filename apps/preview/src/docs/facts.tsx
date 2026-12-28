@@ -110,7 +110,7 @@ const looks = StyleSheet.create({
 })
 
 // The switch above the phones says the platforms too, so they go first.
-const narrowestWindowWithAllFactsInBar = 1400
+const narrowestWindowWithAllFactsInBar = 1560
 const narrowestWindowWithFactsInBar = 1240
 
 const barLooks: WindowLook[] = [

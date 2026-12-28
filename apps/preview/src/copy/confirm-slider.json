@@ -1,6 +1,6 @@
 {
   "title": "Confirm slider",
-  "description": "A button for things that must not happen by accident. A person slides it to the end, or presses it and holds on.",
+  "description": "A slide to confirm button, for things that must not happen by accident. A person slides it to the end, or presses it and holds on.",
   "showcase": {
     "place": "Osteria Fiume",
     "table": "Table 12, Friday 14 May 2027",
@@ -74,6 +74,15 @@
   "installCommand": "npx touchmade add confirm-slider",
   "manualImport": "import { ConfirmSlider } from 'touchmade/confirm-slider'",
   "codeSample": "import { useState } from 'react'\nimport { ConfirmSlider } from 'touchmade/confirm-slider'\n\nexport function ConfirmSliderSample() {\n  const [isPaid, setIsPaid] = useState(false)\n\n  function pay() {\n    setIsPaid(true)\n  }\n\n  return (\n    <ConfirmSlider\n      confirmed={isPaid}\n      confirmedLabel=\"Paid\"\n      label=\"Slide to pay €64.00\"\n      onConfirm={pay}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "Sending money or ending a shift. That's hard to take back, and people often do it with one hand while they walk. With a screen reader nobody has to slide, pressing twice does the same.",
+    "betterElsewhere": "For deleting a photo it's too much. Let people press a normal button and undo it, or ask with an `Alert dialog` if they should read something first. If the same swipe is done all day long, like checking in one guest after the other, `rn-swipe-button` can go back to its start by itself after each swipe.",
+    "realData": "Set `busy` while your server works, then nobody can send the same money twice from this screen. Set `confirmed` once the answer is there. If it failed, leave `confirmed` on false and turn `busy` off, then the handle goes back and people can try again. Send an id of your own with each payment too. When the connection broke after the money left, your server then knows that the second try is the same payment.",
+    "links": {
+      "Alert dialog": "/components/alert-dialog",
+      "rn-swipe-button": "https://www.npmjs.com/package/rn-swipe-button"
+    }
+  },
   "api": [
     {
       "name": "label",

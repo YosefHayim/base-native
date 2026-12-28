@@ -6,6 +6,7 @@ import { ImageComparisonShowcase } from '@/pages/image-comparison-showcase'
 export function ImageComparisonPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/image-comparison"
       reference={{

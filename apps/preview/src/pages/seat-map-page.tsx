@@ -6,6 +6,7 @@ import { SeatMapShowcase } from '@/pages/seat-map-showcase'
 export function SeatMapPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/seat-map"
       reference={{
