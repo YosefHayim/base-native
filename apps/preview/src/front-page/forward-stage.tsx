@@ -11,6 +11,11 @@ import { CopyCommand } from '@/home/copy-command'
 
 import { FORWARD_MILLISECONDS } from './carry-part'
 import { dressWindows, hasOpenWindow } from './dress-windows'
+import {
+  isInQuestion,
+  listPagesBehind,
+  listQuestionHolders,
+} from './question-in-front'
 import type { RowPart } from './row-part'
 import words from './words.json'
 
@@ -70,6 +75,10 @@ export function ForwardStage({
       stageRef.current?.focus({ preventScroll: true })
 
       function handleKey(event: KeyboardEvent) {
+        if (isInQuestion(event.target)) {
+          return
+        }
+
         // It closes a menu of the part first.
         if (event.key == 'Escape' && hasOpenWindow()) {
           return
@@ -118,6 +127,14 @@ export function ForwardStage({
 
       const stopDressing = dressWindows(themeMode)
 
+      // The question can only lie over the stage when nothing around it is a
+      // layer of its own. The marks stay, so it never blinks.
+      if (root != null) {
+        for (const holder of listQuestionHolders(root)) {
+          holder.setAttribute('data-holds-question', '')
+        }
+      }
+
       // The light button draws its scene over everything. See the rules.
       document.documentElement.dataset['forward'] = ''
 
@@ -126,24 +143,19 @@ export function ForwardStage({
         delete document.documentElement.dataset['forward']
       }
     },
-    [isOpen, themeMode],
+    [isOpen, root, themeMode],
   )
 
   // The stage stands beside the website in the page, so the header and the page
-  // behind it can't be used while a part is in the middle.
+  // behind it can't be used while a part is in the middle. The question about
+  // counting visits can, so nobody is told that only the stage is there.
   useEffect(
     function lockWebsite() {
       if (root == null || isOpen == false) {
         return
       }
 
-      const pagesBehind = [...root.children].filter(
-        function standsBehind(child) {
-          return (
-            child != stageRef.current && child.hasAttribute('inert') == false
-          )
-        },
-      )
+      const pagesBehind = listPagesBehind(root, stageRef.current)
 
       // The browser goes over the whole page for it, so the part arrives first.
       const waitingForPart = setTimeout(function lock() {
@@ -172,7 +184,6 @@ export function ForwardStage({
     <div
       ref={stageRef}
       aria-label={part?.name}
-      aria-modal={isOpen}
       data-ground=""
       data-open={isOpen}
       data-rows-design=""

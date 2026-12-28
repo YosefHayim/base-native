@@ -117,16 +117,20 @@ const forward = [
   '#forward{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .46s}',
   '#forward[data-open=true]{visibility:visible;transition:none}',
   ':root[data-forward] #theme-scene{z-index:59!important}',
+  // The question about counting visits stands in front, and the stage above it.
+  ':root [data-holds-question]{z-index:auto}',
+  '.consent{transition:z-index 0s .46s}',
+  ':root[data-forward] .consent{z-index:61;transition:none}',
   // The sheet as a whole takes the focus first, and nobody can press it.
   'body>[data-rows-design] [tabindex="-1"]:not([role]):focus-visible{outline:none}',
   '#forward-veil{position:absolute;inset:0;background:var(--far);opacity:0;transition:opacity .4s}',
   '#forward[data-open=true] #forward-veil{opacity:.975}',
-  '#forward-middle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:96px;pointer-events:none}',
+  '#forward-middle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:calc(96px + var(--question-room,0px));pointer-events:none}',
   '#forward-middle>*{pointer-events:auto}',
   '#forward-way-back{position:absolute;inset:0;pointer-events:none;overflow:clip}',
-  '#forward-words{position:absolute;inset:auto 0 26px;opacity:0;transition:opacity .25s;pointer-events:none}',
+  '#forward-words{position:absolute;inset:auto 0 calc(26px + var(--question-room,0px));opacity:0;transition:opacity .25s;pointer-events:none}',
   '#forward[data-open=true] #forward-words{opacity:1;transition-delay:.12s;pointer-events:auto}',
-  '.forward-button{position:absolute;top:calc(50% - 74px);z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--docs-hairline);border-radius:50%;background:var(--docs-surface);color:var(--tm-foreground);cursor:pointer;opacity:0;transition:opacity .25s,scale .2s}',
+  '.forward-button{position:absolute;top:calc(50% - 74px - var(--question-room,0px)/2);z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--docs-hairline);border-radius:50%;background:var(--docs-surface);color:var(--tm-foreground);cursor:pointer;opacity:0;transition:opacity .25s,scale .2s}',
   '#forward[data-open=true] .forward-button{opacity:1}',
   '.forward-button:hover{scale:1.06}',
   '.forward-button:active{scale:.95}',
@@ -134,7 +138,7 @@ const forward = [
   '#forward-next{inset-inline-end:28px}',
   '#forward-close{top:24px;inset-inline-end:28px}',
   '[dir=rtl] #forward-previous svg,[dir=rtl] #forward-next svg{scale:-1 1}',
-  '@media (width < 760px){#forward-previous,#forward-next{top:auto;bottom:30px}#forward-previous{inset-inline-start:16px}#forward-next{inset-inline-end:16px}#forward-close{top:14px;inset-inline-end:14px}#forward-middle{padding:70px 0 214px}#forward-words{bottom:96px}#forward-words>div>:first-child{align-items:center}}',
+  '@media (width < 760px){#forward-previous,#forward-next{top:auto;bottom:calc(30px + var(--question-room,0px))}#forward-previous{inset-inline-start:16px}#forward-next{inset-inline-end:16px}#forward-close{top:14px;inset-inline-end:14px}#forward-middle{padding:70px 0 calc(214px + var(--question-room,0px))}#forward-words{bottom:calc(96px + var(--question-room,0px))}#forward-words>div>:first-child{align-items:center}}',
 ]
 
 // The new design runs over the page from the place that was pressed. Light and

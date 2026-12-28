@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
+import { PROJECT_KEY } from '../src/statistics/settings.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
 const laptop = { width: 1440, height: 900 }
@@ -43,6 +44,41 @@ async function bringForward(page, partName) {
     .waitFor({ state: 'attached' })
 
   return page.getByRole('dialog', { name: partName })
+}
+
+// The built page counts nobody on this computer, so it gets a key of its own.
+async function openAskingFrontPage(settings) {
+  const page = await site.browser.newPage(settings)
+
+  await page.route('**/*', async function answer(route) {
+    const request = route.request()
+
+    if (request.url().startsWith(site.address) == false) {
+      await route.fulfill({ json: {} })
+      return
+    }
+
+    if (request.resourceType() != 'document') {
+      await route.continue()
+      return
+    }
+
+    const response = await route.fetch()
+    const builtPage = await response.text()
+
+    await route.fulfill({
+      response,
+      body: builtPage.replace(PROJECT_KEY, 'phc_made_up_for_this_test'),
+    })
+  })
+  await page.goto(site.address)
+  await page.locator('.consent-card').waitFor()
+
+  return page
+}
+
+function readOpenStages(page) {
+  return page.locator('#forward[data-open=true]').count()
 }
 
 async function readRowPlace(page) {
@@ -267,6 +303,123 @@ describe('a part in the middle of the front page', function describeForwardPart(
       .waitFor({ state: 'visible' })
     await page.close()
   }, 30_000)
+
+  test('a press that slides to another part opens nothing', async function cancelsPress() {
+    const page = await openFrontPage(laptop)
+    const upperPart = page.getByRole('button', { name: 'Try Rating' })
+    const lowerPart = page.getByRole('button', { name: 'Try Switch' })
+    const lowerPlace = await lowerPart.boundingBox()
+    const { x, y, width, height } = await upperPart.boundingBox()
+    const middle = x + width / 2
+
+    await page.mouse.move(middle, y + height / 2)
+    await page.mouse.down()
+    await page.mouse.move(middle, lowerPlace.y + lowerPlace.height / 2, {
+      steps: 8,
+    })
+    await page.mouse.up()
+
+    // A part would have arrived by now.
+    await page.waitForTimeout(700)
+    expect(await readOpenStages(page)).toBe(0)
+
+    // The same way inside one part is a press.
+    await page.mouse.move(middle, y + height / 2)
+    await page.mouse.down()
+    await page.mouse.move(middle, y + height / 2 + 15, { steps: 8 })
+    await page.mouse.up()
+    await expect
+      .poll(function readStages() {
+        return readOpenStages(page)
+      })
+      .toBe(1)
+    await page.close()
+  }, 30_000)
+
+  test('Escape puts a part back while a translator has a box in the page', async function ignoresAddOns() {
+    const page = await openFrontPage(laptop)
+
+    await page.evaluate(function addForeignBox() {
+      const box = document.createElement('div')
+
+      box.innerHTML = '<div role="dialog" aria-modal="true">Übersetzen</div>'
+      document.body.append(box)
+    })
+    await bringForward(page, 'Slider')
+
+    await page.evaluate(function addLateBox() {
+      const box = document.createElement('div')
+
+      box.innerHTML = '<p>Übersetzung</p>'
+      document.body.append(box)
+    })
+    await page.keyboard.press('Escape')
+    await expect
+      .poll(function readStages() {
+        return readOpenStages(page)
+      })
+      .toBe(0)
+    await page.close()
+  }, 30_000)
+
+  test.each([
+    { viewport: laptop, colorScheme: 'light' },
+    { viewport: laptop, colorScheme: 'dark' },
+    { viewport: phone, colorScheme: 'light' },
+    { viewport: phone, colorScheme: 'dark' },
+  ])(
+    'the question about counting visits can be answered beside a part at $viewport.width in $colorScheme',
+    async function keepsQuestion({ viewport, colorScheme }) {
+      const page = await openAskingFrontPage({ viewport, colorScheme })
+      const question = page.locator('.consent-card')
+
+      await page
+        .getByRole('button', { name: 'Try Order tracking screen' })
+        .focus()
+      await page.keyboard.press('Enter')
+      await page.locator('#root [inert] #rows-scene').waitFor()
+      await waitForWholePart(page)
+
+      const place = await question.boundingBox()
+
+      for (const covered of [
+        '#forward-middle [data-body]',
+        '#forward-words [role=button]',
+        '#forward-words a',
+        '#forward-previous',
+        '#forward-next',
+      ]) {
+        const { y, height } = await page.locator(covered).last().boundingBox()
+
+        expect(y + height, covered).toBeLessThanOrEqual(place.y)
+      }
+
+      const partBefore = await page
+        .locator('#forward-middle [data-body]')
+        .boundingBox()
+
+      await question.getByRole('button').last().click()
+      await question.waitFor({ state: 'detached' })
+
+      // The part takes the room that the question has left.
+      await expect
+        .poll(async function readPartHeight() {
+          const part = page.locator('#forward-middle [data-body]')
+          const { height } = await part.boundingBox()
+
+          return height
+        })
+        .toBeGreaterThan(partBefore.height)
+      await page.keyboard.press('Escape')
+      await expect
+        .poll(function readStages() {
+          return readOpenStages(page)
+        })
+        .toBe(0)
+      await page.close()
+    },
+    30_000,
+  )
 
   test('the cross can be pressed while the light button behind it still plays', async function keepsTheCrossOnTop() {
     const page = await openFrontPage(laptop)
