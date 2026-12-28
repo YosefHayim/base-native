@@ -18,6 +18,17 @@
   "installCommand": "npx touchmade add paywall-screen",
   "manualImport": "import { PaywallScreen } from 'touchmade/paywall-screen'",
   "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { PaywallScreen } from 'touchmade/paywall-screen'\n\nexport function PlusPage() {\n  const insets = useSafeAreaInsets()\n  const yearly = useStorePlan('plus_yearly')\n\n  async function subscribe(planId: string) {\n    const purchase = await store.buy(planId)\n\n    if (purchase.isPaid) {\n      router.replace('/home')\n    }\n  }\n\n  return (\n    <PaywallScreen\n      benefits={['Every firing saved, with its curve']}\n      insets={insets}\n      plans={[\n        {\n          id: 'plus_yearly',\n          name: 'Yearly',\n          price: yearly.price,\n          period: 'year',\n          trialDays: 7,\n          reminderDaysBefore: 2,\n        },\n      ]}\n      title=\"Get Kiln Plus\"\n      onClose={router.back}\n      onPrivacy={openPrivacy}\n      onRestore={store.restore}\n      onSubscribe={subscribe}\n      onTerms={openTerms}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "A subscription with a few plans and maybe a trial. It writes the full price and the day of the first payment in plain sight. People look for exactly that before they press, and Apple asks in `guideline 3.1.2` that they know what they get for the price.",
+    "betterElsewhere": "This is only the screen, it can't sell anything by itself. The buying goes through `react-native-iap` or `RevenueCat`. If you want to try two paywalls against each other, or change the words without sending a new version to the store, `RevenueCat Paywalls` does that and this one doesn't.",
+    "realData": "Take the price as text from the store, it already has the right currency for the country. While the store hasn't answered, pass an empty list of plans and the button waits. Set `trialDays` only if the store says this person can still get the trial, somebody who had it last year would pay right away. The same goes for `reminderDaysBefore`, set it only if you really send that reminder.",
+    "links": {
+      "guideline 3.1.2": "https://developer.apple.com/app-store/review/guidelines/#subscriptions",
+      "react-native-iap": "https://www.npmjs.com/package/react-native-iap",
+      "RevenueCat": "https://www.npmjs.com/package/react-native-purchases",
+      "RevenueCat Paywalls": "https://www.revenuecat.com/docs/tools/paywalls"
+    }
+  },
   "api": [
     {
       "name": "title",

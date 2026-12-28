@@ -1,6 +1,6 @@
 {
   "title": "Sortable grid",
-  "description": "Hold a photo and drag it to a new place while the others make room. The first one is the cover, larger than the rest, so the order shows what it means.",
+  "description": "A drag and drop grid for photos. Hold one and carry it to a new place while the others make room. The first one is the cover, larger than the rest, so the order shows what it means.",
   "sampleLabel": "Photos of the cabin",
   "showcaseTitle": "Photos of your cabin",
   "showcaseLine": "Guests see the cover first. Drag another photo there to change it.",

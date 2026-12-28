@@ -1,6 +1,7 @@
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 
+import kit from '../../../../packages/ui/package.json'
 import copy from '../copy/getting-started.json'
 import { writeWithComponentCount } from './catalogue'
 import componentFacts from './component-facts.json'
@@ -19,6 +20,12 @@ test('the site says how many components have a page of their own', function coun
   expect(sentence).toBe(`${componentPages.length} components`)
 })
 
+test('npm says the same number as the site', function countsTheSameOnNpm() {
+  const sentence = writeWithComponentCount('{count} components')
+
+  expect(kit.description).toContain(` ${sentence},`)
+})
+
 test('the first steps say how many components need no other package', function countsStandaloneComponents() {
   const components = Object.values(componentFacts.byInstallCommand)
   const standaloneComponents = components.filter(function needsNothing({
@@ -28,6 +35,6 @@ test('the first steps say how many components need no other package', function c
   })
 
   expect(copy.needsLine).toContain(
-    ` ${standaloneComponents.length} of the ${components.length} controls need nothing else.`,
+    ` ${standaloneComponents.length} of the ${components.length} components need nothing else.`,
   )
 })

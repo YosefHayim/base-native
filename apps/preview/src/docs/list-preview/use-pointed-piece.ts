@@ -8,6 +8,8 @@ export interface PointedPiece {
   middle: number
   listEnd: number
   cardWidth: number
+  // What the question about counting takes at the lower edge of the window.
+  questionHeight: number
 }
 
 const WAIT_BEFORE_OPENING = 160
@@ -168,7 +170,18 @@ function readPointedPiece(link: Element | null): PointedPiece | null {
     middle: edges.top + edges.height / 2,
     listEnd,
     cardWidth,
+    questionHeight: measureQuestion(),
   }
+}
+
+function measureQuestion(): number {
+  const question = document.querySelector('.consent-card')
+
+  if (question == null) {
+    return 0
+  }
+
+  return window.innerHeight - question.getBoundingClientRect().top
 }
 
 function findExampleStart(): number | null {

@@ -1,0 +1,63 @@
+{
+  "title": "With an AI assistant",
+  "searchTitle": "Use Claude or Cursor to build React Native UI",
+  "searchDescription": "Prompts that were tried in a new Expo app, how many lines the assistant wrote, and what to say so it copies tested React Native components.",
+  "lead": "You can let Claude, Cursor or another assistant do all of it. These prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
+  "known": {
+    "title": "When you know which screens you want",
+    "line": "Say where they come from and where they land, and that only the connection is missing. This is the one I tried, and the sign up from it worked:",
+    "prompt": "Add a sign up with a code by email to my Expo app. There's no server yet, so pretend: the right code is 204060. Take the screens from Touchmade: go into src and run npx touchmade add sign-up-screen, then the same for email-code-screen and success-screen, and npx expo install react-native-svg. They land in src/components/ui. Read the props in those files, don't change the files, and write only what connects them.",
+    "aroundLine": "It was a test, so this stood around the request. I only left out two folder names from my computer. For your own app you don't need any of it.",
+    "around": "DISPATCHED TASK. Work only in the Expo app at [folder]. Don't read any other folder on this computer. It is a throwaway app: no issue, no git, no PR, no kickoff, no questions, and the house code style of this computer doesn't matter here. Work as you would for a stranger who opened you in their own project.\n\nThe request, word for word: [the one above]\n\nBefore npx commands set `export NPM_CONFIG_USERCONFIG=[an empty file]`. Don't start servers or a browser. Finish in one go, the way you normally would. In the end say in at most 6 lines: which files you wrote yourself, which packages you added, what you checked, and what cost you a second try.",
+    "after": [
+      "It was done after 58 seconds. The assistant ran the commands, read the props in the copied files and wrote 118 lines: the layout, three short pages and a pretend server. The type check found one mistake, and it was in our own `email-code-field.tsx`. It's repaired in our repository.",
+      "Then the sign up was pressed through in the browser with a mistake in the email, a wrong code and the right one, and all of it answered as it should."
+    ],
+    "link": "The same sign up, written by hand"
+  },
+  "unknown": {
+    "title": "When you only know what you need",
+    "line": "All of Touchmade is there as plain text too, a list of everything and a page for each component. Give it the address of the list and let it choose:",
+    "prompt": "Read https://touchmade.dev/llms.txt first. Then add a paywall screen to my Expo app, with a monthly and a yearly plan, and a birthday field on the first screen. Payments come later, so pretend the purchase works. Copy the components with npx touchmade add and don't write your own. Before you use a component, read its page, such as https://touchmade.dev/components/button.md",
+    "after": [
+      "It picked the date picker, the button, the paywall and the success screen by itself and wrote 157 lines. This way is slower, almost three minutes, because it reads our pages before it starts. The chat had about 109,000 tokens at the end, and about 33,000 of them were there when it started. If you know the names, use the first prompt."
+    ],
+    "link": "Open the list for assistants"
+  },
+  "stuck": {
+    "title": "What to say so it doesn't get stuck",
+    "line": "These came up in the runs above, so put them in the prompt, or in the file your assistant always reads, like `CLAUDE.md` or `AGENTS.md`.",
+    "tips": [
+      {
+        "id": "one",
+        "name": "One component per command",
+        "line": "`npx touchmade add button switch` copies only the button and doesn't tell you about the other one."
+      },
+      {
+        "id": "folder",
+        "name": "Run it inside src",
+        "line": "Both runs that got only the address put the files next to `src`, and then every import started with `../../components`."
+      },
+      {
+        "id": "props",
+        "name": "Read the props in the copied file",
+        "line": "The site can be a little ahead of your copy. One run used a button setting that its copy didn't have yet, and the type check found it."
+      },
+      {
+        "id": "keep",
+        "name": "Don't change the copied files",
+        "line": "One run repaired a type inside a copied file. It was right, but at the next update you no longer know which line is yours."
+      },
+      {
+        "id": "run",
+        "name": "Ask what it didn't check",
+        "line": "I had told it not to start the app, so it never ran on a device, and every answer said so when I asked what was checked. The last look is yours: open it once in the dark and type something wrong."
+      }
+    ]
+  },
+  "page": {
+    "title": "From a component page",
+    "line": "On every component page there's a Copy page button, and a menu that opens Claude, ChatGPT and others with the question already written. Every page is there as text too, if you put `.md` after its address.",
+    "link": "See all {count} components"
+  }
+}

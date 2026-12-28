@@ -1,6 +1,6 @@
 {
   "title": "Sign in screen",
-  "description": "The whole screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
+  "description": "A whole login screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
   "states": {
     "typing": "Typing",
     "typingLine": "Nothing is judged yet",
@@ -14,6 +14,18 @@
   "installCommand": "npx touchmade add sign-in-screen",
   "manualImport": "import { SignInScreen } from 'touchmade/sign-in-screen'",
   "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { SignInScreen } from 'touchmade/sign-in-screen'\n\ninterface TypedAccount {\n  email: string\n  password: string\n}\n\nexport function SignInPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signIn({ email, password }: TypedAccount) {\n    const isRight = await account.signIn(email, password)\n\n    if (isRight == false) {\n      return { field: 'password', message: \"That password isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <SignInScreen\n      insets={insets}\n      onForgotPassword={openForgotPassword}\n      onSignIn={signIn}\n      onSignUp={openSignUp}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "You have your own server, or something like Supabase, Firebase or Better Auth, and only the screen is missing. It notices an empty or half-typed email by itself, works with the password manager of the phone, and shows a button for Apple, Google or a passkey only when you say what that button does.",
+    "betterElsewhere": "If you use Clerk, start with its `AuthView`. It's a native screen that already knows which ways to sign in you have switched on. And if your app also works without an account, let people in first and ask later. Apple asks for that as well, in `guideline 5.1.1`.",
+    "realData": "`onSignIn` gets the email and the password. Return nothing when it worked, or a message and the field it belongs to. When your function throws, for example because there's no connection, the screen shows a message for that. If your server sends a token, keep it in `expo-secure-store`, not in plain storage. Use the same words for a wrong password and an unknown email, otherwise strangers can find out who has an account. With Google on the screen you may also need a second service that keeps the email private, that's `guideline 4.8`.",
+    "realDataCode": "interface TypedAccount {\n  email: string\n  password: string\n}\n\nexport async function signIn(typedAccount: TypedAccount) {\n  const answer = await fetch('https://api.example.com/sign-in', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(typedAccount),\n  })\n\n  if (answer.ok) {\n    return undefined\n  }\n\n  if (answer.status == 401) {\n    return { field: 'password', message: \"Email or password isn't right\" }\n  }\n\n  throw new Error('The server did not answer')\n}",
+    "links": {
+      "AuthView": "https://clerk.com/docs/expo/reference/native-components/auth-view",
+      "guideline 5.1.1": "https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage",
+      "expo-secure-store": "https://docs.expo.dev/versions/latest/sdk/securestore/",
+      "guideline 4.8": "https://developer.apple.com/app-store/review/guidelines/#login-services"
+    }
+  },
   "api": [
     {
       "name": "onSignIn",

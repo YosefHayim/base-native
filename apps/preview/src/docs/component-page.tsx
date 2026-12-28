@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
+import { type Answers, ComponentAnswers } from './answers/component-answers'
 import { ApiList } from './api-list'
 import type { ApiRow } from './api-parts'
 import { catalogueEntries, pickLiveEntries } from './catalogue'
@@ -51,20 +52,31 @@ interface ComponentPageProps {
   description: string
   previewPath: string
   reference: ComponentReference
+  // Only for a component that has something real to say.
+  answers?: Answers
   showcase?: ReactNode
   children: ReactNode
 }
 
-const pageSections = [
+const ANSWERS_ID = 'answers'
+
+const sectionsWithAnswers = [
   { id: 'preview', title: en.sectionPreview },
   { id: 'installation', title: en.referenceInstall },
   { id: 'examples', title: en.sectionExamples },
+  { id: ANSWERS_ID, title: en.sectionAnswers },
   { id: 'api-reference', title: en.sectionApi },
   { id: 'similar', title: en.sectionSimilar },
 ]
 
+const sectionsWithoutAnswers = sectionsWithAnswers.filter(
+  function isOnEveryPage(section) {
+    return section.id != ANSWERS_ID
+  },
+)
+
 export function ComponentPage(props: ComponentPageProps) {
-  const { title, reference, showcase, children } = props
+  const { title, reference, answers, showcase, children } = props
   const pathname = usePathname()
   const isInDevice = useIsInDevice()
   const isInPreviewRoom = useIsInPreviewRoom()
@@ -84,6 +96,12 @@ export function ComponentPage(props: ComponentPageProps) {
 
   if (isInDevice) {
     return <DevicePiece playground={playground ?? null} showcase={shownPiece} />
+  }
+
+  let pageSections = sectionsWithoutAnswers
+
+  if (answers != null) {
+    pageSections = sectionsWithAnswers
   }
 
   function toggleSettings() {
@@ -148,6 +166,12 @@ export function ComponentPage(props: ComponentPageProps) {
         <PageSectionBlock id="examples" title={en.sectionExamples}>
           {children}
         </PageSectionBlock>
+
+        {answers != null && (
+          <PageSectionBlock id={ANSWERS_ID} title={en.sectionAnswers}>
+            <ComponentAnswers answers={answers} />
+          </PageSectionBlock>
+        )}
 
         <PageSectionBlock id="api-reference" title={en.referenceApi}>
           <ApiList

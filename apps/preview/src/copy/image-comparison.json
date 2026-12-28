@@ -1,6 +1,6 @@
 {
   "title": "Image comparison",
-  "description": "Two pictures on top of each other. Drag the handle to see what changed.",
+  "description": "A before and after slider: two pictures on top of each other, and a handle you drag to see what changed.",
   "beforeLabel": "Before",
   "afterLabel": "After",
   "showcase": {
@@ -41,6 +41,15 @@
   "installCommand": "npx touchmade add image-comparison",
   "manualImport": "import { ImageComparison } from 'touchmade/image-comparison'",
   "codeSample": "import { Image, StyleSheet } from 'react-native'\nimport { ImageComparison } from 'touchmade/image-comparison'\n\nexport function KitchenComparison() {\n  return (\n    <ImageComparison\n      after={<Image source={{ uri: AFTER_PHOTO }} style={looks.photo} />}\n      afterLabel=\"After\"\n      before={<Image source={{ uri: BEFORE_PHOTO }} style={looks.photo} />}\n      beforeLabel=\"Before\"\n      label=\"Kitchen before and after\"\n    />\n  )\n}\n\nconst BEFORE_PHOTO = 'https://example.com/kitchen-before.jpg'\nconst AFTER_PHOTO = 'https://example.com/kitchen-after.jpg'\n\nconst looks = StyleSheet.create({\n  photo: {\n    width: '100%',\n    aspectRatio: 1.6,\n  },\n})",
+  "answers": {
+    "goodFor": "A photo before and after editing, or a kitchen before and after the renovation. It only works when both pictures are taken from the same spot, so if people take them in your app, show the first one faintly in the camera while they take the second.",
+    "betterElsewhere": "Two pictures from different angles are easier to read next to each other. For three or more pictures use the `Carousel`. There's also `react-native-compare-slider`, which needs Reanimated and Gesture Handler and had its last release in 2021. This one needs neither.",
+    "realData": "Both sides take any element, so the `Image` of React Native or of Expo works with addresses from your server. The after picture decides the height. Give both the same `aspectRatio`, otherwise the place is flat until the picture has arrived and the page jumps. Write in `label` what the pictures show, a screen reader has nothing else to go by.",
+    "links": {
+      "Carousel": "/components/carousel",
+      "react-native-compare-slider": "https://www.npmjs.com/package/react-native-compare-slider"
+    }
+  },
   "api": [
     {
       "name": "before",

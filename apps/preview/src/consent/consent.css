@@ -1,0 +1,591 @@
+/* The question about counting visits: one line at the lower edge. */
+
+:root,
+[data-theme-scope="light"] {
+  --consent-paper: #ffffff;
+  --consent-edge: rgba(20, 22, 40, 0.12);
+  --consent-heart: #e2476b;
+  --consent-heart-light: #f491a8;
+  --consent-cast:
+    0 1px 2px rgba(15, 18, 30, 0.05), 0 10px 22px -8px rgba(15, 18, 30, 0.12),
+    0 32px 60px -18px rgba(15, 18, 30, 0.28);
+}
+
+:root[data-theme="dark"],
+[data-theme-scope="dark"] {
+  --consent-paper: #222328;
+  --consent-edge: rgba(255, 255, 255, 0.14);
+  --consent-heart: #ff6f91;
+  --consent-heart-light: #c94a69;
+  --consent-cast:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 22px -8px rgba(0, 0, 0, 0.45),
+    0 36px 64px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* A clear sheet over the window. Only the card on it can be pressed. */
+.consent {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  container: consent / size;
+  color: var(--tm-foreground);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* The settings of the stage and the open list of components reach the same edge,
+   so the question waits. */
+:root:has(#stage-settings, #close-list) .consent {
+  visibility: hidden;
+}
+
+/* The dock of the stage keeps to the same edge too, and stands above the
+   question. On a phone it lies in the page and scrolls. */
+@media (width >= 640px) {
+  :root:has(.consent-card):not(:has(#stage-settings)) #stage-dock {
+    bottom: 88px;
+  }
+}
+
+.consent *,
+.consent *::before,
+.consent *::after {
+  box-sizing: border-box;
+}
+
+:where(.consent) :where(h2, h3, p) {
+  margin: 0;
+}
+
+.consent-card {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 24px;
+  max-width: 844px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding-block: 9px;
+  padding-inline: 20px 212px;
+  border: 1px solid var(--consent-edge);
+  border-radius: 20px;
+  outline: none;
+  background: var(--consent-paper);
+  box-shadow: var(--consent-cast);
+  pointer-events: auto;
+  animation: consent-rise 0.7s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: padding 0.42s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.consent-card[data-open="true"] {
+  padding-bottom: 66px;
+}
+
+.consent-card:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 3px;
+}
+
+@keyframes consent-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.consent-card[data-step="leaving"] {
+  animation: consent-leave 0.4s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+
+@keyframes consent-leave {
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* On a phone the end of the page, and whatever the keyboard reaches, can be
+   scrolled out from under the question. */
+@media (width < 640px) {
+  :root:has(.consent-card) :is(#front-page, #docs-scroller) {
+    scroll-padding-bottom: 220px;
+  }
+
+  :root:has(.consent-card) #docs-footer {
+    padding-bottom: 220px;
+  }
+}
+
+/* The words: the question and what follows an answer lie on one place. */
+.consent-words {
+  display: grid;
+  align-items: center;
+  min-height: 40px;
+}
+
+.consent-question,
+.consent-answer {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.consent-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.consent-answer {
+  opacity: 0;
+}
+
+.consent-card[data-answer] .consent-question {
+  opacity: 0;
+}
+
+.consent-card[data-answer] .consent-answer {
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+
+.consent h2 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.consent p {
+  color: var(--tm-mutedForeground);
+  text-wrap: pretty;
+}
+
+.consent-settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--tm-mutedForeground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.consent-settings-button:is(:hover, [aria-expanded="true"]) {
+  color: var(--tm-foreground);
+}
+
+/* There is time to read what happens now, then the banner goes on by itself.
+   The time is a delay, because less motion makes every duration short. */
+.consent-card[data-step="answered"] .consent-answer {
+  animation: consent-stay 1ms 2.4s;
+}
+
+.consent-card[data-step="support"] .consent-answer {
+  animation: consent-stay-longer 1ms 8s;
+}
+
+/* Not while somebody points at it, or is in it with the keyboard. */
+.consent-card[data-step="support"]:is(
+    :hover,
+    :focus-visible,
+    :has(:focus-visible)
+  )
+  .consent-answer {
+  animation-play-state: paused;
+}
+
+@keyframes consent-stay {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes consent-stay-longer {
+  to {
+    visibility: visible;
+  }
+}
+
+.consent-card[data-step="support"] .consent-answer p {
+  animation: consent-arrive 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes consent-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The answers. Held at the lower corner, so they stay under the pointer. */
+.consent-buttons {
+  position: absolute;
+  inset-block-end: 7px;
+  inset-inline-end: 7px;
+  display: flex;
+  gap: 8px;
+  width: 188px;
+}
+
+.consent-buttons > * {
+  transition:
+    opacity 0.22s,
+    transform 0.22s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+.consent-card[data-answer] .consent-buttons {
+  visibility: hidden;
+  transition: visibility 0.22s;
+}
+
+.consent-card[data-answer] .consent-buttons > * {
+  opacity: 0;
+}
+
+.consent-card[data-answer="ok"] .consent-buttons > :last-child {
+  transform: scale(0.5);
+}
+
+.consent-close {
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline-end: 11px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.consent-close:hover {
+  background: var(--docs-fill);
+}
+
+/* The two switches */
+.consent-settings {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline-end: -192px;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.25s,
+    visibility 0.42s;
+}
+
+.consent-card[data-open="true"] .consent-settings {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.consent-settings-room {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.consent-purposes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 8px;
+  padding-block: 16px 14px;
+  border-top: 1px solid var(--consent-edge);
+}
+
+.consent-purpose {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.consent-purpose h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.consent-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.consent-save {
+  position: absolute;
+  inset-block-end: 7px;
+  inset-inline-start: 7px;
+}
+
+/* After an OK: one heart where the button was, and small ones that rise. */
+.consent-hearts {
+  position: absolute;
+  inset-block-end: 7px;
+  inset-inline-end: 7px;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 44px;
+  color: var(--consent-heart);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.consent-card[data-step="support"] .consent-hearts {
+  opacity: 0;
+}
+
+.consent-rising-heart,
+.consent-staying-heart {
+  display: grid;
+  grid-area: 1 / 1;
+}
+
+.consent-hearts path {
+  fill: currentColor;
+}
+
+.consent-staying-heart {
+  animation: consent-heart-arrive 0.6s 0.1s cubic-bezier(0.3, 1.5, 0.5, 1)
+    backwards;
+}
+
+@keyframes consent-heart-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* Each heart has its own way: aside, up, turn, size and moment. */
+.consent-rising-heart {
+  opacity: 0;
+  animation: consent-heart-rise 1.05s var(--moment)
+    cubic-bezier(0.16, 0.7, 0.4, 1);
+}
+
+.consent-rising-heart:nth-child(1) {
+  --aside: -46px;
+  --up: -92px;
+  --turn: -22deg;
+  --size: 0.8;
+  --moment: 0.14s;
+}
+
+.consent-rising-heart:nth-child(2) {
+  --aside: 34px;
+  --up: -112px;
+  --turn: 18deg;
+  --size: 0.68;
+  --moment: 0.18s;
+
+  color: var(--consent-heart-light);
+}
+
+.consent-rising-heart:nth-child(3) {
+  --aside: -14px;
+  --up: -146px;
+  --turn: -8deg;
+  --size: 1.05;
+  --moment: 0.22s;
+}
+
+.consent-rising-heart:nth-child(4) {
+  --aside: 52px;
+  --up: -72px;
+  --turn: 26deg;
+  --size: 0.56;
+  --moment: 0.16s;
+}
+
+.consent-rising-heart:nth-child(5) {
+  --aside: -70px;
+  --up: -58px;
+  --turn: -30deg;
+  --size: 0.52;
+  --moment: 0.2s;
+
+  color: var(--consent-heart-light);
+}
+
+.consent-rising-heart:nth-child(6) {
+  --aside: 16px;
+  --up: -170px;
+  --turn: 10deg;
+  --size: 0.64;
+  --moment: 0.28s;
+}
+
+.consent-rising-heart:nth-child(7) {
+  --aside: -34px;
+  --up: -178px;
+  --turn: -14deg;
+  --size: 0.48;
+  --moment: 0.32s;
+
+  color: var(--consent-heart-light);
+}
+
+@keyframes consent-heart-rise {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--aside), var(--up)) rotate(var(--turn))
+      scale(var(--size));
+  }
+}
+
+.consent-support {
+  position: absolute;
+  inset-block-end: 9px;
+  inset-inline-end: 54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding-inline: 14px 16px;
+  border: 1px solid var(--consent-edge);
+  border-radius: 12px;
+  color: var(--tm-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  animation: consent-arrive 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.consent-support:hover {
+  background: var(--docs-fill);
+}
+
+.consent-support svg {
+  color: var(--consent-heart);
+}
+
+.consent-support path {
+  fill: currentColor;
+}
+
+/* Beside the list of components, below the component itself. */
+@container consent (width >= 1180px) {
+  :root:has(#stage-dock) .consent-card {
+    inset-inline-start: 288px;
+  }
+}
+
+/* A phone: a sheet at the lower edge, as wide as the hand holds it. */
+@container consent (width < 640px) {
+  .consent-card {
+    inset: auto 0 0;
+    padding: 18px 20px max(16px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .consent-card[data-open="true"] {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .consent-words {
+    align-items: start;
+  }
+
+  .consent h2 {
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: -0.018em;
+  }
+
+  .consent p {
+    font-size: 14px;
+  }
+
+  .consent-settings-button {
+    height: 44px;
+  }
+
+  .consent-settings {
+    margin-inline-end: 0;
+  }
+
+  .consent-purposes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 0;
+  }
+
+  .consent-save {
+    position: static;
+    padding-block: 8px;
+  }
+
+  .consent-buttons {
+    position: static;
+    width: auto;
+    margin-top: 4px;
+  }
+
+  .consent-hearts {
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    inset-inline-end: 20px;
+    width: calc(50% - 24px);
+  }
+
+  .consent-support {
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    inset-inline: 20px;
+    justify-content: center;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .consent-close {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-card,
+  .consent-staying-heart {
+    animation-delay: 0s;
+  }
+
+  .consent-rising-heart {
+    display: none;
+  }
+}
