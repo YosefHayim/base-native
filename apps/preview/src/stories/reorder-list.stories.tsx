@@ -119,6 +119,32 @@ async function quickPressMovesNothing({ canvas, userEvent }: PlayStep) {
   await expect(light).toHaveAccessibleName('Morning light, 1 of 4')
 }
 
+// The way for a hand that cannot drag: press the row, then press its new place.
+async function moveWithPresses({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await expect(canvas.getByText('Picked up Castle, 1 of 3')).toBeInTheDocument()
+  // Only a row that is carried locks the page around the list.
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+
+  await userEvent.click(findHandle(canvas, 'Beach'))
+  await expect(findHandle(canvas, 'Castle')).toHaveAccessibleName(
+    'Castle, 3 of 3',
+  )
+
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await userEvent.keyboard('{ArrowUp}')
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await expect(findHandle(canvas, 'Castle')).toHaveAccessibleName(
+    'Castle, 2 of 3',
+  )
+
+  // It is down again, so the next press picks up another row.
+  await userEvent.click(findHandle(canvas, 'Beach'))
+  await expect(canvas.getByText('Picked up Beach, 3 of 3')).toBeInTheDocument()
+}
+
 async function dragWholeRow({ canvas, userEvent }: PlayStep) {
   await waitForHeights()
 
@@ -305,6 +331,11 @@ export const RowAddedWhileCarrying: Story = {
 export const PageScrollsNearItsEdge: Story = {
   render: showLongList,
   play: pageScrollsNearItsEdge,
+}
+
+export const MovedWithPresses: Story = {
+  render: showChangingList,
+  play: moveWithPresses,
 }
 
 export const DragToTheEnd: Story = { play: dragHotelToTheEnd }

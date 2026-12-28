@@ -260,6 +260,8 @@ export function ConfirmSlider({
     onResponderTerminationRequest: keepTouch,
   }
 
+  // The plate takes its own touches to slide. Around it, holding confirms too, for
+  // a hand that cannot drag.
   const holdTouches = {
     onStartShouldSetResponder: canTakeTouch,
     onResponderGrant: startFilling,
@@ -337,7 +339,7 @@ export function ConfirmSlider({
         ]}
         tabIndex={0}
         {...(Platform.OS == 'web' && webClicks)}
-        {...(isSlide == false && holdTouches)}
+        {...holdTouches}
       >
         <View style={wordsLooks}>
           <Text

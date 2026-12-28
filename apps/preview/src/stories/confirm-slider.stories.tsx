@@ -86,9 +86,25 @@ async function confirmWithAScreenReader({ canvas, userEvent }: PlayStep) {
   })
 }
 
+// The bill slides. Holding the track is the way for a hand that cannot drag.
+async function payByHoldingTheTrack({ canvas, userEvent }: PlayStep) {
+  const payButton = canvas.getByRole('button', { name: copy.showcase.pay })
+
+  await userEvent.pointer({ target: payButton, keys: '[MouseLeft]' })
+  await expect(payButton).toHaveAccessibleName(copy.showcase.pay)
+
+  await userEvent.pointer({ target: payButton, keys: '[MouseLeft>]' })
+  await waitFor(function expectPaid() {
+    expect(payButton).toHaveAccessibleName(copy.showcase.paid)
+  }, LONG_WAIT)
+  await userEvent.pointer({ target: payButton, keys: '[/MouseLeft]' })
+}
+
 const LONG_WAIT = { timeout: 6000 }
 
 export const PayBill: Story = { play: payByHoldingEnter }
+
+export const PayWithoutSliding: Story = { play: payByHoldingTheTrack }
 
 export const HoldToDelete: Story = { render: showExamples, play: deleteAlbum }
 

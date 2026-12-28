@@ -140,6 +140,7 @@ export function TearTicket({
 
   const grab = useRef({ pageX: 0, pageY: 0, progress: 0 })
   const cameLooseAt = useRef<{ x: number; y: number } | null>(null)
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const isSideBySide = layout == 'horizontal'
   const isStubFirst = isSideBySide && isRightToLeft
@@ -165,6 +166,8 @@ export function TearTicket({
         return
       }
 
+      clearTimeout(holdTimer.current)
+
       // In the hand it falls when it is let go.
       if (cameLooseAt.current != null) {
         pressStamp(motion, timeScale).start()
@@ -175,6 +178,12 @@ export function TearTicket({
     },
     [isTorn, motion, timeScale],
   )
+
+  useEffect(function stopHoldWhenGone() {
+    return function stopHold() {
+      clearTimeout(holdTimer.current)
+    }
+  }, [])
 
   function tearOff() {
     if (isTorn || disabled) {
@@ -202,11 +211,18 @@ export function TearTicket({
     grab.current = { pageX, pageY, progress: tearProgress }
     cameLooseAt.current = null
     setIsHeld(true)
+
+    // Held still it comes off too, for a hand that cannot pull.
+    holdTimer.current = setTimeout(tearOff, HOLD_MILLISECONDS)
   }
 
   function pullStub(event: GestureResponderEvent) {
     const x = event.nativeEvent.pageX - grab.current.pageX
     const y = event.nativeEvent.pageY - grab.current.pageY
+
+    if (Math.hypot(x, y) > STILL_REACH) {
+      clearTimeout(holdTimer.current)
+    }
 
     if (cameLooseAt.current != null) {
       motion.hand.setValue({
@@ -239,11 +255,17 @@ export function TearTicket({
   function letGo() {
     const isLoose = cameLooseAt.current != null
 
+    clearTimeout(holdTimer.current)
     cameLooseAt.current = null
     setIsHeld(false)
 
     if (isLoose && isTorn) {
       dropStub(motion, timeScale).start()
+      return
+    }
+
+    // It came off while it was held, and is already falling.
+    if (isTorn) {
       return
     }
 
@@ -511,6 +533,10 @@ const FALL_MILLISECONDS = 620
 const SETTLE_MILLISECONDS = 520
 const STAMP_MILLISECONDS = 220
 const HINT_MILLISECONDS = 160
+
+const HOLD_MILLISECONDS = 1200
+// Even a finger that rests trembles this much, in points.
+const STILL_REACH = 6
 
 const FAR_ENOUGH = 0.6
 const TAP_LIMIT = 0.04
