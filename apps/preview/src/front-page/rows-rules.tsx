@@ -116,6 +116,9 @@ const partLooks = [
 const forward = [
   '#forward{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .46s}',
   '#forward[data-open=true]{visibility:visible;transition:none}',
+  ':root[data-forward] #theme-scene{z-index:59!important}',
+  // The sheet as a whole takes the focus first, and nobody can press it.
+  'body>[data-rows-design] [tabindex="-1"]:not([role]):focus-visible{outline:none}',
   '#forward-veil{position:absolute;inset:0;background:var(--far);opacity:0;transition:opacity .4s}',
   '#forward[data-open=true] #forward-veil{opacity:.975}',
   '#forward-middle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:96px;pointer-events:none}',

@@ -1,6 +1,7 @@
 import {
   type FocusEvent,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
   type RefObject,
   startTransition,
@@ -49,7 +50,7 @@ export function MovingRow({
   const [awakeColumns, setAwakeColumns] = useState(firstColumns[side])
   const roomRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const { hasJustDragged, dragHandlers } = useRowDrag(motionRef)
+  const { findPressedSlot, dragHandlers } = useRowDrag(motionRef)
   const [rounds, setRounds] = useState(1)
   const columns = shownColumns[side]
   const parts = shownParts[side]
@@ -59,10 +60,11 @@ export function MovingRow({
     onOpen({ side, partIndex })
   }
 
-  // The end of a drag is a press for the browser, but not for a person.
-  function pressPart(partIndex: number) {
-    if (hasJustDragged.current == false) {
-      openPart(partIndex)
+  function handleClick(event: MouseEvent<HTMLElement>) {
+    const pressedSlot = findPressedSlot(event)
+
+    if (pressedSlot != null) {
+      openPart(Number(pressedSlot.getAttribute('data-part')))
     }
   }
 
@@ -166,7 +168,6 @@ export function MovingRow({
         isReachable={partIndex == reachableIndex}
         part={part}
         themeMode={themeMode}
-        onOpen={pressPart}
       />
     )
   }
@@ -189,7 +190,6 @@ export function MovingRow({
                 part={part}
                 round={round}
                 themeMode={themeMode}
-                onOpen={pressPart}
               />
             )
           })}
@@ -254,6 +254,7 @@ export function MovingRow({
       data-room={side}
       role="group"
       {...dragHandlers}
+      onClick={handleClick}
       onBlur={handleBlur}
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}

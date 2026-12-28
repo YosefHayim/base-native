@@ -2,7 +2,6 @@ import {
   Activity,
   type ActivityProps,
   type CSSProperties,
-  type MouseEvent,
   memo,
   useState,
 } from 'react'
@@ -11,7 +10,6 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { SharedShowcaseId } from '@/docs/showcase-sheet'
 
-import { happenedInside } from './happened-inside'
 import type { RowPart, RowSide } from './row-part'
 import words from './words.json'
 
@@ -32,13 +30,11 @@ interface RowSlotProps extends PlacedPart {
   chosen: ChosenPart
   // The keyboard enters a row at one part and walks on with the arrows.
   isReachable: boolean
-  onOpen: (partIndex: number) => void
 }
 
 interface RowSlotAgainProps extends PlacedPart {
   chosen: ChosenPart
   round: number
-  onOpen: (partIndex: number) => void
 }
 
 interface PartCarrierProps extends PlacedPart {
@@ -89,7 +85,6 @@ export function RowSlot({
   themeMode,
   isReachable,
   isAwake,
-  onOpen,
 }: RowSlotProps) {
   const slotId = writeSlotId(chosen)
   let tabIndex = -1
@@ -98,26 +93,18 @@ export function RowSlot({
     tabIndex = 0
   }
 
-  // A press on the part while it stands in the middle isn't one on its place.
-  function openPart(event: MouseEvent<HTMLElement>) {
-    if (happenedInside(event)) {
-      onOpen(chosen.partIndex)
-    }
-  }
-
   return (
-    // The keys are heard by the row, which also moves between its parts.
-    // biome-ignore lint/a11y/useKeyWithClickEvents: see above
+    // The row hears the keys and presses for all of its parts.
     // biome-ignore lint/a11y/useSemanticElements: no buttons inside a <button>
     <div
       aria-label={words.scene.open.replace('{name}', part.name)}
+      data-part={chosen.partIndex}
       data-side={chosen.side}
       data-slot=""
       id={slotId}
       role="button"
       style={writePartSize(part)}
       tabIndex={tabIndex}
-      onClick={openPart}
     >
       <PartCarrier
         isAwake={isAwake}
@@ -137,20 +124,15 @@ export function RowSlotAgain({
   themeMode,
   isAwake,
   round,
-  onOpen,
 }: RowSlotAgainProps) {
-  function openPart() {
-    onOpen(chosen.partIndex)
-  }
-
   return (
     // The keyboard and screen readers have the first one.
     <div
       aria-hidden
+      data-part={chosen.partIndex}
       data-side={chosen.side}
       data-slot=""
       style={writePartSize(part)}
-      onClick={openPart}
     >
       <PartCarrier
         isAwake={isAwake}

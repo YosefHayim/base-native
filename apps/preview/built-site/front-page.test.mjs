@@ -24,10 +24,20 @@ async function openFrontPage({ width, height }) {
 
   await page.addInitScript(function noteShifts() {
     window.shiftedBy = 0
+    window.shiftedParts = []
 
     new PerformanceObserver(function addShifts(shifts) {
       for (const shift of shifts.getEntries()) {
         window.shiftedBy += shift.value
+
+        for (const { node, previousRect, currentRect } of shift.sources) {
+          window.shiftedParts.push({
+            size: shift.value,
+            part: (node?.outerHTML ?? 'gone').slice(0, 160),
+            from: previousRect.toJSON(),
+            to: currentRect.toJSON(),
+          })
+        }
       }
     }).observe({ type: 'layout-shift', buffered: true })
   })
@@ -160,11 +170,16 @@ describe('the front page', function describeFrontPage() {
           .toEqual([])
       }
 
-      const shiftedBy = await page.evaluate(function readShift() {
-        return window.shiftedBy
-      })
+      const { shiftedBy, shiftedParts } = await page.evaluate(
+        function readShift() {
+          return {
+            shiftedBy: window.shiftedBy,
+            shiftedParts: JSON.stringify(window.shiftedParts),
+          }
+        },
+      )
 
-      expect(shiftedBy).toBeLessThan(0.01)
+      expect(shiftedBy, shiftedParts).toBeLessThan(0.01)
       await page.close()
     },
     60_000,

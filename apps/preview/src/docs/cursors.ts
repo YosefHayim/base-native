@@ -213,11 +213,17 @@ export function installCursors() {
 }
 
 function closeHand(event: PointerEvent) {
-  const { target } = event
-  const isOnPulledPart =
-    target instanceof Element && target.closest(pulled) != null
+  const { target, button } = event
 
-  if (isOnPulledPart) {
+  if (target instanceof Element == false || button != 0) {
+    return
+  }
+
+  // The thumb of a slider leaves the mouse to the track around it.
+  const pulledPart =
+    target.closest(pulled) ?? target.querySelector(`:scope>${pulled}`)
+
+  if (pulledPart != null) {
     document.documentElement.setAttribute(PULLING, '')
   }
 }

@@ -1,4 +1,9 @@
-import { type PointerEvent, type RefObject, useRef } from 'react'
+import {
+  type MouseEvent,
+  type PointerEvent,
+  type RefObject,
+  useRef,
+} from 'react'
 
 import { happenedInside } from './happened-inside'
 import type { RowMotion } from './row-motion'
@@ -17,9 +22,21 @@ const REMEMBERED_SPEED = 0.7
 const FASTEST_THROW = 2600
 const HELD_STILL_MILLISECONDS = 90
 
+// What the browser says while only the left button, or a finger, is down.
+const MAIN_BUTTON = 1
+
+function findSlot(target: EventTarget): Element | null {
+  if (target instanceof Element) {
+    return target.closest('[data-slot]')
+  }
+
+  return null
+}
+
 export function useRowDrag(motion: RefObject<RowMotion | null>) {
   const dragRef = useRef<RowDrag | null>(null)
   const hasJustDragged = useRef(false)
+  const pressedSlotRef = useRef<Element | null>(null)
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
     if (happenedInside(event) == false) {
@@ -27,6 +44,7 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
     }
 
     hasJustDragged.current = false
+    pressedSlotRef.current = findSlot(event.target)
 
     if (event.button != 0) {
       return
@@ -45,6 +63,12 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
     const drag = dragRef.current
 
     if (drag == null) {
+      return
+    }
+
+    // The row hears nothing of a button that is let go outside of it.
+    if (event.buttons != MAIN_BUTTON) {
+      handlePointerEnd(event)
       return
     }
 
@@ -95,9 +119,27 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
     motion.current?.release('dragged')
   }
 
+  // The row may roll on during a press, so the part under the finger at its start
+  // counts. A press at the end of a drag opens nothing.
+  function findPressedSlot(event: MouseEvent<HTMLElement>): Element | null {
+    if (happenedInside(event) == false) {
+      return null
+    }
+
+    // A screen reader presses a part without a finger.
+    if (event.detail == 0) {
+      return findSlot(event.target)
+    }
+
+    if (hasJustDragged.current) {
+      return null
+    }
+
+    return pressedSlotRef.current
+  }
+
   return {
-    // A press at the end of a drag opens nothing.
-    hasJustDragged,
+    findPressedSlot,
     dragHandlers: {
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,

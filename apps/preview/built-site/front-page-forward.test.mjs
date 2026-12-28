@@ -10,6 +10,9 @@ const phoneOnItsSide = { width: 844, height: 390 }
 // In pixels. A row comes to rest softly while a part goes to the middle.
 const LAST_STEP_TO_REST = 5
 
+// A row that is pointed at rolls on for half a second.
+const ROLLED_TO_REST = 30
+
 let site
 
 async function openSite() {
@@ -152,6 +155,33 @@ describe('a part in the middle of the front page', function describeForwardPart(
     await page.close()
   }, 30_000)
 
+  test('the hand closes while a slider is pulled, and only with the left button', async function closesTheHand() {
+    const page = await openFrontPage(laptop)
+    const stage = await bringForward(page, 'Slider')
+    const slider = stage.getByRole('slider').first()
+
+    await waitForWholePart(page)
+
+    const { x, y, width, height } = await slider.boundingBox()
+
+    function isHandClosed() {
+      return page.evaluate(function readHand() {
+        return document.documentElement.hasAttribute('data-pulling')
+      })
+    }
+
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down({ button: 'right' })
+    expect(await isHandClosed()).toBe(false)
+    await page.mouse.up({ button: 'right' })
+
+    await page.mouse.down()
+    expect(await isHandClosed()).toBe(true)
+    await page.mouse.up()
+    expect(await isHandClosed()).toBe(false)
+    await page.close()
+  }, 30_000)
+
   test('somebody can type words with spaces in the search of a screen, and go to their start', async function keepsTypedWords() {
     const page = await openFrontPage(laptop)
     const stage = await bringForward(page, 'Inbox screen')
@@ -191,6 +221,141 @@ describe('a part in the middle of the front page', function describeForwardPart(
     },
     30_000,
   )
+
+  test('a row follows the mouse only while its button is pressed', async function letsGoOutside() {
+    const page = await openFrontPage(laptop)
+    const row = page.locator('[data-room=night]')
+
+    await row.scrollIntoViewIfNeeded()
+
+    const { x, y, height } = await row.boundingBox()
+    const middle = { x: x + 700, y: y + height / 2 }
+
+    await page.mouse.move(middle.x, middle.y)
+    await page.mouse.down()
+    await page.mouse.move(middle.x, y - 40, { steps: 8 })
+    await page.mouse.up()
+    await page.mouse.move(middle.x, middle.y, { steps: 8 })
+
+    const rowPlace = await readRowPlace(page)
+
+    await page.mouse.move(middle.x + 300, middle.y, { steps: 10 })
+
+    expect(Math.abs((await readRowPlace(page)) - rowPlace)).toBeLessThan(
+      ROLLED_TO_REST,
+    )
+    await page.close()
+  }, 30_000)
+
+  test('a press opens the part it began on, also when its row has moved until the end of the press', async function opensWhatWasPressed() {
+    const page = await openFrontPage(laptop)
+    const slot = page.getByRole('button', { name: 'Try Checkout screen' })
+    const { x, y, width, height } = await slot.boundingBox()
+
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down()
+    await page.locator('[data-room=day]').dispatchEvent('wheel', {
+      deltaX: -250,
+      deltaY: 0,
+      bubbles: true,
+      cancelable: true,
+    })
+    await page.mouse.up()
+
+    await page
+      .getByRole('dialog', { name: 'Checkout screen' })
+      .waitFor({ state: 'visible' })
+    await page.close()
+  }, 30_000)
+
+  test('the cross can be pressed while the light button behind it still plays', async function keepsTheCrossOnTop() {
+    const page = await openFrontPage(laptop)
+    const stage = await bringForward(page, 'Switch')
+    const cross = stage.getByRole('button', { name: 'Put it back' })
+    const { x, y, width, height } = await cross.boundingBox()
+    const middleOfCross = { x: x + width / 2, y: y + height / 2 }
+
+    // The mouse rests over the light button once the cross has gone.
+    await page.mouse.move(middleOfCross.x, middleOfCross.y)
+    await page.keyboard.press('Escape')
+    await page.mouse.move(middleOfCross.x + 1, middleOfCross.y + 18)
+    await page.locator('#theme-scene').waitFor({ state: 'attached' })
+
+    await page.getByRole('button', { name: 'Try Switch' }).focus()
+    await page.keyboard.press('Enter')
+
+    const isCovered = await page.evaluate(function isSceneOverStage() {
+      const scene = document.getElementById('theme-scene')
+      const stageOfPart = document.getElementById('forward')
+
+      function readPlace(layer) {
+        return Number(getComputedStyle(layer).zIndex)
+      }
+
+      return readPlace(scene) > readPlace(stageOfPart)
+    })
+
+    expect(isCovered).toBe(false)
+    await page.close()
+  }, 30_000)
+
+  test('a menu of a part in the middle has the light of the part, with its own row and a light page', async function keepsItsLight() {
+    const page = await openFrontPage(laptop)
+    const stage = await bringForward(page, 'Kanban board')
+
+    await waitForWholePart(page)
+    await stage.getByRole('button', { name: 'Move Print the menu' }).focus()
+    await page.keyboard.press('Enter')
+
+    const menuRow = page.getByText('Move down', { exact: true })
+
+    await menuRow.waitFor()
+
+    const grounds = await menuRow.evaluate(function readGrounds(item) {
+      const stageOfPart = document.getElementById('forward')
+
+      function readGround(place) {
+        return getComputedStyle(place).getPropertyValue('--tm-background')
+      }
+
+      return { menu: readGround(item), part: readGround(stageOfPart) }
+    })
+
+    expect(grounds.menu).toBe(grounds.part)
+
+    // Only a row or a button of the menu shows the focus, never the whole sheet.
+    const hasLineAroundWindow = await page.evaluate(function isOutlined() {
+      const { activeElement } = document
+      const { outlineStyle } = getComputedStyle(activeElement)
+
+      return (
+        activeElement.offsetWidth == window.innerWidth && outlineStyle != 'none'
+      )
+    })
+
+    expect(hasLineAroundWindow).toBe(false)
+
+    // Escape closes the menu first and leaves the part where it is.
+    await page.keyboard.press('Escape')
+    await menuRow.waitFor({ state: 'detached' })
+    await waitForWholePart(page)
+    await page.close()
+  }, 30_000)
+
+  test('the longest command fits a narrow phone', async function fitsThePhone() {
+    for (const width of [390, 320]) {
+      const page = await openFrontPage({ width, height: 844 })
+      const stage = await bringForward(page, 'Order tracking screen')
+      const command = stage.getByRole('button', {
+        name: 'npx touchmade add order-tracking-screen',
+      })
+      const place = await command.boundingBox()
+
+      expect(place.x).toBeGreaterThanOrEqual(0)
+      expect(place.x + place.width).toBeLessThanOrEqual(width)
+      await page.close()
+    }
+  }, 30_000)
 
   test('a part that is pressed while its row still flies stays in the middle', async function staysAfterAThrow() {
     const page = await openFrontPage(laptop)

@@ -10,6 +10,7 @@ import { HoverLink } from '@/docs/hover-link'
 import { CopyCommand } from '@/home/copy-command'
 
 import { FORWARD_MILLISECONDS } from './carry-part'
+import { dressWindows, hasOpenWindow } from './dress-windows'
 import type { RowPart } from './row-part'
 import words from './words.json'
 
@@ -69,6 +70,11 @@ export function ForwardStage({
       stageRef.current?.focus({ preventScroll: true })
 
       function handleKey(event: KeyboardEvent) {
+        // It closes a menu of the part first.
+        if (event.key == 'Escape' && hasOpenWindow()) {
+          return
+        }
+
         if (event.key == 'Escape') {
           event.preventDefault()
           onClose()
@@ -102,6 +108,25 @@ export function ForwardStage({
       }
     },
     [isOpen, middleRef, onClose, onStep],
+  )
+
+  useEffect(
+    function lookAfterOtherLayers() {
+      if (isOpen == false) {
+        return
+      }
+
+      const stopDressing = dressWindows(themeMode)
+
+      // The light button draws its scene over everything. See the rules.
+      document.documentElement.dataset['forward'] = ''
+
+      return function leaveOtherLayers() {
+        stopDressing()
+        delete document.documentElement.dataset['forward']
+      }
+    },
+    [isOpen, themeMode],
   )
 
   // The stage stands beside the website in the page, so the header and the page
@@ -228,6 +253,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     columnGap: 40,
     rowGap: 10,
+    paddingHorizontal: 16,
   },
   nameLine: {
     alignItems: 'flex-start',
