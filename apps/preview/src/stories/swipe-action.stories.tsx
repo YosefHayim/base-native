@@ -7,7 +7,7 @@ import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
 import { SwipeActionPreview } from '@/pages/swipe-action-preview'
-import { dragSlowly, waitMilliseconds } from '@/stories/drag'
+import { dragSlowly } from '@/stories/drag'
 
 const meta = {
   title: 'Swipe action',
@@ -21,8 +21,6 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 type Canvas = PlayStep['canvas']
 
-// The row measures itself after its first paint.
-const MEASURE_MILLISECONDS = 300
 const ROW_WIDTH = 320
 const PULL_DISTANCE = 90
 const TAKING_DISTANCE = 20
@@ -72,14 +70,22 @@ function waitTwoFrames() {
   })
 }
 
+// The row stays unseen until it has measured its buttons, and a swipe needs them.
+async function waitForTheMeasure(title: HTMLElement) {
+  await waitFor(function rowIsMeasured() {
+    expect(title).toBeVisible()
+  })
+}
+
 async function pullTheRowToTheLeft(step: PlayStep) {
   const words = step.canvas.getByText(copy.shutTitle)
+
+  await waitForTheMeasure(words)
+
   const box = words.getBoundingClientRect()
   const start = { clientX: box.x + box.width / 2, clientY: box.y + 4 }
   const taken = { ...start, clientX: start.clientX - TAKING_DISTANCE }
   const end = { ...taken, clientX: taken.clientX - PULL_DISTANCE }
-
-  await waitMilliseconds(MEASURE_MILLISECONDS)
 
   await fireEvent.mouseDown(words, { button: 0, buttons: 1, ...start })
   await waitTwoFrames()
@@ -98,7 +104,7 @@ async function pullTheRowToTheLeft(step: PlayStep) {
 }
 
 async function showsTheLastButtons(step: PlayStep) {
-  await waitMilliseconds(MEASURE_MILLISECONDS)
+  await waitForTheMeasure(step.canvas.getByText(copy.shutTitle))
 
   await waitFor(async function showTheLastButton() {
     await expect(readOverhang(step, copy.delete)).toEqual(INSIDE_THE_ROW)
@@ -169,7 +175,7 @@ async function deleteWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function swipeOpen({ canvas, userEvent }: PlayStep) {
-  await waitMilliseconds(100)
+  await waitForTheMeasure(canvas.getByText('Garden ideas'))
 
   const row = findRow(canvas)
 
