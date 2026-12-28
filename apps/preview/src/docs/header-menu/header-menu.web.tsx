@@ -4,7 +4,7 @@ import { Icon } from 'touchmade/icon'
 import copy from '@/copy/site-header.json'
 
 import { MenuWord } from './menu-word'
-import { isMenuOfPage, menus } from './menus'
+import { isMenuOfPage, menus, pricingWord } from './menus'
 import { useHeaderMenu } from './use-header-menu'
 
 // Four words with one panel, which glides from word to word. It follows the
@@ -36,7 +36,7 @@ export function HeaderMenu() {
           >
             <MenuWord
               isCurrent={isMenuOfPage(shownMenu, pathname)}
-              menu={shownMenu}
+              word={shownMenu}
             />
             <button
               aria-controls={`menu-panel-${name}`}
@@ -67,6 +67,10 @@ export function HeaderMenu() {
           </div>
         )
       })}
+
+      <div className="menu-item" id="menu-item-pricing">
+        <MenuWord isCurrent={pathname == pricingWord.href} word={pricingWord} />
+      </div>
     </div>
   )
 }

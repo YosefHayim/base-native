@@ -157,6 +157,7 @@ function isWindowInsideTheSite(address) {
     address.startsWith('/preview/') ||
     address == '/preview-room' ||
     address == '/link-picture' ||
+    address == '/waiting-list' ||
     address == '/+not-found' ||
     address == '/404'
   )

@@ -199,6 +199,8 @@ export function createDocsStyleSheet(): string {
     // Zero wide, not only hidden: a wide one flashes up when the cursor leaves
     // while less motion shortens every transition to 1 ms.
     'input:focus-visible,textarea:focus-visible{outline:0 none}',
+    // An answer takes the keyboard to be read aloud. Nobody can press it.
+    '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
     // Keeps what the keyboard reaches below the settings bar of the design page.
     '#design-result *{scroll-margin-top:160px}',

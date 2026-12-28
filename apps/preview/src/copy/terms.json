@@ -43,7 +43,7 @@
       },
       {
         "name": "The price",
-        "text": "{firstPrice} for the first buyers and {laterPrice} later, in US dollars. You pay once. There is no subscription."
+        "text": "{firstPrice} for the first {firstBuyers} buyers, then {laterPrice}, in US dollars. You pay once. There is no subscription."
       },
       {
         "name": "Who you pay",
@@ -67,7 +67,7 @@
       },
       {
         "name": "The waiting list",
-        "text": "It isn’t open yet. When it is, you are only on it after you press the link in our email. Every email we send you will have a link to leave."
+        "text": "You are only on it after you open the link in our first email and press the button there. If you don’t, we delete your address after 7 days. Every later email has a link to leave."
       }
     ]
   },
