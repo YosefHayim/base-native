@@ -29,6 +29,7 @@ import {
   pickGrabbedPart,
   placeTypedPrice,
   type RangeGrab,
+  readActionSteps,
   readPriceShare,
   settleRange,
 } from './price-range-rules'
@@ -470,13 +471,13 @@ function RangeHandle({
   }
 
   function handleAccessibilityAction(event: AccessibilityActionEvent) {
-    if (event.nativeEvent.actionName == 'increment') {
-      onStep(handle, 1)
+    const steps = readActionSteps(event.nativeEvent.actionName, disabled)
+
+    if (steps == 0) {
+      return
     }
 
-    if (event.nativeEvent.actionName == 'decrement') {
-      onStep(handle, -1)
-    }
+    onStep(handle, steps)
   }
 
   // A phone takes only whole numbers here, so it gets the words alone.

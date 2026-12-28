@@ -6,6 +6,7 @@ import {
   moveRange,
   pickGrabbedPart,
   placeTypedPrice,
+  readActionSteps,
   readTypedPrice,
   settleRange,
 } from './price-range-rules'
@@ -103,4 +104,15 @@ describe('how many are in the range', function describeCounting() {
     expect(countInRange([4, 10, 20, 2], [10, 30], limits)).toBe(30)
     expect(countInRange([4, 10, 20, 2], [5, 30], limits)).toBe(32)
   })
+})
+
+test('a switched-off price range ignores a screen reader', function staysStill() {
+  expect(readActionSteps('increment', true)).toBe(0)
+  expect(readActionSteps('decrement', true)).toBe(0)
+})
+
+test('a screen reader moves a price one step', function movesOneStep() {
+  expect(readActionSteps('increment', false)).toBe(1)
+  expect(readActionSteps('decrement', false)).toBe(-1)
+  expect(readActionSteps('activate', false)).toBe(0)
 })

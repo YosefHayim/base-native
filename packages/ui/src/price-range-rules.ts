@@ -163,6 +163,26 @@ export function settleRange(
   }
 }
 
+// What a screen reader asks for. A switched-off range does not move.
+export function readActionSteps(
+  actionName: string,
+  isDisabled: boolean,
+): number {
+  if (isDisabled) {
+    return 0
+  }
+
+  if (actionName == 'increment') {
+    return 1
+  }
+
+  if (actionName == 'decrement') {
+    return -1
+  }
+
+  return 0
+}
+
 // What somebody types counts as it is. The other price moves out of the way.
 export function placeTypedPrice(
   range: PriceRangeValue,
