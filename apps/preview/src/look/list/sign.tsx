@@ -57,19 +57,22 @@ export function SignDrawing({ sign, size }: SignDrawingProps) {
 
 interface SignShapeProps {
   shape: IconShape
+  look?: { fill?: string }
 }
 
-function SignShape({ shape }: SignShapeProps) {
+// A line of any length counts as 1, so all are drawn at one speed.
+export function SignShape({ shape, look }: SignShapeProps) {
   switch (shape.kind) {
     case 'path':
-      // One line of any length counts as 1, so all are drawn at one speed.
-      return <path d={shape.d} pathLength={1} />
+      return <path d={shape.d} pathLength={1} style={look} />
 
     case 'box':
       return (
         <rect
           height={shape.height}
+          pathLength={1}
           rx={shape.corner}
+          style={look}
           width={shape.width}
           x={shape.x}
           y={shape.y}
@@ -77,7 +80,15 @@ function SignShape({ shape }: SignShapeProps) {
       )
 
     case 'circle':
-      return <circle cx={shape.cx} cy={shape.cy} r={shape.r} />
+      return (
+        <circle
+          cx={shape.cx}
+          cy={shape.cy}
+          pathLength={1}
+          r={shape.r}
+          style={look}
+        />
+      )
 
     case 'dot':
       return (
