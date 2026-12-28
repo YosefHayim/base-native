@@ -653,9 +653,10 @@ export function clampThumb(
     return min
   }
 
-  const isAboveMax = candidate > max
+  // The maximum need not be on a step, so it never snaps away from itself.
+  const isAtOrAboveMax = candidate >= max
 
-  if (isAboveMax) {
+  if (isAtOrAboveMax) {
     return max
   }
 
@@ -674,7 +675,8 @@ export function clampThumb(
     return max
   }
 
-  return snapped
+  // Adding up steps such as 0.1 leaves a tiny rest that the app would get.
+  return Number(snapped.toFixed(10))
 }
 
 // The sideways arrows follow what is seen: from right to left the value grows
