@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useCallback, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '@/en.json'
@@ -61,9 +61,19 @@ export function Phones({
   room,
   wordsBesideHeight,
 }: PhonesProps) {
-  const [hint, setHint] = useState<string | undefined>()
+  const [hints, setHints] = useState<HintOfPhone>({})
   const [chosenAt, setChosenAt] = useState(0)
   const choice = usePhoneChoice()
+  const hint = pickHint(hints, choice)
+
+  const tellHint = useCallback(function tellHint(
+    device: PhoneKind,
+    nextHint: string | undefined,
+  ) {
+    setHints(function keepOtherPhone(current) {
+      return { ...current, [device]: nextHint }
+    })
+  }, [])
 
   const phonesTop = SWITCH_HEIGHT + GAP_BELOW_SWITCH
   let phonesHeight = room.height - phonesTop - ROOM_FOR_SHADOW
@@ -105,7 +115,7 @@ export function Phones({
               kind: 'phone',
               device: kind,
               phoneWidth,
-              onHint: setHint,
+              onHint: tellHint,
             }}
           >
             {/* Some screens bring a switch of their own above the phone. */}
@@ -177,6 +187,21 @@ export function Phones({
 
 const phoneNames = { iphone: en.stageIphone, android: en.stageAndroid }
 
+type HintOfPhone = Partial<Record<PhoneKind, string | undefined>>
+
+// An empty hint keeps its place: that phone says something of its own there.
+function pickHint(hints: HintOfPhone, choice: PhoneChoice) {
+  if (choice != 'both') {
+    return hints[choice]
+  }
+
+  if (hints.iphone == '' || hints.android == '') {
+    return ''
+  }
+
+  return hints.iphone ?? hints.android
+}
+
 function readDistance(iphoneMiddle: number, androidMiddle: number) {
   return androidMiddle - iphoneMiddle - SPACE_BETWEEN_SLOTS
 }
@@ -205,7 +230,9 @@ const looks = StyleSheet.create({
   slidingRow: {
     overflow: 'scroll',
   },
+  // The button of a phone below it stands in the same place.
   hint: {
+    pointerEvents: 'none',
     height: HINT_HEIGHT,
     maxWidth: 420,
     marginTop: GAP_ABOVE_HINT,

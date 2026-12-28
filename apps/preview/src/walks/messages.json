@@ -1,0 +1,301 @@
+{
+  "newTime": "09:31",
+  "today": "Today",
+  "people": [
+    {
+      "id": "studio",
+      "line": "Maya, Omer, Noa and you",
+      "unreadCount": 3,
+      "messages": [
+        {
+          "id": "stand",
+          "text": "We got stand 14, right beside the bakery",
+          "day": "Today",
+          "time": "08:31",
+          "author": "Maya"
+        },
+        {
+          "id": "smell",
+          "text": "Nobody will look at our bowls. They'll smell the bread.",
+          "day": "Today",
+          "time": "08:33",
+          "author": "Omer"
+        },
+        {
+          "id": "full",
+          "text": "Then we sell bowls to people with bread",
+          "day": "Today",
+          "time": "08:34",
+          "mine": true,
+          "answerTo": "smell"
+        },
+        {
+          "id": "table",
+          "text": "I have a table and a cloth",
+          "day": "Today",
+          "time": "08:40",
+          "author": "Maya"
+        },
+        {
+          "id": "van",
+          "text": "And I have the van until six",
+          "day": "Today",
+          "time": "08:41",
+          "author": "Omer"
+        },
+        {
+          "id": "warm",
+          "text": "The kiln is still warm, don't open it before noon",
+          "day": "Today",
+          "time": "09:26",
+          "author": "Maya"
+        }
+      ],
+      "answers": ["Good, then I'll bring the coffee", "See you at the kiln"]
+    },
+    {
+      "id": "noa",
+      "userName": "@noa.clay",
+      "line": "Cups, bowls and the odd teapot. I share a gas kiln with six people in Haifa.",
+      "unreadCount": 2,
+      "messages": [
+        {
+          "id": "warm",
+          "text": "Is the kiln still warm?",
+          "day": "Monday",
+          "time": "17:20"
+        },
+        {
+          "id": "until-noon",
+          "text": "Until noon tomorrow. I'd leave it closed.",
+          "day": "Monday",
+          "time": "17:24",
+          "mine": true
+        },
+        {
+          "id": "patience",
+          "text": "Good, I can be patient. Sometimes.",
+          "day": "Monday",
+          "time": "17:25"
+        },
+        {
+          "id": "blue",
+          "text": "Your blue bowls came out beautifully",
+          "day": "Today",
+          "time": "08:58",
+          "mine": true
+        },
+        {
+          "id": "all-ten",
+          "text": "All ten? None of them cracked?",
+          "day": "Today",
+          "time": "09:04"
+        },
+        {
+          "id": "nine",
+          "text": "Nine. The tenth is now a very good pen holder.",
+          "day": "Today",
+          "time": "09:06",
+          "mine": true
+        },
+        {
+          "id": "thursday",
+          "text": "Shall we glaze the others on Thursday?",
+          "day": "Today",
+          "time": "09:12"
+        },
+        {
+          "id": "coffee",
+          "text": "I'll bring the good coffee",
+          "day": "Today",
+          "time": "09:12"
+        }
+      ],
+      "answers": [
+        "Perfect. Ten o'clock?",
+        "Let me call you, that's quicker",
+        "Haha, deal"
+      ]
+    },
+    {
+      "id": "omer",
+      "userName": "@omer.katz",
+      "line": "Throws ten bowls before breakfast. All of them blue.",
+      "unreadCount": 1,
+      "messages": [
+        {
+          "id": "order",
+          "text": "What did the restaurant order in the end?",
+          "day": "Today",
+          "time": "08:20",
+          "mine": true
+        },
+        {
+          "id": "ten",
+          "text": "Ten bowls, all the same blue",
+          "day": "Today",
+          "time": "08:47"
+        }
+      ],
+      "answers": [
+        "I'll have them on Friday",
+        "And one more, in case I drop one"
+      ]
+    },
+    {
+      "id": "lena",
+      "userName": "@lena.brandt",
+      "line": "Owns a flower shop and never enough vases.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "market",
+          "text": "We met at the market, I bought the tall vase",
+          "day": "Tuesday",
+          "time": "15:02"
+        },
+        {
+          "id": "price",
+          "text": "How much is the small vase?",
+          "day": "Tuesday",
+          "time": "15:03"
+        }
+      ],
+      "answers": ["Yes, please keep it!", "I'll come by on Saturday"]
+    },
+    {
+      "id": "clay",
+      "line": "Stoneware, porcelain and glazes since 1984.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "order",
+          "text": "Could the 40 kg arrive before Thursday?",
+          "day": "Tuesday",
+          "time": "10:15",
+          "mine": true
+        },
+        {
+          "id": "leaves",
+          "text": "Your 40 kg of stoneware leave today",
+          "day": "Tuesday",
+          "time": "11:40"
+        }
+      ],
+      "answers": ["Our driver calls you an hour before", "With pleasure"]
+    },
+    {
+      "id": "daniel",
+      "userName": "@daniel.roth",
+      "line": "Runs the restaurant on the corner.",
+      "unreadCount": 1,
+      "messages": [
+        {
+          "id": "plates",
+          "text": "The plates are here. My cooks fight over them.",
+          "day": "Monday",
+          "time": "12:10"
+        },
+        {
+          "id": "thanks",
+          "text": "Then nobody may drop one",
+          "day": "Monday",
+          "time": "12:14",
+          "mine": true
+        },
+        {
+          "id": "invoice",
+          "text": "Could you send me the invoice again?",
+          "day": "Monday",
+          "time": "16:05"
+        }
+      ],
+      "answers": ["Thank you, paid this afternoon", "Come and eat with us soon"]
+    },
+    {
+      "id": "ines",
+      "userName": "@ines.duarte",
+      "line": "Prints on everything that is flat.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "where",
+          "text": "Where do I find you on Sunday?",
+          "day": "Sunday",
+          "time": "09:20"
+        },
+        {
+          "id": "stand",
+          "text": "See you at the market, stand 14",
+          "day": "Sunday",
+          "time": "09:41",
+          "mine": true
+        }
+      ],
+      "answers": ["I'll bring the new prints", "Save me a cup"]
+    },
+    {
+      "id": "jonas",
+      "userName": "@jonas.weber",
+      "line": "Tall vases, mostly blue. Teaches on Tuesdays.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "glaze",
+          "text": "Do you have any of the blue glaze left?",
+          "day": "Saturday",
+          "time": "13:30"
+        },
+        {
+          "id": "ready",
+          "text": "The glaze is ready, come by whenever you like",
+          "day": "Saturday",
+          "time": "14:02",
+          "mine": true
+        }
+      ],
+      "answers": ["Tomorrow after class?", "You save my week"]
+    },
+    {
+      "id": "maya",
+      "userName": "@maya.cohen",
+      "line": "Teapots. Only teapots.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "lid",
+          "text": "Does the new lid fit?",
+          "day": "2 January",
+          "time": "18:15",
+          "mine": true
+        },
+        {
+          "id": "fits",
+          "text": "It fits! Third try",
+          "day": "2 January",
+          "time": "18:22"
+        }
+      ],
+      "answers": ["I'll show you on Thursday", "The next one is yours"]
+    }
+  ],
+  "file": {
+    "name": "blue-bowls.jpg",
+    "kind": "JPG",
+    "description": "1.2 MB"
+  },
+  "words": {
+    "inbox": "Messages",
+    "profile": "Profile",
+    "incomingCall": "Incoming call",
+    "newMessage": "New message",
+    "newMessageLine": "Who is it for?",
+    "online": "Online",
+    "talkTo": "Get in touch",
+    "call": "Voice call",
+    "videoCall": "Video call",
+    "noAnswer": "No answer",
+    "missedCall": "Missed call",
+    "callNote": "About Thursday"
+  }
+}

@@ -7,12 +7,15 @@ import en from '@/en.json'
 
 import { type PhoneKind, PhoneStage } from './phone-stage'
 import { type PhoneGround, ScreenGroundContext } from './stage/stage-state'
+import { StartAgain } from './start-again'
 
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
   hint?: string
   isFull?: boolean
   hasLightSigns?: boolean
+  // Shows a button below the phone, in the place of the hint.
+  onStartAgain?: () => void
   children: ReactNode
 }
 
@@ -22,6 +25,7 @@ export function ScreenPhone({
   hint,
   isFull = false,
   hasLightSigns = false,
+  onStartAgain,
   children,
 }: ScreenPhoneProps) {
   const ground = useContext(ScreenGroundContext)
@@ -32,6 +36,7 @@ export function ScreenPhone({
         hasLightSigns={hasLightSigns}
         hint={hint}
         isFull={isFull}
+        onStartAgain={onStartAgain}
       >
         {children}
       </PhoneWithSwitch>
@@ -39,7 +44,9 @@ export function ScreenPhone({
   }
 
   if (ground.kind == 'window') {
-    return <View style={looks.window}>{children}</View>
+    return (
+      <View style={[looks.window, { height: ground.height }]}>{children}</View>
+    )
   }
 
   return (
@@ -48,6 +55,7 @@ export function ScreenPhone({
       hasLightSigns={hasLightSigns}
       hint={hint}
       isFull={isFull}
+      onStartAgain={onStartAgain}
     >
       {children}
     </PhoneOnStage>
@@ -59,6 +67,7 @@ interface PhoneOnStageProps {
   hint: string | undefined
   isFull: boolean
   hasLightSigns: boolean
+  onStartAgain: (() => void) | undefined
   children: ReactNode
 }
 
@@ -67,27 +76,41 @@ function PhoneOnStage({
   hint,
   isFull,
   hasLightSigns,
+  onStartAgain,
   children,
 }: PhoneOnStageProps) {
   const { device, phoneWidth, onHint } = ground
+  let shownHint = hint
+
+  if (hint != null && onStartAgain != null) {
+    shownHint = ''
+  }
 
   // Before the first drawing, so the phone doesn't change its size after it.
   useLayoutEffect(
     function tellHint() {
-      onHint(hint)
+      onHint(device, shownHint)
     },
-    [hint, onHint],
+    [device, shownHint, onHint],
   )
 
   return (
-    <PhoneStage
-      device={device}
-      hasLightSigns={hasLightSigns}
-      isFull={isFull}
-      width={phoneWidth}
-    >
-      {children}
-    </PhoneStage>
+    <View>
+      <PhoneStage
+        device={device}
+        hasLightSigns={hasLightSigns}
+        isFull={isFull}
+        width={phoneWidth}
+      >
+        {children}
+      </PhoneStage>
+
+      {onStartAgain != null && (
+        <View style={looks.belowPhone}>
+          <StartAgain onPress={onStartAgain} />
+        </View>
+      )}
+    </View>
   )
 }
 
@@ -95,6 +118,7 @@ interface PhoneWithSwitchProps {
   hint: string | undefined
   isFull: boolean
   hasLightSigns: boolean
+  onStartAgain: (() => void) | undefined
   children: ReactNode
 }
 
@@ -102,6 +126,7 @@ function PhoneWithSwitch({
   hint,
   isFull,
   hasLightSigns,
+  onStartAgain,
   children,
 }: PhoneWithSwitchProps) {
   const [device, setDevice] = useState<PhoneKind>('iphone')
@@ -130,7 +155,10 @@ function PhoneWithSwitch({
         {children}
       </PhoneStage>
 
-      {hint != null && <Text style={looks.hint}>{hint}</Text>}
+      {onStartAgain != null && <StartAgain onPress={onStartAgain} />}
+      {hint != null && onStartAgain == null && (
+        <Text style={looks.hint}>{hint}</Text>
+      )}
     </View>
   )
 }
@@ -138,8 +166,15 @@ function PhoneWithSwitch({
 const looks = StyleSheet.create({
   window: {
     width: '100%',
-    flex: 1,
-    minHeight: 0,
+  },
+  // Below the shadow, and without a place of its own, so the phone never moves.
+  belowPhone: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    marginTop: 32,
   },
   place: {
     alignItems: 'center',

@@ -44,6 +44,8 @@
   "stageDevice": "Screen size",
   "stagePhone": "Phone",
   "stagePhones": "Which phone",
+  "stageStartAgain": "Start again",
+  "stageBrowserBack": "Back in the browser",
   "stageIphone": "iPhone",
   "stageAndroid": "Android",
   "stageBothPhones": "Both",

@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 
-import { BrowserDevice } from '@/devices/browser-device'
+import { BROWSER_BARS_HEIGHT, BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import en from '@/en.json'
 
@@ -43,8 +43,6 @@ const HEIGHT_AROUND_ROOM = 354
 
 // Where the shadow of a tablet or a browser falls.
 const ROOM_FOR_SHADOW = 16
-
-const windowGround = { kind: 'window' } as const
 
 export function StageObject(props: StageObjectProps) {
   const { playground, device } = props
@@ -136,15 +134,9 @@ function Piece({
 
   if (playground?.isScreen == true) {
     return (
-      <ScreenGroundContext value={windowGround}>
-        <BrowserDevice
-          height={Math.min(640, room.height - ROOM_FOR_SHADOW)}
-          title={title}
-          width={Math.min(980, room.width)}
-        >
-          {piece}
-        </BrowserDevice>
-      </ScreenGroundContext>
+      <Browser room={room} title={title}>
+        {piece}
+      </Browser>
     )
   }
 
@@ -154,6 +146,40 @@ function Piece({
 interface DrawnDeviceProps {
   room: StageRoom
   children: ReactNode
+}
+
+interface BrowserProps extends DrawnDeviceProps {
+  title: string
+}
+
+// Its back button leads back through the app in it.
+function Browser({ room, title, children }: BrowserProps) {
+  const [way, setWay] = useState<{ goBack: (() => void) | null }>({
+    goBack: null,
+  })
+  const height = Math.min(640, room.height - ROOM_FOR_SHADOW)
+
+  return (
+    <ScreenGroundContext
+      value={{
+        kind: 'window',
+        device: 'web',
+        height: height - BROWSER_BARS_HEIGHT,
+        onBackChange(goBack) {
+          setWay({ goBack })
+        },
+      }}
+    >
+      <BrowserDevice
+        height={height}
+        title={title}
+        width={Math.min(980, room.width)}
+        onBack={way.goBack}
+      >
+        {children}
+      </BrowserDevice>
+    </ScreenGroundContext>
+  )
 }
 
 // A component without a device around it. The stage grows with a tall one, so

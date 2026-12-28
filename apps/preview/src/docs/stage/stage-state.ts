@@ -28,11 +28,20 @@ export interface PhoneGround {
   device: PhoneKind
   phoneWidth: number
   // One hint stands below both phones, so the stage shows it.
-  onHint: (hint: string | undefined) => void
+  onHint: (device: PhoneKind, hint: string | undefined) => void
+}
+
+interface WindowGround {
+  kind: 'window'
+  device: 'tablet' | 'web'
+  // An app fills its window exactly, and what is longer scrolls inside it.
+  height: number
+  // The browser around the app has a back button of its own.
+  onBackChange?: (goBack: (() => void) | null) => void
 }
 
 // What a whole app screen stands on: a phone of the stage, or a window that is
 // already the screen of a device.
-type ScreenGround = PhoneGround | { kind: 'window' }
+type ScreenGround = PhoneGround | WindowGround
 
 export const ScreenGroundContext = createContext<ScreenGround | null>(null)

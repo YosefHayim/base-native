@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import type { CallKind } from 'touchmade/incoming-call-screen'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/call-screen.json'
-import { CallExample } from '@/docs/call-example'
 import { ComponentPage } from '@/docs/component-page'
+import { MessagesPhone } from '@/docs/messages-phone'
 import { describeWords } from '@/docs/screen-words'
 
 import { CallScreenPreview } from './call-screen-preview'
@@ -29,10 +30,10 @@ export function CallScreenPage() {
 }
 
 function CallNoa() {
-  const [kind, setKind] = useState('video')
+  const [kind, setKind] = useState<CallKind>('video')
 
   function chooseKind(nextKind: string) {
-    if (nextKind != '') {
+    if (nextKind == 'video' || nextKind == 'voice') {
       setKind(nextKind)
     }
   }
@@ -51,7 +52,12 @@ function CallNoa() {
         <ToggleGroupItem value="voice">{copy.voice}</ToggleGroupItem>
       </ToggleGroup>
 
-      <CallExample hasVideo={kind == 'video'} key={kind} />
+      <MessagesPhone
+        key={kind}
+        callKind={kind}
+        hint={copy.hint}
+        startsAt="call"
+      />
     </View>
   )
 }
