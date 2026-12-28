@@ -1,6 +1,6 @@
 {
   "title": "Confirm slider",
-  "description": "A button for things that must not happen by accident. A person slides it to the end, or presses it and holds on.",
+  "description": "A button for things that must not happen by accident. One version slides to the end or is pressed twice, the other is held until it is full.",
   "showcase": {
     "place": "Osteria Fiume",
     "table": "Table 12, Friday 14 May 2027",
