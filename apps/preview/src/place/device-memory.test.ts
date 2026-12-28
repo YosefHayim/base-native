@@ -51,24 +51,26 @@ test('only the street block, its exactness and the moment are kept', () => {
   })
 })
 
-test('a place is remembered for 30 days, and then deleted', () => {
+test('a place counts for 30 days, and is deleted when it is read after that', () => {
   const notes = useStorage(new Map())
 
-  keepPlaceAt(NOW - 29 * DAY)
+  keepPlaceAt(NOW - 30 * DAY + 1)
   expect(placeMemory.read()?.latitude).toBe(38.714)
 
   keepPlaceAt(NOW - 30 * DAY)
+  expect(notes.has(MY_PLACE)).toBe(true)
   expect(placeMemory.read()).toBe(null)
-  expect(notes.size).toBe(0)
+  expect(notes.has(MY_PLACE)).toBe(false)
 })
 
-test('forgetting deletes it at once', () => {
+test('forgetting deletes it at once, and only the moment of forgetting stays', () => {
   const notes = useStorage(new Map())
 
   keepPlaceAt(NOW)
   placeMemory.forget()
 
-  expect(notes.size).toBe(0)
+  expect(notes.has(MY_PLACE)).toBe(false)
+  expect([...notes.values()]).toEqual([`${NOW}`])
 })
 
 test.each([

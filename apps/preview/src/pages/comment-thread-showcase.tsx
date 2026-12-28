@@ -5,7 +5,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/comment-thread.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
-import { readComments } from '@/pages/comment-thread-people'
+import { readComments, writer } from '@/pages/comment-thread-people'
 import { Poster } from '@/pages/comment-thread-poster'
 
 const threads = copy.showcaseThreads.map(function readThread(thread) {
@@ -81,7 +81,7 @@ export function CommentThreadShowcase() {
                 onResolvedChange={followResolved}
                 quote={quote}
                 resolved={resolvedIds.includes(id)}
-                user={copy.people.noa}
+                user={writer}
               />
             </View>
           )

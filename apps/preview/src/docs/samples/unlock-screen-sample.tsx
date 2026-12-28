@@ -3,6 +3,7 @@ import { UnlockScreen } from 'touchmade/unlock-screen'
 import copy from '@/copy/unlock-screen.json'
 
 import { exampleApp } from '../example-app'
+import { giveFace } from '../example-people'
 import { ScreenSample } from './screen-sample'
 
 export function UnlockScreenSample() {
@@ -10,7 +11,7 @@ export function UnlockScreenSample() {
     <ScreenSample>
       <UnlockScreen
         kind="pin"
-        person={{ name: copy.person }}
+        person={giveFace({ name: copy.person })}
         onUnlock={exampleApp.saysYes}
       />
     </ScreenSample>

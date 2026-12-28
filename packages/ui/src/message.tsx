@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactElement,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -13,12 +7,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import { TextField } from './text-field'
 
 type MessageAlign = 'start' | 'end'
 
@@ -85,40 +77,6 @@ interface MessageStatusProps {
 interface MessageReactionProps {
   label: string
   count: number
-  style?: StyleProp<ViewStyle>
-}
-
-interface SentLine {
-  id: string
-  note: string
-}
-
-interface SentLineListProps {
-  lines: readonly SentLine[]
-}
-
-type MessageComposerLayout = 'minimal' | 'textarea' | 'advanced'
-
-interface MessageComposerControlsProps {
-  layout: MessageComposerLayout
-  fieldLabel: string
-  placeholder: string
-  typedNote: string
-  onType: (typedNote: string) => void
-  sendLabel: string
-  secondaryLabel: string
-  onSecondaryPress: () => void
-  onSend: () => void
-}
-
-interface MessageComposerProps {
-  layout: MessageComposerLayout
-  fieldLabel: string
-  placeholder: string
-  sendLabel: string
-  secondaryLabel: string
-  onSecondaryPress?: () => void
-  onSend?: (note: string) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -238,159 +196,8 @@ export function MessageReaction({ label, count, style }: MessageReactionProps) {
   )
 }
 
-function SentLineList({ lines }: SentLineListProps) {
-  const looks = useLooks(describeLooks)
-  const isListEmpty = lines.length == 0
-
-  if (isListEmpty) {
-    return null
-  }
-
-  return (
-    <View style={looks.sentList}>
-      {lines.map(function showSentLine(line) {
-        return (
-          <Text key={line.id} style={looks.sentLine}>
-            {line.note}
-          </Text>
-        )
-      })}
-    </View>
-  )
-}
-
-function MessageComposerControls({
-  layout,
-  fieldLabel,
-  placeholder,
-  typedNote,
-  onType,
-  sendLabel,
-  secondaryLabel,
-  onSecondaryPress,
-  onSend,
-}: MessageComposerControlsProps): ReactElement {
-  const looks = useLooks(describeLooks)
-  const typedField = (
-    <TextField
-      label={fieldLabel}
-      placeholder={placeholder}
-      value={typedNote}
-      onChangeText={onType}
-    />
-  )
-
-  switch (layout) {
-    case 'minimal':
-      return (
-        <View style={looks.oneLine}>
-          <View style={looks.fieldGrow}>{typedField}</View>
-          <Button label={sendLabel} onPress={onSend} />
-        </View>
-      )
-
-    case 'textarea':
-      return (
-        <View style={looks.tallCard}>
-          {typedField}
-
-          <View style={looks.actionsEnd}>
-            <Button label={sendLabel} onPress={onSend} />
-          </View>
-        </View>
-      )
-
-    case 'advanced':
-      return (
-        <View style={looks.tallCard}>
-          {typedField}
-
-          <View style={looks.actionsSpread}>
-            <Button
-              label={secondaryLabel}
-              onPress={onSecondaryPress}
-              variant="secondary"
-            />
-            <Button label={sendLabel} onPress={onSend} />
-          </View>
-        </View>
-      )
-  }
-}
-
-export function MessageComposer({
-  layout,
-  fieldLabel,
-  placeholder,
-  sendLabel,
-  secondaryLabel,
-  onSecondaryPress,
-  onSend,
-  style,
-}: MessageComposerProps) {
-  const looks = useLooks(describeLooks)
-  const [typedNote, setTypedNote] = useState('')
-  const [sentLines, setSentLines] = useState<readonly SentLine[]>([])
-  const [nextLineId, setNextLineId] = useState(firstLineId)
-
-  function handleType(nextNote: string) {
-    setTypedNote(nextNote)
-  }
-
-  function handleSend() {
-    const isLineEmpty = typedNote == ''
-
-    if (isLineEmpty) {
-      return
-    }
-
-    const lineIdStep = 1
-    const followingLineId = nextLineId + lineIdStep
-
-    const sentLine = {
-      id: String(nextLineId),
-      note: typedNote,
-    }
-    const nextLines = [...sentLines, sentLine]
-
-    setSentLines(nextLines)
-    setNextLineId(followingLineId)
-    setTypedNote('')
-
-    if (onSend != null) {
-      onSend(typedNote)
-    }
-  }
-
-  function handleSecondaryPress() {
-    if (onSecondaryPress != null) {
-      onSecondaryPress()
-    }
-  }
-
-  return (
-    <View style={[looks.composer, style]}>
-      <SentLineList lines={sentLines} />
-
-      <MessageComposerControls
-        fieldLabel={fieldLabel}
-        layout={layout}
-        placeholder={placeholder}
-        secondaryLabel={secondaryLabel}
-        sendLabel={sendLabel}
-        typedNote={typedNote}
-        onSecondaryPress={handleSecondaryPress}
-        onSend={handleSend}
-        onType={handleType}
-      />
-    </View>
-  )
-}
-
 const circleDivisor = 2
-const fieldFlex = 1
 const lineWidth = 1
-const tallComposerMinHeight = 160
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -449,47 +256,6 @@ function describeLooks(design: Design) {
     },
     footerEnd: {
       justifyContent: 'flex-end',
-    },
-    composer: {
-      width: '100%',
-      gap: design.actionGap,
-    },
-    sentList: {
-      gap: design.captionGap,
-    },
-    sentLine: {
-      color: design.foreground,
-      fontSize: design.bodySize,
-    },
-    oneLine: {
-      flexDirection: 'row',
-      alignItems: 'flex-end',
-      gap: design.actionGap,
-      width: '100%',
-    },
-    fieldGrow: {
-      flex: fieldFlex,
-      minWidth: 0,
-    },
-    tallCard: {
-      minHeight: tallComposerMinHeight,
-      justifyContent: 'space-between',
-      gap: design.actionGap,
-      width: '100%',
-      padding: design.dialogGap,
-      borderWidth: lineWidth,
-      borderColor: design.border,
-      borderRadius: design.radiusLarge,
-      backgroundColor: design.background,
-    },
-    actionsEnd: {
-      flexDirection: 'row',
-      justifyContent: 'flex-end',
-    },
-    actionsSpread: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
     },
     receiptSent: {
       color: design.mutedForeground,
@@ -563,6 +329,5 @@ function pickReceiptLook(
 const messageAlignStart: MessageAlignShare = { align: 'start' }
 
 const sharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
-const firstLineId = 0
 
 prepareLooks(describeLooks)

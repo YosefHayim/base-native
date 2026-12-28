@@ -7,15 +7,10 @@ import { ThemeScope } from '@/docs/theme-scope'
 import { effectClock } from './clock'
 import { drawEffect } from './draw-effect'
 import type { EffectPictureProps } from './effect-picture'
-import {
-  calmDown,
-  type EffectMoment,
-  HALFWAY_TO_DARK,
-  type LeftOutMovement,
-  readEffectMoment,
-} from './loop'
+import { type EffectMoment, HALFWAY_TO_DARK, readEffectMoment } from './loop'
 import { ReadingScreen } from './reading-screen'
 import { READING_SCREEN } from './reading-screen-size'
+import { createSmallBox } from './small-box'
 
 export function EffectPicture({ spread, startTime }: EffectPictureProps) {
   const isMotionReduced = useReducedMotion()
@@ -23,7 +18,6 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
   const pictureRef = useRef<HTMLDivElement>(null)
   const lightRef = useRef<HTMLDivElement>(null)
   const darkRef = useRef<HTMLDivElement>(null)
-  const leftOut = useRef<LeftOutMovement>({ newTheme: null })
 
   useEffect(
     function playEffect() {
@@ -37,11 +31,9 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
 
       const pages = { light, dark }
       const isRightToLeft = direction == 'rtl'
-      let shownMoment: EffectMoment | null = null
 
       function drawMoment(moment: EffectMoment) {
         drawEffect({ pages, spread, moment, isRightToLeft })
-        shownMoment = moment
       }
 
       if (isMotionReduced) {
@@ -50,27 +42,20 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
         return
       }
 
-      function drawBox(clockMilliseconds: number, isPagePlaying: boolean) {
-        const moment = calmDown(
-          readEffectMoment(clockMilliseconds, startTime),
-          leftOut.current,
-          isPagePlaying,
-        )
-        const isResting =
-          shownMoment?.newTheme == moment.newTheme &&
-          shownMoment.progress == moment.progress
-
-        if (isResting == false) {
-          drawMoment(moment)
-        }
-      }
+      const box = createSmallBox({
+        readMoment(clockMilliseconds) {
+          return readEffectMoment(clockMilliseconds, startTime)
+        },
+        show: drawMoment,
+      })
 
       const observer = new IntersectionObserver(
         function moveOnlyWhileSeen(places) {
           if (places.at(-1)?.isIntersecting) {
-            effectClock.follow(drawBox)
+            effectClock.follow(box.drawAt)
           } else {
-            effectClock.leave(drawBox)
+            effectClock.leave(box.drawAt)
+            box.rest()
           }
         },
         // A box takes up the clock just before it is seen, so it doesn't change
@@ -82,7 +67,7 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
 
       return function stopEffect() {
         observer.disconnect()
-        effectClock.leave(drawBox)
+        effectClock.leave(box.drawAt)
       }
     },
     [direction, isMotionReduced, spread, startTime],

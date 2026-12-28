@@ -15,7 +15,10 @@ import {
 } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
+import { facesByName, giveFace } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const colleagues = copy.people.map(giveFace)
 
 interface TaskComment {
   id: string
@@ -62,7 +65,7 @@ export function MentionInputShowcase() {
         label={copy.fieldLabel}
         maxLines={4}
         onSend={addComment}
-        people={copy.people}
+        people={colleagues}
         peopleLabel={copy.peopleLabel}
         placeholder={copy.placeholder}
         sendLabel={copy.sendLabel}
@@ -74,7 +77,13 @@ export function MentionInputShowcase() {
 function showComment({ id, writer, message }: TaskComment) {
   return (
     <View key={id} style={looks.comment}>
-      <Avatar blinks={false} entrance="none" name={writer} size="sm" />
+      <Avatar
+        blinks={false}
+        entrance="none"
+        name={writer}
+        person={facesByName[writer]}
+        size="sm"
+      />
       <View style={looks.words}>
         <Text style={looks.writer}>{writer}</Text>
         <MentionText message={message} />

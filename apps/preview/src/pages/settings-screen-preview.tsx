@@ -2,6 +2,7 @@ import { SettingsScreen } from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 import { exampleApp } from '@/docs/example-app'
+import { giveFace } from '@/docs/example-people'
 import { kilnFacts } from '@/docs/kiln-facts'
 import type { ScreenStep } from '@/docs/played-screen'
 import { ScreenState, ScreenStates } from '@/docs/screen-states'
@@ -69,7 +70,7 @@ export function SettingsScreenPreview() {
               ],
             },
           ]}
-          person={copy.person}
+          person={giveFace(copy.person)}
           onBack={exampleApp.opensAnotherScreen}
         />
       </ScreenState>

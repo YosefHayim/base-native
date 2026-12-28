@@ -47,8 +47,8 @@
   "api": [
     {
       "name": "person",
-      "kind": "{ name: string; picture?: ReactNode }",
-      "notes": "Who invites. Without a picture they get their own drawing. Required."
+      "kind": "InviteGuest",
+      "notes": "{ name, picture?, person? }: who invites. Without a picture they get their own drawing, and person is how it looks, as in Avatar. Required."
     },
     {
       "name": "link",
@@ -68,7 +68,7 @@
     {
       "name": "friends",
       "kind": "readonly InvitedFriend[]",
-      "notes": "{ id, name, hasJoined, line, picture }. Whoever joined takes a seat at the top."
+      "notes": "{ id, name, hasJoined, line, picture, person }. Whoever joined takes a seat at the top."
     },
     {
       "name": "onCopy",

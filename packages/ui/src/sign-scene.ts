@@ -237,10 +237,9 @@ function turnToNextSide(
     [
       [start, 0],
       [start + length * 0.2, -7],
-      [arrival, SIDE_ANGLE + 6],
-      [arrival + 0.11, SIDE_ANGLE - 3],
-      [arrival + 0.22, SIDE_ANGLE + 0.8],
-      [arrival + 0.32, SIDE_ANGLE],
+      [arrival, SIDE_ANGLE + 4],
+      [arrival + 0.08, SIDE_ANGLE - 1.5],
+      [arrival + 0.15, SIDE_ANGLE],
     ],
     seconds,
   )

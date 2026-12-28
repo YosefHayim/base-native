@@ -199,6 +199,8 @@ export function createDocsStyleSheet(): string {
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
+    // A new page would come in with the old colors of its links, still fading.
+    'html:active-view-transition a{transition:none}',
     '@keyframes docsPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
   ].join('')

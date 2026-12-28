@@ -1,4 +1,9 @@
-import { type CSSProperties, type RefObject, useEffect, useRef } from 'react'
+import {
+  type CSSProperties,
+  type RefObject,
+  useLayoutEffect,
+  useRef,
+} from 'react'
 import type { AppDesign } from 'touchmade/design'
 import { useAppDesign } from 'touchmade/design-provider'
 import { useDirection } from 'touchmade/direction'
@@ -21,16 +26,11 @@ import { useReducedMotion } from 'touchmade/use-reduced-motion'
 import { ThemeScope } from '@/docs/theme-scope'
 
 import { effectClock } from './clock'
-import {
-  calmDown,
-  type EffectMoment,
-  HALFWAY_TO_DARK,
-  type LeftOutMovement,
-  readSceneMoment,
-} from './loop'
+import { type EffectMoment, HALFWAY_TO_DARK, readSceneMoment } from './loop'
 import { ReadingScreen } from './reading-screen'
 import { placeToggle, READING_SCREEN } from './reading-screen-size'
 import type { ScenePictureProps } from './scene-picture'
+import { createSmallBox } from './small-box'
 
 interface SceneDrawing {
   pages: Record<ThemeMode, HTMLElement[]>
@@ -56,11 +56,11 @@ export function ScenePicture({ scene, startTime }: ScenePictureProps) {
   const lightRef = useRef<HTMLDivElement>(null)
   const darkRef = useRef<HTMLDivElement>(null)
   const drawingRef = useRef<HTMLDivElement>(null)
-  const leftOut = useRef<LeftOutMovement>({ newTheme: null })
   const copies = scene.furtherCopies ?? { old: 0, new: 0 }
   const pagesOfEachTheme = Math.max(copies.old, copies.new) + 1
 
-  useEffect(
+  // Before the first drawing on the screen, so a box is never empty.
+  useLayoutEffect(
     function playScene() {
       const picture = pictureRef.current
       const drawing = drawingRef.current
@@ -83,30 +83,22 @@ export function ScenePicture({ scene, startTime }: ScenePictureProps) {
         return
       }
 
-      let shownMoment: EffectMoment | null = null
-
-      function drawBox(clockMilliseconds: number, isPagePlaying: boolean) {
-        const moment = calmDown(
-          readSceneMoment({ clockMilliseconds, startTime, scene }),
-          leftOut.current,
-          isPagePlaying,
-        )
-        const isResting =
-          shownMoment?.newTheme == moment.newTheme &&
-          shownMoment.progress == moment.progress
-
-        if (isResting == false) {
+      const box = createSmallBox({
+        readMoment(clockMilliseconds) {
+          return readSceneMoment({ clockMilliseconds, startTime, scene })
+        },
+        show(moment) {
           showScene({ ...theatre, moment })
-          shownMoment = moment
-        }
-      }
+        },
+      })
 
       const observer = new IntersectionObserver(
         function moveOnlyWhileSeen(places) {
           if (places.at(-1)?.isIntersecting) {
-            effectClock.follow(drawBox)
+            effectClock.follow(box.drawAt)
           } else {
-            effectClock.leave(drawBox)
+            effectClock.leave(box.drawAt)
+            box.rest()
           }
         },
         { scrollMargin: '80px' },
@@ -116,7 +108,7 @@ export function ScenePicture({ scene, startTime }: ScenePictureProps) {
 
       return function stopScene() {
         observer.disconnect()
-        effectClock.leave(drawBox)
+        effectClock.leave(box.drawAt)
       }
     },
     [appDesign, direction, isMotionReduced, scene, startTime],

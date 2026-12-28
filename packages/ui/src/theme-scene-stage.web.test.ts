@@ -26,6 +26,10 @@ function openBrowser() {
       addEventListener() {},
       removeEventListener() {},
 
+      getBoundingClientRect() {
+        return { left: 0, top: 0, width: 1280, height: 800 }
+      },
+
       animate() {
         const page = {
           pause() {},

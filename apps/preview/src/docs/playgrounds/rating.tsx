@@ -31,7 +31,7 @@ export const ratingPlayground = createPlayground({
       <RatingBadge
         title={copy.badgeTitle}
         description={copy.badgeSubtitle}
-        value={5}
+        value={4.8}
       />
     </View>
   ),

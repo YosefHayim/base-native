@@ -204,7 +204,7 @@ export function describeBoards(
 // At rest the page fills the screen up to its corners.
 function measureCorner(seconds: number): number {
   const rounded = smoothen(readShare(seconds, 0.04, 0.2))
-  const filled = smoothen(readShare(seconds, 1.1, 1.36))
+  const filled = smoothen(readShare(seconds, 0.86, 1.1))
 
   return PLATE_CORNER * rounded * (1 - filled)
 }

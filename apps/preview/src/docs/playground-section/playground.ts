@@ -17,6 +17,9 @@ export interface Playground {
   // Choices that an app imports instead of writing them as a word.
   importedChoices?: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   isWide?: boolean
+  // For dates that are one moment all over the world, such as a booked time.
+  // The code then writes them in UTC, so it reads the same in every time zone.
+  writesDatesInUtc?: boolean
   // A whole app screen, shown on a phone.
   isScreen?: boolean
 }
@@ -139,7 +142,7 @@ export function listImportedNames(playground: Playground) {
     for (const [name, part] of Object.entries(parts)) {
       importedNames.set(part, { name, tag: name, importedAs: name, path })
 
-      // FilterBar.Root is called Root in the docs table.
+      // Card.Title would be called Title in the docs table.
       if (isGroupOfParts(part)) {
         for (const [innerName, innerPart] of Object.entries(part)) {
           const tag = `${name}.${innerName}`

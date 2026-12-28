@@ -52,7 +52,7 @@
     {
       "name": "players",
       "kind": "LeaderboardPlayer[]",
-      "notes": "Everybody with id, name, points and moved: how many places up, or down below zero. In any order, the board ranks them. Equal points share a rank. Required."
+      "notes": "Everybody with id, name, points and moved: how many places up, or down below zero. person is how their drawn face looks, as in Avatar. In any order, the board ranks them. Equal points share a rank. Required."
     },
     {
       "name": "ownId",

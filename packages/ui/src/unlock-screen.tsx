@@ -18,6 +18,7 @@ import {
 } from './design-provider'
 import { Icon } from './icon'
 import { NumberKeypad } from './number-keypad'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -32,10 +33,12 @@ import type { Feeling } from './vibration'
 
 export type UnlockKind = 'face' | 'fingerprint' | 'passkey' | 'pin'
 
-interface UnlockPerson {
+export interface UnlockPerson {
   name: string
   // Without a picture, the person gets their own drawing.
   picture?: ReactNode
+  // How that drawing looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export type { UnlockWords } from './unlock-screen-words'
@@ -205,7 +208,12 @@ export function UnlockScreen({
         >
           {person.picture}
           {person.picture == null && (
-            <Avatar entrance="none" name={person.name} size="xl" />
+            <Avatar
+              entrance="none"
+              name={person.name}
+              person={person.person}
+              size="xl"
+            />
           )}
         </UnlockRing>
       }

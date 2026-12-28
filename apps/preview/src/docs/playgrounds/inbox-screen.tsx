@@ -4,6 +4,7 @@ import copy from '@/copy/inbox-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const opensScreen = {
@@ -48,7 +49,7 @@ export const inboxScreenPlayground = createPlayground({
           time: 'Mon',
           unreadCount: 1,
         },
-      ]}
+      ].map(giveFace)}
       onArchive={exampleApp.opensAnotherScreen}
       onOpen={exampleApp.opensAnotherScreen}
       onPinnedChange={exampleApp.opensAnotherScreen}

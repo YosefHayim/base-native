@@ -1,50 +1,138 @@
 {
   "title": "Image picker",
-  "description": "A square photo with a choose button, fill modes, a quarter turn, and seven light adjustments.",
-  "labels": {
-    "choose": "Choose a photo",
-    "sampleUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
-    "photoLabel": "Sample photo",
-    "fill": "Fill",
-    "fit": "Fit",
-    "crop": "Crop",
-    "tile": "Tile",
-    "rotate": "Rotate",
-    "degreeMark": "°",
-    "exposure": "Exposure",
-    "contrast": "Contrast",
-    "saturation": "Saturation",
-    "temperature": "Temperature",
-    "tint": "Tint",
-    "highlights": "Highlights",
-    "shadows": "Shadows"
+  "description": "Choose a photo and see it in five strengths side by side. Press the part that looks right, then slide on the photo for the last bit.",
+  "forest": {
+    "label": "Sun between tall trees, a path of moss below",
+    "uri": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60"
   },
-  "pickerTitle": "Picker",
-  "pickerNote": "A square photo with fill modes, a quarter turn, and light adjustments.",
-  "pickerName": "Default",
-  "pickerApi": "labels",
-  "showcaseTitle": "Recipe cover",
-  "showcaseLine": "Grapefruit and fennel salad",
-  "showcasePublish": "Publish recipe",
-  "showcaseUnpublish": "Published · Take it down",
-  "installCommand": "npx touchmade add image-picker",
-  "manualImport": "import { ImagePicker } from 'touchmade/image-picker'",
-  "codeSample": "import { ImagePicker } from 'touchmade/image-picker'\n\nexport function ImagePickerSample() {\n  return (\n    <ImagePicker\n      labels={{\n        choose: \"Choose a photo\",\n        sampleUrl: \"https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg\",\n        photoLabel: \"Grapefruit slices\",\n        fill: \"Fill\",\n        fit: \"Fit\",\n        crop: \"Crop\",\n        tile: \"Tile\",\n        rotate: \"Rotate\",\n        degreeMark: \"°\",\n        exposure: \"Exposure\",\n        contrast: \"Contrast\",\n        saturation: \"Saturation\",\n        temperature: \"Temperature\",\n        tint: \"Tint\",\n        highlights: \"Highlights\",\n        shadows: \"Shadows\"\n      }}\n    />\n  )\n}",
-  "api": [
+  "valley": {
+    "label": "Evening light over a green valley",
+    "uri": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+  },
+  "shore": {
+    "label": "Small waves on a wide sandy beach",
+    "uri": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60"
+  },
+  "showcaseTitle": "Sunday walk",
+  "showcaseLine": "14 March 2027, 9.2 km",
+  "showcaseSave": "Add to the diary",
+  "showcaseEdit": "Change the photo",
+  "showcaseSaved": "In your diary, and the original is kept",
+  "statesTitle": "From the first photo to the last touch",
+  "statesNote": "One control through the whole job. Hold a finger on the photo to see it as it was.",
+  "emptyName": "No photo yet",
+  "emptyApi": "source={null}",
+  "wholeName": "Nothing chosen yet",
+  "wholeApi": "ratio={4 / 3}",
+  "stripName": "The strip of one tool",
+  "stripApi": "defaultTool=\"warmth\"",
+  "savedTitle": "The photo elsewhere in the app",
+  "savedNote": "Save the four numbers beside the photo. AdjustedPhoto draws it with them, in any size.",
+  "savedName": "One photo, three moods",
+  "savedApi": "<AdjustedPhoto source={photo} value={amounts} />",
+  "moods": [
     {
-      "name": "labels",
-      "kind": "ImagePickerLabels",
-      "notes": "All the words shown, plus the sample photo's address. Required."
+      "name": "Morning",
+      "value": { "light": 40, "contrast": 0, "color": -20, "warmth": -30 }
     },
     {
-      "name": "style",
+      "name": "Late sun",
+      "value": { "light": 10, "contrast": 20, "color": 20, "warmth": 80 }
+    },
+    {
+      "name": "Old print",
+      "value": { "light": 10, "contrast": -20, "color": -100, "warmth": 40 }
+    }
+  ],
+  "startAmounts": { "light": 20, "contrast": 0, "color": 0, "warmth": 0 },
+  "installCommand": "npx touchmade add image-picker",
+  "manualImport": "import { ImagePicker } from 'touchmade/image-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { type PhotoAmounts, ImagePicker } from 'touchmade/image-picker'\n\ninterface CoverPhotoProps {\n  amounts: PhotoAmounts\n  onAmountsChange: (amounts: PhotoAmounts) => void\n  // Opens expo-image-picker and gives the address of the photo.\n  pickPhoto: () => Promise<string | null>\n}\n\nexport function CoverPhoto(cover: CoverPhotoProps) {\n  const [photoUri, setPhotoUri] = useState<string | null>(null)\n\n  async function choosePhoto() {\n    const pickedUri = await cover.pickPhoto()\n\n    if (pickedUri != null) {\n      setPhotoUri(pickedUri)\n    }\n  }\n\n  if (photoUri == null) {\n    return <ImagePicker onChoosePhoto={choosePhoto} />\n  }\n\n  return (\n    <ImagePicker\n      defaultTool=\"light\"\n      onChoosePhoto={choosePhoto}\n      onValueChange={cover.onAmountsChange}\n      source={{ uri: photoUri }}\n      value={cover.amounts}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "ImagePicker source",
+      "kind": "ImageSourcePropType | null",
+      "notes": "The photo. Without one, the empty frame asks for it."
+    },
+    {
+      "name": "ImagePicker label",
+      "kind": "string",
+      "notes": "What is on the photo, for a screen reader."
+    },
+    {
+      "name": "ImagePicker onChoosePhoto",
+      "kind": "() => void",
+      "notes": "Open the photos of the phone here. Without it, the photo can't be changed."
+    },
+    {
+      "name": "ImagePicker value",
+      "kind": "Partial<PhotoAmounts>",
+      "notes": "Light, contrast, color and warmth from -100 to 100, held by your app. A missing one is 0."
+    },
+    {
+      "name": "ImagePicker defaultValue",
+      "kind": "Partial<PhotoAmounts>",
+      "notes": "Default: all 0. The first amounts, when the control holds them itself. Give each photo its own key to start again."
+    },
+    {
+      "name": "ImagePicker onValueChange",
+      "kind": "(amounts: PhotoAmounts) => void",
+      "notes": "Called with all four amounts, also while the finger slides."
+    },
+    {
+      "name": "ImagePicker defaultTool",
+      "kind": "light | contrast | color | warmth",
+      "notes": "Starts with the strip of this tool open. Without it, the whole photo shows first."
+    },
+    {
+      "name": "ImagePicker ratio",
+      "kind": "number",
+      "notes": "Default: 4 / 3. Width divided by height. The photo fills it."
+    },
+    {
+      "name": "ImagePicker disabled",
+      "kind": "boolean",
+      "notes": "Default: false. Shows the photo, but nothing can be changed."
+    },
+    {
+      "name": "ImagePicker labels",
+      "kind": "Partial<ImagePickerLabels>",
+      "notes": "The words for this one. Words for the whole app go into its list of words."
+    },
+    {
+      "name": "ImagePicker style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout around the picker."
     },
     {
-      "name": "entrance",
+      "name": "ImagePicker entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
+    },
+    {
+      "name": "AdjustedPhoto source",
+      "kind": "ImageSourcePropType",
+      "notes": "The same photo, anywhere in the app. Required."
+    },
+    {
+      "name": "AdjustedPhoto value",
+      "kind": "Partial<PhotoAmounts>",
+      "notes": "The amounts to draw it with. Required. On Android it needs version 10 or newer, older phones show the plain photo."
+    },
+    {
+      "name": "AdjustedPhoto label",
+      "kind": "string",
+      "notes": "What is on the photo. Without it, a screen reader passes over it."
+    },
+    {
+      "name": "AdjustedPhoto onError",
+      "kind": "() => void",
+      "notes": "Called when the photo doesn't load."
+    },
+    {
+      "name": "AdjustedPhoto style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Give it a size here."
     }
   ]
 }

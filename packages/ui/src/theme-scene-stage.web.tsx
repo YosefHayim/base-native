@@ -26,6 +26,7 @@ interface PageMovement {
 }
 
 interface PageInMotion {
+  finished: Promise<unknown>
   cancel: () => void
   pause: () => void
   effect: { setKeyframes: (looks: PageLook[]) => void }
@@ -135,6 +136,7 @@ export function createTheatre(
   let copyLayer: PageElement | null = null
   let drawing: PageElement | null = null
   let ropeHandle: PageElement | null = null
+  let stillColors: PageElement | null = null
   let openPages: OpenPages | null = null
   let opening: Opening | null = null
   // Only while a rope shows a theme that the app hasn't saved.
@@ -180,17 +182,34 @@ export function createTheatre(
     Object.assign(ropeHandle.style, HANDLE_LOOK)
     layer.id = 'theme-scene'
     layer.setAttribute('aria-hidden', 'true')
+    drawing.setAttribute('data-scene-drawing', '')
     Object.assign(copyLayer.style, WHOLE_LAYER_LOOK, { isolation: 'isolate' })
     Object.assign(drawing.style, WHOLE_LAYER_LOOK)
     layer.append(pageStyle, copyLayer, drawing, ropeHandle)
     connectRope(ropeHandle)
     document.body.append(layer)
+
+    if (isButtonDrawnByPage()) {
+      drawing.animate([{ opacity: 0 }, { opacity: 1 }], BUTTON_TRADE)
+    }
+  }
+
+  // The theme button leaves its place to the scene. Anything else that starts a
+  // scene keeps its own picture there, and the two have to trade places softly.
+  function isButtonDrawnByPage() {
+    return readButton()?.getBoundingClientRect().width == 0
   }
 
   function close() {
     cancelOpening()
     leavePages()
-    layer?.remove()
+
+    if (layer != null && drawing != null && isButtonDrawnByPage()) {
+      fadeAway(layer, drawing)
+    } else {
+      layer?.remove()
+    }
+
     layer = null
     copyLayer = null
     drawing = null
@@ -206,8 +225,8 @@ export function createTheatre(
       return
     }
 
-    // Small scenes on the page read this and rest, so that both pictures of the
-    // page are calm.
+    // Small scenes on the page read this and stand still, so that both pictures
+    // of the page look the same.
     if (isPlaying) {
       document.documentElement.setAttribute(PLAYING_MARK, '')
     }
@@ -378,6 +397,7 @@ export function createTheatre(
           return
         }
 
+        stopFadingColors()
         await changeAppTheme(newTheme, isOnlyShown)
 
         if (ownOpening.isCancelled) {
@@ -431,6 +451,24 @@ export function createTheatre(
     }
   }
 
+  // Links that fade their colors would bring the old ones into the new page.
+  function stopFadingColors() {
+    stillColors = document.createElement('style')
+    stillColors.innerHTML = '* { transition: none !important; }'
+    layer?.append(stillColors)
+  }
+
+  function letColorsFade() {
+    if (stillColors == null) {
+      return
+    }
+
+    // The browser notices the last colors first, so it doesn't fade them now.
+    document.documentElement.getBoundingClientRect()
+    stillColors.remove()
+    stillColors = null
+  }
+
   function leavePages() {
     const lastPages = openPages
 
@@ -438,6 +476,7 @@ export function createTheatre(
     document.documentElement.removeAttribute(PLAYING_MARK)
     lastPages?.newPage.cancel()
     lastPages?.oldPage.cancel()
+    letColorsFade()
 
     if (copyLayer != null) {
       copyLayer.innerHTML = ''
@@ -707,6 +746,17 @@ function makeCopies(count: number, copyPage: () => PageElement) {
   return [...Array(count).keys()].map(copyPage)
 }
 
+async function fadeAway(layer: PageElement, drawing: PageElement) {
+  // The next scene may start before this one is gone.
+  layer.removeAttribute('id')
+  Object.assign(layer.style, { viewTransitionName: 'none' })
+
+  const fading = drawing.animate([{ opacity: 1 }, { opacity: 0 }], BUTTON_TRADE)
+
+  await fading.finished
+  layer.remove()
+}
+
 // Held still, it keeps both pictures as long as the scene needs them.
 function holdPage(page: string, look: PageLook): PageInMotion {
   const held = document.documentElement.animate([look, look], {
@@ -730,6 +780,9 @@ const OLD_PAGE = '::view-transition-old(root)'
 const BACKDROP = '--theme-scene-backdrop'
 const PLAYING_MARK = 'data-theme-scene'
 
+// Over before the first large thing comes in, which would be seen through.
+const BUTTON_TRADE = { duration: 90, fill: 'both' }
+
 const SHORTEST_PULL = 8
 const WAY_TO_ROPE_MILLISECONDS = 260
 const HANDLE_WIDTH = 44
@@ -747,8 +800,14 @@ const STYLE_OF_STILL_PAGES = `
 
   ::view-transition { background: var(${BACKDROP}, transparent); }
 
-  /* Two parts with one name would stop the page transition. */
-  [data-theme-scene-copy] * { view-transition-name: none !important; }
+  /* Two parts with one name would stop the page transition. A copied part would
+     also start its animation again, so it begins long after the end instead. */
+  [data-theme-scene-copy] * {
+    view-transition-name: none !important;
+    animation-delay: -9999s !important;
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
 `
 
 const WHOLE_LAYER_LOOK = { position: 'absolute', inset: '0' }

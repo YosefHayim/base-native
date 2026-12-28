@@ -89,10 +89,10 @@
     "none": "None"
   },
   "boardRows": [
-    { "job": "Café bowls", "person": "Noa Levi", "status": "Doing" },
-    { "job": "Plates", "person": "Tomás Ortega", "status": "Done" },
-    { "job": "Cups", "person": "Mei Tanaka", "status": "New" },
-    { "job": "Blue vase", "person": "Jonas Lind", "status": "Doing" }
+    { "job": "Café bowls", "person": "Amara Okafor", "status": "Doing" },
+    { "job": "Plates", "person": "Dana Azulay", "status": "Done" },
+    { "job": "Cups", "person": "Omar Haddad", "status": "New" },
+    { "job": "Blue vase", "person": "Elena Rossi", "status": "Doing" }
   ],
   "german": {
     "title": "Behalten Sie Ihre gesamte Werkstattplanung im Blick",

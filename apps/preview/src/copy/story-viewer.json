@@ -106,7 +106,7 @@
     {
       "name": "stories",
       "kind": "Story[]",
-      "notes": "Each has an id, a name and its slides, and may have an avatar and a note such as the time. A slide has an id, a label that says what is on it, and content (any element) or source (a picture). It may have a caption and seconds, usually 5. Give every slide its own id across all stories. Required."
+      "notes": "Each has an id, a name and its slides, and may have an avatar, a person, which is how their drawn face looks, as in Avatar, and a note such as the time. A slide has an id, a label that says what is on it, and content (any element) or source (a picture). It may have a caption and seconds, usually 5. Give every slide its own id across all stories. Required."
     },
     {
       "name": "value",

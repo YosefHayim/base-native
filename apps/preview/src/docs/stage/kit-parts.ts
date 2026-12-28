@@ -1,4 +1,3 @@
-import { ActivityFeedItem } from 'touchmade/activity-feed'
 import { ButtonGroupSeparator, ButtonGroupText } from 'touchmade/button-group'
 import { CardAction } from 'touchmade/card'
 import { ComboboxItem } from 'touchmade/combobox'
@@ -16,7 +15,6 @@ import type { Playground } from '../playground-section/playground'
 
 // The parts around these look for exactly them, so they have to stay the same.
 const kitParts = new Set<unknown>([
-  ActivityFeedItem,
   ButtonGroupSeparator,
   ButtonGroupText,
   CardAction,

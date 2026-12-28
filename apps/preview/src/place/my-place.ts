@@ -28,7 +28,6 @@ const nobodyAsked: MyPlace = { search: 'not-asked', place: null }
 
 let shownPlace: MyPlace | null = null
 let questionCount = 0
-let lastForgottenQuestion = 0
 const followers = new Set<() => void>()
 
 // Every component on the page follows the same place, and so do the pages in
@@ -44,6 +43,7 @@ export const myPlace = {
     questionCount += 1
 
     const question = questionCount
+    const lastForgetting = placeMemory.readLastForgetting()
 
     show({ search: 'asking', place: null })
 
@@ -60,8 +60,9 @@ export const myPlace = {
       // An answer that comes late is still an answer.
       navigator.geolocation.getCurrentPosition(
         function rememberPlace({ coords }) {
-          if (question <= lastForgottenQuestion) {
-            answer(null)
+          // Somebody has forgotten the place since, perhaps in another window.
+          if (placeMemory.readLastForgetting() != lastForgetting) {
+            endWithoutPlace('not-asked')
             return
           }
 
@@ -88,15 +89,17 @@ export const myPlace = {
   },
 
   forget() {
-    lastForgottenQuestion = questionCount
     placeMemory.forget()
     show(nobodyAsked)
   },
+
+  read: readShownPlace,
+  follow,
 }
 
 // A page is built without a place, so its first drawing has none either.
 export function useMyPlace(): MyPlace {
-  return useSyncExternalStore(follow, readShownPlace, readBuiltPlace)
+  return useSyncExternalStore(myPlace.follow, myPlace.read, readBuiltPlace)
 }
 
 function follow(tellFollower: () => void) {
@@ -109,8 +112,10 @@ function follow(tellFollower: () => void) {
   return function stopFollowing() {
     followers.delete(tellFollower)
 
+    // Nobody hears now what other windows change, so the next follower reads.
     if (followers.size == 0) {
       globalThis.removeEventListener?.('storage', readAgain)
+      shownPlace = null
     }
   }
 }
@@ -135,6 +140,11 @@ function readAgain({ key }: StorageEvent) {
 }
 
 function show(nextPlace: MyPlace) {
+  if (followers.size == 0) {
+    shownPlace = null
+    return
+  }
+
   shownPlace = nextPlace
 
   for (const tellFollower of followers) {
