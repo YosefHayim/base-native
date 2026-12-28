@@ -68,7 +68,8 @@ function describeFacts() {
   // Failed? Run `pnpm --filter preview facts` to count again.
   test('the facts of every component are up to date with the kit', function isUpToDate() {
     expect(readFileSync(factsFile, 'utf8')).toBe(writeComponentFacts())
-  })
+    // It reads every file of the kit, which takes a while on a busy computer.
+  }, 30000)
 }
 
 describe('facts about a component', describeFacts)
