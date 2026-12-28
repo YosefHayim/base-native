@@ -8,7 +8,7 @@ import {
 import { drawOctopusArm, type OctopusArm } from './octopus-arms'
 import { cutCloth, drawCreases } from './octopus-cloth'
 import { makePlayable } from './playable-scene'
-import { drawRoundButton } from './scene-button'
+import { changeSign, drawRoundButton } from './scene-button'
 import {
   drawOval,
   mix,
@@ -224,12 +224,6 @@ function drawOctopusScene(moment: PlacedSceneMoment): ScenePicture {
 
 function drawGathering(moment: PlacedSceneMoment): ScenePicture {
   const seconds = readSeconds(moment, SECONDS_TO_DARK)
-  const leaving = 1 - readShare(seconds, 0, 0.14)
-  const coming = settle({
-    secondsSince: seconds - 1.02,
-    calming: 9,
-    swingsPerSecond: 2.2,
-  })
   const swallowed = shake({
     secondsSince: seconds - 0.98,
     calming: 9,
@@ -241,19 +235,12 @@ function drawGathering(moment: PlacedSceneMoment): ScenePicture {
     ...gatherWithArms(seconds),
     seconds,
     story: GATHERING,
-    signs: { leaving, coming },
     swallowed,
   })
 }
 
 function drawSpreading(moment: PlacedSceneMoment): ScenePicture {
   const seconds = readSeconds(moment, SECONDS_TO_LIGHT)
-  const leaving = 1 - readShare(seconds, 0, 0.14)
-  const coming = settle({
-    secondsSince: seconds - 0.3,
-    calming: 9,
-    swingsPerSecond: 2.2,
-  })
   const swallowed = shake({
     secondsSince: seconds - 0.24,
     calming: 9,
@@ -265,7 +252,6 @@ function drawSpreading(moment: PlacedSceneMoment): ScenePicture {
     ...spreadWithArms(seconds),
     seconds,
     story: SPREADING,
-    signs: { leaving, coming },
     swallowed,
   })
 }
@@ -372,8 +358,6 @@ interface OctopusMoment extends ArmsAtWork {
   pageOnTop: PageName
   seconds: number
   story: OctopusStory
-  // How large the old and the new sign on the button are.
-  signs: { leaving: number; coming: number }
   swallowed: number
 }
 
@@ -382,31 +366,19 @@ function drawPicture(
   octopus: OctopusMoment,
 ): ScenePicture {
   const { isGettingDark, promise } = moment
-  const { seconds, signs } = octopus
+  const { seconds } = octopus
   const upperPage = showCloth(octopus, moment)
   const figure = drawFigure(moment, octopus)
   const size = octopus.swallowed * 0.16
-  const button = {
+  const hover = promise.calm * (1 - readShare(seconds, 0, 0.14))
+
+  const button = drawRoundButton({
+    ...changeSign({ seconds, changesAt: 0.02, isGettingDark }),
     place: moment.button,
     isMirrored: moment.isMirrored,
     wide: 1 + size,
     high: 1 - size,
-  }
-  let oldSignScale = signs.leaving
-
-  if (seconds == 0) {
-    oldSignScale = 1 + 0.06 * promise.calm
-  }
-
-  const oldButton = drawRoundButton({
-    ...button,
-    turned: Number(isGettingDark == false),
-    signScale: oldSignScale,
-  })
-  const newButton = drawRoundButton({
-    ...button,
-    turned: Number(isGettingDark),
-    signScale: signs.coming,
+    signScale: 1 + 0.06 * hover,
   })
   let creases: SceneShape[] = []
 
@@ -421,12 +393,12 @@ function drawPicture(
         {
           place: 'on-old-page',
           theme: 'light',
-          shapes: [...creases, ...figure, ...oldButton],
+          shapes: [...creases, ...figure, ...button],
         },
         {
           place: 'on-new-page',
           theme: 'dark',
-          shapes: [...figure, ...newButton],
+          shapes: [...figure, ...button],
         },
       ],
     }
@@ -438,12 +410,12 @@ function drawPicture(
       {
         place: 'on-old-page',
         theme: 'dark',
-        shapes: [...figure, ...oldButton],
+        shapes: [...figure, ...button],
       },
       {
         place: 'on-new-page',
         theme: 'light',
-        shapes: [...creases, ...figure, ...newButton],
+        shapes: [...creases, ...figure, ...button],
       },
     ],
   }

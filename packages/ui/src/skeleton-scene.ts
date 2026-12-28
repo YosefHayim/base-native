@@ -56,7 +56,7 @@ const CLOSED_EDGE_Y = -20.5
 const OPEN_EDGE_Y = 0.4
 const ROPE_TAIL = 13
 const ROPE_LOWEST_HIDDEN_Y = -30
-const BOUNCE_SECONDS = 0.18
+const ROPE_ROLLS_ON_SECONDS = 0.18
 const WIDEST_SAG = 420
 
 function drawSkeleton(moment: PlacedSceneMoment): ScenePicture {
@@ -99,7 +99,6 @@ function poseMoment(moment: SceneMoment): SkeletonPose {
   }
 
   const rope = poseLooseRope(moment)
-  const turned = clamp(rope.edge / moment.height, 0, 1)
 
   return {
     ...rope,
@@ -108,7 +107,7 @@ function poseMoment(moment: SceneMoment): SkeletonPose {
     kid: poseWatchingKid(moment),
     open: clamp(promise.spring, 0, 1.15),
     drop: clamp(promise.springSpeed * 0.45, -3, 4),
-    turned: turnSign(moment.isGettingDark, turned),
+    turned: turnSign(rope.edge, moment),
   }
 }
 
@@ -164,8 +163,6 @@ function poseLooseRope(moment: SceneMoment) {
         [
           [0, y],
           [fallSeconds, height, 'speed-up'],
-          [fallSeconds + 0.08, height - 12, 'slow-down'],
-          [fallSeconds + BOUNCE_SECONDS, height, 'speed-up'],
         ],
         seconds,
       )
@@ -222,7 +219,7 @@ function readFallSeconds(letGoAt: number, height: number): number {
 }
 
 function readSecondsToFinish(letGoAt: number, height: number): number {
-  return readFallSeconds(letGoAt, height) + BOUNCE_SECONDS + 0.02
+  return readFallSeconds(letGoAt, height) + ROPE_ROLLS_ON_SECONDS + 0.02
 }
 
 // The kid only looks out of the button, breathes and blinks.

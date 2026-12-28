@@ -1,6 +1,6 @@
 import { findDrawingSize } from './figure-parts'
 import { makePlayable } from './playable-scene'
-import { drawRoundButton } from './scene-button'
+import { changeSign, drawRoundButton } from './scene-button'
 import {
   clamp,
   drawLine,
@@ -9,7 +9,6 @@ import {
   mixPoints,
   readShare,
   round,
-  settle,
   shake,
   slowDown,
   smoothen,
@@ -595,77 +594,42 @@ function drawButtons(
   seconds: number,
   { button, isGettingDark, isMirrored, promise }: PlacedSceneMoment,
 ): ScenePicture['art'] {
-  const hover = promise.calm
-  const leaving = smoothen(readShare(seconds, 0, 0.14))
-  const base = { place: button, isMirrored }
-  let landing = 1.64
+  const hover = promise.calm * (1 - smoothen(readShare(seconds, 0, 0.14)))
+  const sign = changeSign({ seconds, changesAt: 0.02, isGettingDark })
+  let landing = 1.56
+  let promisedTurn = -18
 
-  if (isGettingDark == false) {
-    landing = 1.56
+  if (isGettingDark) {
+    landing = 1.64
+    promisedTurn = 20
   }
 
-  const back = settle({
-    secondsSince: seconds - landing,
-    calming: 9,
-    swingsPerSecond: 2.2,
-  })
   const landed = shake({
     secondsSince: seconds - landing + 0.02,
     calming: 10,
     swingsPerSecond: 3.2,
   })
   const size = 1 - 0.12 * landed
-  const leavingSign = 1 - leaving + 0.1 * hover
+
+  const shapes = drawRoundButton({
+    place: button,
+    isMirrored,
+    turned: sign.turned,
+    rotation: sign.rotation + promisedTurn * hover,
+    signScale: 1 + 0.1 * hover,
+    wide: size,
+    high: size,
+  })
 
   if (isGettingDark) {
     return [
-      {
-        place: 'on-old-page',
-        theme: 'light',
-        shapes: drawRoundButton({
-          ...base,
-          turned: leaving * 0.4,
-          signScale: leavingSign,
-          rotation: 20 * hover,
-        }),
-      },
-      {
-        place: 'on-new-page',
-        theme: 'dark',
-        shapes: drawRoundButton({
-          ...base,
-          turned: 1,
-          signScale: back,
-          rotation: -50 * (1 - back),
-          wide: size,
-          high: size,
-        }),
-      },
+      { place: 'on-old-page', theme: 'light', shapes },
+      { place: 'on-new-page', theme: 'dark', shapes },
     ]
   }
 
   return [
-    {
-      place: 'on-old-page',
-      theme: 'dark',
-      shapes: drawRoundButton({
-        ...base,
-        turned: 1,
-        signScale: leavingSign,
-        rotation: -18 * hover,
-      }),
-    },
-    {
-      place: 'on-new-page',
-      theme: 'light',
-      shapes: drawRoundButton({
-        ...base,
-        turned: 0,
-        signScale: back,
-        rotation: 60 * (1 - back),
-        wide: size,
-        high: size,
-      }),
-    },
+    { place: 'on-old-page', theme: 'dark', shapes },
+    { place: 'on-new-page', theme: 'light', shapes },
   ]
 }

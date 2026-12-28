@@ -168,3 +168,33 @@ test('the letter never jumps on its way', function fliesSmoothly() {
     }
   }
 })
+
+test('the button always shows a sign or the slot', function isNeverEmpty() {
+  for (const screen of SCREENS) {
+    for (const isGettingDark of [true, false]) {
+      for (const step of Array(STEPS * 2).keys()) {
+        const time = step / (STEPS * 2)
+        const { art } = letterScene.draw(
+          describeMoment(screen, isGettingDark, time),
+        )
+        const shapes = art.flatMap(function listShapes(layer) {
+          return layer.shapes
+        })
+
+        const hasSlot = shapes.some(function isSlot({ fill }) {
+          return fill == '#09090b'
+        })
+        const hasSign = shapes.some(function isSign({
+          stroke,
+          transform = '',
+        }) {
+          const writtenScale = transform.split('scale(').at(-1) ?? ''
+
+          return stroke == 'ink' && Number.parseFloat(writtenScale) > 0.4
+        })
+
+        expect(hasSlot || hasSign, `${isGettingDark} ${time}`).toBe(true)
+      }
+    }
+  }
+})
