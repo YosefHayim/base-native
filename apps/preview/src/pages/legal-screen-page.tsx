@@ -115,6 +115,9 @@ function TermsToAgreeTo() {
 
 const looks = StyleSheet.create({
   choiceAndPhone: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
     alignItems: 'center',
     gap: 16,
   },

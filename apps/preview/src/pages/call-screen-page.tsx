@@ -64,6 +64,9 @@ function CallNoa() {
 
 const looks = StyleSheet.create({
   showcase: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
     alignItems: 'center',
     gap: 12,
   },

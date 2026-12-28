@@ -65,6 +65,9 @@ function ChooseWhatLeads() {
 
 const looks = StyleSheet.create({
   place: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
     alignItems: 'center',
     gap: 12,
   },
