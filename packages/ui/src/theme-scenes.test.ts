@@ -12,6 +12,7 @@ import {
 } from './theme-scene'
 import { placePiece } from './theme-scene-page-place'
 import { THEME_SCENES } from './theme-scenes'
+import { THEME_SPREADS } from './theme-spreads'
 
 const SIZES = [
   { width: 320, height: 568 },
@@ -175,6 +176,34 @@ test.each(SCENES_WITH_A_SIGN_ALL_ALONG)(
   },
 )
 
+// The billboard's button is painted on a post, which is seen from its edge for a
+// moment while it turns.
+const SCENES_WITH_A_LOOSE_BUTTON = SCENES_WITH_A_SIGN_ALL_ALONG.filter(
+  function isNotOnPost({ name }) {
+    return name != 'sign'
+  },
+)
+
+test.each(SCENES_WITH_A_LOOSE_BUTTON)(
+  'the button of the $name scene is there all along',
+  function showsButtonAllAlong(scene) {
+    for (const story of STORIES_ON_PHONE_AND_LAPTOP) {
+      for (const step of Array(MOMENTS).keys()) {
+        const time = step / MOMENTS
+        const { art } = showMoment(scene, story, time)
+
+        const hasButton = art.some(function showsButton({ shapes }) {
+          return shapes.some(function isSeenFace({ path, opacity = 1 }) {
+            return path == BUTTON_FACE && opacity > 0
+          })
+        })
+
+        expect(hasButton, `${time} ${JSON.stringify(story)}`).toBe(true)
+      }
+    }
+  },
+)
+
 const STORIES_ON_PHONE_AND_LAPTOP = STORIES.filter(function isLarge({ width }) {
   return width >= 390
 })
@@ -222,10 +251,11 @@ function hasEmptyButton(shapes: SceneShape[]): boolean {
   return signScale < 0.7 || signStrength < FAINTEST_SIGN
 }
 
-test('every scene has a name of its own', function hasUniqueNames() {
-  const names = THEME_SCENES.map(function pickName({ name }) {
+test('no scene shares its name with another scene or a simple effect', function hasUniqueNames() {
+  const sceneNames = THEME_SCENES.map(function pickName({ name }) {
     return name
   })
+  const names = [...sceneNames, ...THEME_SPREADS]
 
   expect(new Set(names).size).toBe(names.length)
 })

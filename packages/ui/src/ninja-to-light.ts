@@ -232,6 +232,13 @@ export function pullNightTogether(
   seconds: number,
   screen: SceneScreen,
 ): Point[] {
+  return listPointsAroundPage(screen).map(function pull(point) {
+    return pullPoint(point, seconds, screen)
+  })
+}
+
+// Every point moves straight to his hands.
+function pullPoint(point: Point, seconds: number, screen: SceneScreen): Point {
   const { width, height } = screen
   const held = findHeldPlace(screen)
   const farthest = Math.hypot(
@@ -240,13 +247,11 @@ export function pullNightTogether(
   )
   const pulled = readShare(seconds, PULLS.start, PULLS.end)
 
-  return listPointsAroundPage(screen).map(function pullPoint(point) {
-    const distance = Math.hypot(point.x - held.x, point.y - held.y) / farthest
-    const start = LATEST_CORNER * distance ** 2
-    const share = readShare(pulled, start, start + 1 - LATEST_CORNER)
+  const distance = Math.hypot(point.x - held.x, point.y - held.y) / farthest
+  const start = LATEST_CORNER * distance ** 2
+  const share = readShare(pulled, start, start + 1 - LATEST_CORNER)
 
-    return mixPoints(point, held, smoothen(share) ** 1.3)
-  })
+  return mixPoints(point, held, smoothen(share) ** 1.3)
 }
 
 function listPointsAroundPage({ width, height }: SceneScreen): Point[] {
@@ -403,36 +408,37 @@ function drawHeldBundle(seconds: number, screen: SceneScreen): SceneShape[] {
 }
 
 // When the edge of the night has passed the button.
-export function findDayAtButton(screen: SceneScreen): number {
+export function isButtonInDay(seconds: number, screen: SceneScreen): boolean {
+  if (seconds < PULLS.start) {
+    return false
+  }
+
+  if (seconds >= PULLS.end) {
+    return true
+  }
+
   const { button } = screen
   const held = findHeldPlace(screen)
   const buttonDistance = Math.hypot(button.x - held.x, button.y - held.y)
   const direction = Math.atan2(button.y - held.y, button.x - held.x)
 
-  const moments = [...Array(60).keys()].map(function toSeconds(step) {
-    return mix(PULLS.start, PULLS.end, step / 60)
-  })
+  // The point of the cloth that goes over the button on its way to his hands.
+  const [pointBehindButton] = listPointsAroundPage(screen).sort(
+    function byDirection(first, second) {
+      return (
+        measureTurn(first, held, direction) -
+        measureTurn(second, held, direction)
+      )
+    },
+  )
 
-  const passedAt = moments.find(function hasPassedButton(seconds) {
-    const [nearestPoint] = pullNightTogether(seconds, screen).sort(
-      function byDirection(first, second) {
-        return (
-          measureTurn(first, held, direction) -
-          measureTurn(second, held, direction)
-        )
-      },
-    )
+  if (pointBehindButton == null) {
+    return true
+  }
 
-    if (nearestPoint == null) {
-      return true
-    }
+  const edge = pullPoint(pointBehindButton, seconds, screen)
 
-    const reach = Math.hypot(nearestPoint.x - held.x, nearestPoint.y - held.y)
-
-    return reach < buttonDistance
-  })
-
-  return passedAt ?? PULLS.end
+  return Math.hypot(edge.x - held.x, edge.y - held.y) < buttonDistance
 }
 
 function measureTurn(point: Point, middle: Point, direction: number): number {

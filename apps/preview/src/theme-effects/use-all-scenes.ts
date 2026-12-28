@@ -33,7 +33,7 @@ export const SCENE_NAMES: readonly SceneName[] = [
   'astronaut',
 ]
 
-// Twelve scenes are heavy, and only the page of the theme button shows them. So
+// The scenes are heavy, and only the page of the theme button shows them. So
 // they come after that page, and no other page ever loads them.
 export function useAllScenes() {
   const [scenes, setScenes] = useState<AllScenes>(loadedScenes)

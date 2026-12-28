@@ -1,7 +1,7 @@
 import { drawEyesInTheDark } from './ninja-figure'
 import {
   drawNightTrick,
-  findNightAtButton,
+  isButtonInNight,
   layNightPage,
   NIGHT_SECONDS,
 } from './ninja-to-dark'
@@ -10,7 +10,7 @@ import {
   drawDayTrick,
   drawEyesOfNight,
   drawFolds,
-  findDayAtButton,
+  isButtonInDay,
   layDayPage,
 } from './ninja-to-light'
 import { makePlayable } from './playable-scene'
@@ -118,8 +118,7 @@ function findReturn({ isGettingDark }: PlacedSceneMoment) {
 
 function drawButton(seconds: number, moment: PlacedSceneMoment): SceneArt[] {
   const { button, isGettingDark, isMirrored } = moment
-  const changesAt = findChangeAtButton(moment)
-  const hasChanged = seconds >= changesAt
+  const hasChanged = isButtonOnNewPage(seconds, moment)
   const hood = readHoodShare(seconds, moment)
   const knock = shake({
     secondsSince: seconds,
@@ -152,12 +151,15 @@ function drawButton(seconds: number, moment: PlacedSceneMoment): SceneArt[] {
   ]
 }
 
-function findChangeAtButton(moment: PlacedSceneMoment): number {
+function isButtonOnNewPage(
+  seconds: number,
+  moment: PlacedSceneMoment,
+): boolean {
   if (moment.isGettingDark) {
-    return findNightAtButton(moment)
+    return isButtonInNight(seconds, moment)
   }
 
-  return findDayAtButton(moment)
+  return isButtonInDay(seconds, moment)
 }
 
 // A black hood slides over the button like an eyelid, and two eyes look out.
