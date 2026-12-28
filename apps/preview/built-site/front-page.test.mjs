@@ -56,6 +56,39 @@ function readParts() {
   })
 }
 
+// Whether each row goes from one side of the window to the other with no hole
+// that is wider than the room between two parts.
+function listFilledRows() {
+  const WIDEST_GAP = 90
+  const rooms = [...document.querySelectorAll('[data-room]')]
+
+  return rooms.map(function isFilled(room) {
+    const slots = [...room.querySelectorAll('[data-slot]')]
+    const seenPlaces = slots
+      .map(function readPlace(slot) {
+        return slot.getBoundingClientRect()
+      })
+      .filter(function isSeen({ left, right }) {
+        return right > 0 && left < window.innerWidth
+      })
+      .toSorted(function byPlace(one, other) {
+        return one.left - other.left
+      })
+
+    let filledTo = 0
+
+    for (const { left, right } of seenPlaces) {
+      if (left - filledTo > WIDEST_GAP) {
+        return false
+      }
+
+      filledTo = Math.max(filledTo, right)
+    }
+
+    return window.innerWidth - filledTo <= WIDEST_GAP
+  })
+}
+
 async function pushRow(page, side, pixels) {
   await page.locator(`[data-room=${side}]`).dispatchEvent('wheel', {
     deltaX: pixels,
@@ -136,6 +169,61 @@ describe('the front page', function describeFrontPage() {
     },
     60_000,
   )
+
+  test.each([
+    { width: 3440, height: 960 },
+    { width: 3840, height: 2000 },
+    { width: 5120, height: 1400 },
+  ])(
+    'both rows fill a window that is $width wide, wherever they are pushed',
+    async function fillsWideWindows(size) {
+      const page = await openFrontPage(size)
+
+      for (let step = 0; step < 6; step += 1) {
+        await pushRow(page, 'day', 700)
+        await pushRow(page, 'night', -700)
+
+        await expect
+          .poll(function areBothFilled() {
+            return page.evaluate(listFilledRows)
+          })
+          .toEqual([true, true])
+
+        await expect
+          .poll(async function listEmptyPlaces() {
+            return keepSeenButNotLive(await page.evaluate(readParts))
+          })
+          .toEqual([])
+      }
+
+      // A part that is shown twice has its name and its place for the keyboard
+      // only once.
+      const dials = page.getByRole('button', { name: 'Try Dial' })
+
+      expect(await dials.count()).toBe(1)
+      await page.close()
+    },
+    60_000,
+  )
+
+  test('nothing in the page has the same id as something else', async function namesEachPartOnce() {
+    const page = await openFrontPage(laptop)
+
+    const repeatedIds = await page.evaluate(function listRepeatedIds() {
+      const ids = [...document.querySelectorAll('[id]')].map(
+        function readId(part) {
+          return part.id
+        },
+      )
+
+      return ids.filter(function isRepeated(id, place) {
+        return ids.indexOf(id) != place
+      })
+    })
+
+    expect(repeatedIds).toEqual([])
+    await page.close()
+  })
 
   test('a pressed part works, and keeps what somebody did when it has been away', async function keepsItsState() {
     const page = await openFrontPage(laptop)

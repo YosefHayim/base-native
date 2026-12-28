@@ -50,6 +50,9 @@ export function useForward(motions: RowMotions) {
 
     forwardSlotRef.current = null
     partCarrierRef.current?.putBack(slot, function flowAgain() {
+      motions.day.current?.letRest(slot)
+      motions.night.current?.letRest(slot)
+
       if (forwardSlotRef.current == null) {
         motions.day.current?.release('forward')
         motions.night.current?.release('forward')
@@ -84,6 +87,7 @@ export function useForward(motions: RowMotions) {
     putBack()
 
     forwardSlotRef.current = slot
+    motions[nextChosen.side].current?.keepAwake(slot)
     partCarrierRef.current?.bringForward(slot)
     setChosen(nextChosen)
     setIsOpen(true)
@@ -116,6 +120,27 @@ export function useForward(motions: RowMotions) {
 
     open(nextChosen)
   }
+
+  useEffect(
+    function followWindowSize() {
+      if (isOpen == false) {
+        return
+      }
+
+      function fitWindow() {
+        if (forwardSlotRef.current != null) {
+          partCarrierRef.current?.fitWindow(forwardSlotRef.current)
+        }
+      }
+
+      window.addEventListener('resize', fitWindow)
+
+      return function stopFollowing() {
+        window.removeEventListener('resize', fitWindow)
+      }
+    },
+    [isOpen],
+  )
 
   // React only finds the parts in their own places.
   useLayoutEffect(function returnPartsWhenThePageGoes() {

@@ -35,6 +35,12 @@ export function countLaps(part: PartPlace, row: RowPlace): number {
   return Math.floor((part.start + row.shift + HIDDEN_LENGTH) / row.rowLength)
 }
 
+// How often the parts stand one after another, so that a wide window has no
+// empty end.
+export function countRounds(roundLength: number, windowWidth: number): number {
+  return Math.ceil((windowWidth + HIDDEN_LENGTH) / roundLength)
+}
+
 export function findPartLeft(part: PartPlace, row: RowPlace): number {
   const laps = countLaps(part, row)
 

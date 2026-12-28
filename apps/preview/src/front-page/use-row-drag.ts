@@ -1,5 +1,6 @@
 import { type PointerEvent, type RefObject, useRef } from 'react'
 
+import { happenedInside } from './happened-inside'
 import type { RowMotion } from './row-motion'
 
 interface RowDrag {
@@ -21,6 +22,10 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
   const hasJustDragged = useRef(false)
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
+    if (happenedInside(event) == false) {
+      return
+    }
+
     hasJustDragged.current = false
 
     if (event.button != 0) {

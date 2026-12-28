@@ -10,10 +10,11 @@ import {
 } from 'react'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
+import { happenedInside } from './happened-inside'
 import { isWholeInWindow, type RowMotion, startRowMotion } from './row-motion'
 import type { RowPart, RowSide } from './row-part'
 import { FIRST_SHIFT, listFirstColumns } from './row-places'
-import { type ChosenPart, RowSlot, writeSlotId } from './row-slot'
+import { type ChosenPart, RowSlot, RowSlotAgain, writeSlotId } from './row-slot'
 import { shownColumns, shownParts } from './shown-parts'
 import { useRowDrag } from './use-row-drag'
 import words from './words.json'
@@ -49,6 +50,8 @@ export function MovingRow({
   const roomRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const { hasJustDragged, dragHandlers } = useRowDrag(motionRef)
+  const [rounds, setRounds] = useState(1)
+  const columns = shownColumns[side]
   const parts = shownParts[side]
 
   function openPart(partIndex: number) {
@@ -79,6 +82,10 @@ export function MovingRow({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (happenedInside(event) == false) {
+      return
+    }
+
     switch (event.key) {
       case 'ArrowRight':
         event.preventDefault()
@@ -108,7 +115,10 @@ export function MovingRow({
   }
 
   function handlePointerEnter(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType == 'mouse') {
+    // A mouse over the part in the middle isn't over its row.
+    const isOverRow = event.currentTarget.matches(':hover')
+
+    if (event.pointerType == 'mouse' && isOverRow) {
       motionRef.current?.hold('pointed')
     }
   }
@@ -118,6 +128,10 @@ export function MovingRow({
   }
 
   function handleFocus(event: FocusEvent<HTMLElement>) {
+    if (happenedInside(event) == false) {
+      return
+    }
+
     const focusedIndex = parts.findIndex(function isFocused(_part, partIndex) {
       return writeSlotId({ side, partIndex }) == event.target.id
     })
@@ -157,6 +171,33 @@ export function MovingRow({
     )
   }
 
+  // In a very wide window all parts stand there once more, or even more often.
+  function showRoundAgain(_unused: unknown, roundsBefore: number) {
+    const round = roundsBefore + 1
+
+    return columns.map(function showColumnAgain(column, position) {
+      const isAwake = awakeColumns.includes(round * columns.length + position)
+
+      return (
+        <div key={`${column[0]?.name} ${round}`} data-column="">
+          {column.map(function showPartAgain(part) {
+            return (
+              <RowSlotAgain
+                key={part.name}
+                chosen={{ side, partIndex: parts.indexOf(part) }}
+                isAwake={isAwake}
+                part={part}
+                round={round}
+                themeMode={themeMode}
+                onOpen={pressPart}
+              />
+            )
+          })}
+        </div>
+      )
+    })
+  }
+
   useEffect(
     function flow() {
       const room = roomRef.current
@@ -169,6 +210,8 @@ export function MovingRow({
       const startedMotion = startRowMotion({
         room,
         track,
+        columnsPerRound: columns.length,
+        onRoundsChange: setRounds,
         pixelsPerSecond: pixelsPerSecond[side],
         // The row flows on smoothly while a part wakes up.
         onAwakeChange: function wakeColumns(nextColumns) {
@@ -199,7 +242,7 @@ export function MovingRow({
         motionRef.current = null
       }
     },
-    [motionRef, side],
+    [columns, motionRef, side],
   )
 
   return (
@@ -222,7 +265,7 @@ export function MovingRow({
         data-track=""
         style={{ transform: `translate3d(${FIRST_SHIFT}px,0,0)` }}
       >
-        {shownColumns[side].map(function showColumn(column, position) {
+        {columns.map(function showColumn(column, position) {
           const isAwake = awakeColumns.includes(position)
 
           return (
@@ -233,6 +276,7 @@ export function MovingRow({
             </div>
           )
         })}
+        {Array.from({ length: rounds - 1 }, showRoundAgain)}
       </div>
     </div>
   )

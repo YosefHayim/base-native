@@ -1,6 +1,7 @@
 import { topBarHeight } from '@/docs/docs-top-bar'
 
 import { COLUMN_GAP } from './row-places'
+import { SHOWCASE_ID_START } from './row-slot'
 
 // The row is 500 pixels high at a zoom of 1.
 const rowZooms = [
@@ -30,7 +31,8 @@ const rows = [
   '[data-room=day]{--room-over:26px}',
   '[data-room=night]{--room-over:40px}',
   `[data-track]{position:relative;display:flex;width:max-content;height:100%;gap:calc(var(--zoom)*${COLUMN_GAP}px);padding-right:calc(var(--zoom)*${COLUMN_GAP}px);will-change:transform}`,
-  '[data-room=day] [data-track]{align-items:flex-end}',
+  // As high as the row, so a column stays when its second part arrives later.
+  '[data-room=day] [data-track]{align-items:stretch}',
   '[data-room=night] [data-track]{align-items:flex-start}',
 
   '[data-column]{display:flex;flex:none;gap:calc(var(--zoom)*26px)}',
@@ -96,12 +98,15 @@ const names = [
 ]
 
 // The ready pieces of the website stand on a sheet of their own. Here each part
-// says how it stands.
+// says how it stands. A sheet has a rule for its own id, and :is(#any) is how
+// these rules weigh more.
+const READY_PIECE = `:is(#any,[id^=${SHOWCASE_ID_START}])`
+
 const partLooks = [
-  '[data-body] #docs-showcase,[data-body] #front-team{max-width:none;box-sizing:border-box}',
-  '[data-look=free] #docs-showcase{border-color:transparent;background:none;box-shadow:none;padding:0 0 34px}',
-  '[data-room=night] [data-look=free] #docs-showcase{padding:34px 0 0}',
-  '[data-look=sheet] #docs-showcase{border-radius:28px}',
+  `${READY_PIECE}{max-width:none;box-sizing:border-box}`,
+  `[data-look=free] ${READY_PIECE}{border-color:transparent;background:none;box-shadow:none;padding:0 0 34px}`,
+  `[data-room=night] [data-look=free] ${READY_PIECE}{padding:34px 0 0}`,
+  `[data-look=sheet] ${READY_PIECE}{border-radius:28px}`,
 
   // On a plate in the chosen color a part swaps its two colors.
   '[data-look=brand]{--plate:var(--tm-primary);--on-plate:var(--tm-primaryForeground)}',

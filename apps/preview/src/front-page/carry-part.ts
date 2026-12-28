@@ -10,6 +10,8 @@ interface Rooms {
 // it keeps everything that somebody did with it.
 export interface PartCarrier {
   bringForward: (slot: HTMLElement) => void
+  // For a window that has changed while the part is in the middle.
+  fitWindow: (slot: HTMLElement) => void
   putBack: (slot: HTMLElement, whenBack: () => void) => void
   putAllBackAtOnce: () => void
 }
@@ -138,6 +140,16 @@ export function createPartCarrier({ middle, wayBack }: Rooms): PartCarrier {
         duration: FORWARD_MILLISECONDS,
         easing: FORWARD_EASING,
       })
+    },
+
+    fitWindow(slot) {
+      const carrier = partsAway.get(slot)
+
+      if (carrier != null) {
+        const zoom = pickForwardZoom(carrier)
+
+        carrier.style.setProperty('--zoom', String(zoom))
+      }
     },
 
     putBack(slot, whenBack) {

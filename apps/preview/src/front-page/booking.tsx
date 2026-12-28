@@ -46,25 +46,26 @@ function BookingApp({ hasWaitingList }: { hasWaitingList: boolean }) {
         </h2>
         <p>{booking.line}</p>
 
-        <dl>
-          <div>
-            <dt>{booking.firstPriceLine}</dt>
-            <dd>{booking.firstPrice}</dd>
-          </div>
-          <div data-later="">
-            <dt>{booking.laterPriceLine}</dt>
-            <dd>{booking.laterPrice}</dd>
-          </div>
-        </dl>
-
         {hasWaitingList && (
-          <div id="rows-booking-join">
-            <Button
-              entrance="none"
-              label={booking.join}
-              onPress={focusOnNews}
-            />
-          </div>
+          <>
+            <dl>
+              <div>
+                <dt>{booking.firstPriceLine}</dt>
+                <dd>{booking.firstPrice}</dd>
+              </div>
+              <div data-later="">
+                <dt>{booking.laterPriceLine}</dt>
+                <dd>{booking.laterPrice}</dd>
+              </div>
+            </dl>
+            <div id="rows-booking-join">
+              <Button
+                entrance="none"
+                label={booking.join}
+                onPress={focusOnNews}
+              />
+            </div>
+          </>
         )}
       </div>
 

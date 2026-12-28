@@ -1,6 +1,6 @@
 export const FIRST_TRACK_WIDTH = 36
-export const FIRST_LINE_NUMBER = 233
-export const CHANGED_LINE_NUMBER = 234
+export const FIRST_LINE_NUMBER = 239
+export const CHANGED_LINE_NUMBER = 240
 
 // The lines of switch.tsx that decide its size, as they stand in the kit.
 export function writeTrackLines(trackWidth: number) {

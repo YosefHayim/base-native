@@ -14,6 +14,10 @@ import { sharedDirection } from './shared-direction'
 
 const sharedIsInsideText = createContext(false)
 
+// A web page has one main heading. A whole screen that is only shown inside
+// such a page takes a lower level for its own title.
+export const sharedHeadingLevel = createContext<number | undefined>(undefined)
+
 // React Native's Text in the font of the design. Every text of the kit is one.
 export function Text({
   style,
@@ -23,11 +27,17 @@ export function Text({
   const { font } = useDesign()
   const direction = useContext(sharedDirection)
   const isInsideText = useContext(sharedIsInsideText)
+  const pageHeadingLevel = useContext(sharedHeadingLevel)
   const look = addSide(direction, style)
+  let headingLevel: number | undefined
+
+  if (textProps.role == 'heading') {
+    headingLevel = pageHeadingLevel
+  }
 
   if (font == null) {
     return (
-      <PhoneText style={look} {...textProps}>
+      <PhoneText aria-level={headingLevel} style={look} {...textProps}>
         {children}
       </PhoneText>
     )
@@ -35,6 +45,7 @@ export function Text({
 
   return (
     <PhoneText
+      aria-level={headingLevel}
       style={addFont({ font, style: look, isInsideText })}
       {...textProps}
     >

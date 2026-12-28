@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import {
+  countRounds,
   findMiddleShift,
   findPartLeft,
   HIDDEN_LENGTH,
@@ -36,6 +37,17 @@ test('the row never runs out, however far it moved', function neverRunsOut() {
       expect(left).toBeGreaterThanOrEqual(-HIDDEN_LENGTH)
       expect(left).toBeLessThan(rowLength - HIDDEN_LENGTH)
     }
+  }
+})
+
+test('the parts stand there as often as a very wide window needs', function fillsAnyWindow() {
+  expect(countRounds(rowLength, 1440)).toBe(1)
+  expect(countRounds(rowLength, 3840)).toBe(2)
+
+  for (const width of [390, 2560, 3440, 5120, 7680]) {
+    const filledTo = countRounds(rowLength, width) * rowLength - HIDDEN_LENGTH
+
+    expect(filledTo).toBeGreaterThanOrEqual(width)
   }
 })
 

@@ -1,5 +1,6 @@
 import {
   countLaps,
+  countRounds,
   FIRST_SHIFT,
   findMiddleShift,
   listNearColumns,
@@ -20,17 +21,23 @@ export interface RowMotion {
   glideTo: (slot: Element) => void
   // At once, and only when it isn't seen as a whole.
   show: (slot: Element) => void
+  // A part outside its row stays alive wherever the row goes, until it is back.
+  keepAwake: (slot: Element) => void
+  letRest: (slot: Element) => void
   stop: () => void
 }
 
 interface RowSettings {
   // The window that the row passes through.
   room: HTMLElement
+  // All parts once, and then again as often as the window needs it.
   track: HTMLElement
+  columnsPerRound: number
   // Below zero it flows to the left.
   pixelsPerSecond: number
   // The columns whose parts have to be alive now.
   onAwakeChange: (awakeColumns: readonly number[]) => void
+  onRoundsChange: (rounds: number) => void
 }
 
 // Larger numbers arrive sooner. The stop takes about half a second.
@@ -41,16 +48,14 @@ const SLOWEST_SPEED = 0.4
 const CLOSE_ENOUGH = 0.3
 
 export function startRowMotion(settings: RowSettings): RowMotion {
-  const { room, track, pixelsPerSecond, onAwakeChange } = settings
+  const { room, track, pixelsPerSecond } = settings
   const holdReasons = new Set<HoldReason>()
   const calmQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const columns = [
-    ...track.querySelectorAll<HTMLElement>(':scope > [data-column]'),
-  ]
+  const slotsWithPartAway = new Set<Element>()
 
+  let columns: HTMLElement[] = []
   let places: PartPlace[] = []
   let shownLaps: number[] = []
-  let nearColumns: number[] = []
   let awakeColumns: readonly number[] = []
   let rowLength = 1
   let roomWidth = 0
@@ -62,20 +67,34 @@ export function startRowMotion(settings: RowSettings): RowMotion {
   let frameTime = 0
 
   function measure() {
+    columns = [...track.querySelectorAll<HTMLElement>(':scope > [data-column]')]
     places = columns.map(function measureColumn(column) {
       return { start: column.offsetLeft, width: column.offsetWidth }
     })
     rowLength = track.offsetWidth
     roomWidth = room.offsetWidth
     shownLaps = []
+
+    // A page that isn't shown has no sizes.
+    if (rowLength == 0) {
+      return
+    }
+
+    // The new round changes the size of the track, and that measures it again.
+    const shownRounds = columns.length / settings.columnsPerRound
+    const rounds = countRounds(rowLength / shownRounds, roomWidth)
+
+    if (rounds != shownRounds) {
+      settings.onRoundsChange(rounds)
+    }
+
     draw()
   }
 
-  // A part on its way back to the row stays alive until it has arrived.
-  function wakeNearColumns(columnsOnTheirWay: readonly number[]) {
-    nearColumns = listNearColumns(places, { shift, rowLength }, roomWidth)
-
-    const nextColumns = new Set([...nearColumns, ...columnsOnTheirWay])
+  function wakeNearColumns() {
+    const nearColumns = listNearColumns(places, { shift, rowLength }, roomWidth)
+    const columnsWithPartAway = [...slotsWithPartAway].map(findColumn)
+    const nextColumns = new Set([...nearColumns, ...columnsWithPartAway])
     const isUnchanged =
       nextColumns.size == awakeColumns.length &&
       awakeColumns.every(function staysAwake(position) {
@@ -87,10 +106,10 @@ export function startRowMotion(settings: RowSettings): RowMotion {
     }
 
     awakeColumns = [...nextColumns]
-    onAwakeChange(awakeColumns)
+    settings.onAwakeChange(awakeColumns)
   }
 
-  function draw(columnsOnTheirWay: readonly number[] = []) {
+  function draw() {
     track.style.transform = `translate3d(${shift}px,0,0)`
 
     for (const [position, column] of columns.entries()) {
@@ -108,14 +127,17 @@ export function startRowMotion(settings: RowSettings): RowMotion {
       }
     }
 
-    wakeNearColumns(columnsOnTheirWay)
+    wakeNearColumns()
+  }
+
+  function findColumn(slot: Element): number {
+    return columns.findIndex(function holdsSlot(column) {
+      return column.contains(slot)
+    })
   }
 
   function findShiftFor(slot: Element): number {
-    const position = columns.findIndex(function holdsSlot(column) {
-      return column.contains(slot)
-    })
-    const place = places[position]
+    const place = places[findColumn(slot)]
 
     if (place == null) {
       return shift
@@ -261,7 +283,17 @@ export function startRowMotion(settings: RowSettings): RowMotion {
 
       glideTarget = null
       shift = findShiftFor(slot)
-      draw(nearColumns)
+      draw()
+    },
+
+    keepAwake(slot) {
+      slotsWithPartAway.add(slot)
+      wakeNearColumns()
+    },
+
+    letRest(slot) {
+      slotsWithPartAway.delete(slot)
+      wakeNearColumns()
     },
 
     stop() {
