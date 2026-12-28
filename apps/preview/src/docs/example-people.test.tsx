@@ -5,6 +5,9 @@ import { DesignProvider } from 'touchmade/design-provider'
 import type { PeopleLook } from 'touchmade/people-look'
 import { expect, test } from 'vitest'
 
+import { ProfileFlow } from '@/pages/profile-flow'
+import { SettingsFlow } from '@/pages/settings-flow'
+
 import { cataloguePlaygrounds } from './catalogue-playgrounds'
 
 interface DescribedProps {
@@ -35,6 +38,7 @@ function writeScreen(screen: ReactNode) {
 const pagesWithNoa = [
   '/components/call-screen',
   '/components/conversation-screen',
+  '/components/edit-profile-screen',
   '/components/inbox-screen',
   '/components/incoming-call-screen',
   '/components/invite-screen',
@@ -52,6 +56,16 @@ test.each(pagesWithNoa)(
     expect(writtenScreen).toContain('bun darkBrown')
   },
 )
+
+test('Noa keeps her face where her profile leads to other screens', function checkFlows() {
+  expect(writeScreen(<ProfileFlow startsAt="profile" />)).toContain(
+    'bun darkBrown',
+  )
+  expect(writeScreen(<ProfileFlow startsAt="edit" />)).toContain(
+    'bun darkBrown',
+  )
+  expect(writeScreen(<SettingsFlow />)).toContain('bun darkBrown')
+})
 
 test('comments show their writers with the faces their app gave them', function checkWriters() {
   const thread = cataloguePlaygrounds['/components/comment-thread']

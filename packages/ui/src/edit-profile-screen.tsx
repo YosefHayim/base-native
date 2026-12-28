@@ -30,6 +30,7 @@ import { type UserNameCheck, useUserNameCheck } from './use-user-name-check'
 import { useWords } from './use-words'
 import { cleanUserName, SHORTEST_USER_NAME } from './user-name'
 
+export type { DrawnPerson } from './people-description'
 export type { UserNameCheck } from './use-user-name-check'
 
 // The app's list of words knows the words of the controls it uses, and no others.
