@@ -2,18 +2,16 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import type { CatalogueLiveEntry } from './catalogue'
-import { catalogueSamples } from './catalogue-samples'
 import { docsColors } from './docs-colors'
+import { GallerySample } from './gallery-sample'
 import { HoverLink } from './hover-link'
-import { SampleFrame } from './samples/sample-frame'
 
 interface CatalogueCardProps {
   entry: CatalogueLiveEntry
+  isShownFirst: boolean
 }
 
-export function CatalogueCard({ entry }: CatalogueCardProps) {
-  const Sample = catalogueSamples[entry.href]
-
+export function CatalogueCard({ entry, isShownFirst }: CatalogueCardProps) {
   return (
     <HoverLink
       accessibilityLabel={entry.name}
@@ -21,9 +19,7 @@ export function CatalogueCard({ entry }: CatalogueCardProps) {
       hoveredStyle={looks.hoveredCard}
       style={looks.card}
     >
-      <SampleFrame>
-        <Sample />
-      </SampleFrame>
+      <GallerySample href={entry.href} isShownFirst={isShownFirst} />
 
       <View style={looks.caption}>
         <Text numberOfLines={1} style={looks.name}>

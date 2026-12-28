@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useDeferredValue, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { type AppDesign, design } from 'touchmade/design'
 
@@ -7,12 +7,11 @@ import {
   type CatalogueLiveEntry,
   writeWithComponentCount,
 } from '@/docs/catalogue'
-import { catalogueSamples } from '@/docs/catalogue-samples'
 import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
 import { docsColors } from '@/docs/docs-colors'
 import { listGroupEntries } from '@/docs/docs-groups'
+import { GallerySample } from '@/docs/gallery-sample'
 import { HoverLink } from '@/docs/hover-link'
-import { SampleFrame } from '@/docs/samples/sample-frame'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
@@ -29,9 +28,11 @@ interface GroupBrowserProps {
 
 export function GroupBrowser({ shownDesign }: GroupBrowserProps) {
   const [chosenId, setChosenId] = useState('forms')
+  // The last group stays until the samples of the next one are there.
+  const shownId = useDeferredValue(chosenId)
 
   const chosenGroups = componentGroups.filter(function isChosen(group) {
-    return group.id == chosenId
+    return group.id == shownId
   })
 
   return (
@@ -148,8 +149,6 @@ function GroupTiles({ group }: { group: ComponentGroup }) {
 }
 
 function Tile({ entry }: { entry: CatalogueLiveEntry }) {
-  const Sample = catalogueSamples[entry.href]
-
   return (
     <HoverLink
       accessibilityLabel={entry.name}
@@ -158,9 +157,7 @@ function Tile({ entry }: { entry: CatalogueLiveEntry }) {
       style={looks.tile}
     >
       <View aria-hidden inert>
-        <SampleFrame>
-          <Sample />
-        </SampleFrame>
+        <GallerySample isShownFirst href={entry.href} />
       </View>
 
       <Text numberOfLines={1} style={looks.tileName}>

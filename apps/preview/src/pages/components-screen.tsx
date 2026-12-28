@@ -14,6 +14,7 @@ import en from '@/en.json'
 
 interface GalleryCellProps {
   entry: CatalogueLiveEntry
+  isShownFirst: boolean
 }
 
 export function ComponentsScreen() {
@@ -45,7 +46,7 @@ export function ComponentsScreen() {
   )
 }
 
-function showGroup(group: ComponentGroup) {
+function showGroup(group: ComponentGroup, groupPosition: number) {
   const entries = listGroupEntries(group)
 
   return (
@@ -57,21 +58,27 @@ function showGroup(group: ComponentGroup) {
         <Text style={looks.groupLine}>{group.line}</Text>
       </View>
 
-      <View style={looks.grid}>{entries.map(showCard)}</View>
+      <View style={looks.grid}>
+        {entries.map(function showCard(entry, position) {
+          return (
+            <GalleryCell
+              key={entry.href}
+              entry={entry}
+              isShownFirst={groupPosition == 0 && position < CARDS_SHOWN_FIRST}
+            />
+          )
+        })}
+      </View>
     </View>
   )
 }
 
-function showCard(entry: CatalogueLiveEntry) {
-  return <GalleryCell key={entry.href} entry={entry} />
-}
-
-function GalleryCell({ entry }: GalleryCellProps) {
+function GalleryCell({ entry, isShownFirst }: GalleryCellProps) {
   const viewport = useWindowDimensions()
 
   return (
     <View style={[looks.cell, pickCellWidth(viewport.width)]}>
-      <CatalogueCard entry={entry} />
+      <CatalogueCard entry={entry} isShownFirst={isShownFirst} />
     </View>
   )
 }
@@ -89,6 +96,9 @@ function pickCellWidth(windowWidth: number) {
 }
 
 const cellGap = 8
+
+// As many as a large window shows below the heading.
+const CARDS_SHOWN_FIRST = 9
 
 const looks = StyleSheet.create({
   page: {

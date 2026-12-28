@@ -5,13 +5,12 @@ import { Icon, type IconName } from 'touchmade/icon'
 
 import en from '../en.json'
 import { catalogueEntries, pickLiveEntries } from './catalogue'
-import { catalogueSamples } from './catalogue-samples'
 import { pickComponentNeighbors } from './component-neighbors'
 import { docsColors } from './docs-colors'
 import { componentLinks, type DocsLink } from './docs-groups'
 import { githubUrl } from './docs-urls'
+import { GallerySample } from './gallery-sample'
 import { HoverLink } from './hover-link'
-import { SampleFrame } from './samples/sample-frame'
 import { pickSimilarComponents } from './similar-components'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
@@ -32,8 +31,6 @@ export function SimilarComponents() {
   return (
     <View id="similar-components">
       {similarEntries.map(function showEntry(entry) {
-        const Sample = catalogueSamples[entry.href]
-
         return (
           <HoverLink
             key={entry.href}
@@ -43,9 +40,7 @@ export function SimilarComponents() {
             style={looks.card}
           >
             <View inert={true}>
-              <SampleFrame>
-                <Sample />
-              </SampleFrame>
+              <GallerySample href={entry.href} />
             </View>
             <View style={looks.cardName}>
               <Text numberOfLines={1} style={looks.name}>
