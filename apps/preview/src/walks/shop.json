@@ -1,0 +1,551 @@
+{
+  "words": {
+    "shop": "Harbour Clay",
+    "shopLine": "Made by hand in Galway, sent by post or bike",
+    "search": "Search the shop",
+    "cart": "Cart",
+    "openCart": "Open your cart, {count} things",
+    "openCartWithOne": "Open your cart, 1 thing",
+    "openEmptyCart": "Open your cart",
+    "soldOut": "Sold out",
+    "from": "From {price}",
+    "orders": "Your orders",
+    "order": "Order {number}",
+    "tracking": "Where order {number} is",
+    "arrived": "It has arrived",
+    "arrivedOn": "Arrived on {date}",
+    "courier": "Messages with your courier",
+    "todayInChat": "Today",
+    "addToCart": "Add to cart",
+    "added": "In your cart",
+    "seeCart": "See your cart",
+    "allInCart": "All there are is in your cart",
+    "reviews": "What people say",
+    "searchResults": "On the shelf",
+    "checkout": "Checkout",
+    "address": "Where should it go?",
+    "otherAddress": "Somewhere else",
+    "findAddress": "Find an address",
+    "addressExample": "Such as Quay Street",
+    "addressOwner": "Noa Levi",
+    "useAddress": "Send it there",
+    "street": "Street",
+    "extra": "Apartment or floor",
+    "city": "Town",
+    "postalCode": "Eircode",
+    "deliveryTitle": "How should it get there?",
+    "free": "Free",
+    "payment": "How do you want to pay?",
+    "cards": "Your cards",
+    "useCard": "Use this card",
+    "checkoutNote": "This shop is only for trying. Nothing is charged.",
+    "paid": "Paid. Thank you!",
+    "paidLine": "You can follow it from the shop to your door.",
+    "total": "Total",
+    "arrivesLabel": "Arrives",
+    "orderLabel": "Order",
+    "follow": "Follow your order",
+    "backToShop": "Back to the shop",
+    "receiptAndReturns": "Receipt and returns",
+    "orderedOn": "Ordered on {date}",
+    "receipt": "Receipt",
+    "receiptLine": "Everything you paid, to the cent",
+    "delivery": "Delivery",
+    "paidWith": "Paid with {card}",
+    "moneyBack": "Money back",
+    "sendBack": "Send something back",
+    "sendBackLine": "Until 30 days after it arrived",
+    "sendBackLater": "As soon as it has arrived",
+    "sentBack": "{amount} is on its way back to you",
+    "returnTitle": "What goes back?",
+    "returnReason": "Why?",
+    "returnMore": "Anything we should know?",
+    "returnExample": "Such as where it is broken",
+    "lettersLeft": "{count} letters left",
+    "bookReturn": "Send it back",
+    "returnBooked": "Your return is booked",
+    "returnBookedLine": "Put it in the same box. We pick it up at your door.",
+    "returnLabel": "Return",
+    "sendBackFailed": "That didn't work. Check your connection and try again.",
+    "backTo": "Back to"
+  },
+  "hints": {
+    "cart": "Type KILN10, or take one thing out and put it back.",
+    "payment": "Travel is refused, and Studio loses the connection.",
+    "tracking": "Press the round arrow, and the parcel moves on."
+  },
+  "ideas": ["bowl", "sea green", "linen"],
+  "colors": {
+    "sand": "#c4a878",
+    "moss": "#6f7d5c",
+    "ink": "#3d4659",
+    "sea": "#3c6a63",
+    "chalk": "#f1ebe0",
+    "clay": "#b8694c",
+    "oat": "#d8c7a8"
+  },
+  "products": [
+    {
+      "id": "bowl",
+      "title": "Speckled bowl",
+      "line": "Thrown on the wheel, with iron in the clay. Every bowl has its own speckles.",
+      "optionId": "size",
+      "optionLabel": "Size",
+      "variants": [
+        {
+          "id": "bowl-small",
+          "valueId": "small",
+          "label": "Small",
+          "valueLine": "16 cm, for soup",
+          "description": "Small, 16 cm",
+          "price": 2400,
+          "stock": 8
+        },
+        {
+          "id": "bowl-wide",
+          "valueId": "wide",
+          "label": "Wide",
+          "valueLine": "24 cm, for salad",
+          "description": "Wide, 24 cm",
+          "price": 3800,
+          "stock": 3
+        },
+        {
+          "id": "bowl-serving",
+          "valueId": "serving",
+          "label": "Serving",
+          "valueLine": "30 cm, for the whole table",
+          "description": "Serving, 30 cm",
+          "price": 5600,
+          "stock": 2
+        }
+      ],
+      "topics": ["glaze", "size", "dishwasher"],
+      "reviews": [
+        {
+          "id": "aoife",
+          "author": "Aoife Brennan",
+          "stars": 5,
+          "text": "The glaze is deeper than in the photo. It goes through the dishwasher every day.",
+          "detail": "Wide, 24 cm"
+        },
+        {
+          "id": "tom",
+          "author": "Tom Reilly",
+          "stars": 5,
+          "text": "Heavy in a good way. The size is right for two people.",
+          "detail": "Wide, 24 cm"
+        },
+        {
+          "id": "lena",
+          "author": "Lena Brandt",
+          "stars": 4,
+          "text": "Lovely glaze. One of the two is a little darker than the other.",
+          "detail": "Small, 16 cm"
+        },
+        {
+          "id": "marek",
+          "author": "Marek Nowak",
+          "stars": 5,
+          "text": "We use it for bread, for salad and for keys.",
+          "detail": "Serving, 30 cm"
+        },
+        {
+          "id": "ines",
+          "author": "Ines Duarte",
+          "stars": 2,
+          "text": "Beautiful, but the size is too large for my dishwasher.",
+          "detail": "Serving, 30 cm"
+        }
+      ]
+    },
+    {
+      "id": "apron",
+      "title": "Linen apron",
+      "line": "Washed linen with one deep pocket. The ties go around twice.",
+      "optionId": "color",
+      "optionLabel": "Color",
+      "variants": [
+        {
+          "id": "apron-sand",
+          "valueId": "sand",
+          "label": "Sand",
+          "description": "Sand, one size",
+          "price": 5400,
+          "stock": 6
+        },
+        {
+          "id": "apron-moss",
+          "valueId": "moss",
+          "label": "Moss",
+          "description": "Moss, one size",
+          "price": 5400,
+          "stock": 4
+        },
+        {
+          "id": "apron-ink",
+          "valueId": "ink",
+          "label": "Ink",
+          "description": "Ink, one size",
+          "price": 5400,
+          "stock": 0,
+          "note": "Back on 2 February"
+        }
+      ],
+      "topics": ["pocket", "linen"],
+      "reviews": [
+        {
+          "id": "orla",
+          "author": "Orla Quinn",
+          "stars": 5,
+          "text": "The pocket holds a towel and a phone. The linen got softer with every wash.",
+          "detail": "Sand"
+        },
+        {
+          "id": "david",
+          "author": "David Stern",
+          "stars": 4,
+          "text": "Good linen, long enough for tall people.",
+          "detail": "Moss"
+        },
+        {
+          "id": "sofia",
+          "author": "Sofia Lind",
+          "stars": 3,
+          "text": "I would have liked a second pocket.",
+          "detail": "Ink"
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "title": "Espresso cup",
+      "line": "Thick walls that keep a small coffee warm. The saucer comes with it.",
+      "optionId": "color",
+      "optionLabel": "Glaze",
+      "variants": [
+        {
+          "id": "cup-sea",
+          "valueId": "sea",
+          "label": "Sea green",
+          "description": "Sea green",
+          "price": 1800,
+          "stock": 0,
+          "note": "The next ones leave the kiln on 25 January"
+        },
+        {
+          "id": "cup-chalk",
+          "valueId": "chalk",
+          "label": "Chalk white",
+          "description": "Chalk white",
+          "price": 1800,
+          "stock": 9
+        },
+        {
+          "id": "cup-clay",
+          "valueId": "clay",
+          "label": "Clay",
+          "description": "Clay",
+          "price": 1800,
+          "stock": 1
+        }
+      ],
+      "topics": ["handle", "saucer"],
+      "reviews": [
+        {
+          "id": "paul",
+          "author": "Paul Byrne",
+          "stars": 5,
+          "text": "The handle fits a large hand.",
+          "detail": "Sea green"
+        },
+        {
+          "id": "hana",
+          "author": "Hana Mori",
+          "stars": 5,
+          "text": "The saucer doubles as a lid. Clever.",
+          "detail": "Chalk white"
+        },
+        {
+          "id": "yael",
+          "author": "Yael Amir",
+          "stars": 4,
+          "text": "Smaller than I thought, and just right after a week.",
+          "detail": "Chalk white"
+        }
+      ]
+    },
+    {
+      "id": "vase",
+      "title": "Tall vase",
+      "line": "Slim at the neck, so three stems already stand up straight.",
+      "optionId": "color",
+      "optionLabel": "Glaze",
+      "variants": [
+        {
+          "id": "vase-chalk",
+          "valueId": "chalk",
+          "label": "Chalk white",
+          "description": "Chalk white",
+          "price": 7200,
+          "stock": 2
+        },
+        {
+          "id": "vase-clay",
+          "valueId": "clay",
+          "label": "Clay",
+          "description": "Clay",
+          "price": 7200,
+          "stock": 3
+        }
+      ],
+      "topics": ["stems", "neck"],
+      "reviews": [
+        {
+          "id": "greta",
+          "author": "Greta Holm",
+          "stars": 5,
+          "text": "Three stems from the garden look like a bouquet in it.",
+          "detail": "Chalk white"
+        },
+        {
+          "id": "sean",
+          "author": "Sean Walsh",
+          "stars": 4,
+          "text": "The neck is hard to clean without a brush.",
+          "detail": "Clay"
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "title": "Breakfast plate",
+      "line": "A low rim, so toast slides off easily and egg doesn't.",
+      "optionId": "size",
+      "optionLabel": "Size",
+      "variants": [
+        {
+          "id": "plate-small",
+          "valueId": "small",
+          "label": "Small",
+          "valueLine": "20 cm, for toast",
+          "description": "Small, 20 cm",
+          "price": 2200,
+          "stock": 12
+        },
+        {
+          "id": "plate-large",
+          "valueId": "large",
+          "label": "Large",
+          "valueLine": "26 cm, for everything",
+          "description": "Large, 26 cm",
+          "price": 2900,
+          "stock": 5
+        }
+      ],
+      "topics": ["rim", "stack"],
+      "reviews": [
+        {
+          "id": "nora",
+          "author": "Nora Keane",
+          "stars": 5,
+          "text": "Four of them stack without a wobble.",
+          "detail": "Large, 26 cm"
+        },
+        {
+          "id": "ben",
+          "author": "Ben Carter",
+          "stars": 5,
+          "text": "The rim is lower than on others, and that is the point.",
+          "detail": "Small, 20 cm"
+        }
+      ]
+    },
+    {
+      "id": "jug",
+      "title": "Milk jug",
+      "line": "Pours without a drop on the table. Half a litre fits in.",
+      "optionId": "color",
+      "optionLabel": "Glaze",
+      "variants": [
+        {
+          "id": "jug-oat",
+          "valueId": "oat",
+          "label": "Oat",
+          "description": "Oat, half a litre",
+          "price": 3400,
+          "stock": 4
+        },
+        {
+          "id": "jug-sea",
+          "valueId": "sea",
+          "label": "Sea green",
+          "description": "Sea green, half a litre",
+          "price": 3400,
+          "stock": 2
+        }
+      ],
+      "topics": ["pours", "handle"],
+      "reviews": [
+        {
+          "id": "ada",
+          "author": "Ada Flynn",
+          "stars": 5,
+          "text": "It really pours without a drop.",
+          "detail": "Oat"
+        },
+        {
+          "id": "jonas",
+          "author": "Jonas Weber",
+          "stars": 4,
+          "text": "The handle stays cool, even with hot milk.",
+          "detail": "Sea green"
+        }
+      ]
+    }
+  ],
+  "firstCart": [
+    { "variantId": "bowl-wide", "quantity": 2 },
+    { "variantId": "apron-sand", "quantity": 1, "priceBefore": 6200 },
+    { "variantId": "cup-sea", "quantity": 2 },
+    { "variantId": "vase-chalk", "quantity": 1, "savedForLater": true }
+  ],
+  "firstOrder": [
+    { "variantId": "bowl-wide", "quantity": 2 },
+    { "variantId": "apron-sand", "quantity": 1 }
+  ],
+  "oldOrder": {
+    "id": "4790",
+    "items": [{ "variantId": "plate-large", "quantity": 4 }],
+    "orderedOn": "Monday, 4 January",
+    "arrivedOn": "Thursday, 7 January"
+  },
+  "today": "Tuesday, 12 January",
+  "deliveries": [
+    {
+      "id": "post",
+      "title": "Thursday, 14 January",
+      "line": "By post, before 13:00"
+    },
+    {
+      "id": "bike",
+      "title": "Wednesday, 13 January",
+      "line": "By bike, 18:00 to 20:00"
+    },
+    {
+      "id": "shop",
+      "title": "Saturday, 16 January",
+      "line": "Pick it up at the shop, from 10:00"
+    }
+  ],
+  "cards": [
+    {
+      "id": "everyday",
+      "brand": "Everyday card",
+      "lastDigits": "4821",
+      "expiryMonth": 8,
+      "expiryYear": 2029,
+      "color": "#1f3b5b"
+    },
+    {
+      "id": "travel",
+      "brand": "Travel card",
+      "lastDigits": "0077",
+      "expiryMonth": 4,
+      "expiryYear": 2028,
+      "color": "#b4532f"
+    },
+    {
+      "id": "studio",
+      "brand": "Studio card",
+      "lastDigits": "1190",
+      "expiryMonth": 11,
+      "expiryYear": 2030,
+      "color": "#4c6a57"
+    }
+  ],
+  "addressService": [
+    { "street": "12 Quay Street", "city": "Galway", "postalCode": "H91 K2P4" },
+    { "street": "3 Shore Road", "city": "Salthill", "postalCode": "H91 T8R0" },
+    { "street": "27 Mill Lane", "city": "Athlone", "postalCode": "N37 W5C6" },
+    { "street": "8 Harbour Lane", "city": "Galway", "postalCode": "H91 A4D9" },
+    {
+      "street": "41 Bridge Street",
+      "city": "Westport",
+      "postalCode": "F28 E7X2"
+    }
+  ],
+  "bikeRoute": {
+    "stops": [
+      {
+        "id": "packed",
+        "title": "Packed",
+        "line": "Wrapped in paper at the shop",
+        "time": "Tue 16:20"
+      },
+      {
+        "id": "bike",
+        "title": "On the bike",
+        "line": "Mairead has your parcel",
+        "time": "Wed 18:05"
+      },
+      {
+        "id": "door",
+        "title": "At your door",
+        "line": "Beside the plant",
+        "time": "Wed 18:42"
+      }
+    ],
+    "times": ["Tue 16:20", "18:16", "18:42"],
+    "arrivals": [
+      { "title": "Wednesday, 13 January", "line": "Between 18:00 and 20:00" },
+      {
+        "title": "Today at 18:40",
+        "line": "2 stops before yours",
+        "before": "Between 18:00 and 20:00"
+      },
+      { "title": "Today at 18:42", "line": "Wednesday, 13 January" }
+    ],
+    "courierLine": "Green cargo bike"
+  },
+  "shopRoute": {
+    "stops": [
+      {
+        "id": "packed",
+        "title": "Packed",
+        "line": "Wrapped in paper at the shop",
+        "time": "Tue 16:20"
+      },
+      {
+        "id": "shelf",
+        "title": "Ready at the shop",
+        "line": "On the shelf by the door",
+        "time": "Sat 10:00"
+      },
+      {
+        "id": "handed",
+        "title": "With you",
+        "line": "You picked it up",
+        "time": "Sat 11:25"
+      }
+    ],
+    "times": ["Tue 16:20", "Sat 10:00", "11:25"],
+    "arrivals": [
+      { "title": "Saturday, 16 January", "line": "At the shop, from 10:00" },
+      { "title": "It's ready for you", "line": "Today until 17:00" },
+      { "title": "Today at 11:25", "line": "Saturday, 16 January" }
+    ]
+  },
+  "reasons": [
+    { "id": "broken", "title": "It arrived broken" },
+    { "id": "different", "title": "It looks different" },
+    { "id": "mind", "title": "I changed my mind" }
+  ],
+  "courierAnswers": [
+    "No problem, I'll do that.",
+    "I'm four stops away. See you soon."
+  ],
+  "courierFirst": "Hi, I have a parcel for you today. Is somebody home?",
+  "courierTime": "10:05",
+  "newTime": "10:13"
+}

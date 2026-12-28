@@ -1,9 +1,8 @@
 import copy from '@/copy/cart-screen.json'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
+import { ShopPhone } from '@/docs/shop-phone'
 
-import { BuyingFlow } from './buying-flow'
 import { CartScreenPreview } from './cart-screen-preview'
 
 export function CartScreenPage() {
@@ -17,11 +16,7 @@ export function CartScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <BuyingFlow startsAt="cart" />
-        </ScreenPhone>
-      }
+      showcase={<ShopPhone startsAt="cart" />}
       title={copy.title}
     >
       <CartScreenPreview />

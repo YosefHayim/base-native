@@ -1,7 +1,6 @@
 {
   "title": "Order tracking screen",
   "description": "When it comes, where it is, and who brings it. When the day changes, the old one stays visible, with the reason beside it.",
-  "hint": "Press the round arrow at the top. The parcel moves one stop further each time.",
   "states": {
     "late": "A day later",
     "lateLine": "The old day, the new one, and why",

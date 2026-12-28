@@ -43,7 +43,6 @@
       "savedForLater": true
     }
   ],
-  "addressTitle": "Where should it go?",
   "addresses": [
     { "id": "home", "title": "Noa Levi", "line": "12 Harbour Lane, Galway" },
     {
@@ -52,7 +51,6 @@
       "line": "4 Mill Street, second floor, Galway"
     }
   ],
-  "deliveryTitle": "How should it get there?",
   "deliveries": [
     {
       "id": "post",
@@ -73,7 +71,6 @@
       "price": 0
     }
   ],
-  "paymentTitle": "How do you want to pay?",
   "payments": [
     { "id": "works", "title": "Visa •• 4821", "line": "Goes through" },
     {
@@ -89,9 +86,6 @@
   ],
   "declined": "Your bank declined this card. Nothing was charged.",
   "note": "You can send everything back within 30 days.",
-  "elsewhereTitle": "Your app takes over",
-  "elsewhereLine": "This opens a screen, a call or a chat of your own.",
-  "back": "Back",
   "arrival": {
     "title": "Thursday, 14 January",
     "line": "Before 13:00"

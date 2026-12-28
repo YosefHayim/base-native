@@ -1,7 +1,6 @@
 {
   "title": "Cart screen",
   "description": "What somebody is about to buy. Remove a thing and get it back, keep it for later, add a coupon, and see what sold out meanwhile.",
-  "hint": "Take one thing out and put it back, or type KILN10. Check out leads to the next screen.",
   "states": {
     "changed": "The amount changed",
     "changedLine": "Everything is added up again, and delivery is free",
