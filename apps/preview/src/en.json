@@ -89,6 +89,8 @@
   "footerLicense": "MIT license",
   "footerVersion": "Version {version}",
   "pageLoading": "Loading page",
+  "pageLost": "This page didn't load. Is there a connection?",
+  "pageTryAgain": "Try again",
   "searchButton": "Search components",
   "searchShortcut": "⌘K",
   "searchPlaceholder": "Search {count} components",

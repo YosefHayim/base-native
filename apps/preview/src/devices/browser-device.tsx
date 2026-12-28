@@ -71,7 +71,9 @@ export function BrowserDevice({
         <Icon color={signColor} height={16} name="share" width={16} />
       </View>
 
-      <View style={looks.page}>{children}</View>
+      <View style={looks.page} testID="app-screen">
+        {children}
+      </View>
       <View style={looks.rim} />
     </View>
   )
