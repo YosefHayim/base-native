@@ -15,6 +15,7 @@ export const watchScriptsEarly = `
 {
   const memoryKey = '${LOADED_AGAIN_KEY}:' + location.pathname
   let isScriptLost = false
+  let isLeaving = false
 
   function wasLoadedAgain() {
     try {
@@ -43,10 +44,16 @@ export const watchScriptsEarly = `
     })
   }
 
+  // Firefox gives up the scripts that are still on their way, and loading again
+  // would keep the visitor here.
+  window.addEventListener('beforeunload', function noticeLeaving() {
+    isLeaving = true
+  })
+
   window.addEventListener('error', function noticeLostScript(event) {
     const isOwnScript = event.target instanceof HTMLScriptElement && event.target.defer
 
-    if (isScriptLost || isOwnScript == false) {
+    if (isLeaving || isScriptLost || isOwnScript == false) {
       return
     }
 

@@ -33,8 +33,9 @@ const waysToLeave = [
   },
   {
     wayToLeave: 'scrolled down',
-    leave(page) {
-      return page.mouse.wheel(0, 500)
+    async leave(page) {
+      await page.mouse.move(700, 200)
+      await page.mouse.wheel(0, 500)
     },
   },
 ]
