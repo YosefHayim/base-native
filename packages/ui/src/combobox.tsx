@@ -935,7 +935,7 @@ function describeLooks(design: Design) {
     // The mark button is wider than its icon, so the field gives that room back
     // and the chevron lines up with the other closed fields.
     fieldEndingInButton: {
-      paddingRight:
+      paddingEnd:
         design.fieldPaddingHorizontal -
         (design.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
     },
