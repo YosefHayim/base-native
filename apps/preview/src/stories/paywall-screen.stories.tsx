@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { PaywallScreen } from 'touchmade/paywall-screen'
 
@@ -37,6 +37,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+const looks = StyleSheet.create({
+  // As in the browser on the stage of a laptop.
+  lowWindow: {
+    height: 300,
+  },
+})
 
 async function startTheTrial({ canvas, userEvent, args }: PlayStep) {
   await expect(canvas.getByText("Fri 1 Jan: we'll remind you")).toBeVisible()
@@ -139,7 +146,7 @@ export const NothingCoversThePlansInALowWindow: Story = {
   decorators: [
     function inALowWindow(ShowStory) {
       return (
-        <View style={{ height: 300 }}>
+        <View style={looks.lowWindow}>
           <ShowStory />
         </View>
       )

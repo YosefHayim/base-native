@@ -2980,6 +2980,7 @@ export const language = createLanguage({
     },
     videoPlayer: {
       // Only heard, with a screen reader.
+      play: 'Play',
       mute: 'Mute',
       unmute: 'Unmute',
       seek: 'Seek',
