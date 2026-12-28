@@ -3,6 +3,13 @@ import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { Checkbox } from 'touchmade/checkbox'
 import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from 'touchmade/combobox'
+import {
   Command,
   CommandInput,
   CommandItem,
@@ -19,11 +26,13 @@ import { Switch } from 'touchmade/switch'
 import { TextField } from 'touchmade/text-field'
 
 import { readContrast } from '../../../../packages/ui/src/brand-colors'
+import { EmailCodeField } from '../../../../packages/ui/src/email-code-field'
 
 // What the web accessibility rules (WCAG AA) ask of a line that shows a control.
 const VISIBLE_LINE_CONTRAST = 3
 
 const DAY = 'Day'
+const HAIFA = 'Haifa'
 const OPEN_THE_DOOR = 'Open the door'
 
 interface VisibleLinesProps {
@@ -165,8 +174,94 @@ async function showsEveryControl({ canvas, userEvent }: PlayStep) {
   expectVisible(getComputedStyle(row).outlineColor, ground)
 }
 
+// The row that Enter takes has the clear mark. A second ring would compete.
+async function marksOnlyTheRow({ canvas, userEvent }: PlayStep) {
+  const search = canvas.getByPlaceholderText('Search')
+  const line = search.parentElement
+  const row = canvas.getByRole('button', { name: OPEN_THE_DOOR })
+
+  if (line == null) {
+    throw new Error('The search has no line')
+  }
+
+  const restingColor = getComputedStyle(line).borderBottomColor
+
+  await userEvent.click(search)
+  await userEvent.keyboard('{ArrowDown}')
+
+  await waitFor(function marksTheRow() {
+    expect(getComputedStyle(row).outlineStyle).toBe('solid')
+  })
+
+  const { borderBottomColor, boxShadow } = getComputedStyle(line)
+  const page = canvas.getByTestId('page')
+
+  expect(borderBottomColor).not.toBe(restingColor)
+  expectVisible(borderBottomColor, getComputedStyle(page).backgroundColor)
+  expect(boxShadow).toBe('none')
+  expect(getComputedStyle(search).outlineWidth).toBe('0px')
+}
+
 export const InLight: Story = {
   play: showsEveryControl,
+}
+
+function WrongCode() {
+  return (
+    <EmailCodeField
+      autoFocus={false}
+      code="123456"
+      codeLength={6}
+      isClosed={false}
+      isWrong
+      label="Code"
+      wrongCount={1}
+      onType={keepAsItIs}
+    />
+  )
+}
+
+function CityChoice() {
+  return (
+    <Combobox entrance="none">
+      <ComboboxInput label="City" placeholder="City" />
+      <ComboboxContent>
+        <ComboboxList>
+          <ComboboxItem value="haifa">{HAIFA}</ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+
+// Its list closed, so no row has the mark any more.
+async function marksTheFieldAgain({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByLabelText('City')
+
+  await userEvent.click(field)
+  await canvas.findByRole('option', { name: HAIFA })
+  await userEvent.keyboard('{Escape}')
+
+  await waitFor(function drawsTheRing() {
+    const frame = field.parentElement
+
+    expect(frame).not.toBeNull()
+    expect(frame && getComputedStyle(frame).boxShadow).not.toBe('none')
+  })
+}
+
+// The check after every story asks for a mark around this field too.
+export const FullWrongCode: Story = {
+  render: WrongCode,
+}
+
+export const FieldOfAClosedList: Story = {
+  render: CityChoice,
+  play: marksTheFieldAgain,
+}
+
+export const OneMarkInASearchedList: Story = {
+  play: marksOnlyTheRow,
 }
 
 export const InDark: Story = {

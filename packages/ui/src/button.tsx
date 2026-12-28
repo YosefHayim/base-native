@@ -353,7 +353,12 @@ export function Button({
     // The group's outline takes one pixel above and one below. The focus ring is
     // drawn inward so a neighbour cannot hide it, and set here rather than in
     // `looks` so that a page-wide focus style on the web cannot push it out.
-    const joinedSize = { height: chosenSize.height - 2, outlineOffset: -3 }
+    // It lies on the plate there, so it has the color of the words.
+    const joinedSize = {
+      height: chosenSize.height - 2,
+      outlineColor: chosenLook.label.color,
+      outlineOffset: -3,
+    }
 
     return [...plateLooks, joinedLook, joinedSize]
   }

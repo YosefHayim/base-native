@@ -619,7 +619,7 @@ function describeLooks(design: Design) {
       borderRadius: CHOICE_SIDE / 2,
     },
     chosenChoice: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     planName: {

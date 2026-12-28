@@ -320,6 +320,7 @@ function useMovingShare(isOn: boolean): Animated.Value {
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     shutter: {
+      outlineColor: design.viewerInk,
       width: SHUTTER_SIDE,
       height: SHUTTER_SIDE,
       alignItems: 'center',

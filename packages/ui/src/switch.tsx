@@ -258,7 +258,7 @@ function describeLooks(design: Design) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: design.primaryInk,
+      backgroundColor: design.chosenControl,
     },
     thumb: {
       backgroundColor: design.background,

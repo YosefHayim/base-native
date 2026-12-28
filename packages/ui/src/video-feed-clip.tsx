@@ -471,6 +471,8 @@ function describeLooks(design: Design) {
     },
     touch: {
       ...StyleSheet.absoluteFill,
+      outlineColor: design.viewerInk,
+      outlineOffset: -4,
       cursor: 'pointer',
       userSelect: 'none',
     },
@@ -522,6 +524,7 @@ function describeLooks(design: Design) {
       pointerEvents: 'box-none',
     },
     action: {
+      outlineColor: design.viewerInk,
       minWidth: ACTION_SIDE,
       alignItems: 'center',
       gap: 3,

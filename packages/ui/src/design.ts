@@ -28,6 +28,9 @@ interface DesignColors {
   switchTrack: string
   // The line of an empty checkbox or radio, and the track of a switch that is off.
   emptyControl: string
+  // The edge of a checked box, the dot of a radio, a switch that is on and the ring
+  // of a slider. It is the primary color, a little darker when that is very pale.
+  chosenControl: string
   ring: string
   focusRing: string
   card: string
@@ -68,6 +71,7 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'input',
   'switchTrack',
   'emptyControl',
+  'chosenControl',
   'ring',
   'focusRing',
   'card',
@@ -102,9 +106,10 @@ const lightColors: DesignColors = {
   accent: '#f5f5f5',
   mutedForeground: '#6b6b70',
   border: '#e5e5e5',
-  input: '#8f8f94',
+  input: '#87878c',
   switchTrack: '#c8c8cd',
   emptyControl: '#87878c',
+  chosenControl: '#000000',
   ring: '#a1a1a1',
   focusRing: '#52525b',
   card: '#ffffff',
@@ -139,9 +144,10 @@ const darkColors: DesignColors = {
   accent: '#27272a',
   mutedForeground: '#a1a1aa',
   border: '#3f3f46',
-  input: '#66666f',
+  input: '#74747d',
   switchTrack: '#52525b',
   emptyControl: '#74747d',
+  chosenControl: '#fafafa',
   ring: '#d4d4d8',
   focusRing: '#d4d4d8',
   card: '#09090b',
@@ -477,6 +483,10 @@ function followOwnColors(own: Partial<DesignColors> = {}) {
     followers.emptyControl = own.switchTrack
   }
 
+  if (own.primary != null) {
+    followers.chosenControl = own.primary
+  }
+
   if (own.ring != null) {
     followers.focusRing = own.ring
   }
@@ -565,11 +575,20 @@ export const defaultDesign = createDesign()
 // inside a component, use useDesign.
 export const design = defaultDesign.page
 
+// The ring of everything that is reached with the keys, instead of the browser's
+// own. With :where every style of an app or a control wins over it.
+const KEYBOARD_RING =
+  ':where(:focus-visible){outline:2px solid var(--tm-focusRing);outline-offset:2px}'
+
 // Without a color mode the page chooses, with data-theme="dark" on its root.
 export function createDesignStyleSheet(
   appDesign: AppDesign = defaultDesign,
   colorMode?: ColorMode,
 ): string {
+  return writeColors(appDesign, colorMode) + KEYBOARD_RING
+}
+
+function writeColors(appDesign: AppDesign, colorMode?: ColorMode): string {
   const lightBlock = writeColorBlock(appDesign.light)
   const darkBlock = writeColorBlock(appDesign.dark)
   const scopes = `[data-theme-scope=light]{${lightBlock}}[data-theme-scope=dark]{${darkBlock}}`

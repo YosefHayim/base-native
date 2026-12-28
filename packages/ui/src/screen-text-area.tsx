@@ -1,6 +1,6 @@
 import { type Ref, useState } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
 
@@ -120,7 +120,8 @@ function describeLooks(design: Design) {
       textAlignVertical: 'top',
     },
     inputFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     inputWrong: {
       borderColor: design.destructive,

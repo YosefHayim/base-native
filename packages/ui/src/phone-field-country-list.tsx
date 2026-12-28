@@ -12,11 +12,12 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Flag, listFlagCodes } from './flag'
 import { FloatingPanel } from './floating-panel'
-import { CloseMark, SearchMark } from './marks'
+import { CloseMark } from './marks'
 import { describePanelLooks } from './panel-looks'
 import type { PhoneCountry } from './phone-field-countries'
 import { searchPhoneCountries } from './phone-field-rules'
-import { Text, TextInput } from './text'
+import { SearchLine } from './search-line'
+import { Text } from './text'
 import { useRowHeight } from './use-row-height'
 
 interface CountryChoiceProps {
@@ -159,23 +160,16 @@ function CountryChoice({
 
   return (
     <View style={looks.choice}>
-      <View style={looks.searchRow}>
-        <SearchMark color={design.mutedForeground} />
-        <TextInput
-          accessibilityLabel={searchLabel}
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoFocus
-          placeholder={searchLabel}
-          placeholderTextColor={design.mutedForeground}
-          style={looks.search}
-          submitBehavior="submit"
-          underlineColorAndroid={design.transparent}
-          value={search}
-          onChangeText={changeSearch}
-          onKeyPress={handleKeyPress}
-          onSubmitEditing={chooseHighlighted}
-        />
+      <SearchLine
+        accessibilityLabel={searchLabel}
+        autoFocus
+        placeholder={searchLabel}
+        submitBehavior="submit"
+        value={search}
+        onChangeText={changeSearch}
+        onKeyPress={handleKeyPress}
+        onSubmitEditing={chooseHighlighted}
+      >
         <Pressable
           accessibilityLabel={closeLabel}
           accessibilityRole="button"
@@ -184,7 +178,7 @@ function CountryChoice({
         >
           <CloseMark color={design.mutedForeground} size={16} />
         </Pressable>
-      </View>
+      </SearchLine>
 
       <FlatList
         ref={listRef}
@@ -276,26 +270,6 @@ function describeLooks(design: Design) {
     choice: {
       flexShrink: 1,
       maxHeight: LIST_HEIGHT,
-    },
-    searchRow: {
-      height: design.controlHeightLarge,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      borderBottomWidth: 1,
-      borderColor: design.border,
-    },
-    search: {
-      flex: 1,
-      minWidth: 0,
-      height: '100%',
-      margin: 0,
-      padding: 0,
-      color: design.foreground,
-      fontSize: design.labelSize,
-      outlineStyle: 'solid',
-      outlineWidth: 0,
     },
     list: {
       flexGrow: 0,

@@ -692,20 +692,8 @@ function pickGroupBorder(
   isInvalid: boolean,
   isFocused: boolean,
   looks: Looks,
-): ViewStyle | null {
-  const isBorderInvalid = isInvalid
-
-  if (isBorderInvalid) {
-    return looks.invalid
-  }
-
-  const isBorderFocused = isFocused
-
-  if (isBorderFocused) {
-    return looks.focused
-  }
-
-  return null
+): StyleProp<ViewStyle> {
+  return [isFocused && looks.focused, isInvalid && looks.invalid]
 }
 
 function pickGroupDisabled(

@@ -432,7 +432,7 @@ function describeLooks(design: Design) {
       end: -1,
       borderRadius: design.radiusPanel,
       borderWidth: 2,
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
     },
     mark: {
       width: 20,

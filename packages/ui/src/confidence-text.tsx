@@ -452,7 +452,7 @@ function describeLooks(design: Design) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     switchThumb: {
       position: 'absolute',

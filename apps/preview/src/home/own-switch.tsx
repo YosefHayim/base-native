@@ -80,7 +80,7 @@ function describeLooks(design: Design) {
     },
     onTrack: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: design.primaryInk,
+      backgroundColor: design.chosenControl,
     },
     thumb: {
       width: THUMB_SIDE,

@@ -140,6 +140,8 @@ export function TextEditor({
       case 'read':
         setIsLinking(false)
         setIsReading(true)
+        // A field that goes away doesn’t say that it lost the focus.
+        setIsFocused(false)
         return
       case 'write':
         setIsReading(false)

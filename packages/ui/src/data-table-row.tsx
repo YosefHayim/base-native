@@ -480,7 +480,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     checkBoxFilled: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     cell: {

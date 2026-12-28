@@ -24,7 +24,7 @@ import {
   opensNextStep,
   searchTree,
 } from './cascade-picker-tree'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import type { SharedWords } from './language'
@@ -517,6 +517,7 @@ export function CascadePicker({
           onKeyPress={enterTheList}
           placeholder={searchLabel}
           placeholderTextColor={design.mutedForeground}
+          focusedLook={looks.searchFocused}
           style={looks.search}
           value={query}
         />
@@ -817,12 +818,18 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
       fontSize: design.bodySize,
     },
+    searchFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
+    },
     search: {
       height: design.controlHeightLarge,
       marginHorizontal: 8,
       marginTop: 8,
       paddingHorizontal: design.fieldPaddingHorizontal,
       borderRadius: design.radiusLarge,
+      borderWidth: 1,
+      borderColor: design.transparent,
       backgroundColor: design.secondary,
       color: design.foreground,
       // Phones zoom into a field with smaller words than this.

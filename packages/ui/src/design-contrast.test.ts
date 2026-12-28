@@ -39,8 +39,12 @@ function listGrounds(design: Design) {
 }
 
 describe.each(looks)('$look', function describeLook({ design }) {
-  test('a field can be seen on the page, a card and a sidebar', function showsAField() {
-    for (const ground of listGrounds(design)) {
+  test('a field and the line of a marked row can be seen, also on a quiet plate', function showsAField() {
+    for (const ground of [
+      ...listGrounds(design),
+      design.secondary,
+      design.accent,
+    ]) {
       const contrast = readContrast(design.input, ground)
 
       expect(contrast).toBeGreaterThanOrEqual(VISIBLE_LINE_CONTRAST)
@@ -55,9 +59,9 @@ describe.each(looks)('$look', function describeLook({ design }) {
     }
   })
 
-  test('a switch that is on and a chosen radio can be seen', function showsChosenControls() {
+  test('a checked box, a chosen radio and a switch that is on can be seen', function showsChosenControls() {
     for (const ground of listGrounds(design)) {
-      const contrast = readContrast(design.primaryInk, ground)
+      const contrast = readContrast(design.chosenControl, ground)
 
       expect(contrast).toBeGreaterThanOrEqual(VISIBLE_LINE_CONTRAST)
     }
@@ -97,15 +101,17 @@ describe.each(looks)('$look', function describeLook({ design }) {
 })
 
 describe('an app that set its own colors before', function ownColors() {
-  test('keeps its switch, focus and red words', function keepsOwnColors() {
+  test('keeps its main color, switch, focus and red words', function keepsOwnColors() {
     const { light } = createDesign({
       light: {
+        primary: '#0f766e',
         switchTrack: '#123456',
         ring: '#654321',
         destructive: '#990000',
       },
     })
 
+    expect(light.chosenControl).toBe('#0f766e')
     expect(light.emptyControl).toBe('#123456')
     expect(light.focusRing).toBe('#654321')
     expect(light.destructiveInk).toBe('#990000')

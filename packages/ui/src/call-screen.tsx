@@ -464,7 +464,7 @@ function MakeSmallButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.makeSmall}
+      style={[looks.makeSmall, { outlineColor: ink }]}
       onPress={onPress}
     >
       <Icon color={ink} height={26} name="chevron-down" width={26} />

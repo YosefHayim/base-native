@@ -8,7 +8,7 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SearchFilter } from './search-screen-rules'
@@ -214,7 +214,8 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
     },
     fieldFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     input: {
       height: 50,

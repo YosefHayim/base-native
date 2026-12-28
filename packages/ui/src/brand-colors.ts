@@ -17,6 +17,7 @@ export interface BrandColors {
   primaryInk: string
   primarySoftForeground: string
   primaryPanel: string
+  chosenControl: string
   ring: string
   focusRing: string
 }
@@ -38,6 +39,11 @@ export function pickBrandColors(surface: BrandSurface): BrandColors {
   const pageInk = moveAwayFrom(background, brand, READABLE_TEXT_CONTRAST)
   const ink = moveAwayFrom(quietSurface, pageInk, READABLE_TEXT_CONTRAST)
   const plateInk = pickInkOn(plate)
+  const chosenControl = moveAwayFrom(
+    quietSurface,
+    plate,
+    VISIBLE_SHAPE_CONTRAST,
+  )
   const panel = pickPanel(plate, plateInk)
   const softPlateInk = pickSoftInk(panel, plate, plateInk)
 
@@ -48,6 +54,7 @@ export function pickBrandColors(surface: BrandSurface): BrandColors {
     primaryInk: writeHexColor(ink),
     primarySoftForeground: writeHexColor(softPlateInk),
     primaryPanel: writeHexColor(panel),
+    chosenControl: writeHexColor(chosenControl),
     ring: writeHexColor(ink),
     focusRing: writeHexColor(ink),
   }

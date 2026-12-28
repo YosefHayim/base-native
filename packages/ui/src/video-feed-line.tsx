@@ -264,6 +264,7 @@ const KEY_STEP = 0.05
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     touch: {
+      outlineColor: design.viewerInk,
       position: 'absolute',
       start: 0,
       end: 0,

@@ -7,7 +7,7 @@ import {
   type TextInputProps,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text, TextInput } from './text'
@@ -128,7 +128,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     boxFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     boxWrong: {
       borderColor: design.destructive,

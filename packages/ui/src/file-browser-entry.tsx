@@ -448,7 +448,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     checkChosen: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     tileCheck: {

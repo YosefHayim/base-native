@@ -304,7 +304,7 @@ function describeLooks(design: Design) {
       borderRadius: 11,
     },
     wholeDayRing: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
   })

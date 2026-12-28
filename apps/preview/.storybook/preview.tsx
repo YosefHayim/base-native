@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { installThemeColors } from '@/docs/theme-document'
+import { expectOwnFocusMarks } from '@/stories/focus-marks'
 
 installThemeColors()
 
@@ -16,7 +17,15 @@ function padStory(Story: () => ReactNode) {
   )
 }
 
+// Only in a test run: on the website the focus belongs to the visitor.
+async function checkFocusMarks() {
+  if ('__vitest_browser__' in window) {
+    await expectOwnFocusMarks()
+  }
+}
+
 const preview: Preview = {
+  afterEach: checkFocusMarks,
   decorators: [padStory],
 }
 

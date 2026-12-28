@@ -391,25 +391,11 @@ function pickDisabledLook(isDisabled: boolean, looks: Looks) {
 }
 
 function pickSlotBorder(check: SlotBorderCheck, looks: Looks) {
-  const isInvalidBorder = check.isInvalid
-
-  if (isInvalidBorder) {
-    return looks.slotInvalid
-  }
-
-  const isSuccessBorder = check.isSuccess
-
-  if (isSuccessBorder) {
-    return looks.slotSuccess
-  }
-
-  const isActive = check.isCaretSlot
-
-  if (isActive) {
-    return looks.slotActive
-  }
-
-  return null
+  return [
+    check.isCaretSlot && looks.slotActive,
+    check.isSuccess && looks.slotSuccess,
+    check.isInvalid && looks.slotInvalid,
+  ]
 }
 
 function readFieldAccess(

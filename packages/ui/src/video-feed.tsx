@@ -425,6 +425,7 @@ function describeLooks(design: Design) {
       backgroundColor: ARROW_SHADE,
     },
     arrow: {
+      outlineColor: design.viewerInk,
       width: 40,
       height: 38,
       alignItems: 'center',

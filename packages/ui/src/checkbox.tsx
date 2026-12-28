@@ -166,7 +166,7 @@ function describeLooks(design: Design) {
     },
     boxFilled: {
       backgroundColor: design.primary,
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
     },
     mark: {
       color: design.primaryForeground,

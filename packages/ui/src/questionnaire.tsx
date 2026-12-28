@@ -21,7 +21,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -469,6 +469,7 @@ export function QuestionnaireInput({
 
   return (
     <TextInput
+      focusedLook={looks.fieldFocused}
       placeholderTextColor={design.mutedForeground}
       style={[looks.field, style]}
       {...writing}
@@ -663,7 +664,7 @@ function describeLooks(design: Design) {
       borderColor: design.emptyControl,
     },
     choiceChosen: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
     },
     choicePressed: {
       opacity: 0.7,
@@ -682,6 +683,10 @@ function describeLooks(design: Design) {
     choiceDetail: {
       color: design.mutedForeground,
       fontSize: design.labelSize,
+    },
+    fieldFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     field: {
       width: '100%',

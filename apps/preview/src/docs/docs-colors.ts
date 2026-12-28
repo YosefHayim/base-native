@@ -125,10 +125,6 @@ export function createDocsStyleSheet(): string {
   return [
     `[data-theme-scope=light],:root{${lightVariables}}`,
     `[data-theme-scope=dark],:root[data-theme=dark]{${darkVariables}}`,
-    ':focus-visible{outline:2px solid var(--docs-accent)}',
-    // :where lets a tile in a clipped frame draw its ring on the inside.
-    ':where(:focus-visible){outline-offset:2px}',
-    'input:focus-visible,textarea:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
     // Keeps what the keyboard reaches below the settings bar of the design page.
     '#design-result *{scroll-margin-top:160px}',

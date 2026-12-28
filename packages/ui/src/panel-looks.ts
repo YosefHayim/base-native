@@ -101,15 +101,15 @@ export function describePanelLooks(design: Design) {
   return looks
 }
 
-// The browser shows this ring only to a person who uses the keys. A phone would
-// draw it around every row, always.
+// The browser shows this line only to a person who uses the keys, together with
+// the plate of the row. A phone would draw it around every row, always.
 export function drawRowRing(design: Design) {
   if (Platform.OS != 'web') {
     return { outlineWidth: 0 }
   }
 
   return {
-    outlineColor: design.focusRing,
+    outlineColor: design.input,
     outlineOffset: -1,
     outlineWidth: 1,
   }

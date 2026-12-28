@@ -267,7 +267,7 @@ function describeLooks(design: Design) {
       borderRadius: MARK_SIDE / 2,
     },
     chosenMark: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     chips: {
@@ -289,7 +289,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     chosenChip: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     chipSign: {

@@ -74,7 +74,7 @@ function describeLooks(design: Design) {
     },
     trackOn: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     thumb: {
       width: THUMB_SIDE,

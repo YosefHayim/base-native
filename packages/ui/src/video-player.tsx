@@ -686,6 +686,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.scrim,
     },
     barButton: {
+      outlineColor: design.viewerInk,
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       alignItems: 'center',
@@ -693,6 +694,7 @@ function describeLooks(design: Design) {
     },
     // The hit area is as tall as the buttons, so the thin line is easy to press.
     trackHit: {
+      outlineColor: design.viewerInk,
       flex: 1,
       height: design.controlHeightSmall,
       justifyContent: 'center',

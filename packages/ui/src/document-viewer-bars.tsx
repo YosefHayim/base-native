@@ -8,13 +8,14 @@ import {
 } from 'react-native'
 
 import { Announcement } from './announcement'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTypedPage } from './document-viewer-rules'
 import type { DocumentViewerLabels } from './document-viewer-words'
 import { Icon, type IconName } from './icon'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
+import { useFieldFocus } from './use-field-focus'
 
 interface TitleBarProps {
   title: string
@@ -69,6 +70,7 @@ export function SearchRow({
 }: SearchRowProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
+  const { isFocused, enterField, leaveField } = useFieldFocus()
   const hasHits = hitCount > 0
   let line = ''
 
@@ -105,7 +107,10 @@ export function SearchRow({
   }
 
   return (
-    <View onKeyDownCapture={handleKeyDown} style={looks.searchRow}>
+    <View
+      onKeyDownCapture={handleKeyDown}
+      style={[looks.searchRow, isFocused && looks.searchRowInUse]}
+    >
       <Announcement words={line} />
 
       <TextInput
@@ -113,7 +118,9 @@ export function SearchRow({
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus={wasPressedOpen}
+        onBlur={leaveField}
         onChangeText={onSearchChange}
+        onFocus={enterField}
         onSubmitEditing={goOn}
         placeholder={labels.search}
         placeholderTextColor={design.mutedForeground}
@@ -273,7 +280,10 @@ function PageField({
   return (
     <View style={looks.pageField}>
       <View style={[looks.pagePlace, { width: readFieldWidth(pageCount) }]}>
-        <View pointerEvents="none" style={looks.pagePlate} />
+        <View
+          pointerEvents="none"
+          style={[looks.pagePlate, typedText != null && looks.pagePlateFocused]}
+        />
         <TextInput
           accessibilityLabel={labels.formatPage(pageNumber, pageCount)}
           inputMode="numeric"
@@ -376,6 +386,9 @@ function describeLooks(design: Design) {
       borderTopWidth: 1,
       borderTopColor: design.border,
     },
+    searchRowInUse: {
+      borderTopColor: design.focusRing,
+    },
     searchField: {
       flex: 1,
       minWidth: 0,
@@ -415,9 +428,15 @@ function describeLooks(design: Design) {
       start: 0,
       end: 0,
       height: TOUCH_SIDE - 12,
+      borderWidth: 1,
+      borderColor: design.transparent,
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
       backgroundColor: design.secondary,
+    },
+    pagePlateFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     pageNumber: {
       position: 'relative',
@@ -429,6 +448,8 @@ function describeLooks(design: Design) {
       fontWeight: '600',
       textAlign: 'center',
       fontVariant: ['tabular-nums'],
+      outlineStyle: 'solid',
+      outlineWidth: 0,
     },
     pageCount: {
       color: design.mutedForeground,

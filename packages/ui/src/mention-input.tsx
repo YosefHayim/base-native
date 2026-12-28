@@ -255,7 +255,7 @@ export function MentionInput({
         ref={frameRef}
         style={[
           looks.panel,
-          isFocused && looks.focused,
+          isFocused && activePerson == null && looks.ringed,
           disabled && looks.disabled,
         ]}
       >
@@ -401,7 +401,8 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.background,
     },
-    focused: {
+    // Not over the open list, where the marked row shows what Enter takes.
+    ringed: {
       borderColor: design.focusRing,
       boxShadow: drawFocusRing(design),
     },
