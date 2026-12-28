@@ -5,10 +5,13 @@ import {
 import type { ReactNode } from 'react'
 
 import { siteUrl } from '@/docs/docs-urls'
+import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
 import {
   applyStoredThemeEarly,
   createPageStyleSheet,
 } from '@/docs/theme-document'
+
+const showNewsEarly = writeEarlyNewsScript(newsMessages)
 
 interface BuiltPageProps {
   children: ReactNode
@@ -33,6 +36,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
         <script>{applyStoredThemeEarly}</script>
+        <script>{showNewsEarly}</script>
       </head>
       <body {...bodyAttributes}>
         {children}

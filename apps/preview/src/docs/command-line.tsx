@@ -1,7 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 
 import { BrandIcon } from 'touchmade/brand-icon'
-import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { CodeText } from './code-box'
@@ -42,18 +41,10 @@ interface PackageManagersProps {
 
 export function PackageManagers({ chosen, onChoose }: PackageManagersProps) {
   const segments = packageManagers.map(function createSegment(name) {
-    const isChosen = name == chosen
-
     return {
       name,
       label: name,
-      sign: (
-        <BrandIcon
-          color={isChosen ? design.foreground : design.mutedForeground}
-          name={name}
-          width={signSides[name]}
-        />
-      ),
+      sign: <BrandIcon name={name} width={signSides[name]} />,
     }
   })
 
