@@ -1,19 +1,19 @@
 import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { StillMenu, StillNote, StillRow } from './still-parts'
+import { StillList, StillNote, StillRow } from './still-parts'
 
 export function CommandSample() {
   return (
     <View style={looks.palette}>
-      <StillMenu>
+      <StillList>
         <View style={looks.search}>
           <StillNote>{placeholder}</StillNote>
         </View>
         <StillRow isHighlighted label={newNote} />
         <StillRow label={searchNotes} />
         <StillRow label={openSettings} />
-      </StillMenu>
+      </StillList>
     </View>
   )
 }
