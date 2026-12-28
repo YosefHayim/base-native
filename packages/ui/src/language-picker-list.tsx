@@ -3,7 +3,6 @@ import {
   type KeyDownEvent,
   Platform,
   Pressable,
-  type PressableStateCallbackType,
   StyleSheet,
   View,
   type ViewInstance,
@@ -41,8 +40,9 @@ interface LanguageRowProps {
 }
 
 // Only a browser knows a mouse that stands over a row.
-interface RowFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface RowFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 export function LanguagePickerList({
