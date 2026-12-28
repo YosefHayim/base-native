@@ -48,7 +48,10 @@ const rows = [
   '[data-carrier]{transform-origin:0 0}',
   '[data-slot]>[data-carrier]{transition:translate .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}',
   '@media (hover:hover){[data-side=day]:hover>[data-carrier]{translate:0 -7px}[data-side=night]:hover>[data-carrier]{translate:0 7px}}',
-  '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px)}',
+  // With the letters of another system a part can be a line shorter. It still
+  // fills its place.
+  '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px);min-height:calc(var(--part-height)*1px)}',
+  '[data-side=day] [data-body]{display:flex;flex-direction:column;justify-content:flex-end}',
   '[dir=rtl] [data-body]{direction:rtl}',
   '[data-slot]:focus-visible::after{content:"";position:absolute;inset:-10px;border-radius:32px;border:2px solid var(--tm-foreground)}',
 ]
