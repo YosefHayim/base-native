@@ -5,7 +5,7 @@ import en from '../en.json'
 import { docsColors } from './docs-colors'
 
 const MESSAGE_ID = 'lost-scripts'
-const LOADED_AGAIN_KEY = 'touchmade-loaded-again'
+const PLACE_KEY = 'touchmade-place-before-loading-again'
 
 // Runs inside the built page before its scripts. Without one of them the app
 // can't start and would empty the page, so it stays the one of the build. The
@@ -13,21 +13,28 @@ const LOADED_AGAIN_KEY = 'touchmade-loaded-again'
 // Only the scripts that the build wrote into the page have the word "defer".
 export const watchScriptsEarly = `
 {
-  const memoryKey = '${LOADED_AGAIN_KEY}:' + location.pathname
+  const placeKey = '${PLACE_KEY}:' + location.pathname
+  const placeBefore = readPlaceBefore()
   let isScriptLost = false
   let isLeaving = false
 
-  function wasLoadedAgain() {
+  function readPlaceBefore() {
     try {
-      return sessionStorage.getItem(memoryKey) == 'yes'
+      return sessionStorage.getItem(placeKey)
     } catch {
-      return true
+      return null
     }
   }
 
-  function rememberLoadingAgain(answer) {
+  function findScroller() {
+    return document.querySelector('[role=main]') || document.documentElement
+  }
+
+  // False when the browser forbids to remember. Then the page can't know that it
+  // was loaded again, and would never stop.
+  function rememberPlace() {
     try {
-      sessionStorage.setItem(memoryKey, answer)
+      sessionStorage.setItem(placeKey, findScroller().scrollTop)
 
       return true
     } catch {
@@ -35,20 +42,34 @@ export const watchScriptsEarly = `
     }
   }
 
+  // The last script starts the app with this name, and the first one brings it.
+  // It may come after the loss, so nothing can take this place anymore.
+  function neverStartApp() {
+    Object.defineProperty(window, '__r', {
+      get() {
+        return function neverStart() {}
+      },
+      set() {},
+    })
+  }
+
   function showMessage() {
     const message = document.getElementById('${MESSAGE_ID}')
 
     message.hidden = false
     message.querySelector('button').addEventListener('click', function tryAgain() {
+      rememberPlace()
       location.reload()
     })
   }
 
   // Firefox gives up the scripts that are still on their way, and loading again
-  // would keep the visitor here.
-  window.addEventListener('beforeunload', function noticeLeaving() {
+  // would keep the visitor here. "pagehide" comes too late for that.
+  function noticeLeaving() {
     isLeaving = true
-  })
+  }
+
+  window.addEventListener('beforeunload', noticeLeaving)
 
   window.addEventListener('error', function noticeLostScript(event) {
     const isOwnScript = event.target instanceof HTMLScriptElement && event.target.defer
@@ -58,10 +79,9 @@ export const watchScriptsEarly = `
     }
 
     isScriptLost = true
-    // The last script starts the app with this.
-    window.__r = function neverStart() {}
+    neverStartApp()
 
-    if (navigator.onLine && wasLoadedAgain() == false && rememberLoadingAgain('yes')) {
+    if (navigator.onLine && placeBefore == null && rememberPlace()) {
       location.reload()
 
       return
@@ -70,9 +90,18 @@ export const watchScriptsEarly = `
     showMessage()
   }, { capture: true })
 
-  window.addEventListener('load', function forgetLoadingAgain() {
-    if (isScriptLost == false && wasLoadedAgain()) {
-      rememberLoadingAgain('no')
+  document.addEventListener('readystatechange', function goBackToPlace() {
+    if (placeBefore != null) {
+      findScroller().scrollTop = Number(placeBefore)
+    }
+  }, { once: true })
+
+  window.addEventListener('load', function endWatch() {
+    // Firefox may not keep a page with this listener for the way back.
+    window.removeEventListener('beforeunload', noticeLeaving)
+
+    if (isScriptLost == false && placeBefore != null) {
+      sessionStorage.removeItem(placeKey)
     }
   })
 }
