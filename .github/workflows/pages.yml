@@ -21,7 +21,12 @@ jobs:
       contents: read
       pages: read
     steps:
+      # The sitemap says when a page last changed, and only the whole history
+      # knows. The filter leaves out the old versions of the files.
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: pnpm/action-setup@v6.1.1
 

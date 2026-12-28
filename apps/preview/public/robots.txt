@@ -1,0 +1,38 @@
+# Search engines and AI assistants are welcome on every page of this site.
+# A readable overview for assistants: https://touchmade.dev/llms.txt
+
+User-agent: *
+Allow: /
+
+# Google Search, and Gemini
+User-agent: Googlebot
+User-agent: Google-Extended
+Allow: /
+
+# Bing and Copilot
+User-agent: Bingbot
+Allow: /
+
+# ChatGPT
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Claude
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Siri, Spotlight and Apple Intelligence
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://touchmade.dev/sitemap.xml
