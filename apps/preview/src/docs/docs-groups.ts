@@ -14,6 +14,7 @@ export interface DocsLink {
 }
 
 export interface DocsGroup {
+  id: string
   title: string
   links: DocsLink[]
 }
@@ -35,7 +36,7 @@ function createDocsGroup(group: ComponentGroup): DocsGroup {
     return { href: entry.href, label: entry.name }
   })
 
-  return { title: group.title, links }
+  return { id: group.id, title: group.title, links }
 }
 
 const componentDocsGroups = componentGroups.map(createDocsGroup)
@@ -48,6 +49,7 @@ export const componentLinks = componentDocsGroups.flatMap(
 
 export const docsGroups: DocsGroup[] = [
   {
+    id: 'start',
     title: en.startGroup,
     links: [
       { href: '/', label: en.overviewLink },

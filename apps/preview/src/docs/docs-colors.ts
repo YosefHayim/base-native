@@ -2,6 +2,8 @@ import { Platform } from 'react-native'
 
 import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
+import { headerMenuRules } from './header-menu/header-menu-rules'
+import { newsRules } from './news/news-rules'
 
 const lightDocsColors = {
   accent: '#0a7a4a',
@@ -18,6 +20,9 @@ const lightDocsColors = {
   codeText: '#1c7a4d',
   codeName: '#2b50e2',
   dotRim: 'rgba(255, 255, 255, 0.16)',
+  newsGround: '#0b241a',
+  newsWords: '#ffffff',
+  newsAccent: '#7fe3b4',
 }
 
 const darkDocsColors: typeof lightDocsColors = {
@@ -35,6 +40,9 @@ const darkDocsColors: typeof lightDocsColors = {
   codeText: '#6fcf9b',
   codeName: '#8fa8ff',
   dotRim: 'rgba(255, 255, 255, 0.4)',
+  newsGround: '#12291f',
+  newsWords: '#f4faf7',
+  newsAccent: '#4ade99',
 }
 
 // The things on the front page: the laptop, the glass of the three devices and
@@ -196,6 +204,8 @@ export function createDocsStyleSheet(): string {
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
+    ...headerMenuRules,
+    ...newsRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
@@ -219,6 +229,9 @@ export const docsColors = {
   codeText: readDocsColor('codeText'),
   codeName: readDocsColor('codeName'),
   dotRim: readDocsColor('dotRim'),
+  newsGround: readDocsColor('newsGround'),
+  newsWords: readDocsColor('newsWords'),
+  newsAccent: readDocsColor('newsAccent'),
 }
 
 export function pickCodeFont(): string {

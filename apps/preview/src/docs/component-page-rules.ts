@@ -3,7 +3,8 @@
 
 const MOVE = 'cubic-bezier(0.22,0.8,0.24,1)'
 
-const STAGE_HEIGHT = 'clamp(640px,calc(100dvh - 112px),940px)'
+const STAGE_HEIGHT =
+  'clamp(640px,calc(100dvh - 112px - var(--news-height)),940px)'
 const SHEET_HEIGHT = 'min(340px,40dvh)'
 
 const TIP_LOOK = [

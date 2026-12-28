@@ -30,14 +30,31 @@ import { useWords } from './use-words'
 
 const SOCIAL_ICON_SIDE = 20
 
+// Marks that nobody signs in with: stores, package managers and assistants.
 export type SocialPlatform = Exclude<
   BrandIconName,
   | 'appgallery'
+  | 'bolt'
   | 'bun'
+  | 'chatgpt'
+  | 'claude'
+  | 'copilot'
+  | 'cursor'
+  | 'deepseek'
   | 'galaxy-store'
+  | 'gemini'
   | 'google-play'
+  | 'grok'
+  | 'kimi'
+  | 'lovable'
+  | 'meta-ai'
+  | 'mistral'
   | 'npm'
+  | 'perplexity'
   | 'pnpm'
+  | 'qwen'
+  | 'v0'
+  | 'vscode'
   | 'yarn'
 >
 

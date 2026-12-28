@@ -10,6 +10,7 @@ import { DocsFooter } from './docs-footer'
 import { componentLinks } from './docs-groups'
 import { DocsPageBody } from './docs-page-body'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { NewsBar } from './news/news-bar'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PageWait } from './page-wait'
 import { SCROLLER_ID } from './section-glide'
@@ -58,6 +59,8 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
   return (
     <PageArrivalContext value={reportArrival}>
+      <NewsBar />
+
       <View style={looks.shell}>
         <DocsTopBar
           isFloating={isFrontPage}

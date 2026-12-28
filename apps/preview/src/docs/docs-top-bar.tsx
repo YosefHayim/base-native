@@ -1,4 +1,3 @@
-import { type Href, usePathname } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
@@ -8,6 +7,7 @@ import { Icon } from 'touchmade/icon'
 import en from '../en.json'
 import { ComponentSearch } from './component-search'
 import { docsColors } from './docs-colors'
+import { HeaderMenu } from './header-menu/header-menu'
 import { HoverLink } from './hover-link'
 import { PageThemeToggle } from './page-theme-toggle'
 import { usePageTheme } from './use-page-theme'
@@ -39,8 +39,6 @@ export function DocsTopBar({
   isMenuOpen,
   onMenuToggle,
 }: DocsTopBarProps) {
-  const pathname = usePathname()
-
   return (
     <WindowBox
       id="docs-top-bar"
@@ -67,28 +65,7 @@ export function DocsTopBar({
         style={looks.links}
         windowLooks={linksLooks}
       >
-        <TopLink
-          href="/components"
-          isCurrent={
-            pathname.startsWith('/components') && pathname != '/components/icon'
-          }
-          label={en.topComponentsLink}
-        />
-        <TopLink
-          href="/design"
-          isCurrent={pathname == '/design'}
-          label={en.designLink}
-        />
-        <TopLink
-          href="/components/icon"
-          isCurrent={pathname == '/components/icon'}
-          label={en.topIconsLink}
-        />
-        <TopLink
-          href="/getting-started"
-          isCurrent={pathname == '/getting-started'}
-          label={en.topStartLink}
-        />
+        <HeaderMenu />
       </WindowBox>
 
       <View style={looks.tools}>
@@ -105,22 +82,6 @@ export function DocsTopBar({
         <ThemeSwitcher />
       </View>
     </WindowBox>
-  )
-}
-
-interface TopLinkProps {
-  href: Href
-  label: string
-  isCurrent: boolean
-}
-
-function TopLink({ href, label, isCurrent }: TopLinkProps) {
-  return (
-    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
-      <Text style={[looks.linkLabel, isCurrent && looks.currentLinkLabel]}>
-        {label}
-      </Text>
-    </HoverLink>
   )
 }
 
@@ -270,26 +231,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
+  // The panel of a menu finds its place in the whole header.
   links: {
+    position: 'static',
     flexDirection: 'row',
-    gap: 2,
-  },
-  link: {
-    height: 44,
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-    borderRadius: 10,
-  },
-  hoveredLink: {
-    backgroundColor: docsColors.fill,
-  },
-  linkLabel: {
-    color: design.mutedForeground,
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  currentLinkLabel: {
-    color: design.foreground,
   },
   tools: {
     flexDirection: 'row',

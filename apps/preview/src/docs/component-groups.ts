@@ -1,6 +1,7 @@
 import type { CatalogueHref } from './catalogue'
 
 export interface ComponentGroup {
+  // Also the name of its drawing in header-menu/group-sign.tsx.
   id: string
   title: string
   line: string

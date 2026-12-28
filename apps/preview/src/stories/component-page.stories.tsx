@@ -149,7 +149,7 @@ async function readWaysToUseThePage({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: en.copyPageMore }))
 
   const claudeLink = await screen.findByRole('link', {
-    name: startsWith(en.openClaude),
+    name: startsWith('Claude'),
   })
   const plainText = screen.getByRole('link', {
     name: startsWith(en.viewPlainText),
