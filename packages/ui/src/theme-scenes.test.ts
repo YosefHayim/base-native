@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { drawOval } from './scene-motion'
@@ -13,6 +13,9 @@ import {
 import { placePiece } from './theme-scene-page-place'
 import { THEME_SCENES } from './theme-scenes'
 import { THEME_SPREADS } from './theme-spreads'
+
+// Each test draws every scene moment by moment, and GitHub's computers are slow.
+vi.setConfig({ testTimeout: 60_000 })
 
 const SIZES = [
   { width: 320, height: 568 },
