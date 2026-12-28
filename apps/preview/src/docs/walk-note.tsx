@@ -32,7 +32,8 @@ export function WalkNote({
   }
 
   return (
-    <View style={looks.note}>
+    // Belongs to the page, also when its phone runs right to left.
+    <View dir="ltr" style={looks.note}>
       <Text
         accessibilityLiveRegion="polite"
         numberOfLines={mostLines}
@@ -55,8 +56,6 @@ export function WalkNote({
 
 const looks = StyleSheet.create({
   note: {
-    // The note belongs to the page, also when its phone runs right to left.
-    direction: 'ltr',
     maxWidth: '100%',
     height: WALK_NOTE_HEIGHT,
     flexDirection: 'row',
