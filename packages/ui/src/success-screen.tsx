@@ -1,18 +1,5 @@
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
+import { type ReactNode, useEffect, useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
@@ -24,6 +11,7 @@ import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
+import { useScreenHeight } from './use-screen-height'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -87,7 +75,8 @@ export function SuccessScreen({
   const words = useWords('successScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
-  const { screen, isLow, measure } = useLowScreen()
+  // The large drawing would push the news out of sight there.
+  const { screen, isLow, measure } = useScreenHeight()
 
   return (
     <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
@@ -130,26 +119,6 @@ export function SuccessScreen({
       </ScreenFrame>
     </View>
   )
-}
-
-// Lower than this, the large drawing would push the news out of sight.
-const LOW_SCREEN = 480
-
-// A browser window on a laptop, or a phone on its side. Known before the first
-// picture, so nothing jumps.
-function useLowScreen() {
-  const screen = useRef<ViewInstance>(null)
-  const [isLow, setIsLow] = useState(false)
-
-  const measure = useCallback(function measure() {
-    const height = screen.current?.offsetHeight ?? 0
-
-    setIsLow(height > 0 && height < LOW_SCREEN)
-  }, [])
-
-  useLayoutEffect(measure, [measure])
-
-  return { screen, isLow, measure }
 }
 
 function DoneDrawing({ isSmall }: { isSmall: boolean }) {

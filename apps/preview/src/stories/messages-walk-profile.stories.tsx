@@ -56,6 +56,39 @@ export const PhotosAndFilesLeadSomewhereAndBack: Story = {
   play: lookAtEverything,
 }
 
+async function openThePhotoInALowWindow(step: PlayStep) {
+  await pressInFront(step, /^Noa Levi ?Online/)
+  await pressInFront(step, 'Open the photo')
+
+  const closeButton = await findInFront(step, 'button', 'Close')
+  const photo = await findInFront(step, 'img', 'Noa Levi')
+  const bottomOfWindow = step.canvas
+    .getByTestId('low-window')
+    .getBoundingClientRect().bottom
+
+  await waitFor(async function photoHasLanded() {
+    const { top, bottom, width, height } = photo.getBoundingClientRect()
+
+    await expect(width).toBe(height)
+    await expect(top).toBeGreaterThan(closeButton.getBoundingClientRect().top)
+    await expect(bottom).toBeLessThan(bottomOfWindow)
+    await expect(height).toBeLessThan(200)
+  })
+}
+
+export const TheWholePhotoFitsInALowWindow: Story = {
+  decorators: [
+    function inALowWindow(ShowStory) {
+      return (
+        <View style={looks.lowWindow} testID="low-window">
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+  play: openThePhotoInALowWindow,
+}
+
 async function searchTheChat(step: PlayStep) {
   await pressInFront(step, /^Noa Levi ?Online/)
   await pressInFront(step, 'Search in the conversation')
@@ -139,5 +172,9 @@ const looks = StyleSheet.create({
   phone: {
     width: 390,
     height: 760,
+  },
+  // As in the browser on the stage of a laptop.
+  lowWindow: {
+    height: 300,
   },
 })

@@ -207,8 +207,8 @@
       "needsSvg": true
     },
     "npx touchmade add checkout-screen": {
-      "files": 100,
-      "kilobytes": 366,
+      "files": 101,
+      "kilobytes": 367,
       "needsSvg": true
     },
     "npx touchmade add chip-group": {
@@ -972,8 +972,8 @@
       "needsSvg": true
     },
     "npx touchmade add paywall-screen": {
-      "files": 35,
-      "kilobytes": 129,
+      "files": 36,
+      "kilobytes": 130,
       "needsSvg": true
     },
     "npx touchmade add peek": {
@@ -1382,7 +1382,7 @@
       "needsSvg": false
     },
     "npx touchmade add success-screen": {
-      "files": 66,
+      "files": 67,
       "kilobytes": 241,
       "needsSvg": true
     },

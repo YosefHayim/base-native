@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { PaywallScreen } from 'touchmade/paywall-screen'
 
@@ -127,6 +128,30 @@ export const WaitingForPrices: Story = {
       canvas.getByRole('button', { name: 'Subscribe' }),
     ).toBeDisabled()
     await expect(canvas.queryByRole('radio')).toBeNull()
+  },
+}
+
+function readEdges(element: HTMLElement) {
+  return element.getBoundingClientRect()
+}
+
+export const NothingCoversThePlansInALowWindow: Story = {
+  decorators: [
+    function inALowWindow(ShowStory) {
+      return (
+        <View style={{ height: 300 }}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+  play: async function findTheButtonBelow({ canvas }) {
+    const plans = canvas.getAllByRole('radio').map(readEdges)
+    const lowestPlan = plans.at(-1)?.bottom ?? 0
+    const button = canvas.getByRole('button', { name: 'Try 7 days for free' })
+
+    await expect(plans).toHaveLength(2)
+    await expect(readEdges(button).top).toBeGreaterThan(lowestPlan)
   },
 }
 
