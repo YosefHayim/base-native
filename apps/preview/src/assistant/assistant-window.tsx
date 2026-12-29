@@ -87,7 +87,8 @@ export function AssistantWindow({
       className="assistant-window"
       ref={dialog}
       tabIndex={-1}
-      onClick={uncoverNewPage}
+      // The links keep the press to themselves, so the window looks first.
+      onClickCapture={uncoverNewPage}
       onKeyDown={closeWithEscape}
     >
       <DesignProvider
