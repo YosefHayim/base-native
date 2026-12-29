@@ -35,6 +35,12 @@ describe('punching a card', () => {
   it('has at least one hole', () => {
     expect(keepHoleCount(0)).toBe(1)
   })
+
+  it('is an empty card while the count is no number', () => {
+    expect(countPunchesLeft(Number.NaN, 10)).toBe(10)
+    expect(keepHoleCount(Number.NaN)).toBe(1)
+    expect(keepHoleCount(Number.POSITIVE_INFINITY)).toBe(1)
+  })
 })
 
 describe('the paper dots', () => {

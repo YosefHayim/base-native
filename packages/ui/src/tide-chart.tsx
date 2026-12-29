@@ -9,7 +9,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
-import { useDirection } from './direction'
 import { useLocale } from './locale'
 import { keepInDay, measureSunHeight, writeTime } from './sun-path-day'
 import { pickSkyLight } from './sun-path-light'
@@ -27,6 +26,7 @@ import {
 import { DAY_MARGIN, STAFF_ROOM, TideScene } from './tide-chart-scene'
 import { useGlidingMinute } from './use-gliding-minute'
 import { useMinuteSlider } from './use-minute-slider'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -116,7 +116,7 @@ export function TideChart({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const locale = useLocale()
-  const direction = useDirection()
+  const isRightToLeft = useRightToLeft()
   const words = useWords('tideChart', englishWords, {
     ...labels,
     tideOfDay: label ?? labels?.tideOfDay,
@@ -138,6 +138,7 @@ export function TideChart({
     minute,
     step,
     width,
+    isRightToLeft,
     endRoom: STAFF_ROOM,
     label: words.tideOfDay,
     spokenMoment: describeMoment(),
@@ -213,6 +214,10 @@ export function TideChart({
   }
 
   function changeMinute(nextMinute: number) {
+    if (nextMinute == minute) {
+      return
+    }
+
     const passedTurn = turns.some(function isPassed(turn) {
       const earlier = Math.min(minute, nextMinute)
       const later = Math.max(minute, nextMinute)
@@ -257,7 +262,7 @@ export function TideChart({
         {...sliderSettings}
       >
         <TideScene
-          isMirrored={direction == 'rtl'}
+          isMirrored={isRightToLeft}
           minute={shownMinute}
           scale={scale}
           size={sceneSize}

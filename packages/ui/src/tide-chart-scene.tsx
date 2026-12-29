@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, {
   Circle,
   ClipPath,
@@ -179,14 +179,16 @@ export function TideScene({
       />
 
       <View style={[looks.day, isMirrored && looks.mirrored]}>
-        <TideCurve
-          light={light}
-          scale={scale}
-          size={size}
-          stretches={stretches}
-          turns={turns}
-          waterLine={waterLine}
-        />
+        <View style={[looks.scene, Platform.OS != 'web' && NATIVE_DIRECTION]}>
+          <TideCurve
+            light={light}
+            scale={scale}
+            size={size}
+            stretches={stretches}
+            turns={turns}
+            waterLine={waterLine}
+          />
+        </View>
       </View>
     </View>
   )
@@ -459,6 +461,10 @@ function TideCurve({
   )
 }
 
+// The curve is mirrored as one picture. A phone set to right to left would also
+// turn every `left` into a `right` and move the dots off it. The browser leaves
+// `left` alone and doesn't know the style.
+const NATIVE_DIRECTION: ViewStyle = { direction: 'ltr' }
 const HIGH_SUN = 0.6
 const SUN_IS_GONE = -0.08
 const LONGEST_DAY_SUN = 1.4

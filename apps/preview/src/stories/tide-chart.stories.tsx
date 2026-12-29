@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { expect, fn } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { TideChart } from 'touchmade/tide-chart'
 
@@ -71,6 +71,25 @@ async function goesLaterToTheLeft({ canvas, userEvent }: PlayStep) {
   await expect(sea).toHaveAttribute('aria-valuenow', '730')
 }
 
+const hearMinute = fn()
+
+async function saysEachMinuteOnce({ canvas, userEvent }: PlayStep) {
+  hearMinute.mockClear()
+
+  const lowTide = canvas.getByRole('button', {
+    name: 'Low tide, 15:45, 2.2 m',
+  })
+
+  await userEvent.click(lowTide)
+  await userEvent.click(lowTide)
+
+  await expect(hearMinute).toHaveBeenCalledTimes(1)
+}
+
+function showListeningChart() {
+  return <TideChart onValueChange={hearMinute} readings={saintMaloTides} />
+}
+
 function showPreview() {
   return <TideChartPreview />
 }
@@ -89,6 +108,11 @@ function showFromRightToLeft() {
 
 export const ThroughTheDay: Story = {
   play: slidesThroughTheDay,
+}
+
+export const TheSameTideTwice: Story = {
+  render: showListeningChart,
+  play: saysEachMinuteOnce,
 }
 
 export const GaugeThatWasOff: Story = {

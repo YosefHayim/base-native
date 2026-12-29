@@ -131,6 +131,7 @@ export function SunPath({
     minute,
     step,
     width,
+    isRightToLeft: direction == 'rtl',
     label: words.timeOfDay,
     spokenMoment: spokenTime,
     onMinuteChange: changeMinute,

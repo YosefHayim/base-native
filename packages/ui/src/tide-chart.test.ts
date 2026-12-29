@@ -7,6 +7,7 @@ import {
   readTideHeight,
   readTideMovement,
   readTideScale,
+  type TideReading,
 } from './tide-chart-heights'
 
 const SEVEN_HOURS = 420
@@ -128,10 +129,81 @@ describe('high and low tide', () => {
   })
 })
 
+describe('the night the clock goes back', () => {
+  // A gauge that writes every 7 minutes. At 03:00 the clock says 02:00 again.
+  const risingNight: TideReading[] = []
+
+  for (let passed = 0; passed <= 360; passed += 7) {
+    let minute = passed
+
+    if (passed >= 180) {
+      minute = passed - 60
+    }
+
+    risingNight.push({ minute, height: 1 + passed / 100 })
+  }
+
+  it('has no tides that never were', () => {
+    expect(listTurns(listStretches(risingNight, SEVEN_HOURS))).toEqual([])
+  })
+
+  it('goes on after the hour that came twice', () => {
+    const night = listStretches(risingNight, SEVEN_HOURS)
+
+    expect(readTideHeight(297, night)).toBeCloseTo(1 + 357 / 100)
+  })
+
+  it('has one tide when a full hour is written twice', () => {
+    const hourly = listStretches(
+      [
+        { minute: 60, height: 2 },
+        { minute: 120, height: 3 },
+        { minute: 120, height: 3.5 },
+        { minute: 180, height: 1 },
+      ],
+      SEVEN_HOURS,
+    )
+
+    expect(listTurns(hourly)).toEqual([
+      { minute: 120, height: 3, kind: 'high' },
+    ])
+  })
+})
+
+describe('a tide table beside a gauge', () => {
+  it('keeps the turn that the table says when both have the same minute', () => {
+    const both = listStretches(
+      [
+        { minute: 60, height: 1 },
+        { minute: 300, height: 3 },
+        { minute: 600, height: 1 },
+        { minute: 60, height: 1, turn: 'low' },
+      ],
+      SEVEN_HOURS,
+    )
+
+    expect(listTurns(both)).toHaveLength(2)
+  })
+})
+
 describe('the way the water goes', () => {
   it('rises toward high tide and falls after it', () => {
     expect(readTideMovement(300, stretches)).toBe('rising')
     expect(readTideMovement(600, stretches)).toBe('falling')
+  })
+
+  it('still rises or falls at the very last reading', () => {
+    const { minute: lastMinute } = dayOfTides[3] ?? { minute: 0 }
+    const evening = listStretches(
+      [
+        { minute: 1000, height: 3 },
+        { minute: 1100, height: 1 },
+      ],
+      SEVEN_HOURS,
+    )
+
+    expect(readTideMovement(lastMinute, stretches)).toBe('rising')
+    expect(readTideMovement(1100, evening)).toBe('falling')
   })
 
   it('says until when, but never looks over a gap', () => {

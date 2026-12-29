@@ -28,6 +28,7 @@ export interface TideScale {
 
 const MOST_MARKS = 5
 const LAST_MINUTE = 1439
+const MINUTES_THE_CLOCK_GOES_BACK = 60
 
 // The water between two readings is only told when they are close together. A
 // longer gap could hide a whole tide, so it stays open.
@@ -35,13 +36,13 @@ export function listStretches(
   readings: readonly TideReading[],
   longestGap: number,
 ): TideStretch[] {
-  const readingsByTime = readings
-    .filter(function isWritten({ minute, height }) {
-      return Number.isFinite(minute) && Number.isFinite(height)
-    })
-    .sort(function byMinute(reading, otherReading) {
-      return reading.minute - otherReading.minute
-    })
+  const writtenReadings = readings.filter(function isWritten({
+    minute,
+    height,
+  }) {
+    return Number.isFinite(minute) && Number.isFinite(height)
+  })
+  const readingsByTime = sortByMinute(leaveOutRepeatedHour(writtenReadings))
 
   const stretches: TideReading[][] = []
 
@@ -63,6 +64,52 @@ export function listStretches(
   }
 
   return stretches
+}
+
+// In the night the clock goes back, a gauge writes the same minutes twice. Mixed
+// together they would look like many small tides, so only the first time counts.
+// Readings that step back more often are simply not in order.
+function leaveOutRepeatedHour(
+  readings: readonly TideReading[],
+): readonly TideReading[] {
+  const stepsBack = readings.filter(function comesNoLater(reading, position) {
+    const readingBefore = readings[position - 1]
+
+    return readingBefore != null && reading.minute <= readingBefore.minute
+  })
+  const firstRepeated = stepsBack[0]
+
+  if (firstRepeated == null || stepsBack.length > 1) {
+    return readings
+  }
+
+  const repeatedFrom = readings.indexOf(firstRepeated)
+  const clockWentBackAt = readings[repeatedFrom - 1]?.minute ?? 0
+
+  if (clockWentBackAt - firstRepeated.minute > MINUTES_THE_CLOCK_GOES_BACK) {
+    return readings
+  }
+
+  return readings.filter(function isNew({ minute }, position) {
+    return position < repeatedFrom || minute > clockWentBackAt
+  })
+}
+
+// When a gauge and a tide table tell the same minute, the table knows the turn.
+function sortByMinute(readings: readonly TideReading[]): TideReading[] {
+  const sortedReadings = [...readings].sort(
+    function byMinute(reading, otherReading) {
+      if (reading.minute == otherReading.minute) {
+        return Number(otherReading.turn != null) - Number(reading.turn != null)
+      }
+
+      return reading.minute - otherReading.minute
+    },
+  )
+
+  return sortedReadings.filter(function isFirstOfMinute({ minute }, position) {
+    return minute != sortedReadings[position - 1]?.minute
+  })
 }
 
 // Null where the app said nothing about the water.
@@ -109,8 +156,15 @@ export function readTideMovement(
     return null
   }
 
-  const nextHeight = readTideHeight(minute + 1, stretches) ?? height
-  const change = nextHeight - height
+  const nextHeight = readTideHeight(minute + 1, stretches)
+  let change = 0
+
+  if (nextHeight == null) {
+    // At the last reading only the way it came is known.
+    change = height - (readTideHeight(minute - 1, stretches) ?? height)
+  } else {
+    change = nextHeight - height
+  }
 
   if (change > 0) {
     return 'rising'

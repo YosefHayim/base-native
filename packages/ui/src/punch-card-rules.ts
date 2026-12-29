@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type PunchHole = 'circle' | 'heart' | 'star'
 
 export interface HolePlace {
@@ -25,12 +27,20 @@ const HOP_HEIGHT = 16
 export const FALL_MOMENTS = [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 1]
 
 export function keepHoleCount(total: number): number {
+  if (Number.isFinite(total) == false) {
+    return 1
+  }
+
   return Math.max(1, Math.floor(total))
 }
 
 // Nobody has half a punch, and never more punches than holes.
 export function keepPunches(value: number, total: number): number {
-  return Math.min(total, Math.max(0, Math.floor(value)))
+  if (Number.isNaN(value)) {
+    return 0
+  }
+
+  return keepBetween(Math.floor(value), 0, total)
 }
 
 export function countPunchesLeft(value: number, total: number): number {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
@@ -11,9 +11,7 @@ export function useGlidingMinute(minute: number, isDragging: boolean): number {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [glidedMinute, setGlidedMinute] = useState(minute)
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(minute)
-  })
+  const glide = useAnimatedValue(minute)
 
   const isAtOnce = isDragging || isMotionReduced
 

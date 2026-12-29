@@ -5,7 +5,7 @@ import type {
   KeyDownEvent,
 } from 'react-native'
 
-import { useDirection } from './direction'
+import type { Direction } from './direction'
 import {
   dragSun,
   keepInDay,
@@ -18,6 +18,7 @@ interface MinuteSlider {
   minute: number
   step: number
   width: number
+  isRightToLeft: boolean
   // Room after the day that belongs to something else, such as a scale.
   endRoom?: number
   label: string
@@ -41,13 +42,19 @@ export function useMinuteSlider({
   minute,
   step,
   width,
+  isRightToLeft,
   endRoom = 0,
   label,
   spokenMoment,
   onMinuteChange,
 }: MinuteSlider) {
-  const direction = useDirection()
   const dayWidth = width - endRoom
+  let direction: Direction = 'ltr'
+
+  if (isRightToLeft) {
+    direction = 'rtl'
+  }
+
   const [isDragging, setIsDragging] = useState(false)
   const touch = useRef<DayTouch | null>(null)
 
@@ -106,7 +113,7 @@ export function useMinuteSlider({
       let pressedX = event.nativeEvent.locationX
 
       // From right to left, the end room lies on the left, before the day.
-      if (direction == 'rtl') {
+      if (isRightToLeft) {
         pressedX -= endRoom
       }
 

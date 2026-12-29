@@ -36,7 +36,7 @@
     {
       "name": "readings",
       "kind": "readonly TideReading[]",
-      "notes": "How high the water stands and when: a minute after midnight and a height, from a tide table or a gauge. The last tide of yesterday, with a minute below 0, and the first of tomorrow, above 1439, carry the line over midnight. A reading may say turn: 'high' or 'low'. Without it, the chart finds the turns between other readings. Required."
+      "notes": "How high the water stands and when: a minute after midnight and a height, from a tide table or a gauge. The last tide of yesterday, with a minute below 0, and the first of tomorrow, above 1439, carry the line over midnight. A reading may say turn: 'high' or 'low'. Without it, the chart finds the turns between other readings. In the night the clock goes back, the hour that comes twice is drawn the first time only. Required."
     },
     {
       "name": "value",
