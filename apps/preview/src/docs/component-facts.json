@@ -603,7 +603,7 @@
     },
     "npx touchmade add hundred-squares": {
       "files": 40,
-      "kilobytes": 146,
+      "kilobytes": 147,
       "needsSvg": true
     },
     "npx touchmade add icon": {
@@ -863,7 +863,7 @@
     },
     "npx touchmade add money-flow": {
       "files": 38,
-      "kilobytes": 147,
+      "kilobytes": 148,
       "needsSvg": true
     },
     "npx touchmade add month-picker": {
