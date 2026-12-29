@@ -17,12 +17,12 @@
       "detail": "Lambing season on the east meadow until June."
     }
   ],
-  "description": "A badge joined to a short label.",
+  "description": "One label in two parts. The filled start says what kind of news it is, and the rest says what.",
   "badge": "New",
   "label": "Check the latest release",
   "pressed": "Opened",
   "joinedTitle": "Joined",
-  "joinedNote": "badge is the short mark. label is the line beside it. onPress runs when it is pressed.",
+  "joinedNote": "badge is the short mark. label is the line beside it. With onPress it gets an arrow and can be pressed.",
   "pressName": "Press",
   "pressApi": "onPress",
   "installCommand": "npx touchmade add badge-link",

@@ -26,31 +26,11 @@ export function FileUploadSample() {
   )
 }
 
-// The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
-const labelLineHeight = design.labelSize + systemLineExtra
-const uploadBorderWidth = 1
-const uploadZoneLineCount = 2
-const uploadDetailLineCount = 3
-const uploadDetailGapCount = 3
-const fileMarkSide = readFileIconSide('sm')
-const uploadZoneHeight =
-  design.dialogPadding * 2 +
-  uploadBorderWidth * 2 +
-  labelLineHeight * uploadZoneLineCount +
-  design.captionGap
-const uploadTrackHeight = design.captionGap
-const uploadDetailHeight =
-  labelLineHeight * uploadDetailLineCount +
-  design.captionGap * uploadDetailGapCount +
-  uploadTrackHeight
-const uploadRowContentHeight = Math.max(fileMarkSide, uploadDetailHeight)
 const uploadRowHeight =
-  design.dialogPadding * 2 + uploadBorderWidth * 2 + uploadRowContentHeight
-// Card content on the narrow grid, before the frame scales it.
-const narrowCardContentWidth = 220
-const uploadSampleWidth = narrowCardContentWidth
-const uploadSampleHeight = uploadZoneHeight + design.dialogGap + uploadRowHeight
+  design.fieldPaddingHorizontal * 2 + readFileIconSide('md')
+const uploadSampleWidth = 260
+// The row that adds a file, and one file.
+const uploadSampleHeight = uploadRowHeight * 2
 
 function leaveUploadPress() {}
 

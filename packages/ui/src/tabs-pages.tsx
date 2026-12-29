@@ -53,6 +53,8 @@ interface TabsPagesProps {
   // Follows the finger, so the marker in the list can follow it too.
   position: Animated.Value
   fillsHeight: boolean
+  // The list is a column, and the pages take the width that it leaves.
+  isBesideList: boolean
   isRightToLeft: boolean
   onSelectTab: (nextTab: string) => void
 }
@@ -79,6 +81,7 @@ export function TabsPages({
   selectedPage,
   position,
   fillsHeight,
+  isBesideList,
   isRightToLeft,
   onSelectTab,
 }: TabsPagesProps) {
@@ -333,7 +336,9 @@ export function TabsPages({
   }
 
   return (
-    <Animated.View style={[looks.frame, describeHeight()]}>
+    <Animated.View
+      style={[looks.frame, isBesideList && looks.fill, describeHeight()]}
+    >
       <ScrollView
         ref={scroller}
         contentContainerStyle={[

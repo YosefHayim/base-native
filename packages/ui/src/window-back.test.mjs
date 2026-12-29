@@ -9,7 +9,6 @@ const kitFolder = fileURLToPath(new URL('.', import.meta.url))
 // open a list in them, so going back may close them at once.
 const WINDOWS_WITHOUT_FIELDS = [
   'feature-tour.tsx',
-  'header-navigation.tsx',
   'hint.tsx',
   'image-viewer.tsx',
   'reaction-picker.tsx',

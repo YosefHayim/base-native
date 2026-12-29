@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
 import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
@@ -122,10 +123,15 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function retryTheFailedFile({ canvas, userEvent }: PlayStep) {
   const retryButton = canvas.getByRole('button', { name: copy.retry })
+  const photoLine = canvas.getByRole('progressbar', { name: copy.photo })
+
+  await expect(photoLine).toHaveAttribute('aria-valuenow', '20')
+  await expect(photoLine.offsetWidth).toBeLessThanOrEqual(design.dialogMaxWidth)
 
   await userEvent.click(retryButton)
 
   await expect(canvas.getByText(copy.complete)).toBeVisible()
+  await expect(photoLine).toHaveAttribute('aria-valuenow', '100')
 }
 
 async function keepTheClosedZoneShut({ canvas }: PlayStep) {

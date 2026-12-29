@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 import { type Direction, DirectionProvider } from 'touchmade/direction'
 import {
   listSocialPlatforms,
@@ -143,16 +145,25 @@ async function pressTwiceAndFail({
 interface WordsFit {
   button: HTMLElement
   words: HTMLElement
+  // Where the logo stood before anybody pressed.
+  logoLeft: number
 }
 
-// The logo and the words stand inside the button and don't touch each other.
-async function expectWordsToFit({ button, words }: WordsFit) {
-  const plate = button.getBoundingClientRect()
+function findLogo(button: HTMLElement): Element {
   const logo = button.querySelector('svg[width="20"]')
 
   if (logo == null) {
     throw new Error('The logo is missing')
   }
+
+  return logo
+}
+
+// The logo and the words stand inside the button and don't touch each other, and
+// the logo stands where it always was.
+async function expectWordsToFit({ button, words, logoLeft }: WordsFit) {
+  const plate = button.getBoundingClientRect()
+  const logo = findLogo(button)
 
   await waitFor(async function expectSettled() {
     const logoPlace = logo.getBoundingClientRect()
@@ -166,7 +177,9 @@ async function expectWordsToFit({ button, words }: WordsFit) {
 
     await expect(isLogoFirst || isLogoLast).toBe(true)
     await expect(roomLeft).toBeGreaterThan(8)
-    await expect(Math.abs(roomLeft - roomRight)).toBeLessThan(2)
+    await expect(roomRight).toBeGreaterThan(8)
+    // The whole button shakes its head for a moment when it fails.
+    await expect(Math.abs(logoPlace.left - logoLeft)).toBeLessThan(0.5)
   })
 }
 
@@ -206,13 +219,14 @@ async function readLongWords({ canvas, userEvent }: PlayStep) {
   const button = canvas.getByRole('button', { name: copy.showcaseGoogle })
   const widthBefore = button.getBoundingClientRect().width
   const heightBefore = button.getBoundingClientRect().height
+  const logoLeft = findLogo(button).getBoundingClientRect().left
 
   await userEvent.click(button)
 
   const longWords = await within(button).findByText(LONG_WORDS)
 
   await expect(longWords.scrollWidth).toBe(longWords.clientWidth)
-  await expectWordsToFit({ button, words: longWords })
+  await expectWordsToFit({ button, words: longWords, logoLeft })
 
   await userEvent.click(canvas.getByRole('button', { name: 'Fail' }))
 
@@ -221,7 +235,7 @@ async function readLongWords({ canvas, userEvent }: PlayStep) {
   await expect(endlessWords.scrollWidth).toBeGreaterThan(
     endlessWords.clientWidth,
   )
-  await expectWordsToFit({ button, words: endlessWords })
+  await expectWordsToFit({ button, words: endlessWords, logoLeft })
   await expect(button.getBoundingClientRect().width).toBe(widthBefore)
   await expect(button.getBoundingClientRect().height).toBe(heightBefore)
 }
@@ -233,6 +247,9 @@ const ENDLESS_WORDS =
 const looks = StyleSheet.create({
   narrow: {
     width: 350,
+  },
+  start: {
+    alignItems: 'flex-start',
   },
 })
 
@@ -339,6 +356,23 @@ function showIconOnly() {
   return <SocialButton entrance="none" platform="google" />
 }
 
+function showIconsInAColumn() {
+  return (
+    <View style={looks.narrow}>
+      <SocialButton entrance="none" platform="google" />
+      <SocialButton entrance="none" platform="apple" size="md" />
+    </View>
+  )
+}
+
+async function measureSquares({ canvas }: PlayStep) {
+  for (const button of canvas.getAllByRole('button')) {
+    const { width, height } = button.getBoundingClientRect()
+
+    await expect(width).toBe(height)
+  }
+}
+
 function showEveryLogo() {
   return <EveryLogo />
 }
@@ -370,6 +404,46 @@ export const DoneIsSpoken: Story = {
 export const IconOnlyHasAName: Story = {
   render: showIconOnly,
   play: readIconOnlyName,
+}
+
+export const IconOnlyIsASquareInAColumn: Story = {
+  render: showIconsInAColumn,
+  play: measureSquares,
+}
+
+function showAppleInAColorfulApp() {
+  return (
+    <DesignProvider colorMode="light" design={BLUE_WORDS}>
+      <View style={looks.start}>
+        <SocialButton
+          entrance="none"
+          label={copy.showcaseApple}
+          platform="apple"
+        />
+      </View>
+    </DesignProvider>
+  )
+}
+
+async function checkAppleRules({ canvas }: PlayStep) {
+  const button = canvas.getByRole('button', { name: copy.showcaseApple })
+  const words = within(button).getByText(copy.showcaseApple)
+  const plate = button.getBoundingClientRect()
+  const wordsPlace = words.getBoundingClientRect()
+  const titleSize = Number.parseFloat(getComputedStyle(words).fontSize)
+  const roomAfterWords = plate.right - wordsPlace.right
+
+  await expect(titleSize / plate.height).toBeCloseTo(0.43)
+  await expect(roomAfterWords / plate.width).toBeGreaterThan(0.08)
+  await expect(button).toHaveStyle({ backgroundColor: 'rgb(0, 0, 0)' })
+  await expect(words).toHaveStyle({ color: 'rgb(255, 255, 255)' })
+}
+
+const BLUE_WORDS = createDesign({ light: { foreground: '#1d4ed8' } })
+
+export const AppleFollowsItsRules: Story = {
+  render: showAppleInAColorfulApp,
+  play: checkAppleRules,
 }
 
 export const WordsStayReadable: Story = {

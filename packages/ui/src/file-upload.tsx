@@ -1,7 +1,3 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -10,189 +6,16 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
+import { ArrivalLine } from './file-upload-line'
+import { keepBetween } from './keep-between'
 import type { SomeWords } from './language'
+import { CloseMark, PlusMark } from './marks'
 import { Text } from './text'
 import { useWords } from './use-words'
-
-export type UploadStatus = 'uploading' | 'complete' | 'failed'
-
-export interface UploadFile {
-  id: string
-  name: string
-  kind: string
-  byteCount: number
-  progress: number
-  status: UploadStatus
-  statusLabel: string
-}
-
-interface FileUploadProps {
-  prompt: string
-  hint: string
-  retryLabel: string
-  files: readonly UploadFile[]
-  onPress: () => void
-  onRemove: (fileId: string) => void
-  onRetry: (fileId: string) => void
-  disabled?: boolean
-  words?: SomeWords<FileUploadWords>
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface FileUploadRetryProps {
-  isFailed: boolean
-  label: string
-  onPress: () => void
-}
-
-interface FileUploadProgressProps {
-  status: UploadStatus
-  width: `${number}%`
-}
-
-interface FileUploadRowProps {
-  file: UploadFile
-  retryLabel: string
-  removeName: string
-  onRemove: (fileId: string) => void
-  onRetry: (fileId: string) => void
-}
-
-function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
-  const looks = useLooks(describeLooks)
-
-  function pickRetryLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return looks.quietPressed
-    }
-
-    return null
-  }
-
-  if (isFailed) {
-    return (
-      <Pressable
-        accessibilityRole="button"
-        hitSlop={8}
-        onPress={onPress}
-        style={pickRetryLook}
-      >
-        <Text style={looks.retry}>{label}</Text>
-      </Pressable>
-    )
-  }
-
-  return null
-}
-
-function FileUploadClose() {
-  const design = useDesign()
-  const closeSide = 12
-  const closeStrokeWidth = 1.5
-
-  return (
-    <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
-      <Path
-        d="M3 3 L9 9 M9 3 L3 9"
-        stroke={design.mutedForeground}
-        strokeLinecap="round"
-        strokeWidth={closeStrokeWidth}
-      />
-    </Svg>
-  )
-}
-
-function FileUploadRow({
-  file,
-  retryLabel,
-  removeName,
-  onRemove,
-  onRetry,
-}: FileUploadRowProps) {
-  const looks = useLooks(describeLooks)
-
-  function handleRemovePress() {
-    onRemove(file.id)
-  }
-
-  function handleRetryPress() {
-    onRetry(file.id)
-  }
-
-  function pickCloseLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [looks.close, looks.quietPressed]
-    }
-
-    return looks.close
-  }
-
-  const isFailed = file.status == 'failed'
-  const progressWidth = readProgressWidth(file.progress)
-  const byteLabel = readByteLabel(file.byteCount)
-  const statusLook = pickStatusLook(isFailed, looks)
-
-  return (
-    <View style={looks.row}>
-      <FileIcon kind={file.kind} size="sm" />
-
-      <View style={looks.details}>
-        <Text numberOfLines={1} style={looks.name}>
-          {file.name}
-        </Text>
-
-        <View style={looks.facts}>
-          <Text style={looks.meta}>{byteLabel}</Text>
-          <Text style={looks.meta}>·</Text>
-          <Text style={statusLook}>{file.statusLabel}</Text>
-          <FileUploadRetry
-            isFailed={isFailed}
-            label={retryLabel}
-            onPress={handleRetryPress}
-          />
-        </View>
-
-        <FileUploadProgress status={file.status} width={progressWidth} />
-      </View>
-
-      <Pressable
-        accessibilityLabel={removeName}
-        accessibilityRole="button"
-        hitSlop={8}
-        onPress={handleRemovePress}
-        style={pickCloseLook}
-      >
-        <FileUploadClose />
-      </Pressable>
-    </View>
-  )
-}
-
-function FileUploadProgress({ status, width }: FileUploadProgressProps) {
-  const looks = useLooks(describeLooks)
-
-  if (status == 'complete') {
-    return null
-  }
-
-  const fillLook = pickFillLook(status, looks)
-
-  return (
-    <View style={looks.track}>
-      <View style={[fillLook, { width }]} />
-    </View>
-  )
-}
-
-function showUploadRow(upload: FileUploadRowProps) {
-  return <FileUploadRow key={upload.file.id} {...upload} />
-}
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
@@ -212,219 +35,288 @@ const englishWords = {
   },
 }
 
+export type UploadStatus = 'uploading' | 'complete' | 'failed'
+
+export interface UploadFile {
+  id: string
+  name: string
+  // Such as pdf or image. It picks the icon.
+  kind: string
+  byteCount: number
+  // From 0 to 100.
+  progress: number
+  status: UploadStatus
+  statusLabel: string
+}
+
+interface FileUploadProps {
+  prompt: string
+  hint: string
+  retryLabel: string
+  files: readonly UploadFile[]
+  onPress: () => void
+  onRemove: (fileId: string) => void
+  onRetry: (fileId: string) => void
+  disabled?: boolean
+  words?: SomeWords<FileUploadWords>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
 export function FileUpload({
   prompt,
   hint,
   retryLabel,
-  words: ownWords,
   files,
   onPress,
   onRemove,
   onRetry,
-  disabled: isDisabled = false,
+  disabled = false,
+  words: ownWords,
   style,
   entrance,
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const words = useWords('fileUpload', englishWords, ownWords)
 
-  function showFile(file: UploadFile) {
-    const removeName = words.removeFile(file.name)
-
-    return { file, retryLabel, removeName, onRemove, onRetry }
+  function pickAddLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.row,
+      looks.addRow,
+      pressed && looks.pressed,
+      disabled && looks.disabled,
+    ]
   }
-
-  function handleZonePress() {
-    const isZoneClosed = isDisabled
-
-    if (isZoneClosed) {
-      return
-    }
-
-    onPress()
-  }
-
-  function pickPressedZoneLook({ pressed }: PressableStateCallbackType) {
-    return pickZoneLook(isDisabled, pressed, looks)
-  }
-
-  const listedFiles = files.map(showFile)
 
   return (
-    <Entrance preset={entrance} style={[looks.stack, style]}>
-      <View style={looks.stack}>
-        <Pressable
-          accessibilityLabel={prompt}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: isDisabled }}
-          disabled={isDisabled}
-          onPress={handleZonePress}
-          style={pickPressedZoneLook}
-        >
-          <Text style={looks.prompt}>{prompt}</Text>
-          <Text style={looks.hint}>{hint}</Text>
-        </Pressable>
-        {listedFiles.map(showUploadRow)}
-      </View>
+    <Entrance preset={entrance} style={[looks.list, style]}>
+      <Pressable
+        accessibilityLabel={prompt}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        style={pickAddLook}
+        onPress={onPress}
+      >
+        <View style={looks.plusPlate}>
+          <PlusMark color={design.foreground} />
+        </View>
+
+        <View style={looks.words}>
+          <Text style={looks.name}>{prompt}</Text>
+          <Text style={looks.detail}>{hint}</Text>
+        </View>
+      </Pressable>
+
+      {files.map(function showFile(file) {
+        return (
+          <FileRow
+            key={file.id}
+            file={file}
+            removeName={words.removeFile(file.name)}
+            retryLabel={retryLabel}
+            onRemove={onRemove}
+            onRetry={onRetry}
+          />
+        )
+      })}
     </Entrance>
   )
 }
 
+interface FileRowProps {
+  file: UploadFile
+  retryLabel: string
+  removeName: string
+  onRemove: (fileId: string) => void
+  onRetry: (fileId: string) => void
+}
+
+function FileRow({
+  file,
+  retryLabel,
+  removeName,
+  onRemove,
+  onRetry,
+}: FileRowProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const hasFailed = file.status == 'failed'
+
+  function handleRemovePress() {
+    onRemove(file.id)
+  }
+
+  function handleRetryPress() {
+    onRetry(file.id)
+  }
+
+  return (
+    <View style={looks.row}>
+      <FileIcon entrance="none" kind={file.kind} />
+
+      <View style={looks.words}>
+        <Text numberOfLines={2} style={looks.name}>
+          {file.name}
+        </Text>
+
+        <View style={looks.statusAndSize}>
+          <View style={looks.statusAndRetry}>
+            <Text
+              aria-live="polite"
+              style={[looks.detail, looks.status, hasFailed && looks.failure]}
+            >
+              {file.statusLabel}
+            </Text>
+
+            {hasFailed && (
+              <Pressable
+                accessibilityRole="button"
+                hitSlop={FINGER_ROOM}
+                style={function pickRetryLook({ pressed }) {
+                  return pressed && looks.pressed
+                }}
+                onPress={handleRetryPress}
+              >
+                <Text style={looks.retry}>{retryLabel}</Text>
+              </Pressable>
+            )}
+          </View>
+
+          <Text style={looks.detail}>{readByteLabel(file.byteCount)}</Text>
+        </View>
+      </View>
+
+      <Pressable
+        accessibilityLabel={removeName}
+        accessibilityRole="button"
+        hitSlop={FINGER_ROOM}
+        style={function pickRemoveLook({ pressed }) {
+          return [looks.remove, pressed && looks.pressed]
+        }}
+        onPress={handleRemovePress}
+      >
+        <CloseMark color={design.mutedForeground} />
+      </Pressable>
+
+      <ArrivalLine
+        fileName={file.name}
+        hasFailed={hasFailed}
+        progress={readShownProgress(file)}
+      />
+    </View>
+  )
+}
+
+// A file that has arrived has its whole line, whatever number the app still has.
+export function readShownProgress({
+  status,
+  progress,
+}: Pick<UploadFile, 'status' | 'progress'>): number {
+  if (status == 'complete') {
+    return 100
+  }
+
+  return keepBetween(progress, 0, 100)
+}
+
+export function readByteLabel(byteCount: number): string {
+  if (byteCount < BYTES_IN_KILOBYTE) {
+    return `${byteCount} B`
+  }
+
+  if (byteCount < BYTES_IN_MEGABYTE) {
+    return `${Math.round(byteCount / BYTES_IN_KILOBYTE)} KB`
+  }
+
+  return `${Math.round(byteCount / BYTES_IN_MEGABYTE)} MB`
+}
+
+const BYTES_IN_KILOBYTE = 1024
+const BYTES_IN_MEGABYTE = BYTES_IN_KILOBYTE * 1024
+const FINGER_ROOM = 8
+// As large as the icon of a file, so every row starts its words in one line.
+const PLATE_SIDE = 40
+
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    stack: {
-      gap: design.dialogGap,
-      alignSelf: 'stretch',
+    list: {
       width: '100%',
       maxWidth: design.dialogMaxWidth,
-    },
-    zone: {
-      alignItems: 'center',
-      gap: design.captionGap,
-      borderColor: design.border,
-      borderRadius: design.radiusLarge,
-      borderStyle: 'dashed',
-      borderWidth: 1,
-      padding: design.dialogPadding,
-    },
-    zoneClosed: {
-      opacity: design.disabledOpacity,
-    },
-    zonePressed: {
-      backgroundColor: design.accent,
-    },
-    prompt: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '600',
-    },
-    hint: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: design.dialogGap,
-      borderColor: design.border,
+      gap: design.dialogGap - design.captionGap,
+      padding: design.fieldPaddingHorizontal,
+    },
+    addRow: {
       borderRadius: design.radiusLarge,
-      borderWidth: 1,
-      padding: design.dialogPadding,
+      backgroundColor: design.secondary,
     },
-    details: {
-      flex: 1,
-      minWidth: 0,
-      gap: design.captionGap,
-    },
-    facts: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      columnGap: 6,
-    },
-    close: {
-      width: 24,
-      height: 24,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: design.radiusMedium,
-    },
-    quietPressed: {
+    pressed: {
       opacity: 0.6,
     },
-    failedStatus: {
-      color: design.destructiveInk,
-      fontSize: design.labelSize,
+    disabled: {
+      opacity: design.disabledOpacity,
+    },
+    plusPlate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: PLATE_SIDE,
+      height: PLATE_SIDE,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
+    },
+    words: {
+      flex: 1,
+      minWidth: 0,
     },
     name: {
       color: design.foreground,
       fontSize: design.labelSize,
-      fontWeight: '600',
+      lineHeight: design.labelSize + 6,
+      fontWeight: '500',
     },
-    meta: {
+    detail: {
       color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
+    },
+    statusAndSize: {
+      flexDirection: 'row',
+      gap: design.actionGap,
+    },
+    statusAndRetry: {
+      flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: design.actionGap,
+    },
+    status: {
+      flexShrink: 1,
+    },
+    failure: {
+      color: design.destructiveInk,
     },
     retry: {
       color: design.foreground,
       fontSize: design.labelSize,
-      fontWeight: '600',
+      lineHeight: design.labelSize + 6,
+      fontWeight: '500',
       textDecorationLine: 'underline',
     },
-    track: {
-      height: design.captionGap,
-      backgroundColor: design.border,
+    remove: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       borderRadius: design.radiusMedium,
-      overflow: 'hidden',
-    },
-    fill: {
-      height: design.captionGap,
-      backgroundColor: design.primary,
-    },
-    failedFill: {
-      height: design.captionGap,
-      backgroundColor: design.destructive,
     },
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function pickStatusLook(isFailed: boolean, looks: Looks) {
-  if (isFailed) {
-    return looks.failedStatus
-  }
-
-  return looks.meta
-}
-
-function pickFillLook(status: UploadStatus, looks: Looks) {
-  if (status == 'failed') {
-    return looks.failedFill
-  }
-
-  return looks.fill
-}
-
-export function readByteLabel(byteCount: number): string {
-  const byteStep = 1024
-  const isUnderAKilobyte = byteCount < byteStep
-
-  if (isUnderAKilobyte) {
-    return `${byteCount} B`
-  }
-
-  const kilobytes = byteCount / byteStep
-  const isUnderAMegabyte = kilobytes < byteStep
-
-  if (isUnderAMegabyte) {
-    const roundedKilobytes = Math.round(kilobytes)
-
-    return `${roundedKilobytes} KB`
-  }
-
-  const megabytes = kilobytes / byteStep
-  const roundedMegabytes = Math.round(megabytes)
-
-  return `${roundedMegabytes} MB`
-}
-
-function readProgressWidth(progress: number): `${number}%` {
-  return `${progress}%`
-}
-
-function pickZoneLook(isDisabled: boolean, isPressed: boolean, looks: Looks) {
-  if (isDisabled) {
-    return [looks.zone, looks.zoneClosed]
-  }
-
-  if (isPressed) {
-    return [looks.zone, looks.zonePressed]
-  }
-
-  return looks.zone
 }
 
 prepareLooks(describeLooks)

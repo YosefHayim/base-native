@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Pressable, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
 import { SwipedMailboxes, TabsSample } from '@/pages/tabs-preview'
@@ -100,6 +103,79 @@ async function swipeToTheLeftPage({ canvas }: PlayStep) {
       canvas.getByRole('tab', { name: 'News, new' }),
     ).toHaveAttribute('aria-selected', 'true')
   })
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July']
+const NARROW = { width: 320 }
+
+function ManyMonths() {
+  const [month, setMonth] = useState('January')
+
+  function openJuly() {
+    setMonth('July')
+  }
+
+  return (
+    <View style={NARROW}>
+      <Pressable accessibilityRole="button" onPress={openJuly}>
+        <Text>Open July</Text>
+      </Pressable>
+
+      <Tabs entrance="none" value={month} onValueChange={setMonth}>
+        <TabsList>
+          {MONTHS.map(function showMonth(name) {
+            return (
+              <TabsTrigger key={name} value={name}>
+                {name}
+              </TabsTrigger>
+            )
+          })}
+        </TabsList>
+      </Tabs>
+    </View>
+  )
+}
+
+function showManyMonths() {
+  return <ManyMonths />
+}
+
+function showManyMonthsFromTheRight() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <ManyMonths />
+    </DirectionProvider>
+  )
+}
+
+// July is chosen from outside, so no focus brings its tab into view.
+async function bringTheOpenTabIntoView({ canvas }: PlayStep) {
+  const openJuly = canvas.getByRole('button', { name: 'Open July' })
+  const july = canvas.getByRole('tab', { name: 'July' })
+  const place = openJuly.getBoundingClientRect()
+
+  function isJulyInView() {
+    const { left, right } = july.getBoundingClientRect()
+
+    return left >= place.left - 1 && right <= place.right + 1
+  }
+
+  await expect(isJulyInView()).toBe(false)
+  openJuly.click()
+
+  await waitFor(function expectJulyInView() {
+    expect(isJulyInView()).toBe(true)
+  })
+}
+
+export const OpenTabScrollsIntoView: Story = {
+  render: showManyMonths,
+  play: bringTheOpenTabIntoView,
+}
+
+export const OpenTabScrollsIntoViewRightToLeft: Story = {
+  render: showManyMonthsFromTheRight,
+  play: bringTheOpenTabIntoView,
 }
 
 export const SwipeableRightToLeft: Story = {

@@ -1,8 +1,13 @@
+import type { CalendarSpan } from './calendar-days'
+import { isPeriodAllowed } from './calendar-periods'
 import { findClosestTime, listAllowedTimes } from './time-picker-rules'
 
-export interface MomentLimits {
+export interface DateLimits {
   minDate?: Date
   maxDate?: Date
+}
+
+export interface MomentLimits extends DateLimits {
   minuteStep: number
 }
 
@@ -56,6 +61,51 @@ export function joinDayAndTime(
     Math.floor(closestTime / MINUTES_IN_HOUR),
     closestTime % MINUTES_IN_HOUR,
   )
+}
+
+// The last days up to today, with today as one of them.
+// Both ends are days without a time, as when they are chosen in the calendar.
+export function readLastDays(dayCount: number, now: Date): CalendarSpan {
+  const year = now.getFullYear()
+  const month = now.getMonth()
+  const today = now.getDate()
+
+  return {
+    from: new Date(year, month, today - dayCount + 1),
+    to: new Date(year, month, today),
+  }
+}
+
+// All of its days can be chosen, because the limits have no gaps.
+export function isSpanAllowed(
+  { from, to }: CalendarSpan,
+  limits: DateLimits,
+): boolean {
+  if (from == null || to == null) {
+    return false
+  }
+
+  return (
+    isPeriodAllowed('days', from, limits) && isPeriodAllowed('days', to, limits)
+  )
+}
+
+export function writeLongDay(day: Date, locale: string | undefined): string {
+  return day.toLocaleDateString(locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+// Who can't see the leaf of the calendar hears its weekday here.
+export function writeSpokenDay(day: Date, locale: string | undefined): string {
+  return day.toLocaleDateString(locale, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }
 
 function isSameDay(day: Date, otherDay: Date): boolean {

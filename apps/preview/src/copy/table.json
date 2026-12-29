@@ -13,7 +13,7 @@
   "showcaseFewer": "−",
   "showcaseAdd": "Add one",
   "showcaseRemove": "Remove one",
-  "description": "Rows and columns that scroll sideways when they need more room. Rows can sit tighter, with a line between them or a striped fill.",
+  "description": "Rows like in an account book: one strong line opens them, and a double line closes them under the total. Columns that need more room scroll sideways.",
   "caption": "Two recent invoices.",
   "invoiceHeading": "Invoice",
   "statusHeading": "Status",
@@ -86,7 +86,7 @@
     {
       "name": "Table variant",
       "kind": "default | divided | striped",
-      "notes": "Default default."
+      "notes": "Default default, rows with only space between them. divided puts a line between them, striped fills every second one."
     },
     {
       "name": "Table entrance",

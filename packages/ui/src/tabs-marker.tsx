@@ -1,11 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import {
-  type Animated,
-  type StyleProp,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type Animated, StyleSheet, View } from 'react-native'
 
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useMarkerPose } from './moving-marker'
 import {
   type MarkerFrame,
@@ -15,20 +12,24 @@ import {
   readRestingGoal,
 } from './moving-marker-shape'
 import { readCenterBetweenPages } from './tabs-marker-place'
+import { LineOverTab, OpenTab, TRAY_EDGE } from './tabs-open-tab'
+import {
+  type PageSide,
+  placeInList,
+  readListDepth,
+  type TabListSize,
+} from './tabs-opening'
 import { useMarkerStrength } from './use-selection-motion'
 
-interface MarkerAcross {
-  // The side that does not move: from the top of a row, or the left of a column.
-  start: number
-  size: number
-}
+export type TabsListVariant =
+  'default' | 'line' | 'brand' | 'gray' | 'border' | 'minimal' | 'underline'
 
 interface TabsMarkerLook {
-  across: MarkerAcross
-  isInColumn: boolean
+  variant: TabsListVariant
+  list: TabListSize
+  pageSide: PageSide
   // Told on every picture where the middle is, so the words change under it.
   onMove: (center: number) => void
-  style: StyleProp<ViewStyle>
 }
 
 interface TabsMarkerProps extends TabsMarkerLook {
@@ -41,19 +42,20 @@ interface SwipedTabsMarkerProps extends TabsMarkerLook {
   selectedPage: number
 }
 
+export const UNDERLINE_WIDTH = 2
+
 export function TabsMarker({
-  across,
   goal,
-  isInColumn,
+  variant,
+  list,
+  pageSide,
   onMove,
-  style,
 }: TabsMarkerProps) {
+  const looks = useLooks(describeLooks)
   const strength = useMarkerStrength()
   const pose = useMarkerPose(goal)
   const center = (pose.left.at + pose.right.at) / 2
-  const box = readMarkerBox({ pose, thickness: across.size, strength })
-  const acrossStart = across.start + (across.size - box.height) / 2
-
+  const listDepth = readListDepth(list, pageSide)
   const tellCenter = useEffectEvent(onMove)
 
   useEffect(
@@ -63,35 +65,54 @@ export function TabsMarker({
     [center],
   )
 
-  if (isInColumn) {
-    return (
-      <View
-        style={[
-          style,
-          {
-            left: acrossStart,
-            top: box.left,
-            width: box.height,
-            height: box.width,
-          },
-        ]}
-      />
-    )
-  }
+  const box = readMarkerBox({
+    pose,
+    thickness: pickThickness(variant, listDepth),
+    strength,
+  })
+  const place = { start: box.left, length: box.width, thickness: box.height }
 
-  return (
-    <View
-      style={[
-        style,
-        {
-          left: box.left,
-          top: acrossStart,
-          width: box.width,
-          height: box.height,
-        },
-      ]}
-    />
-  )
+  switch (variant) {
+    case 'minimal':
+      return null
+
+    case 'default':
+      return <OpenTab {...place} list={list} pageSide={pageSide} />
+
+    case 'border':
+      return <LineOverTab {...place} list={list} pageSide={pageSide} />
+
+    case 'line':
+    case 'underline':
+      return (
+        <View
+          style={[
+            looks.underline,
+            placeInList(
+              { ...place, depth: listDepth - box.height },
+              list,
+              pageSide,
+            ),
+          ]}
+        />
+      )
+
+    case 'gray':
+    case 'brand':
+      return (
+        <View
+          style={[
+            looks.plate,
+            variant == 'brand' && looks.brandPlate,
+            placeInList(
+              { ...place, depth: (listDepth - box.height) / 2 },
+              list,
+              pageSide,
+            ),
+          ]}
+        />
+      )
+  }
 }
 
 // While a finger swipes the pages, the marker is on its way between two tabs.
@@ -128,3 +149,41 @@ export function SwipedTabsMarker({
 
   return <TabsMarker {...marker} goal={readHeldGoal({ center, frames })} />
 }
+
+function pickThickness(variant: TabsListVariant, listDepth: number): number {
+  switch (variant) {
+    case 'default':
+    case 'border':
+      return listDepth - TRAY_EDGE
+
+    case 'line':
+    case 'underline':
+      return UNDERLINE_WIDTH
+
+    case 'gray':
+    case 'brand':
+    case 'minimal':
+      return listDepth
+  }
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    underline: {
+      position: 'absolute',
+      backgroundColor: design.foreground,
+    },
+    plate: {
+      position: 'absolute',
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusMedium,
+    },
+    brandPlate: {
+      backgroundColor: design.primary,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

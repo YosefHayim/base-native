@@ -15,7 +15,8 @@ const LANGUAGE_FILE = 'language.ts'
 const READS_EVERY_FILE_WITHIN = 30_000
 
 // Names of countries, brands, emoji, and of the parts that a picture is drawn
-// from. They are no words of a control.
+// from. They are no words of a control. What a store writes on its badge is its
+// own mark, and `eyebrow` and `storeName` replace it.
 const FILES_WITH_NAMES = [
   'avatar-animals-parts.ts',
   'avatar-forms-choices.ts',
@@ -27,6 +28,7 @@ const FILES_WITH_NAMES = [
   'icon-shapes.ts',
   'language-picker-names.ts',
   'markdown-code.ts',
+  'mobile-app-store-registry.ts',
   'one-line-hand.ts',
   'phone-field-countries.ts',
 ]
