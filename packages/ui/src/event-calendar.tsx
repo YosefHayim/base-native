@@ -35,10 +35,10 @@ import {
 import { pickWeekStart } from './event-calendar-week'
 import {
   createCalendarWriter,
-  type EventCalendarLabels,
+  type EventCalendarWords,
   englishEventCalendarWords,
 } from './event-calendar-words'
-import type { WeekStart } from './language'
+import type { SomeWords, WeekStart } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
 import { MovedNotice } from './moved-notice'
@@ -54,7 +54,7 @@ export type {
   CalendarEventVariant,
   EventSource,
 } from './event-calendar-times'
-export type { EventCalendarLabels } from './event-calendar-words'
+export type { EventCalendarWords } from './event-calendar-words'
 
 export type EventCalendarView = 'month' | 'week' | 'day'
 
@@ -75,7 +75,7 @@ interface EventCalendarProps {
   startHour?: number
   step?: number
   weekStartsOn?: WeekStart
-  labels?: Partial<EventCalendarLabels>
+  words?: SomeWords<EventCalendarWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -108,7 +108,7 @@ export function EventCalendar({
   startHour = 8,
   step = 15,
   weekStartsOn,
-  labels,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
@@ -139,7 +139,11 @@ export function EventCalendar({
   const shownEvents = allEvents.filter(function isShownEvent({ calendar }) {
     return calendar == null || hiddenNames.includes(calendar.name) == false
   })
-  const allLabels = useWords('eventCalendar', englishEventCalendarWords, labels)
+  const allLabels = useWords(
+    'eventCalendar',
+    englishEventCalendarWords,
+    passedWords,
+  )
   const writer = createCalendarWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
 
@@ -330,7 +334,7 @@ export function EventCalendar({
   }
 
   const tools: EventTools = {
-    labels: allLabels,
+    words: allLabels,
     writer,
     now,
     step,

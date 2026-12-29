@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
 import { Announcement } from './announcement'
 import { type ChipSize, useRefusalPulse } from './chip-group-chip'
 import { ChipLane, ChipRows } from './chip-group-layouts'
@@ -9,6 +8,7 @@ import { type ChipGroupWords, englishChipGroupWords } from './chip-group-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { MovingNumber } from './moving-number'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -29,7 +29,7 @@ interface ChipGroupSharedProps {
   // The color behind a row that scrolls. Only phones need it.
   fadeColor?: string
   disabled?: boolean
-  labels?: Partial<ChipGroupWords>
+  words?: SomeWords<ChipGroupWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -64,12 +64,12 @@ export function ChipGroup(groupProps: ChipGroupProps) {
     visibleCount = Number.POSITIVE_INFINITY,
     fadeColor,
     disabled = false,
-    labels,
+    words: passedWords,
     style,
     entrance,
   } = groupProps
   const looks = useLooks(describeLooks)
-  const words = useWords('chipGroup', englishChipGroupWords, labels)
+  const words = useWords('chipGroup', englishChipGroupWords, passedWords)
   const vibrate = useVibration()
   const { pulse, playPulse } = useRefusalPulse()
   const [currentValues, setCurrentValues] = useOwnValue(

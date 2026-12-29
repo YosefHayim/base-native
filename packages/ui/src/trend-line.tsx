@@ -14,6 +14,7 @@ import { ChartShape } from './chart-shape'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { readShares } from './metric-drawing'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -28,6 +29,31 @@ import {
 import { type GlideChange, mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
+
+interface TrendLineWords {
+  up: (change: string) => string
+  down: (change: string) => string
+  unchanged: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    trendLine: TrendLineWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  up(change: string) {
+    return `up ${change}`
+  },
+  down(change: string) {
+    return `down ${change}`
+  },
+  unchanged: 'unchanged',
+}
 
 export type TrendLineSize = 'sm' | 'md' | 'lg'
 
@@ -39,9 +65,7 @@ interface TrendLineProps {
   showChange?: boolean
   goodDirection?: GoodDirection
   size?: TrendLineSize
-  upLabel?: string
-  downLabel?: string
-  flatLabel?: string
+  words?: SomeWords<TrendLineWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -70,13 +94,12 @@ export function TrendLine({
   showChange = true,
   goodDirection = 'up',
   size = 'md',
-  upLabel = 'up',
-  downLabel = 'down',
-  flatLabel = 'unchanged',
+  words: passedWords,
   style,
   entrance,
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('trendLine', englishWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const plot = PLOTS[size]
@@ -90,13 +113,13 @@ export function TrendLine({
   function writeDirection() {
     switch (trend.direction) {
       case 'up':
-        return `${upLabel} ${changeWords}`
+        return words.up(changeWords)
 
       case 'down':
-        return `${downLabel} ${changeWords}`
+        return words.down(changeWords)
 
       case 'flat':
-        return flatLabel
+        return words.unchanged
     }
   }
 

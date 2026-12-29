@@ -25,7 +25,7 @@ export function AudioPlayerPreview() {
           <AudioPlayer
             chapters={copy.songParts}
             levels={tracks.umbrella.levels}
-            loading={parts.isLoading}
+            busy={parts.isLoading}
             onPlayingChange={parts.setIsPlaying}
             onSeek={parts.setPosition}
             onSpeedChange={parts.setSpeed}
@@ -40,7 +40,7 @@ export function AudioPlayerPreview() {
         <SampleCase api={copy.songApi} name={copy.songName} span="half">
           <AudioPlayer
             levels={album.song.track.levels}
-            loading={album.sound.isLoading}
+            busy={album.sound.isLoading}
             onNext={album.playNext}
             onPlayingChange={album.sound.setIsPlaying}
             onPrevious={album.playPrevious}
@@ -56,7 +56,7 @@ export function AudioPlayerPreview() {
         <SampleCase api={copy.clipApi} name={copy.clipName} span="half">
           <AudioPlayer
             levels={tracks.whistledNote.levels}
-            loading={clip.isLoading}
+            busy={clip.isLoading}
             onPlayingChange={clip.setIsPlaying}
             onSeek={clip.setPosition}
             onSpeedChange={clip.setSpeed}
@@ -78,17 +78,19 @@ export function AudioPlayerPreview() {
             <DirectionProvider direction="rtl">
               <AudioPlayer
                 chapters={copy.hebrewParts}
-                finerLabel={copy.hebrewFiner}
+                words={{
+                  finer: copy.hebrewFiner,
+                  positionInRecording: copy.hebrewPlace,
+                  scrubHint: copy.hebrewHint,
+                }}
                 levels={tracks.ferry.levels}
-                loading={hebrew.isLoading}
+                busy={hebrew.isLoading}
                 onPlayingChange={hebrew.setIsPlaying}
                 onSeek={hebrew.setPosition}
                 onSpeedChange={hebrew.setSpeed}
                 onVolumeChange={hebrew.setVolume}
                 playing={hebrew.isPlaying}
                 position={hebrew.position}
-                positionLabel={copy.hebrewPlace}
-                scrubHint={copy.hebrewHint}
                 seconds={tracks.ferry.seconds}
                 skipSeconds={5}
                 speed={hebrew.speed}

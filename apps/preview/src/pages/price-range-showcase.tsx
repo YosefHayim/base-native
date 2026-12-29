@@ -34,9 +34,11 @@ export function PriceRangeShowcase() {
         counts={copy.showcaseCounts}
         entrance="none"
         formatValue={writePrice}
-        highestLabel={copy.highestLabel}
+        words={{
+          highestPrice: copy.highestLabel,
+          lowestPrice: copy.lowestLabel,
+        }}
         label={copy.showcaseLabel}
-        lowestLabel={copy.lowestLabel}
         max={limits.max}
         min={limits.min}
         onValueChange={setPrices}

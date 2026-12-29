@@ -106,7 +106,7 @@ export function LegalScreen({
   sections,
   defaultVersion = 'full',
   firstSectionId,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onAccept,
@@ -114,7 +114,7 @@ export function LegalScreen({
   onAsk,
   onBack,
 }: LegalScreenProps) {
-  const words = useWords('legalScreen', englishWords, ownWords)
+  const words = useWords('legalScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const [version, setVersion] = useState<LegalVersion>(defaultVersion)
   const [isContentsOpen, setIsContentsOpen] = useState(false)

@@ -111,14 +111,9 @@
       "notes": "Shows how many are in the range, with this word after the number."
     },
     {
-      "name": "lowestLabel",
-      "kind": "string",
-      "notes": "Name of the first handle and field. Default Lowest price."
-    },
-    {
-      "name": "highestLabel",
-      "kind": "string",
-      "notes": "Name of the second handle and field. Default Highest price."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['priceRange']>",
+      "notes": "Replace only the words you want: lowestPrice and highestPrice. The others stay English."
     },
     {
       "name": "disabled",

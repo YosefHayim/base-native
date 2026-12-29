@@ -67,9 +67,9 @@ export function ScrollProgressGroup({
   )
 }
 
-function useTrack(ownTrack: ScrollProgressTrack | undefined) {
+function useTrack(passedTrack: ScrollProgressTrack | undefined) {
   const groupTrack = useContext(SharedTrack)
-  const track = ownTrack ?? groupTrack
+  const track = passedTrack ?? groupTrack
 
   if (track == null) {
     throw new Error(
@@ -91,16 +91,20 @@ interface ScrollProgressProps {
 }
 
 export function ScrollProgress({
-  track: ownTrack,
+  track: passedTrack,
   variant = 'line',
   onSectionChange,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ScrollProgressProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('scrollProgress', englishScrollProgressWords, ownWords)
-  const track = useTrack(ownTrack)
+  const words = useWords(
+    'scrollProgress',
+    englishScrollProgressWords,
+    passedWords,
+  )
+  const track = useTrack(passedTrack)
 
   useSectionNews(track, onSectionChange)
 
@@ -313,13 +317,13 @@ interface ScrollProgressViewProps {
 // The text that is read. Only the line and the ring follow the scroll, so
 // nothing in here is drawn again.
 export function ScrollProgressView({
-  track: ownTrack,
+  track: passedTrack,
   children,
   label,
   contentStyle,
   style,
 }: ScrollProgressViewProps) {
-  const track = useTrack(ownTrack)
+  const track = useTrack(passedTrack)
 
   function rememberPage(view: ViewInstance | null) {
     track.keepPage(view)

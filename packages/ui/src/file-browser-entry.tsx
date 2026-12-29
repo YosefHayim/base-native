@@ -20,7 +20,7 @@ import {
   isFolder,
   pickPeekingFiles,
 } from './file-browser-rules'
-import type { FileBrowserLabels } from './file-browser-words'
+import type { FileBrowserAllWords } from './file-browser-words'
 import { Icon } from './icon'
 import { Progress } from './progress'
 import { Text } from './text'
@@ -41,7 +41,7 @@ interface EntryViewProps {
   entry: BrowserEntry
   entriesByFolder: EntriesByFolder
   layout: FileLayout
-  labels: FileBrowserLabels
+  words: FileBrowserAllWords
   chosen: boolean
   // Whether a press chooses instead of opening.
   choosing: boolean
@@ -54,7 +54,7 @@ export function EntryView({
   entry,
   entriesByFolder,
   layout,
-  labels,
+  words,
   chosen,
   choosing,
   justLeft,
@@ -107,7 +107,7 @@ export function EntryView({
     ]
   }
 
-  const facts = listFacts({ entry, entriesByFolder, labels })
+  const facts = listFacts({ entry, entriesByFolder, words })
   const allFacts = facts.join(' · ')
   let shownFacts: string | undefined = allFacts
   let pictureWidth = 40
@@ -195,7 +195,7 @@ export function EntryView({
           answers={answers}
           entry={entry}
           isGrid={isGrid}
-          labels={labels}
+          words={words}
         />
       )}
     </View>
@@ -204,12 +204,12 @@ export function EntryView({
 
 interface UploadButtonsProps {
   entry: BrowserEntry
-  labels: FileBrowserLabels
+  words: FileBrowserAllWords
   isGrid: boolean
   answers: EntryAnswers
 }
 
-function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
+function UploadButtons({ entry, words, isGrid, answers }: UploadButtonsProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
 
@@ -242,7 +242,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
       {entry.status == 'failed' && answers.onRetry != null && (
         <View style={isGrid && looks.tileRetry}>
           <Pressable
-            accessibilityLabel={`${labels.tryAgain}: ${entry.name}`}
+            accessibilityLabel={`${words.tryAgain}: ${entry.name}`}
             accessibilityRole="button"
             onPress={retry}
             style={pickLook}
@@ -262,7 +262,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
       {answers.onCancel != null && (
         <View style={isGrid && looks.tileCancel}>
           <Pressable
-            accessibilityLabel={`${labels.cancel}: ${entry.name}`}
+            accessibilityLabel={`${words.cancel}: ${entry.name}`}
             accessibilityRole="button"
             onPress={cancel}
             style={pickLook}
@@ -300,30 +300,30 @@ function ChosenCheck({ chosen }: ChosenCheckProps) {
 interface EntryFacts {
   entry: BrowserEntry
   entriesByFolder: EntriesByFolder
-  labels: FileBrowserLabels
+  words: FileBrowserAllWords
 }
 
-function listFacts({ entry, entriesByFolder, labels }: EntryFacts) {
+function listFacts({ entry, entriesByFolder, words }: EntryFacts) {
   const facts: string[] = []
 
   if (entry.status == 'failed') {
-    return [labels.uploadFailed]
+    return [words.uploadFailed]
   }
 
   if (entry.status == 'uploading') {
     const progress = Math.round(entry.progress ?? 0)
 
-    return [`${labels.uploading} ${progress}%`]
+    return [`${words.uploading} ${progress}%`]
   }
 
   if (isFolder(entry)) {
     const inside = entriesByFolder.get(entry.id) ?? []
 
-    facts.push(labels.formatItems(inside.length))
+    facts.push(words.formatItems(inside.length))
   }
 
   if (entry.byteCount != null) {
-    facts.push(labels.formatBytes(entry.byteCount))
+    facts.push(words.formatBytes(entry.byteCount))
   }
 
   if (entry.changedLabel != null) {

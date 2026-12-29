@@ -45,11 +45,9 @@ export function WorkingButton({
 
   return (
     <Button
-      doneLabel={endLabel}
+      words={{ finished: endLabel, failed: endLabel, loading: loadingLabel }}
       entrance="none"
-      failedLabel={endLabel}
       label={label}
-      loadingLabel={loadingLabel}
       onPress={startWork}
       status={status}
       variant={variant}
@@ -110,7 +108,7 @@ export function DeletePhotoButton() {
         yes: copy.deleteYes,
         no: copy.deleteNo,
       }}
-      doneLabel={copy.deleteDone}
+      words={{ finished: copy.deleteDone }}
       entrance="none"
       failedReason={copy.deleteFailedReason}
       icon={

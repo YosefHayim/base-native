@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { openOnPhone, opensBesidePage } from './menu-button-link'
 import { Text } from './text'
 import { type LinkPlace, readLinkPlace } from './text-link-address'
@@ -39,7 +40,7 @@ interface TextLinkProps {
   onOpenInApp?: (href: string) => void
   // For an address where the link can't know it, such as your own website.
   leavesApp?: boolean
-  labels?: Partial<TextLinkWords>
+  words?: SomeWords<TextLinkWords>
   style?: StyleProp<TextStyle>
 }
 
@@ -48,11 +49,11 @@ export function TextLink({
   href,
   onOpenInApp,
   leavesApp,
-  labels,
+  words: passedWords,
   style,
 }: TextLinkProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('textLink', englishWords, labels)
+  const words = useWords('textLink', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [isPressed, setIsPressed] = useState(false)
   const place = pickPlace(readLinkPlace(href), leavesApp)

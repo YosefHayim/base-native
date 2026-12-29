@@ -17,7 +17,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { MovingNumber } from './moving-number'
 import { RisingWindow } from './rising-window'
 import {
@@ -76,8 +76,7 @@ interface SectionFooterProps {
   onSave: () => ScreenAnswer | Promise<ScreenAnswer>
   // Stands here while nothing is changed, such as who saved last.
   note?: string
-  saveLabel?: string
-  savedLabel?: string
+  words?: SomeWords<SectionFooterWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -104,15 +103,11 @@ export function SectionFooter({
   onUndo,
   onSave,
   note,
-  saveLabel,
-  savedLabel,
+  words: passedWords,
   style,
   entrance,
 }: SectionFooterProps) {
-  const words = useWords('sectionFooter', englishWords, {
-    save: saveLabel,
-    saved: savedLabel,
-  })
+  const words = useWords('sectionFooter', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const barRef = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)

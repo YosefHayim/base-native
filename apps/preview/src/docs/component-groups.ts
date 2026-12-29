@@ -299,6 +299,8 @@ const writtenGroups = [
       { href: '/components/day-agenda', name: 'Day agenda' },
       { href: '/components/kanban-board', name: 'Kanban board' },
       { href: '/components/map-stops', name: 'Map stops' },
+      { href: '/components/places-map', name: 'Places map' },
+      { href: '/components/dot-globe', name: 'Dot globe' },
       { href: '/components/run-splits', name: 'Run splits' },
       { href: '/components/trend-line', name: 'Trend line' },
       { href: '/components/funnel-chart', name: 'Funnel chart' },

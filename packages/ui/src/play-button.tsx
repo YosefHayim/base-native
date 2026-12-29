@@ -9,6 +9,7 @@ import {
 import Svg, { Path, Rect } from 'react-native-svg'
 import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -49,6 +50,7 @@ interface PlayButtonProps {
   mark?: PlayMarkKind
   size?: PlayButtonSize
   onPress?: () => void
+  words?: SomeWords<PlayButtonWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -105,11 +107,12 @@ export function PlayButton({
   mark = 'play',
   size = 'md',
   onPress,
+  words: passedWords,
   style,
   entrance,
 }: PlayButtonProps) {
   const design = useDesign()
-  const words = useWords('playButton', englishWords)
+  const words = useWords('playButton', englishWords, passedWords)
   const side = readPlayButtonSide(size)
   const radius = side / 2
   const press = onPress ?? null

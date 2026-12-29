@@ -14,6 +14,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { PanelAlign } from './floating-panel-rules'
 import { Icon, type IconName } from './icon'
+import type { SharedWords, SomeWords } from './language'
 import {
   MorphButtonFace,
   type MorphButtonLayout,
@@ -50,7 +51,7 @@ interface MorphButtonProps {
   confirmLabel?: string
   confirmDisabled?: boolean
   onConfirm?: () => void
-  cancelLabel?: string
+  words?: SomeWords<Pick<SharedWords, 'cancel'>>
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
@@ -93,7 +94,7 @@ export function MorphButton({
   confirmLabel,
   confirmDisabled = false,
   onConfirm,
-  cancelLabel,
+  words: passedWords,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -108,7 +109,7 @@ export function MorphButton({
 }: MorphButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords({ cancel: cancelLabel })
+  const words = useSharedWords(passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,

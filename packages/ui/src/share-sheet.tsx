@@ -18,7 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { drawInsideRing } from './inside-ring'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { type DrawnPerson, PersonDrawing } from './person-drawing'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
@@ -83,13 +83,7 @@ interface SharePanelProps {
   people?: readonly SharePerson[]
   targets?: readonly ShareTarget[]
   actions?: readonly ShareAction[]
-  sendingLabel?: string
-  sentLabel?: string
-  doneLabel?: string
-  failedLabel?: string
-  copyLabel?: string
-  copiedLabel?: string
-  formatSent?: (name: string) => string
+  words?: SomeWords<ShareSheetWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -162,24 +156,10 @@ function PanelBody({
   people = [],
   targets = [],
   actions = [],
-  sendingLabel,
-  sentLabel,
-  doneLabel,
-  failedLabel,
-  copyLabel,
-  copiedLabel,
-  formatSent,
+  words: passedWords,
   style,
 }: SharePanelProps) {
-  const words = useWords('shareSheet', englishWords, {
-    sending: sendingLabel,
-    sent: sentLabel,
-    finished: doneLabel,
-    tryAgain: failedLabel,
-    copy: copyLabel,
-    copied: copiedLabel,
-    sentTo: formatSent,
-  })
+  const words = useWords('shareSheet', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const [sendStates, setSendStates] = useState<Record<string, SendState>>({})
@@ -359,7 +339,7 @@ function PanelBody({
             {url.split('://').pop()}
           </Text>
           <CopyButton
-            copiedLabel={words.copied}
+            words={{ copied: words.copied }}
             entrance="none"
             label={words.copy}
             size="sm"

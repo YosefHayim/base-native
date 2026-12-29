@@ -12,6 +12,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import {
   MovingNumber,
   type NumberEffect,
@@ -68,6 +69,7 @@ interface StepperProps {
   disabled?: boolean
   onValueChange?: (nextAmount: number) => void
   numberEffect?: NumberEffect
+  words?: SomeWords<StepperWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -92,13 +94,14 @@ export function Stepper({
   step = AMOUNT_STEP,
   disabled: isDisabled = false,
   onValueChange,
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
+  words: passedWords,
   style,
   entrance,
 }: StepperProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect)
-  const words = useWords('stepper', englishWords)
+  const numberEffect = useNumberEffect(passedNumberEffect)
+  const words = useWords('stepper', englishWords, passedWords)
 
   function readStartingAmount() {
     const isDefaultMissing = defaultValue == null

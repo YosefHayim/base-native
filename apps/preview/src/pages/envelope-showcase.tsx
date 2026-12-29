@@ -25,7 +25,7 @@ export function EnvelopeShowcase() {
       </View>
 
       <Envelope
-        closeLabel={copy.showcaseClose}
+        words={{ putBack: copy.showcaseClose }}
         label={copy.showcaseOpen}
         sealLetter={copy.showcaseSealLetter}
       >

@@ -41,12 +41,3 @@ export const englishSeatMapWords = {
 }
 
 // The app's own word stands before the name of the row or the seat.
-export function writeAfter(word: string | undefined) {
-  if (word == null) {
-    return undefined
-  }
-
-  return function writeName(name: string) {
-    return `${word} ${name}`
-  }
-}

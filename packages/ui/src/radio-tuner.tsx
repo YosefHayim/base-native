@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import type { SomeWords } from './language'
 import {
   findNearestStation,
   findTunedStation,
@@ -70,7 +71,7 @@ interface StationTunerProps extends SharedProps {
   value?: string
   defaultValue?: string
   onValueChange?: (id: string) => void
-  betweenLabel?: string
+  words?: SomeWords<typeof englishWords>
 }
 
 interface NumberTunerProps extends SharedProps {
@@ -78,7 +79,7 @@ interface NumberTunerProps extends SharedProps {
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void
-  betweenLabel?: string
+  words?: SomeWords<typeof englishWords>
 }
 
 export type RadioTunerProps = StationTunerProps | NumberTunerProps
@@ -89,7 +90,7 @@ interface TunerProps extends SharedProps {
   chosenPosition: number | null
   onTune: (position: number) => void
   hasNumbersOnly: boolean
-  betweenLabel?: string
+  words?: SomeWords<typeof englishWords>
 }
 
 interface TunerReadoutProps {
@@ -229,13 +230,11 @@ function Tuner({
   majorEvery = 10,
   unitLabel = '',
   formatMark = String,
-  betweenLabel,
+  words: passedWords,
   disabled = false,
   style,
 }: TunerProps) {
-  const words = useWords('radioTuner', englishWords, {
-    betweenStations: betweenLabel,
-  })
+  const words = useWords('radioTuner', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()

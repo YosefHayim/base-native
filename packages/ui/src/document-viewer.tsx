@@ -54,11 +54,12 @@ import {
 } from './document-viewer-rules'
 import { SmallPages } from './document-viewer-small-pages'
 import {
-  type DocumentViewerLabels,
+  type DocumentViewerWords,
   englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
 import { keepBetween } from './keep-between'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
@@ -69,7 +70,7 @@ import { useWords } from './use-words'
 
 export type { DrawnPage, RenderPage } from './document-viewer-page'
 export type { DocumentHit, DocumentPage } from './document-viewer-rules'
-export type { DocumentViewerLabels } from './document-viewer-words'
+export type { DocumentViewerWords } from './document-viewer-words'
 
 interface DocumentViewerProps {
   title: string
@@ -94,7 +95,7 @@ interface DocumentViewerProps {
   searching?: boolean
   status?: 'ready' | 'loading' | 'failed'
   onRetry?: () => void
-  labels?: Partial<DocumentViewerLabels>
+  words?: SomeWords<DocumentViewerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -139,17 +140,17 @@ export function DocumentViewer({
   searching = false,
   status = 'ready',
   onRetry,
-  labels: givenLabels,
+  words: passedWords,
   style,
 }: DocumentViewerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   // Pages stretched too far also glide back with less motion, so never 0.
   const settleScale = useFadeScale()
-  const labels = useWords(
+  const words = useWords(
     'documentViewer',
     englishDocumentViewerWords,
-    givenLabels,
+    passedWords,
   )
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)
@@ -669,10 +670,10 @@ export function DocumentViewer({
     }
   }
 
-  let searchLabel = labels.search
+  let searchLabel = words.search
 
   if (isSearchOpen) {
-    searchLabel = labels.closeSearch
+    searchLabel = words.closeSearch
   }
 
   const smallPages = hasSmallPages && isReady
@@ -681,7 +682,7 @@ export function DocumentViewer({
     return (
       <SmallPages
         hits={shownHits}
-        labels={labels}
+        words={words}
         onPagePress={goToPage}
         orientation={orientation}
         pageNumber={shownPage}
@@ -708,7 +709,7 @@ export function DocumentViewer({
         <SearchRow
           hitCount={shownHits.length}
           hitNumber={Math.max(hitPosition, 0) + 1}
-          labels={labels}
+          words={words}
           onClose={closeSearch}
           onSearchChange={changeSearch}
           onStep={changeHit}
@@ -764,7 +765,7 @@ export function DocumentViewer({
 
                     return (
                       <View
-                        accessibilityLabel={labels.formatPage(
+                        accessibilityLabel={words.formatPage(
                           pageNumber,
                           pages.length,
                         )}
@@ -797,7 +798,7 @@ export function DocumentViewer({
 
           {isReady && layout.height > desk.height + PAGE_GAP && (
             <DocumentRail
-              labels={labels}
+              words={words}
               marks={shownHits.map(function markHit({ id, pageNumber, place }) {
                 const down = readOffset(layout, {
                   pageNumber,
@@ -819,7 +820,7 @@ export function DocumentViewer({
             <View style={looks.note}>
               <Spinner
                 entrance="none"
-                label={labels.openingDocument}
+                label={words.openingDocument}
                 size="md"
               />
             </View>
@@ -827,11 +828,11 @@ export function DocumentViewer({
 
           {status == 'failed' && (
             <View style={looks.note}>
-              <Text style={looks.noteTitle}>{labels.failed}</Text>
+              <Text style={looks.noteTitle}>{words.failed}</Text>
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.tryAgain}
+                  label={words.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"
@@ -850,7 +851,7 @@ export function DocumentViewer({
           canZoomOut={zoom > LEAST_ZOOM}
           hasSmallPages={hasSmallPages}
           isNarrow={frameWidth < NARROW_FRAME}
-          labels={labels}
+          words={words}
           onPageChange={goToPage}
           onSmallPagesChange={setHasSmallPages}
           onZoomBack={zoomBack}

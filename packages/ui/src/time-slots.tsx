@@ -48,10 +48,10 @@ interface TimeSlotsProps {
   timeZone?: string
   onTimeZoneChange?: (id: string) => void
   clock?: Clock
-  loading?: boolean
+  busy?: boolean
   failed?: boolean
   onTryAgain?: () => void
-  labels?: SomeWords<TimeSlotsWords>
+  words?: SomeWords<TimeSlotsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -71,15 +71,15 @@ export function TimeSlots({
   timeZone,
   onTimeZoneChange,
   clock,
-  loading = false,
+  busy = false,
   failed = false,
   onTryAgain,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: TimeSlotsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('timeSlots', englishTimeSlotsWords, labels)
+  const words = useWords('timeSlots', englishTimeSlotsWords, passedWords)
   const format = useTimeFormat(clock)
   const vibrate = useVibration()
   const isInBuiltPage = useIsInBuiltPage()
@@ -126,7 +126,7 @@ export function TimeSlots({
 
   // The website is built in another time zone than the one it is read in. So
   // without a zone, a built page can't know the times yet.
-  const isWaiting = loading || (isInBuiltPage && zoneId == null)
+  const isWaiting = busy || (isInBuiltPage && zoneId == null)
 
   function pickShownKey() {
     if (openedKey != '') {

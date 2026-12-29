@@ -89,7 +89,7 @@ function OneIncomingCall({
   onCallBack,
   onClose,
   picture,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: Omit<IncomingCallScreenProps, 'callId'>) {
@@ -97,7 +97,7 @@ function OneIncomingCall({
   const words = useWords(
     'incomingCallScreen',
     englishIncomingCallScreenWords,
-    ownWords,
+    passedWords,
   )
   const { send, isSending, problem } = useScreenSend(words.failed)
 
@@ -432,7 +432,7 @@ function ReplyChoices({
         label={words.ownReply}
         maxLines={3}
         placeholder={words.ownReply}
-        sendLabel={words.send}
+        words={{ send: words.send }}
         value={ownReply}
         onChangeText={onOwnReplyChange}
         onSend={sendOwnReply}

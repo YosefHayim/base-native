@@ -116,6 +116,39 @@ function printKept(sameCommand, kept) {
   console.log(`To take the new ones: ${sameCommand} --replace`)
 }
 
+function printKeptData(files) {
+  if (files.length == 0) {
+    return
+  }
+
+  console.log('\nYour own data stays as it is:')
+  files.forEach(printFile)
+}
+
+function printKeptDesign({ keptDesign, designFile, sameCommand }) {
+  if (keptDesign == 'untouched') {
+    console.log('\nYour app keeps its colors, corners and other design.')
+    console.log(`To take the ones of this kit: ${sameCommand} --replace`)
+    console.log('That also replaces components you changed.')
+  }
+
+  if (keptDesign == 'edited') {
+    console.log(`\nYou changed ${designFile}, so your app keeps its design.`)
+    console.log('To take the one of this kit, delete that file, then run:')
+    console.log(sameCommand)
+  }
+}
+
+function printMissingLines(pickedFile, lines) {
+  if (lines.length == 0) {
+    return
+  }
+
+  console.log(`\nYou changed ${pickedFile}, so it stays as it is.`)
+  console.log('To show the new picks, add these lines to it:')
+  console.log(lines.join('\n'))
+}
+
 function countFiles(files) {
   if (files.length == 1) {
     return '1 file that is'
@@ -225,13 +258,28 @@ function addKit({ code, names, options }) {
   }
 
   added.written.forEach(printFile)
-  printKept(`npx touchmade add --kit ${code}`, added.kept)
+  const sameCommand = `npx touchmade add --kit ${code}`
+
+  printKept(sameCommand, added.kept)
+  printKeptData(added.keptData)
+  printKeptDesign({ ...added, sameCommand })
+  printMissingLines(added.pickedFile, added.missingLines)
   printPicksWithoutExample(added.picksWithoutExample)
+
+  if (added.needsInstall) {
+    console.log('\nThe packages of your app are not installed yet. Run:')
+    console.log(`${readPackageManager()} install`)
+  }
 
   if (added.missingPackages.length > 0) {
     const packageNames = added.missingPackages.join(' ')
 
     console.log(`\nYour app still needs: npx expo install ${packageNames}`)
+  }
+
+  if (added.isKitTheApp) {
+    console.log('\nOpen your app to see it.')
+    return
   }
 
   if (added.hasRoutes) {

@@ -73,7 +73,6 @@ export function ImageViewerShowcase() {
       <ImageViewer
         entrance="none"
         open={isOpen}
-        labels={copy.labels}
         pictures={copy.showcase.pictures}
         index={place}
         stage="screen"

@@ -70,7 +70,7 @@ export function CompassFieldPlaces() {
       />
 
       <CompassField
-        idleLabel={`${copy.placeAsk} ${shownCity.label}`}
+        words={{ tapToTalk: `${copy.placeAsk} ${shownCity.label}` }}
         pointsTo={degrees}
         showLabel={false}
         size="lg"

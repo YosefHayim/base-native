@@ -12,6 +12,7 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import {
   type PasswordRule,
   readStrength,
@@ -73,13 +74,7 @@ interface PasswordFieldProps {
   purpose?: 'new' | 'current'
   rules?: readonly PasswordRule[]
   strength?: number
-  strengthLabel?: string
-  strengthLabels?: readonly [string, string, string, string]
-  showLabel?: string
-  hideLabel?: string
-  capsLockLabel?: string
-  metLabel?: string
-  notMetLabel?: string
+  words?: SomeWords<PasswordFieldWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -93,31 +88,15 @@ export function PasswordField({
   purpose = 'current',
   rules = NO_RULES,
   strength,
-  strengthLabel,
-  strengthLabels,
-  showLabel,
-  hideLabel,
-  capsLockLabel,
-  metLabel,
-  notMetLabel,
+  words: passedWords,
   disabled = false,
   style,
 }: PasswordFieldProps) {
   const words = useWords('passwordField', englishWords, {
-    password: label,
-    strength: strengthLabel,
-    showPassword: showLabel,
-    hidePassword: hideLabel,
-    capsLockOn: capsLockLabel,
-    ruleMet: metLabel,
-    ruleNotMet: notMetLabel,
+    ...passedWords,
+    password: label ?? passedWords?.password,
   })
-  const strengthWords = strengthLabels ?? [
-    words.weak,
-    words.fair,
-    words.good,
-    words.strong,
-  ]
+  const strengthWords = [words.weak, words.fair, words.good, words.strong]
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const labelId = useId()

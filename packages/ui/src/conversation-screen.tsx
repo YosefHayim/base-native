@@ -181,7 +181,7 @@ function OneConversation({
   onRetry,
   onBack,
   flyingPictureId,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: Omit<ConversationScreenProps, 'conversationId'>) {
@@ -189,7 +189,7 @@ function OneConversation({
   const words = useWords(
     'conversationScreen',
     englishConversationWords,
-    ownWords,
+    passedWords,
   )
   const isReadable = status == 'ready' || status == 'offline'
   const isShown = isReadable && messages.length > 0

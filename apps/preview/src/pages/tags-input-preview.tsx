@@ -21,7 +21,7 @@ export function TagsInputPreview() {
             defaultValue={copy.limitTags}
             entrance="none"
             label={copy.limitLabel}
-            limitMessage={copy.limitWords}
+            words={{ listIsFull: copy.limitWords }}
             maxTags={3}
           />
         </SampleCase>
@@ -52,11 +52,13 @@ export function TagsInputPreview() {
           <View dir="rtl" style={looks.fullWidth}>
             <TagsInput
               defaultValue={copy.languageTags}
-              doubleMessage={describeDoubleInHebrew}
+              words={{
+                alreadyOnList: describeDoubleInHebrew,
+                removeTag: describeRemovalInHebrew,
+              }}
               entrance="none"
               label={copy.languageLabel}
               placeholder={copy.languagePlaceholder}
-              removeLabel={describeRemovalInHebrew}
             />
           </View>
         </SampleCase>

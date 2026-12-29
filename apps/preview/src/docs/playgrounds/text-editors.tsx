@@ -34,5 +34,5 @@ export const textEditorsPlayground = createPlayground({
     </TextEditor>
   ),
   leavesOut: ['defaultValue', 'onPickImage'],
-  dataTypes: { labels: 'Partial<EditorLabels>' },
+  dataTypes: { words: 'Partial<EditorWords>' },
 })

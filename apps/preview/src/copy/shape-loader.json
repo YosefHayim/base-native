@@ -50,9 +50,9 @@
       "notes": "A word beside it. Without one, a screen reader says Loading."
     },
     {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "The word when it is done. Default Done."
+      "name": "words",
+      "kind": "Partial<ShapeLoaderWords>",
+      "notes": "Replace only the words you want: finished. The others stay English."
     },
     {
       "name": "color",

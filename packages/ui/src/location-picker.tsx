@@ -19,6 +19,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { LocationPickerPin } from './location-picker-pin'
 import {
   formatPoint,
@@ -68,7 +69,7 @@ interface LocationPickerProps {
   onConfirm?: (location: PickedLocation) => void
   // How far an arrow key moves the map.
   stepMeters?: number
-  labels?: Partial<LocationPickerWords>
+  words?: SomeWords<LocationPickerWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -85,14 +86,18 @@ export function LocationPicker({
   onFindMyPlace,
   onConfirm,
   stepMeters = 10,
-  labels,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
 }: LocationPickerProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('locationPicker', englishLocationPickerWords, labels)
+  const words = useWords(
+    'locationPicker',
+    englishLocationPickerWords,
+    passedWords,
+  )
   const [point, goTo] = useOwnValue(value, defaultValue, onValueChange)
   const [isMoving, setIsMoving] = useState(false)
   const [myPlace, setMyPlace] = useState<MyPlace>('unknown')

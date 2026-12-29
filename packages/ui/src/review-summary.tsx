@@ -60,7 +60,7 @@ interface ReviewSummaryProps {
   shownCount?: number
   color?: string
   locale?: string
-  labels?: SomeWords<ReviewSummaryWords>
+  words?: SomeWords<ReviewSummaryWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -77,15 +77,19 @@ export function ReviewSummary({
   onValueChange,
   shownCount,
   color,
-  locale: ownLocale,
-  labels,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: ReviewSummaryProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('reviewSummary', englishReviewSummaryWords, labels)
-  const locale = useLocale(ownLocale)
+  const words = useWords(
+    'reviewSummary',
+    englishReviewSummaryWords,
+    passedWords,
+  )
+  const locale = useLocale(passedLocale)
   const [filter, changeFilter] = useOwnValue(value, defaultValue, onValueChange)
 
   const { total, average } = sumReviews(counts)

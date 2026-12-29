@@ -20,6 +20,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { CloseMark } from './marks'
 import { Fold } from './swipe-reply-fold'
 import {
@@ -266,8 +267,8 @@ interface ReplyQuoteProps {
   variant?: 'secondary' | 'primary'
   picture?: ReactNode
   onPress?: () => void
-  onClose?: () => void
-  closeLabel?: string
+  onRemove?: () => void
+  words?: SomeWords<SwipeReplyWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -276,15 +277,13 @@ export function ReplyQuote({
   variant = 'secondary',
   picture,
   onPress,
-  onClose,
-  closeLabel,
+  onRemove,
+  words: passedWords,
   style,
 }: ReplyQuoteProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('swipeReply', englishWords, {
-    stopReplying: closeLabel,
-  })
+  const words = useWords('swipeReply', englishWords, passedWords)
 
   // The last one stays drawn while it folds away.
   const [drawnMessage, setDrawnMessage] = useState(message)
@@ -328,11 +327,11 @@ export function ReplyQuote({
             {picture}
           </Pressable>
 
-          {onClose != null && (
+          {onRemove != null && (
             <Pressable
               accessibilityLabel={words.stopReplying}
               accessibilityRole="button"
-              onPress={onClose}
+              onPress={onRemove}
               style={looks.close}
             >
               <CloseMark color={design.mutedForeground} />

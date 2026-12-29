@@ -96,7 +96,7 @@
       "notes": "Default false. Nothing can be changed."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<WeeklyHoursWords>",
       "notes": "Other words for closed, addHours, openUntil and the rest."
     },

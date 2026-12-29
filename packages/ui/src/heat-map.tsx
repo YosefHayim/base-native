@@ -33,6 +33,7 @@ import {
   readHeat,
   stepThroughCells,
 } from './heat-map-scale'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
@@ -65,7 +66,7 @@ interface HeatMapProps {
   min?: number
   max?: number
   formatValue?: FormatValue
-  missingLabel?: string
+  words?: SomeWords<HeatMapWords>
   legend?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -104,13 +105,13 @@ export function HeatMap({
   min,
   max,
   formatValue = String,
-  missingLabel,
+  words: passedWords,
   legend = true,
   style,
   entrance,
 }: HeatMapProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('heatMap', englishWords, { noData: missingLabel })
+  const words = useWords('heatMap', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [heldCell, setHeldCell] = useState<HeatCell | null>(null)

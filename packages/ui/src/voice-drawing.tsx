@@ -18,6 +18,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -34,11 +35,7 @@ export interface VoiceDrawingProps {
   level?: number
   size?: VoiceOrbSize
   showLabel?: boolean
-  idleLabel?: string
-  listeningLabel?: string
-  thinkingLabel?: string
-  speakingLabel?: string
-  stopLabel?: string
+  words?: SomeWords<typeof englishWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -90,21 +87,11 @@ export function VoiceDrawingFrame({
   level = 0,
   size = 'md',
   showLabel = true,
-  idleLabel,
-  listeningLabel,
-  thinkingLabel,
-  speakingLabel,
-  stopLabel,
+  words: passedWords,
   disabled = false,
   style,
 }: VoiceDrawingFrameProps) {
-  const words = useWords('voiceDrawing', englishWords, {
-    tapToTalk: idleLabel,
-    listening: listeningLabel,
-    thinking: thinkingLabel,
-    speaking: speakingLabel,
-    stopTalking: stopLabel,
-  })
+  const words = useWords('voiceDrawing', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const area = useRef<ComponentRef<typeof View>>(null)

@@ -35,8 +35,7 @@ export const flipCardPlayground = createPlayground({
         </Item>
       }
       style={cardWidth}
-      turnBackLabel={copy.showWord}
-      turnLabel={copy.showMeaning}
+      words={{ showFront: copy.showWord, showBack: copy.showMeaning }}
       onFlippedChange={changesSetting('flipped')}
     />
   ),

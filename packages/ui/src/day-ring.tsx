@@ -37,7 +37,7 @@ import {
   writeLength,
   writeTime,
 } from './day-ring-time'
-import { englishDayRingWords } from './day-ring-words'
+import { type DayRingWords, englishDayRingWords } from './day-ring-words'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -45,6 +45,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -62,8 +63,7 @@ interface DayRingProps {
   longest?: number
   startSign?: ReactNode
   endSign?: ReactNode
-  startLabel?: string
-  endLabel?: string
+  words?: SomeWords<DayRingWords>
   formatTime?: (minute: number) => string
   formatLength?: (minutes: number) => string
   numberEffect?: NumberEffect
@@ -136,8 +136,7 @@ export function DayRing({
   longest = DAY_MINUTES - 30,
   startSign,
   endSign,
-  startLabel,
-  endLabel,
+  words: passedWords,
   formatTime = writeTime,
   formatLength,
   numberEffect,
@@ -157,10 +156,7 @@ export function DayRing({
   const ringRef = useRef<ComponentRef<typeof View>>(null)
   const appRange = value ?? ownValue
   const range = fitRange(appRange, limits)
-  const words = useWords('dayRing', englishDayRingWords, {
-    from: startLabel,
-    to: endLabel,
-  })
+  const words = useWords('dayRing', englishDayRingWords, passedWords)
   const length = readLength(range)
   let lengthWords = writeLength(length, words)
 

@@ -6,7 +6,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Bubble } from './bubble-choice-bubble'
 import { describeBubble, drawBubbles, mixBubbles } from './bubble-choice-places'
@@ -23,6 +22,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useGlide } from './use-glide'
 import { useOwnValue } from './use-own-value'
@@ -45,7 +45,7 @@ interface BubbleChoiceProps {
   // Without it the label is only heard, with a screen reader.
   showLabel?: boolean
   disabled?: boolean
-  labels?: Partial<BubbleChoiceWords>
+  words?: SomeWords<BubbleChoiceWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -59,12 +59,12 @@ export function BubbleChoice({
   limit,
   showLabel = true,
   disabled = false,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: BubbleChoiceProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('bubbleChoice', englishBubbleChoiceWords, labels)
+  const words = useWords('bubbleChoice', englishBubbleChoiceWords, passedWords)
   const vibrate = useVibration()
   const [pickedValues, changePickedValues] = useOwnValue(
     value,

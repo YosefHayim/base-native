@@ -27,11 +27,13 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { keepBetween } from './keep-between'
+import type { SharedWords, SomeWords } from './language'
 import { useModalRoom } from './modal-room'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type PictureStep = 'earlier' | 'later'
 // Over everything, in a frame on the page, or filling the box around it, such as
@@ -45,8 +47,14 @@ export interface ViewerPicture {
   drawing?: ReactNode
 }
 
-export interface ImageViewerLabels {
-  close: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    imageViewer: ImageViewerWords
+  }
+}
+
+export interface ImageViewerWords extends Pick<SharedWords, 'close'> {
   earlier: string
   later: string
   zoomIn: string
@@ -55,9 +63,21 @@ export interface ImageViewerLabels {
   zoomMark: string
 }
 
+const englishWords = {
+  // Stands between two numbers, such as "1 of 3".
+  joinWord: 'of',
+  // Stands behind a number, such as "2×".
+  zoomMark: '×',
+  // Only heard, with a screen reader.
+  earlier: 'Previous',
+  later: 'Next',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+}
+
 interface ImageViewerProps {
   pictures: readonly ViewerPicture[]
-  labels: ImageViewerLabels
+  words?: SomeWords<ImageViewerWords>
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
@@ -359,7 +379,7 @@ function PictureShell({
 
 export function ImageViewer({
   pictures,
-  labels,
+  words: passedWords,
   open: isOpen,
   defaultOpen = false,
   onOpenChange,
@@ -371,6 +391,7 @@ export function ImageViewer({
   entrance,
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('imageViewer', englishWords, passedWords)
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
@@ -651,9 +672,9 @@ export function ImageViewer({
   const placeCaption = readPlaceCaption(
     shownPlace,
     pictureCount,
-    labels.joinWord,
+    words.joinWord,
   )
-  const zoomCaption = readZoomCaption(zoom, labels.zoomMark)
+  const zoomCaption = readZoomCaption(zoom, words.zoomMark)
   const wellLabel = readWellLabel(picture, placeCaption)
   const isEarlierQuiet = shownPlace <= 0
   const lastPlace = pictureCount - 1
@@ -692,7 +713,7 @@ export function ImageViewer({
           <View style={looks.topBar}>
             <ViewerControl
               isQuiet={false}
-              label={labels.close}
+              label={words.close}
               mark="close"
               onPress={handleClosePress}
             />
@@ -710,26 +731,26 @@ export function ImageViewer({
           <View style={looks.bottomBar}>
             <ViewerControl
               isQuiet={isEarlierQuiet}
-              label={labels.earlier}
+              label={words.earlier}
               mark="chevron-left"
               onPress={handleEarlierPress}
             />
             <ViewerControl
               isQuiet={isZoomOutQuiet}
-              label={labels.zoomOut}
+              label={words.zoomOut}
               mark="minus"
               onPress={handleZoomOutPress}
             />
             <Text style={looks.zoomCaption}>{zoomCaption}</Text>
             <ViewerControl
               isQuiet={isZoomInQuiet}
-              label={labels.zoomIn}
+              label={words.zoomIn}
               mark="plus"
               onPress={handleZoomInPress}
             />
             <ViewerControl
               isQuiet={isLaterQuiet}
-              label={labels.later}
+              label={words.later}
               mark="chevron-right"
               onPress={handleLaterPress}
             />

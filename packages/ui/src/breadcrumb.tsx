@@ -13,10 +13,14 @@ import {
   EarlierPages,
 } from './breadcrumb-earlier'
 import { countFoldedCrumbs, guessFoldedCrumbs } from './breadcrumb-fold'
-import { englishBreadcrumbWords } from './breadcrumb-words'
+import {
+  type BreadcrumbWords,
+  englishBreadcrumbWords,
+} from './breadcrumb-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
@@ -26,6 +30,7 @@ interface BreadcrumbProps {
   // From the first page to this one, so the last is where people are.
   crumbs: readonly Crumb[]
   onCrumbPress?: (id: string) => void
+  words?: SomeWords<BreadcrumbWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -35,11 +40,12 @@ function ignorePress() {}
 export function Breadcrumb({
   crumbs,
   onCrumbPress = ignorePress,
+  words: passedWords,
   style,
   entrance,
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('breadcrumb', englishBreadcrumbWords)
+  const words = useWords('breadcrumb', englishBreadcrumbWords, passedWords)
   const [roomWidth, setRoomWidth] = useState(0)
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({})
   const foldedCount = countFolded()

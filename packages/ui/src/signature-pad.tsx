@@ -12,7 +12,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
@@ -57,10 +57,7 @@ interface SignaturePadProps {
   disabled?: boolean
   invalid?: boolean
   placeholder?: string
-  undoLabel?: string
-  clearLabel?: string
-  signedLabel?: string
-  unsignedLabel?: string
+  words?: SomeWords<SignaturePadWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -84,20 +81,14 @@ export function SignaturePad({
   disabled = false,
   invalid = false,
   placeholder,
-  undoLabel,
-  clearLabel,
-  signedLabel,
-  unsignedLabel,
+  words: passedWords,
   style,
   entrance,
 }: SignaturePadProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('signaturePad', englishWords, {
-    signHere: placeholder,
-    undo: undoLabel,
-    clear: clearLabel,
-    signed: signedLabel,
-    notSigned: unsignedLabel,
+    ...passedWords,
+    signHere: placeholder ?? passedWords?.signHere,
   })
   const [strokes, changeStrokes] = useOwnValue(
     value,

@@ -71,9 +71,11 @@ export function ButtonShowcase() {
       <View style={looks.buttons}>
         <Button
           entrance="none"
-          doneLabel={buttonCopy.showcaseDeleted}
+          words={{
+            finished: buttonCopy.showcaseDeleted,
+            loading: buttonCopy.showcaseDeleting,
+          }}
           label={copy.albumDelete}
-          loadingLabel={buttonCopy.showcaseDeleting}
           size="lg"
           status={status}
           variant="destructive"

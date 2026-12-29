@@ -27,10 +27,14 @@ import {
   raiseLevel,
   readLevel,
 } from './body-map-levels'
-import { englishBodyMapWords as englishWords } from './body-map-words'
+import {
+  type BodyMapWords,
+  englishBodyMapWords as englishWords,
+} from './body-map-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -54,12 +58,8 @@ interface BodyMapProps {
   size?: BodyMapSize
   disabled?: boolean
   label?: string
-  areaLabels?: Partial<Record<BodyAreaId, string>>
   levelLabels?: readonly string[]
-  showBackLabel?: string
-  showFrontLabel?: string
-  leftLabel?: string
-  rightLabel?: string
+  words?: SomeWords<BodyMapWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -91,26 +91,19 @@ export function BodyMap({
   size = 'md',
   disabled: isDisabled = false,
   label,
-  areaLabels = NO_LABELS,
-  levelLabels: ownLevelLabels,
-  showBackLabel: ownShowBackLabel,
-  showFrontLabel: ownShowFrontLabel,
-  leftLabel: ownLeftLabel,
-  rightLabel: ownRightLabel,
+  levelLabels: passedLevelLabels,
+  words: passedWords,
   style,
 }: BodyMapProps) {
   const words = useWords('bodyMap', englishWords, {
-    mapName: label,
-    showBack: ownShowBackLabel,
-    showFront: ownShowFrontLabel,
-    leftLetter: ownLeftLabel,
-    rightLetter: ownRightLabel,
+    ...passedWords,
+    mapName: label ?? passedWords?.mapName,
   })
   const showBackLabel = words.showBack
   const showFrontLabel = words.showFront
   const leftLabel = words.leftLetter
   const rightLabel = words.rightLetter
-  const levelLabels = ownLevelLabels ?? listLevelNames(levels, words)
+  const levelLabels = passedLevelLabels ?? listLevelNames(levels, words)
   const looks = useLooks(describeLooks)
   const [shownValue, changeValue] = useOwnValue(
     value,
@@ -181,7 +174,7 @@ export function BodyMap({
   }
 
   function describeAreaState(areaId: BodyAreaId) {
-    const areaLabel = areaLabels[areaId] ?? words.areaName(areaId)
+    const areaLabel = words.areaName(areaId)
     const level = readLevel({ value: shownValue, areaId, levels })
     const levelLabel = levelLabels[level] ?? String(level)
 
@@ -342,7 +335,6 @@ function TurnRow({
 }
 
 const NOTHING_MARKED: BodyMapValue = {}
-const NO_LABELS = {}
 const PHONE_DIRECTION = pickPhoneDirection()
 
 const FIGURE_HEIGHTS = { sm: 320, md: 440, lg: 580 }

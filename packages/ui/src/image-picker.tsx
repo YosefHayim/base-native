@@ -31,6 +31,7 @@ import { PhotoScale } from './image-picker-scale'
 import { PhotoSlideArea } from './image-picker-slide'
 import { PhotoStrip, SpreadingBand } from './image-picker-strip'
 import { PhotoTools } from './image-picker-tools'
+import type { SomeWords } from './language'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -43,11 +44,11 @@ export { AdjustedPhoto } from './image-picker-photo'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    imagePicker: ImagePickerLabels
+    imagePicker: ImagePickerWords
   }
 }
 
-export interface ImagePickerLabels {
+export interface ImagePickerWords {
   choose: string
   chooseAnother: string
   light: string
@@ -78,7 +79,7 @@ interface ImagePickerProps {
   // Width divided by height.
   ratio?: number
   disabled?: boolean
-  labels?: Partial<ImagePickerLabels>
+  words?: SomeWords<ImagePickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -116,13 +117,13 @@ export function ImagePicker({
   defaultTool,
   ratio = 4 / 3,
   disabled = false,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: ImagePickerProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('imagePicker', englishWords, labels)
+  const words = useWords('imagePicker', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 

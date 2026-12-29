@@ -102,7 +102,7 @@
       "notes": "The longest span, with mode range. No limit by default."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<MonthPickerWords>",
       "notes": "Other words, such as chooseLastMonth. The app's words by default."
     },

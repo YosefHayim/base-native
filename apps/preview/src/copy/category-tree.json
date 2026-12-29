@@ -174,7 +174,7 @@
       "notes": "Called when a category opens or closes."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<CategoryTreeWords>",
       "notes": "Other words for empty and pickedOf."
     },

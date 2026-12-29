@@ -44,7 +44,7 @@ export function WheelPickerShowcase() {
         value={brewTime}
         columns={TIMER_COLUMNS}
         entrance="fade"
-        labels={{
+        words={{
           title: copy.showcasePickerTitle,
           cancel: copy.cancel,
           confirm: copy.confirm,

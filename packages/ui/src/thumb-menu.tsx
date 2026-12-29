@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import { Text } from './text'
 import {
@@ -93,7 +94,7 @@ interface ThumbMenuProps {
   actions: ThumbMenuAction[]
   onAction: (id: string) => void
   label: string
-  menuLabel?: string
+  words?: SomeWords<ThumbMenuWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -110,8 +111,8 @@ interface RightClick {
 
 export function ThumbMenu(props: ThumbMenuProps) {
   const { children, actions, onAction, label, style } = props
-  const { menuLabel, disabled = false } = props
-  const words = useWords('thumbMenu', englishWords, { actions: menuLabel })
+  const { words: passedWords, disabled = false } = props
+  const words = useWords('thumbMenu', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const screen = useModalSize()

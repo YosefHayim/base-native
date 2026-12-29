@@ -319,7 +319,7 @@ function CalendarInOtherWords() {
     <Calendar
       defaultView="years"
       entrance="none"
-      labels={{ backToDays: 'Zurück zu den Tagen', nextYears: 'Weiter' }}
+      words={{ backToDays: 'Zurück zu den Tagen', nextYears: 'Weiter' }}
       month={month}
       onMonthChange={setMonth}
     />

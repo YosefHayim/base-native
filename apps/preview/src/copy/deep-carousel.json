@@ -78,7 +78,7 @@
       "notes": "Default 320. All cards are equally high."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<DeepCarouselWords>",
       "notes": "Other words for the place and the two buttons."
     },

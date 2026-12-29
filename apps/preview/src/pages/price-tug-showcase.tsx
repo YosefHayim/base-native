@@ -41,12 +41,11 @@ export function PriceTugShowcase() {
         disabled={isSent}
         label={copy.offerLabel}
         likelyFrom={375}
-        likelyLabel={words.likely}
+        words={{ likely: words.likely, yourOffer: words.you }}
         likelyTo={395}
         onValueChange={setPrice}
         theirPrice={420}
         value={price}
-        yourLabel={words.you}
         yourPrice={340}
       />
 

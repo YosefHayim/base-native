@@ -92,8 +92,8 @@
       "notes": "Optional. Hint and accessible name of the field."
     },
     {
-      "name": "TextEditor labels",
-      "kind": "Partial<EditorLabels>",
+      "name": "TextEditor words",
+      "kind": "Partial<EditorWords>",
       "notes": "Default English. The name of each button and the words of the link form."
     },
     {

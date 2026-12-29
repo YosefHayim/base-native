@@ -8,10 +8,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { StickerOutline } from './sticker-peel-figure'
 import {
   type Frame,
@@ -33,7 +33,11 @@ import {
   type StickerArrival,
   type StickerDrop,
 } from './sticker-peel-sticker'
-import { englishStickerPeelWords, listPlaceWords } from './sticker-peel-words'
+import {
+  englishStickerPeelWords,
+  listPlaceWords,
+  type StickerPeelWords,
+} from './sticker-peel-words'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
@@ -60,13 +64,7 @@ interface StickerPeelProps {
   freePlaces?: readonly StickerPlace[]
   size?: StickerPeelSize
   disabled?: boolean
-  sheetLabel?: string
-  hint?: string
-  placeLabels?: Partial<Record<StickerPlace, string>>
-  placedLabel?: (label: string, place: string) => string
-  returnedLabel?: (label: string) => string
-  putLabel?: (place: string) => string
-  takeOffLabel?: string
+  words?: SomeWords<StickerPeelWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -92,35 +90,13 @@ export function StickerPeel({
   freePlaces,
   size = 'md',
   disabled = false,
-  sheetLabel,
-  hint,
-  placeLabels,
-  placedLabel,
-  returnedLabel,
-  putLabel,
-  takeOffLabel,
+  words: passedWords,
   style,
 }: StickerPeelProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const side = STICKER_SIDES[size]
-  const words = useWords('stickerPeel', englishStickerPeelWords, {
-    stickerSheet: sheetLabel,
-    howToPlace: hint,
-    placeTopLeft: placeLabels?.topLeft,
-    placeTop: placeLabels?.top,
-    placeTopRight: placeLabels?.topRight,
-    placeLeft: placeLabels?.left,
-    placeMiddle: placeLabels?.middle,
-    placeRight: placeLabels?.right,
-    placeBottomLeft: placeLabels?.bottomLeft,
-    placeBottom: placeLabels?.bottom,
-    placeBottomRight: placeLabels?.bottomRight,
-    stickerOnPage: placedLabel,
-    stickerBackOnSheet: returnedLabel,
-    putOnPage: putLabel,
-    putBackOnSheet: takeOffLabel,
-  })
+  const words = useWords('stickerPeel', englishStickerPeelWords, passedWords)
   const placeWords = listPlaceWords(words)
 
   const [shownPlaced, changePlaced] = useOwnValue(

@@ -50,7 +50,7 @@ interface NewPasswordScreenProps {
 export function NewPasswordScreen({
   onSave,
   rules,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets = NO_INSETS,
   style,
@@ -61,7 +61,7 @@ export function NewPasswordScreen({
   const words = useWords(
     'newPasswordScreen',
     englishNewPasswordScreenWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
   const passwordField = useRef<TextInputInstance>(null)
@@ -151,7 +151,7 @@ export function NewPasswordScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <View>
           <View accessibilityLiveRegion="polite">
@@ -181,7 +181,7 @@ export function NewPasswordScreen({
         problem={passwordProblem}
         ref={passwordField}
         rules={passwordRules}
-        words={ownWords}
+        words={passedWords}
         onChangePassword={typePassword}
         onSubmit={savePassword}
       />

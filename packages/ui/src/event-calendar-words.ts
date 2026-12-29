@@ -9,11 +9,11 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    eventCalendar: EventCalendarLabels
+    eventCalendar: EventCalendarWords
   }
 }
 
-export interface EventCalendarLabels
+export interface EventCalendarWords
   extends Pick<SharedWords, 'today' | 'undo'> {
   month: string
   week: string

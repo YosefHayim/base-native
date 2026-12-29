@@ -43,12 +43,13 @@ import {
   readStretch,
 } from './floating-bubble-rules'
 import { FloatingBubbleTarget } from './floating-bubble-target'
+import type { SomeWords } from './language'
 import { pickPhoneDirection } from './moving-number'
 import { UnreadCount } from './unread-count'
 import {
-  type DescribeUnread,
   englishUnreadCountWords,
   readUnreadLabel,
+  type UnreadCountWords,
 } from './unread-count-words'
 import { useKeyboardTop } from './use-keyboard-top'
 import { useMovingPose } from './use-moving-pose'
@@ -101,11 +102,7 @@ interface FloatingBubbleProps {
   insets?: BubbleInsets
   size?: BubbleSize
   variant?: BubbleVariant
-  otherSideLabel?: string
-  higherLabel?: string
-  lowerLabel?: string
-  removeLabel?: string
-  describeUnread?: DescribeUnread
+  words?: SomeWords<FloatingBubbleWords & UnreadCountWords>
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
@@ -168,24 +165,17 @@ function PlacedBubble({
   insets = NO_INSETS,
   size = 'md',
   variant = 'primary',
-  otherSideLabel,
-  higherLabel,
-  lowerLabel,
-  removeLabel,
-  describeUnread,
+  words: passedWords,
   entrance,
   layer,
 }: PlacedBubbleProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('floatingBubble', englishWords, {
-    otherSide: otherSideLabel,
-    higher: higherLabel,
-    lower: lowerLabel,
-    removeBubble: removeLabel,
-  })
-  const unreadWords = useWords('unreadCount', englishUnreadCountWords, {
-    unread: describeUnread,
-  })
+  const words = useWords('floatingBubble', englishWords, passedWords)
+  const unreadWords = useWords(
+    'unreadCount',
+    englishUnreadCountWords,
+    passedWords,
+  )
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'

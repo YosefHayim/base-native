@@ -17,6 +17,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
   findFanPlace,
@@ -64,8 +65,7 @@ interface PhotoPileProps {
   description?: string
   defaultSpread?: boolean
   size?: PhotoPileSize
-  openLabel?: string
-  closeLabel?: string
+  words?: SomeWords<PhotoPileWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -78,15 +78,11 @@ export function PhotoPile({
   description,
   defaultSpread = false,
   size = 'md',
-  openLabel,
-  closeLabel,
+  words: passedWords,
   style,
 }: PhotoPileProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('photoPile', englishWords, {
-    opensPhoto: openLabel,
-    putsPhotoBack: closeLabel,
-  })
+  const words = useWords('photoPile', englishWords, passedWords)
   const timeScale = useTimeScale()
   const [chosenId, choose] = useOwnValue(value, defaultValue, onValueChange)
   const [stageWidth, setStageWidth] = useState(FIRST_WIDTH)

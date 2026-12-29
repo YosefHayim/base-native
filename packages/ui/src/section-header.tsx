@@ -19,7 +19,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FirstFrameRules } from './first-frame-rules'
 import { Icon, type IconName } from './icon'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { MovingNumber } from './moving-number'
 import { isCancelKey } from './search-bar'
 import {
@@ -72,7 +72,7 @@ interface SectionHeaderProps {
   action?: SectionHeaderAction
   searchText?: string
   onSearchTextChange?: (searchText: string) => void
-  searchHint?: string
+  words?: SomeWords<SectionHeaderWords>
   foundCount?: number
   searchOpen?: boolean
   defaultSearchOpen?: boolean
@@ -110,7 +110,7 @@ export function SectionHeader({
   action,
   searchText,
   onSearchTextChange,
-  searchHint,
+  words: passedWords,
   foundCount,
   searchOpen,
   defaultSearchOpen = false,
@@ -119,7 +119,7 @@ export function SectionHeader({
   style,
   entrance,
 }: SectionHeaderProps) {
-  const words = useWords('sectionHeader', englishWords, { search: searchHint })
+  const words = useWords('sectionHeader', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()

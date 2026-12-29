@@ -12,7 +12,7 @@ export function TimeZoneRibbonPreview() {
             cities={copy.nextDayCities}
             defaultValue={FIVE_IN_THE_AFTERNOON}
             label={copy.nextDayName}
-            nextDayLabel={copy.friday}
+            words={{ nextDay: copy.friday }}
           />
         </SampleCase>
 
@@ -25,7 +25,7 @@ export function TimeZoneRibbonPreview() {
             cities={copy.previousDayCities}
             defaultValue={TEN_IN_THE_MORNING}
             label={copy.previousDayName}
-            previousDayLabel={copy.wednesday}
+            words={{ dayBefore: copy.wednesday }}
           />
         </SampleCase>
       </SampleGroup>

@@ -28,7 +28,7 @@ export function RunSplitsPreview() {
       <SampleGroup note={copy.unitNote} title={copy.unitTitle}>
         <SampleCase api={copy.milesApi} name={copy.milesName} span="half">
           <RunSplits
-            labels={MILE_LABELS}
+            words={MILE_LABELS}
             metersPerSplit={METERS_PER_MILE}
             points={LAKE_RUN}
           />

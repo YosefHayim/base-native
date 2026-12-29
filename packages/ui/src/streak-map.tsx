@@ -14,6 +14,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import {
   listMapWeeks,
@@ -78,13 +79,11 @@ interface StreakMapProps {
   onValueChange?: (day: Date) => void
   levels?: readonly number[]
   formatDay?: (day: Date, amount: number | undefined) => string
-  formatSummary?: (activeDays: number) => string
+  words?: SomeWords<StreakMapWords>
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
   locale?: string
   size?: StreakMapSize
   label?: string
-  lessLabel?: string
-  moreLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -124,24 +123,20 @@ export function StreakMap({
   onValueChange,
   levels,
   formatDay,
-  formatSummary,
-  weekStartsOn: ownWeekStart,
-  locale: ownLocale,
+  words: passedWords,
+  weekStartsOn: passedWeekStart,
+  locale: passedLocale,
   size = 'md',
   label,
-  lessLabel,
-  moreLabel,
   style,
 }: StreakMapProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('streakMap', englishWords, {
-    activeDays: formatSummary,
-    activity: label,
-    lessActivity: lessLabel,
-    moreActivity: moreLabel,
+    ...passedWords,
+    activity: label ?? passedWords?.activity,
   })
-  const locale = useLocale(ownLocale)
-  const weekStartsOn = useWeekStart(ownWeekStart)
+  const locale = useLocale(passedLocale)
+  const weekStartsOn = useWeekStart(passedWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
   const [chosenDay, setChosenDay] = useOwnValue(value, defaultValue)
   const [width, setWidth] = useState(0)

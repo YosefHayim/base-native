@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
@@ -34,8 +35,7 @@ interface FlipCardProps {
   onFlippedChange?: (isFlipped: boolean) => void
   direction?: FlipDirection
   pressable?: boolean
-  turnLabel?: string
-  turnBackLabel?: string
+  words?: SomeWords<FlipCardWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -81,16 +81,12 @@ export function FlipCard({
   onFlippedChange,
   direction = 'horizontal',
   pressable: isPressable = true,
-  turnLabel,
-  turnBackLabel,
+  words: passedWords,
   style,
 }: FlipCardProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const words = useWords('flipCard', englishWords, {
-    showBack: turnLabel,
-    showFront: turnBackLabel,
-  })
+  const words = useWords('flipCard', englishWords, passedWords)
   const [isFlipped, changeFlipped] = useOwnValue(
     flipped,
     defaultFlipped,

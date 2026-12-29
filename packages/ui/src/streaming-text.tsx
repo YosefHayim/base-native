@@ -29,7 +29,7 @@ interface StreamingTextProps {
   status?: StreamingTextStatus
   instant?: boolean
   wordsPerSecond?: number
-  onEnd?: (shownText: string) => void
+  onFinish?: (shownText: string) => void
   renderText?: (shownText: string, isArriving: boolean) => ReactNode
   size?: StreamingTextSize
   style?: StyleProp<ViewStyle>
@@ -47,7 +47,7 @@ export function StreamingText({
   status = 'done',
   instant: isInstant = false,
   wordsPerSecond = 14,
-  onEnd,
+  onFinish,
   renderText,
   size = 'md',
   style,
@@ -137,7 +137,7 @@ export function StreamingText({
   )
 
   const tellTheEnd = useEffectEvent(function tellTheEnd() {
-    onEnd?.(shownText)
+    onFinish?.(shownText)
   })
 
   const [hasArrived, setHasArrived] = useState(isArriving)

@@ -114,7 +114,7 @@ export function ArticleScreen({
   next,
   defaultLetterSize = 'normal',
   firstPart,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onLetterSizeChange,
@@ -122,14 +122,15 @@ export function ArticleScreen({
   onFinish,
   onBack,
 }: ArticleScreenProps) {
-  const { letterSizes: ownLetterSizes, ...ownFlatWords } = ownWords ?? {}
-  const words = useWords('articleScreen', englishWords, ownFlatWords)
+  const { letterSizes: passedLetterSizes, ...passedFlatWords } =
+    passedWords ?? {}
+  const words = useWords('articleScreen', englishWords, passedFlatWords)
   const letterSizes: Record<ArticleLetterSize, string> = {
     small: words.letterSizeSmall,
     normal: words.letterSizeNormal,
     large: words.letterSizeLarge,
     huge: words.letterSizeHuge,
-    ...ownLetterSizes,
+    ...passedLetterSizes,
   }
   const looks = useLooks(describeLooks)
   const [letterSize, setLetterSize] = useState(defaultLetterSize)
@@ -203,7 +204,7 @@ export function ArticleScreen({
         areSizesOpen && (
           <LetterSizes
             chosen={letterSize}
-            labels={letterSizes}
+            words={letterSizes}
             onChoose={changeLetterSize}
           />
         )
@@ -346,12 +347,12 @@ function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
 
 interface LetterSizesProps {
   chosen: ArticleLetterSize
-  labels: Record<ArticleLetterSize, string>
+  words: Record<ArticleLetterSize, string>
   onChoose: (letterSize: ArticleLetterSize) => void
 }
 
 // Each letter stands there in the size it gives, so nobody has to try them all.
-function LetterSizes({ chosen, labels, onChoose }: LetterSizesProps) {
+function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
   const looks = useLooks(describeLooks)
 
   const sizeLooks = {
@@ -369,7 +370,7 @@ function LetterSizes({ chosen, labels, onChoose }: LetterSizesProps) {
 
           return (
             <Pressable
-              accessibilityLabel={labels[letterSize]}
+              accessibilityLabel={words[letterSize]}
               accessibilityRole="radio"
               accessibilityState={{ checked: isChosen }}
               aria-checked={isChosen}

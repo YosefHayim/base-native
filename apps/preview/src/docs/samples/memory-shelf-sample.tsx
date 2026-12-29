@@ -18,7 +18,7 @@ const sampleMemories = firstTwoMemories.map(
 export function MemoryShelfSample() {
   return (
     <View inert pointerEvents="none" style={looks.sample}>
-      <MemoryShelf defaultValue={sampleMemories} pauseAllLabel="" />
+      <MemoryShelf defaultValue={sampleMemories} words={{ pauseAll: '' }} />
     </View>
   )
 }

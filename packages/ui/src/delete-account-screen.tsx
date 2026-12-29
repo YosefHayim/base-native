@@ -105,14 +105,14 @@ export function DeleteAccountScreen({
   onExport,
   onDone,
   onBack,
-  locale: ownLocale,
+  locale: passedLocale,
   picture,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: DeleteAccountScreenProps) {
-  const words = useWords('deleteAccountScreen', englishWords, ownWords)
-  const locale = useLocale(ownLocale)
+  const words = useWords('deleteAccountScreen', englishWords, passedWords)
+  const locale = useLocale(passedLocale)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const [reasonId, setReasonId] = useState<string | null>(null)
@@ -174,7 +174,7 @@ export function DeleteAccountScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           <View accessibilityLiveRegion="polite">

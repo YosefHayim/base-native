@@ -14,6 +14,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
@@ -73,11 +74,7 @@ interface TimeZoneRibbonProps {
   step?: number
   hourCycle?: HourCycle
   label?: string
-  sharedLabel?: string
-  previousDayLabel?: string
-  nextDayLabel?: string
-  morningLabel?: string
-  afternoonLabel?: string
+  words?: SomeWords<TimeZoneRibbonWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -122,22 +119,14 @@ export function TimeZoneRibbon({
   step = 30,
   hourCycle = 'h23',
   label,
-  sharedLabel,
-  previousDayLabel,
-  nextDayLabel,
-  morningLabel,
-  afternoonLabel,
+  words: passedWords,
   disabled = false,
   style,
 }: TimeZoneRibbonProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('timeZoneRibbon', englishWords, {
-    time: label,
-    everyoneAtWork: sharedLabel,
-    dayBefore: previousDayLabel,
-    nextDay: nextDayLabel,
-    morning: morningLabel,
-    afternoon: afternoonLabel,
+    ...passedWords,
+    time: label ?? passedWords?.time,
   })
   const direction = useReadingDirection()
   const isMotionReduced = useReducedMotion()

@@ -34,7 +34,7 @@ import { SearchLine } from './search-line'
 import { Text } from './text'
 import { useRowHeight } from './use-row-height'
 
-export interface MultiSelectLabels extends Pick<SharedWords, 'search'> {
+export interface MultiSelectWords extends Pick<SharedWords, 'search'> {
   selectAll: string
   clearAll: string
   nothingFound: string
@@ -50,7 +50,7 @@ interface OptionListProps {
   limit: number | null
   showSearch: boolean
   showSelectAll: boolean
-  labels: MultiSelectLabels
+  words: MultiSelectWords
 }
 
 interface OptionRowProps {
@@ -70,7 +70,7 @@ export function OptionList({
   limit,
   showSearch,
   showSelectAll,
-  labels,
+  words,
 }: OptionListProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
@@ -200,22 +200,22 @@ export function OptionList({
     )
   }
 
-  let everyLabel = labels.selectAll
+  let everyLabel = words.selectAll
 
   if (hasEveryOption(chosenValues, foundOptions)) {
-    everyLabel = labels.clearAll
+    everyLabel = words.clearAll
   }
 
-  const countWords = labels.chosenCount(chosenValues.length, limit)
+  const countWords = words.chosenCount(chosenValues.length, limit)
 
   return (
     <View onKeyDown={handleKeyDown} style={looks.panel}>
       {showSearch && (
         <SearchLine
           ref={searchField}
-          accessibilityLabel={`${labels.search}: ${label}`}
+          accessibilityLabel={`${words.search}: ${label}`}
           autoFocus={Platform.OS == 'web'}
-          placeholder={labels.search}
+          placeholder={words.search}
           returnKeyType="done"
           submitBehavior="submit"
           value={search}
@@ -260,7 +260,7 @@ export function OptionList({
         })}
 
         {foundOptions.length == 0 && (
-          <Text style={looks.nothingFound}>{labels.nothingFound}</Text>
+          <Text style={looks.nothingFound}>{words.nothingFound}</Text>
         )}
       </ScrollView>
 

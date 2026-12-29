@@ -9,6 +9,8 @@ import {
 import Svg, { Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
 
+import { copiedComponents } from '@/support/copied-components'
+
 // Big enough for a finger. The margin gives back the room it takes, so the box
 // around it stays as small as its text.
 const COPY_BUTTON_SIDE = 44
@@ -266,6 +268,7 @@ export function CopyCodeButton({
 
       setMarkPhase('shown')
       setCopyCount(bumpCopyCount)
+      copiedComponents.note(window.location.pathname)
       onCopied?.()
     } catch (error) {
       console.error({ error })

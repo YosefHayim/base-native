@@ -89,12 +89,12 @@ export function InboxScreen({
   onBack,
   footer,
   flyingPictures: hasFlyingPictures = false,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: InboxScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('inboxScreen', englishInboxScreenWords, ownWords)
+  const words = useWords('inboxScreen', englishInboxScreenWords, passedWords)
 
   const [search, setSearch] = useState(defaultSearch)
   const [isUnreadOnly, setIsUnreadOnly] = useState(false)
@@ -262,8 +262,7 @@ export function InboxScreen({
 
       {hasConversations && status != 'loading' && (
         <SearchBar
-          cancelLabel={words.cancel}
-          clearLabel={words.clearSearch}
+          words={{ cancel: words.cancel, clearSearch: words.clearSearch }}
           entrance="none"
           label={words.search}
           placeholder={words.search}

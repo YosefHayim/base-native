@@ -57,11 +57,10 @@ export function SocialButtonShowcase() {
     return (
       <SocialButton
         disabled={status != 'idle' && isChosen == false}
-        doneLabel={copy.showcaseWelcome}
+        words={{ finished: copy.showcaseWelcome, loading: loadingLabel }}
         entrance="none"
         key={platform}
         label={label}
-        loadingLabel={loadingLabel}
         platform={platform}
         status={pickOwnStatus(isChosen, status)}
         variant="color"

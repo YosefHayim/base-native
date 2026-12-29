@@ -19,7 +19,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import {
   MovingNumber,
   type NumberEffect,
@@ -69,10 +69,7 @@ interface UndoButtonProps {
   seconds?: number
   // The time stands still, and after it starts again in full.
   paused?: boolean
-  undoLabel?: string
-  doneLabel?: string
-  startedLabel?: string
-  undoneLabel?: string
+  words?: SomeWords<UndoButtonWords>
   variant?: UndoButtonVariant
   size?: UndoButtonSize
   numberEffect?: NumberEffect
@@ -103,25 +100,18 @@ export function UndoButton({
   onCountingChange,
   seconds = 5,
   paused = false,
-  undoLabel,
-  doneLabel,
-  startedLabel,
-  undoneLabel,
+  words: passedWords,
   variant = 'primary',
   size = 'md',
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
   disabled = false,
   style,
 }: UndoButtonProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect)
+  const numberEffect = useNumberEffect(passedNumberEffect)
   const design = useDesign()
-  const words = useWords('undoButton', englishWords, {
-    undo: undoLabel,
-    jobDone: doneLabel,
-    undone: undoneLabel,
-  })
-  const startedWords = startedLabel ?? words.secondsToUndo(seconds)
+  const words = useWords('undoButton', englishWords, passedWords)
+  const startedWords = words.secondsToUndo(seconds)
   const [isCounting, changeCounting] = useOwnValue(
     counting,
     false,

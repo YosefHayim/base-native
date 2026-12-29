@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { SightColumn } from './permission-preview-lines'
 import {
   CameraPicture,
@@ -19,7 +20,10 @@ import {
   type PreviewContact,
   type PreviewMessage,
 } from './permission-preview-picture'
-import { englishPermissionPreviewWords } from './permission-preview-words'
+import {
+  englishPermissionPreviewWords,
+  type PermissionPreviewWords,
+} from './permission-preview-words'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
@@ -42,19 +46,7 @@ interface PermissionPreviewProps {
   messages?: PreviewMessage[]
   onContinue?: () => void
   onDecline?: () => void
-  seesLabel?: string
-  neverSeesLabel?: string
-  precisionLabel?: string
-  approximateLabel?: string
-  exactLabel?: string
-  approximateCaption?: string
-  exactCaption?: string
-  frameLabel?: string
-  outsideLabel?: string
-  hiddenLabel?: string
-  countLabel?: string
-  continueLabel?: string
-  declineLabel?: string
+  words?: SomeWords<PermissionPreviewWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -76,35 +68,14 @@ export function PermissionPreview({
   messages = [],
   onContinue,
   onDecline,
-  seesLabel,
-  neverSeesLabel,
-  precisionLabel,
-  approximateLabel,
-  exactLabel,
-  approximateCaption,
-  exactCaption,
-  frameLabel,
-  outsideLabel,
-  hiddenLabel,
-  countLabel,
-  continueLabel,
-  declineLabel,
+  words: passedWords,
   style,
 }: PermissionPreviewProps) {
-  const words = useWords('permissionPreview', englishPermissionPreviewWords, {
-    sees: seesLabel,
-    neverSees: neverSeesLabel,
-    precision: precisionLabel,
-    approximate: approximateLabel,
-    exact: exactLabel,
-    approximateCaption,
-    exactCaption,
-    inFrame: frameLabel,
-    outsideFrame: outsideLabel,
-    notificationsInADay: countLabel,
-    continue: continueLabel,
-    notNow: declineLabel,
-  })
+  const words = useWords(
+    'permissionPreview',
+    englishPermissionPreviewWords,
+    passedWords,
+  )
   const looks = useLooks(describeLooks)
   const [shownPrecision, changePrecision] = useOwnValue(
     precision,
@@ -121,15 +92,6 @@ export function PermissionPreview({
 
   if (shownPrecision == 'exact') {
     caption = words.exactCaption
-  }
-
-  // A label of the app's own stands after the number, as it always has.
-  function writeHiddenContacts(count: number) {
-    if (hiddenLabel != null) {
-      return `${count} ${hiddenLabel}`
-    }
-
-    return words.othersHidden(count)
   }
 
   const spokenParts: string[] = []
@@ -214,7 +176,7 @@ export function PermissionPreview({
         return (
           <ContactsPicture
             contacts={contacts}
-            writeHiddenContacts={writeHiddenContacts}
+            writeHiddenContacts={words.othersHidden}
           />
         )
 

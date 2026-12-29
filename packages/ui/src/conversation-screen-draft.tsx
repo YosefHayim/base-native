@@ -43,14 +43,18 @@ export function DraftField({
 
   return (
     <ChatInput
-      attachLabel={words.attach}
+      words={{
+        attachFile: words.attach,
+        send: words.send,
+        removeFile: function writeRemoveFile(fileName: string) {
+          return `${words.removeFile} ${fileName}`
+        },
+      }}
       entrance="none"
       files={files}
       label={words.message}
       placeholder={words.message}
       ref={input}
-      removeLabel={words.removeFile}
-      sendLabel={words.send}
       value={draft}
       onChangeText={changeDraft}
       onSend={onSend}

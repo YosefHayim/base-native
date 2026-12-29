@@ -54,9 +54,11 @@ export function PermissionPreviewShowcase() {
   return (
     <ShowcaseSheet view="question">
       <PermissionPreview
-        approximateCaption={copy.showcaseApproximateCaption}
+        words={{
+          approximateCaption: copy.showcaseApproximateCaption,
+          exactCaption: copy.showcaseExactCaption,
+        }}
         description={copy.showcaseDescription}
-        exactCaption={copy.showcaseExactCaption}
         kind="location"
         neverSees={neverSees}
         onContinue={continueToTheSystem}

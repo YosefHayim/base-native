@@ -8,13 +8,13 @@ const HALF_A_MINUTE = 30_000
 // The day and the minute on the clock of this phone, or the moment the app
 // passes. Null on a page that is built ahead of time, before its visitor is
 // there.
-export function useWeekMoment(ownNow: Date | undefined): WeekMoment | null {
+export function useWeekMoment(passedNow: Date | undefined): WeekMoment | null {
   const isInBuiltPage = useIsInBuiltPage()
   const [clockNow, setClockNow] = useState(readClock)
 
   useEffect(
     function followClock() {
-      if (ownNow != null) {
+      if (passedNow != null) {
         return
       }
 
@@ -26,11 +26,11 @@ export function useWeekMoment(ownNow: Date | undefined): WeekMoment | null {
         clearInterval(ticking)
       }
     },
-    [ownNow],
+    [passedNow],
   )
 
-  if (ownNow != null) {
-    return toWeekMoment(ownNow)
+  if (passedNow != null) {
+    return toWeekMoment(passedNow)
   }
 
   if (isInBuiltPage) {

@@ -24,7 +24,7 @@
   "lockedApi": "disabled",
   "installCommand": "npx touchmade add day-ring",
   "manualImport": "import { DayRing } from 'touchmade/day-ring'",
-  "codeSample": "import { useState } from 'react'\nimport { DayRing, type DayRange } from 'touchmade/day-ring'\n\nexport function DayRingSample() {\n  const [sleep, setSleep] = useState<DayRange>({ start: 1395, end: 420 })\n\n  return (\n    <DayRing\n      endLabel=\"Wake up\"\n      onValueChange={setSleep}\n      startLabel=\"Bedtime\"\n      step={15}\n      value={sleep}\n    />\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { DayRing, type DayRange } from 'touchmade/day-ring'\n\nexport function DayRingSample() {\n  const [sleep, setSleep] = useState<DayRange>({ start: 1395, end: 420 })\n\n  return (\n    <DayRing\n      words={{ to: 'Wake up', from: 'Bedtime' }}\n      onValueChange={setSleep}\n      step={15}\n      value={sleep}\n    />\n  )\n}",
   "api": [
     {
       "name": "value",
@@ -67,14 +67,9 @@
       "notes": "What the second end carries. A sun by default."
     },
     {
-      "name": "startLabel",
-      "kind": "string",
-      "notes": "The screen reader's name for the first end. From by default."
-    },
-    {
-      "name": "endLabel",
-      "kind": "string",
-      "notes": "The screen reader's name for the second end. To by default."
+      "name": "words",
+      "kind": "Partial<DayRingWords>",
+      "notes": "Replace only the words you want: from and to. The others stay English."
     },
     {
       "name": "formatTime",

@@ -40,12 +40,14 @@ export function SourcePeekPreview() {
             <Text style={looks.words}>
               {copy.rtlSentence}
               <SourcePeek
-                closeLabel={copy.rtlCloseLabel}
+                words={{
+                  close: copy.rtlCloseLabel,
+                  nextSource: copy.rtlNextLabel,
+                  open: copy.rtlOpenLabel,
+                  previousSource: copy.rtlPreviousLabel,
+                  sourceNumber: writeSourceNumber,
+                }}
                 label="1–2"
-                nextLabel={copy.rtlNextLabel}
-                openLabel={copy.rtlOpenLabel}
-                previousLabel={copy.rtlPreviousLabel}
-                sourceLabel={copy.rtlSourceLabel}
                 sources={copy.rtlSources}
               />
             </Text>
@@ -54,6 +56,10 @@ export function SourcePeekPreview() {
       </SampleGroup>
     </SampleBoard>
   )
+}
+
+function writeSourceNumber(sourceNumber: string): string {
+  return `${copy.rtlSourceLabel} ${sourceNumber}`
 }
 
 function HeldPeek() {

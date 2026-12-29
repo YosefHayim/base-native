@@ -170,19 +170,9 @@
       "notes": "The name of the toolbar for a screen reader. Default 'Tools'."
     },
     {
-      "name": "showLabel",
-      "kind": "string",
-      "notes": "What a screen reader says on the folded toolbar, before the chosen tool. Default 'Show tools'."
-    },
-    {
-      "name": "moreLabel",
-      "kind": "string",
-      "notes": "The name of the last button. Default 'More tools'."
-    },
-    {
-      "name": "fewerLabel",
-      "kind": "string",
-      "notes": "The name of the last button while it is open. Default 'Fewer tools'."
+      "name": "words",
+      "kind": "Partial<FloatingToolbarWords>",
+      "notes": "Replace only the words you want: showTools, moreTools and fewerTools. The others stay English."
     },
     {
       "name": "entrance",

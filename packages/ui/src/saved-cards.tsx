@@ -1,18 +1,18 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import {
   type CardRowElement,
   SavedCardsAddRow,
   SavedCardsRow,
-  type SavedCardsRowLabels,
+  type SavedCardsRowWords,
 } from './saved-cards-row'
 import {
   keepLastDigits,
@@ -29,7 +29,7 @@ import { useWords } from './use-words'
 
 export type { SavedCard } from './saved-cards-rules'
 
-export interface SavedCardsLabels extends SavedCardsRowLabels {
+export interface SavedCardsWords extends SavedCardsRowWords {
   // Over the cards, unless they have their own label.
   payWith: string
   add: string
@@ -44,7 +44,7 @@ export interface SavedCardsLabels extends SavedCardsRowLabels {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    savedCards: SavedCardsLabels
+    savedCards: SavedCardsWords
   }
 }
 
@@ -61,7 +61,7 @@ interface SavedCardsProps {
   // The device decides without it.
   today?: Date
   label?: string
-  labels?: Partial<SavedCardsLabels>
+  words?: SomeWords<SavedCardsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -79,13 +79,13 @@ export function SavedCards({
   undoSeconds = 8,
   today,
   label,
-  labels: ownLabels,
+  words: passedWords,
   style,
   entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('savedCards', englishWords, ownLabels)
-  const title = label ?? labels.payWith
+  const words = useWords('savedCards', englishWords, passedWords)
+  const title = label ?? words.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
 
@@ -190,7 +190,7 @@ export function SavedCards({
   function startRemoving(card: SavedCard) {
     changeRemoval(card.id, 'waiting')
     setFailedCardId(null)
-    setSpokenWords(labels.removed(nameCard(card)))
+    setSpokenWords(words.removed(nameCard(card)))
 
     if (card.id == chosenCardId) {
       setUnchosenCardId(card.id)
@@ -217,7 +217,7 @@ export function SavedCards({
     } catch {
       changeRemoval(cardId, null)
       setFailedCardId(cardId)
-      setSpokenWords(labels.notRemoved)
+      setSpokenWords(words.notRemoved)
     }
   }
 
@@ -284,8 +284,8 @@ export function SavedCards({
       return (
         <SavedCardsRemovedRow
           milliseconds={undoMilliseconds}
-          undoLabel={labels.undo}
-          words={labels.removed(nameCard(card))}
+          undoLabel={words.undo}
+          words={words.removed(nameCard(card))}
           onHoldChange={function hold(isHeld) {
             changeHold(card.id, isHeld)
           }}
@@ -305,7 +305,7 @@ export function SavedCards({
         isChosen={card.id == chosenCardId && usableIds.includes(card.id)}
         isEditing={isEditingNow}
         isTabStop={card.id == tabStopId}
-        labels={labels}
+        words={words}
         onChoose={function choose() {
           if (areRowsStill()) {
             choosePressedCard(card.id)
@@ -331,7 +331,7 @@ export function SavedCards({
         {canEdit && (
           <Button
             entrance="none"
-            label={pickEditLabel(isEditingNow, labels)}
+            label={pickEditLabel(isEditingNow, words)}
             size="sm"
             style={looks.edit}
             variant="ghost"
@@ -350,7 +350,7 @@ export function SavedCards({
                 <CrossFade name={rowName}>{showRow(card)}</CrossFade>
 
                 {card.id == failedCardId && (
-                  <Text style={looks.failed}>{labels.notRemoved}</Text>
+                  <Text style={looks.failed}>{words.notRemoved}</Text>
                 )}
               </View>
             )
@@ -358,11 +358,11 @@ export function SavedCards({
         </View>
 
         {shownCards.length == 0 && (
-          <Text style={looks.empty}>{labels.empty}</Text>
+          <Text style={looks.empty}>{words.empty}</Text>
         )}
 
         {onAddPress != null && (
-          <SavedCardsAddRow label={labels.add} onPress={addCard} />
+          <SavedCardsAddRow label={words.add} onPress={addCard} />
         )}
       </View>
 
@@ -410,12 +410,12 @@ const englishWords = {
   },
 }
 
-function pickEditLabel(isEditing: boolean, labels: SavedCardsLabels): string {
+function pickEditLabel(isEditing: boolean, words: SavedCardsWords): string {
   if (isEditing) {
-    return labels.done
+    return words.done
   }
 
-  return labels.edit
+  return words.edit
 }
 
 function nameCard({ brand, lastDigits }: SavedCard): string {

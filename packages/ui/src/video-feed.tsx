@@ -26,6 +26,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { useOwnValue } from './use-own-value'
@@ -78,11 +79,7 @@ interface VideoFeedProps<Clip extends FeedClip> {
   arrows?: boolean
   // The language of the numbers. The app's by default.
   locale?: string
-  playLabel?: string
-  pauseLabel?: string
-  progressLabel?: string
-  earlierLabel?: string
-  laterLabel?: string
+  words?: SomeWords<typeof englishWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -110,24 +107,14 @@ export function VideoFeed<Clip extends FeedClip>({
   onActionPress,
   height,
   arrows = Platform.OS == 'web',
-  locale: ownLocale,
-  playLabel,
-  pauseLabel,
-  progressLabel,
-  earlierLabel,
-  laterLabel,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: VideoFeedProps<Clip>) {
-  const words = useWords('videoFeed', englishWords, {
-    play: playLabel,
-    pause: pauseLabel,
-    positionInClip: progressLabel,
-    clipBefore: earlierLabel,
-    nextClip: laterLabel,
-  })
+  const words = useWords('videoFeed', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const [shownId, changeShownId] = useOwnValue(

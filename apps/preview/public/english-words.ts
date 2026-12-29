@@ -813,6 +813,19 @@ export const language = createLanguage({
       previousPage: 'Previous page',
       nextPage: 'Next page',
     },
+    datePicker: {
+      openCalendar: 'Open calendar',
+      placeholder: 'Pick a day',
+      timeLabel: 'Time',
+      startCaption: 'Start',
+      endCaption: 'End',
+      emptyDay: 'No day yet',
+      lastSevenDays: 'Last 7 days',
+      lastThirtyDays: 'Last 30 days',
+      noPreset: 'None',
+      // Only heard, with a screen reader.
+      presetCaption: 'Chosen preset',
+    },
     dayAgenda: {
       add: 'New event',
       // Only heard, with a screen reader.
@@ -900,6 +913,21 @@ export const language = createLanguage({
       showPages: 'Show small pages',
       hidePages: 'Hide small pages',
       openingDocument: 'Opening the document',
+    },
+    dotGlobe: {
+      // The button that opens the list of all places.
+      allPlaces(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      showMore: 'Show more',
+      // Only heard, with a screen reader.
+      globe: 'Globe, turn it with the arrow keys',
+      pause: 'Stop the globe',
+      play: 'Turn the globe',
     },
     doubleTapLike: {
       // Only heard, with a screen reader.
@@ -1402,6 +1430,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       chooseAnother: 'Choose another photo',
       showOriginal: 'Show the photo as it was',
+    },
+    imageViewer: {
+      // Stands between two numbers, such as "1 of 3".
+      joinWord: 'of',
+      // Stands behind a number, such as "2×".
+      zoomMark: '×',
+      // Only heard, with a screen reader.
+      earlier: 'Previous',
+      later: 'Next',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
     },
     inboxScreen: {
       title: 'Messages',
@@ -2165,6 +2204,37 @@ export const language = createLanguage({
       dueNow: 'due now, not taken',
       missed: 'missed, not taken',
       notYetDue: 'not yet due',
+    },
+    placesMap: {
+      // The button that opens the list of what the map shows now.
+      placesInView(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place in view'
+        }
+
+        return `${shownCount} places in view`
+      },
+      // Several at one address, or so close that they share one pin.
+      placesTogether(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      noPlacesInView: 'No places in view',
+      showAllPlaces: 'Show all places',
+      showMore: 'Show more',
+      // Such as when the phone may not tell where it is.
+      myPlaceFailed: 'Your place could not be found',
+      // In a browser on a phone, where one finger scrolls the page.
+      useTwoFingers: 'Use two fingers to move the map',
+      // Only heard, with a screen reader.
+      map: 'Map, move it with the arrow keys, zoom with plus and minus',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      myPlace: 'Go to my place',
+      youAreHere: 'You are here',
     },
     planComparison: {
       onlyDifferences: 'Only differences',
@@ -3081,6 +3151,16 @@ export const language = createLanguage({
         return `${count} parts inside`
       },
     },
+    trendLine: {
+      // Only heard, with a screen reader.
+      up(change: string) {
+        return `up ${change}`
+      },
+      down(change: string) {
+        return `down ${change}`
+      },
+      unchanged: 'unchanged',
+    },
     twoFactorScreen: {
       title: 'Add a second step',
       line: 'Then a stolen password is not enough to get into {account}.',
@@ -3328,6 +3408,10 @@ export const language = createLanguage({
       open: 'Show me',
       opened: 'Seen',
       goOn: 'Continue',
+    },
+    wheelPicker: {
+      title: 'Choose',
+      confirm: 'Confirm',
     },
   },
 })

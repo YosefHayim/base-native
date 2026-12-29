@@ -40,7 +40,7 @@ import {
   readPercent,
   startShakeTrack,
 } from './developing-photo-time'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -63,11 +63,7 @@ interface DevelopingPhotoProps {
   onRetry?: () => void
   ratio?: number
   size?: DevelopingPhotoSize
-  shakeLabel?: string
-  developedLabel?: string
-  failedLabel?: string
-  retryLabel?: string
-  describeDeveloping?: (percent: number) => string
+  words?: SomeWords<DevelopingPhotoWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -83,21 +79,11 @@ export function DevelopingPhoto({
   onRetry,
   ratio = 1,
   size = 'md',
-  shakeLabel,
-  developedLabel,
-  failedLabel,
-  retryLabel,
-  describeDeveloping,
+  words: passedWords,
   style,
 }: DevelopingPhotoProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('developingPhoto', englishWords, {
-    shake: shakeLabel,
-    developed: developedLabel,
-    failed: failedLabel,
-    tryAgain: retryLabel,
-    developing: describeDeveloping,
-  })
+  const words = useWords('developingPhoto', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
 
   const pictureName = namePicture(source, children)

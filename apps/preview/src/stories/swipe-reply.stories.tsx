@@ -65,12 +65,29 @@ async function answerByKeyboard({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(`${copy.answered} 1×`)).toBeVisible()
 }
 
+async function forgetTheAnswer({ canvas, userEvent }: PlayStep) {
+  const cross = { name: 'Do not reply to this' }
+
+  pullToRight(canvas.getByText(MESSAGE), 120)
+
+  await userEvent.click(await canvas.findByRole('button', cross))
+
+  // The quote stays drawn while it folds, and nobody can reach it any more.
+  await waitFor(function quoteIsGone() {
+    return expect(canvas.queryByRole('button', cross)).toBeNull()
+  })
+}
+
 function showPreview() {
   return <SwipeReplyPreview />
 }
 
 export const PulledFarEnough: Story = {
   play: pullAndAnswer,
+}
+
+export const QuoteRemoved: Story = {
+  play: forgetTheAnswer,
 }
 
 export const PulledTooLittle: Story = {

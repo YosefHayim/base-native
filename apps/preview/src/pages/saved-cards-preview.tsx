@@ -54,7 +54,7 @@ export function SavedCardsPreview() {
                 cards={[dailyCard, workCard, oldCard]}
                 defaultValue={dailyCard.id}
                 label={copy.hebrewLabel}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 today={walletDay}
                 onAddPress={exampleApp.opensAnotherScreen}
                 onRemove={exampleApp.saysYes}

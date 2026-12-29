@@ -102,14 +102,14 @@ export function ProfileScreen({
   numbers = [],
   numberEffect,
   sections = [],
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onEdit,
   onShare,
   onBack,
 }: ProfileScreenProps) {
-  const words = useWords('profileScreen', englishWords, ownWords)
+  const words = useWords('profileScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const [screenWidth, setScreenWidth] = useState(0)

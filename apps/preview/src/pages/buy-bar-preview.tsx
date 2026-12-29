@@ -69,7 +69,7 @@ export function BuyBarPreview() {
                 {...bowl}
                 currency="ILS"
                 defaultAmount={2}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 limitPerCustomer={2}
                 locale="he-IL"
                 priceBefore={4800}

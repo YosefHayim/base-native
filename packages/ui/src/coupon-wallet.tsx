@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   type CanCombine,
@@ -14,6 +13,7 @@ import { CouponWalletTicket } from './coupon-wallet-ticket'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { Text } from './text'
@@ -28,7 +28,7 @@ export type {
   WalletCoupon,
 } from './coupon-wallet-rules'
 
-export interface CouponWalletLabels {
+export interface CouponWalletWords {
   // Over the coupons, unless they have their own label.
   coupons: string
   // Over the ones that can't be used at the moment.
@@ -51,7 +51,7 @@ export interface CouponWalletLabels {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    couponWallet: CouponWalletLabels
+    couponWallet: CouponWalletWords
   }
 }
 
@@ -70,7 +70,7 @@ interface CouponWalletProps {
   today?: Date
   label?: string
   locale?: string
-  labels?: Partial<CouponWalletLabels>
+  words?: SomeWords<CouponWalletWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -85,15 +85,15 @@ export function CouponWallet({
   canCombine = neverCombine,
   today,
   label,
-  locale: ownLocale,
-  labels: ownLabels,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: CouponWalletProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const locale = useLocale(ownLocale)
-  const labels = useWords('couponWallet', englishWords, ownLabels)
+  const locale = useLocale(passedLocale)
+  const words = useWords('couponWallet', englishWords, passedWords)
   const shownDay = useToday(today)
   const [chosenIds, changeChosenIds] = useOwnValue(
     value,
@@ -102,7 +102,7 @@ export function CouponWallet({
   )
   const [spokenWords, setSpokenWords] = useState('')
 
-  const title = label ?? labels.coupons
+  const title = label ?? words.coupons
   const sortedCoupons = sortByEnd(coupons)
 
   const usableCoupons = sortedCoupons.filter(isUsable)
@@ -158,33 +158,33 @@ export function CouponWallet({
 
   function describeEnd({ validUntil }: WalletCoupon): string {
     if (validUntil == null) {
-      return labels.noEnd
+      return words.noEnd
     }
 
     if (shownDay != null && isSameDay(shownDay, validUntil)) {
-      return labels.endsToday
+      return words.endsToday
     }
 
-    return labels.until(writeDay(validUntil, locale))
+    return words.until(writeDay(validUntil, locale))
   }
 
   function describeCoupon(coupon: WalletCoupon): string {
     const answer = answerCoupon(coupon)
 
     if (answer.status == 'used') {
-      return labels.used
+      return words.used
     }
 
     if (answer.status == 'orderTooSmall') {
-      return labels.spendMore(writeAmount(answer.missing))
+      return words.spendMore(writeAmount(answer.missing))
     }
 
     if (answer.status == 'ended' && coupon.validUntil != null) {
-      return labels.ended(writeDay(coupon.validUntil, locale))
+      return words.ended(writeDay(coupon.validUntil, locale))
     }
 
     if (answer.status == 'notYet' && coupon.validFrom != null) {
-      return labels.startsOn(writeDay(coupon.validFrom, locale))
+      return words.startsOn(writeDay(coupon.validFrom, locale))
     }
 
     return describeEnd(coupon)
@@ -205,7 +205,7 @@ export function CouponWallet({
       return replacedCoupon.title
     })
 
-    return labels.replaces(replacedTitles.join(', '))
+    return words.replaces(replacedTitles.join(', '))
   }
 
   function toggleCoupon(coupon: WalletCoupon) {
@@ -216,7 +216,7 @@ export function CouponWallet({
         return id != coupon.id
       })
 
-      setSpokenWords(labels.putBack(coupon.title))
+      setSpokenWords(words.putBack(coupon.title))
       changeCoupons(otherCouponsInUse)
       return
     }
@@ -226,7 +226,7 @@ export function CouponWallet({
       return replaced.includes(couponInUse) == false
     })
 
-    setSpokenWords(labels.nowInUse(coupon.title))
+    setSpokenWords(words.nowInUse(coupon.title))
     changeCoupons([...stayingCoupons, coupon])
   }
 
@@ -258,14 +258,14 @@ export function CouponWallet({
     return (
       <View key={coupon.id} role="listitem">
         <CouponWalletTicket
-          inUseLabel={labels.inUse}
+          inUseLabel={words.inUse}
           isInUse={couponsInUse.includes(coupon)}
           isUsable={usableCoupons.includes(coupon)}
           line={describeCoupon(coupon)}
           replacesLine={describeReplaced(coupon)}
           savings={writeSavings(coupon)}
           title={coupon.title}
-          useLabel={labels.use}
+          useLabel={words.use}
           onPress={function toggle() {
             toggleCoupon(coupon)
           }}
@@ -278,7 +278,7 @@ export function CouponWallet({
     <Entrance preset={entrance} style={[looks.whole, style]}>
       <Text style={looks.title}>{title}</Text>
 
-      {coupons.length == 0 && <Text style={looks.empty}>{labels.empty}</Text>}
+      {coupons.length == 0 && <Text style={looks.empty}>{words.empty}</Text>}
 
       {usableCoupons.length > 0 && (
         <View aria-label={title} role="list" style={looks.list}>
@@ -288,8 +288,8 @@ export function CouponWallet({
 
       {otherCoupons.length > 0 && (
         <View style={looks.others}>
-          <Text style={looks.smallTitle}>{labels.notNow}</Text>
-          <View aria-label={labels.notNow} role="list" style={looks.list}>
+          <Text style={looks.smallTitle}>{words.notNow}</Text>
+          <View aria-label={words.notNow} role="list" style={looks.list}>
             {otherCoupons.map(showTicket)}
           </View>
         </View>

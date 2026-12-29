@@ -24,7 +24,7 @@ import {
   isDayHalfFirst,
   readTimeNow,
   type TimeFormat,
-  type TimePickerLabels,
+  type TimePickerWords,
   writeDayHalf,
 } from './time-picker-words'
 import { type WheelChoice, type WheelColumn, WheelPicker } from './wheel-picker'
@@ -37,7 +37,7 @@ interface TimeWheelsProps {
   onClose: () => void
   limits: TimeLimits
   format: TimeFormat
-  labels: TimePickerLabels
+  words: TimePickerWords
 }
 
 export function TimeWheels({
@@ -48,7 +48,7 @@ export function TimeWheels({
   onClose,
   limits,
   format,
-  labels,
+  words,
 }: TimeWheelsProps) {
   const looks = useLooks(describeLooks)
   const allowedTimes = listAllowedTimes(limits)
@@ -87,10 +87,10 @@ export function TimeWheels({
           columns={columns}
           defaultValue={placeWheels(columns, startingTime, format)}
           entrance="none"
-          labels={{
-            title: labels.title,
-            cancel: labels.cancel,
-            confirm: labels.confirm,
+          words={{
+            title: words.title,
+            cancel: words.cancel,
+            confirm: words.confirm,
           }}
           open={true}
           onConfirm={takeWheels}

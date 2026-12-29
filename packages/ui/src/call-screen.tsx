@@ -114,12 +114,12 @@ export function CallScreen({
   onCallAgain,
   onClose,
   flyingPictureId,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: CallScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('callScreen', englishCallScreenWords, ownWords)
+  const words = useWords('callScreen', englishCallScreenWords, passedWords)
 
   const [isSmall, changeSmall] = useOwnValue(passedSmall, false, onSmallChange)
 

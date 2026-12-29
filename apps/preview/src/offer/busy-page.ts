@@ -1,13 +1,15 @@
 import { isPageEffectPlaying } from '@/theme-effects/page-effect'
 
 // Dialogs, search and the scenes of the theme on a phone lie over the page as
-// a modal. The last three are the website's menu, its settings and a field.
+// a modal. The last four are the chat with the assistant, the website's menu, its
+// settings and a field.
 const BUSY_PARTS = [
   '[aria-modal="true"]',
   '[role="dialog"]',
   '[role="alertdialog"]',
   '[role="menu"]',
   '[role="listbox"]',
+  'dialog[open]',
   '[role="banner"] [aria-expanded="true"]',
   '#stage-settings',
   ':is(input, textarea):focus',

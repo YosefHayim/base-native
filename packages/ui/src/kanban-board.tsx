@@ -65,6 +65,7 @@ import {
   englishKanbanBoardWords,
   type KanbanBoardWords,
 } from './kanban-board-words'
+import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
   readTopOnScreen,
@@ -89,15 +90,7 @@ interface KanbanBoardProps<Card extends KanbanCard> {
   renderCard?: (card: Card) => ReactNode
   columnWidth?: number
   disabled?: boolean
-  hint?: string
-  fullLabel?: string
-  emptyLabel?: string
-  moveUpLabel?: string
-  moveDownLabel?: string
-  moveToLabel?: (columnLabel: string) => string
-  moveCardLabel?: (cardLabel: string) => string
-  cancelLabel?: string
-  describeMove?: (move: KanbanMove) => string
+  words?: SomeWords<KanbanBoardWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -136,29 +129,11 @@ export function KanbanBoard<Card extends KanbanCard>({
   renderCard,
   columnWidth = 248,
   disabled = false,
-  hint,
-  fullLabel,
-  emptyLabel,
-  moveUpLabel,
-  moveDownLabel,
-  moveToLabel,
-  moveCardLabel,
-  cancelLabel,
-  describeMove,
+  words: passedWords,
   style,
 }: KanbanBoardProps<Card>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('kanbanBoard', englishKanbanBoardWords, {
-    keyboardHint: hint,
-    touchHint: hint,
-    fullColumn: fullLabel,
-    emptyColumn: emptyLabel,
-    moveUp: moveUpLabel,
-    moveDown: moveDownLabel,
-    moveToColumn: moveToLabel,
-    moveCard: moveCardLabel,
-    cancel: cancelLabel,
-  })
+  const words = useWords('kanbanBoard', englishKanbanBoardWords, passedWords)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
@@ -298,10 +273,6 @@ export function KanbanBoard<Card extends KanbanCard>({
       columnLabel: column?.label ?? '',
       position: spot.index + 1,
       count: listColumnCards(describedCards, spot.columnId).length,
-    }
-
-    if (describeMove != null) {
-      return describeMove(move)
     }
 
     return describeCardMove(move, words)

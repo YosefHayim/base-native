@@ -177,14 +177,9 @@
       "notes": "Name of the words for a screen reader. Default Lyrics."
     },
     {
-      "name": "followLabel",
-      "kind": "string",
-      "notes": "On the button that returns to the line being sung. Default Back to the song."
-    },
-    {
-      "name": "breakLabel",
-      "kind": "string",
-      "notes": "Name of the three dots for a screen reader. Default Music without words."
+      "name": "words",
+      "kind": "Partial<LyricsWords>",
+      "notes": "Replace only the words you want: backToSong and musicWithoutWords. The others stay English."
     },
     {
       "name": "style",

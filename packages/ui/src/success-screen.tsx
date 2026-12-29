@@ -67,12 +67,12 @@ export function SuccessScreen({
   onDone,
   onMore,
   onCopy,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
 }: SuccessScreenProps) {
-  const words = useWords('successScreen', englishWords, ownWords)
+  const words = useWords('successScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
   // The large drawing would push the news out of sight there.
@@ -158,7 +158,7 @@ function Fact({ fact, words, onCopy }: FactProps) {
 
       {fact.copyable && (
         <CopyButton
-          copiedLabel={words.copied}
+          words={{ copied: words.copied }}
           entrance="none"
           label={words.copyValue(fact.label)}
           size="sm"

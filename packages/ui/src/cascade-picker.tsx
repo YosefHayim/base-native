@@ -28,7 +28,7 @@ import {
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
@@ -74,11 +74,7 @@ interface CascadePickerProps {
   search?: boolean
   label?: string
   placeholder?: string
-  searchLabel?: string
-  emptyLabel?: string
-  loadingLabel?: string
-  failedLabel?: string
-  retryLabel?: string
+  words?: SomeWords<CascadePickerWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -112,24 +108,16 @@ export function CascadePicker({
   onLoadChildren,
   layout = 'inline',
   search = false,
-  label: ownLabel,
-  placeholder: ownPlaceholder,
-  searchLabel: ownSearchLabel,
-  emptyLabel: ownEmptyLabel,
-  loadingLabel: ownLoadingLabel,
-  failedLabel: ownFailedLabel,
-  retryLabel: ownRetryLabel,
+  label: passedLabel,
+  placeholder: passedPlaceholder,
+  words: passedWords,
   disabled = false,
   style,
 }: CascadePickerProps) {
   const words = useWords('cascadePicker', englishWords, {
-    choose: ownLabel,
-    nothingChosen: ownPlaceholder,
-    search: ownSearchLabel,
-    nothingFound: ownEmptyLabel,
-    loading: ownLoadingLabel,
-    listFailed: ownFailedLabel,
-    tryAgain: ownRetryLabel,
+    ...passedWords,
+    choose: passedLabel ?? passedWords?.choose,
+    nothingChosen: passedPlaceholder ?? passedWords?.nothingChosen,
   })
   const label = words.choose
   const placeholder = words.nothingChosen

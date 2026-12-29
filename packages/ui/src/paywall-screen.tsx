@@ -83,17 +83,21 @@ export function PaywallScreen({
   onTerms,
   onPrivacy,
   onClose,
-  words: ownWords,
-  locale: ownLocale,
+  words: passedWords,
+  locale: passedLocale,
   today: chosenToday,
   picture,
   insets,
   style,
 }: PaywallScreenProps) {
-  const words = useWords('paywallScreen', englishPaywallScreenWords, ownWords)
+  const words = useWords(
+    'paywallScreen',
+    englishPaywallScreenWords,
+    passedWords,
+  )
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const { height } = useWindowDimensions()
   // There, a button that always shows would cover the plans. It follows them.
   const { screen, isLow, measure } = useScreenHeight()
@@ -201,7 +205,7 @@ export function PaywallScreen({
   return (
     <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
       <ScreenFrame
-        backLabel={words.close}
+        words={{ back: words.close }}
         backSign="close"
         insets={insets}
         picture={picture}

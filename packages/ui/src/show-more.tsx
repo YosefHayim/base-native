@@ -17,6 +17,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { ChevronDownMark } from './marks'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
@@ -47,8 +48,7 @@ interface ShowMoreProps {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  moreLabel?: string
-  lessLabel?: string
+  words?: SomeWords<ShowMoreWords>
   fadeColor?: string
   // Until the content is measured, whether it is probably too long. The button
   // is then there from the first frame and pushes nothing down later.
@@ -90,17 +90,13 @@ export function ShowMore({
   open,
   defaultOpen = false,
   onOpenChange,
-  moreLabel,
-  lessLabel,
+  words: passedWords,
   fadeColor,
   seemsLong = false,
   style,
   entrance,
 }: ShowMoreProps) {
-  const words = useWords('showMore', englishWords, {
-    showMore: moreLabel,
-    showLess: lessLabel,
-  })
+  const words = useWords('showMore', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const phoneText = useWindowDimensions()

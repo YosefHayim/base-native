@@ -108,9 +108,9 @@
       "notes": "Default true. Without the cross a press on the words dismisses the toast."
     },
     {
-      "name": "Toaster closeLabel",
-      "kind": "string",
-      "notes": "Default Close. What a screen reader calls the cross."
+      "name": "Toaster words",
+      "kind": "Partial<SharedWords>",
+      "notes": "Replace only the words you want: close. The others stay English."
     },
     {
       "name": "Toaster topInset",

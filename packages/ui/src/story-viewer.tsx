@@ -25,6 +25,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
 import {
@@ -48,7 +49,10 @@ import {
   type StoryDrag,
   type StoryStep,
 } from './story-viewer-rules'
-import { englishStoryViewerWords } from './story-viewer-words'
+import {
+  englishStoryViewerWords,
+  type StoryViewerWords,
+} from './story-viewer-words'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
@@ -67,16 +71,7 @@ export { StoryRings, type StoryRingsSize } from './story-viewer-rings'
 
 export type StoryViewerStage = 'screen' | 'frame'
 
-interface StoryViewerWords {
-  closeLabel?: string
-  pauseLabel?: string
-  playLabel?: string
-  earlierLabel?: string
-  laterLabel?: string
-  formatPlace?: (slideNumber: number, slideCount: number) => string
-}
-
-interface StoryViewerProps extends StoryViewerWords {
+interface StoryViewerProps {
   stories: readonly Story[]
   value?: string
   defaultValue?: string
@@ -87,10 +82,12 @@ interface StoryViewerProps extends StoryViewerWords {
   seen?: readonly string[]
   onSeen?: (slideId: string, storyId: string) => void
   stage?: StoryViewerStage
+  words?: SomeWords<StoryViewerWords>
   style?: StyleProp<ViewStyle>
 }
 
-interface StoryStageProps extends Required<StoryViewerWords> {
+interface StoryStageProps {
+  words: StoryViewerWords
   stories: readonly FilledStory[]
   shownStory: FilledStory
   seen: readonly string[]
@@ -138,22 +135,10 @@ export function StoryViewer({
   seen = NOTHING_SEEN,
   onSeen,
   stage = 'screen',
-  closeLabel,
-  pauseLabel,
-  playLabel,
-  earlierLabel,
-  laterLabel,
-  formatPlace,
+  words: passedWords,
   style,
 }: StoryViewerProps) {
-  const words = useWords('storyViewer', englishStoryViewerWords, {
-    close: closeLabel,
-    pause: pauseLabel,
-    play: playLabel,
-    previousSlide: earlierLabel,
-    nextSlide: laterLabel,
-    slidePlace: formatPlace,
-  })
+  const words = useWords('storyViewer', englishStoryViewerWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -189,18 +174,13 @@ export function StoryViewer({
   return (
     <Shell label={shownStory.name} onClose={close} stage={stage}>
       <StoryStage
-        closeLabel={words.close}
-        earlierLabel={words.previousSlide}
-        formatPlace={words.slidePlace}
+        words={words}
         isOpen={isOpen}
         isThereAtOnce={wasClosed == false}
-        laterLabel={words.nextSlide}
         onClose={close}
         onGone={rememberGone}
         onSeen={onSeen}
         onStoryChange={changeStory}
-        pauseLabel={words.pause}
-        playLabel={words.play}
         seen={seen}
         shownStory={shownStory}
         stage={stage}
@@ -245,12 +225,7 @@ function StoryStage({
   onSeen,
   onClose,
   onGone,
-  closeLabel,
-  pauseLabel,
-  playLabel,
-  earlierLabel,
-  laterLabel,
-  formatPlace,
+  words,
 }: StoryStageProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -646,10 +621,10 @@ function StoryStage({
 
   function pickPauseWords(): Pick<FaceButtonProps, 'icon' | 'label'> {
     if (isPaused) {
-      return { icon: 'play', label: playLabel }
+      return { icon: 'play', label: words.play }
     }
 
-    return { icon: 'pause', label: pauseLabel }
+    return { icon: 'pause', label: words.pause }
   }
 
   const turn: CardTurn = {
@@ -684,7 +659,7 @@ function StoryStage({
   })
 
   const isCardLoose = touch == 'pull' || isFreeCard || isOpen == false
-  const spokenPlace = formatPlace(slideNumber, shownStory.slides.length)
+  const spokenPlace = words.slidePlace(slideNumber, shownStory.slides.length)
 
   return (
     <View
@@ -766,7 +741,7 @@ function StoryStage({
           {isMotionReduced == false && (
             <FaceButton {...pickPauseWords()} onPress={togglePaused} />
           )}
-          <FaceButton icon="close" label={closeLabel} onPress={onClose} />
+          <FaceButton icon="close" label={words.close} onPress={onClose} />
         </Animated.View>
 
         <Text accessibilityLiveRegion="polite" style={looks.spoken}>
@@ -776,14 +751,14 @@ function StoryStage({
         <StepButton
           isBeside={isFreeCard}
           isRightToLeft={isRightToLeft}
-          label={earlierLabel}
+          label={words.previousSlide}
           onPress={goEarlier}
           step="earlier"
         />
         <StepButton
           isBeside={isFreeCard}
           isRightToLeft={isRightToLeft}
-          label={laterLabel}
+          label={words.nextSlide}
           onPress={goLater}
           step="later"
         />

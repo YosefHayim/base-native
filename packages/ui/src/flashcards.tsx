@@ -20,6 +20,7 @@ import {
   type FlashcardsWords,
 } from './flashcards-words'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { mixAmounts, useGlide } from './use-glide'
 import { useOwnValue } from './use-own-value'
@@ -40,7 +41,7 @@ interface FlashcardsProps {
   // In the place of the usual end.
   finish?: ReactNode
   cardHeight?: number
-  labels?: Partial<FlashcardsWords>
+  words?: SomeWords<FlashcardsWords>
   numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -56,7 +57,7 @@ export function Flashcards({
   onFinish,
   finish,
   cardHeight = 280,
-  labels,
+  words: passedWords,
   numberEffect,
   disabled = false,
   style,
@@ -64,7 +65,7 @@ export function Flashcards({
 }: FlashcardsProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('flashcards', englishFlashcardsWords, labels)
+  const words = useWords('flashcards', englishFlashcardsWords, passedWords)
   const [answers, changeAnswers] = useOwnValue(
     value,
     defaultValue,

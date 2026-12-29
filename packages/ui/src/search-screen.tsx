@@ -97,13 +97,13 @@ export function SearchScreen({
   offline = false,
   mostExtraSearches = 3,
   autoFocus = false,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onAsk,
   onBack,
 }: SearchScreenProps) {
-  const words = useWords('searchScreen', englishSearchScreenWords, ownWords)
+  const words = useWords('searchScreen', englishSearchScreenWords, passedWords)
   const looks = useLooks(describeLooks)
   const [typed, setTyped] = useState(defaultSearch)
   const [recent, keepRecent] = useOwnValue(

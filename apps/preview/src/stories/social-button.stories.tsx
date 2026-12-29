@@ -67,7 +67,7 @@ function SignInScreen() {
       <Text>{`Started ${startCount} times`}</Text>
       <SocialButton
         entrance="none"
-        failedLabel={copy.showcaseTryAgain}
+        words={{ failed: copy.showcaseTryAgain }}
         label={copy.showcaseGoogle}
         platform="google"
         status={status}
@@ -190,9 +190,8 @@ function LongWords({ direction }: LongWordsProps) {
       <View style={looks.narrow}>
         <SocialButton
           entrance="none"
-          failedLabel={ENDLESS_WORDS}
+          words={{ failed: ENDLESS_WORDS, loading: LONG_WORDS }}
           label={copy.showcaseGoogle}
-          loadingLabel={LONG_WORDS}
           platform="google"
           status={status}
           onPress={signIn}

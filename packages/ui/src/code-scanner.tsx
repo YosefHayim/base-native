@@ -32,6 +32,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -74,15 +75,11 @@ interface CodeScannerProps {
   code?: ScannedCode | null
   status?: CodeScannerStatus
   label?: string
-  searchingLabel?: string
-  foundLabel?: string
-  invalidLabel?: string
+  words?: SomeWords<CodeScannerWords>
   torch?: boolean
   defaultTorch?: boolean
   onTorchChange?: (torch: boolean) => void
-  torchLabel?: string
   onTypePress?: () => void
-  typeLabel?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -97,15 +94,11 @@ export function CodeScanner({
   code = null,
   status = 'searching',
   label,
-  searchingLabel,
-  foundLabel,
-  invalidLabel,
+  words: passedWords,
   torch,
   defaultTorch = false,
   onTorchChange,
-  torchLabel,
   onTypePress,
-  typeLabel,
   style,
   entrance,
 }: CodeScannerProps) {
@@ -119,12 +112,8 @@ export function CodeScanner({
   const codeInSight = useCodeInSight(code, status)
 
   const words = useWords('codeScanner', englishWords, {
-    scannerName: label,
-    searching: searchingLabel,
-    found: foundLabel,
-    invalid: invalidLabel,
-    light: torchLabel,
-    typeCode: typeLabel,
+    ...passedWords,
+    scannerName: label ?? passedWords?.scannerName,
   })
   const messages = {
     searching: words.searching,

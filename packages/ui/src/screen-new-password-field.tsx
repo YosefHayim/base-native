@@ -90,7 +90,7 @@ export function ScreenNewPasswordField({
   label,
   password,
   rules,
-  words: ownWords,
+  words: passedWords,
   problem,
   sendingProblem = null,
   autoFocus = false,
@@ -101,7 +101,7 @@ export function ScreenNewPasswordField({
   const words = useWords(
     'screenNewPasswordField',
     englishNewPasswordFieldWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
   const [isShown, setIsShown] = useState(false)

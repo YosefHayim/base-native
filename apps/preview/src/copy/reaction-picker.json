@@ -94,19 +94,9 @@
       "notes": "Runs when the finger reaches another one. The place for a small tick in the hand, with selectionAsync from expo-haptics."
     },
     {
-      "name": "reactLabel",
-      "kind": "string",
-      "notes": "What the button for mouse and keyboard says to a screen reader. Default React."
-    },
-    {
-      "name": "moreLabel",
-      "kind": "string",
-      "notes": "The name of the plus that opens all emoji. Default More reactions."
-    },
-    {
-      "name": "mineLabel",
-      "kind": "string",
-      "notes": "Said behind the count this person is part of. Default yours."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['reactionPicker']>",
+      "notes": "Replace only the words you want: react, moreReactions and yours. The others stay English."
     },
     {
       "name": "disabled",

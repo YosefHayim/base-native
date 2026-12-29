@@ -32,11 +32,15 @@ import {
   PlayingDirection,
   type Scrub,
 } from './audio-player-wave'
-import { englishAudioPlayerWords } from './audio-player-words'
+import {
+  type AudioPlayerWords,
+  englishAudioPlayerWords,
+} from './audio-player-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { keepBetween } from './keep-between'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -54,7 +58,7 @@ interface AudioPlayerProps {
   playing?: boolean
   onPlayingChange?: (playing: boolean) => void
   // Play was pressed, and the sound is still on its way.
-  loading?: boolean
+  busy?: boolean
   // From 0, muted, to 1. Shown only together with onVolumeChange.
   volume?: number
   onVolumeChange?: (volume: number) => void
@@ -67,20 +71,7 @@ interface AudioPlayerProps {
   onNext?: () => void
   disabled?: boolean
   style?: StyleProp<ViewStyle>
-  playLabel?: string
-  pauseLabel?: string
-  positionLabel?: string
-  skipBackLabel?: string
-  skipForwardLabel?: string
-  previousLabel?: string
-  nextLabel?: string
-  speedLabel?: string
-  chaptersLabel?: string
-  scrubHint?: string
-  finerLabel?: string
-  volumeLabel?: string
-  muteLabel?: string
-  unmuteLabel?: string
+  words?: SomeWords<AudioPlayerWords>
 }
 
 export function AudioPlayer({
@@ -91,7 +82,7 @@ export function AudioPlayer({
   onSeek,
   playing,
   onPlayingChange,
-  loading = false,
+  busy = false,
   volume = 1,
   onVolumeChange,
   speed,
@@ -103,59 +94,9 @@ export function AudioPlayer({
   onNext,
   disabled = false,
   style,
-  playLabel,
-  pauseLabel,
-  positionLabel,
-  skipBackLabel,
-  skipForwardLabel,
-  previousLabel,
-  nextLabel,
-  speedLabel,
-  chaptersLabel,
-  scrubHint,
-  finerLabel,
-  volumeLabel,
-  muteLabel,
-  unmuteLabel,
+  words: passedWords,
 }: AudioPlayerProps) {
-  const words = useWords('audioPlayer', englishAudioPlayerWords, {
-    play: playLabel,
-    pause: pauseLabel,
-    positionInRecording: positionLabel,
-    previous: previousLabel,
-    next: nextLabel,
-    chapters: chaptersLabel,
-    scrubHint,
-    finer: finerLabel,
-    volume: volumeLabel,
-    mute: muteLabel,
-    unmute: unmuteLabel,
-  })
-
-  // The app's own word is only the first part of the sentence.
-  function writeSpeedLabel() {
-    if (speedLabel != null) {
-      return `${speedLabel}, ${currentSpeed}×`
-    }
-
-    return words.speedNow(currentSpeed)
-  }
-
-  function writeSkipBackLabel() {
-    if (skipBackLabel != null) {
-      return `${skipBackLabel}, ${skipSeconds} s`
-    }
-
-    return words.skipBackBy(skipSeconds)
-  }
-
-  function writeSkipForwardLabel() {
-    if (skipForwardLabel != null) {
-      return `${skipForwardLabel}, ${skipSeconds} s`
-    }
-
-    return words.skipForwardBy(skipSeconds)
-  }
+  const words = useWords('audioPlayer', englishAudioPlayerWords, passedWords)
 
   const design = useDesign()
   const looks = useLooks(describeLooks)
@@ -170,7 +111,7 @@ export function AudioPlayer({
   const [width, setWidth] = useState(0)
   const { fontScale } = useWindowDimensions()
 
-  const isHeard = isPlaying && loading == false
+  const isHeard = isPlaying && busy == false
 
   const { shown, moveTo } = usePlayingPosition({
     position,
@@ -270,7 +211,7 @@ export function AudioPlayer({
       {canChangeSpeed && (
         <SideButton
           disabled={disabled}
-          label={writeSpeedLabel()}
+          label={words.speedNow(currentSpeed)}
           onPress={changeSpeed}
         >
           <Text style={looks.speed}>{currentSpeed}×</Text>
@@ -368,7 +309,7 @@ export function AudioPlayer({
             <SkipButton
               direction="back"
               disabled={disabled}
-              label={writeSkipBackLabel()}
+              label={words.skipBackBy(skipSeconds)}
               onPress={skipBack}
               seconds={skipSeconds}
             />
@@ -377,7 +318,7 @@ export function AudioPlayer({
           <Pressable
             accessibilityLabel={playWords}
             accessibilityRole="button"
-            aria-busy={isPlaying && loading}
+            aria-busy={isPlaying && busy}
             disabled={disabled}
             onPress={togglePlaying}
             style={function pickPlayLook({ pressed }) {
@@ -386,7 +327,7 @@ export function AudioPlayer({
           >
             <PlayPauseMark
               color={design.primaryForeground}
-              loading={loading}
+              busy={busy}
               playing={isPlaying}
               side={30}
             />
@@ -396,7 +337,7 @@ export function AudioPlayer({
             <SkipButton
               direction="forward"
               disabled={disabled}
-              label={writeSkipForwardLabel()}
+              label={words.skipForwardBy(skipSeconds)}
               onPress={skipForward}
               seconds={skipSeconds}
             />

@@ -121,7 +121,7 @@ function ChangingApp() {
   return (
     <View>
       <DayRing
-        endLabel={copy.wakeLabel}
+        words={{ to: copy.wakeLabel }}
         onValueChange={setSleep}
         shortest={shortest}
         step={15}
@@ -183,7 +183,7 @@ export const LockedRingStaysPut: Story = {
       <DayRing
         defaultValue={NIGHT}
         disabled
-        endLabel={copy.wakeLabel}
+        words={{ to: copy.wakeLabel }}
         onValueChange={heardTimes}
       />
     )

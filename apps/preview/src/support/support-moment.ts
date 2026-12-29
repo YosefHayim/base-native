@@ -2,10 +2,12 @@ import { supportMemory } from './support-memory'
 import { readSupportPage } from './support-page'
 import { takeInvitation } from './visit-invitation'
 
-// Asking for support happens once ever, and never in a visit that had the
-// discount ticket. Whoever takes the moment has to ask.
+// Asks once in 90 days, and never in a visit that had the discount ticket.
+// Whoever takes the moment has to ask.
 export function takeSupportMoment(): boolean {
-  if (readSupportPage() == '' || supportMemory.wasAsked()) {
+  const now = Date.now()
+
+  if (readSupportPage() == '' || supportMemory.isResting(now)) {
     return false
   }
 
@@ -13,7 +15,5 @@ export function takeSupportMoment(): boolean {
     return false
   }
 
-  supportMemory.keepAsking(Date.now())
-
-  return true
+  return supportMemory.keepAsking(now)
 }

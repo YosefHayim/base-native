@@ -32,7 +32,7 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { ArrowUpMark, CloseMark, PlusMark } from './marks'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
@@ -98,10 +98,7 @@ interface ChatInputProps {
   disabled?: boolean
   label?: string
   placeholder?: string
-  attachLabel?: string
-  removeLabel?: string
-  sendLabel?: string
-  stopLabel?: string
+  words?: SomeWords<ChatInputWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -122,28 +119,15 @@ export function ChatInput({
   disabled = false,
   label,
   placeholder,
-  attachLabel,
-  removeLabel,
-  sendLabel,
-  stopLabel,
+  words: passedWords,
   style,
   entrance,
 }: ChatInputProps) {
   const words = useWords('chatInput', englishWords, {
-    message: label,
-    writeAMessage: placeholder,
-    attachFile: attachLabel,
-    send: sendLabel,
-    stop: stopLabel,
+    ...passedWords,
+    message: label ?? passedWords?.message,
+    writeAMessage: placeholder ?? passedWords?.writeAMessage,
   })
-
-  function writeRemoveLabel(fileName: string) {
-    if (removeLabel != null) {
-      return `${removeLabel} ${fileName}`
-    }
-
-    return words.removeFile(fileName)
-  }
 
   const [text, changeText] = useOwnValue(value, defaultValue, onChangeText)
   const [isFocused, setIsFocused] = useState(false)
@@ -224,7 +208,7 @@ export function ChatInput({
                     file={file}
                     key={file.id}
                     onRemove={handleRemove}
-                    removeLabel={writeRemoveLabel(file.name)}
+                    removeLabel={words.removeFile(file.name)}
                   />
                 )
               })}

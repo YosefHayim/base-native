@@ -29,6 +29,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
@@ -47,7 +48,7 @@ export interface CameraCaptureMode {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    cameraCapture: CameraCaptureLabels
+    cameraCapture: CameraCaptureWords
   }
 }
 
@@ -65,7 +66,7 @@ const englishWords = {
   lastPicture: 'Last picture',
 }
 
-export interface CameraCaptureLabels {
+export interface CameraCaptureWords {
   photo: string
   video: string
   modes: string
@@ -100,7 +101,7 @@ interface CameraCaptureProps {
   onFlip?: () => void
   lastPicture?: ReactNode
   onLastPicturePress?: () => void
-  labels?: Partial<CameraCaptureLabels>
+  words?: SomeWords<CameraCaptureWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -112,9 +113,9 @@ interface PressState {
 
 export function CameraCapture({
   children,
-  modes: ownModes,
+  modes: passedModes,
   mode,
-  defaultMode = ownModes?.[0]?.id ?? 'picture',
+  defaultMode = passedModes?.[0]?.id ?? 'picture',
   onModeChange,
   onCapture,
   recording,
@@ -131,7 +132,7 @@ export function CameraCapture({
   onFlip,
   lastPicture,
   onLastPicturePress,
-  labels,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
@@ -152,12 +153,12 @@ export function CameraCapture({
   )
   const [pictureCount, setPictureCount] = useState(0)
 
-  const words = useWords('cameraCapture', englishWords, labels)
+  const words = useWords('cameraCapture', englishWords, passedWords)
   const defaultModes: readonly CameraCaptureMode[] = [
     { id: 'picture', label: words.photo },
     { id: 'video', label: words.video, films: true },
   ]
-  const modes = ownModes ?? defaultModes
+  const modes = passedModes ?? defaultModes
   const zoomPlace = readZoomPlace(shownZoom, zoomSteps)
 
   const chosenMode = modes.find(function isChosen(possibleMode) {

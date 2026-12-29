@@ -10,8 +10,6 @@ import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
-import { takeSupportMoment } from '@/support/support-moment'
-
 import { AnswerButtons } from './answer-buttons'
 import { AnswerText } from './answer-text'
 import { CloseButton } from './close-button'
@@ -19,7 +17,6 @@ import type { PurposeId } from './purposes'
 import { Question } from './question'
 import { RisingHearts } from './rising-hearts'
 import { SettingsSwitches } from './settings-switches'
-import { SupportLink } from './support-link'
 import { useConsent } from './use-consent'
 import { words } from './words'
 
@@ -52,15 +49,9 @@ export function ConsentBanner({
   onGone,
 }: ConsentBannerProps) {
   const card = useRef<HTMLElement>(null)
-  const consent = useConsent({
-    savedIds,
-    isReopened,
-    onAnswer,
-    takeSupportMoment,
-  })
+  const consent = useConsent({ savedIds, isReopened, onAnswer })
   const isAnswered = consent.answer != null
-  const hasCloseButton =
-    consent.step == 'support' || (isReopened && isAnswered == false)
+  const hasCloseButton = isReopened && isAnswered == false
 
   // By itself the banner never takes the focus. Who opened or answered it is
   // already there, and the pressed button goes away.
@@ -91,8 +82,9 @@ export function ConsentBanner({
   }
 
   function followAnimation(event: ReactAnimationEvent) {
-    if (event.animationName.startsWith('consent-stay')) {
-      consent.goOn()
+    // There was time to read the thank you.
+    if (event.animationName == 'consent-stay') {
+      consent.close()
     }
 
     if (event.animationName == 'consent-leave') {
@@ -122,7 +114,6 @@ export function ConsentBanner({
           <SettingsSwitches consent={consent} />
           <AnswerButtons consent={consent} />
           {consent.answer == 'ok' && <RisingHearts />}
-          {consent.step == 'support' && <SupportLink onOpen={consent.close} />}
           {hasCloseButton && <CloseButton onClose={consent.close} />}
         </section>
       </div>

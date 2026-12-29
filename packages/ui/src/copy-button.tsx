@@ -16,6 +16,7 @@ import { type CopyForApp, copyText } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords, SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
@@ -27,7 +28,7 @@ export type CopyButtonSize = 'sm' | 'md' | 'lg'
 interface CopyButtonProps {
   text: string
   label?: string
-  copiedLabel?: string
+  words?: SomeWords<Pick<SharedWords, 'copy' | 'copied'>>
   variant?: CopyButtonVariant
   size?: CopyButtonSize
   disabled?: boolean
@@ -53,7 +54,7 @@ interface WidthHoldersProps {
 export function CopyButton({
   text,
   label,
-  copiedLabel,
+  words: passedWords,
   variant = 'words',
   size = 'md',
   disabled = false,
@@ -64,7 +65,10 @@ export function CopyButton({
 }: CopyButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords({ copy: label, copied: copiedLabel })
+  const words = useSharedWords({
+    ...passedWords,
+    copy: label ?? passedWords?.copy,
+  })
   const [isCopied, setIsCopied] = useState(false)
   const [copyCount, setCopyCount] = useState(0)
   const shownLabel = pickShownLabel(isCopied, words.copy, words.copied)

@@ -8,6 +8,7 @@ import { NavBar } from 'touchmade/nav-bar'
 import { NavBarLargeTitle, useLargeTitle } from 'touchmade/nav-bar-large-title'
 import { SortDeckCard } from 'touchmade/sort-deck-card'
 import { StoryFace } from 'touchmade/story-viewer-face'
+import { TabsPages } from 'touchmade/tabs-pages'
 import { Text } from 'touchmade/text'
 import { VideoFeed } from 'touchmade/video-feed'
 import { WeekStrip } from 'touchmade/week-strip'
@@ -167,6 +168,26 @@ function hidesTheCardsAtTheSides() {
   expect(listReach(carousel)).toEqual([HEARD, NOT_HEARD])
 }
 
+function readsThePageOfTheChosenTab() {
+  const pages = (
+    <TabsPages
+      fillsHeight={false}
+      isRightToLeft={false}
+      onSelectTab={ignore}
+      pages={[
+        { tab: 'plan', children: <Text>Plan</Text> },
+        { tab: 'team', children: <Text>Team</Text> },
+      ]}
+      position={new Animated.Value(1)}
+      selectedPage={1}
+      tabsId="tabs"
+    />
+  )
+
+  // The other pages are drawn once the width is known.
+  expect(listReach(pages)).toEqual([HEARD])
+}
+
 function readsAnUnchangedLineOnce() {
   const changes = (
     <CompareChanges
@@ -188,5 +209,6 @@ describe('what a screen reader reaches', function describeReach() {
   test('video feed: only the clip in sight', hidesTheClipsOutOfSight)
   test('week strip: the week in sight', readsTheWeekInSight)
   test('deep carousel: only the card in front', hidesTheCardsAtTheSides)
+  test('swiped tabs: the page of the chosen tab', readsThePageOfTheChosenTab)
   test('compared texts: the same line once', readsAnUnchangedLineOnce)
 })

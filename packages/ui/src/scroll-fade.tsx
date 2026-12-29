@@ -147,7 +147,7 @@ export function ScrollFade({
   edges = 'both',
   fadeSize = DEFAULT_FADE_SIZE,
   fadeColor,
-  track: ownTrack,
+  track: passedTrack,
   label,
   contentStyle,
   style,
@@ -156,7 +156,7 @@ export function ScrollFade({
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const usualTrack = useScrollFade(orientation)
-  const track = ownTrack ?? usualTrack
+  const track = passedTrack ?? usualTrack
   const isHorizontal = track.orientation == 'horizontal'
   const fittingSize = fitFadeSize(fadeSize, track.windowLength)
   const faded = pickFadedEdges(edges, {
@@ -168,7 +168,7 @@ export function ScrollFade({
   })
 
   function showContent() {
-    if (ownTrack != null) {
+    if (passedTrack != null) {
       return children
     }
 

@@ -21,7 +21,7 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { SearchMark } from './marks'
 import { Text, TextInput } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -58,10 +58,8 @@ interface SearchBarProps {
   showCancel?: boolean
   // For a search that somebody just opened, so they can type at once.
   autoFocus?: boolean
-  cancelLabel?: string
-  clearLabel?: string
+  words?: SomeWords<SearchBarWords>
   busy?: boolean
-  busyLabel?: string
   disabled?: boolean
   size?: SearchBarSize
   entrance?: EntrancePreset
@@ -109,20 +107,16 @@ export function SearchBar({
   onCancel,
   showCancel = true,
   autoFocus = false,
-  cancelLabel,
-  clearLabel,
+  words: passedWords,
   busy = false,
-  busyLabel,
   disabled = false,
   size = 'md',
   entrance,
   style,
 }: SearchBarProps) {
   const words = useWords('searchBar', englishWords, {
-    search: placeholder,
-    cancel: cancelLabel,
-    clearSearch: clearLabel,
-    searching: busyLabel,
+    ...passedWords,
+    search: placeholder ?? passedWords?.search,
   })
   const spokenLabel = label ?? words.search
   const design = useDesign()

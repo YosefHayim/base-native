@@ -13,6 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
+import type { SharedWords, SomeWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
@@ -30,7 +31,7 @@ interface ExpandingCardProps {
   onOpenChange?: (nextOpen: boolean) => void
   layout?: ExpandingCardLayout
   ratio?: number
-  closeLabel?: string
+  words?: SomeWords<Pick<SharedWords, 'close'>>
   topInset?: number
   bottomInset?: number
   style?: StyleProp<ViewStyle>
@@ -50,12 +51,12 @@ export function ExpandingCard({
   onOpenChange,
   layout = 'column',
   ratio = 1.5,
-  closeLabel: ownCloseLabel,
+  words: passedWords,
   topInset = 0,
   bottomInset = 0,
   style,
 }: ExpandingCardProps) {
-  const closeLabel = useSharedWords({ close: ownCloseLabel }).close
+  const closeLabel = useSharedWords(passedWords).close
   const looks = useLooks(describeLooks)
   const isOnScreen = useIsOnScreen()
   const { isOpen, changeOpen } = useControlledOpen(

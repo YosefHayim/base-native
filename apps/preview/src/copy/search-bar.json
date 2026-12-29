@@ -44,7 +44,7 @@
   "submitTitle": "On submit",
   "submitNote": "onSubmit runs with the typed words when a person presses Search on the keyboard.",
   "submitName": "Recent searches",
-  "submitApi": "onSubmit={rememberSearch}\ncancelLabel=\"Done\"",
+  "submitApi": "onSubmit={rememberSearch}\nwords={{ cancel: 'Done' }}",
   "submitPlaceholder": "Search songs, then press return",
   "submitCancel": "Done",
   "recentTitle": "Recent",
@@ -94,24 +94,14 @@
       "notes": "For a search that somebody just opened, so they can type at once. Default false."
     },
     {
-      "name": "cancelLabel",
-      "kind": "string",
-      "notes": "Default Cancel. The word beside the field."
-    },
-    {
-      "name": "clearLabel",
-      "kind": "string",
-      "notes": "Default Clear search. What a screen reader calls the clear button."
+      "name": "words",
+      "kind": "Partial<SearchBarWords>",
+      "notes": "Replace only the words you want: cancel, clearSearch and searching. The others stay English."
     },
     {
       "name": "busy",
       "kind": "boolean",
       "notes": "Default false. Shows a turning wheel in place of the magnifier. Typing still works."
-    },
-    {
-      "name": "busyLabel",
-      "kind": "string",
-      "notes": "Default Searching. What a screen reader says about the wheel."
     },
     {
       "name": "disabled",

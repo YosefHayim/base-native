@@ -118,7 +118,7 @@ export function EditProfileScreen({
   person,
   flyingPictureId,
   aboutLength = 160,
-  words: ownWords,
+  words: passedWords,
   insets,
   style,
   onChoosePicture,
@@ -126,7 +126,7 @@ export function EditProfileScreen({
   onSave,
   onBack,
 }: EditProfileScreenProps) {
-  const words = useWords('editProfileScreen', englishWords, ownWords)
+  const words = useWords('editProfileScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const nameField = useRef<TextInputInstance>(null)
   const userNameField = useRef<TextInputInstance>(null)
@@ -308,7 +308,7 @@ export function EditProfileScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           <View accessibilityLiveRegion="polite">

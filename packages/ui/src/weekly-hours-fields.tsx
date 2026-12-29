@@ -137,7 +137,7 @@ function HourField({
         invalid={isInvalid}
         isOpen={isOpen}
         label={label}
-        labels={words}
+        words={words}
         limits={limits}
         placeholder=""
         time={time}
@@ -149,7 +149,7 @@ function HourField({
         anchorRef={field}
         format={format}
         isOpen={isOpen}
-        labels={words}
+        words={words}
         limits={limits}
         time={time}
         onClose={closeWheels}

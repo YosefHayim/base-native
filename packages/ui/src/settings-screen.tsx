@@ -87,13 +87,13 @@ export function SettingsScreen({
   groups,
   person,
   version,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
   onBack,
 }: SettingsScreenProps) {
-  const words = useWords('settingsScreen', englishWords, ownWords)
+  const words = useWords('settingsScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const [searched, setSearched] = useState('')
 
@@ -104,7 +104,7 @@ export function SettingsScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       insets={insets}
       picture={picture}
       style={style}

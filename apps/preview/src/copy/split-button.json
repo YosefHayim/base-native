@@ -70,9 +70,9 @@
       "notes": "The rows of the menu, each with label, and optionally onPress, description, icon, selected, destructive and disabled. Required."
     },
     {
-      "name": "menuLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the arrow and the menu. Default More options."
+      "name": "words",
+      "kind": "Partial<SplitButtonWords>",
+      "notes": "Replace only the words you want: moreOptions. The others stay English."
     },
     {
       "name": "open",

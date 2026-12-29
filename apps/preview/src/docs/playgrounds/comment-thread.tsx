@@ -41,7 +41,7 @@ export const commentThreadPlayground = createPlayground({
       onResolvedChange={changesSetting('resolved')}
     />
   ),
-  leavesOut: ['comments', 'defaultResolved', 'labels'],
+  leavesOut: ['comments', 'defaultResolved', 'words'],
   kinds: {
     number: { type: 'number', least: 1, most: 99, step: 1 },
   },

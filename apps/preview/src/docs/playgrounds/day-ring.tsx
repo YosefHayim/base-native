@@ -16,11 +16,10 @@ export const dayRingPlayground = createPlayground({
   start: (
     <DayRing
       disabled={false}
-      endLabel={copy.wakeLabel}
+      words={{ to: copy.wakeLabel, from: copy.bedtimeLabel }}
       longest={1410}
       shortest={30}
       size="md"
-      startLabel={copy.bedtimeLabel}
       step={15}
       value={{ start: 1395, end: 420 }}
       onValueChange={changesSetting('value')}

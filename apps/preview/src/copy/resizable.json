@@ -62,6 +62,11 @@
       "notes": "What a screen reader calls it. Default Panel size."
     },
     {
+      "name": "ResizableHandle words",
+      "kind": "Partial<ResizableWords>",
+      "notes": "Replace only the words you want: panelSize, smaller and larger. The others stay English."
+    },
+    {
       "name": "ResizableHandle style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

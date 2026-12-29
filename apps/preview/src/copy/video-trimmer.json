@@ -104,8 +104,8 @@
       "notes": "Fades it and ignores every touch."
     },
     {
-      "name": "labels",
-      "kind": "Partial<VideoTrimmerLabels>",
+      "name": "words",
+      "kind": "Partial<VideoTrimmerWords>",
       "notes": "Your own words: start, end, length, atLeast, atMost, fine, playhead, frameEarlier, frameLater, chooseHandle."
     },
     {

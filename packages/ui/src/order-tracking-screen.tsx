@@ -149,14 +149,14 @@ export function OrderTrackingScreen({
   onHelp,
   onCopy,
   onBack,
-  words: ownWords,
+  words: passedWords,
   insets,
   style,
 }: OrderTrackingScreenProps) {
   const words = useWords(
     'orderTrackingScreen',
     englishOrderTrackingScreenWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.refreshFailed)
@@ -299,7 +299,7 @@ export function OrderTrackingScreen({
             {words.order.replace('{number}', orderNumber)}
           </Text>
           <CopyButton
-            copiedLabel={words.copied}
+            words={{ copied: words.copied }}
             entrance="none"
             label={words.copyOrderNumber}
             size="sm"

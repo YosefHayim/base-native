@@ -18,6 +18,7 @@ import { ChartShape } from './chart-shape'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { PriceField } from './price-range-fields'
 import {
   countInRange,
@@ -70,8 +71,7 @@ interface PriceRangeProps {
   // The far end also stands for everything above it.
   openEnded?: boolean
   countLabel?: string
-  lowestLabel?: string
-  highestLabel?: string
+  words?: SomeWords<typeof englishWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -105,16 +105,12 @@ export function PriceRange({
   formatValue = String,
   openEnded = false,
   countLabel,
-  lowestLabel,
-  highestLabel,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
 }: PriceRangeProps) {
-  const words = useWords('priceRange', englishWords, {
-    lowestPrice: lowestLabel,
-    highestPrice: highestLabel,
-  })
+  const words = useWords('priceRange', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()

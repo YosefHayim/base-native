@@ -38,7 +38,7 @@ export const documentViewerPlayground = createPlayground({
     'defaultSmallPages',
     'defaultZoom',
     'hits',
-    'labels',
+    'words',
     'page',
     'renderPage',
     'search',

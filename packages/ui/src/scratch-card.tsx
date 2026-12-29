@@ -16,7 +16,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import {
@@ -25,6 +24,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { FallingFlakes, useFlakes } from './scratch-card-flakes'
 import {
@@ -79,7 +79,7 @@ interface ScratchCardProps {
   defaultScratch?: readonly ScratchPoint[]
   variant?: ScratchCardVariant
   label?: string
-  revealLabel?: string
+  words?: SomeWords<typeof englishWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -103,12 +103,12 @@ export function ScratchCard({
   defaultScratch = NO_SCRATCH,
   variant = 'secondary',
   label,
-  revealLabel,
+  words: passedWords,
   style,
 }: ScratchCardProps) {
   const words = useWords('scratchCard', englishWords, {
-    scratchHere: label,
-    reveal: revealLabel,
+    ...passedWords,
+    scratchHere: label ?? passedWords?.scratchHere,
   })
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()

@@ -116,14 +116,14 @@ export function IdentityCheckScreen({
   onDone,
   onHelp,
   onBack,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: IdentityCheckScreenProps) {
   const words = useWords(
     'identityCheckScreen',
     englishIdentityCheckWords,
-    ownWords,
+    passedWords,
   )
   const [step, setStep] = useState(function startStep() {
     return findFirstStep(review)

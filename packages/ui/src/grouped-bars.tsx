@@ -342,12 +342,12 @@ function Bars({
         <Svg height={size.height} width={size.width}>
           {bars.map(function showBar(bar) {
             const { seriesIndex, slot } = bar
-            const ownColor = colors[seriesIndex]
+            const passedColor = colors[seriesIndex]
 
             return (
               <SeriesBox
                 box={bar}
-                color={readSeriesColor(seriesIndex, design, ownColor)}
+                color={readSeriesColor(seriesIndex, design, passedColor)}
                 key={`${seriesIndex}-${slot}`}
                 seriesIndex={seriesIndex}
               />

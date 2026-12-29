@@ -5,6 +5,17 @@ export const countingLinks: readonly LegalLink[] = [
   { label: "PostHog's privacy page", href: 'https://posthog.com/privacy' },
 ]
 
+export const assistantLinks: readonly LegalLink[] = [
+  {
+    label: 'How long Anthropic keeps it',
+    href: 'https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data',
+  },
+  {
+    label: "Anthropic's privacy page",
+    href: 'https://www.anthropic.com/legal/privacy',
+  },
+]
+
 export const pageTotalsLinks: readonly LegalLink[] = [
   {
     label: 'How Cloudflare counts',

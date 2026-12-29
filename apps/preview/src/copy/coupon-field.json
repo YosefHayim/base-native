@@ -87,8 +87,8 @@
       "notes": "How the amount is written, such as de-DE. The app's language by default, or else the device's."
     },
     {
-      "name": "labels",
-      "kind": "Partial<CouponFieldLabels>",
+      "name": "words",
+      "kind": "Partial<CouponFieldWords>",
       "notes": "Other words for couponCode, add, apply, checking, removeCode, codeRemoved, wrong, expired, failed and savings."
     },
     {

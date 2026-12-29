@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { MemoryEditor, ShelfButton } from './memory-shelf-editor'
 import {
   countNotesPerShelf,
@@ -21,7 +22,10 @@ import {
   toggleMemoryPause,
 } from './memory-shelf-list'
 import { MemoryNote } from './memory-shelf-note'
-import { englishMemoryShelfWords } from './memory-shelf-words'
+import {
+  englishMemoryShelfWords,
+  type MemoryShelfWords,
+} from './memory-shelf-words'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
@@ -36,22 +40,7 @@ interface MemoryShelfProps {
   defaultAllPaused?: boolean
   onAllPausedChange?: (isAllPaused: boolean) => void
   title?: string
-  pauseAllLabel?: string
-  resumeAllLabel?: string
-  wordsLabel?: string
-  saveLabel?: string
-  closeLabel?: string
-  pauseLabel?: string
-  resumeLabel?: string
-  removeLabel?: string
-  removedLabel?: string
-  undoLabel?: string
-  pausedLabel?: string
-  newLabel?: string
-  emptyLabel?: string
-  unsavedLabel?: string
-  changedLabel?: string
-  discardLabel?: string
+  words?: SomeWords<MemoryShelfWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -71,43 +60,11 @@ export function MemoryShelf({
   defaultAllPaused = false,
   onAllPausedChange,
   title,
-  pauseAllLabel,
-  resumeAllLabel,
-  wordsLabel,
-  saveLabel,
-  closeLabel,
-  pauseLabel,
-  resumeLabel,
-  removeLabel,
-  removedLabel,
-  undoLabel,
-  pausedLabel,
-  newLabel,
-  emptyLabel,
-  unsavedLabel,
-  changedLabel,
-  discardLabel,
+  words: passedWords,
   style,
 }: MemoryShelfProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('memoryShelf', englishMemoryShelfWords, {
-    pauseAll: pauseAllLabel,
-    resumeAll: resumeAllLabel,
-    rememberedField: wordsLabel,
-    save: saveLabel,
-    close: closeLabel,
-    pause: pauseLabel,
-    resume: resumeLabel,
-    remove: removeLabel,
-    removed: removedLabel,
-    undo: undoLabel,
-    paused: pausedLabel,
-    newMemory: newLabel,
-    nothingRemembered: emptyLabel,
-    unsaved: unsavedLabel,
-    changedTo: changedLabel,
-    discard: discardLabel,
-  })
+  const words = useWords('memoryShelf', englishMemoryShelfWords, passedWords)
   const [memories, changeMemories] = useOwnValue(
     value,
     defaultValue,

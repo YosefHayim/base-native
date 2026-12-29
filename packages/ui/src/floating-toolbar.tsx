@@ -43,6 +43,7 @@ import {
 } from './floating-toolbar-tool'
 import { Icon, type IconName } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { MovingMarker } from './moving-marker'
 import { pickPhoneDirection } from './moving-number'
 import { nameWithChoice } from './spoken-name'
@@ -107,9 +108,7 @@ interface FloatingToolbarProps {
   // The edge it stands at. It grows away from it.
   side?: 'top' | 'bottom'
   label?: string
-  showLabel?: string
-  moreLabel?: string
-  fewerLabel?: string
+  words?: SomeWords<FloatingToolbarWords>
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
@@ -128,18 +127,14 @@ export function FloatingToolbar({
   onOpenChange,
   side = 'bottom',
   label,
-  showLabel,
-  moreLabel,
-  fewerLabel,
+  words: passedWords,
   entrance,
   style,
 }: FloatingToolbarProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('floatingToolbar', englishWords, {
-    tools: label,
-    showTools: showLabel,
-    moreTools: moreLabel,
-    fewerTools: fewerLabel,
+    ...passedWords,
+    tools: label ?? passedWords?.tools,
   })
   const vibrate = useVibration()
   const strength = useMarkerStrength()

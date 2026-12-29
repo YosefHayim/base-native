@@ -15,7 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { followPageMoves } from './feature-tour-page'
 import { drawInsideRing } from './inside-ring'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
   isOnScreen,
@@ -60,11 +60,7 @@ interface SourcePeekProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   onSourcePress?: (source: PeekSource) => void
-  sourceLabel?: string
-  openLabel?: string
-  closeLabel?: string
-  previousLabel?: string
-  nextLabel?: string
+  words?: SomeWords<SourcePeekWords>
   style?: StyleProp<TextStyle>
 }
 
@@ -75,11 +71,7 @@ export function SourcePeek({
   defaultOpen = false,
   onOpenChange,
   onSourcePress = openInBrowser,
-  sourceLabel,
-  openLabel,
-  closeLabel,
-  previousLabel,
-  nextLabel,
+  words: passedWords,
   style,
 }: SourcePeekProps) {
   const looks = useLooks(describeLooks)
@@ -97,22 +89,7 @@ export function SourcePeek({
   const [isOnlyHovered, setIsOnlyHovered] = useState(false)
 
   const isPinned = isOpen && isOnlyHovered == false
-  let writeOwnSourceNumber: ((number: string) => string) | undefined
-
-  // The app's own word for "Source" stands before the number.
-  if (sourceLabel != null) {
-    writeOwnSourceNumber = function writeSourceNumber(number: string) {
-      return `${sourceLabel} ${number}`
-    }
-  }
-
-  const words = useWords('sourcePeek', englishWords, {
-    sourceNumber: writeOwnSourceNumber,
-    open: openLabel,
-    close: closeLabel,
-    previousSource: previousLabel,
-    nextSource: nextLabel,
-  })
+  const words = useWords('sourcePeek', englishWords, passedWords)
   const spokenName = words.sourceNumber(label)
 
   // A card that the mouse only visits lets the page scroll on without it.

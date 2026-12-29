@@ -26,7 +26,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
 import {
@@ -103,13 +103,7 @@ interface PhotoGridProps<Photo extends PhotoGridPhoto> {
   // Without a height the grid fills the space its parent gives it.
   height?: number
   tools?: boolean
-  chooseLabel?: string
-  doneLabel?: string
-  chooseDayLabel?: string
-  largerLabel?: string
-  smallerLabel?: string
-  emptyLabel?: string
-  formatCount?: (count: number) => string
+  words?: SomeWords<PhotoGridWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -143,34 +137,12 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   columnChoices = USUAL_COLUMNS,
   height,
   tools = true,
-  chooseLabel,
-  doneLabel,
-  chooseDayLabel,
-  largerLabel,
-  smallerLabel,
-  emptyLabel,
-  formatCount,
+  words: passedWords,
   style,
   entrance,
 }: PhotoGridProps<Photo>) {
   const looks = useLooks(describeLooks)
-  let ownChooseDay: ((day: string) => string) | undefined
-
-  if (chooseDayLabel != null) {
-    ownChooseDay = function writeOwnChooseDay(day: string) {
-      return `${chooseDayLabel} ${day}`
-    }
-  }
-
-  const words = useWords('photoGrid', englishWords, {
-    choose: chooseLabel,
-    done: doneLabel,
-    chooseDay: ownChooseDay,
-    largerPhotos: largerLabel,
-    smallerPhotos: smallerLabel,
-    noPhotos: emptyLabel,
-    chosenCount: formatCount,
-  })
+  const words = useWords('photoGrid', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 

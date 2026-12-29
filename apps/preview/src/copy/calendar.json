@@ -141,8 +141,8 @@
       "notes": "Adds a button that picks today. Off by default."
     },
     {
-      "name": "Calendar labels",
-      "kind": "Partial<CalendarLabels>",
+      "name": "Calendar words",
+      "kind": "Partial<CalendarWords>",
       "notes": "Its words: today, chooseMonth, chooseYear, backToDays, previousMonth, nextMonth, previousYear, nextYear, previousYears, nextYears, days, months and years. English by default."
     },
     {

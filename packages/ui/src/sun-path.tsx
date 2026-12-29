@@ -17,6 +17,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
+import type { SomeWords } from './language'
 import {
   MovingNumber,
   type NumberEffect,
@@ -78,8 +79,7 @@ interface SunPathProps {
   step?: number
   size?: SunPathSize
   label?: string
-  sunriseLabel?: string
-  sunsetLabel?: string
+  words?: SomeWords<SunPathWords>
   formatTime?: (minute: number) => string
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
@@ -123,18 +123,16 @@ export function SunPath({
   step = 5,
   size = 'md',
   label,
-  sunriseLabel,
-  sunsetLabel,
+  words: passedWords,
   formatTime = writeTime,
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
   style,
 }: SunPathProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect)
+  const numberEffect = useNumberEffect(passedNumberEffect)
   const words = useWords('sunPath', englishWords, {
-    timeOfDay: label,
-    sunrise: sunriseLabel,
-    sunset: sunsetLabel,
+    ...passedWords,
+    timeOfDay: label ?? passedWords?.timeOfDay,
   })
   const direction = useDirection()
   const [currentMinute, setCurrentMinute] = useOwnValue(

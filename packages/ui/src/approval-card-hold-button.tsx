@@ -10,8 +10,8 @@ import {
   View,
 } from 'react-native'
 import {
-  type ApprovalLabels,
   type ApprovalRisk,
+  type ApprovalWords,
   hasSlidAway,
   pickHoldMilliseconds,
 } from './approval-card-rules'
@@ -31,7 +31,7 @@ import { useRightToLeft } from './use-right-to-left'
 interface HoldButtonProps {
   // Everything the card asks, in one text that changes when the words do.
   question: string
-  labels: ApprovalLabels
+  words: ApprovalWords
   risk: ApprovalRisk
   progress: Animated.Value
   onApprove: () => void
@@ -39,7 +39,7 @@ interface HoldButtonProps {
 
 export function HoldButton({
   question,
-  labels,
+  words,
   risk,
   progress,
   onApprove,
@@ -120,10 +120,10 @@ export function HoldButton({
 
   function pickLabel() {
     if (isAskingAgain) {
-      return labels.pressAgain
+      return words.pressAgain
     }
 
-    return labels.hold
+    return words.hold
   }
 
   function letGo() {
@@ -221,7 +221,7 @@ export function HoldButton({
   return (
     <View
       accessibilityActions={[{ name: 'activate', label }]}
-      accessibilityHint={labels.hint}
+      accessibilityHint={words.hint}
       accessibilityLabel={label}
       accessibilityRole="button"
       accessible={true}

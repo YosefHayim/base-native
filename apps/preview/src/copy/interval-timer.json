@@ -89,7 +89,7 @@
       "notes": "How large the disc is. Default md. It never gets wider than its place."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<IntervalTimerWords>",
       "notes": "Other words for the steps, the rounds and the buttons."
     },

@@ -71,18 +71,18 @@ export function WhatsNewScreen({
   version,
   changes,
   onDone,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
   onBack,
 }: WhatsNewScreenProps) {
-  const words = useWords('whatsNewScreen', englishWords, ownWords)
+  const words = useWords('whatsNewScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
 
   return (
     <ScreenFrame
-      backLabel={words.close}
+      words={{ back: words.close }}
       backSign="close"
       footer={<ScreenButton label={words.goOn} onPress={onDone} />}
       insets={insets}

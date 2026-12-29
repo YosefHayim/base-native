@@ -106,19 +106,9 @@
       "notes": "The line that stays when the work is done. Without it, the number of steps, such as 5 steps."
     },
     {
-      "name": "workingLabel",
-      "kind": "string",
-      "notes": "The line above the steps during the work. Default Working. A folded trail shows the running step instead."
-    },
-    {
-      "name": "waitingLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the dot of a step that waits. Default Waiting."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "The word at the end of a failed step. Default Failed."
+      "name": "words",
+      "kind": "Partial<ThinkingTrailWords>",
+      "notes": "Replace only the words you want: working, waiting and failed. The others stay English."
     },
     {
       "name": "style",

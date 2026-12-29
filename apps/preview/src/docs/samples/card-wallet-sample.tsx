@@ -15,7 +15,7 @@ export function CardWalletSample() {
         cards={everydayCards}
         defaultValue="train"
         label={copy.walletLabel}
-        putBackLabel={copy.putBack}
+        words={{ putBack: copy.putBack }}
       />
     </FittedSample>
   )

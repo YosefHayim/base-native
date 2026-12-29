@@ -26,14 +26,9 @@
       "notes": "Stands there while nothing is changed, such as who saved last."
     },
     {
-      "name": "saveLabel",
-      "kind": "string",
-      "notes": "Default: Save."
-    },
-    {
-      "name": "savedLabel",
-      "kind": "string",
-      "notes": "Shown for a moment after it worked. Default: Saved."
+      "name": "words",
+      "kind": "Partial<SectionFooterWords>",
+      "notes": "Replace only the words you want: save and saved. The others stay English."
     },
     {
       "name": "style",

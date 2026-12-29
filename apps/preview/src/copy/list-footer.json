@@ -27,16 +27,16 @@
   "statusTitle": "Every status",
   "statusNote": "All of them have the same height, so the list does not jump.",
   "idleName": "More to load",
-  "idleApi": "status=\"idle\"\nonLoadMore\nmoreLabel",
+  "idleApi": "status=\"idle\"\nonLoadMore\nwords={{ loadMore: … }}",
   "idleMore": "Show older messages",
   "loadingName": "Loading",
-  "loadingApi": "status=\"loading\"\nloadingLabel",
+  "loadingApi": "status=\"loading\"\nwords={{ loadingMore: … }}",
   "loadingWords": "Loading 20 more photos",
   "errorName": "It failed",
-  "errorApi": "status=\"error\"\nonRetry\nerrorMessage",
+  "errorApi": "status=\"error\"\nonRetry\nwords={{ loadingFailed: … }}",
   "errorWords": "Reviews did not load.",
   "endName": "Nothing left",
-  "endApi": "status=\"end\"\nendMessage",
+  "endApi": "status=\"end\"\nwords={{ endReached: … }}",
   "endWords": "You have seen all 48 flats",
   "installCommand": "npx touchmade add list-footer",
   "manualImport": "import { ListFooter } from 'touchmade/list-footer'",
@@ -63,29 +63,9 @@
       "notes": "Optional. Try again after an error. Default onLoadMore."
     },
     {
-      "name": "moreLabel",
-      "kind": "string",
-      "notes": "Default Load more."
-    },
-    {
-      "name": "loadingLabel",
-      "kind": "string",
-      "notes": "Default Loading more."
-    },
-    {
-      "name": "errorMessage",
-      "kind": "string",
-      "notes": "Default Could not load more."
-    },
-    {
-      "name": "retryLabel",
-      "kind": "string",
-      "notes": "Default Try again."
-    },
-    {
-      "name": "endMessage",
-      "kind": "string",
-      "notes": "Default You have seen everything."
+      "name": "words",
+      "kind": "Partial<ListFooterWords>",
+      "notes": "Replace only the words you want: loadMore, loadingMore, loadingFailed, tryAgain and endReached. The others stay English."
     },
     {
       "name": "style",

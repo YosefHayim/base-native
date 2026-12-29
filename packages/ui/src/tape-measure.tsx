@@ -21,6 +21,7 @@ import {
   useVibration,
 } from './design-provider'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
   CASE_LONG,
@@ -70,6 +71,7 @@ interface TapeMeasureProps {
   numberEffect?: NumberEffect
   layout?: TapeMeasureLayout
   disabled?: boolean
+  words?: SomeWords<TapeMeasureWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -105,12 +107,16 @@ export function TapeMeasure({
   numberEffect,
   layout = 'horizontal',
   disabled = false,
+  words: passedWords,
   style,
 }: TapeMeasureProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const labels = useWords('tapeMeasure', englishWords, { length: label })
+  const words = useWords('tapeMeasure', englishWords, {
+    ...passedWords,
+    length: label ?? passedWords?.length,
+  })
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -397,8 +403,8 @@ export function TapeMeasure({
 
   // As wide on each side of the marker, so the figure stands right above it.
   const readoutPlace = { width: 2 * (length - readMarkerAlong(length)) }
-  const words = formatValue(shownValue)
-  const spokenWords = `${words} ${unitLabel}`.trim()
+  const writtenValue = formatValue(shownValue)
+  const spokenWords = `${writtenValue} ${unitLabel}`.trim()
 
   return (
     <View
@@ -423,7 +429,7 @@ export function TapeMeasure({
             numberOfLines={1}
             style={looks.figure}
           >
-            {words}
+            {writtenValue}
           </MovingNumber>
           {unitLabel != '' && (
             <Text numberOfLines={1} style={looks.unit}>
@@ -438,7 +444,7 @@ export function TapeMeasure({
         accessibilityValue={describeForScreenReader()}
         accessible={true}
         aria-disabled={disabled}
-        aria-label={labels.length}
+        aria-label={words.length}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}

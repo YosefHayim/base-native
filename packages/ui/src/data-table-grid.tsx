@@ -63,7 +63,7 @@ const FIRST_HEADING: ActiveCell = { row: -1, column: 0 }
 export function DataTableGrid({ style }: DataTableGridProps) {
   const looks = useLooks(describeLooks)
   const table = useDataTable()
-  const { labels, rowHeight, mostHeight, shownColumns, isSelectable } = table
+  const { words, rowHeight, mostHeight, shownColumns, isSelectable } = table
   const { lines } = table.shownPage
 
   const [active, setActive] = useState(FIRST_HEADING)
@@ -213,7 +213,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
             <RowCheck
               checked={headerCheck}
               isActive={active.row == -1 && active.column == 0}
-              label={labels.selectShown}
+              label={words.selectShown}
               onFocus={focusHeaderCheck}
               onPress={checkEveryRow}
             />
@@ -261,7 +261,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
         line={line}
         rowHeight={rowHeight}
         rowNumber={Math.max(table.shownPage.from, 1) + index + 1}
-        selectLabel={labels.selectRow}
+        selectLabel={words.selectRow}
       />
     )
   })
@@ -278,7 +278,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
   let spokenWait = ''
 
   if (table.status == 'loading') {
-    spokenWait = labels.loading
+    spokenWait = words.loading
   }
 
   return (
@@ -329,7 +329,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
 }
 
 function AfterRows() {
-  const { view, moreStatus, onLoadMore, onRetry, labels } = useDataTable()
+  const { view, moreStatus, onLoadMore, onRetry, words } = useDataTable()
 
   switch (view) {
     case 'loading':
@@ -349,10 +349,9 @@ function AfterRows() {
         <ListFooter
           automatic
           entrance="none"
-          loadingLabel={labels.loadingMore}
+          words={{ loadingMore: words.loadingMore, tryAgain: words.tryAgain }}
           onLoadMore={onLoadMore}
           onRetry={onRetry ?? onLoadMore}
-          retryLabel={labels.tryAgain}
           status={moreStatus}
         />
       )

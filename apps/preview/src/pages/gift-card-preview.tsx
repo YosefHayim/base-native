@@ -64,7 +64,7 @@ export function GiftCardPreview() {
                 currency="ILS"
                 defaultOpen={false}
                 from={copy.hebrewFrom}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 locale="he-IL"
                 message={copy.hebrewMessage}
                 to={copy.hebrewTo}

@@ -37,8 +37,10 @@ export function WeekStripPreview() {
           <WeekStrip
             defaultValue={chosenDay}
             locale="pt-PT"
-            nextLabel={copy.localeNext}
-            previousLabel={copy.localePrevious}
+            words={{
+              nextWeek: copy.localeNext,
+              previousWeek: copy.localePrevious,
+            }}
           />
         </SampleCase>
       </SampleGroup>

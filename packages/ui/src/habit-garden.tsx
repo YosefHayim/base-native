@@ -30,6 +30,7 @@ import {
   pickPlantDesign,
   pickPlantKind,
 } from './habit-garden-plants'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -90,10 +91,8 @@ interface HabitGardenProps {
   onHabitPress?: (habitId: string) => void
   variant?: HabitGardenVariant
   size?: HabitGardenSize
-  formatDays?: (days: number) => string
-  formatMissedDays?: (missedDays: number) => string
+  words?: SomeWords<HabitGardenWords>
   numberEffect?: NumberEffect
-  stageLabels?: Readonly<Record<HabitStage, string>>
   style?: StyleProp<ViewStyle>
 }
 
@@ -120,18 +119,12 @@ export function HabitGarden({
   onHabitPress,
   variant = 'natural',
   size = 'md',
-  formatDays,
-  formatMissedDays,
+  words: passedWords,
   numberEffect,
-  stageLabels,
   style,
 }: HabitGardenProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('habitGarden', englishWords, {
-    days: formatDays,
-    missedDays: formatMissedDays,
-    ...stageLabels,
-  })
+  const words = useWords('habitGarden', englishWords, passedWords)
   const scale = pickScale(size)
   const soilPlace = { top: PLANT_HEIGHT * scale }
 

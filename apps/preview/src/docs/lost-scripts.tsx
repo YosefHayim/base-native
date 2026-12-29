@@ -142,7 +142,7 @@ const looks: Record<'place' | 'message' | 'button', CSSProperties> = {
     backgroundColor: docsColors.surface,
     boxShadow: docsColors.sheetShadow,
     color: design.foreground,
-    font: '14px/20px system-ui, sans-serif',
+    font: '14px/20px var(--site-font)',
   },
   button: {
     flex: 'none',
@@ -152,7 +152,7 @@ const looks: Record<'place' | 'message' | 'button', CSSProperties> = {
     borderRadius: 10,
     backgroundColor: design.primary,
     color: design.primaryForeground,
-    font: '600 14px/20px system-ui, sans-serif',
+    font: '600 14px/20px var(--site-font)',
     cursor: 'pointer',
   },
 }

@@ -17,6 +17,7 @@ import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import {
   BarProgress,
   FocusEdge,
@@ -76,7 +77,7 @@ interface MiniPlayerProps {
   playing: boolean
   onPlayingChange: (playing: boolean) => void
   // Play was pressed, and the sound is still on its way.
-  loading?: boolean
+  busy?: boolean
   position?: number
   seconds?: number
   onNext?: () => void
@@ -84,7 +85,7 @@ interface MiniPlayerProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   panel?: ReactNode
-  panelLabel?: string
+  words?: SomeWords<MiniPlayerWords>
   panelOpen?: boolean
   defaultPanelOpen?: boolean
   onPanelOpenChange?: (open: boolean) => void
@@ -92,11 +93,6 @@ interface MiniPlayerProps {
   tabBarHeight?: number
   topInset?: number
   bottomInset?: number
-  openLabel?: string
-  closeLabel?: string
-  playLabel?: string
-  pauseLabel?: string
-  nextLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -130,7 +126,7 @@ export function MiniPlayer({
   children,
   playing,
   onPlayingChange,
-  loading = false,
+  busy = false,
   position,
   seconds = 0,
   onNext,
@@ -138,7 +134,7 @@ export function MiniPlayer({
   defaultOpen = false,
   onOpenChange,
   panel,
-  panelLabel,
+  words: passedWords,
   panelOpen,
   defaultPanelOpen = false,
   onPanelOpenChange,
@@ -146,21 +142,9 @@ export function MiniPlayer({
   tabBarHeight = 0,
   topInset = 0,
   bottomInset = 0,
-  openLabel,
-  closeLabel,
-  playLabel,
-  pauseLabel,
-  nextLabel,
   style,
 }: MiniPlayerProps) {
-  const words = useWords('miniPlayer', englishWords, {
-    lyrics: panelLabel,
-    openPlayer: openLabel,
-    closePlayer: closeLabel,
-    play: playLabel,
-    pause: pauseLabel,
-    next: nextLabel,
-  })
+  const words = useWords('miniPlayer', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -784,14 +768,14 @@ export function MiniPlayer({
               <Pressable
                 accessibilityLabel={playWords}
                 accessibilityRole="button"
-                aria-busy={playing && loading}
+                aria-busy={playing && busy}
                 disabled={isOpen}
                 onPress={togglePlaying}
                 style={pickButtonLook}
               >
                 <PlayPauseMark
                   color={design.foreground}
-                  loading={loading}
+                  busy={busy}
                   playing={playing}
                   side={28}
                 />
@@ -818,7 +802,7 @@ export function MiniPlayer({
           {position != null && seconds > 0 && (
             <Animated.View style={[looks.progressPlace, { opacity: barLight }]}>
               <BarProgress
-                playing={playing && loading == false}
+                playing={playing && busy == false}
                 position={position}
                 seconds={seconds}
               />

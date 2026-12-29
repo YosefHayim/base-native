@@ -17,6 +17,7 @@ import {
 } from 'react-native'
 import type { ColorToken, Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import {
   CARD_SHIFT,
   describeMoves,
@@ -57,8 +58,7 @@ interface LivePillProps {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
-  detailsLabel?: string
-  progressLabel?: string
+  words?: SomeWords<LivePillWords>
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
 }
@@ -93,15 +93,11 @@ export function LivePill({
   open,
   defaultOpen = false,
   onOpenChange,
-  detailsLabel,
-  progressLabel,
+  words: passedWords,
   numberEffect,
   style,
 }: LivePillProps) {
-  const words = useWords('livePill', englishWords, {
-    details: detailsLabel,
-    progress: progressLabel,
-  })
+  const words = useWords('livePill', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

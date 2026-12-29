@@ -16,6 +16,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { writeDuration } from './duration-text'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords, WordsOfControls } from './language'
 import { PlayButton, type PlayMarkKind } from './play-button'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -64,6 +65,7 @@ interface VideoPlayerProps {
   preload?: VideoPreload
   // Your own player in place of the browser's, such as expo-video on a phone.
   renderVideo?: (surface: VideoSurfaceProps) => ReactNode
+  words?: SomeWords<WordsOfControls['videoPlayer']>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -195,7 +197,9 @@ function Poster({
   showVeil,
   size,
   thumbnailUrl,
+  words: passedWords,
 }: {
+  words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
   onPlay: () => void
   showVeil: boolean
@@ -203,7 +207,7 @@ function Poster({
   thumbnailUrl: string | null
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -248,7 +252,9 @@ function ProgressTrack({
   trackWidth,
   onSeek,
   onTrackWidth,
+  words: passedWords,
 }: {
+  words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   durationSeconds: number
   isVisible: boolean
   ratio: number
@@ -257,7 +263,7 @@ function ProgressTrack({
   onTrackWidth: (width: number) => void
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -306,13 +312,15 @@ function VolumeButton({
   isVisible,
   onPress,
   volume,
+  words: passedWords,
 }: {
+  words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
   onPress: () => void
   volume: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -373,7 +381,9 @@ function ControlBar({
   size,
   trackWidth,
   volume,
+  words: passedWords,
 }: {
+  words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   volume: number
   currentSeconds: number
   durationSeconds: number
@@ -392,7 +402,7 @@ function ControlBar({
   trackWidth: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
   const showsTime = readShowsTime(size)
   let muteLabel = words.mute
 
@@ -407,7 +417,12 @@ function ControlBar({
   const showsLength = showsTime && isLengthKnown
 
   const playButton = hasPlayButton && (
-    <PlayButton mark={mark} size="sm" onPress={onPlay} />
+    <PlayButton
+      mark={mark}
+      size="sm"
+      words={{ play: passedWords?.play }}
+      onPress={onPlay}
+    />
   )
 
   const seekLine = (
@@ -418,6 +433,7 @@ function ControlBar({
         isVisible={showsTime}
         ratio={ratio}
         trackWidth={trackWidth}
+        words={passedWords}
         onSeek={onSeek}
         onTrackWidth={onTrackWidth}
       />
@@ -438,6 +454,7 @@ function ControlBar({
       <VolumeButton
         isVisible={showsVolume}
         volume={volume}
+        words={passedWords}
         onPress={onVolume}
       />
       <SpeedButton
@@ -488,6 +505,7 @@ export function VideoPlayer({
   seconds = 0,
   preload = 'metadata',
   renderVideo,
+  words: passedWords,
   style,
   entrance,
 }: VideoPlayerProps) {
@@ -635,6 +653,7 @@ export function VideoPlayer({
             showVeil={showThumbnailOverlay}
             size={size}
             thumbnailUrl={posterUrl}
+            words={passedWords}
             onPlay={handlePlayPress}
           />
 
@@ -649,6 +668,7 @@ export function VideoPlayer({
             size={size}
             trackWidth={trackWidth}
             volume={volume}
+            words={passedWords}
             onFullscreen={handleFullscreenPress}
             onMute={handleMutePress}
             onPlay={handlePlayPress}

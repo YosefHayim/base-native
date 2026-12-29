@@ -21,7 +21,7 @@ export const codeScannerPlayground = createPlayground({
   start: (
     <CodeScanner
       onTorchChange={changesSetting('torch')}
-      searchingLabel={copy.showcaseSearching}
+      words={{ searching: copy.showcaseSearching }}
       status="searching"
       style={scannerWidth}
       torch={false}

@@ -89,7 +89,7 @@ export function MoodSlider({
   value,
   defaultValue = 50,
   onValueChange,
-  words: ownWords,
+  words: passedWords,
   step = 1,
   variant = 'mood',
   size = 'md',
@@ -100,7 +100,7 @@ export function MoodSlider({
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const usual = useWords('moodSlider', englishWords)
-  const words = ownWords ?? [
+  const words = passedWords ?? [
     usual.awful,
     usual.bad,
     usual.okay,

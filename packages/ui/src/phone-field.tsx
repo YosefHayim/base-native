@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { ChevronDownMark } from './marks'
 import {
   describeField,
@@ -61,10 +62,7 @@ interface PhoneFieldProps extends TypedFieldProps {
   defaultCountry?: string
   countries?: readonly string[]
   countryNames?: Readonly<Record<string, string>>
-  countryLabel?: string
-  searchLabel?: string
-  emptyLabel?: string
-  closeLabel?: string
+  words?: SomeWords<PhoneFieldWords>
 }
 
 // The closing list first gives the focus back to the button.
@@ -78,10 +76,7 @@ export function PhoneField({
   defaultCountry = 'US',
   countries,
   countryNames,
-  countryLabel,
-  searchLabel,
-  emptyLabel,
-  closeLabel,
+  words: passedWords,
   placeholder,
   description,
   error,
@@ -89,12 +84,7 @@ export function PhoneField({
   style,
   entrance,
 }: PhoneFieldProps) {
-  const words = useWords('phoneField', englishWords, {
-    country: countryLabel,
-    searchCountries: searchLabel,
-    noCountryFound: emptyLabel,
-    closeList: closeLabel,
-  })
+  const words = useWords('phoneField', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const noteId = useId()

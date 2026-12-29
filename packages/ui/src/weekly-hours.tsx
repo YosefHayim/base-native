@@ -4,7 +4,7 @@ import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useLanguage, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { WeekStart } from './language'
+import type { SomeWords, WeekStart } from './language'
 import { type Clock, useTimeFormat } from './time-picker-words'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
@@ -42,7 +42,7 @@ interface WeeklyHoursProps {
   clock?: Clock
   minuteStep?: number
   disabled?: boolean
-  labels?: Partial<WeeklyHoursWords>
+  words?: SomeWords<WeeklyHoursWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -57,7 +57,7 @@ export function WeeklyHours({
   clock,
   minuteStep = 15,
   disabled = false,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: WeeklyHoursProps) {
@@ -74,7 +74,7 @@ export function WeeklyHours({
   const looks = useLooks(describeLooks)
   const language = useLanguage()
   const format = useTimeFormat(clock)
-  const words = useWords('weeklyHours', englishWeeklyHoursWords, labels)
+  const words = useWords('weeklyHours', englishWeeklyHoursWords, passedWords)
   const moment = useWeekMoment(now)
 
   const days = listDaysFrom(weekStartsOn ?? language.weekStartsOn)

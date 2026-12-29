@@ -24,6 +24,7 @@ import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
   isDifferent,
@@ -86,9 +87,7 @@ interface PlanComparisonProps {
   defaultValue?: string
   onValueChange?: (planName: string) => void
   defaultDifferencesOnly?: boolean
-  differencesLabel?: string
-  includedLabel?: string
-  missingLabel?: string
+  words?: SomeWords<PlanComparisonWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -128,18 +127,12 @@ export function PlanComparison({
   defaultValue,
   onValueChange,
   defaultDifferencesOnly = false,
-  differencesLabel,
-  includedLabel,
-  missingLabel,
+  words: passedWords,
   style,
   entrance,
 }: PlanComparisonProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('planComparison', englishWords, {
-    onlyDifferences: differencesLabel,
-    included: includedLabel,
-    notIncluded: missingLabel,
-  })
+  const words = useWords('planComparison', englishWords, passedWords)
   const { fontScale } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)

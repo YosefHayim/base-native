@@ -65,13 +65,13 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({
   pages,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onStart,
   onSignIn,
 }: WelcomeScreenProps) {
-  const words = useWords('welcomeScreen', englishWords, ownWords)
+  const words = useWords('welcomeScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const windowSize = useWindowDimensions()
   // A page that is built ahead of time doesn't know the window yet.

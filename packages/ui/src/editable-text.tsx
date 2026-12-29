@@ -15,12 +15,13 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTextToSave } from './editable-text-rules'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
 import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
-export interface EditableTextLabels {
+export interface EditableTextWords {
   saving: string
   saved: string
   refused: string
@@ -38,7 +39,7 @@ interface EditableTextProps {
   required?: boolean
   maxLength?: number
   disabled?: boolean
-  labels?: Partial<EditableTextLabels>
+  words?: SomeWords<EditableTextWords>
   textStyle?: StyleProp<TextStyle>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -64,7 +65,7 @@ export function EditableText({
   required = false,
   maxLength,
   disabled = false,
-  labels,
+  words: passedWords,
   textStyle,
   style,
   entrance,
@@ -79,7 +80,7 @@ export function EditableText({
   const [saveState, setSaveState] = useState<SaveState>('resting')
   const [reason, setReason] = useState('')
 
-  const words = useWords('editableText', englishWords, labels)
+  const words = useWords('editableText', englishWords, passedWords)
   const shownText = typedText ?? savedText
   const isSaving = saveState == 'saving'
   const lettersLook = [looks.letters, textStyle]
@@ -268,7 +269,7 @@ const FRAME_REACH = 6
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    editableText: EditableTextLabels
+    editableText: EditableTextWords
   }
 }
 
@@ -282,7 +283,7 @@ const englishWords = {
 interface SpokenWords {
   saveState: SaveState
   reason: string
-  words: EditableTextLabels
+  words: EditableTextWords
 }
 
 function pickSpokenWords({ saveState, reason, words }: SpokenWords): string {

@@ -115,12 +115,12 @@ export function RankedList({
   onValueChange,
   formatValue = String,
   mostRows = 5,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: RankedListProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('rankedList', englishWords, ownWords)
+  const words = useWords('rankedList', englishWords, passedWords)
   const locale = useLocale()
   const [currentName, changeCurrentName] = useOwnValue(
     value,

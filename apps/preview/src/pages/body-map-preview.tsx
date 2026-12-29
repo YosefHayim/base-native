@@ -28,6 +28,12 @@ const REPORT: BodyMapValue = {
 
 const KNEE_PAIN: BodyMapValue = { 'left-knee': 2 }
 
+const PORTUGUESE_AREAS: Partial<Record<string, string>> = copy.wordsAreas
+
+function writeAreaName(areaId: string): string {
+  return PORTUGUESE_AREAS[areaId] ?? areaId
+}
+
 // One drawing is 0.4 MB of the page, so each waits until somebody comes near.
 const SMALL_MAP_HEIGHT = 368
 
@@ -73,14 +79,16 @@ export function BodyMapPreview() {
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <LateSample height={SMALL_MAP_HEIGHT}>
             <BodyMap
-              areaLabels={copy.wordsAreas}
               defaultValue={KNEE_PAIN}
               label={copy.wordsLabel}
-              leftLabel={copy.wordsLeft}
+              words={{
+                areaName: writeAreaName,
+                leftLetter: copy.wordsLeft,
+                rightLetter: copy.wordsRight,
+                showBack: copy.wordsBack,
+                showFront: copy.wordsFront,
+              }}
               levelLabels={copy.wordsLevels}
-              rightLabel={copy.wordsRight}
-              showBackLabel={copy.wordsBack}
-              showFrontLabel={copy.wordsFront}
               size="sm"
             />
           </LateSample>

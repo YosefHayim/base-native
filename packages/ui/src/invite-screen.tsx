@@ -53,10 +53,10 @@ export function InviteScreen({
   onCopy,
   onBack,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: InviteScreenProps) {
-  const words = useWords('inviteScreen', englishInviteScreenWords, ownWords)
+  const words = useWords('inviteScreen', englishInviteScreenWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)
@@ -80,7 +80,7 @@ export function InviteScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           <View accessibilityLiveRegion="polite">
@@ -210,7 +210,7 @@ function CopyLine({
       </View>
 
       <CopyButton
-        copiedLabel={copiedLabel}
+        words={{ copied: copiedLabel }}
         entrance="none"
         label={copyLabel}
         size="lg"

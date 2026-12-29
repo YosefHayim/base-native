@@ -111,12 +111,12 @@ export function HundredSquares({
   onValueChange,
   formatValue = String,
   mostParts = 5,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: HundredSquaresProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('hundredSquares', englishWords, ownWords)
+  const words = useWords('hundredSquares', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [chosenName, changeChosenName] = useOwnValue(

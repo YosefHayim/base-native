@@ -31,6 +31,7 @@ import {
   removeOptionalFilters,
 } from './filter-bar-rules'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { CloseMark, PlusMark } from './marks'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -42,11 +43,11 @@ export type { Filter, FilterChoices, FilterOption } from './filter-bar-rules'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    filterBar: FilterBarLabels
+    filterBar: FilterBarWords
   }
 }
 
-interface FilterBarLabels {
+interface FilterBarWords {
   addFilter: string
   remove: string
   clear: string
@@ -72,7 +73,7 @@ interface FilterBarProps {
   onValueChange?: (choices: FilterChoices) => void
   // What is left, such as "3 expenses". A screen reader says every change.
   summary?: string
-  labels?: Partial<FilterBarLabels>
+  words?: SomeWords<FilterBarWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -85,13 +86,13 @@ export function FilterBar({
   defaultValue = NOTHING_CHOSEN,
   onValueChange,
   summary,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: FilterBarProps) {
   const looks = useLooks(describeLooks)
   const rowHeight = useRowHeight()
-  const words = useWords('filterBar', englishWords, labels)
+  const words = useWords('filterBar', englishWords, passedWords)
   const [choices, changeChoices] = useOwnValue(
     value,
     defaultValue,

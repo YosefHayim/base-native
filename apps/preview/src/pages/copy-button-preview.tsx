@@ -14,7 +14,7 @@ export function CopyButtonPreview() {
       <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <CopyButton
-            copiedLabel={copy.wordsCopied}
+            words={{ copied: copy.wordsCopied }}
             entrance="none"
             label={copy.wordsLabel}
             text={copy.wordsText}

@@ -23,7 +23,7 @@ import {
 import {
   readTimeNow,
   type TimeFormat,
-  type TimePickerLabels,
+  type TimePickerWords,
   writeTime,
 } from './time-picker-words'
 
@@ -33,7 +33,7 @@ interface TimeFieldProps {
   onTimeChange: (time: number | null) => void
   limits: TimeLimits
   format: TimeFormat
-  labels: TimePickerLabels
+  words: TimePickerWords
   placeholder: string
   isOpen: boolean
   onOpenPress: () => void
@@ -65,7 +65,7 @@ function TypedTimeField({
   onTimeChange,
   limits,
   format,
-  labels,
+  words,
   placeholder,
   isOpen,
   onOpenPress,
@@ -87,7 +87,7 @@ function TypedTimeField({
 
   function refuseTypedText() {
     setIsRefused(true)
-    setNote(labels.notATime(writeTime(EXAMPLE_TIME, format)))
+    setNote(words.notATime(writeTime(EXAMPLE_TIME, format)))
   }
 
   function takeTypedText() {
@@ -120,7 +120,7 @@ function TypedTimeField({
     }
 
     if (closestTime != typedTime) {
-      setNote(labels.movedTime(writeTime(closestTime, format)))
+      setNote(words.movedTime(writeTime(closestTime, format)))
     }
 
     setTypedText(null)
@@ -189,7 +189,7 @@ function TypedTimeField({
         />
 
         <Pressable
-          accessibilityLabel={`${label}: ${labels.open}`}
+          accessibilityLabel={`${label}: ${words.open}`}
           accessibilityRole="button"
           accessibilityState={{ disabled, expanded: isOpen }}
           disabled={disabled}
@@ -212,7 +212,7 @@ function PressedTimeField({
   onTimeChange,
   limits,
   format,
-  labels,
+  words,
   placeholder,
   isOpen,
   onOpenPress,
@@ -238,7 +238,7 @@ function PressedTimeField({
   return (
     <Pressable
       accessibilityActions={ADJUST_ACTIONS}
-      accessibilityHint={labels.open}
+      accessibilityHint={words.open}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
       accessibilityState={{ disabled, expanded: isOpen }}

@@ -12,7 +12,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -23,6 +22,7 @@ import {
   willStopOnRelease,
 } from './dictation-button-rules'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
@@ -58,8 +58,7 @@ interface DictationButtonProps {
   listening?: boolean
   onListeningChange?: (isListening: boolean) => void
   label?: string
-  stopLabel?: string
-  listeningLabel?: string
+  words?: SomeWords<DictationWords>
   // Gives its room to the text while somebody writes by hand.
   hidesWhileTyping?: boolean
   disabled?: boolean
@@ -75,8 +74,7 @@ export function DictationButton({
   listening,
   onListeningChange,
   label,
-  stopLabel,
-  listeningLabel,
+  words: passedWords,
   hidesWhileTyping = false,
   disabled = false,
   style,
@@ -84,9 +82,8 @@ export function DictationButton({
 }: DictationButtonProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('dictationButton', englishWords, {
-    dictate: label,
-    stopDictating: stopLabel,
-    listening: listeningLabel,
+    ...passedWords,
+    dictate: label ?? passedWords?.dictate,
   })
   const design = useDesign()
   const timeScale = useTimeScale()

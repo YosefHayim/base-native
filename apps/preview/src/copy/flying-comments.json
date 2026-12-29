@@ -74,7 +74,7 @@
       "notes": "Default 12. How many wait for a free lane when many arrive at once. Older ones are then only in the list. The person's own comment always flies."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<FlyingCommentsWords>",
       "notes": "Other words for the buttons and the empty list."
     },

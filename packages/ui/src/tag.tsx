@@ -10,6 +10,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -33,24 +34,26 @@ const englishWords = {
 
 interface TagProps {
   label: string
-  onClose?: () => void
+  onRemove?: () => void
+  words?: SomeWords<TagWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 interface TagCloseProps {
   label: string
-  onClose: () => void
+  words: SomeWords<TagWords> | undefined
+  onRemove: () => void
 }
 
 interface PressState {
   pressed: boolean
 }
 
-function TagClose({ label, onClose }: TagCloseProps) {
+function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('tag', englishWords)
+  const words = useWords('tag', englishWords, passedWords)
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -67,7 +70,7 @@ function TagClose({ label, onClose }: TagCloseProps) {
       accessibilityLabel={words.removeTag(label)}
       accessibilityRole="button"
       hitSlop={design.actionGap}
-      onPress={onClose}
+      onPress={onRemove}
       style={pickCloseLook}
     >
       <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
@@ -88,9 +91,15 @@ function TagFrame({ children }: { children: ReactNode }) {
   return <View style={looks.tag}>{children}</View>
 }
 
-export function Tag({ label, onClose, style, entrance }: TagProps) {
+export function Tag({
+  label,
+  onRemove,
+  words: passedWords,
+  style,
+  entrance,
+}: TagProps) {
   const looks = useLooks(describeLooks)
-  const closePress = onClose ?? null
+  const closePress = onRemove ?? null
   const hasClose = closePress != null
 
   if (hasClose) {
@@ -100,7 +109,7 @@ export function Tag({ label, onClose, style, entrance }: TagProps) {
           <Text numberOfLines={1} style={looks.label}>
             {label}
           </Text>
-          <TagClose label={label} onClose={closePress} />
+          <TagClose label={label} words={passedWords} onRemove={closePress} />
         </View>
       </Entrance>
     )

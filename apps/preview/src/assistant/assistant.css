@@ -1,0 +1,114 @@
+/* The assistant in the corner: a button, and the chat that it opens. */
+
+.assistant-button {
+  position: fixed;
+  inset-block-end: var(--assistant-lift, 24px);
+  inset-inline-end: 24px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 16px 20px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--tm-primary);
+  box-shadow: var(--docs-floatShadow);
+  color: var(--tm-primaryForeground);
+  font:
+    600 15px / 1 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+  animation: assistant-come 0.3s ease-out backwards;
+}
+
+.assistant-button:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 3px;
+}
+
+@keyframes assistant-come {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* The question about cookies, the settings of the stage, the open list of
+   components and the ticket of the offer come at the same edge. They go first. */
+.assistant-button[data-open="true"],
+:root:has(.consent-card, #stage-settings, #close-list, .offer-ticket)
+  .assistant-button {
+  visibility: hidden;
+}
+
+.assistant-window {
+  position: fixed;
+  inset: auto;
+  inset-block-end: 24px;
+  inset-inline-end: 24px;
+  z-index: 44;
+  overflow: hidden;
+  width: 400px;
+  max-width: none;
+  height: min(640px, 100dvh - 136px);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--tm-border);
+  border-radius: 20px;
+  outline: none;
+  background: var(--tm-background);
+  box-shadow: var(--docs-floatShadow);
+  color: var(--tm-foreground);
+}
+
+.assistant-window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: assistant-come 0.2s ease-out;
+}
+
+/* Whoever opens the settings of the stage gets the chat back after them. */
+:root:has(#stage-settings, .consent-card) .assistant-window {
+  visibility: hidden;
+}
+
+@media (width < 640px) {
+  .assistant-button {
+    inset-block-end: calc(
+      var(--assistant-lift, 16px) +
+      env(safe-area-inset-bottom)
+    );
+    inset-inline-end: 16px;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 26px;
+  }
+
+  /* Only heard, with a screen reader. */
+  .assistant-button span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  /* The part of the phone that its keyboard leaves free. */
+  .assistant-window {
+    inset: var(--seen-top, 0) 0 auto;
+    width: 100%;
+    height: var(--seen-height, 100dvh);
+    padding-bottom: env(safe-area-inset-bottom);
+    border: 0;
+    border-radius: 0;
+  }
+}

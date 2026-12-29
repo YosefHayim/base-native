@@ -12,7 +12,7 @@ import {
 
 const openPicker = changesSettingTo('open', true, 'handleOpenPress')
 
-const pickerLabels = {
+const pickerWords = {
   title: copy.showcasePickerTitle,
   cancel: copy.cancel,
   confirm: copy.confirm,
@@ -33,7 +33,7 @@ export const wheelPickerPlayground = createPlayground({
       <Button label={copy.showcaseChange} onPress={openPicker} />
       <WheelPicker
         columns={copy.playgroundColumns}
-        labels={pickerLabels}
+        words={pickerWords}
         open={true}
         onOpenChange={changesSetting('open')}
       />

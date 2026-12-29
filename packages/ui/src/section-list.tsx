@@ -27,6 +27,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail, RAIL_WIDTH } from './index-bar-rail'
+import type { SomeWords } from './language'
 import {
   describeSectionPlaces,
   findSectionAt,
@@ -73,11 +74,10 @@ interface SectionListProps<Row extends ListRow> {
   onRowPress?: (row: Row) => void
   rowHeight?: number
   indexLetters?: readonly string[]
-  indexLabel?: string
+  words?: SomeWords<SectionListWords>
   onSectionChange?: (id: string) => void
   onRefresh?: () => void
   refreshing?: boolean
-  refreshingLabel?: string
   header?: ReactNode
   footer?: ReactNode
   empty?: ReactNode
@@ -120,11 +120,10 @@ export function SectionList<Row extends ListRow = ListRow>({
   onRowPress,
   rowHeight = ROW_HEIGHT,
   indexLetters,
-  indexLabel,
+  words: passedWords,
   onSectionChange,
   onRefresh,
   refreshing = false,
-  refreshingLabel,
   header,
   footer,
   empty,
@@ -136,10 +135,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   entrance,
 }: SectionListProps<Row>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('sectionList', englishWords, {
-    letters: indexLabel,
-    refreshing: refreshingLabel,
-  })
+  const words = useWords('sectionList', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
   const list = useRef<FlatListInstance>(null)

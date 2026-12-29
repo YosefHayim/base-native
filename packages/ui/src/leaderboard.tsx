@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { LeaderboardPodium } from './leaderboard-podium'
 import { LeaderboardRow, PlayerLine } from './leaderboard-row'
 import {
@@ -34,9 +35,8 @@ interface LeaderboardProps {
   layout?: LeaderboardLayout
   maxHeight?: number
   onPlayerPress?: (id: string) => void
-  ownLabel?: string
+  words?: SomeWords<LeaderboardWords>
   formatPoints?: (points: number) => string
-  describePlayer?: (player: RankedPlayer) => string
   style?: StyleProp<ViewStyle>
 }
 
@@ -58,13 +58,12 @@ export function Leaderboard({
   layout = 'podium',
   maxHeight,
   onPlayerPress,
-  ownLabel,
-  formatPoints: ownFormatPoints,
-  describePlayer: ownDescribePlayer,
+  words: passedWords,
+  formatPoints: passedFormatPoints,
   style,
 }: LeaderboardProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('leaderboard', englishWords, { you: ownLabel })
+  const words = useWords('leaderboard', englishWords, passedWords)
   const locale = useLocale()
   const scrolled = useAnimatedValue(0)
 
@@ -86,18 +85,14 @@ export function Leaderboard({
   const ownPlayer = listPlayers[ownIndex]
 
   function formatPoints(points: number): string {
-    if (ownFormatPoints != null) {
-      return ownFormatPoints(points)
+    if (passedFormatPoints != null) {
+      return passedFormatPoints(points)
     }
 
     return points.toLocaleString(locale)
   }
 
   function describePlayer(player: RankedPlayer): string {
-    if (ownDescribePlayer != null) {
-      return ownDescribePlayer(player)
-    }
-
     const pointsText = player.points.toLocaleString(locale)
 
     return describePlayerWithWords(player, pointsText, words)

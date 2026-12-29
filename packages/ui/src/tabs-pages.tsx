@@ -19,6 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { pickImportance } from './screen-reader-reach'
 import {
   choosePage,
   isOnWholePage,
@@ -380,7 +381,7 @@ function PageFrame({
       accessibilityElementsHidden={isSelected == false}
       aria-hidden={isSelected == false}
       aria-labelledby={writeTabId(tabsId, page.tab)}
-      importantForAccessibility={pickImportance(isSelected)}
+      importantForAccessibility={pickImportance(isSelected == false)}
       inert={isSelected == false}
       role="tabpanel"
       {...(isRightToLeft && describeDirection('rtl'))}
@@ -411,14 +412,6 @@ function pickDirectionLook(direction: 'ltr' | 'rtl'): ViewStyle | null {
   }
 
   return { direction }
-}
-
-function pickImportance(isSelected: boolean) {
-  if (isSelected) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 // Before the first measuring the selected page stands alone and fills the width.

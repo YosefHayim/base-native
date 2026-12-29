@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { formatClockTime } from './journey-line-route'
+import type { SomeWords } from './language'
 import { MapStopPin } from './map-stops-pin'
 import { MapStopsSheet, readCoveredBottom } from './map-stops-sheet'
 import {
@@ -41,8 +42,9 @@ export interface MapStopsView {
   coveredBottom: number
 }
 
-export interface MapStopsLabels extends MapStopsWords {
-  describeMove?: (move: ReorderMove) => string
+// The list of stops says itself how a stop moves.
+interface MapStopsOwnWords extends MapStopsWords {
+  describeMove: (move: ReorderMove) => string
 }
 
 interface MapStopsProps {
@@ -61,7 +63,7 @@ interface MapStopsProps {
   startsAt: number
   readTravelMinutes?: ReadTravelMinutes
   formatTime?: (minutes: number) => string
-  labels?: Partial<MapStopsLabels>
+  words?: SomeWords<MapStopsOwnWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -81,7 +83,7 @@ export function MapStops({
   startsAt,
   readTravelMinutes = readNoTravel,
   formatTime = formatClockTime,
-  labels,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
@@ -97,8 +99,7 @@ export function MapStops({
   const [carriedOrder, setCarriedOrder] = useState(NO_ORDER)
   const [height, setHeight] = useState(DEFAULT_HEIGHT)
 
-  const words = useWords('mapStops', englishMapStopsWords, labels)
-  const describeMove = labels?.describeMove
+  const words = useWords('mapStops', englishMapStopsWords, passedWords)
   const plannedStops = planStops({
     stops: orderStops(givenStops, carriedOrder),
     startsAt,
@@ -175,8 +176,11 @@ export function MapStops({
         items={givenStops}
         label={words.list}
         maxHeight={maxHeight}
-        moveDownLabel={words.moveDown}
-        moveUpLabel={words.moveUp}
+        words={{
+          moveDown: words.moveDown,
+          moveUp: words.moveUp,
+          describeMove: passedWords?.describeMove,
+        }}
         onItemsChange={changeStops}
         onLiftedChange={forgetOrder}
         renderItem={function renderStop(stop, place) {
@@ -193,7 +197,6 @@ export function MapStops({
             />
           )
         }}
-        {...(describeMove != null && { describeMove })}
       />
     )
   }

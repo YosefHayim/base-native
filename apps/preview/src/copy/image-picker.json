@@ -95,8 +95,8 @@
       "notes": "Default: false. Shows the photo, but nothing can be changed."
     },
     {
-      "name": "ImagePicker labels",
-      "kind": "Partial<ImagePickerLabels>",
+      "name": "ImagePicker words",
+      "kind": "Partial<ImagePickerWords>",
       "notes": "The words for this one. Words for the whole app go into its list of words."
     },
     {

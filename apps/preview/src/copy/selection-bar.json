@@ -8,7 +8,7 @@
   "fullName": "Four actions",
   "fullApi": "variant: 'destructive'",
   "wordsName": "Own words",
-  "wordsApi": "formatCount",
+  "wordsApi": "words={{ selected: … }}",
   "share": "Share",
   "move": "Move",
   "favorite": "Favorite",
@@ -74,14 +74,9 @@
       "notes": "The person pressed the cross, or Escape on the web. Set your selection to nothing."
     },
     {
-      "name": "formatCount",
-      "kind": "(count: number) => string",
-      "notes": "The words of the count. Default '3 selected'."
-    },
-    {
-      "name": "clearLabel",
-      "kind": "string",
-      "notes": "The name of the cross for a screen reader. Default 'Clear selection'."
+      "name": "words",
+      "kind": "Partial<SelectionBarWords>",
+      "notes": "Replace only the words you want: selected and clearSelection. The others stay English."
     },
     {
       "name": "style",

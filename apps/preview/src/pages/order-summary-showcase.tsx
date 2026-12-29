@@ -100,7 +100,7 @@ export function OrderSummaryShowcase() {
       </View>
 
       <Button
-        doneLabel={copy.paid}
+        words={{ finished: copy.paid }}
         entrance="none"
         label={`${copy.pay} ${total}`}
         size="lg"

@@ -3,11 +3,11 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    storyViewer: StoryViewerLabels
+    storyViewer: StoryViewerWords
   }
 }
 
-export interface StoryViewerLabels extends Pick<SharedWords, 'close'> {
+export interface StoryViewerWords extends Pick<SharedWords, 'close'> {
   pause: string
   play: string
   previousSlide: string

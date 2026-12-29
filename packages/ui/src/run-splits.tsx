@@ -16,6 +16,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import {
   cutAtSeconds,
   drawLine,
@@ -36,7 +37,7 @@ import { scrollsUpAndDown } from './web-touches'
 
 export type { RunPoint } from './run-splits-route'
 
-export interface RunSplitsLabels {
+export interface RunSplitsWords {
   unit: string
   whole: string
   split: (number: number) => string
@@ -54,7 +55,7 @@ interface RunSplitsProps {
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void
-  labels?: Partial<RunSplitsLabels>
+  words?: SomeWords<RunSplitsWords>
   formatPace?: (seconds: number) => string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -63,7 +64,7 @@ interface RunSplitsProps {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    runSplits: RunSplitsLabels
+    runSplits: RunSplitsWords
   }
 }
 
@@ -73,7 +74,7 @@ export function RunSplits({
   value,
   defaultValue = WHOLE_RUN,
   onValueChange,
-  labels,
+  words: passedWords,
   formatPace = formatClock,
   style,
   entrance,
@@ -85,7 +86,7 @@ export function RunSplits({
     onValueChange,
   )
 
-  const words = useWords('runSplits', englishWords, labels)
+  const words = useWords('runSplits', englishWords, passedWords)
   const run = measureRun({
     points,
     metersPerSplit,
@@ -164,7 +165,7 @@ interface ReadingProps {
   run: Run
   chosenSplit: RunSplit | undefined
   metersPerSplit: number
-  words: RunSplitsLabels
+  words: RunSplitsWords
   formatPace: (seconds: number) => string
 }
 
@@ -396,7 +397,7 @@ interface SplitBarsProps {
   run: Run
   chosenNumber: number
   secondsShown: number
-  words: RunSplitsLabels
+  words: RunSplitsWords
   formatPace: (seconds: number) => string
   onChoose: (number: number) => void
 }
@@ -683,7 +684,7 @@ const BAR_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 function describeDifference(
   split: RunSplit,
   run: Run,
-  words: RunSplitsLabels,
+  words: RunSplitsWords,
 ): string {
   const difference = Math.round(split.pace) - Math.round(run.pace)
 

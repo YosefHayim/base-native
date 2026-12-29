@@ -18,7 +18,6 @@ export function ImageViewerSample() {
             <ImageViewer
               entrance="none"
               open
-              labels={copy.labels}
               pictures={copy.pictures}
               stage="frame"
             />

@@ -51,7 +51,7 @@
   "ash": "Wood ash",
   "ashNote": "Fired for three days, each one different",
   "hebrewName": "In Hebrew",
-  "hebrewApi": "currency=\"ILS\"\nlabels={…}",
+  "hebrewApi": "currency=\"ILS\"\nwords={…}",
   "hebrewOptions": [
     {
       "id": "color",
@@ -128,7 +128,7 @@
       "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<ProductOptionsWords>",
       "notes": "Other words, such as sizeHelp, soldOut and takeInstead. The app's list of words by default."
     },

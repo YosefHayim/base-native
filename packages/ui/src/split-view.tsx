@@ -109,12 +109,12 @@ export function SplitView({
   leastListWidth = 240,
   leastDetailWidth = 320,
   backButton = true,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: SplitViewProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('splitView', englishSplitViewWords, ownWords)
+  const words = useWords('splitView', englishSplitViewWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,

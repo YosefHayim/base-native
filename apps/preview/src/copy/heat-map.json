@@ -125,9 +125,9 @@
       "notes": "Writes the values in the label, the legend and for screen readers. Default: the plain number."
     },
     {
-      "name": "missingLabel",
-      "kind": "string",
-      "notes": "Default No data. Said for a place without a value."
+      "name": "words",
+      "kind": "Partial<HeatMapWords>",
+      "notes": "Replace only the words you want: noData. The others stay English."
     },
     {
       "name": "legend",

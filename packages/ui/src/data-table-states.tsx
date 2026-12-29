@@ -6,7 +6,7 @@ import {
   type ShownColumn,
   useDataTable,
 } from './data-table-state'
-import type { DataTableLabels } from './data-table-words'
+import type { DataTableWords } from './data-table-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -32,8 +32,8 @@ interface WaitingCellProps {
 
 export function TableMessage({ view }: TableMessageProps) {
   const looks = useLooks(describeLooks)
-  const { empty, labels, onRetry, clearFilters } = useDataTable()
-  const { icon, title, description } = pickMessage(view, labels)
+  const { empty, words, onRetry, clearFilters } = useDataTable()
+  const { icon, title, description } = pickMessage(view, words)
 
   if (view == 'empty' && empty != null) {
     return <View style={looks.message}>{empty}</View>
@@ -53,7 +53,7 @@ export function TableMessage({ view }: TableMessageProps) {
       {view == 'error' && onRetry != null && (
         <Button
           entrance="none"
-          label={labels.tryAgain}
+          label={words.tryAgain}
           onPress={onRetry}
           style={looks.action}
           variant="outline"
@@ -63,7 +63,7 @@ export function TableMessage({ view }: TableMessageProps) {
       {view == 'no-match' && (
         <Button
           entrance="none"
-          label={labels.clearFilters}
+          label={words.clearFilters}
           onPress={clearFilters}
           style={looks.action}
           variant="outline"
@@ -76,17 +76,17 @@ export function TableMessage({ view }: TableMessageProps) {
 // The rows from before stay, so this says that they are not the new ones.
 export function OldRowsNotice() {
   const looks = useLooks(describeLooks)
-  const { labels, onRetry } = useDataTable()
+  const { words, onRetry } = useDataTable()
 
   return (
     <View accessibilityRole="alert" style={looks.notice}>
       <Icon color="destructive" height={16} name="warning" width={16} />
-      <Text style={looks.noticeWords}>{labels.oldRows}</Text>
+      <Text style={looks.noticeWords}>{words.oldRows}</Text>
 
       {onRetry != null && (
         <Button
           entrance="none"
-          label={labels.tryAgain}
+          label={words.tryAgain}
           onPress={onRetry}
           size="sm"
           variant="outline"
@@ -96,27 +96,27 @@ export function OldRowsNotice() {
   )
 }
 
-function pickMessage(view: MessageView, labels: DataTableLabels): MessageWords {
+function pickMessage(view: MessageView, words: DataTableWords): MessageWords {
   switch (view) {
     case 'error':
       return {
         icon: 'warning',
-        title: labels.errorTitle,
-        description: labels.errorDescription,
+        title: words.errorTitle,
+        description: words.errorDescription,
       }
 
     case 'empty':
       return {
         icon: 'list',
-        title: labels.emptyTitle,
-        description: labels.emptyDescription,
+        title: words.emptyTitle,
+        description: words.emptyDescription,
       }
 
     case 'no-match':
       return {
         icon: 'search',
-        title: labels.noMatchTitle,
-        description: labels.noMatchDescription,
+        title: words.noMatchTitle,
+        description: words.noMatchDescription,
       }
   }
 }

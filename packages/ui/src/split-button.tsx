@@ -14,6 +14,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
 import { Text } from './text'
@@ -48,7 +49,7 @@ interface SplitButtonProps {
   label: string
   onPress: () => void
   actions: readonly SplitButtonAction[]
-  menuLabel?: string
+  words?: SomeWords<SplitButtonWords>
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -71,7 +72,7 @@ export function SplitButton({
   label,
   onPress,
   actions,
-  menuLabel,
+  words: passedWords,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -83,9 +84,7 @@ export function SplitButton({
 }: SplitButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('splitButton', englishWords, {
-    moreOptions: menuLabel,
-  })
+  const words = useWords('splitButton', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const buttonRef = useRef<ViewInstance>(null)
   const arrowRef = useRef<ViewInstance>(null)

@@ -11,6 +11,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import {
   describeField,
@@ -71,10 +72,7 @@ interface NumberFieldProps extends TypedFieldProps {
   decimals?: number
   unit?: string
   locale?: string
-  decreaseLabel?: string
-  increaseLabel?: string
-  minLabel?: string
-  maxLabel?: string
+  words?: SomeWords<NumberFieldWords>
 }
 
 interface StepButtonProps {
@@ -100,24 +98,18 @@ export function NumberField({
   step = 1,
   decimals = countDecimals(step),
   unit,
-  locale: ownLocale,
+  locale: passedLocale,
   placeholder,
   description,
   error,
   disabled = false,
-  decreaseLabel,
-  increaseLabel,
-  minLabel,
-  maxLabel,
+  words: passedWords,
   style,
   entrance,
 }: NumberFieldProps) {
-  const words = useWords('numberField', englishWords, {
-    decrease: decreaseLabel,
-    increase: increaseLabel,
-  })
+  const words = useWords('numberField', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
@@ -275,28 +267,13 @@ export function NumberField({
     }
   }
 
-  // A label of the app's own stands before the number, as it always has.
-  function writeLimit(
-    limit: number,
-    ownLabel: string | undefined,
-    writeWords: (amount: string) => string,
-  ) {
-    const amount = formatNumber(limit, signs, decimals)
-
-    if (ownLabel != null) {
-      return `${ownLabel} ${amount}`
-    }
-
-    return writeWords(amount)
-  }
-
   function pickNote() {
     if (passedLimit == 'max' && max != null) {
-      return writeLimit(max, maxLabel, words.highest)
+      return words.highest(formatNumber(max, signs, decimals))
     }
 
     if (passedLimit == 'min') {
-      return writeLimit(min, minLabel, words.lowest)
+      return words.lowest(formatNumber(min, signs, decimals))
     }
 
     return description

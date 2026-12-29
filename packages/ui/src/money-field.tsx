@@ -50,7 +50,7 @@ export function MoneyField({
   defaultValue = null,
   onValueChange,
   allowNegative = false,
-  locale: ownLocale,
+  locale: passedLocale,
   placeholder,
   description,
   error,
@@ -59,7 +59,7 @@ export function MoneyField({
   entrance,
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()

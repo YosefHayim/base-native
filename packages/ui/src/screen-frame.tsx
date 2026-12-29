@@ -15,6 +15,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import type { SharedWords, SomeWords } from './language'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { Text } from './text'
@@ -30,7 +31,7 @@ interface ScreenFrameProps {
   children?: ReactNode
   // Stays above the keyboard: the main button and what belongs to it.
   footer?: ReactNode
-  backLabel?: string
+  words?: SomeWords<Pick<SharedWords, 'back'>>
   // A cross for a screen that came up over another one.
   backSign?: 'back' | 'close'
   onBack?: (() => void) | undefined
@@ -59,7 +60,7 @@ export function ScreenFrame({
   picture,
   children,
   footer,
-  backLabel,
+  words: passedWords,
   backSign = 'back',
   onBack,
   action,
@@ -70,7 +71,7 @@ export function ScreenFrame({
   style,
 }: ScreenFrameProps) {
   const looks = useLooks(describeLooks)
-  const words = useSharedWords({ back: backLabel })
+  const words = useSharedWords(passedWords)
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)

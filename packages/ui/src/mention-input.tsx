@@ -16,7 +16,7 @@ import { isSendKey } from './chat-input'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { ArrowUpMark } from './marks'
 import { MentionField, readTouchArea } from './mention-input-field'
 import { PeopleList } from './mention-input-people'
@@ -69,8 +69,7 @@ interface MentionInputProps {
   disabled?: boolean
   label?: string
   placeholder?: string
-  peopleLabel?: string
-  sendLabel?: string
+  words?: SomeWords<MentionInputWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -86,16 +85,14 @@ export function MentionInput({
   disabled = false,
   label,
   placeholder,
-  peopleLabel,
-  sendLabel,
+  words: passedWords,
   style,
   entrance,
 }: MentionInputProps) {
   const words = useWords('mentionInput', englishWords, {
-    messageField: label,
-    writeMessage: placeholder,
-    people: peopleLabel,
-    send: sendLabel,
+    ...passedWords,
+    messageField: label ?? passedWords?.messageField,
+    writeMessage: placeholder ?? passedWords?.writeMessage,
   })
   const looks = useLooks(describeLooks)
   const design = useDesign()

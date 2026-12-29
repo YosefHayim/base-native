@@ -47,7 +47,7 @@ export function CardWalletShowcase() {
         cards={everydayCards}
         label={copy.walletLabel}
         onValueChange={setOpenCardId}
-        putBackLabel={copy.putBack}
+        words={{ putBack: copy.putBack }}
         value={openCardId}
       />
     </ShowcaseSheet>

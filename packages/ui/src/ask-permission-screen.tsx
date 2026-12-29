@@ -107,14 +107,14 @@ export function AskPermissionScreen({
   onOpenSettings,
   onGoWithout,
   settingsSteps = [],
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
   onBack,
   backSign = 'back',
 }: AskPermissionScreenProps) {
-  const words = useWords('askPermissionScreen', englishWords, ownWords)
+  const words = useWords('askPermissionScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)
   const canBeLeft = permission == 'notifications'
@@ -140,7 +140,7 @@ export function AskPermissionScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       backSign={backSign}
       footer={
         <View>

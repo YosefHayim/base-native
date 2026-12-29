@@ -88,29 +88,9 @@
       "notes": "Whether the state is written under it. On by default. A screen reader hears it either way."
     },
     {
-      "name": "idleLabel",
-      "kind": "string",
-      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
-    },
-    {
-      "name": "listeningLabel",
-      "kind": "string",
-      "notes": "The words while it listens. Default Listening."
-    },
-    {
-      "name": "thinkingLabel",
-      "kind": "string",
-      "notes": "The words while it thinks. Default Thinking."
-    },
-    {
-      "name": "speakingLabel",
-      "kind": "string",
-      "notes": "The words while it speaks. Default Speaking."
-    },
-    {
-      "name": "stopLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the press while it is busy. Default Stop."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['voiceDrawing']>",
+      "notes": "Replace only the words you want: tapToTalk, listening, thinking, speaking and stopTalking. The others stay English."
     },
     {
       "name": "disabled",

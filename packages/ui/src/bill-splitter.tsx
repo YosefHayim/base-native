@@ -48,6 +48,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -94,8 +95,7 @@ interface BillSplitterProps {
   onValueChange?: (shares: BillShares) => void
   step?: number
   label?: string
-  evenLabel?: string
-  borderLabel?: string
+  words?: SomeWords<BillSplitterWords>
   formatAmount?: (cents: number) => string
   numberEffect?: NumberEffect
   disabled?: boolean
@@ -138,25 +138,16 @@ export function BillSplitter({
   onValueChange,
   step = 50,
   label,
-  evenLabel,
-  borderLabel,
+  words: passedWords,
   formatAmount = writePlainAmount,
   numberEffect,
   disabled = false,
   style,
 }: BillSplitterProps) {
   const billWords = useWords('billSplitter', englishWords, {
-    total: label,
-    even: evenLabel,
+    ...passedWords,
+    total: label ?? passedWords?.total,
   })
-
-  function writeBorderLabel(personBefore: string, personAfter: string) {
-    if (borderLabel != null) {
-      return `${borderLabel}: ${personBefore}, ${personAfter}`
-    }
-
-    return billWords.moveMoneyBetween(personBefore, personAfter)
-  }
 
   const looks = useLooks(describeLooks)
   const direction = useDirection()
@@ -387,7 +378,10 @@ export function BillSplitter({
     return (
       <View
         accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={writeBorderLabel(personBefore, personAfter)}
+        accessibilityLabel={billWords.moveMoneyBetween(
+          personBefore,
+          personAfter,
+        )}
         accessibilityRole="adjustable"
         accessibilityState={{ disabled }}
         accessibilityValue={{

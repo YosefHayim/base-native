@@ -17,6 +17,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
 import {
@@ -42,7 +43,7 @@ interface CompareChangesProps {
   layout?: CompareChangesLayout
   // How many lines stay around a change. The others fold away.
   linesAround?: number
-  labels?: Partial<CompareChangesWords>
+  words?: SomeWords<CompareChangesWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -53,12 +54,16 @@ export function CompareChanges({
   after,
   layout = 'auto',
   linesAround = 2,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: CompareChangesProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('compareChanges', englishCompareChangesWords, labels)
+  const words = useWords(
+    'compareChanges',
+    englishCompareChangesWords,
+    passedWords,
+  )
   const [width, setWidth] = useState(0)
   // The first line of each stretch that was opened, so it stays open when the
   // phone is turned.

@@ -22,7 +22,7 @@ import {
   pickScrollChange,
 } from './keyboard-form-fields'
 import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -33,9 +33,7 @@ export type KeyboardFormBar = 'with-keyboard' | 'while-typing' | 'none'
 interface KeyboardFormProps {
   children: ReactNode
   bar?: KeyboardFormBar
-  previousLabel?: string
-  nextLabel?: string
-  doneLabel?: string
+  words?: SomeWords<KeyboardFormWords>
   contentStyle?: StyleProp<ViewStyle>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -82,19 +80,13 @@ const englishWords = {
 export function KeyboardForm({
   children,
   bar = 'with-keyboard',
-  previousLabel,
-  nextLabel,
-  doneLabel,
+  words: passedWords,
   contentStyle,
   style,
   entrance,
 }: KeyboardFormProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('keyboardForm', englishWords, {
-    previousField: previousLabel,
-    nextField: nextLabel,
-    done: doneLabel,
-  })
+  const words = useWords('keyboardForm', englishWords, passedWords)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const keyboardTop = useKeyboardTop()

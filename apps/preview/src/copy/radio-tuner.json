@@ -164,9 +164,9 @@
       "notes": "Writes a place on the scale. By default the plain number."
     },
     {
-      "name": "betweenLabel",
-      "kind": "string",
-      "notes": "What a screen reader says while no station is tuned in. Default Between stations."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['radioTuner']>",
+      "notes": "Replace only the words you want: betweenStations. The others stay English."
     },
     {
       "name": "disabled",

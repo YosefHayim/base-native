@@ -71,7 +71,7 @@ function NewestAnswer({ text, isFirst, onRetry }: NewestAnswerProps) {
   return (
     <View style={looks.newest}>
       <StreamingText
-        onEnd={rememberEnd}
+        onFinish={rememberEnd}
         renderText={showMarkdown}
         status={answer.status}
         style={looks.words}

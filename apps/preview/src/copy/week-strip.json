@@ -110,9 +110,9 @@
       "notes": "Dots under days, three at most. None by default."
     },
     {
-      "name": "formatMarks",
-      "kind": "(count: number) => string",
-      "notes": "How a screen reader says the marks. '2 marked' by default."
+      "name": "words",
+      "kind": "Partial<WeekStripWords>",
+      "notes": "Replace only the words you want: marked, previousWeek, nextWeek and today. The others stay English."
     },
     {
       "name": "minDate",
@@ -133,21 +133,6 @@
       "name": "locale",
       "kind": "string",
       "notes": "Language of the day and month names. The app's language by default, or else the device's."
-    },
-    {
-      "name": "previousLabel",
-      "kind": "string",
-      "notes": "Name of the back arrow. 'Previous week' by default."
-    },
-    {
-      "name": "nextLabel",
-      "kind": "string",
-      "notes": "Name of the forward arrow. 'Next week' by default."
-    },
-    {
-      "name": "todayLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds to today. 'today' by default."
     },
     {
       "name": "style",

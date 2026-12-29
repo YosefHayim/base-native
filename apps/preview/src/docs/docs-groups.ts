@@ -28,7 +28,7 @@ function createDocsGroup(group: ComponentGroup): DocsGroup {
   return { id: group.id, title: group.title, links }
 }
 
-const componentDocsGroups = componentGroups.map(createDocsGroup)
+export const componentDocsGroups = componentGroups.map(createDocsGroup)
 
 export const componentLinks = componentDocsGroups.flatMap(
   function readLinks(group) {

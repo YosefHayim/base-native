@@ -47,7 +47,7 @@ interface SignInScreenProps {
 
 export function SignInScreen({
   defaultEmail = '',
-  words: ownWords,
+  words: passedWords,
   picture,
   insets = NO_INSETS,
   style,
@@ -59,7 +59,7 @@ export function SignInScreen({
   onPasskey,
   onBack,
 }: SignInScreenProps) {
-  const words = useWords('signInScreen', englishSignInScreenWords, ownWords)
+  const words = useWords('signInScreen', englishSignInScreenWords, passedWords)
   const looks = useLooks(describeLooks)
   const emailField = useRef<TextInputInstance>(null)
   const passwordField = useRef<TextInputInstance>(null)
@@ -156,7 +156,7 @@ export function SignInScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       insets={insets}
       picture={picture}
       style={style}
@@ -232,7 +232,7 @@ export function SignInScreen({
 
       <OtherWays
         disabled={isSending}
-        words={ownWords}
+        words={passedWords}
         onApple={onApple}
         onGoogle={onGoogle}
         onPasskey={onPasskey}

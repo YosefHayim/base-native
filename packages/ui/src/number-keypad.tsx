@@ -13,6 +13,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
@@ -67,9 +68,7 @@ interface NumberKeypadProps {
   size?: KeypadSize
   disabled?: boolean
   label?: string
-  decimalLabel?: string
-  deleteLabel?: string
-  clearLabel?: string
+  words?: SomeWords<NumberKeypadWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -101,17 +100,13 @@ export function NumberKeypad({
   size = 'md',
   disabled = false,
   label,
-  decimalLabel,
-  deleteLabel,
-  clearLabel,
+  words: passedWords,
   style,
   entrance,
 }: NumberKeypadProps) {
   const words = useWords('numberKeypad', englishWords, {
-    keypad: label,
-    decimalSign: decimalLabel,
-    delete: deleteLabel,
-    deleteEverything: clearLabel,
+    ...passedWords,
+    keypad: label ?? passedWords?.keypad,
   })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()

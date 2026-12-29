@@ -43,7 +43,7 @@ interface LanguagePickerProps {
   onContinue?: (code: string) => void
   onBack?: () => void
   insets?: ScreenInsets
-  labels?: SomeWords<LanguagePickerWords>
+  words?: SomeWords<LanguagePickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -63,12 +63,16 @@ export function LanguagePicker({
   onContinue,
   onBack,
   insets,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: LanguagePickerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('languagePicker', englishLanguagePickerWords, labels)
+  const words = useWords(
+    'languagePicker',
+    englishLanguagePickerWords,
+    passedWords,
+  )
   const locale = useLocale()
   const vibrate = useVibration()
   const phoneLocale = usePhoneLocale(phoneLanguage)
@@ -124,7 +128,7 @@ export function LanguagePicker({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <ContinueFooter
           disabled={disabled}
@@ -200,11 +204,11 @@ function ContinueFooter({
 }
 
 // A page that is built ahead of time doesn't know its visitor yet.
-function usePhoneLocale(ownPhoneLanguage: string | undefined): string {
+function usePhoneLocale(passedPhoneLanguage: string | undefined): string {
   const isInBuiltPage = useIsInBuiltPage()
 
-  if (ownPhoneLanguage != null) {
-    return ownPhoneLanguage
+  if (passedPhoneLanguage != null) {
+    return passedPhoneLanguage
   }
 
   if (isInBuiltPage) {

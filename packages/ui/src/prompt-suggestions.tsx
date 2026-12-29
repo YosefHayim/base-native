@@ -20,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords, WordsOfControls } from './language'
 import { ChevronDownMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -61,6 +62,7 @@ interface PromptSuggestionsProps {
   title?: string
   label?: string
   disabled?: boolean
+  words?: SomeWords<WordsOfControls['promptSuggestions']>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -79,11 +81,13 @@ export function PromptSuggestions({
   title,
   label,
   disabled: isDisabled = false,
+  words: passedWords,
   style,
   entrance,
 }: PromptSuggestionsProps) {
   const words = useWords('promptSuggestions', englishWords, {
-    suggestionList: label,
+    ...passedWords,
+    suggestionList: label ?? passedWords?.suggestionList,
   })
   const looks = useLooks(describeLooks)
   const [pickedId, setPickedId] = useState<string | null>(null)

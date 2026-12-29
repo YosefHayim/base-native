@@ -27,6 +27,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -51,7 +52,7 @@ interface DeepCarouselProps {
   // On a narrow screen the cards get narrower, so the ones behind stay in sight.
   cardWidth?: number
   cardHeight?: number
-  labels?: Partial<DeepCarouselWords>
+  words?: SomeWords<DeepCarouselWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -64,12 +65,12 @@ export function DeepCarousel({
   onValueChange,
   cardWidth: wantedWidth = 260,
   cardHeight = 320,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: DeepCarouselProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('deepCarousel', englishDeepCarouselWords, labels)
+  const words = useWords('deepCarousel', englishDeepCarouselWords, passedWords)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()

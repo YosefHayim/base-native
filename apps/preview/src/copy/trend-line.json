@@ -98,19 +98,9 @@
       "notes": "sm fits a line of text, md a row, lg a card. Default md."
     },
     {
-      "name": "upLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for a rise. Default up."
-    },
-    {
-      "name": "downLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for a fall. Default down."
-    },
-    {
-      "name": "flatLabel",
-      "kind": "string",
-      "notes": "What a screen reader says when nothing changed. Default unchanged."
+      "name": "words",
+      "kind": "Partial<TrendLineWords>",
+      "notes": "Replace only the words you want: up, down and unchanged. The others stay English."
     },
     {
       "name": "style",

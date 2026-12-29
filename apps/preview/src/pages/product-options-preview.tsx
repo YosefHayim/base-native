@@ -89,7 +89,7 @@ export function ProductOptionsPreview() {
               <ProductOptions
                 currency="ILS"
                 defaultValue={{ color: 'moss', volume: 'medium' }}
-                labels={copy.hebrewLabels}
+                words={copy.hebrewLabels}
                 locale="he-IL"
                 options={copy.hebrewOptions}
                 variants={hebrewVariants}

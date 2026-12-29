@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -24,6 +23,7 @@ import {
 } from './flying-comments-words'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
@@ -46,7 +46,7 @@ interface FlyingCommentsProps {
   // How many comments wait for a free lane when many arrive at once. The older
   // ones are then only in the list.
   waitingLimit?: number
-  labels?: Partial<FlyingCommentsWords>
+  words?: SomeWords<FlyingCommentsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -65,12 +65,16 @@ export function FlyingComments({
   lanes = 4,
   speed = 70,
   waitingLimit = 12,
-  labels,
+  words: passedWords,
   style,
   entrance,
 }: FlyingCommentsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('flyingComments', englishFlyingCommentsWords, labels)
+  const words = useWords(
+    'flyingComments',
+    englishFlyingCommentsWords,
+    passedWords,
+  )
   const isMotionReduced = useReducedMotion()
   const [isPaused, changePaused] = useOwnValue(
     paused,

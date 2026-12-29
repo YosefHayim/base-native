@@ -16,6 +16,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { splitIntoColumns } from './detail-list-columns'
 import { Entrance, type EntrancePreset } from './entrance'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { readTextDirection } from './moving-number-text'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -53,9 +54,7 @@ export type DetailListColumns = 'auto' | 'one'
 interface DetailListProps {
   details: readonly Detail[]
   columns?: DetailListColumns
-  emptyLabel?: string
-  copyLabel?: string
-  copiedLabel?: string
+  words?: SomeWords<DetailListWords>
   // A phone has no clipboard of its own, so there the app copies here.
   onCopy?: (text: string) => void | Promise<void>
   style?: StyleProp<ViewStyle>
@@ -84,19 +83,13 @@ interface CopyGlyphProps {
 export function DetailList({
   details,
   columns = 'auto',
-  emptyLabel,
-  copyLabel,
-  copiedLabel,
+  words: passedWords,
   onCopy,
   style,
   entrance,
 }: DetailListProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('detailList', englishWords, {
-    notSet: emptyLabel,
-    copy: copyLabel,
-    copied: copiedLabel,
-  })
+  const words = useWords('detailList', englishWords, passedWords)
 
   function showDetail(detail: Detail) {
     return (

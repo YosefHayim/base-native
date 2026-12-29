@@ -3,7 +3,7 @@
   "description": "The name of a section, how much is in it, and one thing to do there. The title steps back into a small line when the search opens or the list moves under it, so it always says where you are.",
   "installCommand": "npx touchmade add section-header",
   "manualImport": "import { SectionHeader } from 'touchmade/section-header'",
-  "codeSample": "import { useState } from 'react'\nimport { SectionHeader } from 'touchmade/section-header'\n\nconst breads = ['Country loaf', 'Dark rye', 'Rye and walnut']\n\nexport function BreadsHeader() {\n  const [searchText, setSearchText] = useState('')\n\n  const foundBreads = breads.filter(function matchesSearch(bread) {\n    return bread.toLowerCase().includes(searchText.toLowerCase())\n  })\n\n  return (\n    <SectionHeader\n      action={{ label: 'Add bread', icon: 'plus' }}\n      count={breads.length}\n      description=\"Baked every morning\"\n      foundCount={foundBreads.length}\n      onSearchTextChange={setSearchText}\n      searchHint=\"Find a bread\"\n      searchText={searchText}\n      title=\"Breads\"\n    />\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { SectionHeader } from 'touchmade/section-header'\n\nconst breads = ['Country loaf', 'Dark rye', 'Rye and walnut']\n\nexport function BreadsHeader() {\n  const [searchText, setSearchText] = useState('')\n\n  const foundBreads = breads.filter(function matchesSearch(bread) {\n    return bread.toLowerCase().includes(searchText.toLowerCase())\n  })\n\n  return (\n    <SectionHeader\n      action={{ label: 'Add bread', icon: 'plus' }}\n      count={breads.length}\n      description=\"Baked every morning\"\n      foundCount={foundBreads.length}\n      onSearchTextChange={setSearchText}\n      words={{ search: 'Find a bread' }}\n      searchText={searchText}\n      title=\"Breads\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -36,9 +36,9 @@
       "notes": "Called with every letter, and with an empty text on closing. Without it there is no search."
     },
     {
-      "name": "searchHint",
-      "kind": "string",
-      "notes": "Shown in the empty field. Default: Search."
+      "name": "words",
+      "kind": "Partial<SectionHeaderWords>",
+      "notes": "Replace only the words you want: search. The others stay English."
     },
     {
       "name": "foundCount",
