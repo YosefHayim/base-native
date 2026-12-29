@@ -1,18 +1,17 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
-  Platform,
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle, Path } from 'react-native-svg'
+import Svg, { Path } from 'react-native-svg'
+
 import type { Design } from './design'
 import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
 
 export type UtilityAction =
   'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
@@ -27,170 +26,132 @@ export interface UtilityColors {
   ink: string
 }
 
-interface UtilityButtonProps {
+interface SharedButtonProps {
+  label: string
+  size?: UtilitySize
+  disabled?: boolean
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface UtilityButtonProps extends SharedButtonProps {
   action: UtilityAction
-  label: string
   variant?: UtilityVariant
-  size?: UtilitySize
-  disabled?: boolean
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
 }
 
-interface UtilityCloseButtonProps {
-  label: string
+interface UtilityCloseButtonProps extends SharedButtonProps {
   variant?: UtilityCloseVariant
-  size?: UtilitySize
-  disabled?: boolean
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
 }
 
-interface UtilityPressableProps {
-  label: string
-  style: StyleProp<ViewStyle>
-  look: StyleProp<ViewStyle>
-  isDisabled: boolean
-  entrance: EntrancePreset | undefined
-  children: ReactNode
-  onPress?: () => void
+interface ToolProps extends SharedButtonProps {
+  action: UtilityAction
+  restingColors: UtilityColors
+  touchedColors: UtilityColors
+  isRound: boolean
 }
 
-interface UtilityFaceProps {
-  pressed: boolean
-}
-
-interface UtilityIconProps {
+interface ActionMarkProps {
   action: UtilityAction
   color: string
-  size: number
+  side: number
 }
 
-interface MarkFrameProps {
-  children: ReactNode
-  size: number
-}
-
-interface StrokeProps {
-  fill: string
-  stroke: string
-  strokeLinecap: 'round'
-  strokeLinejoin: 'round'
-  strokeWidth: number
-}
-
+// A tool is written in pencil, and turns to ink under the hand.
 export function UtilityButton({
-  action,
-  label,
   variant = 'secondary',
-  size = 'md',
-  disabled: isDisabled = false,
-  onPress,
-  style,
-  entrance,
+  ...toolProps
 }: UtilityButtonProps) {
   const design = useDesign()
-  const side = readUtilitySide(size, design)
-  const colors = pickUtilityButtonColors(variant, design)
-  const plateLook = {
-    backgroundColor: colors.plate,
-    borderColor: colors.border,
-    borderRadius: design.radiusMedium,
-    height: side,
-    opacity: readPlateOpacity(isDisabled, design),
-    width: side,
-  }
 
   return (
-    <UtilityPressable
-      entrance={entrance}
-      isDisabled={isDisabled}
-      label={label}
-      look={[looks.plate, plateLook]}
-      style={style}
-      {...(onPress ? { onPress } : {})}
-    >
-      <UtilityIcon
-        action={action}
-        color={colors.ink}
-        size={readMarkSide(size)}
-      />
-    </UtilityPressable>
+    <Tool
+      {...toolProps}
+      isRound={false}
+      restingColors={pickUtilityButtonColors(variant, design)}
+      touchedColors={pickTouchedUtilityColors(design)}
+    />
   )
 }
 
+// For a picture or a video. A thin line keeps it visible on any of them.
 export function UtilityCloseButton({
-  label,
   variant = 'light',
-  size = 'md',
-  disabled: isDisabled = false,
-  onPress,
-  style,
-  entrance,
+  ...toolProps
 }: UtilityCloseButtonProps) {
-  const design = useDesign()
-  const side = readUtilitySide(size, design)
-  const colors = pickUtilityCloseColors(variant)
-  const plateLook = {
-    backgroundColor: colors.plate,
-    borderColor: colors.border,
-    borderRadius: side / 2,
-    height: side,
-    opacity: readPlateOpacity(isDisabled, design),
-    width: side,
-  }
-
   return (
-    <UtilityPressable
-      entrance={entrance}
-      isDisabled={isDisabled}
-      label={label}
-      look={[looks.plate, plateLook]}
-      style={style}
-      {...(onPress ? { onPress } : {})}
-    >
-      <UtilityIcon
-        action="dismiss"
-        color={colors.ink}
-        size={readMarkSide(size)}
-      />
-    </UtilityPressable>
+    <Tool
+      {...toolProps}
+      action="dismiss"
+      isRound={true}
+      restingColors={pickUtilityCloseColors(variant)}
+      touchedColors={pickTouchedCloseColors(variant)}
+    />
   )
 }
 
-function UtilityPressable({
+function Tool({
+  action,
   label,
-  look,
-  style,
-  isDisabled,
-  entrance,
-  children,
+  size = 'md',
+  disabled = false,
   onPress,
-}: UtilityPressableProps) {
-  function handlePress() {
-    const isPressBlocked = isDisabled
+  style,
+  entrance,
+  restingColors,
+  touchedColors,
+  isRound,
+}: ToolProps) {
+  const design = useDesign()
+  const [isHovered, setIsHovered] = useState(false)
+  const side = readUtilitySide(size, design)
+  let radius = design.radiusMedium
 
-    if (isPressBlocked) {
-      return
-    }
-
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
+  if (isRound) {
+    radius = side / 2
   }
 
-  function pickPressedLook({ pressed }: UtilityFaceProps) {
-    if (pressed) {
-      return [look, looks.pressed]
+  function handleHoverIn() {
+    setIsHovered(true)
+  }
+
+  function handleHoverOut() {
+    setIsHovered(false)
+  }
+
+  function pickColors(isPressed: boolean): UtilityColors {
+    if (disabled == false && (isPressed || isHovered)) {
+      return touchedColors
     }
 
-    return look
+    return restingColors
+  }
+
+  function pickPlateLook({ pressed }: PressableStateCallbackType) {
+    const { plate, border } = pickColors(pressed)
+
+    return [
+      looks.plate,
+      {
+        width: side,
+        height: side,
+        borderRadius: radius,
+        borderColor: border,
+        backgroundColor: plate,
+      },
+      pressed && looks.pressed,
+      disabled && { opacity: design.disabledOpacity },
+    ]
+  }
+
+  function showMark({ pressed }: PressableStateCallbackType): ReactNode {
+    return (
+      <ActionMark
+        action={action}
+        color={pickColors(pressed).ink}
+        side={readMarkSide(size)}
+      />
+    )
   }
 
   return (
@@ -198,56 +159,72 @@ function UtilityPressable({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
-        disabled={isDisabled}
-        onPress={handlePress}
-        style={pickPressedLook}
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        hitSlop={readTouchMargin(side)}
+        onHoverIn={handleHoverIn}
+        onHoverOut={handleHoverOut}
+        onPress={onPress}
+        style={pickPlateLook}
       >
-        {children}
+        {showMark}
       </Pressable>
     </Entrance>
   )
 }
 
-function UtilityIcon({ action, color, size }: UtilityIconProps) {
-  return <MarkFrame size={size}>{renderMark(action, color)}</MarkFrame>
-}
+function ActionMark({ action, color, side }: ActionMarkProps) {
+  // The line is as thin on a small button as on a large one.
+  const strokeWidth = (LINE_WIDTH * DRAWING_SIDE) / side
 
-function MarkFrame({ children, size }: MarkFrameProps) {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
+  if (action == 'expand') {
     return (
-      <Svg fill={FILL_NONE} height={size} viewBox={VIEW_BOX} width={size}>
-        {children}
+      <Svg
+        fill="none"
+        height={side}
+        viewBox={`0 0 ${DRAWING_SIDE} ${DRAWING_SIDE}`}
+        width={side}
+      >
+        <Path
+          d={EXPAND_ARROWS}
+          stroke={color}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={strokeWidth}
+        />
       </Svg>
     )
   }
 
   return (
-    <Svg
-      accessible={false}
-      fill={FILL_NONE}
-      height={size}
-      viewBox={VIEW_BOX}
-      width={size}
-    >
-      {children}
-    </Svg>
+    <Icon
+      color={color}
+      height={side}
+      name={pickIconName(action)}
+      strokeWidth={strokeWidth}
+      width={side}
+    />
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-  },
-  pressed: {
-    opacity: 0.7,
-    transform: [{ scale: 0.96 }],
-  },
-})
+function pickIconName(action: Exclude<UtilityAction, 'expand'>): IconName {
+  switch (action) {
+    case 'copy':
+      return 'copy'
+
+    case 'edit':
+      return 'edit'
+
+    case 'more':
+      return 'ellipsis'
+
+    case 'settings':
+      return 'settings'
+
+    case 'dismiss':
+      return 'close'
+  }
+}
 
 export function pickUtilityButtonColors(
   variant: UtilityVariant,
@@ -256,37 +233,48 @@ export function pickUtilityButtonColors(
   switch (variant) {
     case 'secondary':
       return {
-        plate: design.background,
-        border: design.border,
-        ink: design.foreground,
+        plate: design.secondary,
+        border: design.secondary,
+        ink: design.mutedForeground,
       }
 
     case 'ghost':
       return {
         plate: design.transparent,
         border: design.transparent,
-        ink: design.foreground,
+        ink: design.mutedForeground,
       }
   }
 }
 
+// The line comes with the ink, because a gray plate alone is easy to miss.
+export function pickTouchedUtilityColors(design: Design): UtilityColors {
+  return {
+    plate: design.background,
+    border: design.foreground,
+    ink: design.foreground,
+  }
+}
+
 export function pickUtilityCloseColors(
-  tone: UtilityCloseVariant,
+  variant: UtilityCloseVariant,
 ): UtilityColors {
-  switch (tone) {
+  switch (variant) {
     case 'light':
-      return {
-        plate: LIGHT_CLOSE_PLATE,
-        border: LIGHT_CLOSE_PLATE,
-        ink: LIGHT_CLOSE_INK,
-      }
+      return { plate: PAPER, border: MIDDLE_GRAY, ink: INK }
 
     case 'dark':
-      return {
-        plate: DARK_CLOSE_PLATE,
-        border: DARK_CLOSE_PLATE,
-        ink: DARK_CLOSE_INK,
-      }
+      return { plate: INK, border: MIDDLE_GRAY, ink: PAPER }
+  }
+}
+
+function pickTouchedCloseColors(variant: UtilityCloseVariant): UtilityColors {
+  switch (variant) {
+    case 'light':
+      return { plate: PAPER, border: INK, ink: INK }
+
+    case 'dark':
+      return { plate: INK, border: PAPER, ink: PAPER }
   }
 }
 
@@ -309,101 +297,46 @@ export function readUtilitySide(size: UtilitySize, design: Design): number {
 function readMarkSide(size: UtilitySize): number {
   switch (size) {
     case 'xs':
-      return MARK_EXTRA_SMALL
+      return 14
 
     case 'sm':
-      return MARK_SMALL
+      return 16
 
     case 'md':
-      return MARK_MEDIUM
+      return 18
 
     case 'lg':
-      return MARK_LARGE
+      return 20
   }
 }
 
-function readPlateOpacity(isDisabled: boolean, design: Design): number {
-  if (isDisabled) {
-    return design.disabledOpacity
-  }
+function readTouchMargin(side: number): number {
+  const missingSide = COMFORTABLE_TOUCH_SIDE - side
 
-  return FULL_OPACITY
+  return Math.max(missingSide / 2, 0)
 }
 
-function renderMark(action: UtilityAction, color: string): ReactNode {
-  switch (action) {
-    case 'copy':
-      return (
-        <>
-          <Path d={copyBackPath} {...strokeProps(color)} />
-          <Path d={copyFrontPath} {...strokeProps(color)} />
-        </>
-      )
+const COMFORTABLE_TOUCH_SIDE = 44
+const DRAWING_SIDE = 24
+const LINE_WIDTH = 1.5
 
-    case 'edit':
-      return (
-        <>
-          <Path d={editBodyPath} {...strokeProps(color)} />
-          <Path d={editSeamPath} {...strokeProps(color)} />
-        </>
-      )
+// Two arrows that leave for the corners.
+const EXPAND_ARROWS =
+  'M14 4.5h5.5V10M19.5 4.5l-6.25 6.25M10 19.5H4.5V14M4.5 19.5l6.25-6.25'
 
-    case 'expand':
-      return <Path d={expandPath} {...strokeProps(color)} />
+// These lie on pictures, so they do not follow the design. The gray line can be
+// seen on white and on black.
+const PAPER = '#ffffff'
+const INK = '#18181b'
+const MIDDLE_GRAY = '#808086'
 
-    case 'more':
-      return (
-        <>
-          <Circle cx={5} cy={12} fill={color} r={DOT_RADIUS} />
-          <Circle cx={12} cy={12} fill={color} r={DOT_RADIUS} />
-          <Circle cx={19} cy={12} fill={color} r={DOT_RADIUS} />
-        </>
-      )
-
-    case 'settings':
-      return (
-        <>
-          <Path d={settingsPath} {...strokeProps(color)} />
-          <Circle cx={9} cy={7} {...strokeProps(color)} r={KNOB_RADIUS} />
-          <Circle cx={15} cy={17} {...strokeProps(color)} r={KNOB_RADIUS} />
-        </>
-      )
-
-    case 'dismiss':
-      return <Path d={dismissPath} {...strokeProps(color)} />
-  }
-}
-
-function strokeProps(color: string): StrokeProps {
-  return {
-    fill: FILL_NONE,
-    stroke: color,
-    strokeLinecap: ROUND_CAP,
-    strokeLinejoin: ROUND_CAP,
-    strokeWidth: STROKE_WIDTH,
-  }
-}
-
-const FILL_NONE = 'none'
-const FULL_OPACITY = 1
-const DOT_RADIUS = 1
-const KNOB_RADIUS = 2.5
-const MARK_EXTRA_SMALL = 14
-const MARK_SMALL = 16
-const MARK_MEDIUM = 20
-const MARK_LARGE = 24
-const ROUND_CAP = 'round'
-const STROKE_WIDTH = 2
-const VIEW_BOX = '0 0 24 24'
-const LIGHT_CLOSE_PLATE = '#ffffff'
-const LIGHT_CLOSE_INK = '#171717'
-const DARK_CLOSE_PLATE = '#18181b'
-const DARK_CLOSE_INK = '#ffffff'
-const copyBackPath = 'M9 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'
-const copyFrontPath =
-  'M5 10h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'
-const editBodyPath = 'M4 20h4L20 8l-4-4L4 16v4Z'
-const editSeamPath = 'm14 6 4 4'
-const expandPath = 'M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5'
-const settingsPath = 'M4 7h16M4 17h16'
-const dismissPath = 'M18 6 6 18M6 6l12 12'
+const looks = StyleSheet.create({
+  plate: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+  },
+  pressed: {
+    transform: [{ scale: 0.96 }],
+  },
+})
