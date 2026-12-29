@@ -587,44 +587,47 @@ export function MessageScrollerList<Message extends PlacedMessage>({
   const hasFooter = footer != null && footer != false
 
   return (
-    <View ref={room} style={[looks.viewport, style]}>
-      <FlatList
-        {...keyWatcher}
-        CellRendererComponent={MessageCell}
-        contentContainerStyle={[looks.listColumn, READ_BY_NUMBER]}
-        data={newestFirst}
-        getItemLayout={readRowPlace}
-        initialNumToRender={MESSAGES_AT_FIRST}
-        inverted={true}
-        keyboardShouldPersistTaps="handled"
-        keyExtractor={readLineKey}
-        // Upside down, the head of the list is under the newest message.
-        ListFooterComponent={
-          <View style={hasHeader && looks.listHeader}>{header}</View>
-        }
-        ListFooterComponentStyle={readAsNumber(-messages.length)}
-        ListHeaderComponent={
-          <View
-            style={hasFooter && looks.listFooter}
-            onLayout={rememberFooterHeight}
-          >
-            {footer}
-          </View>
-        }
-        ListHeaderComponentStyle={readAsNumber(1)}
-        maintainVisibleContentPosition={keptPlace}
-        ref={list}
-        renderItem={showLine}
-        scrollEventThrottle={16}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
-        style={LIST_ROOM}
-        windowSize={SCREENS_DRAWN}
-        onContentSizeChange={handleContentSize}
-        onEndReached={onReachOldest}
-        onLayout={handleLayout}
-        onScroll={handleScroll}
-      />
+    <View style={[looks.viewport, style]}>
+      {/* The room is as high as the list, whatever space the style leaves. */}
+      <View ref={room} style={looks.listRoom}>
+        <FlatList
+          {...keyWatcher}
+          CellRendererComponent={MessageCell}
+          contentContainerStyle={[looks.listColumn, READ_BY_NUMBER]}
+          data={newestFirst}
+          getItemLayout={readRowPlace}
+          initialNumToRender={MESSAGES_AT_FIRST}
+          inverted={true}
+          keyboardShouldPersistTaps="handled"
+          keyExtractor={readLineKey}
+          // Upside down, the head of the list is under the newest message.
+          ListFooterComponent={
+            <View style={hasHeader && looks.listHeader}>{header}</View>
+          }
+          ListFooterComponentStyle={readAsNumber(-messages.length)}
+          ListHeaderComponent={
+            <View
+              style={hasFooter && looks.listFooter}
+              onLayout={rememberFooterHeight}
+            >
+              {footer}
+            </View>
+          }
+          ListHeaderComponentStyle={readAsNumber(1)}
+          maintainVisibleContentPosition={keptPlace}
+          ref={list}
+          renderItem={showLine}
+          scrollEventThrottle={16}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          style={LIST_ROOM}
+          windowSize={SCREENS_DRAWN}
+          onContentSizeChange={handleContentSize}
+          onEndReached={onReachOldest}
+          onLayout={handleLayout}
+          onScroll={handleScroll}
+        />
+      </View>
     </View>
   )
 }
@@ -754,6 +757,10 @@ function describeLooks(design: Design) {
     column: {
       flexDirection: 'column',
       gap: design.dialogGap,
+    },
+    listRoom: {
+      flex: 1,
+      minHeight: 0,
     },
     // A short chat stands at the top. The list is upside down, so that is its end.
     listColumn: {

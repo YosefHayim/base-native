@@ -112,7 +112,7 @@
     {
       "name": "MessageScrollerList style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Optional. Extra layout for the room of the list."
+      "notes": "Optional. Extra layout around the list, such as space over and under it."
     },
     {
       "name": "useMessageScroller scrollToMessage",

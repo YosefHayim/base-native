@@ -48,6 +48,7 @@ export function MessageScrollerPreview() {
                 itemStyle={looks.message}
                 messages={manyMessages}
                 renderMessage={showMessage}
+                style={looks.list}
               />
 
               <MessageScrollerButton />
@@ -92,6 +93,9 @@ const looks = StyleSheet.create({
   },
   lines: {
     padding: design.dialogGap,
+  },
+  list: {
+    paddingVertical: design.dialogGap,
   },
   message: {
     paddingHorizontal: design.dialogGap,
