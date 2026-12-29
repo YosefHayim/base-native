@@ -7,10 +7,10 @@ import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 const phone = { width: 390, height: 844 }
 
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
-const MOST_KILOBYTES_OF_SCRIPTS = 800
+const MOST_KILOBYTES_OF_SCRIPTS = 680
 // The phone at the top of a screen page is a small app of up to 12 screens, and
-// it can be used at once.
-const MOST_KILOBYTES_WITH_AN_APP = 950
+// it can be used at once. The design page shows a whole studio at work.
+const MOST_KILOBYTES_WITH_AN_APP = 880
 const SCREEN_PAGE_ENDING = '-screen'
 
 const SCRIPT_START = '<script defer="" src="'
@@ -142,13 +142,20 @@ function describePageWeight() {
     expect(heavyPages).toEqual([])
   }, 60000)
 
-  test.each(['index', 'components', 'why', 'pricing'])(
-    'the page %s stays below the limit too',
-    async function staysLight(path) {
+  test.each([
+    ['index', MOST_KILOBYTES_OF_SCRIPTS],
+    ['components', MOST_KILOBYTES_OF_SCRIPTS],
+    ['why', MOST_KILOBYTES_OF_SCRIPTS],
+    ['pricing', MOST_KILOBYTES_OF_SCRIPTS],
+    ['getting-started', MOST_KILOBYTES_OF_SCRIPTS],
+    ['design', MOST_KILOBYTES_WITH_AN_APP],
+  ])(
+    'the page %s stays below its limit of %i KB too',
+    async function staysLight(path, limit) {
       const { kilobytes, scriptCount } = await measurePage(path)
 
       expect(scriptCount).toBeGreaterThan(0)
-      expect(kilobytes).toBeLessThan(MOST_KILOBYTES_OF_SCRIPTS)
+      expect(kilobytes).toBeLessThan(limit)
     },
   )
 
