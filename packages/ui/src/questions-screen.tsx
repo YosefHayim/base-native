@@ -37,7 +37,8 @@ import {
   type QuestionsWords,
 } from './questions-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -51,8 +52,6 @@ export type {
 } from './questions-screen-rules'
 
 export type { QuestionsWords } from './questions-screen-words'
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 interface QuestionsScreenProps {
   questions: readonly Question[]

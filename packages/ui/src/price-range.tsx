@@ -11,7 +11,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { PlotSize } from './chart-scale'
 import { ChartShape } from './chart-shape'
@@ -37,6 +36,7 @@ import {
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -114,7 +114,7 @@ export function PriceRange({
     highestPrice: highestLabel,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const [storedRange, setStoredRange] = useState(defaultValue)
   const [railWidth, setRailWidth] = useState(0)
@@ -441,7 +441,7 @@ function RangeHandle({
   onStep,
 }: RangeHandleProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const [size] = useState(function createSize() {
     return new Animated.Value(1)

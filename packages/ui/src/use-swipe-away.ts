@@ -5,6 +5,7 @@ import {
   Platform,
   type PointerEvent,
 } from 'react-native'
+import { canUseNativeDriver } from './native-driver'
 
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
@@ -185,7 +186,7 @@ export function useSwipeAway({
       toValue: 0,
       stiffness: 320,
       damping: 30,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     }).start()
   }
 
@@ -202,13 +203,13 @@ export function useSwipeAway({
     const flight = Animated.timing(offset, {
       toValue: distance + Math.sign(distance) * FLIGHT_DISTANCE,
       duration: FLIGHT_MILLISECONDS * timeScale,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     })
 
     const fade = Animated.timing(opacity, {
       toValue: 0,
       duration: FLIGHT_MILLISECONDS * timeScale,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     })
 
     Animated.parallel([flight, fade]).start(function leaveAfterFlight({

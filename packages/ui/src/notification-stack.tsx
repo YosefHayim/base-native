@@ -20,7 +20,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -40,6 +39,7 @@ import {
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -132,7 +132,7 @@ export function NotificationStack({
     remove: removeLabel,
   })
   const { fontScale } = useWindowDimensions()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const firstCard = useRef<ComponentRef<typeof Pressable>>(null)

@@ -5,7 +5,6 @@ import {
   type GestureResponderHandlers,
   type LayoutChangeEvent,
   PanResponder,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -17,6 +16,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -702,16 +702,6 @@ function readRailHandlers(
   }
 
   return pan.panHandlers
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -13,6 +12,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -511,16 +511,6 @@ function pickRise(isOpen: boolean): number {
   }
 
   return RISE_DISTANCE
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

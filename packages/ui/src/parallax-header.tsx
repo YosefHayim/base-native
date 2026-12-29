@@ -9,7 +9,6 @@ import {
 import {
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -22,7 +21,6 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
   describeMelt,
@@ -32,6 +30,7 @@ import {
 } from './parallax-header-moves'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface Parallax {
   scrolledDown: Animated.Value
@@ -284,7 +283,7 @@ function TravellingTitle({
 }: TravellingTitleProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const melt = describeMelt(meltDistance)
   const barSize = design.titleSize / design.pageTitleSize
 
@@ -465,17 +464,6 @@ function usePull(isMotionReduced: boolean) {
 // React Native Web adds the name of the browser's event. A phone has none.
 function isBrowserEvent(nativeEvent: object, eventName: string): boolean {
   return 'type' in nativeEvent && nativeEvent.type == eventName
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function fadeIn(

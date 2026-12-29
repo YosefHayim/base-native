@@ -1,6 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+
 import {
   Children,
   createContext,
@@ -16,7 +17,6 @@ import {
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -28,12 +28,13 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { MarkerLane, useIsRightToLeft } from './moving-marker'
+import { MarkerLane } from './moving-marker'
 import {
   findNearestFrame,
   type MarkerFrame,
   readRestingGoal,
 } from './moving-marker-shape'
+import { canUseNativeDriver } from './native-driver'
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
@@ -46,6 +47,7 @@ import {
 } from './unread-count-words'
 import { useArrowKeys } from './use-arrow-keys'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
 
@@ -204,7 +206,7 @@ export function Tabs({
   entrance,
 }: TabsProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const tabsId = useId()
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
@@ -525,7 +527,7 @@ export function TabsList({
 }: TabsListProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   const [frames, setFrames] = useState<TriggerFrames>({})
   const [passedTab, setPassedTab] = useState<string | null>(null)
@@ -1473,16 +1475,6 @@ function placeIndicator(motion: IndicatorMotion) {
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 function playPanelEntrance(opacity: Animated.Value, fadeScale: number) {

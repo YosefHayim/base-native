@@ -36,10 +36,10 @@ import {
   useFold,
 } from './inline-cta-fold'
 import type { SharedWords } from './language'
-import { useIsRightToLeft } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import { glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -453,7 +453,7 @@ function Receipt({
 function Seal({ label, progress, answer, promptWidth, heights }: SealProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { questionHeight, receiptHeight } = readFoldedHeights(heights)
   const buttonHeight = readButtonHeight(design, 'lg')
   const buttonStart = readAnswerStart({ answer, promptWidth, isRightToLeft })

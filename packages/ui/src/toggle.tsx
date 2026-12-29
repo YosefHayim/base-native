@@ -22,10 +22,11 @@ import { readButtonTouch } from './button-touch'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useIsRightToLeft } from './moving-marker'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 
 type ToggleVariant = 'default' | 'outline'
@@ -99,7 +100,7 @@ export function Toggle({
   const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const selectionMotion = useSelectionMotion()
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const toggleNode = useRef<ComponentRef<typeof View>>(null)
   const [touchedPlace, setTouchedPlace] = useState<SpreadPlace | null>(null)
 
@@ -122,7 +123,6 @@ export function Toggle({
     function fadePressedPlate() {
       const fadeMilliseconds = 200 * fadeScale
       const fillTarget = readPressedFill(shownPressed)
-      const isWeb = Platform.OS == 'web'
 
       // A fade stops when its plate leaves the screen. Nobody sees the plate
       // while the shared fill travels, so it is ready for when it comes back.
@@ -134,7 +134,7 @@ export function Toggle({
       const fade = Animated.timing(fill, {
         toValue: fillTarget,
         duration: fadeMilliseconds,
-        useNativeDriver: isWeb == false,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       fade.start()

@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   PixelRatio,
@@ -28,7 +27,6 @@ import {
 } from './audio-player-rules'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import {
   type BarSizes,
   countBars,
@@ -498,17 +496,6 @@ function pickPhoneDirection(): ViewStyle | null {
   }
 
   return { direction: 'ltr' }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const WAVE_HEIGHT = 56

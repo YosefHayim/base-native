@@ -27,6 +27,7 @@ import {
   readConfettiMilliseconds,
 } from './confetti-flight'
 import { useDesign } from './design-provider'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -207,13 +208,11 @@ function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
 
   useEffect(
     function playShower() {
-      const isWeb = Platform.OS == 'web'
-
       const shownFlight = Animated.timing(progress, {
         toValue: 1,
         duration: shower.milliseconds,
         easing: Easing.linear,
-        useNativeDriver: isWeb == false,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       shownFlight.start(function endShower({ finished }) {

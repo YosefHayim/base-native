@@ -41,7 +41,7 @@ import {
 } from './identity-check-screen-words'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import type { IdentityPictures } from './use-identity-pictures'
 import { usePictureTaking } from './use-picture-taking'

@@ -29,11 +29,11 @@ import {
   PANEL_GAP,
   type PanelAlign,
 } from './floating-panel-rules'
-import { useIsRightToLeft } from './moving-marker'
 import { opensPanel, type SidewaysStep } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
+import { useRightToLeft } from './use-right-to-left'
 
 export {
   MenuCheckboxItem as MenubarCheckboxItem,
@@ -97,7 +97,7 @@ interface MenubarContentProps {
 
 export function Menubar({ children, style, entrance }: MenubarProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const barRef = useRef<ViewInstance | null>(null)
   const triggers = useRef<BarTrigger[]>([])
   const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)

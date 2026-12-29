@@ -4,10 +4,8 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -15,11 +13,11 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
-import { useDirection } from './direction'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -97,7 +95,7 @@ export function MoodSlider({
 }: MoodSliderProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const usual = useWords('moodSlider', englishWords)
   const words = ownWords ?? [
     usual.awful,
@@ -631,17 +629,6 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
 
 function keepTouch() {
   return false
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function keepInRange(mood: number): number {

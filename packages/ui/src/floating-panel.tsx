@@ -58,7 +58,6 @@ import {
   readPanelPicture,
   type ShapeFrame,
 } from './growing-shape'
-import { useIsRightToLeft } from './moving-marker'
 import { canUseNativeDriver } from './native-driver'
 import type { PanelKeys, SidewaysStep } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
@@ -68,6 +67,7 @@ import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 import { WindowBackdrop } from './window-backdrop'
 import { useWindowTop, WindowTop } from './window-top'
@@ -185,7 +185,7 @@ function OpenPanel({
 }: OpenPanelProps) {
   const looks = useLooks(describeLooks)
   const { surface } = useLooks(describePanelLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const isLiquid = useSelectionMotion() == 'liquid'
   const strength = useMarkerStrength()

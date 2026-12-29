@@ -18,7 +18,7 @@ import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { DrawnPerson } from './people-description'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenPicture } from './screen-picture'
 import { AnimatedText, Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
@@ -91,8 +91,6 @@ interface ProfileScreenProps {
   onShare?: (() => void) | undefined
   onBack?: (() => void) | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function ProfileScreen({
   person,

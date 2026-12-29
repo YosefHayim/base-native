@@ -11,7 +11,6 @@ import {
 } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -23,6 +22,7 @@ import {
 import { CheckMark } from './check-mark'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -947,16 +947,6 @@ function createHiddenOpacity() {
 
 function createStepSlide() {
   return new Animated.Value(STEP_SLIDE_DISTANCE)
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 function playStepEntrance({

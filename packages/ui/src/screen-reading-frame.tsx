@@ -11,7 +11,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
-import type { ScreenInsets } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import type { ReadingPlace } from './use-reading-place'
 import { useRightToLeft } from './use-right-to-left'
 

@@ -7,10 +7,8 @@ import {
 } from 'react'
 import {
   Animated,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -19,7 +17,6 @@ import {
 } from 'react-native'
 import type { ColorToken, Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import {
   CARD_SHIFT,
   describeMoves,
@@ -37,6 +34,7 @@ import {
 import type { NumberEffect } from './moving-number'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
@@ -107,7 +105,7 @@ export function LivePill({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const pressArea = useRef<ComponentRef<typeof View>>(null)
   const { isOpen: isAskedOpen, changeOpen } = useControlledOpen(
     open,
@@ -422,16 +420,6 @@ function useMeasuredWidth() {
   }
 
   return { width, rememberWidth }
-}
-
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function pickStartShift(hasLeading: boolean): number {

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
-  I18nManager,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
@@ -14,12 +13,12 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
 import { canUseNativeDriver } from './native-driver'
 import { mixAmounts, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import {
   drawWave,
@@ -88,7 +87,7 @@ export function WaveProgress({
     paused: pausedLabel,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const frame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(frame)
@@ -283,17 +282,6 @@ function useTravel(isMoving: boolean): Animated.Value {
   )
 
   return travel
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 // The whole line is mirrored once for right to left. Without this a phone would

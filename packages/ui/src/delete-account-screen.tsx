@@ -15,7 +15,8 @@ import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -94,8 +95,6 @@ const englishWords = {
     return `Changed your mind? Sign in before ${date} and all of it comes back. After that it’s gone for good.`
   },
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function DeleteAccountScreen({
   losses,

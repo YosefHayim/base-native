@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-
 import { LIQUID_FEEL } from './liquid-body'
-import { useIsRightToLeft } from './moving-marker'
 import { canUseNativeDriver } from './native-driver'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 // Out carries the first number, in takes the last one back, and a small one
 // brings the next number to the count.
@@ -33,7 +32,7 @@ export function ButtonCountDrop({
   countRadius,
 }: ButtonCountDropProps) {
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { from, to } = readDropWay(way)
   const [front] = useState(function createFront() {
     return new Animated.Value(from)

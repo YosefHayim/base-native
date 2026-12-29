@@ -7,7 +7,6 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import { useIsRightToLeft } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import {
@@ -22,6 +21,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type LyricsSize = 'sm' | 'md' | 'lg'
 
@@ -53,7 +53,7 @@ export const LyricsRowView = memo(function LyricsRowView({
 }: LyricsRowViewProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [glow] = useState(function createGlow() {
     return new Animated.Value(light)
   })

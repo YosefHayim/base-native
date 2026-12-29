@@ -13,10 +13,11 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
+import { MarkerPlate, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -157,7 +158,7 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
     publishKeys(groupProps, nextKeys)
   }
 
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   // One fill can only travel between choices where one of them is chosen.
   const hasOneChoice = groupProps.type == 'single'

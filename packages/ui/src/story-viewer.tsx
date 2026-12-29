@@ -11,11 +11,9 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Modal,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -25,7 +23,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
@@ -59,6 +56,7 @@ import {
   useReducedMotion,
   useTimeScale,
 } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 import { WindowTop } from './window-top'
@@ -262,7 +260,7 @@ function StoryStage({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isWatched = useIsWatched()
 
   // What was seen before opening decides where a story starts. Slides that are
@@ -894,17 +892,6 @@ function readTurnStep(across: number): StoryStep {
   }
 
   return 'earlier'
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const NOTHING_SEEN: readonly string[] = []

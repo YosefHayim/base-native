@@ -8,18 +8,17 @@ import {
 } from 'react'
 import {
   type GestureResponderEvent,
-  I18nManager,
   Platform,
   type ViewInstance,
 } from 'react-native'
 import { useAppDesign } from './design-provider'
-import { useDirection } from './direction'
 import type { SceneChoice, SceneControls, ThemeChange } from './scene-choice'
 import { readStatusBarHeight } from './status-bar-height'
 import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
 import { ThemeSpreadLayer } from './theme-spread-layer'
 import type { SpreadScreen, ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -62,7 +61,7 @@ export function useThemeSpread({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const spreadMilliseconds = (duration ?? USUAL_MILLISECONDS) * timeScale
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const buttonRef = useRef<ViewInstance>(null)
   const { spread, scene } = splitChoice(chosenSpread)
   const sceneControls = useRef<SceneControls>(null)
@@ -264,17 +263,6 @@ function splitChoice(spread: ThemeSpread | SceneChoice): {
   }
 
   return { spread: 'fade', scene: spread }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function pickOtherMode(themeMode: ThemeMode): ThemeMode {

@@ -6,7 +6,7 @@ import {
   type IdentityReview,
   type IdentityShot,
 } from 'touchmade/identity-check-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import type { ScreenAnswer } from 'touchmade/use-screen-send'
 
 import copy from '@/copy/identity-check-screen.json'

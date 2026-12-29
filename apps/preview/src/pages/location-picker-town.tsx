@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  Platform,
   StyleSheet,
   View,
   type ViewStyle,
@@ -11,6 +10,7 @@ import {
 import Svg, { G, Path, Text as SvgText } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import type { LocationPickerMap } from 'touchmade/location-picker'
+import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import { PLACE_BLUE, PlaceDot } from '@/place/place-dot'
@@ -86,7 +86,7 @@ export function TownMap({
       toValue: { x: -nextSpot.x, y: -nextSpot.y },
       duration: GLIDE_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
-      useNativeDriver: Platform.OS != 'web',
+      useNativeDriver: canUseNativeDriver(),
     })
 
     glide.start(function tellArrival({ finished }) {

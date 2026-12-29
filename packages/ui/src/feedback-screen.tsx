@@ -13,7 +13,8 @@ import { prepareLooks, useLooks } from './design-provider'
 import type { SharedWords } from './language'
 import { MoodSlider } from './mood-slider'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenTextArea } from './screen-text-area'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -88,8 +89,6 @@ const englishWords = {
   sentTitle: 'Thank you, we got it',
   sentLine: 'Someone on our team reads every message.',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function FeedbackScreen({
   onSend,

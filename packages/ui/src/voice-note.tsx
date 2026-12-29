@@ -22,6 +22,7 @@ import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
 import {
@@ -34,11 +35,7 @@ import {
   readHoldEnd,
   type VoiceNoteTrim,
 } from './voice-note-rules'
-import {
-  useIsRightToLeft,
-  VoiceNoteWave,
-  VoiceNoteWaveTrack,
-} from './voice-note-wave'
+import { VoiceNoteWave, VoiceNoteWaveTrack } from './voice-note-wave'
 import { englishVoiceNoteWords } from './voice-note-words'
 import { neverScrolls } from './web-touches'
 
@@ -713,7 +710,7 @@ function HoldButton({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const button = useRef<ComponentRef<typeof View>>(null)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const grab = useRef({ pageX: 0, pageY: 0, time: 0, wasLocked: false })
   const hasPointerPressed = useRef(false)

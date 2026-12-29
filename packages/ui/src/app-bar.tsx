@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -12,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
 
@@ -234,12 +234,10 @@ function fadeAppBarWash(
   nextWash: number,
   fadeScale: number,
 ) {
-  const isWeb = Platform.OS == 'web'
-
   const fade = Animated.timing(wash, {
     toValue: nextWash,
     duration: washMilliseconds * fadeScale,
-    useNativeDriver: isWeb == false,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   fade.start()

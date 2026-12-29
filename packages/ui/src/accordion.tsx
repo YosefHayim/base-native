@@ -7,7 +7,6 @@ import {
 } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -18,6 +17,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -410,16 +410,6 @@ export function pickChevronTurn(isOpen: boolean): number {
   }
 
   return 0
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 function createChevronTurn(isOpen: boolean) {

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -14,6 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 import { AnimatedText, Text } from './text'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
@@ -382,12 +382,10 @@ function fadeNavBarWash(
   nextWash: number,
   fadeScale: number,
 ) {
-  const isWeb = Platform.OS == 'web'
-
   const fade = Animated.timing(wash, {
     toValue: nextWash,
     duration: washMilliseconds * fadeScale,
-    useNativeDriver: isWeb == false,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   fade.start()

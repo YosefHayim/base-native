@@ -15,7 +15,6 @@ import {
   Modal,
   PanResponder,
   type PanResponderGestureState,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -27,6 +26,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useModalRoom } from './modal-room'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -1172,16 +1172,6 @@ function shouldMountPicture(isOpen: boolean, isMounted: boolean): boolean {
   }
 
   if (isMounted) {
-    return false
-  }
-
-  return true
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
     return false
   }
 

@@ -25,9 +25,9 @@ import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
 import { findPressedButton } from './floating-panel-rules'
 import { ChevronDownMark } from './marks'
-import { useIsRightToLeft } from './moving-marker'
 import { describePanelLooks, drawRowRing } from './panel-looks'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useRowHeight } from './use-row-height'
 
 interface SectionPanel {
@@ -221,7 +221,7 @@ export function NavigationMenuList({
   style,
 }: NavigationMenuListProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { listRef } = useNavigationMenu()
 
   const listen = useEffectEvent(function listen() {

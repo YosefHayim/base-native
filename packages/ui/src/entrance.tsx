@@ -1,18 +1,16 @@
-import { type ReactNode, useContext, useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import {
   Animated,
   Easing,
   type EasingFunction,
-  I18nManager,
-  Platform,
   type StyleProp,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import { sharedDirection } from './shared-direction'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export const entrancePresets = [
   'none',
@@ -84,7 +82,7 @@ export function Entrance({
   const { motion } = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const shownPreset = preset ?? motion.entrance ?? USUAL_ENTRANCE
   const [hasLanded, setHasLanded] = useState(shownPreset == 'none')
   const [progress] = useState(function createProgress() {
@@ -290,15 +288,4 @@ export function readAmounts(move: Move, isRightToLeft: boolean) {
   }
 
   return move.amounts
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }

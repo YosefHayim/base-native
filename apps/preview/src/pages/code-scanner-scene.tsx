@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   StyleSheet,
   View,
 } from 'react-native'
@@ -19,6 +18,7 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 import type { ScannedCode } from 'touchmade/code-scanner'
+import { canUseNativeDriver } from 'touchmade/native-driver'
 import { readQrModules } from 'touchmade/qr-code'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
@@ -148,7 +148,7 @@ function SlidingTicket({ name }: TicketProps) {
         toValue: 0,
         duration: pickSlideMilliseconds(isMotionReduced),
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: Platform.OS != 'web',
+        useNativeDriver: canUseNativeDriver(),
       })
 
       slide.start()

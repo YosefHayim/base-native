@@ -1,11 +1,9 @@
-import { useContext, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   Animated,
-  I18nManager,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -13,9 +11,9 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { sharedDirection } from './shared-direction'
 import { AnimatedText } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface LargeTitle {
   scrolledDown: Animated.Value
@@ -76,7 +74,7 @@ export function NavBarLargeTitle({
 }: NavBarLargeTitleProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { scrolledDown, height, hasShrunk } = largeTitle
 
   function handleLayout(event: LayoutChangeEvent) {
@@ -163,16 +161,6 @@ function pickOrigin(isRightToLeft: boolean) {
   }
 
   return originLooks.left
-}
-
-function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const originLooks = StyleSheet.create({

@@ -8,7 +8,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
-import { useIsRightToLeft } from './chart-axis'
 import { type PlotSize, readAmountY } from './chart-scale'
 import { ChartShape } from './chart-shape'
 import type { Design } from './design'
@@ -27,6 +26,7 @@ import {
 } from './trend-line-rules'
 import { type GlideChange, mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type TrendLineSize = 'sm' | 'md' | 'lg'
 
@@ -77,7 +77,7 @@ export function TrendLine({
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const plot = PLOTS[size]
   const trend = readTrend(amounts)
   const tone = pickTrendTone(trend.direction, goodDirection)

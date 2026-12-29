@@ -2,11 +2,9 @@ import { useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   PixelRatio,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -14,7 +12,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import {
   countBars,
   pickBarSizes,
@@ -23,6 +20,7 @@ import {
 } from './sharp-bars'
 import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { fitLevels, keepBetween, readLatestLevels } from './voice-note-rules'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -222,7 +220,7 @@ export function VoiceNoteWaveTrack({
   describeSeconds,
 }: WaveTrackProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const grab = useRef<{ what: Grabbed; pageX: number; seconds: number }>({
     what: 'position',
@@ -402,7 +400,7 @@ function VoiceNoteSlider({
   handleAt,
 }: VoiceNoteSliderProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [isFocused, setIsFocused] = useState(false)
   let handlePlace: StyleProp<ViewStyle> = null
 
@@ -475,17 +473,6 @@ function VoiceNoteSlider({
       tabIndex={0}
     />
   )
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const WAVE_HEIGHT = 36

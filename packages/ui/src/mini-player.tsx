@@ -14,7 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
-import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
+import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
@@ -37,6 +37,7 @@ import {
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
 
@@ -163,7 +164,7 @@ export function MiniPlayer({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,

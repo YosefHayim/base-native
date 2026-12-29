@@ -19,7 +19,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -36,6 +35,7 @@ import { Text } from './text'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { PlanFeature, PlanValue } from './plan-comparison-rules'
@@ -153,7 +153,7 @@ export function PlanComparison({
   })
 
   const [startIndex] = useState(chosenIndex)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   let scrollSide = 1
 
   // A browser counts the other way when people read from the right.
@@ -408,7 +408,7 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
 
 function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   let shift = planIndex * planWidth
 
