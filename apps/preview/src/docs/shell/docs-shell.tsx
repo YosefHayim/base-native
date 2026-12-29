@@ -3,15 +3,14 @@ import { type ReactNode, useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { SCROLLER_ID } from '@/docs/component-page/section-glide'
+import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
+import { PreviewRoom } from '@/docs/list-preview/late-preview-room'
 import { ListPreview } from '@/docs/list-preview/list-preview'
-import {
-  PreviewRoom,
-  useIsInPreviewRoom,
-} from '@/docs/list-preview/preview-room'
 import { NewsBar } from '@/docs/news/news-bar'
 import { PageTurnLayer, usePageTurn } from '@/docs/page-turn/use-page-turn'
 import { docsColors } from '@/docs/theme/docs-colors'
 import { useIsInDevice } from '@/docs/window/device-page'
+import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import {
@@ -20,10 +19,10 @@ import {
   pageSide,
   pageStart,
 } from '@/docs/window/window-widths'
-import { ComponentList } from './component-list'
-import { DocsFooter } from './docs-footer'
+import type { DocsFooterProps } from './docs-footer'
 import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { componentLists, docsFooters } from './late-shell-parts'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
@@ -104,7 +103,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
             {isFrontPage && (
               <ScrollView id="front-page" role="main" style={looks.frontPage}>
                 {children}
-                <DocsFooter isBesideList={false} />
+                <Footer isBesideList={false} />
               </ScrollView>
             )}
 
@@ -116,7 +115,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
                 style={looks.frontPage}
               >
                 {children}
-                {isPageLoading == false && <DocsFooter isBesideList={false} />}
+                {isPageLoading == false && <Footer isBesideList={false} />}
               </ScrollView>
             )}
 
@@ -143,7 +142,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
                   </WindowBox>
                 )}
 
-                {isPageLoading == false && <DocsFooter isBesideList={true} />}
+                {isPageLoading == false && <Footer isBesideList={true} />}
               </ScrollView>
             )}
 
@@ -152,7 +151,12 @@ function WebsiteFrame({ children }: DocsShellProps) {
             <View
               style={[looks.overPage, isWidePage && looks.belowFloatingBar]}
             >
-              <ComponentList isDrawer={isWidePage} isDrawerOpen={isMenuOpen} />
+              <WakingPart
+                name="list"
+                partProps={{ isDrawer: isWidePage, isDrawerOpen: isMenuOpen }}
+                parts={componentLists}
+                placeId="docs-list"
+              />
               <ListPreview />
             </View>
 
@@ -167,6 +171,17 @@ function WebsiteFrame({ children }: DocsShellProps) {
         </View>
       </PagePreparationContext>
     </PageArrivalContext>
+  )
+}
+
+function Footer(props: DocsFooterProps) {
+  return (
+    <WakingPart
+      name="footer"
+      partProps={props}
+      parts={docsFooters}
+      placeId="docs-footer"
+    />
   )
 }
 

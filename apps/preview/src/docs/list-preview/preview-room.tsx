@@ -11,10 +11,6 @@ export interface RoomPieceProps {
 }
 
 // The page inside the preview card exists on the website only.
-export function useIsInPreviewRoom() {
-  return false
-}
-
 export function PreviewRoom({ children }: PreviewRoomProps) {
   return children
 }

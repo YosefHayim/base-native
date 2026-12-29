@@ -1,4 +1,4 @@
-import { useIsInPreviewRoom } from '@/docs/list-preview/preview-room'
+import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
 import { useIsInDevice } from '@/docs/window/device-page'
 
 import { ArrivingSupport } from './arriving-support'

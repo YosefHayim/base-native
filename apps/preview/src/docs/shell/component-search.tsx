@@ -25,7 +25,7 @@ import { docsGroups } from './docs-groups'
 import { SIGN_SIZE } from './docs-nav-link'
 import { usePreparationOnRest } from './page-preparation'
 
-interface ComponentSearchProps {
+export interface ComponentSearchProps {
   onClose: () => void
 }
 

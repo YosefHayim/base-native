@@ -44,7 +44,7 @@ import { WebsiteSigns } from './website-signs'
 const FILTER_ID = 'docs-list-filter'
 const GROUPS_ID = 'docs-list-groups'
 
-interface ComponentListProps {
+export interface ComponentListProps {
   isDrawer: boolean
   isDrawerOpen: boolean
 }

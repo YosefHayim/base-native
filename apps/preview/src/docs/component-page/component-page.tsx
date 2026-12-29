@@ -1,36 +1,21 @@
 import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { design } from 'touchmade/design'
-import {
-  type Answers,
-  ComponentAnswers,
-} from '@/docs/answers/component-answers'
+import { StyleSheet, View } from 'react-native'
+
+import type { Answers } from '@/docs/answers/component-answers'
 import { writeSearchTitle } from '@/docs/catalogue/search-words'
-import { RoomPiece, useIsInPreviewRoom } from '@/docs/list-preview/preview-room'
+import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
+import { RoomPiece } from '@/docs/list-preview/late-preview-room'
 import { listPanelSettings } from '@/docs/playground-section/drawing'
 import type { Playground } from '@/docs/playground-section/playground'
-import { sourceFolderUrl } from '@/docs/shell/docs-urls'
 import { PageTitle } from '@/docs/shell/page-title'
-import { docsColors } from '@/docs/theme/docs-colors'
 import { useIsInDevice } from '@/docs/window/device-page'
-import { WindowBox } from '@/docs/window/window-box'
-import type { WindowLook } from '@/docs/window/window-look'
-import {
-  narrowestWindowWithTopLinks,
-  pageSide,
-  pageSideLooks,
-  pageStart,
-} from '@/docs/window/window-widths'
+import { WakingPart } from '@/docs/window/waking-part'
 import en from '@/en.json'
-import { ApiList } from './api-list'
 import type { ApiRow } from './api-parts'
-import { CodeText } from './code-box'
-import { CopyCodeButton } from './copy-code-button'
-import { Facts, findSourceFile } from './facts'
-import { InstallSection, type InstallStep } from './install-section'
-import { PageEnd, SimilarComponents } from './page-end'
-import { SectionBar } from './section-bar'
+import type { InstallStep } from './install-section'
+import { pageBars, pageSections } from './late-page-sections'
+import { ANSWERS_ID } from './page-section-ids'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
 import { settingsDrawers } from './stage/late-settings-drawer'
@@ -59,8 +44,6 @@ interface ComponentPageProps {
   children: ReactNode
 }
 
-const ANSWERS_ID = 'answers'
-
 const sectionsWithAnswers = [
   { id: 'preview', title: en.sectionPreview },
   { id: 'installation', title: en.referenceInstall },
@@ -86,7 +69,6 @@ export function ComponentPage(props: ComponentPageProps) {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const linkedChoices = useLinkedChoices(playground)
-  const sourceFile = findSourceFile(reference.installCommand)
 
   if (isInPreviewRoom) {
     const name = ownPathname.replace('/components/', '')
@@ -98,10 +80,10 @@ export function ComponentPage(props: ComponentPageProps) {
     return <DevicePiece playground={playground} showcase={showcase} />
   }
 
-  let pageSections = sectionsWithoutAnswers
+  let linkedSections = sectionsWithoutAnswers
 
   if (answers != null) {
-    pageSections = sectionsWithAnswers
+    linkedSections = sectionsWithAnswers
   }
 
   function toggleSettings() {
@@ -138,60 +120,30 @@ export function ComponentPage(props: ComponentPageProps) {
         onSettingsToggle={toggleSettings}
       />
 
-      <SectionBar sections={pageSections} title={title}>
-        <Facts installCommand={reference.installCommand} place="bar" />
-      </SectionBar>
+      <WakingPart
+        name="bar"
+        parts={pageBars}
+        partProps={{
+          title,
+          sections: linkedSections,
+          installCommand: reference.installCommand,
+        }}
+        placeId="section-bar"
+      />
 
-      <WindowBox
-        id="component-content"
-        style={looks.content}
-        windowLooks={pageSideLooks}
-      >
-        <WindowBox
-          id="install-and-use"
-          style={looks.installAndUse}
-          windowLooks={installAndUseLooks}
-        >
-          <PageSectionBlock id="installation" title={en.referenceInstall}>
-            <InstallSection
-              installStep={reference.installStep}
-              manualImport={reference.manualImport}
-              npmCommand={reference.installCommand}
-            />
-          </PageSectionBlock>
-
-          <PageSectionBlock id="usage" title={en.referenceCode}>
-            <UsageSample sample={reference.codeSample} />
-          </PageSectionBlock>
-        </WindowBox>
-
-        <PageSectionBlock id="examples" title={en.sectionExamples}>
-          {children}
-        </PageSectionBlock>
-
-        {answers != null && (
-          <PageSectionBlock id={ANSWERS_ID} title={en.sectionAnswers}>
-            <ComponentAnswers answers={answers} />
-          </PageSectionBlock>
-        )}
-
-        <PageSectionBlock id="api-reference" title={en.referenceApi}>
-          <ApiList
-            controlName={title}
-            rows={reference.apiRows}
-            triableNames={listTriableNames(playground)}
-            onTry={trySettings}
-          />
-        </PageSectionBlock>
-
-        <PageSectionBlock id="similar" title={en.similarTitle}>
-          <SimilarComponents />
-          <PageEnd
-            sourceAddress={`${sourceFolderUrl}/${sourceFile}`}
-            title={title}
-          />
-        </PageSectionBlock>
-      </WindowBox>
+      <WakingPart
+        name="sections"
+        parts={pageSections}
+        partProps={{
+          title,
+          reference,
+          answers,
+          triableNames: listTriableNames(playground),
+          examples: children,
+          onTry: trySettings,
+        }}
+        placeId="component-content"
+      />
     </View>
   )
 }
@@ -206,104 +158,8 @@ function listTriableNames(playground: Playground | null) {
   })
 }
 
-interface PageSectionBlockProps {
-  id: string
-  title: string
-  children: ReactNode
-}
-
-function PageSectionBlock({ id, title, children }: PageSectionBlockProps) {
-  return (
-    <View id={id} style={looks.section}>
-      <Text aria-level={2} role="heading" style={looks.sectionTitle}>
-        {title}
-      </Text>
-      {children}
-    </View>
-  )
-}
-
-interface UsageSampleProps {
-  sample: string
-}
-
-function UsageSample({ sample }: UsageSampleProps) {
-  return (
-    <View style={looks.usage}>
-      <ScrollView
-        contentContainerStyle={looks.usageCode}
-        style={looks.usagePlace}
-        tabIndex={0}
-        testID="code-scroll"
-      >
-        <CodeText sample={sample} />
-      </ScrollView>
-      <View style={looks.usageCopy}>
-        <CopyCodeButton
-          copiedLabel={en.copiedCode}
-          label={en.copyCode}
-          sample={sample}
-        />
-      </View>
-    </View>
-  )
-}
-
 const looks = StyleSheet.create({
   page: {
     width: '100%',
   },
-  content: {
-    width: '100%',
-    maxWidth: 1120 + pageStart + pageSide,
-    paddingStart: pageStart,
-    paddingEnd: pageSide,
-    paddingBottom: 72,
-  },
-  installAndUse: {
-    flexDirection: 'row',
-    gap: 28,
-  },
-  section: {
-    minWidth: 0,
-    gap: 24,
-    paddingTop: 56,
-  },
-  sectionTitle: {
-    color: design.foreground,
-    fontSize: 26,
-    fontWeight: '600',
-    letterSpacing: -0.6,
-    lineHeight: 32,
-  },
-  usage: {
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 16,
-    borderCurve: 'continuous',
-    backgroundColor: docsColors.stage,
-  },
-  usagePlace: {
-    maxHeight: 420,
-    // What stands outside of it is cut off, so the ring of the keys stays inside.
-    outlineOffset: -4,
-  },
-  usageCode: {
-    paddingVertical: 18,
-    paddingStart: 20,
-    paddingEnd: 52,
-  },
-  usageCopy: {
-    position: 'absolute',
-    top: 12,
-    end: 14,
-  },
 })
-
-const installAndUseLooks: WindowLook[] = [
-  {
-    below: narrowestWindowWithTopLinks,
-    look: { flexDirection: 'column', gap: 0 },
-  },
-]
