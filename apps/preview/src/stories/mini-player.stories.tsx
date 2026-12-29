@@ -3,6 +3,7 @@ import { expect, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/mini-player.json'
 import { MiniPlayerShowcase } from '@/pages/mini-player-showcase'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Mini player',
@@ -78,9 +79,7 @@ async function pullUp({ canvas, userEvent }: PlayStep, distance: number) {
     coords: readFinger(start - 10 - distance),
   })
   // A finger that rests is not a flick, so only the distance decides.
-  await new Promise(function rest(resolve) {
-    setTimeout(resolve, 120)
-  })
+  await wait(120)
   await userEvent.pointer({ keys: '[/MouseLeft]', target: bar })
 }
 
@@ -113,16 +112,6 @@ async function playAnotherSong({ canvas, userEvent }: PlayStep) {
   await expect(
     canvas.getByRole('group', { name: copy.sampleLabel }),
   ).toBeVisible()
-}
-
-function waitForTwoFrames() {
-  return new Promise<void>(function resolveLater(resolve) {
-    requestAnimationFrame(function waitOnce() {
-      requestAnimationFrame(function finish() {
-        resolve()
-      })
-    })
-  })
 }
 
 export const OpeningAndClosingByKeyboard: Story = {

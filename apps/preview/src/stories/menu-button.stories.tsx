@@ -16,7 +16,7 @@ import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'
 
 import copy from '@/copy/menu-button.json'
 import { MenuButtonPreview } from '@/pages/menu-button-preview'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const chooseBook = fn()
 const openWindowsAtRun: number[] = []
@@ -298,19 +298,19 @@ async function expectRunAfterWindow() {
   await waitFor(async function hasRun() {
     await expect(chooseBook).toHaveBeenCalled()
   })
-  await waitMilliseconds(CLOSING_TIME)
+  await wait(CLOSING_TIME)
   await expect(openWindowsAtRun).toEqual([0])
 }
 
 // The menu is open again, and closing it later must not run the old row.
 async function expectForgottenRow({ userEvent }: PlayStep) {
-  await waitMilliseconds(CLOSING_TIME)
+  await wait(CLOSING_TIME)
 
   const menu = screen.getByRole('dialog', { name: copy.menu })
 
   await expect(chooseBook).not.toHaveBeenCalled()
   await userEvent.click(within(menu).getByRole('button', { name: copy.menu }))
-  await waitMilliseconds(CLOSING_TIME)
+  await wait(CLOSING_TIME)
   await expect(chooseBook).not.toHaveBeenCalled()
 }
 
@@ -533,7 +533,7 @@ export const ARowCanMoveTheFocus: Story = {
     await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
     await expect(field).toHaveFocus()
 
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
     await expect(screen.queryByRole('dialog')).toBeNull()
     await expect(field).toHaveFocus()
     await expect(pageButton).toHaveAttribute('aria-expanded', 'false')
@@ -547,7 +547,7 @@ export const ARowOpensADialog: Story = {
     await step.userEvent.click(
       screen.getByRole('button', { name: copy.signIn }),
     )
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
 
     const dialog = screen.getByRole('dialog')
 
@@ -589,7 +589,7 @@ export const OpeningAgainForgetsTheRow: Story = {
   play: async function openFromPage(step) {
     const { pageButton } = await chooseBookRow(step)
 
-    await waitMilliseconds(ANOTHER_LOOK)
+    await wait(ANOTHER_LOOK)
     await step.userEvent.click(pageButton)
     await expectForgottenRow(step)
   },
@@ -602,7 +602,7 @@ export const AnAppThatOpensAgainForgetsTheRow: Story = {
     const appButton = step.canvas.getByRole('button', { name: copy.team })
 
     await chooseBookRow(step)
-    await waitMilliseconds(ANOTHER_LOOK)
+    await wait(ANOTHER_LOOK)
     await step.userEvent.click(appButton)
     await expectForgottenRow(step)
   },
@@ -617,14 +617,14 @@ export const ClosingAMenuThatStayedOpenForgetsTheRow: Story = {
 
     await chooseBookRow(step)
     await step.userEvent.keyboard('{Escape}')
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
     await expect(screen.queryByRole('dialog')).toBeNull()
     await expect(chooseBook).not.toHaveBeenCalled()
 
     const { menu } = await chooseBookRow(step)
 
     await step.userEvent.click(findBesideMenu(menu))
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
     await expect(screen.queryByRole('dialog')).toBeNull()
     await expect(chooseBook).not.toHaveBeenCalled()
   },
@@ -635,7 +635,7 @@ export const LeavingWithAnOpenMenuForgetsTheRow: Story = {
   beforeEach: actAsPhone('ios'),
   play: async function leavePage(step) {
     await chooseBookRow(step)
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
     await expect(screen.queryByRole('dialog')).toBeNull()
     await expect(chooseBook).not.toHaveBeenCalled()
   },
@@ -660,7 +660,7 @@ export const ARowRunsWhenItsMenuIsReplacedAtOnce: Story = {
   play: async function replaceMenu(step) {
     await openMenu(step)
     await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
-    await waitMilliseconds(CLOSING_TIME)
+    await wait(CLOSING_TIME)
     await expect(chooseBook).toHaveBeenCalledTimes(1)
   },
 }
@@ -689,12 +689,12 @@ export const TurnsAroundHalfWay: Story = {
       name: copy.menu,
     })
 
-    await waitMilliseconds(HALF_WAY)
+    await wait(HALF_WAY)
     await userEvent.click(buttonInMenu)
 
     const heightAtTurn = readOpenedHeight(menu)
 
-    await waitMilliseconds(ANOTHER_LOOK)
+    await wait(ANOTHER_LOOK)
     await expect(readOpenedHeight(menu)).toBeLessThan(heightAtTurn)
 
     // On its way back it opens again from there, and holds the focus again.

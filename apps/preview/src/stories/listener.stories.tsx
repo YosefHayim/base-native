@@ -6,6 +6,7 @@ import { Listener } from 'touchmade/listener'
 import copy from '@/copy/listener.json'
 import { ListenerPreview } from '@/pages/listener-preview'
 import { ListenerShowcase } from '@/pages/listener-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Listener',
@@ -71,9 +72,7 @@ async function lookAcrossTheRoom({ canvas, canvasElement }: PlayStep) {
   // Both places are far outside the drawing itself, but inside the room.
   async function readEyesWhenPointingAt(clientX: number) {
     await fireEvent.pointerMove(button, { clientX, clientY: drawing.top })
-    await new Promise(function waitForTheHead(resolve) {
-      setTimeout(resolve, 900)
-    })
+    await wait(900)
 
     return eyes.getBBox().x
   }

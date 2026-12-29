@@ -6,6 +6,7 @@ import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 import { CardHeaderShowcase } from '@/pages/card-header-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Card header',
@@ -70,9 +71,7 @@ function OrderOnSlowServer() {
   async function tellTheBakery() {
     setCallCount(callCount + 1)
 
-    await new Promise(function answerLater(resolve) {
-      setTimeout(resolve, 300)
-    })
+    await wait(300)
 
     if (callCount == 0) {
       throw new Error('The bakery did not answer')
@@ -106,9 +105,7 @@ async function pressTwice({ canvas, userEvent }: PlayStep) {
 }
 
 function readTheNewButton() {
-  return new Promise(function continueLater(resolve) {
-    setTimeout(resolve, 500)
-  })
+  return wait(500)
 }
 
 async function failAndTryAgain({ canvas, userEvent }: PlayStep) {

@@ -7,7 +7,7 @@ import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
-
+import { wait } from '@/stories/wait'
 import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const quickMilliseconds = 300
@@ -71,12 +71,6 @@ function TwoToggles({ onThemeChange }: TwoTogglesProps) {
   )
 }
 
-async function waitForMovementToEnd() {
-  await new Promise(function endMovement(resolve) {
-    setTimeout(resolve, longerThanTheMovement)
-  })
-}
-
 function listMovements() {
   return document.getAnimations().filter(function isOfThePage({ effect }) {
     return effect instanceof KeyframeEffect && effect.pseudoElement != null
@@ -90,7 +84,7 @@ async function expectNothingLeft() {
 
 async function pressOnce({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'First' }))
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(canvas.getByText('dark')).toBeVisible()
   await expect(rememberTheme.mock.calls).toEqual([['dark']])
@@ -107,11 +101,9 @@ async function pressAgainInTheMiddle({ canvas, userEvent }: PlayStep) {
 
   toggle.focus()
   await userEvent.keyboard('{Enter}')
-  await new Promise(function reachTheMiddle(resolve) {
-    setTimeout(resolve, quickMilliseconds / 2)
-  })
+  await wait(quickMilliseconds / 2)
   toggle.click()
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(canvas.getByText('light')).toBeVisible()
   await expect(rememberTheme.mock.calls).toEqual([['dark'], ['light']])
@@ -128,7 +120,7 @@ async function pressTwiceAtOnce({ canvas }: PlayStep) {
 
   toggle.click()
   toggle.click()
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(canvas.getByText('light')).toBeVisible()
   await expect(rememberTheme.mock.calls).toEqual([['dark'], ['light']])
@@ -150,7 +142,7 @@ async function pressAgainBeforeThePicture({ canvas }: PlayStep) {
   }
 
   toggle.click()
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(canvas.getByText('light')).toBeVisible()
   await expect(rememberTheme.mock.calls).toEqual([['dark'], ['light']])
@@ -159,9 +151,9 @@ async function pressAgainBeforeThePicture({ canvas }: PlayStep) {
 
 async function useBothToggles({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'First' }))
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
   await userEvent.click(canvas.getByRole('button', { name: 'Second' }))
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(canvas.getByText('light')).toBeVisible()
   await expect(rememberTheme.mock.calls).toEqual([['dark'], ['light']])
@@ -176,14 +168,14 @@ async function hearWhichThemeIsOn({ canvas, userEvent }: PlayStep) {
   await waitFor(function hearTheDarkTheme() {
     return expect(toggle).toHaveAccessibleDescription('Dark theme is on')
   })
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 }
 
 async function changeThePage({ canvas, userEvent }: PlayStep) {
   await userEvent.click(
     canvas.getByRole('button', { name: `${copy.showcaseWay} eclipse` }),
   )
-  await waitForMovementToEnd()
+  await wait(longerThanTheMovement)
 
   await expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
   await expect(window.localStorage.getItem('touchmade-theme')).toBe('dark')

@@ -23,6 +23,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/context-menu.json'
 import { ContextMenuPreview } from '@/pages/context-menu-preview'
+import { wait } from '@/stories/wait'
 
 const MENU_CHOICES = [copy.smallChoice, copy.largeChoice] as const
 
@@ -138,9 +139,7 @@ async function openOnLongPress({ canvas, userEvent }: PlayStep) {
 
   const longPressWaitMilliseconds = 600
 
-  await new Promise(function waitForLongPress(finishWait) {
-    setTimeout(finishWait, longPressWaitMilliseconds)
-  })
+  await wait(longPressWaitMilliseconds)
 
   await expect(screen.getByText(copy.menuLabel)).toBeVisible()
 
