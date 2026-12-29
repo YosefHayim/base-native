@@ -21,7 +21,7 @@ import { readExampleValues } from './example-values'
 import type { ShownControl } from './first-control'
 import { SETTINGS_WIDTH } from './settings-room'
 
-interface SettingsDrawerProps {
+export interface SettingsDrawerProps {
   playground: Playground
   changedValues: SettingValues
   shownControl: ShownControl

@@ -88,6 +88,7 @@ export function BookClass() {
           <Checkbox
             checked={hasApron}
             entrance="none"
+            label={copy.apronLabel}
             onCheckedChange={setHasApron}
           >
             <CheckMark color={design.primaryForeground} />

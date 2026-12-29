@@ -23,6 +23,7 @@ import { writeSearchTitle } from './search-words'
 import { SectionBar } from './section-bar'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
+import { settingsDrawers } from './stage/late-settings-drawer'
 import { hasChoices } from './stage/page-choices'
 import { Stage } from './stage/stage'
 import { useLinkedChoices } from './stage/use-linked-choices'
@@ -106,6 +107,8 @@ export function ComponentPage(props: ComponentPageProps) {
   }
 
   function trySettings() {
+    settingsDrawers.forgetLost()
+    settingsDrawers.loadAhead('settings')
     setIsSettingsOpen(true)
 
     if (typeof document != 'undefined') {

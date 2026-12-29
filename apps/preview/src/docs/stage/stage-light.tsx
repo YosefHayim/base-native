@@ -24,7 +24,7 @@ const looks = StyleSheet.create({
   },
   beam: {
     position: 'absolute',
-    top: '-20%',
+    top: 0,
     left: '26%',
     width: '40%',
     height: '100%',

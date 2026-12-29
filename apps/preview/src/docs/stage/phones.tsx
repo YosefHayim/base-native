@@ -44,9 +44,6 @@ const phoneSegments: Segment<PhoneChoice>[] = [
 
 const phoneKinds: PhoneKind[] = ['iphone', 'android']
 
-// How far the shadow of a phone can be seen below it.
-const SHADOW_HEIGHT = 80
-
 // The iPhone, the Android phone or both, each with an app of its own. The switch
 // and the hint stay where they are, and every phone stands on the same ground.
 export function Phones({
@@ -178,8 +175,8 @@ export function Phones({
           looks.row,
           {
             width: room.width,
-            height: phonesHeight + SHADOW_HEIGHT,
-            marginBottom: -SHADOW_HEIGHT,
+            height: phonesHeight + phoneRoom.seenShadowHeight,
+            marginBottom: -phoneRoom.seenShadowHeight,
           },
           isSliding && looks.slidingRow,
         ]}

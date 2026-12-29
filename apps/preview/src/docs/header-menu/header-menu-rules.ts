@@ -9,8 +9,9 @@ export const headerMenuRules = [
   '.menu-item{display:flex;height:44px;border-radius:12px;transition:background-color .2s}',
   '@media (hover:hover){.menu-item:hover{background:var(--docs-fill)}}',
   '.menu-item[data-open=true]{background:var(--docs-fill)}',
-  // As large as a finger, with a small sign in the middle of what is seen.
-  '.menu-button{all:unset;box-sizing:border-box;display:flex;align-items:center;width:44px;height:44px;margin-inline:-16px -10px;padding-inline-start:10px;cursor:pointer}',
+  // As large as a finger, with a small sign in the middle of what is seen. It
+  // lies above the words beside it, or they would take half of its presses.
+  '.menu-button{all:unset;position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;width:44px;height:44px;margin-inline:-16px -10px;padding-inline-start:10px;cursor:pointer}',
   '.menu-button:focus-visible{outline:2px solid var(--docs-accent);outline-offset:-4px;border-radius:12px}',
   `.menu-button svg{transition:transform .28s ${MOVE}}`,
   '.menu-button[aria-expanded=true] svg{transform:rotate(180deg)}',

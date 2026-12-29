@@ -153,7 +153,7 @@
     },
     "npx touchmade add calendar": {
       "files": 46,
-      "kilobytes": 197,
+      "kilobytes": 198,
       "needsSvg": true
     },
     "npx touchmade add call-screen": {
@@ -518,7 +518,7 @@
     },
     "npx touchmade add filter-bar": {
       "files": 55,
-      "kilobytes": 217,
+      "kilobytes": 218,
       "needsSvg": true
     },
     "npx touchmade add flag": {
@@ -1568,7 +1568,7 @@
     },
     "npx touchmade add time-slots": {
       "files": 99,
-      "kilobytes": 405,
+      "kilobytes": 406,
       "needsSvg": true
     },
     "npx touchmade add time-zone-ribbon": {
@@ -1588,7 +1588,7 @@
     },
     "npx touchmade add toggle": {
       "files": 27,
-      "kilobytes": 123,
+      "kilobytes": 124,
       "needsSvg": true
     },
     "npx touchmade add toggle-group": {

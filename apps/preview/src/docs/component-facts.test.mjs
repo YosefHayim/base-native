@@ -16,6 +16,10 @@ import {
   factsFile,
   writeComponentFacts,
 } from '../../built-site/component-facts.mjs'
+import {
+  marksFile,
+  writeWebsiteMarks,
+} from '../../built-site/website-marks.mjs'
 import facts from './component-facts.json'
 
 const addCommand = fileURLToPath(
@@ -70,6 +74,11 @@ function describeFacts() {
     expect(readFileSync(factsFile, 'utf8')).toBe(writeComponentFacts())
     // It reads every file of the kit, which takes a while on a busy computer.
   }, 30000)
+
+  // Failed? Run `pnpm --filter preview facts` to write them again.
+  test('the brands on every page are drawn as the kit draws them', function isDrawnTheSame() {
+    expect(readFileSync(marksFile, 'utf8')).toBe(writeWebsiteMarks())
+  })
 }
 
 describe('facts about a component', describeFacts)
