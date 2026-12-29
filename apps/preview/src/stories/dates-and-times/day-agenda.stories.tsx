@@ -6,7 +6,7 @@ import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 import { DayAgendaShowcase } from '@/examples/dates-and-times/day-agenda-showcase'
-import { waitForTwoFrames } from '@/stories/steps/wait'
+import { waitForFirstLayout, waitForTwoFrames } from '@/stories/steps/wait'
 
 const meta = {
   title: 'Day agenda',
@@ -59,7 +59,7 @@ function describeDrag({ target, startY, movedDown }: MouseDrag) {
 }
 
 async function movesAClient({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const leo = canvas.getByRole('button', { name: /^Leo Brandt/ })
   const drag = describeDrag({
@@ -82,7 +82,7 @@ async function movesAClient({ canvas, userEvent }: PlayStep) {
 }
 
 async function makesAnAppointmentShorter({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const ada = canvas.getByRole('button', { name: /^Ada Novak/ })
   const lowerEdge = canvas.getByRole('slider', { name: 'End, Ada Novak' })
@@ -100,7 +100,7 @@ async function makesAnAppointmentShorter({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const iris = canvas.getByRole('button', { name: /^Iris Lam/ })
 
@@ -120,7 +120,7 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function addsWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const freeTime = canvas.getByRole('slider', { name: copy.showcaseAdd })
 
@@ -134,7 +134,7 @@ async function addsWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function tellsAboutAPressedClient({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.click(canvas.getByRole('button', { name: /^Iris Lam/ }))
 
   await expect(
@@ -174,7 +174,7 @@ function showChangingApp() {
 
 async function letsTheAppInterrupt({ canvas, userEvent }: PlayStep) {
   reportChange.mockClear()
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const fitting = canvas.getByRole('button', { name: /^Fitting/ })
   const drag = describeDrag({

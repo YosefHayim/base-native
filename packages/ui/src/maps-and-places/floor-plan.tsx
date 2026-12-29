@@ -455,7 +455,7 @@ function ItemPlace({
       <Pressable
         accessibilityLabel={spokenWords}
         accessibilityRole="button"
-        accessibilityState={{ disabled: blocked }}
+        aria-disabled={blocked}
         disabled={blocked}
         onPress={onPress}
         style={looks.pressArea}
@@ -588,13 +588,14 @@ function readRoomAccessibility(
   if (lightLevel == null) {
     return {
       accessibilityRole: 'button' as const,
-      accessibilityState: { disabled: isBlocked },
+      'aria-disabled': isBlocked,
     }
   }
 
   return {
     accessibilityRole: 'switch' as const,
-    accessibilityState: { disabled: isBlocked, checked: lightLevel > 0 },
+    'aria-disabled': isBlocked,
+    'aria-checked': lightLevel > 0,
   }
 }
 

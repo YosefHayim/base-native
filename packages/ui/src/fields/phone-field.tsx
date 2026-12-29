@@ -214,7 +214,8 @@ export function PhoneField({
       <Pressable
         accessibilityLabel={`${words.country}: ${namedCountry.name}, +${namedCountry.dial}`}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: isListOpen }}
+        aria-disabled={disabled}
+        aria-expanded={isListOpen}
         disabled={disabled}
         ref={buttonRef}
         style={looks.country}
@@ -229,7 +230,7 @@ export function PhoneField({
         <TextInput
           ref={inputRef}
           accessibilityLabel={label}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           autoComplete="tel"
           editable={disabled == false}
           keyboardType="phone-pad"

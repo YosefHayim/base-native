@@ -164,7 +164,9 @@ function describeRow(row: CategoryRow, pickedPart: PickedPart): object {
   if (Platform.OS != 'web') {
     return {
       accessibilityRole: 'checkbox',
-      accessibilityState: { checked, disabled: isDisabled, expanded },
+      'aria-checked': checked,
+      'aria-disabled': isDisabled,
+      'aria-expanded': expanded,
     }
   }
 

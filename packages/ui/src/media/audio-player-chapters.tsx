@@ -41,7 +41,7 @@ export function AudioPlayerChapters({
             <Pressable
               accessibilityLabel={`${chapter.title}, ${formatPlayTime(chapter.start)}`}
               accessibilityRole="button"
-              accessibilityState={{ selected: isCurrent }}
+              aria-selected={isCurrent}
               aria-current={isCurrent}
               disabled={disabled}
               onPress={startChapter}

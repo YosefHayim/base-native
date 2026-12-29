@@ -314,7 +314,8 @@ function OptionRow({
       ref={rememberRow}
       accessibilityLabel={option.label}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isChosen, disabled: isBlocked }}
+      aria-checked={isChosen}
+      aria-disabled={isBlocked}
       disabled={isBlocked}
       onBlur={handleBlur}
       onFocus={handleFocus}

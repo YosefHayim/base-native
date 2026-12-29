@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, fireEvent } from 'storybook/test'
+import { createEvent, expect, fireEvent } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { TossBin } from 'touchmade/toss-bin'
 
 import copy from '@/copy/toss-bin.json'
 import { TossBinExamples } from '@/examples/play/toss-bin-examples'
 import { TossBinShowcase } from '@/examples/play/toss-bin-showcase'
-import { wait } from '@/stories/steps/wait'
+import { wait, waitForFirstLayout, waitForFrame } from '@/stories/steps/wait'
 
 const meta = {
   title: 'Toss bin',
@@ -29,33 +29,62 @@ interface Drag {
   beforeLettingGo?: () => Promise<void>
 }
 
+const BETWEEN_MOVES_MILLISECONDS = 12
+const RESTING_MILLISECONDS = 150
+
+// The browser writes on an event when it happened. A hand is as quick on a slow
+// computer as on a fast one, so the story writes the time of the hand on it.
+function happenAt(event: Event, milliseconds: number) {
+  Object.defineProperty(event, 'timeStamp', { value: milliseconds })
+
+  return event
+}
+
 async function drag(
   part: HTMLElement,
   { right, down, restsAtTheEnd, beforeLettingGo }: Drag,
 ) {
+  await waitForFirstLayout()
+
   const edges = part.getBoundingClientRect()
   const startX = edges.left + edges.width / 2
   const startY = edges.top + edges.height / 2
 
-  fireEvent.mouseDown(part, { buttons: 1, clientX: startX, clientY: startY })
+  let handTime = performance.now()
+
+  const press = createEvent.mouseDown(part, {
+    buttons: 1,
+    clientX: startX,
+    clientY: startY,
+  })
+
+  fireEvent(part, happenAt(press, handTime))
 
   for (const share of [0.25, 0.5, 0.75, 1]) {
-    // React Native ignores a second move within the same millisecond.
-    await wait(12)
-    fireEvent.mouseMove(part, {
+    handTime += BETWEEN_MOVES_MILLISECONDS
+
+    const move = createEvent.mouseMove(part, {
       buttons: 1,
       clientX: startX + right * share,
       clientY: startY + down * share,
     })
+
+    await waitForFrame()
+    fireEvent(part, happenAt(move, handTime))
   }
 
   if (restsAtTheEnd) {
-    await wait(150)
+    handTime += RESTING_MILLISECONDS
   }
 
   await beforeLettingGo?.()
 
-  fireEvent.mouseUp(part, { clientX: startX + right, clientY: startY + down })
+  const release = createEvent.mouseUp(part, {
+    clientX: startX + right,
+    clientY: startY + down,
+  })
+
+  fireEvent(part, happenAt(release, handTime))
 }
 
 async function flickInAndPullOut({ canvas }: PlayStep) {

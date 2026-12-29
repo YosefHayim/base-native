@@ -503,7 +503,6 @@ function ResolvedLine({
     <View style={looks.resolvedLine}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: isUnfolded }}
         aria-expanded={isUnfolded}
         onPress={onPress}
         style={looks.resolvedPress}

@@ -554,7 +554,6 @@ export function SwipeAction({
           <View {...dragHandlers} style={faceLook}>
             <Pressable
               accessibilityRole="button"
-              accessibilityState={{ expanded: shownRest != 'shut' }}
               aria-expanded={shownRest != 'shut'}
               disabled={
                 hasLeadingButtons == false && hasTrailingButtons == false

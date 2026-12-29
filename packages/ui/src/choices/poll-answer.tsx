@@ -120,7 +120,8 @@ export function PollAnswer({
     <Pressable
       accessibilityLabel={spokenLabel}
       accessibilityRole={role}
-      accessibilityState={{ checked: chosen, disabled }}
+      aria-checked={chosen}
+      aria-disabled={disabled}
       disabled={disabled}
       onLayout={measureWidth}
       onPress={onPress}

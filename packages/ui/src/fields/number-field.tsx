@@ -296,7 +296,7 @@ export function NumberField({
     >
       <TextInput
         accessibilityLabel={label}
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         editable={disabled == false}
         inputMode={pickInputMode(min, decimals)}
         keyboardType={pickKeyboard(min, decimals)}
@@ -381,9 +381,10 @@ function StepButton({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isBlocked }}
+        aria-disabled={isBlocked}
         delayLongPress={HOLD_MILLISECONDS}
-        disabled={isDisabled}
+        // With false, React Native would say that a button at its limit works.
+        disabled={isDisabled || undefined}
         style={pickPlate}
         onLongPress={startHolding}
         onPress={step}

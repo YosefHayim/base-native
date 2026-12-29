@@ -10,7 +10,7 @@ import {
   studioNow,
 } from '@/examples/dates-and-times/event-calendar-events'
 import { EventCalendarShowcase } from '@/examples/dates-and-times/event-calendar-showcase'
-import { waitForTwoFrames } from '@/stories/steps/wait'
+import { waitForFirstLayout, waitForTwoFrames } from '@/stories/steps/wait'
 
 const meta = {
   title: 'Event calendar',
@@ -41,7 +41,7 @@ function describeDragDown(target: HTMLElement, movedDown: number) {
 }
 
 async function movesAnEvent({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const glazing = canvas.getByRole('button', { name: /^Glaze class/ })
 
@@ -53,7 +53,7 @@ async function movesAnEvent({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const lunch = canvas.getByRole('button', { name: /^Team lunch/ })
 
@@ -64,7 +64,7 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function hidesACalendar({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.click(canvas.getByRole('checkbox', { name: 'School' }))
   await expect(
     canvas.queryByRole('button', { name: /^School trip/ }),
@@ -82,7 +82,7 @@ function showFamily() {
 }
 
 async function opensAFullDay({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.click(
     canvas.getByRole('button', { name: /^\d more, Wednesday, March 17/ }),
   )
@@ -112,7 +112,7 @@ function showReadOnly() {
 }
 
 async function staysWhereItIs({ canvas }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await expect(canvas.queryByRole('button', { name: /^Dentist/ })).toBeNull()
 }
 
@@ -144,7 +144,7 @@ function showOnLockedPage() {
 }
 
 async function locksThePageOnlyWhileHeld({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const dentist = canvas.getByRole('button', { name: /^Dentist/ })
   const drag = describeDragDown(dentist, 32)
@@ -207,7 +207,7 @@ function showCalendarOfApp() {
 }
 
 async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const dentist = canvas.getByRole('button', { name: /^Dentist/ })
   const wordsBefore = dentist.getAttribute('aria-label') ?? ''

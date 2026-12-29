@@ -244,7 +244,7 @@ function CountryRow({
     <Pressable
       accessibilityLabel={`${country.name}, +${country.dial}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      aria-selected={isChosen}
       style={pickRowLook}
       onPress={choose}
     >

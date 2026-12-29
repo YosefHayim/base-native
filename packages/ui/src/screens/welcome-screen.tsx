@@ -417,7 +417,9 @@ function TurnLine({
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       accessibilityLabel={spokenLabel}
       accessibilityRole="adjustable"
-      accessibilityValue={{ min: 1, max: pageCount, now: place + 1 }}
+      aria-valuemin={1}
+      aria-valuemax={pageCount}
+      aria-valuenow={place + 1}
       accessible
       style={looks.turnLine}
       onAccessibilityAction={turnWithReader}

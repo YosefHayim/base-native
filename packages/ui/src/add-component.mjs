@@ -1,13 +1,40 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { styleText } from 'node:util'
 
-import { copyEveryComponent, pickComponentFile } from './component-files.mjs'
-import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
+import { findAppRoot } from './app-files.mjs'
 import {
-  findPlaceOutsideTheApp,
+  copyEveryComponent,
+  listDestinations,
+  pickComponentFile,
+  planComponentCopies,
+} from './component-files.mjs'
+import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
+import { printReport, reportOnApp } from './kit-command/app-report.mjs'
+import {
+  OPTIONS_OF_COMMANDS,
+  readCommandOptions,
+} from './kit-command/command-options.mjs'
+import {
+  readComponentList,
+  searchComponents,
+} from './kit-command/component-list.mjs'
+import {
+  findComponentsPlace,
+  findSettingsFile,
+  findWriteProblem,
+  pickPlaceForNewApp,
+  writeSettingsFile,
+} from './kit-command/components-place.mjs'
+import {
+  printCode,
+  printDifferences,
+  printPlan,
+} from './kit-command/print-copies.mjs'
+import {
   findSameNames,
   listPlacesOfCopies,
   moveOldFiles,
@@ -19,28 +46,48 @@ const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
 const MOST_LINES_WORTH_A_LOOK = 10
 
-const OPTIONS_TO_ADD = ['--replace', '--beside']
-const OPTIONS_TO_CREATE = ['--no-install']
+const MOST_SEARCH_RESULTS = 100
 
-const DESIGN_PAGE = 'https://touchmade.dev/design'
+const USAGE = `usage: touchmade <command>
+
+  init                    save where your components go, in touchmade.json
+      [--path <folder>] [--force]
+  add <name> <name> …     copy components into your app
+      [--overwrite]       take the new files, also where you changed yours
+      [--diff [file]]     show what is different, write nothing
+      [--dry-run]         show which files would come, write nothing
+      [--view [file]]     show the code, write nothing
+      [--path <folder>] [--all] [--beside]
+  add --kit <code>        copy a kit from https://touchmade.dev/design
+      [--overwrite] [--path <folder>] [--beside]
+  create <folder> --kit <code> [--no-install]
+                          make a new app with a kit in it
+  search <words>          find a component  [--limit] [--offset] [--json]
+  view <name>             show the code of a component
+  docs <name>             show the page of a component  [--json]
+  info                    show what your app has  [--json]
+  move                    put the files of version 3 into their folders
+
+Every command also takes --cwd <folder> and --silent.`
 
 function printUsage() {
-  console.error('usage: touchmade add <name> <name> … [--replace] [--beside]')
-  console.error('       touchmade add --kit <code> [--replace] [--beside]')
-  console.error('       touchmade move')
-  console.error('       touchmade create <folder> --kit <code> [--no-install]')
-  console.error(`Pick a kit and copy its code: ${DESIGN_PAGE}`)
+  console.error(USAGE)
 }
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
 }
 
-function listPublishedNames() {
+function readPackageDetails() {
   const packageFile = join(readSourceDirectory(), '..', 'package.json')
-  const packageDetails = JSON.parse(readFileSync(packageFile, 'utf8'))
 
-  return Object.keys(packageDetails.exports).map(function readName(path) {
+  return JSON.parse(readFileSync(packageFile, 'utf8'))
+}
+
+function listPublishedNames() {
+  const publishedPaths = Object.keys(readPackageDetails().exports)
+
+  return publishedPaths.map(function readName(path) {
     return path.replace('./', '')
   })
 }
@@ -178,7 +225,7 @@ function runMove() {
   console.log(
     '\nYour changes are still in the files. To compare them with this',
   )
-  console.log('version, add your components again: npx touchmade add <name>')
+  console.log('version: npx touchmade add <name> --diff')
 
   printBrokenLines(broken)
   printLinesWorthALook(worthALook)
@@ -224,38 +271,18 @@ function printLine({ file, line, text }) {
   console.log(`${file}:${line}  ${text}`)
 }
 
-function stopAtLinkOutOfTheApp() {
-  const placeOutside = findPlaceOutsideTheApp(process.cwd())
-
-  if (placeOutside != null) {
-    stopWithProblem(
-      [
-        `components/ui is a link to ${placeOutside}, outside this app.`,
-        'This command only changes the app it runs in. Run it in the app or',
-        'package that this folder belongs to.',
-      ].join('\n'),
-    )
-  }
-}
-
 // The copies an app has already get the new ones too, wherever they lie.
-function chooseDestinationDirectory() {
-  stopAtLinkOutOfTheApp()
+function chooseDestinationDirectory(typedPath) {
+  const { place, problem } = findComponentsPlace({
+    folder: process.cwd(),
+    typedPath,
+  })
 
-  const placeHere = join(process.cwd(), 'components', 'ui')
-  const places = listPlacesOfCopies(process.cwd())
-
-  if (places.length > 1) {
-    stopWithProblem(
-      [
-        'Your app has these components in several places:',
-        ...places,
-        'Run this in the folder that holds the components folder you mean.',
-      ].join('\n'),
-    )
+  if (problem != null) {
+    stopWithProblem(problem)
   }
 
-  return places[0] ?? placeHere
+  return place
 }
 
 function printKept(sameCommand, kept) {
@@ -266,7 +293,7 @@ function printKept(sameCommand, kept) {
   console.log(`\nKept ${countFiles(kept)} different from this version:`)
   kept.forEach(printFile)
   console.log('\nYou changed them, or they come from an older version.')
-  console.log(`To take the new ones: ${sameCommand} --replace`)
+  console.log(`To take the new ones: ${sameCommand} --overwrite`)
 }
 
 function printKeptData(files) {
@@ -281,7 +308,7 @@ function printKeptData(files) {
 function printKeptDesign({ keptDesign, designFile, sameCommand }) {
   if (keptDesign == 'untouched') {
     console.log('\nYour app keeps its colors, corners and other design.')
-    console.log(`To take the ones of this kit: ${sameCommand} --replace`)
+    console.log(`To take the ones of this kit: ${sameCommand} --overwrite`)
     console.log('That also replaces components you changed.')
   }
 
@@ -310,49 +337,6 @@ function countFiles(files) {
   return `${files.length} files that are`
 }
 
-// The words of a command: { names, code, options }. The code is what follows
-// --kit, null without --kit and undefined when nothing follows it.
-function readWords(words) {
-  const kitPosition = words.indexOf('--kit')
-  let code = null
-  let otherWords = words
-
-  if (kitPosition != -1) {
-    code = words[kitPosition + 1]
-    otherWords = words.toSpliced(kitPosition, 2)
-  }
-
-  return {
-    code,
-    names: otherWords.filter(function isName(word) {
-      return word != '' && word.startsWith('--') == false
-    }),
-    options: otherWords.filter(function isOption(word) {
-      return word.startsWith('--')
-    }),
-  }
-}
-
-// People write --kit <code> and --kit=<code>.
-function splitKitOption(word) {
-  if (word.startsWith('--kit=')) {
-    return ['--kit', word.replace('--kit=', '')]
-  }
-
-  return [word]
-}
-
-function stopAtUnknownOption(options, knownOptions) {
-  const unknownOption = options.find(function isUnknown(option) {
-    return knownOptions.includes(option) == false
-  })
-
-  if (unknownOption != null) {
-    console.error(`unknown option "${unknownOption}", nothing was copied`)
-    stopWithUsage()
-  }
-}
-
 function stopWithUsage() {
   printUsage()
   process.exit(2)
@@ -364,13 +348,17 @@ function stopWithProblem(problem) {
   process.exit(2)
 }
 
-function addComponents({ names, options }) {
-  if (names.length == 0) {
-    stopWithUsage()
+// Before the first file is written, so an app never gets half of a component.
+function stopAtWriteProblem(copyRequest) {
+  const destinations = listDestinations(copyRequest)
+  const problem = findWriteProblem(process.cwd(), destinations)
+
+  if (problem != null) {
+    stopWithProblem(problem)
   }
+}
 
-  stopAtUnknownOption(options, OPTIONS_TO_ADD)
-
+function stopAtUnknownNames(names) {
   const unknownNames = names.filter(function isUnknown(name) {
     return pickComponentFile(name, readSourceDirectory()) == null
   })
@@ -381,46 +369,330 @@ function addComponents({ names, options }) {
     console.error('All names: https://touchmade.dev/components')
     process.exit(2)
   }
+}
 
-  const sameCommand = `npx touchmade add ${names.join(' ')}`
+// --diff and --view take a file too, such as buttons/button.tsx.
+function isFilePath(word) {
+  return word.endsWith('.ts') || word.endsWith('.tsx')
+}
 
-  const destinationDirectory = chooseDestinationDirectory()
-  const { oldCopies, filesOfTheApp } = findSameNames({
+function pickNamedCopies(copies, filePaths) {
+  if (filePaths.length == 0) {
+    return copies
+  }
+
+  const namedCopies = copies.filter(function isNamed({ path }) {
+    const pathWithSlashes = path.split(sep).join('/')
+
+    return filePaths.some(function endsWithPath(filePath) {
+      return `/${pathWithSlashes}`.endsWith(`/${filePath}`)
+    })
+  })
+
+  if (namedCopies.length == 0) {
+    stopWithProblem(
+      `These components bring no file called ${filePaths.join(', ')}.`,
+    )
+  }
+
+  return namedCopies
+}
+
+function listNamesToAdd({ words, options }) {
+  if (options.all) {
+    return readComponentList().map(function readName({ name }) {
+      return name
+    })
+  }
+
+  return words.filter(function isName(word) {
+    return isFilePath(word) == false
+  })
+}
+
+function writeSameCommand({ words, options }) {
+  const parts = ['npx touchmade add', ...words]
+
+  if (options.all) {
+    parts.push('--all')
+  }
+
+  if (options.kit != null) {
+    parts.push(`--kit ${options.kit}`)
+  }
+
+  if (options.path != null) {
+    parts.push(`--path "${options.path}"`)
+  }
+
+  if (options.cwd != null) {
+    parts.push(`--cwd "${options.cwd}"`)
+  }
+
+  if (options.beside) {
+    parts.push('--beside')
+  }
+
+  return parts.join(' ')
+}
+
+// With touchmade.json, a kit goes to the start of the app, from any folder of it.
+function chooseAppFolder() {
+  if (findSettingsFile(process.cwd()) == null) {
+    return process.cwd()
+  }
+
+  return findAppRoot(process.cwd())
+}
+
+function addComponents({ names: words, options }) {
+  const names = listNamesToAdd({ words, options })
+  const filePaths = words.filter(isFilePath)
+  const isOnlyLooking = options.diff || options.view || options['dry-run']
+
+  if (names.length == 0 || (filePaths.length > 0 && isOnlyLooking != true)) {
+    stopWithUsage()
+  }
+
+  stopAtUnknownNames(names)
+
+  const sameCommand = writeSameCommand({ words, options })
+  const isReplacing = options.overwrite == true || options.replace == true
+  const destinationDirectory = chooseDestinationDirectory(options.path)
+  const copyRequest = {
     names,
     sourceDirectory: readSourceDirectory(),
     destinationDirectory,
-  })
+  }
 
-  if (options.includes('--beside') == false) {
+  const { oldCopies, filesOfTheApp } = findSameNames(copyRequest)
+
+  if (options.beside != true) {
     stopAtOldCopies(sameCommand, oldCopies)
   }
 
-  const { written, kept } = copyEveryComponent({
-    names,
-    sourceDirectory: readSourceDirectory(),
-    destinationDirectory,
-    isReplacing: options.includes('--replace'),
-  })
+  stopAtWriteProblem(copyRequest)
+
+  if (isOnlyLooking) {
+    const copies = planComponentCopies(copyRequest)
+    const namedCopies = pickNamedCopies(copies, filePaths)
+
+    if (options.diff) {
+      printDifferences(namedCopies)
+    } else if (options.view) {
+      printCode(namedCopies)
+    } else {
+      printPlan({ copies: namedCopies, isReplacing })
+    }
+
+    return
+  }
+
+  const { written, kept } = copyEveryComponent({ ...copyRequest, isReplacing })
 
   written.forEach(printFile)
   printFilesOfTheApp(filesOfTheApp)
   printKept(sameCommand, kept)
+
+  if (kept.length > 0) {
+    console.log(`To see what is different: ${sameCommand} --diff`)
+  }
 }
 
-function addKit({ code, names, options }) {
-  if (code == null || names.length > 0) {
+function printComponentCode(names) {
+  if (names.length == 0) {
     stopWithUsage()
   }
 
-  stopAtUnknownOption(options, OPTIONS_TO_ADD)
+  stopAtUnknownNames(names)
 
-  const sameCommand = `npx touchmade add --kit ${code}`
+  const sourceDirectory = readSourceDirectory()
+  const files = names.map(function findFile(name) {
+    const original = pickComponentFile(name, sourceDirectory)
+
+    return { path: relative(sourceDirectory, original), original }
+  })
+
+  printCode(files)
+}
+
+function readWholeNumber(typedNumber, usualNumber) {
+  if (typedNumber == null) {
+    return usualNumber
+  }
+
+  const wholeNumber = Number(typedNumber)
+
+  if (Number.isInteger(wholeNumber) == false || wholeNumber < 0) {
+    stopWithProblem(`"${typedNumber}" is no whole number.`)
+  }
+
+  return wholeNumber
+}
+
+function printSearch({ names, options }) {
+  const query = [...names, options.query ?? ''].join(' ')
+  const found = searchComponents(query)
+  const offset = readWholeNumber(options.offset, 0)
+  const limit = readWholeNumber(options.limit, MOST_SEARCH_RESULTS)
+  const shown = found.slice(offset, offset + limit)
+
+  if (options.json) {
+    console.log(JSON.stringify({ total: found.length, components: shown }))
+    return
+  }
+
+  if (found.length == 0) {
+    console.log(`No component has "${query.trim()}" in its name or text.`)
+    console.log('All of them: https://touchmade.dev/components')
+    return
+  }
+
+  shown.forEach(function printComponent({ name, description }) {
+    console.log(`${styleText('bold', name)}  ${description}`)
+  })
+
+  if (shown.length < found.length) {
+    console.log(`\n${shown.length} of ${found.length}.`)
+  }
+}
+
+function printPages({ names, options }) {
+  if (names.length == 0) {
+    stopWithUsage()
+  }
+
+  stopAtUnknownNames(names)
+
+  const components = readComponentList().filter(function isNamed({ name }) {
+    return names.includes(name)
+  })
+
+  if (options.json) {
+    console.log(JSON.stringify(components))
+    return
+  }
+
+  for (const { name, description, page } of components) {
+    console.log(`${styleText('bold', name)}  ${description}`)
+    console.log(page)
+    console.log(`As plain text, for an assistant: ${page}.md\n`)
+  }
+
+  const namesWithoutPage = names.filter(function hasNoPage(name) {
+    return (
+      components.some(function isThisOne(component) {
+        return component.name == name
+      }) == false
+    )
+  })
+
+  if (namesWithoutPage.length > 0) {
+    console.log(`Without a page of its own: ${namesWithoutPage.join(', ')}`)
+    console.log(`To read the code: npx touchmade view ${namesWithoutPage[0]}`)
+  }
+}
+
+function printInfo(options) {
+  const report = reportOnApp({
+    folder: process.cwd(),
+    place: chooseDestinationDirectory(),
+    sourceDirectory: readSourceDirectory(),
+    kitVersion: readPackageDetails().version,
+  })
+
+  if (options.json) {
+    console.log(JSON.stringify(report, null, 2))
+    return
+  }
+
+  printReport(report)
+}
+
+// Saves where the components go, and brings the design they all share.
+function initApp({ names, options }) {
+  if (names.length > 0) {
+    stopWithUsage()
+  }
+
+  const appRoot = findAppRoot(process.cwd())
+
+  if (existsSync(join(appRoot, 'package.json')) == false) {
+    stopWithProblem(
+      'There is no app here: no package.json in this folder or above it.',
+    )
+  }
+
+  const earlierSettings = findSettingsFile(process.cwd())
+
+  if (earlierSettings != null && options.force != true) {
+    stopWithProblem(
+      [
+        `${earlierSettings} is already there.`,
+        'To write it again: npx touchmade init --force',
+      ].join('\n'),
+    )
+  }
+
+  const place = choosePlaceToSave({ appRoot, typedPath: options.path })
+  const copyRequest = {
+    names: ['design-provider'],
+    sourceDirectory: readSourceDirectory(),
+    destinationDirectory: place,
+  }
+  const { oldCopies } = findSameNames(copyRequest)
+
+  stopAtOldCopies('npx touchmade init', oldCopies)
+  stopAtWriteProblem(copyRequest)
+
+  const settingsFile = writeSettingsFile({ appRoot, place })
+  const { written } = copyEveryComponent({ ...copyRequest, isReplacing: false })
+
+  printFile(settingsFile)
+  written.forEach(printFile)
+  console.log(`\nYour components go to ${place}`)
+  console.log('Most of them draw icons: npx expo install react-native-svg')
+  console.log('Add your first one: npx touchmade add button')
+}
+
+function choosePlaceToSave({ appRoot, typedPath }) {
+  if (typedPath != null) {
+    return chooseDestinationDirectory(typedPath)
+  }
+
+  // The components are already in the folder that was saved before.
+  if (findSettingsFile(process.cwd()) != null) {
+    const savedPlace = findComponentsPlace({ folder: process.cwd() })
+
+    if (savedPlace.problem == null) {
+      return savedPlace.place
+    }
+  }
+
+  const places = listPlacesOfCopies(appRoot)
+
+  if (places.length > 1) {
+    return chooseDestinationDirectory()
+  }
+
+  return places[0] ?? pickPlaceForNewApp(appRoot)
+}
+
+function addKit({ names, options }) {
+  const isOnlyLooking = options.diff || options.view || options['dry-run']
+
+  if (names.length > 0 || options.all || isOnlyLooking) {
+    stopWithUsage()
+  }
+
+  const code = options.kit
+  const sameCommand = writeSameCommand({ words: [], options })
   const added = addKitToApp({
     code,
-    appFolder: process.cwd(),
-    destinationDirectory: chooseDestinationDirectory(),
-    isReplacing: options.includes('--replace'),
-    isBeside: options.includes('--beside'),
+    appFolder: chooseAppFolder(),
+    destinationDirectory: chooseDestinationDirectory(options.path),
+    isReplacing: options.overwrite == true || options.replace == true,
+    isBeside: options.beside == true,
   })
 
   if (added.problem != null) {
@@ -462,10 +734,10 @@ function addKit({ code, names, options }) {
   console.log("import { MyKit } from './kit/my-kit'")
 }
 
-function createApp({ code, names, options }) {
+function createApp({ names, options }) {
   const [folderName, ...moreNames] = names
 
-  if (code == null || folderName == null) {
+  if (options.kit == null || folderName == null) {
     stopWithUsage()
   }
 
@@ -474,11 +746,13 @@ function createApp({ code, names, options }) {
     stopWithUsage()
   }
 
-  stopAtUnknownOption(options, OPTIONS_TO_CREATE)
-
   const packageManager = readPackageManager()
   const appFolder = resolve(folderName)
-  const created = createAppWithKit({ code, appFolder, packageManager })
+  const created = createAppWithKit({
+    code: options.kit,
+    appFolder,
+    packageManager,
+  })
 
   if (created.problem != null) {
     stopWithProblem(created.problem)
@@ -487,7 +761,7 @@ function createApp({ code, names, options }) {
   console.log(`Your app is in ${appFolder}`)
   printPicksWithoutExample(created.picksWithoutExample)
 
-  if (options.includes('--no-install')) {
+  if (options['no-install']) {
     printWayToStart(folderName, `${packageManager} install`)
     return
   }
@@ -552,24 +826,81 @@ function readPackageManager() {
   return packageManager ?? 'npm'
 }
 
+function goToFolder(folder) {
+  if (existsSync(folder) == false) {
+    stopWithProblem(`There is no folder ${resolve(folder)}.`)
+  }
+
+  process.chdir(folder)
+}
+
+function runCommand(command, words) {
+  const { names, options, problem } = readCommandOptions(command, words)
+
+  if (problem != null) {
+    console.error(`${problem}, nothing was written\n`)
+    stopWithUsage()
+  }
+
+  if (options.cwd != null) {
+    goToFolder(options.cwd)
+  }
+
+  if (options.silent) {
+    console.log = function staySilent() {}
+  }
+
+  if (command == 'init') {
+    initApp({ names, options })
+  } else if (command == 'add' && options.kit != null) {
+    addKit({ names, options })
+  } else if (command == 'add') {
+    addComponents({ names, options })
+  } else if (command == 'create') {
+    createApp({ names, options })
+  } else if (command == 'search') {
+    printSearch({ names, options })
+  } else if (command == 'view') {
+    printComponentCode(names)
+  } else if (command == 'docs') {
+    printPages({ names, options })
+  } else if (command == 'info' && names.length == 0) {
+    printInfo(options)
+  } else if (command == 'move' && names.length == 0) {
+    runMove()
+  } else {
+    stopWithUsage()
+  }
+}
+
+function readCommandName(typedCommand) {
+  if (typedCommand == 'list') {
+    return 'search'
+  }
+
+  return typedCommand
+}
+
 function runCli() {
-  const [command, ...wordsAfterCommand] = process.argv
-    .slice(2)
-    .flatMap(splitKitOption)
-  const words = readWords(wordsAfterCommand)
+  const [typedCommand, ...words] = process.argv.slice(2)
+  const command = readCommandName(typedCommand)
+
+  if (typedCommand == '--version' || typedCommand == '-v') {
+    console.log(readPackageDetails().version)
+    return
+  }
+
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    console.log(USAGE)
+    return
+  }
+
+  if (Object.hasOwn(OPTIONS_OF_COMMANDS, command) == false) {
+    stopWithUsage()
+  }
 
   try {
-    if (command == 'add' && wordsAfterCommand.includes('--kit')) {
-      addKit(words)
-    } else if (command == 'add') {
-      addComponents(words)
-    } else if (command == 'create') {
-      createApp(words)
-    } else if (command == 'move' && wordsAfterCommand.length == 0) {
-      runMove()
-    } else {
-      stopWithUsage()
-    }
+    runCommand(command, words)
   } catch (error) {
     console.error({ error })
 

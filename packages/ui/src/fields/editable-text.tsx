@@ -194,7 +194,7 @@ export function EditableText({
           <TextInput
             ref={field}
             accessibilityLabel={label}
-            accessibilityState={{ busy: isSaving, disabled }}
+            aria-disabled={disabled}
             aria-busy={isSaving}
             aria-invalid={saveState == 'refused'}
             editable={disabled == false && isSaving == false}

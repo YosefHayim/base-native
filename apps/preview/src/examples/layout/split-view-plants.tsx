@@ -114,7 +114,7 @@ function PlantRow({ plant, isChosen, isWatered, onChoose }: PlantRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isMarked }}
+      aria-selected={isMarked}
       style={pickRowLook}
       onPress={function choose() {
         onChoose(plant.id)

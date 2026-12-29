@@ -197,13 +197,11 @@ export function ImageComparison({
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           accessibilityRole="adjustable"
-          accessibilityState={{ disabled }}
-          accessibilityValue={{
-            min: 0,
-            max: 100,
-            now: spokenPercent,
-            text: describePercent(spokenPercent, beforeLabel),
-          }}
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={spokenPercent}
+          aria-valuetext={describePercent(spokenPercent, beforeLabel)}
           accessible
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}

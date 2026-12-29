@@ -363,7 +363,7 @@ export function CodeBlockCopyButton({
     <Pressable
       accessibilityLabel={shownLabel}
       accessibilityRole="button"
-      accessibilityValue={{ text: passedCode }}
+      aria-valuetext={passedCode}
       onPress={handleCopyPress}
       style={copyLook}
     >

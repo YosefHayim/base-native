@@ -397,10 +397,15 @@ export function TapeMeasure({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
-      return { min, max, now: shownValue, text: spokenWords }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': shownValue,
+        'aria-valuetext': spokenWords,
+      }
     }
 
-    return { text: spokenWords }
+    return { 'aria-valuetext': spokenWords }
   }
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -455,7 +460,7 @@ export function TapeMeasure({
         <View
           {...pictureTouches}
           accessibilityActions={ADJUST_ACTIONS}
-          accessibilityValue={describeForScreenReader()}
+          {...describeForScreenReader()}
           accessible={true}
           aria-disabled={disabled}
           aria-label={words.length}

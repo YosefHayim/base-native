@@ -63,7 +63,21 @@ export function App() {
 }
 ```
 
-The same command brings the new version later. It keeps every file that is different from the new one and tells you which, and `--replace` takes the new files instead. [Getting started](https://touchmade.dev/getting-started) goes through every step, and the [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
+The same command brings the new version later. It keeps every file that is different from the new one and tells you which. `--diff` shows you the lines, and `--overwrite` takes the new files instead. [Getting started](https://touchmade.dev/getting-started) goes through every step, and the [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
+
+### All commands
+
+They have the names you may know from shadcn/ui.
+
+| Command | What it does |
+| --- | --- |
+| `npx touchmade init` | Saves where your components go, so the others work from any folder of your app |
+| `npx touchmade add button` | Copies a component. With `--dry-run` it only says which files would come |
+| `npx touchmade add button --diff` | Shows what is different between your file and the new one |
+| `npx touchmade search chart` | Finds components by their name and what they are for |
+| `npx touchmade view button` | Shows the code before you add it |
+| `npx touchmade docs button` | Gives you the page of a component |
+| `npx touchmade info` | Shows what your app has, and which files you changed |
 
 ### With a new app
 
@@ -74,6 +88,8 @@ npx touchmade@latest create my-app --kit {exampleKit}
 ```
 
 ### With an AI assistant
+
+`npx skills add touchmade/touchmade` teaches Claude Code, Cursor, Codex and others to build with Touchmade.
 
 Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of all components as plain text. There are [prompts that were tried](https://touchmade.dev/with-ai) too.
 

@@ -526,7 +526,7 @@ function PageArrow({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       hitSlop={ARROW_TOUCH_MARGIN}
       onPress={onPress}

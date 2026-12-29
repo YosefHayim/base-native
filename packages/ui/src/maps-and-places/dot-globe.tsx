@@ -151,7 +151,7 @@ export function DotGlobe({
         {places.length > 0 && (
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ expanded: isListOpen }}
+            aria-expanded={isListOpen}
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {

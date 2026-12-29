@@ -104,7 +104,8 @@ function CountPill({ reaction, mineLabel, disabled, onPress }: CountPillProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isMine, disabled }}
+      aria-selected={isMine}
+      aria-disabled={disabled}
       disabled={disabled}
       hitSlop={{ top: 6, bottom: 12, left: 3, right: 3 }}
       onPress={handlePress}

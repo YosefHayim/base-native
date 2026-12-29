@@ -1,3 +1,8 @@
+import { expect, waitFor } from 'storybook/test'
+
+export const DRAWN_STORY = 'drawn-story'
+export const MEASURED_STORY = 'measured-story'
+
 export function wait(milliseconds: number) {
   return new Promise<void>(function finishAfterTheTime(finish) {
     setTimeout(finish, milliseconds)
@@ -15,9 +20,13 @@ export async function waitForTwoFrames() {
   await waitForFrame()
 }
 
-// The browser tells a control its size one frame after it is drawn. A test is
-// faster than any hand, so it waits for that before it touches the control.
+// The browser tells a control its size some time after it is drawn, and a slow
+// computer takes longer. A test is faster than any hand, so it waits for that
+// before it touches the control.
 export async function waitForFirstLayout() {
+  await waitFor(function everyControlKnowsItsSize() {
+    expect(document.getElementById(MEASURED_STORY)).not.toBeNull()
+  })
   await waitForTwoFrames()
 }
 

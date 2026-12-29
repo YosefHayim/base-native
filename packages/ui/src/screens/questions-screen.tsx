@@ -578,7 +578,9 @@ function Progress({ questions, now, label }: ProgressProps) {
     <View
       accessibilityLabel={spokenLabel}
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: questions.length, now: shownNumber }}
+      aria-valuemin={0}
+      aria-valuemax={questions.length}
+      aria-valuenow={shownNumber}
       accessible
       style={looks.progress}
     >

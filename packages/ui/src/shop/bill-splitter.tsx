@@ -393,13 +393,11 @@ export function BillSplitter({
           personAfter,
         )}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: pairTotal,
-          now: share,
-          text: `${personBefore} ${amountBefore}, ${personAfter} ${amountAfter}`,
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={pairTotal}
+        aria-valuenow={share}
+        aria-valuetext={`${personBefore} ${amountBefore}, ${personAfter} ${amountAfter}`}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

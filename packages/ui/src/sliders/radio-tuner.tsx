@@ -574,10 +574,15 @@ function Tuner({
     const text = describeTuned()
 
     if (Platform.OS == 'web') {
-      return { min, max, now: tunedPosition ?? position, text }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': tunedPosition ?? position,
+        'aria-valuetext': text,
+      }
     }
 
-    return { text }
+    return { 'aria-valuetext': text }
   }
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -601,8 +606,8 @@ function Tuner({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeForScreenReader()}
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
         accessible={true}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

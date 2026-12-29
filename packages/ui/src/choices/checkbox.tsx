@@ -115,7 +115,7 @@ export function Checkbox({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="checkbox"
-        accessibilityState={{ checked: accessibilityChecked, disabled }}
+        aria-disabled={disabled}
         aria-checked={accessibilityChecked}
         aria-labelledby={writeLabelId(id)}
         disabled={disabled}

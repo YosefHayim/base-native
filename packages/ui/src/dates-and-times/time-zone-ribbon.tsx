@@ -374,13 +374,11 @@ export function TimeZoneRibbon({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={words.time}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: readLastStep(step),
-          now: value,
-          text: describeTimes(shownCities, words.everyoneAtWork),
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={readLastStep(step)}
+        aria-valuenow={value}
+        aria-valuetext={describeTimes(shownCities, words.everyoneAtWork)}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

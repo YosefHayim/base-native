@@ -118,7 +118,6 @@ function EntranceTile({
     <Pressable
       accessibilityLabel={preset}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen }}
       aria-checked={isChosen}
       ref={ref}
       style={[

@@ -114,7 +114,7 @@ export function ColumnHeading({
         <Pressable
           accessibilityLabel={joinSpokenWords(column.heading, spokenDirection)}
           accessibilityRole="button"
-          accessibilityState={{ disabled: column.isSortable == false }}
+          aria-disabled={column.isSortable == false}
           onFocus={onFocus}
           onPress={handleSort}
           ref={sortRef}
@@ -195,7 +195,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
       <Pressable
         accessibilityLabel={words.columnOptions(column.heading)}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
         hitSlop={MENU_HIT_SLOP}
         onKeyDown={keepPressKeys}
         onPress={openMenu}

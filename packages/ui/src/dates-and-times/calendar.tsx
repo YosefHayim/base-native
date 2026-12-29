@@ -559,7 +559,7 @@ function TodayButton({ label, isDisabled, onPress }: TodayButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={onPress}
       style={[looks.todayButton, isDisabled && looks.disabledTodayButton]}

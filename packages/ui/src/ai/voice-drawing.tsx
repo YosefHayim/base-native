@@ -152,7 +152,8 @@ export function VoiceDrawingFrame({
       <Pressable
         accessibilityLabel={pickPressLabel()}
         accessibilityRole="button"
-        accessibilityState={{ busy: shownState == 'thinking', disabled }}
+        aria-busy={shownState == 'thinking'}
+        aria-disabled={disabled}
         disabled={disabled}
         onPress={handlePress}
         onPressIn={shrink}

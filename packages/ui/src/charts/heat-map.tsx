@@ -215,7 +215,7 @@ export function HeatMap({
       <View
         accessibilityActions={READING_ACTIONS}
         accessibilityLabel={label}
-        accessibilityValue={describeSpokenPlace({
+        {...describeSpokenPlace({
           place: spokenCell.row * columns.length + spokenCell.column,
           placeCount: rows.length * columns.length,
           words: spokenWords,

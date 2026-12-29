@@ -93,7 +93,8 @@ export function AddressSearchRow({
     <Pressable
       accessibilityLabel={spokenParts.join(', ')}
       accessibilityRole="button"
-      accessibilityState={{ busy: isBusy, disabled: isOutdated }}
+      aria-busy={isBusy}
+      aria-disabled={isOutdated}
       disabled={isOutdated}
       ref={keep}
       style={pickRowLook}

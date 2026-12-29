@@ -282,7 +282,6 @@ export function NavigationMenuTrigger({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       onPress={function pressSection() {
         openTriggerRef.current = triggerRef.current
@@ -373,7 +372,7 @@ export function NavigationMenuLink({
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityState={{ selected: active }}
+      aria-selected={active}
       onBlur={dropMark}
       onFocus={mark}
       onHoverIn={mark}

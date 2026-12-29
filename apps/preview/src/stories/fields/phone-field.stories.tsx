@@ -34,7 +34,16 @@ async function pasteAForeignNumber({ canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByText('To +4915112345678')).toBeVisible()
 }
 
-async function searchForACountry({ canvas, userEvent }: PlayStep) {
+// The list closes first, and then the number gets the focus.
+async function expectNumberIsNext({ canvas }: PlayStep, label: string) {
+  await waitFor(async function typesNext() {
+    await expect(canvas.getByRole('textbox', { name: label })).toHaveFocus()
+  })
+}
+
+async function searchForACountry(step: PlayStep) {
+  const { canvas, userEvent } = step
+
   await userEvent.click(
     canvas.getByRole('button', { name: 'Country: United States, +1' }),
   )
@@ -47,9 +56,7 @@ async function searchForACountry({ canvas, userEvent }: PlayStep) {
 
   const mobile = canvas.getByRole('textbox', { name: copy.showcaseLabel })
 
-  await waitFor(async function typesNext() {
-    await expect(mobile).toHaveFocus()
-  })
+  await expectNumberIsNext(step, copy.showcaseLabel)
   await userEvent.type(mobile, '0501234567')
   await expect(mobile).toHaveValue('50-123-4567')
 }
@@ -102,6 +109,8 @@ async function walksFromTheChosenCountry(step: PlayStep) {
       name: 'Country: Uruguay, +598',
     }),
   ).toBeVisible()
+
+  await expectNumberIsNext(step, copy.showcaseLabel)
 }
 
 const hebrewNames = {
@@ -131,7 +140,9 @@ function HebrewPhoneField() {
   )
 }
 
-async function readsFromTheRight({ canvas, userEvent }: PlayStep) {
+async function readsFromTheRight(step: PlayStep) {
+  const { canvas, userEvent } = step
+
   await userEvent.click(
     canvas.getByRole('button', { name: 'מדינה: ישראל, +972' }),
   )
@@ -153,6 +164,7 @@ async function readsFromTheRight({ canvas, userEvent }: PlayStep) {
   await expect(
     await canvas.findByRole('button', { name: 'מדינה: איטליה, +39' }),
   ).toBeVisible()
+  await expectNumberIsNext(step, 'טלפון')
 }
 
 async function goesBackToTheButton(step: PlayStep) {
