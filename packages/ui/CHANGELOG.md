@@ -158,7 +158,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 
 - Pick components, screens and a design on [the Design page](https://touchmade.dev/design), or press Random. The page writes all of it into one short code
 - `npx touchmade create my-app --kit <code>` makes a new Expo app with them, and it starts right away
-- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it
+- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it. A second kit joins the first one, and nothing replaces your data and your design
 - Every screen reads its content from one file in `kit/data`. To connect your server, change only those files
 
 ### New in the components you know

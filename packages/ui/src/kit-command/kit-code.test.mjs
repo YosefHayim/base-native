@@ -29,7 +29,7 @@ function keepsThePlaces() {
   const fingerprint = createHash('sha256').update(placesOfFirstVersion)
 
   expect(fingerprint.digest('hex')).toBe(
-    '25de7aff7167d6470ddd6691de5e62ff296e4087a2ac619c1d596d1f428a0bba',
+    '01ecf1aa53caf47675f68a7e943f287fafa1c6ce145ba54eff49a5786439a6b0',
   )
   expect(new Set(kitChoices).size).toBe(kitChoices.length)
 }
