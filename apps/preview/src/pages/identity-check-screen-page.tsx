@@ -1,10 +1,8 @@
 import copy from '@/copy/identity-check-screen.json'
 import { ComponentPage } from '@/docs/component-page'
-import { IdentityCheckExample } from '@/docs/identity-check-example'
 import { identityCheckScreenPlayground } from '@/docs/playgrounds/identity-check-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
-
+import { IdentityCheckScreenShowcase } from '@/pages/identity-check-screen-showcase'
 import { IdentityCheckScreenPreview } from './identity-check-screen-preview'
 
 export function IdentityCheckScreenPage() {
@@ -23,11 +21,7 @@ export function IdentityCheckScreenPage() {
         manualImport: copy.manualImport,
         installStep: copy.hideStep,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <IdentityCheckExample cutsFirstPicture={true} />
-        </ScreenPhone>
-      }
+      showcase={<IdentityCheckScreenShowcase />}
       title={copy.title}
     >
       <IdentityCheckScreenPreview />

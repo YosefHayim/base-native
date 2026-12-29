@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 
 export const buttonPlayground = createPlayground({
   control: Button,
-  apiRows: [...en.buttonApi, ...copy.api],
+  apiRows: copy.api,
   importsByPath: { 'touchmade/button': { Button } },
   start: <Button count={0} label={en.dialogSave} />,
   kinds: { count: { type: 'number', least: 0, most: 120, step: 1 } },

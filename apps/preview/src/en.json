@@ -144,46 +144,6 @@
   "themeLight": "Light theme",
   "themeDark": "Dark theme",
   "footerLine": "Components for React Native and Expo",
-  "buttonInstallCommand": "npx touchmade add button",
-  "buttonManualImport": "import { Button } from 'touchmade/button'",
-  "buttonCodeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
-  "buttonApi": [
-    {
-      "name": "label",
-      "kind": "string",
-      "notes": "Words on the button. Required."
-    },
-    {
-      "name": "onPress",
-      "kind": "() => void",
-      "notes": "Called when the button is pressed."
-    },
-    {
-      "name": "variant",
-      "kind": "primary | destructive | outline | secondary | ghost | link",
-      "notes": "Default primary."
-    },
-    {
-      "name": "size",
-      "kind": "xs | sm | md | lg | icon | icon-xs | icon-sm | icon-lg",
-      "notes": "Default md. Icon sizes are square."
-    },
-    {
-      "name": "disabled",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Styles the outside."
-    },
-    {
-      "name": "entrance",
-      "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when the button mounts."
-    }
-  ],
   "componentsTitle": "Components",
   "componentsSearchTitle": "{count} components for React Native and Expo",
   "componentsBody": "{count} components in twelve groups. Each one is a file you copy into your app and change as you like.",
@@ -194,8 +154,6 @@
   "dialogCatalogueLine": "Modal with a close control",
   "skeletonCatalogueLine": "Pulsing placeholder",
   "skeletonLink": "Skeleton",
-  "buttonTitle": "Button",
-  "buttonDescription": "Something you press to do an action, in six looks and eight sizes.",
   "buttonLooks": "Looks",
   "buttonLooksNote": "The variant prop picks the look, and disabled turns the button off.",
   "buttonSizes": "Sizes",
@@ -231,8 +189,6 @@
   "buttonMedium": "Medium",
   "buttonLarge": "Large",
   "buttonIconMark": "+",
-  "textFieldTitle": "Text field",
-  "textFieldDescription": "A labeled field with a kind: text, email, password, number, telephone, or url. Invalid uses the destructive border. The ring shows while it is focused.",
   "textFieldLabel": "Name",
   "textFieldPlaceholder": "Type here",
   "textFieldEmailLabel": "Email",
@@ -248,8 +204,6 @@
   "textFieldEmailApi": "kind=\"email\"\ninvalid",
   "textFieldPasswordName": "Password",
   "textFieldPasswordApi": "kind=\"password\"",
-  "switchTitle": "Switch",
-  "switchDescription": "An on and off toggle for a setting that takes effect as soon as you press it, looking the same on every phone.",
   "switchLabel": "Airplane mode",
   "switchSmallLabel": "Small",
   "switchDisabledLabel": "Disabled",
@@ -259,162 +213,10 @@
   "switchMediumApi": "size=\"md\"",
   "switchSmallApi": "size=\"sm\"",
   "switchDisabledApi": "disabled",
-  "dialogTitle": "Dialog",
-  "dialogDescription": "A modal card with a close control. The scrim, the close control, and the Android back button call onOpenChange. A press on the card does not.",
   "dialogOpen": "Open dialog",
   "dialogCardTitle": "Edit profile",
   "dialogMessage": "This stays on the card.",
   "dialogClose": "Close",
   "dialogCancel": "Cancel",
-  "dialogSave": "Save",
-  "dialogInstallCommand": "npx touchmade add dialog",
-  "dialogManualImport": "import { Dialog } from 'touchmade/dialog'",
-  "dialogCodeSample": "import { Dialog } from 'touchmade/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      open={true}\n      title=\"Title\"\n      description=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
-  "dialogApi": [
-    {
-      "name": "open",
-      "kind": "boolean",
-      "notes": "Whether the dialog is showing. Required."
-    },
-    {
-      "name": "title",
-      "kind": "string",
-      "notes": "Main heading text. Required."
-    },
-    {
-      "name": "description",
-      "kind": "string",
-      "notes": "Text under the title. Required."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "Words on the close button. Required."
-    },
-    {
-      "name": "onOpenChange",
-      "kind": "(nextIsOpen: boolean) => void",
-      "notes": "Runs with false when someone closes the dialog. Required."
-    },
-    {
-      "name": "showCloseButton",
-      "kind": "boolean",
-      "notes": "Default true."
-    },
-    {
-      "name": "layout",
-      "kind": "stacked | horizontal",
-      "notes": "Default stacked."
-    },
-    {
-      "name": "children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Styles the panel."
-    },
-    {
-      "name": "entrance",
-      "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
-    }
-  ],
-  "switchInstallCommand": "npx touchmade add switch",
-  "switchManualImport": "import { Switch } from 'touchmade/switch'",
-  "switchCodeSample": "import { Switch } from 'touchmade/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
-  "switchApi": [
-    {
-      "name": "label",
-      "kind": "string",
-      "notes": "What a screen reader says for the switch. Nothing is shown."
-    },
-    {
-      "name": "id",
-      "kind": "string",
-      "notes": "A Label with the same htmlFor names the switch. An iPhone needs label."
-    },
-    {
-      "name": "checked",
-      "kind": "boolean",
-      "notes": "Whether the switch is on. Required."
-    },
-    {
-      "name": "onCheckedChange",
-      "kind": "(nextIsOn: boolean) => void",
-      "notes": "Runs with true or false when someone flips it. Required."
-    },
-    {
-      "name": "disabled",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "size",
-      "kind": "sm | md",
-      "notes": "Default md."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Styles the outside."
-    },
-    {
-      "name": "entrance",
-      "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
-    }
-  ],
-  "textFieldInstallCommand": "npx touchmade add text-field",
-  "textFieldManualImport": "import { TextField } from 'touchmade/text-field'",
-  "textFieldCodeSample": "import { TextField } from 'touchmade/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
-  "textFieldApi": [
-    {
-      "name": "label",
-      "kind": "string",
-      "notes": "Name shown with the field. Required."
-    },
-    {
-      "name": "value",
-      "kind": "string",
-      "notes": "Text in the field. Required."
-    },
-    {
-      "name": "placeholder",
-      "kind": "string",
-      "notes": "Hint shown while the field is empty. Required."
-    },
-    {
-      "name": "onChangeText",
-      "kind": "(typedText: string) => void",
-      "notes": "Runs with the typed text after each change. Required."
-    },
-    {
-      "name": "kind",
-      "kind": "text | email | password | number | telephone | url",
-      "notes": "Default text."
-    },
-    {
-      "name": "disabled",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "invalid",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Styles the outside."
-    },
-    {
-      "name": "entrance",
-      "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
-    }
-  ]
+  "dialogSave": "Save"
 }

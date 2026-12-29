@@ -1,12 +1,8 @@
-import { CheckEmailScreen } from 'touchmade/check-email-screen'
-
 import copy from '@/copy/check-email-screen.json'
 import { ComponentPage } from '@/docs/component-page'
-import { exampleApp } from '@/docs/example-app'
 import { checkEmailScreenPlayground } from '@/docs/playgrounds/check-email-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
-
+import { CheckEmailScreenShowcase } from '@/pages/check-email-screen-showcase'
 import { CheckEmailScreenPreview } from './check-email-screen-preview'
 
 export function CheckEmailScreenPage() {
@@ -21,19 +17,7 @@ export function CheckEmailScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <CheckEmailScreen
-            email={copy.email}
-            mail={copy.mail}
-            resendSeconds={3}
-            onBack={exampleApp.opensAnotherScreen}
-            onChangeEmail={exampleApp.opensAnotherScreen}
-            onOpenMail={exampleApp.opensAnotherScreen}
-            onResend={exampleApp.saysYes}
-          />
-        </ScreenPhone>
-      }
+      showcase={<CheckEmailScreenShowcase />}
       title={copy.title}
     >
       <CheckEmailScreenPreview />
