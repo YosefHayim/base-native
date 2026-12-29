@@ -330,7 +330,6 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The line under a file shows how far it has arrived, and is read out as progress
 - The place to add a file is a row, no longer a dashed box
 - Long file names take two lines, and a long reason for a failure wraps
-- `disabled` also stops Remove and Try again on the files
 
 **Header navigation**
 
