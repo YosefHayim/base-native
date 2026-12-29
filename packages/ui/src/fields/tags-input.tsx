@@ -262,7 +262,7 @@ export function TagsInput({
           ref={field}
           accessibilityLabel={label}
           accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           aria-invalid={invalid}
           autoCapitalize="none"
           editable={disabled == false}
@@ -340,7 +340,7 @@ function ChosenTag({
       <Pressable
         accessibilityLabel={removeLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         disabled={isDisabled}
         hitSlop={REMOVE_TOUCH_MARGIN}
         onPress={handleRemove}

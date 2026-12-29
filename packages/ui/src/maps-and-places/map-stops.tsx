@@ -332,7 +332,7 @@ function StopRow({
     <Pressable
       accessibilityLabel={`${position}, ${stop.label}, ${time}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: chosen }}
+      aria-selected={chosen}
       aria-pressed={chosen}
       onPress={press}
       style={looks.words}

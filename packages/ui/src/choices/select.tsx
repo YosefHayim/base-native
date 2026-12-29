@@ -327,7 +327,7 @@ export function SelectTrigger({
       <Pressable
         accessibilityLabel={nameWithChoice(label, select.selectedLabel)}
         accessibilityRole={pickTriggerRole(label)}
-        accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+        aria-disabled={isBlocked}
         aria-expanded={isOpen}
         aria-haspopup={pickListPopup()}
         disabled={isBlocked}

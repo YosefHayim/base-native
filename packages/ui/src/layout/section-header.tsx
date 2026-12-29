@@ -367,7 +367,6 @@ export function SectionHeader({
               <Pressable
                 accessibilityLabel={words.search}
                 accessibilityRole="button"
-                accessibilityState={{ expanded: isOpen }}
                 aria-expanded={isOpen}
                 disabled={isOpen}
                 hitSlop={TOUCH_MARGIN}

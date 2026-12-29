@@ -36,7 +36,8 @@ export function PickerButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled, selected: on == true }}
+      aria-disabled={disabled}
+      aria-selected={on == true}
       aria-pressed={on}
       disabled={disabled}
       onPress={onPress}

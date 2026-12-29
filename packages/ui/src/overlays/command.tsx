@@ -280,7 +280,7 @@ export function CommandInput({
 
   return (
     <SearchLine
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       autoFocus={startsInField}
       editable={disabled == false}
       placeholder={placeholder}
@@ -401,7 +401,8 @@ export function CommandItem({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled, selected: isHighlighted }}
+      aria-disabled={disabled}
+      aria-selected={isHighlighted}
       disabled={disabled}
       style={pickChoiceLook}
       onPress={handleChoicePress}

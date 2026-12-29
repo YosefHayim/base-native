@@ -82,7 +82,6 @@ export function EarlierPages({
       <Pressable
         accessibilityLabel={words.earlierPages(foldedCount)}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         onPress={open}
         ref={buttonRef}

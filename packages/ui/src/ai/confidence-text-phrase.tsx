@@ -12,7 +12,7 @@ export function Phrase({ text, levelLabel, isOpen, onPress }: PhraseProps) {
     <Text
       accessibilityLabel={`${text}, ${levelLabel}`}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
       onPress={onPress}
       suppressHighlighting
     >

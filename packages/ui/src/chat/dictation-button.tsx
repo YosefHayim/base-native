@@ -296,7 +296,8 @@ export function DictationButton({
       <Pressable
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled, selected: isListening }}
+        aria-disabled={disabled}
+        aria-selected={isListening}
         disabled={disabled}
         onKeyDown={cancelByEscape}
         onPress={handlePress}

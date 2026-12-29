@@ -70,7 +70,8 @@ export function ScreenButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isWaiting, disabled: isClosed }}
+      aria-busy={isWaiting}
+      aria-disabled={isClosed}
       disabled={isClosed}
       style={pickPlateLook}
       onPress={onPress}

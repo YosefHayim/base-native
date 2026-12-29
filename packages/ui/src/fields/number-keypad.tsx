@@ -293,7 +293,7 @@ function KeypadKey({
       accessibilityActions={listKeyActions(holdLabel)}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onAccessibilityAction={runScreenReaderAction}
       onLongPress={onHold}

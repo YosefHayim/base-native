@@ -133,7 +133,7 @@ function PictureEditor({ story, onStep, onNext, onBack }: AppScreenProps) {
               key={name}
               accessibilityLabel={copy.photoNames[name]}
               accessibilityRole="button"
-              accessibilityState={{ selected: isChosen }}
+              aria-selected={isChosen}
               style={[looks.choice, isChosen && looks.chosen]}
               onPress={function takePainted() {
                 choosePhoto({ kind: 'painted', name })

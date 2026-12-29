@@ -377,7 +377,6 @@ function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="switch"
-      accessibilityState={{ checked: isOn }}
       aria-checked={isOn}
       onPress={onPress}
       style={pickLook}

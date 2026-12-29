@@ -205,7 +205,7 @@ export function Toggle({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole={pickToggleRole()}
-        accessibilityState={describeState(disabled, shownPressed)}
+        {...describeState(disabled, shownPressed)}
         aria-pressed={shownPressed}
         disabled={disabled}
         onPress={handlePress}
@@ -246,10 +246,10 @@ function pickToggleRole(): AccessibilityRole {
 // And "selected" isn't allowed for a button there.
 function describeState(disabled: boolean, isPressed: boolean) {
   if (Platform.OS == 'web') {
-    return { disabled }
+    return { 'aria-disabled': disabled }
   }
 
-  return { disabled, selected: isPressed }
+  return { 'aria-disabled': disabled, 'aria-selected': isPressed }
 }
 
 function describeLooks(design: Design) {

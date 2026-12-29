@@ -163,7 +163,6 @@ function Line({ track, words }: PartProps) {
     <View
       accessibilityLabel={words.progress}
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: percent }}
       accessible
       aria-valuemax={100}
       aria-valuemin={0}
@@ -197,7 +196,6 @@ function SectionButton({ track, words }: PartProps) {
       <Pressable
         accessibilityLabel={`${title}, ${writePlace(words, number, sections.length)}`}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         ref={buttonRef}
@@ -269,7 +267,6 @@ function RingButton({ track, words }: PartProps) {
       <Pressable
         accessibilityLabel={`${title}, ${place}, ${percentWords}`}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         ref={buttonRef}

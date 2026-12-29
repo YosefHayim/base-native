@@ -266,13 +266,11 @@ export function MoodSlider({
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           accessibilityRole="adjustable"
-          accessibilityState={{ disabled }}
-          accessibilityValue={{
-            min: 0,
-            max: 100,
-            now: chosenMood,
-            text: chosenWord,
-          }}
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={chosenMood}
+          aria-valuetext={chosenWord}
           accessible
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}

@@ -37,7 +37,7 @@ export function DayField({ day, words, isOpen, onPress }: DayFieldProps) {
     <Pressable
       accessibilityLabel={nameWithChoice(words.openCalendar, spokenDay)}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
       style={function pickFieldLook({ pressed }) {
         return [looks.field, pressed && looks.pressedField]
       }}

@@ -163,7 +163,6 @@ export function PhotoPrint({
         accessibilityHint={hint}
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
         aria-expanded={open}
         aria-hidden={dimmed}
         onBlur={onBlur}

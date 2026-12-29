@@ -142,7 +142,6 @@ function TreeBranchPlate({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       onPress={onPress}
       style={pickPressLook}

@@ -156,7 +156,6 @@ export function SplitViewDivider({
       ]}
       accessibilityLabel={words.divider}
       accessibilityRole="adjustable"
-      accessibilityValue={{ min: 0, max: 100, now: percent }}
       accessible
       aria-valuemax={100}
       aria-valuemin={0}

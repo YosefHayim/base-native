@@ -310,7 +310,6 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ expanded: isListOpen }}
       aria-expanded={isListOpen}
       onPress={onToggleList}
       style={pickSummaryLook}

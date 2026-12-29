@@ -135,7 +135,7 @@ function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
       {...pointerParts}
       {...radioParts}
       accessibilityLabel={spokenCells.join(', ')}
-      accessibilityState={{ checked: isChosen }}
+      aria-checked={isChosen}
       style={[
         looks.row,
         looks.pressableRow,

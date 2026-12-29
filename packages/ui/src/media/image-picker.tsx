@@ -339,7 +339,7 @@ function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={[looks.photo, { aspectRatio: ratio }, disabled && looks.disabled]}

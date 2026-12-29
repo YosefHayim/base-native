@@ -150,7 +150,7 @@ export function HoverCardTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
       // Android drops a layout-only box, so it could not be measured.
       collapsable={false}
       onBlur={closeSoon}

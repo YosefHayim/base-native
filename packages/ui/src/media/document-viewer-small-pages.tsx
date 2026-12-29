@@ -183,7 +183,7 @@ function SmallPage({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: shown }}
+      aria-selected={shown}
       aria-current={shown && 'page'}
       onPress={goToPage}
       style={looks.press}

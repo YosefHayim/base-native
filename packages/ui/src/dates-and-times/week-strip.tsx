@@ -591,7 +591,7 @@ export function WeekStrip({
         <Pressable
           accessibilityLabel={words.previousWeek}
           accessibilityRole="button"
-          accessibilityState={{ disabled: !canGoBack }}
+          aria-disabled={!canGoBack}
           disabled={!canGoBack}
           onPress={function goBack() {
             turnToWeek(-1)
@@ -604,7 +604,7 @@ export function WeekStrip({
         <Pressable
           accessibilityLabel={words.nextWeek}
           accessibilityRole="button"
-          accessibilityState={{ disabled: !canGoOn }}
+          aria-disabled={!canGoOn}
           disabled={!canGoOn}
           onPress={function goOn() {
             turnToWeek(1)
@@ -669,7 +669,8 @@ function DayCell({
     <Pressable
       accessibilityLabel={words.spoken}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen, disabled: !isAllowed }}
+      aria-selected={isChosen}
+      aria-disabled={!isAllowed}
       aria-pressed={isChosen}
       disabled={!isAllowed}
       onKeyDown={function handleKeyDown(event: KeyDownEvent) {

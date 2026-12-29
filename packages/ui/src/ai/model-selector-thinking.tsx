@@ -158,7 +158,7 @@ function LevelTrack({
               {...readRadioParts(level)}
               {...pressParts}
               accessibilityLabel={spokenLabel}
-              accessibilityState={{ checked: level == chosenLevel }}
+              aria-checked={level == chosenLevel}
               hitSlop={TRACK_PADDING + 2}
               key={level}
               style={looks.level}

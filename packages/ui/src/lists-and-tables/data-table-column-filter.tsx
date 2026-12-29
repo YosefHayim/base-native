@@ -313,7 +313,6 @@ export function ChoiceLine({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isChosen }}
       aria-checked={isChosen}
       onPress={onPress}
       style={pickLineLook}

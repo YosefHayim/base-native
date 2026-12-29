@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  type AccessibilityValue,
   type GestureResponderEvent,
   type KeyDownEvent,
   type LayoutChangeEvent,
@@ -386,8 +385,8 @@ export function Slider({
       accessibilityActions: ADJUST_ACTIONS,
       accessibilityLabel: readThumbName(label, thumbPlace),
       accessibilityRole: 'adjustable',
-      accessibilityState: { disabled },
-      accessibilityValue: describeThumb({
+      'aria-disabled': disabled,
+      ...describeThumb({
         thumb: spot.thumb,
         min,
         max,
@@ -746,27 +745,27 @@ function readThumbName(
 }
 
 // A phone takes only whole numbers here, so a fraction is said as words.
-function describeThumb({
-  thumb,
-  min,
-  max,
-  describeValue,
-}: SpokenThumb): AccessibilityValue {
+function describeThumb({ thumb, min, max, describeValue }: SpokenThumb) {
   const text = describeValue?.(thumb)
+  const numbers = {
+    'aria-valuemin': min,
+    'aria-valuemax': max,
+    'aria-valuenow': thumb,
+  }
 
   if (Platform.OS == 'web') {
-    return { min, max, now: thumb, text }
+    return { ...numbers, 'aria-valuetext': text }
   }
 
   if (text != null) {
-    return { text }
+    return { 'aria-valuetext': text }
   }
 
   if ([thumb, min, max].every(Number.isInteger)) {
-    return { min, max, now: thumb }
+    return numbers
   }
 
-  return { text: String(Number(thumb.toFixed(4))) }
+  return { 'aria-valuetext': String(Number(thumb.toFixed(4))) }
 }
 
 function pickTabIndex(disabled: boolean) {

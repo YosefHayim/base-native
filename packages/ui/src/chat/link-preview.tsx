@@ -118,7 +118,7 @@ export function LinkPreview({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="link"
-        accessibilityState={{ busy: busy }}
+        aria-busy={busy}
         disabled={isPressable == false}
         style={looks.pressArea}
         {...(isPressable && press)}

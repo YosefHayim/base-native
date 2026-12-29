@@ -85,7 +85,6 @@ export function OfflineOutboxShowcase() {
         <Pressable
           accessibilityLabel={copy.showcaseConnection}
           accessibilityRole="switch"
-          accessibilityState={{ checked: isOnline }}
           aria-checked={isOnline}
           onPress={function toggleConnection() {
             setIsOnline(isOnline == false)

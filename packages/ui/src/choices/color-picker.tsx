@@ -245,7 +245,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
     <Pressable
       accessibilityLabel={choice.label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isSelected }}
+      aria-selected={isSelected}
       onPress={handleFormatPress}
       style={[looks.formatChoice, formatLook]}
     >
@@ -309,7 +309,7 @@ function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
     <Pressable
       accessibilityLabel={swatch.name}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      aria-selected={isChosen}
       hitSlop={design.actionGap / 2}
       onPress={handleSwatchPress}
       style={[looks.swatch, frame, { backgroundColor: swatchColor }]}

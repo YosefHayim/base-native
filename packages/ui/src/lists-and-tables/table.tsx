@@ -185,7 +185,7 @@ export function TableRow({
 
   return (
     <View
-      accessibilityState={{ selected }}
+      aria-selected={selected}
       role="row"
       style={[looks.row, rowLooks, style]}
     >
