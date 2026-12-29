@@ -15,8 +15,6 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const MENU_ACTIONS = [copy.firstAction, copy.secondAction] as const
 
-const triggerBorderWidth = 1
-
 function showMenuAction(action: string) {
   return <ContextMenuItem key={action}>{action}</ContextMenuItem>
 }
@@ -68,7 +66,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: design.controlHeightLarge,
     paddingHorizontal: design.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.background,

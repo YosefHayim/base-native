@@ -79,7 +79,6 @@ function readSetting(partName: string, row: ApiRow): ApiSetting {
   const sentences = row.notes.split(SENTENCE_END)
   const isEvent = row.kind.includes('=>')
 
-  const isRequired = sentences.some(isRequiredSentence)
   const defaultSentence = sentences.find(isDefaultSentence)
 
   const otherSentences = sentences.filter(function tellsMeaning(sentence) {
@@ -94,7 +93,7 @@ function readSetting(partName: string, row: ApiRow): ApiSetting {
     id: `${partName}:${row.name}:${row.kind}`,
     name: row.name,
     kinds: isEvent ? [row.kind] : row.kind.split(CHOICE_SEPARATOR),
-    isRequired,
+    isRequired: sentences.some(isRequiredSentence),
     isEvent,
     defaultValue: readDefault(defaultSentence),
     meaning: joinSentences(otherSentences),

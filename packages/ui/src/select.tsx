@@ -40,6 +40,7 @@ import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -150,7 +151,7 @@ interface SelectScrollDownButtonProps {
 }
 
 export function Select({
-  value: controlledChoice,
+  value: passedChoice,
   defaultValue,
   onValueChange,
   open,
@@ -161,7 +162,11 @@ export function Select({
   style,
   entrance,
 }: SelectProps) {
-  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
+  const [selectedChoice, changeSelectedChoice] = useOwnValue(
+    passedChoice,
+    defaultValue ?? null,
+    onValueChange,
+  )
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -174,7 +179,6 @@ export function Select({
   const triggerRef = useRef<ViewInstance | null>(null)
   const listNode = useRef<ScrollViewInstance | null>(null)
   const chosenRowNode = useRef<ViewInstance | null>(null)
-  const selectedChoice = controlledChoice ?? storedChoice
   let selectedLabel: string | null = null
 
   if (selectedChoice != null) {
@@ -197,13 +201,11 @@ export function Select({
       return
     }
 
-    setStoredChoice(choice)
-
     if (choiceLabel != null) {
       rememberLabel(choice, choiceLabel)
     }
 
-    onValueChange?.(choice)
+    changeSelectedChoice(choice)
     changeOpen(false)
   }
 

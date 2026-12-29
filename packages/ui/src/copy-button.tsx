@@ -54,7 +54,7 @@ interface WidthHoldersProps {
 export function CopyButton({
   text,
   label,
-  words: ownWords,
+  words: passedWords,
   variant = 'words',
   size = 'md',
   disabled = false,
@@ -65,7 +65,10 @@ export function CopyButton({
 }: CopyButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords({ ...ownWords, copy: label ?? ownWords?.copy })
+  const words = useSharedWords({
+    ...passedWords,
+    copy: label ?? passedWords?.copy,
+  })
   const [isCopied, setIsCopied] = useState(false)
   const [copyCount, setCopyCount] = useState(0)
   const shownLabel = pickShownLabel(isCopied, words.copy, words.copied)

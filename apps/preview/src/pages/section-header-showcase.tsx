@@ -26,9 +26,7 @@ export function SectionHeaderShowcase() {
   }
 
   function addBread() {
-    const isAdded = breads.includes(copy.newBread)
-
-    if (isAdded) {
+    if (breads.includes(copy.newBread)) {
       setBreads(copy.breads)
       return
     }

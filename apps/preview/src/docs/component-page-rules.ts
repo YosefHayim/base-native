@@ -74,6 +74,9 @@ const stageRules = [
   // Room for three lines, so the phone below stands at the same place on almost
   // every page.
   '@media (width < 960px){#stage-description{min-height:3lh}}',
+  // A slow page is drawn while the rest of it still arrives. The phones are only
+  // seen once EarlyFit has given them their size, or they would jump into it.
+  '@media (scripting:enabled){:has(>[data-testid=waiting-phones]),[data-testid=waiting-piece]{visibility:hidden}}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
   // Until the page knows what was chosen: see early-choices.web.tsx. On a slow

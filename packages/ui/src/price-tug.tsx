@@ -32,6 +32,7 @@ import {
   useRopePose,
 } from './price-tug-rope'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -100,41 +101,44 @@ export function PriceTug({
   likelyFrom,
   likelyTo,
   currency = '',
-  formatPrice: ownFormatPrice,
+  formatPrice: passedFormatPrice,
   numberEffect,
   label,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: PriceTugProps) {
   const words = useWords('priceTug', englishWords, {
-    ...ownWords,
-    price: label ?? ownWords?.price,
+    ...passedWords,
+    price: label ?? passedWords?.price,
   })
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURING)
-  const [heldPrice, setHeldPrice] = useState(function pickFirstPrice() {
-    return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
-  })
+  const [wantedPrice, setWantedPrice] = useOwnValue(
+    value,
+    function pickFirstPrice() {
+      return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
+    },
+  )
 
-  const priceKnownToApp = useRef(heldPrice)
+  const priceKnownToApp = useRef(wantedPrice)
 
   const price = keepBetweenPrices({
-    price: value ?? heldPrice,
+    price: wantedPrice,
     yourPrice,
     theirPrice,
   })
 
-  if (value == null && heldPrice != price) {
-    setHeldPrice(price)
+  if (wantedPrice != price) {
+    setWantedPrice(price)
   }
 
   function formatPrice(amount: number): string {
-    if (ownFormatPrice != null) {
-      return ownFormatPrice(amount)
+    if (passedFormatPrice != null) {
+      return passedFormatPrice(amount)
     }
 
     return `${currency}${amount.toLocaleString(locale)}`
@@ -147,7 +151,7 @@ export function PriceTug({
   const hasLikelyPart = likelyFrom != null && likelyTo != null
   const isLikely = hasLikelyPart && price >= likelyFrom && price <= likelyTo
 
-  const { grip, touches } = useKnotGrip({
+  const { grip, pictureTouches, frameTouches } = useKnotGrip({
     knotPlace: place,
     width,
     isRightToLeft,
@@ -189,7 +193,7 @@ export function PriceTug({
     }
 
     priceKnownToApp.current = nextPrice
-    setHeldPrice(nextPrice)
+    setWantedPrice(nextPrice)
     onValueChange?.(nextPrice)
   }
 
@@ -309,53 +313,55 @@ export function PriceTug({
         />
       </View>
 
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={words.price}
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: Math.min(yourPrice, theirPrice),
-          max: Math.max(yourPrice, theirPrice),
-          now: price,
-          text: describePrice(),
-        }}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        style={[looks.stage, disabled && looks.stageDisabled]}
-        tabIndex={pickTabIndex(disabled)}
-        {...touches}
-      >
-        <View style={[looks.drawing, isRightToLeft && looks.mirrored]}>
-          <RopeDrawing
-            dyedPart={readDyedPart()}
-            height={STAGE_HEIGHT}
-            shape={shape}
-            width={width}
-          />
-        </View>
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={words.price}
+          accessibilityRole="adjustable"
+          accessibilityState={{ disabled }}
+          accessibilityValue={{
+            min: Math.min(yourPrice, theirPrice),
+            max: Math.max(yourPrice, theirPrice),
+            now: price,
+            text: describePrice(),
+          }}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[looks.stage, disabled && looks.stageDisabled]}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          <View style={[looks.drawing, isRightToLeft && looks.mirrored]}>
+            <RopeDrawing
+              dyedPart={readDyedPart()}
+              height={STAGE_HEIGHT}
+              shape={shape}
+              width={width}
+            />
+          </View>
 
-        <GapLabel
-          gap={yourGap}
-          middleDown={shape.yourMiddle.down}
-          middleShare={shape.yourMiddle.across / width}
-          ropeShare={knotShare}
-        />
-        <GapLabel
-          gap={theirGap}
-          middleDown={shape.theirMiddle.down}
-          middleShare={shape.theirMiddle.across / width}
-          ropeShare={1 - knotShare}
-        />
-
-        <View style={[looks.hanging, underKnot]}>
-          <PriceTag
-            isFilled={isLikely || hasLikelyPart == false}
-            numberEffect={numberEffect}
-            price={formatPrice(price)}
+          <GapLabel
+            gap={yourGap}
+            middleDown={shape.yourMiddle.down}
+            middleShare={shape.yourMiddle.across / width}
+            ropeShare={knotShare}
           />
+          <GapLabel
+            gap={theirGap}
+            middleDown={shape.theirMiddle.down}
+            middleShare={shape.theirMiddle.across / width}
+            ropeShare={1 - knotShare}
+          />
+
+          <View style={[looks.hanging, underKnot]}>
+            <PriceTag
+              isFilled={isLikely || hasLikelyPart == false}
+              numberEffect={numberEffect}
+              price={formatPrice(price)}
+            />
+          </View>
         </View>
       </View>
     </View>

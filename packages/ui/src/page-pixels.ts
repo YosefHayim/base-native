@@ -1,5 +1,5 @@
 import { type PageCanvas, type PagePart, paintPage } from './page-painting'
-import type { PageSquare, PageToRead } from './theme-scene'
+import type { PageToRead, ScenePicture } from './theme-scene'
 
 export interface ReadablePage extends PageToRead {
   parts: readonly PagePart[]
@@ -62,7 +62,7 @@ interface PixelsOfBothPages {
 
 export function drawPageSquares(
   canvas: PageCanvas,
-  squares: readonly PageSquare[],
+  { squares = [] }: Pick<ScenePicture, 'squares'>,
   pages: PixelsOfBothPages,
 ) {
   const brush = canvas.getContext('2d')

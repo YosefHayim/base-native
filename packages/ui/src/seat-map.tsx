@@ -31,6 +31,7 @@ import {
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
 import { englishSeatMapWords, type SeatMapWords } from './seat-map-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -41,6 +42,8 @@ export type {
   SeatRow,
   SeatState,
 } from './seat-map-rules'
+
+import { keepFinger } from './keep-finger'
 
 interface SeatMapProps {
   rows: readonly SeatRow[]
@@ -99,12 +102,12 @@ export function SeatMap({
   layout = 'curved',
   disabled = false,
   formatPrice = formatTwoDecimals,
-  words: ownWords,
+  words: passedWords,
   style,
 }: SeatMapProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('seatMap', englishSeatMapWords, ownWords)
-  const [storedIds, setStoredIds] = useState(defaultValue)
+  const words = useWords('seatMap', englishSeatMapWords, passedWords)
+  const [askedIds, setAskedIds] = useOwnValue(value, defaultValue)
   const [windowWidth, setWindowWidth] = useState(0)
   const [zoom, setZoom] = useState(1)
   const [wantedShift, setWantedShift] = useState({ left: 0, top: 0 })
@@ -122,7 +125,6 @@ export function SeatMap({
   })
   const shouldFocus = useRef(false)
 
-  const askedIds = value ?? storedIds
   const chosenIds = keepFreeIds(rows, askedIds)
   const plan = placeSeats(rows, layout)
 
@@ -150,9 +152,7 @@ export function SeatMap({
   if (hasLostSeats && loss?.key != lossKey) {
     setLoss({ key: lossKey, keptIds: chosenIds })
 
-    if (value == null) {
-      setStoredIds(chosenIds)
-    }
+    setAskedIds(chosenIds)
   }
 
   const latestValueChange = useRef(onValueChange)
@@ -223,7 +223,7 @@ export function SeatMap({
       return
     }
 
-    setStoredIds(answer.chosenIds)
+    setAskedIds(answer.chosenIds)
     onValueChange?.(answer.chosenIds)
   }
 
@@ -473,6 +473,7 @@ export function SeatMap({
         style={[looks.window, windowPlace, pickTouchStyle()]}
         onMoveShouldSetResponder={isPinchOrPan}
         onMoveShouldSetResponderCapture={isPinchOrPan}
+        onResponderGrant={keepFinger}
         onResponderMove={moveAround}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={noteTouchStart}

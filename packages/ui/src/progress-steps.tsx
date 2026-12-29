@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -12,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 
 export interface ProgressStep {
   id: string
@@ -154,9 +154,7 @@ function VerticalConnector({ isHidden, status }: ConnectorProps) {
 
 function HorizontalFace({ place, status, step }: StepFaceProps) {
   const looks = useLooks(describeLooks)
-  const isFirst = place.stepIndex == 0
   const lastIndex = place.stepCount - 1
-  const isLast = place.stepIndex == lastIndex
   const earlierStatus = readEarlierStatus(place.stepIndex, place.currentIndex)
 
   const markerLabel = readMarkerLabel({
@@ -170,9 +168,15 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
   return (
     <>
       <View style={looks.markerRow}>
-        <HorizontalConnector isHidden={isFirst} status={earlierStatus} />
+        <HorizontalConnector
+          isHidden={place.stepIndex == 0}
+          status={earlierStatus}
+        />
         <StepMarker label={markerLabel} status={status} />
-        <HorizontalConnector isHidden={isLast} status={status} />
+        <HorizontalConnector
+          isHidden={place.stepIndex == lastIndex}
+          status={status}
+        />
       </View>
 
       <Text style={[looks.title, looks.titleCentered, titleLook]}>
@@ -185,7 +189,6 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
 function VerticalFace({ place, status, step }: StepFaceProps) {
   const looks = useLooks(describeLooks)
   const lastIndex = place.stepCount - 1
-  const isLast = place.stepIndex == lastIndex
 
   const markerLabel = readMarkerLabel({
     layout: place.layout,
@@ -199,7 +202,10 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
     <>
       <View style={looks.rail}>
         <StepMarker label={markerLabel} status={status} />
-        <VerticalConnector isHidden={isLast} status={status} />
+        <VerticalConnector
+          isHidden={place.stepIndex == lastIndex}
+          status={status}
+        />
       </View>
 
       <View style={looks.words}>
@@ -220,9 +226,7 @@ function MinimalFace({ status, step }: MinimalFaceProps) {
 }
 
 function StepFace(face: StepFaceProps) {
-  const isHorizontal = isHorizontalLayout(face.place.layout)
-
-  if (isHorizontal) {
+  if (isHorizontalLayout(face.place.layout)) {
     return (
       <HorizontalFace
         place={face.place}
@@ -232,9 +236,7 @@ function StepFace(face: StepFaceProps) {
     )
   }
 
-  const isVertical = face.place.layout == 'vertical'
-
-  if (isVertical) {
+  if (face.place.layout == 'vertical') {
     return (
       <VerticalFace place={face.place} status={face.status} step={face.step} />
     )
@@ -250,7 +252,6 @@ function ProgressStepControl({
 }: ProgressStepControlProps) {
   const looks = useLooks(describeLooks)
   const status = readStepStatus(place.stepIndex, place.currentIndex)
-  const isCurrent = status == 'current'
   const frameLook = pickStepFrame(place.layout, looks)
 
   function handleStepPress() {
@@ -276,7 +277,7 @@ function ProgressStepControl({
     <Pressable
       accessibilityLabel={step.name}
       accessibilityRole="button"
-      accessibilityState={{ selected: isCurrent }}
+      accessibilityState={{ selected: status == 'current' }}
       onPress={handleStepPress}
       style={pickStepLook}
     >
@@ -318,9 +319,8 @@ function ProgressTrack({
 
 function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
   const looks = useLooks(describeLooks)
-  const isThereNoCurrentStep = currentStep == null
 
-  if (isThereNoCurrentStep) {
+  if (currentStep == null) {
     return null
   }
 
@@ -340,13 +340,11 @@ export function ProgressSteps({
   entrance,
 }: ProgressStepsProps) {
   const looks = useLooks(describeLooks)
-  const [storedId, setStoredId] = useState(defaultValue ?? steps[0]?.id)
-  const currentId = value ?? storedId
-
-  function chooseStep(stepId: string) {
-    setStoredId(stepId)
-    onValueChange?.(stepId)
-  }
+  const [currentId, chooseStep] = useOwnValue(
+    value,
+    defaultValue ?? steps[0]?.id,
+    onValueChange,
+  )
 
   const currentIndex = readStepIndex(steps, currentId)
   const currentStep = readStepAt(steps, currentIndex)
@@ -518,21 +516,15 @@ function readStepStatus(
   stepIndex: number,
   currentIndex: number,
 ): ProgressStepStatus {
-  const isThereNoCurrent = currentIndex < 0
-
-  if (isThereNoCurrent) {
+  if (currentIndex < 0) {
     return 'upcoming'
   }
 
-  const isBeforeCurrent = stepIndex < currentIndex
-
-  if (isBeforeCurrent) {
+  if (stepIndex < currentIndex) {
     return 'complete'
   }
 
-  const isCurrent = stepIndex == currentIndex
-
-  if (isCurrent) {
+  if (stepIndex == currentIndex) {
     return 'current'
   }
 
@@ -543,9 +535,7 @@ function readEarlierStatus(
   stepIndex: number,
   currentIndex: number,
 ): ProgressStepStatus {
-  const isFirst = stepIndex == 0
-
-  if (isFirst) {
+  if (stepIndex == 0) {
     return 'upcoming'
   }
 
@@ -559,9 +549,7 @@ function readStepIndex(
   stepId: string | undefined,
 ): number {
   function hasSameId(step: ProgressStep): boolean {
-    const isSameStep = step.id == stepId
-
-    return isSameStep
+    return step.id == stepId
   }
 
   return steps.findIndex(hasSameId)
@@ -573,9 +561,7 @@ function readStepAt(
 ): ProgressStep | null {
   const step = steps[stepIndex]
 
-  const isMissing = step == null
-
-  if (isMissing) {
+  if (step == null) {
     return null
   }
 
@@ -583,27 +569,19 @@ function readStepAt(
 }
 
 function isHorizontalLayout(layout: ProgressStepsLayout): boolean {
-  const isHorizontal = layout == 'horizontal'
-
-  if (isHorizontal) {
+  if (layout == 'horizontal') {
     return true
   }
 
-  const isHorizontalIcons = layout == 'horizontalIcons'
-
-  return isHorizontalIcons
+  return layout == 'horizontalIcons'
 }
 
 function readMarkerLabel(marker: MarkerLabelFields): string | null {
-  const isIcons = marker.layout == 'horizontalIcons'
-
-  if (isIcons) {
+  if (marker.layout == 'horizontalIcons') {
     return marker.step.mark
   }
 
-  const isComplete = marker.status == 'complete'
-
-  if (isComplete) {
+  if (marker.status == 'complete') {
     return null
   }
 
@@ -675,15 +653,11 @@ function pickStepFrame(
   layout: ProgressStepsLayout,
   looks: Looks,
 ): StepFrameLook {
-  const isHorizontal = isHorizontalLayout(layout)
-
-  if (isHorizontal) {
+  if (isHorizontalLayout(layout)) {
     return looks.horizontalStep
   }
 
-  const isVertical = layout == 'vertical'
-
-  if (isVertical) {
+  if (layout == 'vertical') {
     return looks.verticalStep
   }
 
@@ -691,9 +665,7 @@ function pickStepFrame(
 }
 
 function pickTrackLook(layout: ProgressStepsLayout, looks: Looks): TrackLook {
-  const isHorizontal = isHorizontalLayout(layout)
-
-  if (isHorizontal) {
+  if (isHorizontalLayout(layout)) {
     return looks.horizontalTrack
   }
 

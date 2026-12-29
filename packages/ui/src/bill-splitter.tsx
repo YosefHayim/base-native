@@ -51,7 +51,9 @@ import { useDirection } from './direction'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -137,29 +139,33 @@ export function BillSplitter({
   onValueChange,
   step = 50,
   label,
-  words: ownWords,
+  words: passedWords,
   formatAmount = writePlainAmount,
   numberEffect,
   disabled = false,
   style,
 }: BillSplitterProps) {
   const billWords = useWords('billSplitter', englishWords, {
-    ...ownWords,
-    total: label ?? ownWords?.total,
+    ...passedWords,
+    total: label ?? passedWords?.total,
   })
 
   const looks = useLooks(describeLooks)
   const direction = useDirection()
   const timeScale = useTimeScale()
 
-  const [storedShares, setStoredShares] = useState(defaultValue)
+  const [wantedShares, changeWantedShares] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [barWidth, setBarWidth] = useState(USUAL_BAR_WIDTH)
   const [liftedBorder, setLiftedBorder] = useState<number | null>(null)
   const [isHolding, setIsHolding] = useState(false)
+  const touchedBorder = useRef(0)
   const heldBorder = useRef<HeldBorder | null>(null)
   const hold = useAnimatedValue(0)
 
-  const wantedShares = value ?? storedShares
   const shares = useMemo(
     function readShares() {
       return fitShares(wantedShares, total, people)
@@ -241,8 +247,7 @@ export function BillSplitter({
     }
 
     sharesKnownToApp.current = nextSharesById
-    setStoredShares(nextSharesById)
-    onValueChange?.(nextSharesById)
+    changeWantedShares(nextSharesById)
   }
 
   function splitTheSame() {
@@ -260,7 +265,9 @@ export function BillSplitter({
     holding.start()
   }
 
-  function takeBorder(borderIndex: number, event: GestureResponderEvent) {
+  function takeBorder(event: GestureResponderEvent) {
+    const borderIndex = touchedBorder.current
+
     heldBorder.current = {
       borderIndex,
       startShares: shares,
@@ -314,14 +321,17 @@ export function BillSplitter({
     moveHold(0)
   }
 
-  // Until the finger moves sideways, the page may still take it for scrolling.
-  function mayPageTakeTouch() {
-    return heldBorder.current?.hasMoved != true
-  }
-
   function canDrag() {
     return disabled == false
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: takeBorder,
+    onMove: dragBorder,
+    onEnd: letBorderGo,
+    onLose: letBorderGo,
+  })
 
   function placeBorderAt(borderIndex: number, wantedShare: number) {
     changeShares(moveBorder({ shares, borderIndex, wantedShare, step }))
@@ -341,7 +351,9 @@ export function BillSplitter({
     const reach = readReach(places, borderIndex)
 
     function handleTouch(event: GestureResponderEvent) {
-      takeBorder(borderIndex, event)
+      touchedBorder.current = borderIndex
+
+      return pictureTouches.onResponderGrant(event)
     }
 
     function handleKeyDown(event: KeyDownEvent) {
@@ -374,6 +386,7 @@ export function BillSplitter({
 
     return (
       <View
+        {...pictureTouches}
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={billWords.moveMoneyBetween(
           personBefore,
@@ -391,11 +404,6 @@ export function BillSplitter({
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onResponderGrant={handleTouch}
-        onResponderMove={dragBorder}
-        onResponderRelease={letBorderGo}
-        onResponderTerminate={letBorderGo}
-        onResponderTerminationRequest={mayPageTakeTouch}
-        onStartShouldSetResponder={canDrag}
         style={[
           looks.border,
           describeReach(reach),
@@ -442,6 +450,7 @@ export function BillSplitter({
       <Flags barWidth={barWidth} flags={placeFlags(flags, barWidth)} />
 
       <View
+        {...frameTouches}
         onLayout={rememberBarWidth}
         style={[looks.bar, disabled && looks.disabled]}
       >
@@ -480,7 +489,6 @@ function Segment({
 }: SegmentProps) {
   const looks = useLooks(describeLooks)
   const isFirst = personIndex == 0
-  const isLast = personIndex == peopleCount - 1
   const tintLook = { opacity: pickTint(personIndex, peopleCount) }
   const inkLook = isFirst && looks.firstInk
 
@@ -492,7 +500,7 @@ function Segment({
       style={[
         looks.segment,
         isFirst && looks.firstSegment,
-        isLast && looks.lastSegment,
+        personIndex == peopleCount - 1 && looks.lastSegment,
         { flexGrow: weight, opacity },
       ]}
     >

@@ -36,7 +36,6 @@ const assistantWriting = [{ name: words.title }]
 export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
   const { exchanges, isWaiting } = chat
   const [typedQuestion, setTypedQuestion] = useState('')
-  const isTooLong = typedQuestion.trim().length > LONGEST_QUESTION
 
   function handleSend(question: string) {
     // The field empties itself, so a question that is too long goes back in.
@@ -113,7 +112,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
       </MessageScrollerProvider>
 
       <View style={looks.foot}>
-        {isTooLong && (
+        {typedQuestion.trim().length > LONGEST_QUESTION && (
           <Text role="alert" style={looks.tooLong}>
             {words.tooLong}
           </Text>

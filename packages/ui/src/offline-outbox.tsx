@@ -86,10 +86,10 @@ export function OfflineOutbox({
   onRetry,
   onRemove,
   style,
-  words: ownWords,
+  words: passedWords,
 }: OfflineOutboxProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('offlineOutbox', englishWords, ownWords)
+  const words = useWords('offlineOutbox', englishWords, passedWords)
   const overview = readOverview(items, online)
   const headline = pickHeadline(overview, words)
   const detail = pickDetail(overview, words)

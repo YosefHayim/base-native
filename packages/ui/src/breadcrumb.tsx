@@ -40,12 +40,12 @@ function ignorePress() {}
 export function Breadcrumb({
   crumbs,
   onCrumbPress = ignorePress,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('breadcrumb', englishBreadcrumbWords, ownWords)
+  const words = useWords('breadcrumb', englishBreadcrumbWords, passedWords)
   const [roomWidth, setRoomWidth] = useState(0)
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({})
   const foldedCount = countFolded()

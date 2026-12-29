@@ -50,10 +50,10 @@ interface PressState {
   pressed: boolean
 }
 
-function TagClose({ label, onRemove, words: ownWords }: TagCloseProps) {
+function TagClose({ label, onRemove, words: passedWords }: TagCloseProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('tag', englishWords, ownWords)
+  const words = useWords('tag', englishWords, passedWords)
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -94,22 +94,21 @@ function TagFrame({ children }: { children: ReactNode }) {
 export function Tag({
   label,
   onRemove,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: TagProps) {
   const looks = useLooks(describeLooks)
   const closePress = onRemove ?? null
-  const hasClose = closePress != null
 
-  if (hasClose) {
+  if (closePress != null) {
     return (
       <Entrance preset={entrance} style={style}>
         <View style={[looks.tag, looks.closableTag]}>
           <Text numberOfLines={1} style={looks.label}>
             {label}
           </Text>
-          <TagClose label={label} words={ownWords} onRemove={closePress} />
+          <TagClose label={label} words={passedWords} onRemove={closePress} />
         </View>
       </Entrance>
     )

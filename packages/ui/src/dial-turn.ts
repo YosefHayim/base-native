@@ -74,6 +74,12 @@ export function readTurnOfValue(value: number, scale: DialScale): number {
 
 export function readValueAtTurn(turn: number, scale: DialScale): number {
   const span = scale.max - scale.min
+
+  // One single value leaves nothing to turn.
+  if (scale.sweep == 0) {
+    return scale.min
+  }
+
   const value = scale.min + (turn / scale.sweep) * span
 
   return keepOnStep(value, scale)

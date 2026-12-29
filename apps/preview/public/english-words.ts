@@ -822,9 +822,9 @@ export const language = createLanguage({
       emptyDay: 'No day yet',
       lastSevenDays: 'Last 7 days',
       lastThirtyDays: 'Last 30 days',
-      noPreset: 'None',
-      // Only heard, with a screen reader.
+      // Only heard, with a screen reader: "Chosen preset, None".
       presetCaption: 'Chosen preset',
+      noPreset: 'None',
     },
     dayAgenda: {
       add: 'New event',
@@ -933,6 +933,23 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       like: 'Like',
       unlike: 'Unlike',
+    },
+    dropToAdd: {
+      hint: 'Drag the plus to where it belongs',
+      placeHint: 'Above which row?',
+      empty: 'Nothing here yet',
+      // Only heard, with a screen reader.
+      add: 'Add a row',
+      addHere: 'Press again to add it here',
+      moveUp: 'One place up',
+      moveDown: 'One place down',
+      notAdded: 'Nothing added',
+      describePlace({ position, count }) {
+        return `Place ${position} of ${count}`
+      },
+      describeAdded({ position, count }) {
+        return `Added at place ${position} of ${count}`
+      },
     },
     editProfileScreen: {
       title: 'Edit profile',
@@ -1184,6 +1201,27 @@ export const language = createLanguage({
       // Only heard, with a screen reader: the name of the list.
       comments: 'Comments',
     },
+    flyingProgress: {
+      running(count: number) {
+        return `${count} in progress`
+      },
+      percent(percent: number) {
+        return `${percent}%`
+      },
+      ready(count: number) {
+        return `${count} ready`
+      },
+      failed(count: number) {
+        return `${count} failed`
+      },
+      tryAgainHint: 'Tries what failed again',
+      jobReady(name: string) {
+        return `${name} is ready`
+      },
+      jobFailed(name: string) {
+        return `${name} failed`
+      },
+    },
     forgotPasswordScreen: {
       title: 'Forgot your password?',
       line: 'Type your email and we’ll send you a link to choose a new one.',
@@ -1206,6 +1244,13 @@ export const language = createLanguage({
       emailMissing: 'Type your email first',
       emailIncomplete: 'This email isn’t complete, like name@example.com',
       failed: 'That didn’t go through. Check your connection and try again.',
+    },
+    frozenCard: {
+      freeze: 'Freeze card',
+      thaw: 'Unfreeze card',
+      // Only heard, with a screen reader.
+      frozen: 'Frozen',
+      thawed: 'No longer frozen',
     },
     funnelChart: {
       ofEveryone: 'of everyone',
@@ -1950,6 +1995,23 @@ export const language = createLanguage({
       good: 'Good',
       great: 'Great',
     },
+    moonDial: {
+      moon: 'Moon',
+      newMoon: 'New moon',
+      waxingCrescent: 'Waxing crescent',
+      firstQuarter: 'First quarter',
+      waxingGibbous: 'Waxing gibbous',
+      fullMoon: 'Full moon',
+      waningGibbous: 'Waning gibbous',
+      lastQuarter: 'Last quarter',
+      waningCrescent: 'Waning crescent',
+      lit: function writeLit(percent) {
+        return `${percent} lit`
+      },
+      nextFullMoon: function writeNextFullMoon(day) {
+        return `Next full moon ${day}`
+      },
+    },
     multiSelect: {
       selectAll: 'Select all',
       clearAll: 'Clear all',
@@ -2108,6 +2170,25 @@ export const language = createLanguage({
       goToPreviousPage: 'Go to previous page',
       goToNextPage: 'Go to next page',
       morePages: 'More pages',
+    },
+    passportStamps: {
+      stampCount(count: number) {
+        if (count == 1) {
+          return '1 stamp'
+        }
+
+        return `${count} stamps`
+      },
+      pageOf(page: number, total: number) {
+        return `Page ${page} of ${total}`
+      },
+      noStamps: 'No stamps yet',
+      // Only heard, with a screen reader.
+      nextPage: 'Next page',
+      previousPage: 'Previous page',
+      newStamp(stamp: string) {
+        return `New stamp: ${stamp}`
+      },
     },
     passwordField: {
       password: 'Password',
@@ -2459,6 +2540,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       suggestionList: 'Suggestions',
     },
+    punchCard: {
+      punchesLeft(count: number) {
+        return `${count} to go`
+      },
+      cardFull: 'Card full',
+      // Only heard, with a screen reader.
+      punchesOf(count: number, total: number) {
+        return `${count} of ${total} punched`
+      },
+      howToPunch: 'Punches the next hole',
+    },
     questionsScreen: {
       skip: 'Skip',
       next: 'Continue',
@@ -2608,6 +2700,10 @@ export const language = createLanguage({
         return `${stars} stars, ${reviews}`
       },
       topicSpoken: '{topic}, {reviews}, {percent} of them happy',
+    },
+    rippleCode: {
+      // Only heard, with a screen reader.
+      qrCode: 'QR code',
     },
     runSplits: {
       unit: 'km',
@@ -2811,6 +2907,19 @@ export const language = createLanguage({
       showMore: 'Show more',
       showLess: 'Show less',
     },
+    shredder: {
+      hint: 'Hold it, then pull it into the slot',
+      letGoToKeep: 'Let go to take it back',
+      letGoToShred: 'Let go to shred it',
+      takeOut: 'Take it out',
+      shred: 'Shred',
+      shredded: 'Shredded',
+    },
+    shutterWheel: {
+      // Only heard, with a screen reader.
+      start: 'Start',
+      stop: 'Stop',
+    },
     sidebar: {
       // Only heard, with a screen reader.
       toggleSidebar: 'Toggle sidebar',
@@ -2953,6 +3062,12 @@ export const language = createLanguage({
       },
       freeLabel: 'Free',
     },
+    stepTray: {
+      // Only heard, with a screen reader.
+      describeStep({ position, count }) {
+        return `Step ${position} of ${count}`
+      },
+    },
     stepper: {
       // Only heard, with a screen reader.
       decrease: 'Decrease',
@@ -3051,10 +3166,52 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       length: 'Length',
     },
+    taskToHour: {
+      openTasks: 'Open tasks',
+      howToPlace: 'Drag one onto the day, or press it and pick an hour',
+      chooseHour(title: string) {
+        return `Pick an hour for ${title}`
+      },
+      noOpenTasks: 'Every task has its hour',
+      backToList: 'Back to the list',
+      writeLength(minutes: number) {
+        const hours = Math.floor(minutes / 60)
+        const minutesLeft = minutes % 60
+
+        if (hours == 0) {
+          return `${minutesLeft} min`
+        }
+
+        if (minutesLeft == 0) {
+          return `${hours} h`
+        }
+
+        return `${hours} h ${minutesLeft} min`
+      },
+      // Only heard, with a screen reader.
+      backInList(title: string) {
+        return `${title} is back in the list`
+      },
+    },
     tearTicket: {
       used: 'Used',
       // Only heard, with a screen reader.
       tearOffStub: 'Tear off the stub',
+    },
+    teleprompter: {
+      empty: 'No text yet',
+      paceUnit: 'wpm',
+      play: 'Play',
+      pause: 'Pause',
+      startAgain: 'Start again',
+      pace: 'Pace',
+      spokenPace: function writePace(wordsPerMinute) {
+        return `${wordsPerMinute} words per minute`
+      },
+      place: 'Place in the text',
+      timeLeft: function writeTimeLeft(time) {
+        return `${time} left`
+      },
     },
     textEditors: {
       heading: 'Heading',
@@ -3103,6 +3260,23 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       actions: 'Actions',
     },
+    tideChart: {
+      highTide: 'High tide',
+      lowTide: 'Low tide',
+      rising: 'Rising',
+      falling: 'Falling',
+      steady: 'Steady',
+      risingUntil(time: string) {
+        return `Rising until ${time}`
+      },
+      fallingUntil(time: string) {
+        return `Falling until ${time}`
+      },
+      noHeight: 'No reading for this time',
+      noTides: 'No tide times for this day',
+      // Only heard, with a screen reader.
+      tideOfDay: 'Tide of the day',
+    },
     timePicker: {
       open: 'Choose a time',
       title: 'Time',
@@ -3143,6 +3317,25 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       time: 'Time',
     },
+    tossBin: {
+      emptyBin: 'The bin is empty',
+      countInBin(count: number) {
+        return `${count} in the bin`
+      },
+      // Only heard, with a screen reader.
+      toss(name: string) {
+        return `Toss ${name}`
+      },
+      takeBack(name: string) {
+        return `Take ${name} back out`
+      },
+      tossedNews(name: string) {
+        return `${name} is in the bin`
+      },
+      backNews(name: string) {
+        return `${name} is back`
+      },
+    },
     treemap: {
       tooSmall: 'Too small for a name',
       empty: 'Nothing to show yet',
@@ -3160,6 +3353,10 @@ export const language = createLanguage({
         return `down ${change}`
       },
       unchanged: 'unchanged',
+    },
+    turningMedal: {
+      // Only heard, with a screen reader.
+      turn: 'Turn the medal over',
     },
     twoFactorScreen: {
       title: 'Add a second step',
@@ -3330,6 +3527,26 @@ export const language = createLanguage({
       trimStart: 'Start of the note',
       trimEnd: 'End of the note',
     },
+    waitingShutter: {
+      question(name: string) {
+        return `Do you still want ${name}?`
+      },
+      opensIn(seconds: number) {
+        return `Opens in ${seconds} s`
+      },
+      notNow: 'Not now',
+      pullHint: 'Or pull the shutter down',
+      pushHint: 'Or push the shutter up',
+      staysClosed(name: string) {
+        return `${name} stays closed`
+      },
+      closedNote: 'Take your time',
+      waitAgain: 'Open after a wait',
+      // Only heard, with a screen reader.
+      openNews(name: string) {
+        return `${name} is open`
+      },
+    },
     waterfallChart: {
       end: 'End',
       change: 'Change',
@@ -3394,6 +3611,17 @@ export const language = createLanguage({
       },
       removeHours(day: string, hours: string) {
         return `Remove ${hours} from ${day}`
+      },
+    },
+    weighingScale: {
+      empty: 'Nothing on the scale',
+      level: 'Both sides weigh the same',
+      heavier: function writeHeavier(sideName, amount) {
+        return `${sideName} weighs ${amount} more`
+      },
+      scale: 'Scale',
+      block: function writeBlock({ label, amount, sideName, otherSideName }) {
+        return `${label}, weighs ${amount}, on ${sideName}. Move to ${otherSideName}`
       },
     },
     welcomeScreen: {

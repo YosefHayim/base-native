@@ -25,6 +25,7 @@ import {
   type PermissionPreviewWords,
 } from './permission-preview-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { LocationPrecision, PreviewContact, PreviewMessage }
@@ -67,21 +68,24 @@ export function PermissionPreview({
   messages = [],
   onContinue,
   onDecline,
-  words: ownWords,
+  words: passedWords,
   style,
 }: PermissionPreviewProps) {
   const words = useWords(
     'permissionPreview',
     englishPermissionPreviewWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
-  const [ownPrecision, setOwnPrecision] = useState(defaultPrecision)
+  const [shownPrecision, changePrecision] = useOwnValue(
+    precision,
+    defaultPrecision,
+    onPrecisionChange,
+  )
   const [given, setGiven] = useState<GivenAnswer>()
   const approximateChoice = useRef<ComponentRef<typeof View>>(null)
   const exactChoice = useRef<ComponentRef<typeof View>>(null)
 
-  const shownPrecision = precision ?? ownPrecision
   const isAnswered = given?.kind == kind
 
   let caption = words.approximateCaption
@@ -124,8 +128,7 @@ export function PermissionPreview({
       return
     }
 
-    setOwnPrecision(chosenPrecision)
-    onPrecisionChange?.(chosenPrecision)
+    changePrecision(chosenPrecision)
   }
 
   // With two choices, every arrow key means the other one.

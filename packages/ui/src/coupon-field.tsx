@@ -25,6 +25,7 @@ import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { ScreenField } from './screen-field'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { Coupon, CouponAnswer } from './coupon-field-rules'
@@ -87,16 +88,16 @@ export function CouponField({
   defaultOpen = false,
   error,
   label,
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
-  const words = useWords('couponField', englishWords, ownWords)
+  const locale = useLocale(passedLocale)
+  const words = useWords('couponField', englishWords, passedWords)
 
-  const [storedCoupon, setStoredCoupon] = useState(defaultValue)
+  const [coupon, changeCoupon] = useOwnValue(value, defaultValue, onValueChange)
   const [isOpen, setIsOpen] = useState(defaultOpen)
   // Only for somebody who asked for the field, not for one that is just there.
   const [wantsKeyboard, setWantsKeyboard] = useState(false)
@@ -105,7 +106,6 @@ export function CouponField({
   const [isChecking, setIsChecking] = useState(false)
   const [spokenWords, setSpokenWords] = useState('')
 
-  const coupon = pickCoupon(value, storedCoupon)
   const view = pickView(coupon, isOpen)
   let ticketProblem = ''
 
@@ -115,11 +115,6 @@ export function CouponField({
 
   function writeSavings(cents: number) {
     return words.savings(writeMoney({ cents, currency, locale }))
-  }
-
-  function changeCoupon(nextCoupon: Coupon | null) {
-    setStoredCoupon(nextCoupon)
-    onValueChange?.(nextCoupon)
   }
 
   function openField() {
@@ -277,17 +272,6 @@ const englishWords = {
   codeRemoved(code: string) {
     return `${code} removed`
   },
-}
-
-function pickCoupon(
-  value: Coupon | null | undefined,
-  storedCoupon: Coupon | null,
-): Coupon | null {
-  if (value === undefined) {
-    return storedCoupon
-  }
-
-  return value
 }
 
 function pickView(coupon: Coupon | null, isOpen: boolean): CouponView {

@@ -25,6 +25,7 @@ import {
   type UnreadCountWords,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
@@ -87,37 +88,25 @@ interface IndicatorShift {
 
 export function TabBar({
   tabs,
-  value: passedName,
+  value,
   defaultValue,
   onValueChange,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('unreadCount', englishUnreadCountWords, ownWords)
+  const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   const startingName = readStartingName(defaultValue)
-  const [keptName, setKeptName] = useState(startingName)
+  const [requestedName, chooseTab] = useOwnValue(
+    value,
+    startingName,
+    onValueChange,
+  )
   const [frames, setFrames] = useState<readonly TabBarFrame[]>([])
-
-  function chooseTab(nextName: string) {
-    const isKeptHere = passedName == null
-
-    if (isKeptHere) {
-      setKeptName(nextName)
-    }
-
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(nextName)
-  }
 
   function rememberTabFrame(nextFrame: TabBarFrame) {
     function keepFrames(currentFrames: readonly TabBarFrame[]) {
@@ -127,7 +116,6 @@ export function TabBar({
     setFrames(keepFrames)
   }
 
-  const requestedName = readRequestedName(passedName, keptName)
   const activeName = readActiveTabName(tabs, requestedName)
   const activeFrame = findTabBarFrame(frames, activeName)
   const isLiquid = selectionMotion == 'liquid'
@@ -216,9 +204,7 @@ function TabBarTabButton({
   const markerEvents = marker?.readChoiceEvents(tab.name)
 
   function handlePress() {
-    const isAlreadyActive = isActive
-
-    if (isAlreadyActive) {
+    if (isActive) {
       return
     }
 
@@ -243,9 +229,7 @@ function TabBarTabButton({
   }
 
   function pickTabLook({ pressed }: TabBarPress) {
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.tab, looks.tabPressed]
     }
 
@@ -295,9 +279,7 @@ function TabBarTabButton({
 }
 
 function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
-  const isMissingFrame = frame == null
-
-  if (isMissingFrame) {
+  if (frame == null) {
     return null
   }
 
@@ -313,9 +295,8 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   useEffect(
     function slideToActiveTab() {
       const nextShift = readIndicatorShift(frame)
-      const isFirstPlace = hasPlaced.current == false
 
-      if (isFirstPlace) {
+      if (hasPlaced.current == false) {
         hasPlaced.current = true
         return
       }
@@ -335,35 +316,18 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
 function readStartingName(
   defaultActiveName: string | undefined,
 ): string | null {
-  const isMissingStart = defaultActiveName == null
-
-  if (isMissingStart) {
+  if (defaultActiveName == null) {
     return null
   }
 
   return defaultActiveName
 }
 
-function readRequestedName(
-  passedName: string | undefined,
-  keptName: string | null,
-): string | null {
-  const isUncontrolled = passedName == null
-
-  if (isUncontrolled) {
-    return keptName
-  }
-
-  return passedName
-}
-
 function readActiveTabName(
   tabs: readonly TabBarTab[],
   requestedName: string | null,
 ): string | null {
-  const hasRequested = hasTabName(tabs, requestedName)
-
-  if (hasRequested) {
+  if (hasTabName(tabs, requestedName)) {
     return requestedName
   }
 
@@ -371,16 +335,12 @@ function readActiveTabName(
 }
 
 function hasTabName(tabs: readonly TabBarTab[], name: string | null): boolean {
-  const isMissingName = name == null
-
-  if (isMissingName) {
+  if (name == null) {
     return false
   }
 
   const found = tabs.some(function hasSameName(tab) {
-    const isSameName = tab.name == name
-
-    return isSameName
+    return tab.name == name
   })
 
   return found
@@ -388,9 +348,8 @@ function hasTabName(tabs: readonly TabBarTab[], name: string | null): boolean {
 
 function readFirstTabName(tabs: readonly TabBarTab[]): string | null {
   const firstTab = tabs[0]
-  const isMissingFirst = firstTab == null
 
-  if (isMissingFirst) {
+  if (firstTab == null) {
     return null
   }
 
@@ -401,20 +360,15 @@ function findTabBarFrame(
   frames: readonly TabBarFrame[],
   name: string | null,
 ): TabBarFrame | null {
-  const isMissingName = name == null
-
-  if (isMissingName) {
+  if (name == null) {
     return null
   }
 
   const found = frames.find(function hasSameName(frame) {
-    const isSameName = frame.name == name
-
-    return isSameName
+    return frame.name == name
   })
-  const isMissingFrame = found == null
 
-  if (isMissingFrame) {
+  if (found == null) {
     return null
   }
 
@@ -436,9 +390,7 @@ function keepTabBarFrame(
   }
 
   const keepingOtherFrames = frames.filter(function hasDifferentName(frame) {
-    const isDifferentName = frame.name != nextFrame.name
-
-    return isDifferentName
+    return frame.name != nextFrame.name
   })
 
   return keepingOtherFrames.concat([nextFrame])

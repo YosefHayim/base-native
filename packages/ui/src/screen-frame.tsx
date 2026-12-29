@@ -60,7 +60,7 @@ export function ScreenFrame({
   picture,
   children,
   footer,
-  words: ownWords,
+  words: passedWords,
   backSign = 'back',
   onBack,
   action,
@@ -71,7 +71,7 @@ export function ScreenFrame({
   style,
 }: ScreenFrameProps) {
   const looks = useLooks(describeLooks)
-  const words = useSharedWords(ownWords)
+  const words = useSharedWords(passedWords)
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)

@@ -84,7 +84,7 @@ interface SliderSession {
   disabled: boolean
   isControlled: boolean
   onValueChange: ((nextThumbs: readonly number[]) => void) | null
-  writeHeldThumbs: (nextThumbs: readonly number[]) => void
+  keepOwnThumbs: (nextThumbs: readonly number[]) => void
 }
 
 interface SliderPointer {
@@ -183,7 +183,7 @@ export function Slider({
   const draggedThumbIndex = useRef<number | null>(null)
   const session = useRef<SliderSession | null>(null)
 
-  function createHeldThumbs(): readonly number[] {
+  function createOwnThumbs(): readonly number[] {
     const passedDefault = defaultValue ?? null
     const startingThumbs = readSliderThumbs(null, passedDefault, min, max)
 
@@ -195,7 +195,7 @@ export function Slider({
   // Stays unknown for the classic slider, whose thumb jumps under the finger.
   const [trackLength, setTrackLength] = useState<number | null>(null)
   const [heldThumbIndex, setHeldThumbIndex] = useState<number | null>(null)
-  const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
+  const [ownThumbs, setOwnThumbs] = useState(createOwnThumbs)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
@@ -204,15 +204,11 @@ export function Slider({
     function claimDrag() {
       const sliderSession = session.current
 
-      const isMissingSession = sliderSession == null
-
-      if (isMissingSession) {
+      if (sliderSession == null) {
         return false
       }
 
-      const isDragBlocked = sliderSession.disabled
-
-      if (isDragBlocked) {
+      if (sliderSession.disabled) {
         return false
       }
 
@@ -222,15 +218,11 @@ export function Slider({
     function applyThumbDrag(trackLayout: TrackLayout, pointer: SliderPointer) {
       const sliderSession = session.current
 
-      const isMissingSession = sliderSession == null
-
-      if (isMissingSession) {
+      if (sliderSession == null) {
         return
       }
 
-      const isDragBlocked = sliderSession.disabled
-
-      if (isDragBlocked) {
+      if (sliderSession.disabled) {
         return
       }
 
@@ -248,9 +240,7 @@ export function Slider({
 
       const dragged = readThumbDrag(drag)
 
-      const isThereNoDrag = dragged == null
-
-      if (isThereNoDrag) {
+      if (dragged == null) {
         return
       }
 
@@ -262,9 +252,7 @@ export function Slider({
     function placeThumb(pointer: SliderPointer) {
       const trackLayout = layoutRef.current
 
-      const isMissingLayout = trackLayout == null
-
-      if (isMissingLayout) {
+      if (trackLayout == null) {
         return
       }
 
@@ -310,7 +298,7 @@ export function Slider({
   }, [])
 
   const passedThumbs = value ?? null
-  const shownThumbs = readShownThumbs(passedThumbs, heldThumbs)
+  const shownThumbs = readShownThumbs(passedThumbs, ownThumbs)
   const changeThumbs = onValueChange ?? null
   const isControlled = passedThumbs != null
 
@@ -326,7 +314,7 @@ export function Slider({
         disabled,
         isControlled,
         onValueChange: changeThumbs,
-        writeHeldThumbs: setHeldThumbs,
+        keepOwnThumbs: setOwnThumbs,
       }
     },
     [
@@ -548,11 +536,8 @@ const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const TRACK_THICKNESS = 6
 const VERTICAL_TRACK_MIN_HEIGHT = 176
 const FULL_STRETCH = '100%' as const
-const CROSS_START = 0
 
-const thumbBorderWidth = 1
 const trackCornerRadius = TRACK_THICKNESS / 2
-const trackGrow = 1
 
 function describeLooks(design: Design) {
   const thumbHalf = design.switchThumb / 2
@@ -584,18 +569,18 @@ function describeLooks(design: Design) {
     trackVertical: {
       width: TRACK_THICKNESS,
       minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-      flexGrow: trackGrow,
+      flexGrow: 1,
     },
     range: {
       position: 'absolute',
       backgroundColor: design.primary,
     },
     rangeHorizontal: {
-      top: CROSS_START,
+      top: 0,
       height: TRACK_THICKNESS,
     },
     rangeVertical: {
-      left: CROSS_START,
+      left: 0,
       width: TRACK_THICKNESS,
     },
     thumb: {
@@ -605,14 +590,14 @@ function describeLooks(design: Design) {
       borderRadius: thumbHalf,
       backgroundColor: design.background,
       borderColor: design.chosenControl,
-      borderWidth: thumbBorderWidth,
+      borderWidth: 1,
     },
     thumbHorizontal: {
-      top: CROSS_START,
+      top: 0,
       marginStart: -thumbHalf,
     },
     thumbVertical: {
-      left: CROSS_START,
+      left: 0,
       marginBottom: -thumbHalf,
     },
     disabled: {
@@ -631,15 +616,11 @@ export function readSliderThumbs(
   min: number,
   max: number,
 ): readonly number[] {
-  const isValuePassed = value != null
-
-  if (isValuePassed) {
+  if (value != null) {
     return value
   }
 
-  const isDefaultPassed = defaultValue != null
-
-  if (isDefaultPassed) {
+  if (defaultValue != null) {
     return defaultValue
   }
 
@@ -652,31 +633,23 @@ export function clampThumb(
   max: number,
   step: number,
 ): number {
-  const isBelowMin = candidate < min
-
-  if (isBelowMin) {
+  if (candidate < min) {
     return min
   }
 
   // The maximum need not be on a step, so it never snaps away from itself.
-  const isAtOrAboveMax = candidate >= max
-
-  if (isAtOrAboveMax) {
+  if (candidate >= max) {
     return max
   }
 
-  const isStepFlat = step == 0
-
-  if (isStepFlat) {
+  if (step == 0) {
     return candidate
   }
 
   const stepsFromMin = Math.round((candidate - min) / step)
   const snapped = min + stepsFromMin * step
 
-  const isSnappedAboveMax = snapped > max
-
-  if (isSnappedAboveMax) {
+  if (snapped > max) {
     return max
   }
 
@@ -786,9 +759,7 @@ function describeThumb({
     return { text }
   }
 
-  const isWhole = [thumb, min, max].every(Number.isInteger)
-
-  if (isWhole) {
+  if ([thumb, min, max].every(Number.isInteger)) {
     return { min, max, now: thumb }
   }
 
@@ -878,23 +849,17 @@ function readPercentLabel(percent: number): `${number}%` {
 function readThumbPercent(thumb: number, min: number, max: number): number {
   const span = max - min
 
-  const isSpanEmpty = span == 0
-
-  if (isSpanEmpty) {
+  if (span == 0) {
     return RANGE_START_PERCENT
   }
 
   const unclampedPercent = ((thumb - min) / span) * RANGE_END_PERCENT
 
-  const isBelowStart = unclampedPercent < RANGE_START_PERCENT
-
-  if (isBelowStart) {
+  if (unclampedPercent < RANGE_START_PERCENT) {
     return RANGE_START_PERCENT
   }
 
-  const isAboveEnd = unclampedPercent > RANGE_END_PERCENT
-
-  if (isAboveEnd) {
+  if (unclampedPercent > RANGE_END_PERCENT) {
     return RANGE_END_PERCENT
   }
 
@@ -906,9 +871,7 @@ function readRangeStartPercent(
   min: number,
   max: number,
 ): number {
-  const hasFewerThanTwo = thumbs.length < 2
-
-  if (hasFewerThanTwo) {
+  if (thumbs.length < 2) {
     return RANGE_START_PERCENT
   }
 
@@ -922,9 +885,7 @@ function readRangeEndPercent(
   min: number,
   max: number,
 ): number {
-  const isThereNoThumb = thumbs.length == 0
-
-  if (isThereNoThumb) {
+  if (thumbs.length == 0) {
     return RANGE_START_PERCENT
   }
 
@@ -963,9 +924,7 @@ function readCandidate(pointer: ThumbPointer): number {
   const ratio = pointer.along / pointer.length
   const span = pointer.max - pointer.min
 
-  const isFromEnd = pointer.fromEnd
-
-  if (isFromEnd) {
+  if (pointer.fromEnd) {
     const fullRatio = 1
     const ratioFromEnd = fullRatio - ratio
 
@@ -1014,9 +973,7 @@ function findNearestThumbIndex(
 ): number {
   const firstThumb = thumbs[0]
 
-  const isThereNoThumb = firstThumb == null
-
-  if (isThereNoThumb) {
+  if (firstThumb == null) {
     return 0
   }
 
@@ -1027,9 +984,7 @@ function findNearestThumbIndex(
   ): NearestThumb {
     const distance = Math.abs(thumb - nextThumb)
 
-    const isCloser = distance < nearest.distance
-
-    if (isCloser) {
+    if (distance < nearest.distance) {
       return { index: thumbPlace, distance }
     }
 
@@ -1070,30 +1025,25 @@ export function replaceThumb(
 }
 
 export function readThumbDrag(drag: ThumbDrag): DraggedThumb | null {
-  const isThereNoThumb = drag.thumbs.length == 0
-
-  if (isThereNoThumb) {
+  if (drag.thumbs.length == 0) {
     return null
   }
 
   const length = readTrackLength(drag.trackLayout, drag.orientation)
 
-  const isLengthEmpty = length == 0
-
-  if (isLengthEmpty) {
+  if (length == 0) {
     return null
   }
 
   const along = readPointerAlong(drag.pointer, drag.orientation)
 
-  const isFromEnd = isCountedFromEnd(drag.orientation, drag.isRightToLeft)
   const nextThumb = readThumbFromPointer({
     along,
     length,
     min: drag.min,
     max: drag.max,
     step: drag.step,
-    fromEnd: isFromEnd,
+    fromEnd: isCountedFromEnd(drag.orientation, drag.isRightToLeft),
   })
 
   const thumbIndex = readDraggedIndex(drag.thumbs, drag.thumbIndex, nextThumb)
@@ -1134,7 +1084,7 @@ function readPointer(event: GestureResponderEvent): SliderPointer {
 
 function readShownThumbs(
   passedThumbs: readonly number[] | null,
-  heldThumbs: readonly number[],
+  ownThumbs: readonly number[],
 ): readonly number[] {
   const isControlled = passedThumbs != null
 
@@ -1142,7 +1092,7 @@ function readShownThumbs(
     return passedThumbs
   }
 
-  return heldThumbs
+  return ownThumbs
 }
 
 function emitThumbs(
@@ -1150,9 +1100,8 @@ function emitThumbs(
   nextThumbs: readonly number[],
 ) {
   const changeThumbs = sliderSession.onValueChange
-  const isMissingChange = changeThumbs == null
 
-  if (isMissingChange) {
+  if (changeThumbs == null) {
     return
   }
 
@@ -1160,9 +1109,7 @@ function emitThumbs(
 }
 
 function readPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 
@@ -1173,14 +1120,12 @@ function publishThumbs(
   sliderSession: SliderSession,
   nextThumbs: readonly number[],
 ) {
-  const isControlled = sliderSession.isControlled
-
-  if (isControlled) {
+  if (sliderSession.isControlled) {
     emitThumbs(sliderSession, nextThumbs)
     return
   }
 
-  sliderSession.writeHeldThumbs(nextThumbs)
+  sliderSession.keepOwnThumbs(nextThumbs)
   emitThumbs(sliderSession, nextThumbs)
 }
 
@@ -1204,9 +1149,7 @@ function pickRootLook(
 ) {
   const orientationLook = pickOrientationRoot(orientation, looks)
 
-  const isDragBlocked = isDisabled
-
-  if (isDragBlocked) {
+  if (isDisabled) {
     return [looks.root, orientationLook, looks.disabled]
   }
 

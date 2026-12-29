@@ -190,9 +190,7 @@ export function stepPicturePlace(
   pictureCount: number,
   step: PictureStep,
 ): number {
-  const hasNoPictures = pictureCount <= 0
-
-  if (hasNoPictures) {
+  if (pictureCount <= 0) {
     return 0
   }
 
@@ -379,7 +377,7 @@ function PictureShell({
 
 export function ImageViewer({
   pictures,
-  words: ownWords,
+  words: passedWords,
   open: isOpen,
   defaultOpen = false,
   onOpenChange,
@@ -391,7 +389,7 @@ export function ImageViewer({
   entrance,
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('imageViewer', englishWords, ownWords)
+  const words = useWords('imageViewer', englishWords, passedWords)
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
@@ -411,9 +409,8 @@ export function ImageViewer({
   const [isMounted, setIsMounted] = useState(function createMounted() {
     return shownOpen
   })
-  const isReadyToMount = shouldMountPicture(shownOpen, isMounted)
 
-  if (isReadyToMount) {
+  if (shouldMountPicture(shownOpen, isMounted)) {
     setIsMounted(true)
   }
 
@@ -518,9 +515,7 @@ export function ImageViewer({
       changePlaceRef.current = changePlace
       applyZoomRef.current = applyZoom
 
-      const isDragging = isDraggingRef.current
-
-      if (isDragging == false) {
+      if (isDraggingRef.current == false) {
         zoomRef.current = zoom
         shiftRef.current = shift
       }
@@ -586,9 +581,7 @@ export function ImageViewer({
           return
         }
 
-        const isStillOpen = isOpenRef.current
-
-        if (isStillOpen) {
+        if (isOpenRef.current) {
           return
         }
 
@@ -676,11 +669,8 @@ export function ImageViewer({
   )
   const zoomCaption = readZoomCaption(zoom, words.zoomMark)
   const wellLabel = readWellLabel(picture, placeCaption)
-  const isEarlierQuiet = shownPlace <= 0
   const lastPlace = pictureCount - 1
   const isLaterQuiet = pictureCount == 0 || shownPlace >= lastPlace
-  const isZoomOutQuiet = zoom <= MIN_ZOOM
-  const isZoomInQuiet = zoom >= MAX_ZOOM
 
   if (isMounted == false) {
     return null
@@ -730,20 +720,20 @@ export function ImageViewer({
 
           <View style={looks.bottomBar}>
             <ViewerControl
-              isQuiet={isEarlierQuiet}
+              isQuiet={shownPlace <= 0}
               label={words.earlier}
               mark="chevron-left"
               onPress={handleEarlierPress}
             />
             <ViewerControl
-              isQuiet={isZoomOutQuiet}
+              isQuiet={zoom <= MIN_ZOOM}
               label={words.zoomOut}
               mark="minus"
               onPress={handleZoomOutPress}
             />
             <Text style={looks.zoomCaption}>{zoomCaption}</Text>
             <ViewerControl
-              isQuiet={isZoomInQuiet}
+              isQuiet={zoom >= MAX_ZOOM}
               label={words.zoomIn}
               mark="plus"
               onPress={handleZoomInPress}
@@ -877,15 +867,11 @@ function ignoreZoom() {
 }
 
 function clampPicturePlace(place: number, pictureCount: number): number {
-  const hasNoPictures = pictureCount <= 0
-
-  if (hasNoPictures) {
+  if (pictureCount <= 0) {
     return 0
   }
 
-  const isFinitePlace = Number.isFinite(place)
-
-  if (isFinitePlace == false) {
+  if (Number.isFinite(place) == false) {
     return 0
   }
 
@@ -926,9 +912,7 @@ function readPlaceCaption(
   pictureCount: number,
   joinWord: string,
 ): string {
-  const hasNoPictures = pictureCount <= 0
-
-  if (hasNoPictures) {
+  if (pictureCount <= 0) {
     return `0 ${joinWord} 0`
   }
 
@@ -955,9 +939,7 @@ function readWellLabel(
 }
 
 function clampPictureZoom(zoom: number): number {
-  const isFiniteZoom = Number.isFinite(zoom)
-
-  if (isFiniteZoom == false) {
+  if (Number.isFinite(zoom) == false) {
     return MIN_ZOOM
   }
 
@@ -972,9 +954,8 @@ function clampPictureShift(
   wellHeight: number,
 ): PictureShift {
   const extra = zoom - MIN_ZOOM
-  const isResting = extra <= 0
 
-  if (isResting) {
+  if (extra <= 0) {
     return REST_SHIFT
   }
 
@@ -988,9 +969,7 @@ function clampPictureShift(
 }
 
 function readDoubleTapZoom(zoom: number): number {
-  const isResting = zoom <= MIN_ZOOM
-
-  if (isResting) {
+  if (zoom <= MIN_ZOOM) {
     return 2
   }
 
@@ -1000,15 +979,11 @@ function readDoubleTapZoom(zoom: number): number {
 // A left drag moves to the later picture.
 // A right drag moves to the earlier one.
 function readSwipeStep(across: number): PictureStep | null {
-  const isLater = across <= -SWIPE_THRESHOLD
-
-  if (isLater) {
+  if (across <= -SWIPE_THRESHOLD) {
     return 'later'
   }
 
-  const isEarlier = across >= SWIPE_THRESHOLD
-
-  if (isEarlier) {
+  if (across >= SWIPE_THRESHOLD) {
     return 'earlier'
   }
 
@@ -1086,9 +1061,7 @@ function readPinchZoom(
   startSpan: number,
   nextSpan: number,
 ): number {
-  const isSpanMissing = startSpan == 0
-
-  if (isSpanMissing) {
+  if (startSpan == 0) {
     return startZoom
   }
 
@@ -1138,9 +1111,7 @@ function readStageFade(fade: Animated.Value) {
 }
 
 function shouldMountPicture(isOpen: boolean, isMounted: boolean): boolean {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
+  if (isOpen == false) {
     return false
   }
 
@@ -1197,7 +1168,6 @@ function beginPictureDrag(kit: PictureDragKit, event: GestureResponderEvent) {
 
   const second = readSecondTouch(event)
   const span = readStartSpan(first, second)
-  const hasSecond = second != null
 
   kit.isDraggingRef.current = true
   kit.dragStartRef.current = {
@@ -1207,7 +1177,7 @@ function beginPictureDrag(kit: PictureDragKit, event: GestureResponderEvent) {
     shiftAcross: kit.shiftRef.current.across,
     shiftDown: kit.shiftRef.current.down,
     span,
-    hadPinch: hasSecond,
+    hadPinch: second != null,
   }
 }
 
@@ -1243,9 +1213,8 @@ function movePictureDrag(kit: PictureDragKit, event: GestureResponderEvent) {
 
   const across = first.across - start.across
   const down = first.down - start.down
-  const isResting = kit.zoomRef.current <= MIN_ZOOM
 
-  if (isResting) {
+  if (kit.zoomRef.current <= MIN_ZOOM) {
     kit.motion.across.setValue(across)
     kit.motion.down.setValue(0)
     return
@@ -1291,9 +1260,7 @@ function endPictureDrag(
     return
   }
 
-  const isResting = kit.zoomRef.current <= MIN_ZOOM
-
-  if (isResting == false) {
+  if (kit.zoomRef.current > MIN_ZOOM) {
     kit.applyZoomRef.current(kit.zoomRef.current, kit.shiftRef.current, false)
     return
   }
@@ -1332,9 +1299,8 @@ function endPictureDrag(
     kit.countRef.current,
     step,
   )
-  const isSamePlace = nextPlace == kit.placeRef.current
 
-  if (isSamePlace) {
+  if (nextPlace == kit.placeRef.current) {
     snapShift(kit, true)
     return
   }
@@ -1381,9 +1347,7 @@ function createPicturePan(kit: PictureDragKit) {
 function readPictureHandlers(
   pan: ReturnType<typeof PanResponder.create> | null,
 ): GestureResponderHandlers {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 

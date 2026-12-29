@@ -34,9 +34,8 @@ interface BadgeProps {
 
 function BadgeChild({ children, labelLook }: BadgeChildProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return (
       <Text numberOfLines={1} style={[looks.label, labelLook]}>
         {children}

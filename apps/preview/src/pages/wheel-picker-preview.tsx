@@ -31,9 +31,7 @@ function createLabeledChoices(
 }
 
 function pickKnownLabel(labels: readonly string[], label: string): string {
-  const isKnown = labels.includes(label)
-
-  if (isKnown == false) {
+  if (labels.includes(label) == false) {
     throw new Error('Wheel preview is missing a choice label.')
   }
 

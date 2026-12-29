@@ -1,0 +1,77 @@
+{
+  "title": "Ripple code",
+  "description": "A QR code that ripples like water where you touch it, then lies still so a camera can read it.",
+  "showcase": {
+    "heading": "Harbour sauna",
+    "place": "Pier 4",
+    "guest": "Ines Okafor",
+    "visit": "Sat 6 March 2027",
+    "time": "18:30",
+    "pass": "https://harbour-sauna.example/pass/7Q2K",
+    "label": "Entry code for Ines Okafor",
+    "hint": "Hold the code to the reader at the door"
+  },
+  "sample": "https://touchmade.dev",
+  "sizeTitle": "Sizes",
+  "sizeNote": "size is sm, md, lg or xl, the same four as the QR code.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "extraName": "Extra large",
+  "extraApi": "size=\"xl\"",
+  "useTitle": "Use",
+  "useNote": "A press ripples and calls onPress. A finger that moves pulls ripples behind it.",
+  "pressName": "Opens something",
+  "pressApi": "onPress={openTicket}",
+  "pressLabel": "Boarding code, opens the ticket",
+  "pressText": "BOARD-GVA-LIS-14C",
+  "pressClosed": "Seat 14C",
+  "pressOpen": "Geneva to Lisbon, seat 14C",
+  "longName": "Much to say",
+  "longApi": "text={contactCard}",
+  "longLabel": "Contact card of Tomasz Lindqvist",
+  "longText": "BEGIN:VCARD\nVERSION:3.0\nFN:Tomasz Lindqvist\nORG:Lindqvist Boat Repair\nTEL:+46 8 555 010 27\nEMAIL:tomasz@boat-repair.example\nURL:https://boat-repair.example\nEND:VCARD",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlLabel": "קוד כניסה",
+  "rtlText": "https://touchmade.dev/he",
+  "rtlLine": "להציג בכניסה",
+  "installCommand": "npx touchmade add ripple-code",
+  "manualImport": "import { RippleCode } from 'touchmade/ripple-code'",
+  "codeSample": "import { RippleCode } from 'touchmade/ripple-code'\n\nexport function EntryPass() {\n  return (\n    <RippleCode\n      label=\"Entry code for Ines Okafor\"\n      size=\"xl\"\n      text=\"https://harbour-sauna.example/pass/7Q2K\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "Text or web address the code holds. Required."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md. A code with much text is easier to read in xl."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the code, such as what it is for. Default QR code."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Runs when somebody presses the code, also with Enter, the space bar or a screen reader. A finger that moves only ripples."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the code."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

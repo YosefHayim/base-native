@@ -20,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import {
   readThrownSide,
   type SortDeckSide,
@@ -27,6 +28,7 @@ import {
 } from './sort-deck-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useSidewaysDrag } from './use-sideways-drag'
 
 interface SortDeckCardProps {
   content: ReactNode
@@ -186,14 +188,15 @@ export function SortDeckCard({
     return isTop && disabled == false
   }
 
-  // Without an up side, a finger moving up or down is scrolling the page.
-  function mayScrollInstead() {
-    const { start, latest } = finger.current
-    const movedDown = Math.abs(latest.pageY - start.pageY)
-    const movedSideways = Math.abs(latest.pageX - start.pageX)
-
-    return sides.up == null && movedDown > movedSideways
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // Without an up side, a finger moving up or down is scrolling the page.
+    alsoGoesUpOrDown: sides.up != null,
+    canStart: canTake,
+    onStart: takeHold,
+    onMove: follow,
+    onEnd: letGo,
+    onLose: giveBack,
+  })
 
   let turnDirection = 1
 
@@ -299,9 +302,10 @@ export function SortDeckCard({
   return (
     <Animated.View
       aria-hidden={isTop == false}
-      importantForAccessibility={pickImportance(isTop)}
+      importantForAccessibility={pickImportance(isTop == false)}
       pointerEvents={pickPointerEvents(isTop)}
       style={[looks.slot, layerStyle, depthStyle]}
+      {...frameTouches}
     >
       <Animated.View
         style={[
@@ -310,12 +314,7 @@ export function SortDeckCard({
           isTop && sides.up == null && SCROLL_LOOK,
           flightStyle,
         ]}
-        onResponderGrant={takeHold}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onResponderTerminate={giveBack}
-        onResponderTerminationRequest={mayScrollInstead}
-        onStartShouldSetResponder={canTake}
+        {...pictureTouches}
       >
         <View
           pointerEvents="none"
@@ -416,14 +415,6 @@ function showWholly(clearness: Animated.AnimatedInterpolation<number>) {
     outputRange: [0, 1],
     extrapolate: 'clamp',
   })
-}
-
-function pickImportance(isTop: boolean) {
-  if (isTop) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 function pickPointerEvents(isTop: boolean) {

@@ -13,7 +13,6 @@ interface StepperSample {
   isDisabled: boolean
 }
 
-const SAMPLE_LEAST_AMOUNT = 0
 const SAMPLE_MOST_AMOUNT = 10
 
 const STEPPER_SAMPLES: readonly StepperSample[] = [
@@ -55,7 +54,7 @@ function showStepperSample(sample: StepperSample) {
         defaultValue={sample.defaultAmount}
         entrance="none"
         disabled={sample.isDisabled}
-        min={SAMPLE_LEAST_AMOUNT}
+        min={0}
         max={SAMPLE_MOST_AMOUNT}
       />
     </SampleCase>

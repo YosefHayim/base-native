@@ -81,9 +81,7 @@ interface MessageReactionProps {
 }
 
 function StringChild({ children, look }: StringChildProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={look}>{children}</Text>
   }
 
@@ -197,7 +195,6 @@ export function MessageReaction({ label, count, style }: MessageReactionProps) {
 }
 
 const circleDivisor = 2
-const lineWidth = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -271,7 +268,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
       paddingHorizontal: design.buttonPaddingSmall,
       paddingVertical: design.captionGap,
-      borderWidth: lineWidth,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusLarge,
       backgroundColor: design.secondary,

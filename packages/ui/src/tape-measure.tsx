@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -33,8 +33,10 @@ import {
 } from './tape-measure-drawing'
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -107,15 +109,15 @@ export function TapeMeasure({
   numberEffect,
   layout = 'horizontal',
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
 }: TapeMeasureProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const words = useWords('tapeMeasure', englishWords, {
-    ...ownWords,
-    length: label ?? ownWords?.length,
+    ...passedWords,
+    length: label ?? passedWords?.length,
   })
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -123,26 +125,31 @@ export function TapeMeasure({
   const scale = { min, max, step }
   const isVertical = layout == 'vertical'
 
-  const [storedValue, setStoredValue] = useState(defaultValue ?? min)
-  const held = settleOnStep(value ?? storedValue, scale)
-  const [position, setPosition] = useState(held)
+  const [asked, changeLength] = useOwnValue(
+    value,
+    defaultValue ?? min,
+    onValueChange,
+  )
+  const changeLengthInEffect = useEffectEvent(changeLength)
+  const settledValue = settleOnStep(asked, scale)
+  const [position, setPosition] = useState(settledValue)
   const [motion, setMotion] = useState<TapeMotion>('still')
   const [width, setWidth] = useState(320)
 
-  const tape = useAnimatedValue(held)
+  const tape = useAnimatedValue(settledValue)
 
-  const reported = useRef(held)
+  const reported = useRef(settledValue)
   const shownStep = useRef(step)
   const drag = useRef({
     step,
-    startPosition: held,
+    startPosition: settledValue,
     startPixel: 0,
     lastPixel: 0,
     lastTime: 0,
     speed: 0,
   })
 
-  let shownValue = held
+  let shownValue = settledValue
 
   if (motion != 'still') {
     shownValue = settleOnStep(position, scale)
@@ -171,10 +178,9 @@ export function TapeMeasure({
 
       reported.current = shownValue
       vibrate('tick')
-      setStoredValue(shownValue)
-      onValueChange?.(shownValue)
+      changeLengthInEffect(shownValue)
     },
-    [motion, shownValue, onValueChange, vibrate],
+    [motion, shownValue, vibrate],
   )
 
   // One frame later, so the app has taken the last step before it is read back.
@@ -201,44 +207,42 @@ export function TapeMeasure({
       // the old one is dropped.
       if (shownStep.current != step) {
         shownStep.current = step
-        reported.current = held
+        reported.current = settledValue
         tape.stopAnimation()
-        tape.setValue(held)
+        tape.setValue(settledValue)
         setMotion('still')
         return
       }
 
       if (motion == 'still') {
-        reported.current = held
-        glide({ tape, target: held, timeScale })
+        reported.current = settledValue
+        glide({ tape, target: settledValue, timeScale })
       }
     },
-    [held, step, motion, tape, timeScale],
+    [settledValue, step, motion, tape, timeScale],
   )
 
-  const asked = value ?? storedValue
   const toldMove = useRef('')
 
   // New limits or a new step can move the measure. The app has to hear where.
   useEffect(
     function tellMovedValue() {
-      if (asked == held) {
+      if (asked == settledValue) {
         toldMove.current = ''
         return
       }
 
-      const move = `${asked}>${held}`
+      const move = `${asked}>${settledValue}`
 
       if (motion != 'still' || toldMove.current == move) {
         return
       }
 
       toldMove.current = move
-      reported.current = held
-      setStoredValue(held)
-      onValueChange?.(held)
+      reported.current = settledValue
+      changeLengthInEffect(settledValue)
     },
-    [asked, held, motion, onValueChange],
+    [asked, settledValue, motion],
   )
 
   // Pixels counted away from the case, which is the way that pulls the tape out.
@@ -269,7 +273,7 @@ export function TapeMeasure({
 
     drag.current = {
       step,
-      startPosition: held,
+      startPosition: settledValue,
       startPixel: pixel,
       lastPixel: pixel,
       lastTime: event.nativeEvent.timestamp,
@@ -339,6 +343,15 @@ export function TapeMeasure({
     setMotion('settled')
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    alsoGoesUpOrDown: isVertical,
+    canStart: canPull,
+    onStart: grab,
+    onMove: pull,
+    onEnd: release,
+    onLose: takeBack,
+  })
+
   function moveTo(target: number) {
     if (disabled) {
       return
@@ -347,13 +360,12 @@ export function TapeMeasure({
     tape.stopAnimation()
     setMotion('still')
 
-    if (target == held) {
+    if (target == settledValue) {
       return
     }
 
     reported.current = target
-    setStoredValue(target)
-    onValueChange?.(target)
+    changeLength(target)
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -439,36 +451,33 @@ export function TapeMeasure({
         </View>
       </View>
 
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityValue={describeForScreenReader()}
-        accessible={true}
-        aria-disabled={disabled}
-        aria-label={words.length}
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        onResponderGrant={grab}
-        onResponderMove={pull}
-        onResponderRelease={release}
-        onResponderTerminate={takeBack}
-        onResponderTerminationRequest={keepTouch}
-        onStartShouldSetResponder={canPull}
-        role="slider"
-        style={[looks.stage, isVertical && looks.uprightStage]}
-        tabIndex={0}
-      >
-        <View aria-hidden={true} style={looks.drawing}>
-          <TapeDrawing
-            accent={design.primary}
-            formatTick={formatTick}
-            isRightToLeft={isRightToLeft}
-            layout={layout}
-            length={length}
-            majorEvery={majorEvery}
-            position={position}
-            step={step}
-          />
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityValue={describeForScreenReader()}
+          accessible={true}
+          aria-disabled={disabled}
+          aria-label={words.length}
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          role="slider"
+          style={[looks.stage, isVertical && looks.uprightStage]}
+          tabIndex={0}
+        >
+          <View aria-hidden={true} style={looks.drawing}>
+            <TapeDrawing
+              accent={design.primary}
+              formatTick={formatTick}
+              isRightToLeft={isRightToLeft}
+              layout={layout}
+              length={length}
+              majorEvery={majorEvery}
+              position={position}
+              step={step}
+            />
+          </View>
         </View>
       </View>
     </View>
@@ -490,10 +499,6 @@ function glide({ tape, target, timeScale, whenThere }: Glide) {
       whenThere?.()
     }
   })
-}
-
-function keepTouch() {
-  return false
 }
 
 function describeLooks(design: Design) {

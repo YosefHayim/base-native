@@ -68,10 +68,10 @@ export function UnlockScreen({
   onUsePassword,
   onNotMe,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: UnlockScreenProps) {
-  const words = useWords('unlockScreen', englishUnlockScreenWords, ownWords)
+  const words = useWords('unlockScreen', englishUnlockScreenWords, passedWords)
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
 

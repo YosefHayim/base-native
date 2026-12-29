@@ -4,6 +4,7 @@ import { readBrandIconDefinition } from './brand-icon-registry'
 import {
   type MobileAppStore,
   readStoreBrand,
+  readStoreWords,
 } from './mobile-app-store-registry'
 
 function readLogoTitle(store: MobileAppStore): string {
@@ -19,7 +20,22 @@ function wearsTheLogoOfItsOwnStore() {
   expect(readLogoTitle('huawei-appgallery')).toBe('AppGallery')
 }
 
+function saysTheWordsOfAppleAndGoogle() {
+  expect(readStoreWords('apple-app-store')).toEqual({
+    eyebrow: 'Download on the',
+    storeName: 'App Store',
+  })
+  expect(readStoreWords('google-play')).toEqual({
+    eyebrow: 'GET IT ON',
+    storeName: 'Google Play',
+  })
+}
+
 describe('app store logos', function describeAppStoreLogos() {
+  test(
+    'without words of the app it says what Apple and Google write',
+    saysTheWordsOfAppleAndGoogle,
+  )
   test(
     'every button wears the logo of its own store',
     wearsTheLogoOfItsOwnStore,

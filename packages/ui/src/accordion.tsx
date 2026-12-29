@@ -20,6 +20,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -90,12 +91,11 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
   useEffect(
     function turnChevron() {
       const nextTurn = pickChevronTurn(isOpen)
-      const isNativeDriver = canUseNativeDriver()
 
       const spin = Animated.timing(turn, {
         toValue: nextTurn,
         duration: CHEVRON_TURN_MILLISECONDS * timeScale,
-        useNativeDriver: isNativeDriver,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       spin.start()
@@ -124,29 +124,22 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 export function Accordion(accordionProps: AccordionProps) {
   const looks = useLooks(describeLooks)
 
-  function createStoredKeys() {
+  function readStartingKeys() {
     return readInitialOpenKeys(accordionProps)
   }
 
-  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
-  const isAccordionDisabled = accordionProps.disabled == true
-  const isCollapsible = readIsCollapsible(accordionProps)
-  const openKeys = readCurrentOpenKeys(accordionProps, storedKeys)
+  const passedKeys = readPassedOpenKeys(accordionProps)
+  const [openKeys, setOpenKeys] = useOwnValue(passedKeys, readStartingKeys)
 
   function applyOpenKeys(nextOpenKeys: readonly string[]) {
-    const isUncontrolled = accordionProps.value == null
-
-    if (isUncontrolled) {
-      setStoredKeys(nextOpenKeys)
-    }
-
+    setOpenKeys(nextOpenKeys)
     publishOpenKeys(accordionProps, nextOpenKeys)
   }
 
   const accordionOpen: AccordionOpen = {
     applyOpenKeys,
-    isAccordionDisabled,
-    isCollapsible,
+    isAccordionDisabled: accordionProps.disabled == true,
+    isCollapsible: readIsCollapsible(accordionProps),
     openKeys,
     type: accordionProps.type,
   }
@@ -192,9 +185,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
   )
 
   function handleTriggerPress() {
-    const isPressBlocked = isBlocked
-
-    if (isPressBlocked) {
+    if (isBlocked) {
       return
     }
 
@@ -235,9 +226,8 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
 
 function AccordionPanelBody({ children }: AccordionContentProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.panelText}>{children}</Text>
   }
 
@@ -252,28 +242,20 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const fadeScale = useFadeScale()
   const opacity = useAnimatedValue(Number(isOpen))
   const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
-    const isClosed = isOpen == false
-
-    return isClosed
+    return isOpen == false
   })
 
   useEffect(
     function fadePanel() {
-      const isOpening = isOpen
-
-      if (isOpening) {
-        const isNativeDriver = canUseNativeDriver()
-
+      if (isOpen) {
         const opening = Animated.timing(opacity, {
           toValue: 1,
           duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
-          useNativeDriver: isNativeDriver,
+          useNativeDriver: canUseNativeDriver(),
         })
 
         opening.start(function markExpanded(done) {
-          const didFinish = done.finished
-
-          if (didFinish) {
+          if (done.finished) {
             setIsCollapsed(false)
           }
         })
@@ -281,18 +263,14 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
         return
       }
 
-      const isNativeDriver = canUseNativeDriver()
-
       const closing = Animated.timing(opacity, {
         toValue: 0,
         duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
-        useNativeDriver: isNativeDriver,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       closing.start(function hidePanel(done) {
-        const didFinish = done.finished
-
-        if (didFinish) {
+        if (done.finished) {
           setIsCollapsed(true)
         }
       })
@@ -367,9 +345,7 @@ function pickNextSingleOpenKey(
   itemValue: string,
   collapsible: boolean,
 ): readonly string[] {
-  const staysOpen = collapsible == false
-
-  if (staysOpen) {
+  if (collapsible == false) {
     return [itemValue]
   }
 
@@ -400,9 +376,7 @@ function pickNextMultipleOpenKeys(
 }
 
 export function pickChevronTurn(isOpen: boolean): number {
-  const isOpened = isOpen
-
-  if (isOpened) {
+  if (isOpen) {
     return 1
   }
 
@@ -410,9 +384,7 @@ export function pickChevronTurn(isOpen: boolean): number {
 }
 
 function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {
-  const isShown = isOpen
-
-  if (isShown) {
+  if (isOpen) {
     return looks.panel
   }
 
@@ -431,10 +403,8 @@ export function pickNextAccordionValue(
   type: AccordionSelection,
   collapsible: boolean,
 ): readonly string[] {
-  const isMultiple = type == 'multiple'
-
   // Multiple ignores collapsible, so this returns before that flag is read.
-  if (isMultiple) {
+  if (type == 'multiple') {
     return pickNextMultipleOpenKeys(current, itemValue)
   }
 
@@ -444,9 +414,7 @@ export function pickNextAccordionValue(
 function readInitialSingleKeys(
   defaultValue: string | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -456,9 +424,7 @@ function readInitialSingleKeys(
 function readInitialMultipleKeys(
   defaultValue: readonly string[] | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -477,66 +443,24 @@ function readInitialOpenKeys(
   }
 }
 
-function readControlledSingleKeys(
-  selectedKey: string | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selectedKey == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  return [selectedKey]
-}
-
-function readControlledMultipleKeys(
-  selectedKeys: readonly string[] | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selectedKeys == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  return selectedKeys
-}
-
-function pickShownOpenKeys(
-  controlledKeys: readonly string[] | null,
-  storedKeys: readonly string[],
-): readonly string[] {
-  const isUncontrolled = controlledKeys == null
-
-  if (isUncontrolled) {
-    return storedKeys
-  }
-
-  return controlledKeys
-}
-
-function readCurrentOpenKeys(
+function readPassedOpenKeys(
   accordionProps: AccordionProps,
-  storedKeys: readonly string[],
-): readonly string[] {
+): readonly string[] | undefined {
+  if (accordionProps.value == null) {
+    return undefined
+  }
+
   switch (accordionProps.type) {
-    case 'single': {
-      const controlledKeys = readControlledSingleKeys(accordionProps.value)
+    case 'single':
+      return [accordionProps.value]
 
-      return pickShownOpenKeys(controlledKeys, storedKeys)
-    }
-
-    case 'multiple': {
-      const controlledKeys = readControlledMultipleKeys(accordionProps.value)
-
-      return pickShownOpenKeys(controlledKeys, storedKeys)
-    }
+    case 'multiple':
+      return accordionProps.value
   }
 }
 
 function readSingleCollapsible(collapsible: boolean | undefined): boolean {
-  const isMissingCollapsible = collapsible == null
-
-  if (isMissingCollapsible) {
+  if (collapsible == null) {
     return false
   }
 
@@ -564,9 +488,7 @@ function publishSingleKey(
   onValueChange: ((selected: string) => void) | undefined,
   nextOpenKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -579,9 +501,7 @@ function publishMultipleKeys(
   onValueChange: ((selected: string[]) => void) | undefined,
   nextOpenKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -608,9 +528,7 @@ function publishOpenKeys(
 function useAccordionOpen(): AccordionOpen {
   const accordionOpen = useContext(SharedAccordionOpen)
 
-  const isAccordionMissing = accordionOpen == null
-
-  if (isAccordionMissing) {
+  if (accordionOpen == null) {
     throw new Error('Accordion parts need to sit inside Accordion')
   }
 
@@ -620,9 +538,7 @@ function useAccordionOpen(): AccordionOpen {
 function useAccordionSection(): AccordionSection {
   const section = useContext(SharedAccordionSection)
 
-  const isSectionMissing = section == null
-
-  if (isSectionMissing) {
+  if (section == null) {
     throw new Error('Accordion parts need to sit inside AccordionItem')
   }
 
@@ -633,9 +549,7 @@ function isTriggerBlocked(
   isAccordionDisabled: boolean,
   isSectionDisabled: boolean,
 ): boolean {
-  const isAccordionBlocked = isAccordionDisabled
-
-  if (isAccordionBlocked) {
+  if (isAccordionDisabled) {
     return true
   }
 
@@ -647,9 +561,7 @@ function pickTriggerLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ) {
-  const isPressBlocked = isBlocked
-
-  if (isPressBlocked) {
+  if (isBlocked) {
     return [looks.trigger, looks.disabled, style]
   }
 

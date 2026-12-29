@@ -140,27 +140,27 @@ export function OrderSummary({
   tax,
   taxIncluded = false,
   currency,
-  locale: ownLocale,
-  title: ownTitle,
+  locale: passedLocale,
+  title: passedTitle,
   folding = 'phone',
   open,
   defaultOpen = false,
   onOpenChange,
   variant = 'outline',
-  words: ownWords,
+  words: passedWords,
   numberEffect,
   children,
   style,
   entrance,
 }: OrderSummaryProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
   const words = useWords('orderSummary', englishWords, {
-    ...ownWords,
-    title: ownTitle ?? ownWords?.title,
+    ...passedWords,
+    title: passedTitle ?? passedWords?.title,
   })
   const parts = listOrderParts({
     lines,
@@ -451,11 +451,10 @@ function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
 
 function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
   const looks = useLooks(describeLooks)
-  const isDiscount = part.kind == 'discount'
 
   return (
     <View style={looks.part}>
-      <Text style={[looks.partLabel, isDiscount && looks.strong]}>
+      <Text style={[looks.partLabel, part.kind == 'discount' && looks.strong]}>
         {namePart(part, words)}
       </Text>
 

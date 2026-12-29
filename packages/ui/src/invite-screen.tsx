@@ -53,10 +53,10 @@ export function InviteScreen({
   onCopy,
   onBack,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: InviteScreenProps) {
-  const words = useWords('inviteScreen', englishInviteScreenWords, ownWords)
+  const words = useWords('inviteScreen', englishInviteScreenWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)

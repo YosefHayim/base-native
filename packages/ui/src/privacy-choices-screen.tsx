@@ -73,16 +73,16 @@ interface PrivacyChoicesScreenProps extends SharedProps {
 export function PrivacyChoicesScreen({
   status = 'ready',
   onRetry,
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   ...choices
 }: PrivacyChoicesScreenProps) {
   const words = useWords(
     'privacyChoicesScreen',
     englishPrivacyChoicesScreenWords,
-    ownWords,
+    passedWords,
   )
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const { onBack, insets, style } = choices
 
   if (status == 'failed') {

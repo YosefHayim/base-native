@@ -29,6 +29,7 @@ import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -106,18 +107,26 @@ export function VideoFeed<Clip extends FeedClip>({
   onActionPress,
   height,
   arrows = Platform.OS == 'web',
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: VideoFeedProps<Clip>) {
-  const words = useWords('videoFeed', englishWords, ownWords)
+  const words = useWords('videoFeed', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
-  const [storedValue, setStoredValue] = useState(defaultValue)
-  const [storedPlaying, setStoredPlaying] = useState(defaultPlaying)
+  const [shownId, changeShownId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [isPlaying, setIsPlaying] = useOwnValue(
+    playing,
+    defaultPlaying,
+    onPlayingChange,
+  )
   const [size, setSize] = useState({ width: 0, height: height ?? FIRST_HEIGHT })
 
   const frameRef = useRef<ComponentRef<typeof View>>(null)
@@ -125,12 +134,10 @@ export function VideoFeed<Clip extends FeedClip>({
   const scrolledBy = useRef(0)
   const isOnScreen = useIsOnScreen(frameRef)
 
-  const shownId = value ?? storedValue
   const chosenIndex = clips.findIndex(function isChosen(clip) {
     return clip.id == shownId
   })
   const shownIndex = Math.max(chosenIndex, 0)
-  const isPlaying = playing ?? storedPlaying
   const lastIndex = clips.length - 1
 
   const scroll = useAnimatedValue(shownIndex * size.height)
@@ -161,8 +168,7 @@ export function VideoFeed<Clip extends FeedClip>({
       return
     }
 
-    setStoredPlaying(nextPlaying)
-    onPlayingChange?.(nextPlaying)
+    setIsPlaying(nextPlaying)
   }
 
   function togglePlaying() {
@@ -179,8 +185,7 @@ export function VideoFeed<Clip extends FeedClip>({
       return
     }
 
-    setStoredValue(nextClip.id)
-    onValueChange?.(nextClip.id)
+    changeShownId(nextClip.id)
 
     // A pause belongs to one clip. The next one plays.
     changePlaying(true)

@@ -66,12 +66,12 @@ export function LinkPreview({
   busy = false,
   onPress,
   onRemove,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: LinkPreviewProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('linkPreview', englishWords, ownWords)
+  const words = useWords('linkPreview', englishWords, passedWords)
   const design = useDesign()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
 

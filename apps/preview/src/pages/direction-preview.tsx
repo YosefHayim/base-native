@@ -45,9 +45,7 @@ function pickLineAlign(direction: Direction): StyleProp<TextStyle> {
 }
 
 function pickChoiceLook(isPicked: boolean) {
-  const isChoicePicked = isPicked
-
-  if (isChoicePicked) {
+  if (isPicked) {
     return [looks.choice, looks.choicePicked]
   }
 
@@ -55,9 +53,7 @@ function pickChoiceLook(isPicked: boolean) {
 }
 
 function pickChoiceLabelLook(isPicked: boolean) {
-  const isChoicePicked = isPicked
-
-  if (isChoicePicked) {
+  if (isPicked) {
     return looks.choiceLabelPicked
   }
 
@@ -137,8 +133,6 @@ export function DirectionPreview() {
   )
 }
 
-const hairlineWidth = 1
-
 const looks = StyleSheet.create({
   stack: {
     width: '100%',
@@ -153,7 +147,7 @@ const looks = StyleSheet.create({
     minHeight: design.controlHeight,
     paddingHorizontal: design.buttonPaddingHorizontal,
     borderRadius: design.radiusMedium,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: design.border,
     backgroundColor: design.background,
     alignItems: 'center',
@@ -174,7 +168,7 @@ const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     paddingVertical: design.buttonPaddingSmall,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },

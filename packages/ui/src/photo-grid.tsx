@@ -26,6 +26,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
+import { KEEP_FINGER } from './keep-finger'
 import type { SharedWords, SomeWords } from './language'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
@@ -42,6 +43,7 @@ import { PhotoGridToolbar } from './photo-grid-toolbar'
 import { pickNextColumns } from './photo-grid-zoom'
 import { readFingerOnScreen, useStillPage } from './reorder-list-page'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -136,18 +138,30 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   columnChoices = USUAL_COLUMNS,
   height,
   tools = true,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PhotoGridProps<Photo>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('photoGrid', englishWords, ownWords)
+  const words = useWords('photoGrid', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
-  const [storedIds, setStoredIds] = useState(defaultValue)
-  const [storedSelecting, setStoredSelecting] = useState(defaultSelecting)
-  const [storedColumns, setStoredColumns] = useState(defaultColumns)
+  const [chosenList, changeChosen] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [isSelecting, setIsSelecting] = useOwnValue(
+    selecting,
+    defaultSelecting,
+    onSelectingChange,
+  )
+  const [shownColumns, setShownColumns] = useOwnValue(
+    columns,
+    defaultColumns,
+    onColumnsChange,
+  )
   const [width, setWidth] = useState(FIRST_WIDTH)
   const [isWidthKnown, setIsWidthKnown] = useState(false)
   const [windowHeight, setWindowHeight] = useState(height ?? FIRST_HEIGHT)
@@ -171,9 +185,6 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   const wheelGrowth = useRef<number | null>(null)
   const wheelTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const chosenList = value ?? storedIds
-  const isSelecting = selecting ?? storedSelecting
-  const shownColumns = columns ?? storedColumns
   const isHeld = isSweeping || isPinching
 
   const layout = useMemo(
@@ -207,9 +218,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   }
 
   function changeColumns(nextColumns: number, nextScroll: number) {
-    setStoredColumns(nextColumns)
     setWindowTop(readWindowTop(nextScroll))
-    onColumnsChange?.(nextColumns)
+    setShownColumns(nextColumns)
   }
 
   const {
@@ -318,18 +328,12 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
     endPinch()
   }
 
-  function changeChosen(nextIds: string[]) {
-    setStoredIds(nextIds)
-    onValueChange?.(nextIds)
-  }
-
   function changeSelecting(nextSelecting: boolean) {
     if (nextSelecting == isSelecting) {
       return
     }
 
-    setStoredSelecting(nextSelecting)
-    onSelectingChange?.(nextSelecting)
+    setIsSelecting(nextSelecting)
   }
 
   function toggleSelecting() {
@@ -470,7 +474,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     if (spread > 0) {
       beginFingerPinch(event, spread)
-      return
+
+      return KEEP_FINGER
     }
 
     if (sweep.current == null) {
@@ -478,6 +483,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
       beginSweep(touched?.index ?? 0)
     }
+
+    return KEEP_FINGER
   }
 
   function beginFingerPinch(event: GestureResponderEvent, spread: number) {

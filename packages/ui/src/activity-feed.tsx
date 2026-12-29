@@ -112,12 +112,12 @@ export function ActivityFeed({
   onItemPress,
   onItemOpen,
   defaultOpenItemIds = [],
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ActivityFeedProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('activityFeed', englishWords, ownWords)
+  const words = useWords('activityFeed', englishWords, passedWords)
 
   return (
     <Entrance preset={entrance} style={[looks.feed, style]}>

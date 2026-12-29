@@ -22,6 +22,7 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
@@ -98,10 +99,10 @@ export function Peek({
   defaultOpen = false,
   onOpenChange,
   textStyle,
-  words: ownWords,
+  words: passedWords,
   style,
 }: PeekProps) {
-  const words = useWords('peek', englishWords, ownWords)
+  const words = useWords('peek', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
@@ -266,8 +267,7 @@ export function Peek({
     onResponderGrant: function startPhoneTouch(event: GestureResponderEvent) {
       startTouch(readTouchPoint(event))
 
-      // On Android this keeps the page from scrolling under the finger.
-      return true
+      return KEEP_FINGER
     },
     onResponderMove: function followPhoneTouch(event: GestureResponderEvent) {
       followTouch(readTouchPoint(event))

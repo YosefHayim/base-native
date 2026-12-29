@@ -54,6 +54,10 @@ interface DesignColors {
   codeName: string
   qrInk: string
   qrPlate: string
+  // The sign-in button of Apple. Apple allows only black and white, so these two
+  // don't follow the colors of the app.
+  applePlate: string
+  appleInk: string
 }
 
 export type ColorToken = keyof DesignColors
@@ -94,6 +98,8 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'codeName',
   'qrInk',
   'qrPlate',
+  'applePlate',
+  'appleInk',
 ]
 
 const lightColors: DesignColors = {
@@ -132,6 +138,8 @@ const lightColors: DesignColors = {
   codeName: '#001080',
   qrInk: '#000000',
   qrPlate: '#ffffff',
+  applePlate: '#000000',
+  appleInk: '#ffffff',
 }
 
 const darkColors: DesignColors = {
@@ -170,6 +178,8 @@ const darkColors: DesignColors = {
   codeName: '#9CDCFE',
   qrInk: '#000000',
   qrPlate: '#ffffff',
+  applePlate: '#ffffff',
+  appleInk: '#000000',
 }
 
 const squareCorners = {
@@ -622,9 +632,7 @@ export function readDesignColor(
   color: ColorToken | string,
   design: Design,
 ): string {
-  const isToken = COLOR_TOKENS.includes(color as ColorToken)
-
-  if (isToken) {
+  if (COLOR_TOKENS.includes(color as ColorToken)) {
     return design[color as ColorToken]
   }
 

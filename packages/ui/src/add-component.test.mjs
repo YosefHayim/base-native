@@ -173,7 +173,7 @@ function bringsOnlyTheThemeSceneYouPick() {
   }
 }
 
-function bringsThePainterOnlyForPixels() {
+function bringsThePainterOnlyForPaintedPages() {
   const scenesWithPainter = Object.keys(packageDetails.exports)
     .map(function readControlName(publishedPath) {
       return basename(publishedPath)
@@ -189,7 +189,12 @@ function bringsThePainterOnlyForPixels() {
       })
     })
 
-  expect(scenesWithPainter).toEqual(['pixels-scene'])
+  expect(scenesWithPainter).toEqual([
+    'pixels-scene',
+    'station-board-scene',
+    'paper-bird-scene',
+    'falling-letters-scene',
+  ])
 }
 
 function listsTheFileThatOnlyTheWebUses() {
@@ -213,8 +218,8 @@ describe('listComponentFiles', function describeListComponentFiles() {
     bringsOnlyTheThemeSceneYouPick,
   )
   test(
-    'only the pixel scene brings the files that paint a page',
-    bringsThePainterOnlyForPixels,
+    'only a scene that moves pieces of a page brings the files that paint it',
+    bringsThePainterOnlyForPaintedPages,
   )
   test(
     'also lists the file that takes its place on the web',
@@ -293,31 +298,7 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
-const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
-  'activity-gauge',
-  'badge-link',
-  'date-picker',
-  'empty',
-  'featured-icon',
-  'file-upload',
-  'header-navigation',
-  'mobile-app-store-buttons',
-  'pagination',
-  'sidebar',
-  'social-button',
-  'table',
-  'tabs',
-  'utility-buttons',
-]
-
 const FILES_WITH_WORK_OF_OTHERS = [
-  ...CONTROLS_THAT_FOLLOW_UNTITLED_UI.map(function describeFile(control) {
-    return {
-      control,
-      file: `${control}.tsx`,
-      authors: ['Copyright (c) 2025 Untitled UI'],
-    }
-  }),
   {
     control: 'flag',
     file: 'flag.tsx',
@@ -385,15 +366,6 @@ function bringsOnlyTheNotesItNeeds() {
   }
 }
 
-function namesEveryControlThatFollowsUntitledUi() {
-  const licenseFile = new URL('../licenses/untitled-ui.txt', import.meta.url)
-  const licenseNote = readFileSync(licenseFile, 'utf8')
-
-  for (const control of CONTROLS_THAT_FOLLOW_UNTITLED_UI) {
-    expect(licenseNote).toContain(control)
-  }
-}
-
 // Milliseconds. Two seconds alone, more while other tests run beside it.
 const TIME_TO_READ_EVERY_CONTROL = 30_000
 
@@ -410,10 +382,6 @@ describe('license notes', function describeLicenseNotes() {
     'a control brings the note of every open source part it needs, and our own bring none',
     bringsOnlyTheNotesItNeeds,
     TIME_TO_READ_EVERY_CONTROL,
-  )
-  test(
-    'the full license names every control that follows Untitled UI',
-    namesEveryControlThatFollowsUntitledUi,
   )
   test(
     'the npm package brings the full license notes',

@@ -604,6 +604,62 @@ export const Invite: Story = {
   play: pressInvite,
 }
 
+const LONG_WORD = 'Donaudampfschifffahrtsgesellschaft'
+
+function showFilledCells() {
+  return (
+    <View style={looks.narrowPlace}>
+      <Table entrance="none">
+        <TableBody>
+          <TableRow>
+            <TableCell>{LONG_WORD}</TableCell>
+
+            <TableCell>
+              <Text style={looks.amount}>120</Text>
+            </TableCell>
+
+            <TableCell>
+              <View style={looks.bar} testID="bar" />
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </View>
+  )
+}
+
+function readCell(node: Element): DOMRect {
+  const cell = node.closest('[role="cell"]')
+
+  if (cell == null) {
+    throw new Error('It stands in no cell.')
+  }
+
+  return cell.getBoundingClientRect()
+}
+
+async function fillsItsCells({ canvas }: PlayStep) {
+  const longWord = canvas.getByText(LONG_WORD)
+  const amount = canvas.getByText('120')
+  const bar = canvas.getByTestId('bar')
+
+  await expect(longWord.getBoundingClientRect().right).toBeLessThanOrEqual(
+    readCell(longWord).right,
+  )
+
+  for (const part of [amount, bar]) {
+    const { width } = part.getBoundingClientRect()
+    const cellPadding = 2 * design.actionGap
+
+    await expect(width).toBeCloseTo(readCell(part).width - cellPadding, 0)
+  }
+}
+
+export const PartsFillTheirCells: Story = {
+  render: showFilledCells,
+  play: fillsItsCells,
+}
+
 const cardBorderWidth = 1
 const progressWidth = 120
 
@@ -657,5 +713,15 @@ const looks = StyleSheet.create({
   },
   progress: {
     width: progressWidth,
+  },
+  narrowPlace: {
+    width: 320,
+  },
+  amount: {
+    textAlign: 'right',
+  },
+  bar: {
+    height: 6,
+    backgroundColor: design.foreground,
   },
 })

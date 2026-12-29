@@ -4,6 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { AvatarDrawing } from './avatar-drawing'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { pickImportance } from './screen-reader-reach'
 import type { Story, StorySlide } from './story-viewer-rules'
 import { Text } from './text'
 
@@ -247,14 +248,6 @@ function Shade({ edge }: ShadeProps) {
       </Svg>
     </View>
   )
-}
-
-function pickImportance(isNeighbor: boolean) {
-  if (isNeighbor) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 // Two stories are two sides of a box. They meet at one edge, and each side

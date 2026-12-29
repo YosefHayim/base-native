@@ -37,9 +37,7 @@ export function Separator({
   const looks = useLooks(describeLooks)
   const chosenLook = pickSeparatorLook(orientation, looks)
 
-  const isDecorative = decorative
-
-  if (isDecorative) {
+  if (decorative) {
     return (
       <Entrance preset={entrance} style={[chosenLook, style]}>
         <View accessibilityRole="none" accessible={false} />
@@ -207,7 +205,6 @@ function PlaceRow({ place, isHere, onPress }: PlaceRowProps) {
   )
 }
 
-const separatorThickness = 1
 const JUMP_LINE_HEIGHT = 44
 const LEAST_LIST_WIDTH = 220
 const MOST_LIST_WIDTH = 320
@@ -215,12 +212,12 @@ const MOST_LIST_WIDTH = 320
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     horizontal: {
-      height: separatorThickness,
+      height: 1,
       width: '100%',
       backgroundColor: design.border,
     },
     vertical: {
-      width: separatorThickness,
+      width: 1,
       height: design.controlHeight,
       backgroundColor: design.border,
     },
@@ -261,7 +258,7 @@ function describeLooks(design: Design) {
     jumpRule: {
       flex: 1,
       minWidth: 16,
-      height: separatorThickness,
+      height: 1,
       backgroundColor: design.border,
     },
     detail: {

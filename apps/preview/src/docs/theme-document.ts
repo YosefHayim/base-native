@@ -25,15 +25,11 @@ function writeStoredThemeName(themeMode: ThemeMode) {
 }
 
 export function readThemeMode(): ThemeMode {
-  const isDocumentMissing = typeof document == 'undefined'
-
-  if (isDocumentMissing) {
+  if (typeof document == 'undefined') {
     return 'light'
   }
 
-  const isDark = document.documentElement.getAttribute('data-theme') == 'dark'
-
-  if (isDark) {
+  if (document.documentElement.getAttribute('data-theme') == 'dark') {
     return 'dark'
   }
 
@@ -43,9 +39,7 @@ export function readThemeMode(): ThemeMode {
 // While a hand still holds the rope of a scene, the theme is only shown. A
 // reload in the middle then opens the page in the theme the reader chose last.
 export function storeThemeMode(themeMode: ThemeMode, change?: ThemeChange) {
-  const isDocumentMissing = typeof document == 'undefined'
-
-  if (isDocumentMissing) {
+  if (typeof document == 'undefined') {
     return
   }
 
@@ -80,9 +74,8 @@ export function readBuiltPageTheme(): ThemeMode {
 
 function applyStoredThemeMode() {
   const stored = readStoredThemeName()
-  const isDark = stored == 'dark'
 
-  if (isDark) {
+  if (stored == 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark')
     document.documentElement.style.colorScheme = 'dark'
 
@@ -94,17 +87,13 @@ function applyStoredThemeMode() {
 }
 
 export function installThemeColors() {
-  const isDocumentMissing = typeof document == 'undefined'
-
-  if (isDocumentMissing) {
+  if (typeof document == 'undefined') {
     return
   }
 
   const current = document.getElementById('tm-design')
 
-  const isPresent = current != null
-
-  if (isPresent) {
+  if (current != null) {
     return
   }
 
@@ -139,9 +128,7 @@ try {
 `
 
 export function installDocsDocument() {
-  const isDocumentMissing = typeof document == 'undefined'
-
-  if (isDocumentMissing) {
+  if (typeof document == 'undefined') {
     return
   }
 

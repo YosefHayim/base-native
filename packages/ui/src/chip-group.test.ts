@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest'
 
+import { readCenteredOffset } from './centered-offset'
 import {
   type ChipGroupChip,
   listFoldedChips,
   pressOneOfSeveral,
-  readCenteredOffset,
 } from './chip-group-rules'
 
 const chips: ChipGroupChip[] = [

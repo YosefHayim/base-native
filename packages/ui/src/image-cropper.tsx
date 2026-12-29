@@ -2,6 +2,7 @@ import {
   type ComponentRef,
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -51,7 +52,9 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -141,12 +144,12 @@ export function ImageCropper({
   maxZoom = 4,
   tools = true,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ImageCropperProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('imageCropper', englishWords, ownWords)
+  const words = useWords('imageCropper', englishWords, passedWords)
 
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
   const shapes = {
@@ -155,7 +158,12 @@ export function ImageCropper({
     maxZoom: Math.max(maxZoom, 1),
   }
 
-  const [ownCrop, setOwnCrop] = useState(defaultValue)
+  const [knownCrop, changeCrop] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const changeToFittedCrop = useEffectEvent(changeCrop)
   const [heldView, setHeldView] = useState<CropView | null>(null)
   const [isToolHeld, setIsToolHeld] = useState(false)
   const recentMoves = useRecentMoves()
@@ -167,7 +175,6 @@ export function ImageCropper({
   const toldCrop = useRef<ImageCrop | undefined>(undefined)
 
   const isLocked = disabled || knownRatio == null
-  const knownCrop = value ?? ownCrop
   const restingView = readRestingView()
   const restingCrop = readCropOfView(restingView, shapes)
   const widestCrop = readCropOfView(createWidestView(shapes), shapes)
@@ -219,10 +226,9 @@ export function ImageCropper({
       }
 
       toldCrop.current = restingCrop
-      setOwnCrop(restingCrop)
-      onValueChange?.(restingCrop)
+      changeToFittedCrop(restingCrop)
     },
-    [knownRatio, isHeld, knownCrop, restingCrop, onValueChange],
+    [knownRatio, isHeld, knownCrop, restingCrop],
   )
 
   function changeView(nextView: CropView) {
@@ -239,8 +245,7 @@ export function ImageCropper({
     }
 
     toldCrop.current = nextCrop
-    setOwnCrop(nextCrop)
-    onValueChange?.(nextCrop)
+    changeCrop(nextCrop)
   }
 
   function movePhoto(acrossFrames: number, downFrames: number) {
@@ -316,8 +321,7 @@ export function ImageCropper({
       stageY: pageY - locationY,
     })
 
-    // Tells Android that the list around the photo may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // A finger that lands or leaves starts a new measure from where the photo is.

@@ -166,9 +166,8 @@ function FullscreenMark() {
 
 function PosterImage({ thumbnailUrl }: { thumbnailUrl: string | null }) {
   const looks = useLooks(describeLooks)
-  const isMissing = thumbnailUrl == null
 
-  if (isMissing) {
+  if (thumbnailUrl == null) {
     return null
   }
 
@@ -197,7 +196,7 @@ function Poster({
   showVeil,
   size,
   thumbnailUrl,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
@@ -207,7 +206,7 @@ function Poster({
   thumbnailUrl: string | null
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -252,7 +251,7 @@ function ProgressTrack({
   trackWidth,
   onSeek,
   onTrackWidth,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   durationSeconds: number
@@ -263,7 +262,7 @@ function ProgressTrack({
   onTrackWidth: (width: number) => void
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -312,7 +311,7 @@ function VolumeButton({
   isVisible,
   onPress,
   volume,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
@@ -320,7 +319,7 @@ function VolumeButton({
   volume: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -381,7 +380,7 @@ function ControlBar({
   size,
   trackWidth,
   volume,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   volume: number
@@ -402,7 +401,7 @@ function ControlBar({
   trackWidth: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
   const showsTime = readShowsTime(size)
   let muteLabel = words.mute
 
@@ -420,7 +419,7 @@ function ControlBar({
     <PlayButton
       mark={mark}
       size="sm"
-      words={{ play: ownWords?.play }}
+      words={{ play: passedWords?.play }}
       onPress={onPlay}
     />
   )
@@ -433,7 +432,7 @@ function ControlBar({
         isVisible={showsTime}
         ratio={ratio}
         trackWidth={trackWidth}
-        words={ownWords}
+        words={passedWords}
         onSeek={onSeek}
         onTrackWidth={onTrackWidth}
       />
@@ -454,7 +453,7 @@ function ControlBar({
       <VolumeButton
         isVisible={showsVolume}
         volume={volume}
-        words={ownWords}
+        words={passedWords}
         onPress={onVolume}
       />
       <SpeedButton
@@ -505,7 +504,7 @@ export function VideoPlayer({
   seconds = 0,
   preload = 'metadata',
   renderVideo,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: VideoPlayerProps) {
@@ -539,9 +538,7 @@ export function VideoPlayer({
   }
 
   function handleMutePress() {
-    const willMute = isMuted == false
-
-    setIsMuted(willMute)
+    setIsMuted(isMuted == false)
   }
 
   function handleVolumePress() {
@@ -653,7 +650,7 @@ export function VideoPlayer({
             showVeil={showThumbnailOverlay}
             size={size}
             thumbnailUrl={posterUrl}
-            words={ownWords}
+            words={passedWords}
             onPlay={handlePlayPress}
           />
 
@@ -668,7 +665,7 @@ export function VideoPlayer({
             size={size}
             trackWidth={trackWidth}
             volume={volume}
-            words={ownWords}
+            words={passedWords}
             onFullscreen={handleFullscreenPress}
             onMute={handleMutePress}
             onPlay={handlePlayPress}
@@ -820,9 +817,7 @@ function pickPosterLook(size: VideoPlayerSize, looks: Looks) {
 }
 
 export function readClockLabel(seconds: number): string {
-  const isFiniteSeconds = Number.isFinite(seconds)
-
-  if (isFiniteSeconds == false) {
+  if (Number.isFinite(seconds) == false) {
     return '0:00'
   }
 
@@ -859,34 +854,25 @@ function readProgressRatio(
   currentSeconds: number,
   durationSeconds: number,
 ): number {
-  const isCurrentFinite = Number.isFinite(currentSeconds)
-
-  if (isCurrentFinite == false) {
+  if (Number.isFinite(currentSeconds) == false) {
     return 0
   }
 
-  const isDurationFinite = Number.isFinite(durationSeconds)
-
-  if (isDurationFinite == false) {
+  if (Number.isFinite(durationSeconds) == false) {
     return 0
   }
 
-  const isDurationMissing = durationSeconds <= 0
-
-  if (isDurationMissing) {
+  if (durationSeconds <= 0) {
     return 0
   }
 
   const ratio = currentSeconds / durationSeconds
-  const isOver = ratio > 1
 
-  if (isOver) {
+  if (ratio > 1) {
     return 1
   }
 
-  const isUnder = ratio < 0
-
-  if (isUnder) {
+  if (ratio < 0) {
     return 0
   }
 
@@ -940,15 +926,11 @@ function readSeekSeconds(seek: {
   locationX: number
   trackWidth: number
 }): number {
-  const isWidthMissing = seek.trackWidth <= 0
-
-  if (isWidthMissing) {
+  if (seek.trackWidth <= 0) {
     return 0
   }
 
-  const isDurationMissing = seek.durationSeconds <= 0
-
-  if (isDurationMissing) {
+  if (seek.durationSeconds <= 0) {
     return 0
   }
 
@@ -962,15 +944,11 @@ function readFillSide(ratio: number, trackWidth: number): number {
 }
 
 function readPressedVolume(volume: number): number {
-  const isHigh = volume > 0.5
-
-  if (isHigh) {
+  if (volume > 0.5) {
     return 0.5
   }
 
-  const isMid = volume > 0
-
-  if (isMid) {
+  if (volume > 0) {
     return 0
   }
 
@@ -983,9 +961,8 @@ function readSteppedVolume(volume: number, direction: VolumeDirection): number {
   switch (direction) {
     case 'up': {
       const raised = volume + step
-      const isOver = raised > 1
 
-      if (isOver) {
+      if (raised > 1) {
         return 1
       }
 
@@ -994,9 +971,8 @@ function readSteppedVolume(volume: number, direction: VolumeDirection): number {
 
     case 'down': {
       const lowered = volume - step
-      const isUnder = lowered < 0
 
-      if (isUnder) {
+      if (lowered < 0) {
         return 0
       }
 
@@ -1011,14 +987,12 @@ function readSteppedSeconds(step: {
   durationSeconds: number
 }): number {
   const stepSeconds = 10
-  const isDurationReady = Number.isFinite(step.durationSeconds)
 
   switch (step.direction) {
     case 'back': {
       const earlier = step.currentSeconds - stepSeconds
-      const isBeforeStart = earlier < 0
 
-      if (isBeforeStart) {
+      if (earlier < 0) {
         return 0
       }
 
@@ -1028,13 +1002,11 @@ function readSteppedSeconds(step: {
     case 'forward': {
       const later = step.currentSeconds + stepSeconds
 
-      if (isDurationReady == false) {
+      if (Number.isFinite(step.durationSeconds) == false) {
         return later
       }
 
-      const isPastEnd = later > step.durationSeconds
-
-      if (isPastEnd) {
+      if (later > step.durationSeconds) {
         return step.durationSeconds
       }
 

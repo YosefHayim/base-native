@@ -5,7 +5,6 @@ import {
   Easing,
   type GestureResponderEvent,
   type KeyDownEvent,
-  Platform,
   StyleSheet,
   useAnimatedValue,
   View,
@@ -17,6 +16,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { scrollsUpAndDown } from './web-touches'
 
 interface CameraZoomBarProps {
@@ -129,6 +129,14 @@ export function CameraZoomBar({
     letGo()
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: startDrag,
+    onMove: followFinger,
+    onEnd: chooseOrLetGo,
+    onLose: letGo,
+  })
+
   function readStepUnderFinger(across: number) {
     const step = Math.floor((across - BAR_PADDING) / STEP_WIDTH)
 
@@ -174,32 +182,29 @@ export function CameraZoomBar({
   }
 
   return (
-    <View
-      accessibilityActions={ZOOM_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessible={true}
-      aria-valuemax={lastPlace}
-      aria-valuemin={0}
-      aria-valuenow={nearestPlace}
-      aria-valuetext={steps[nearestPlace]?.label}
-      onAccessibilityAction={handleAction}
-      onKeyDown={handleKeyDown}
-      onResponderGrant={startDrag}
-      onResponderMove={followFinger}
-      onResponderRelease={chooseOrLetGo}
-      onResponderTerminate={letGo}
-      onResponderTerminationRequest={giveUpTouch}
-      onStartShouldSetResponder={canTakeTouch}
-      role="slider"
-      style={looks.bar}
-      tabIndex={0}
-    >
-      <Animated.View
-        pointerEvents="none"
-        style={[looks.thumb, { transform: [{ translateX: thumbShift }] }]}
-      />
-      {steps.map(renderStep)}
+    <View {...frameTouches}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ZOOM_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessible={true}
+        aria-valuemax={lastPlace}
+        aria-valuemin={0}
+        aria-valuenow={nearestPlace}
+        aria-valuetext={steps[nearestPlace]?.label}
+        onAccessibilityAction={handleAction}
+        onKeyDown={handleKeyDown}
+        role="slider"
+        style={looks.bar}
+        tabIndex={0}
+      >
+        <Animated.View
+          pointerEvents="none"
+          style={[looks.thumb, { transform: [{ translateX: thumbShift }] }]}
+        />
+        {steps.map(renderStep)}
+      </View>
     </View>
   )
 }
@@ -217,10 +222,6 @@ function readThumbShift(place: number, isRightToLeft: boolean): number {
   }
 
   return place * STEP_WIDTH
-}
-
-function giveUpTouch() {
-  return Platform.OS != 'web'
 }
 
 function describeLooks(design: Design) {

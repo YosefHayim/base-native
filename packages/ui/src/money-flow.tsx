@@ -126,13 +126,13 @@ export function MoneyFlow({
   onPartPress,
   formatValue = String,
   mostBands = 7,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: MoneyFlowProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('moneyFlow', englishWords, ownWords)
+  const words = useWords('moneyFlow', englishWords, passedWords)
   const locale = useLocale()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)

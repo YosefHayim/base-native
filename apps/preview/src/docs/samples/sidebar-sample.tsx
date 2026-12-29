@@ -38,11 +38,9 @@ export function SidebarSample() {
 // Expanded column in the sidebar control.
 const sidebarColumnWidth = 256
 const sidebarPageCount = 2
-const sidebarMenuGapCount = sidebarPageCount - 1
-const sidebarHeaderHeight = design.actionGap * 2 + design.controlHeight
-const sidebarMenuHeight =
-  sidebarPageCount * design.controlHeightSmall +
-  sidebarMenuGapCount * design.captionGap
+const sidebarHeaderHeight =
+  design.fieldPaddingHorizontal * 2 + design.labelSize + design.captionGap
+const sidebarMenuHeight = sidebarPageCount * design.controlHeight
 const sidebarContentPadding = design.actionGap * 2
 const sidebarSampleHeight =
   sidebarHeaderHeight + sidebarMenuHeight + sidebarContentPadding

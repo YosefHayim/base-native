@@ -53,7 +53,7 @@ interface HelpScreenProps {
 export function HelpScreen({
   questions,
   defaultSearch = '',
-  words: ownWords,
+  words: passedWords,
   picture,
   insets = NO_INSETS,
   style,
@@ -61,7 +61,7 @@ export function HelpScreen({
   onRate,
   onBack,
 }: HelpScreenProps) {
-  const words = useWords('helpScreen', englishHelpScreenWords, ownWords)
+  const words = useWords('helpScreen', englishHelpScreenWords, passedWords)
   const looks = useLooks(describeLooks)
   const [typed, setTyped] = useState(defaultSearch)
   // The last search that led to an answer. It stays when the field is cleared.

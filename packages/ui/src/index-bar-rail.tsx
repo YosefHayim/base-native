@@ -18,6 +18,7 @@ import {
   readLetterStep,
 } from './index-bar-letters'
 import { drawInsideRing } from './inside-ring'
+import { KEEP_FINGER } from './keep-finger'
 import { Text } from './text'
 
 interface IndexBarRailProps {
@@ -87,6 +88,8 @@ export function IndexBarRail({
     upperEdge.current = nativeEvent.pageY - nativeEvent.locationY
     touchedLetter.current = null
     selectLetterUnderFinger(nativeEvent.pageY)
+
+    return KEEP_FINGER
   }
 
   function keepSliding({ nativeEvent }: GestureResponderEvent) {

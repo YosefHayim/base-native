@@ -32,14 +32,14 @@ const MARK_NEWS_SECONDS = 10
 
 export function useSecondsLeft({
   seconds,
-  secondsLeft: heldSeconds,
+  secondsLeft: passedSeconds,
   defaultSecondsLeft = seconds,
   isRunning,
   onSecondsLeftChange,
 }: BurningCandle): number {
   const [countedSeconds, setCountedSeconds] = useState<number | null>(null)
   const ownSeconds = countedSeconds ?? defaultSecondsLeft
-  const pickedSeconds = pickShownSeconds(ownSeconds, heldSeconds)
+  const pickedSeconds = pickShownSeconds(ownSeconds, passedSeconds)
   const shownSeconds = limitSeconds(pickedSeconds, seconds)
   const isBurning = isRunning && shownSeconds > 0
 
@@ -108,15 +108,15 @@ export function useSecondsLeft({
 
   useEffect(
     function followApp() {
-      const isSameSecond = heldSeconds == Math.ceil(clock.current.secondsLeft)
+      const isSameSecond = passedSeconds == Math.ceil(clock.current.secondsLeft)
 
-      if (heldSeconds == null || isSameSecond) {
+      if (passedSeconds == null || isSameSecond) {
         return
       }
 
-      clock.current = { secondsLeft: heldSeconds, readAt: Date.now() }
+      clock.current = { secondsLeft: passedSeconds, readAt: Date.now() }
     },
-    [heldSeconds],
+    [passedSeconds],
   )
 
   return shownSeconds
@@ -125,13 +125,13 @@ export function useSecondsLeft({
 // The app holds whole seconds. Within the same second the clock knows better.
 export function pickShownSeconds(
   ownSeconds: number,
-  heldSeconds: number | undefined,
+  passedSeconds: number | undefined,
 ): number {
-  if (heldSeconds == null || heldSeconds == Math.ceil(ownSeconds)) {
+  if (passedSeconds == null || passedSeconds == Math.ceil(ownSeconds)) {
     return ownSeconds
   }
 
-  return heldSeconds
+  return passedSeconds
 }
 
 export function limitSeconds(secondsLeft: number, seconds: number): number {

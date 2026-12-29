@@ -15,7 +15,6 @@ import { ShowcaseTitle } from '@/docs/showcase-title'
 export function WeeklyHoursShowcase() {
   const [weekHours, setWeekHours] = useState<WeekHours>(copy.salonHours)
   const [saving, setSaving] = useState<ButtonStatus>('idle')
-  const hasProblem = hasHoursProblem(weekHours)
 
   function handleHoursChange(nextWeekHours: WeekHours) {
     setWeekHours(nextWeekHours)
@@ -40,7 +39,7 @@ export function WeeklyHoursShowcase() {
       />
 
       <Button
-        disabled={hasProblem}
+        disabled={hasHoursProblem(weekHours)}
         disabledReason={copy.fixFirst}
         words={{ finished: copy.saved }}
         entrance="none"

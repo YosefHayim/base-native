@@ -150,7 +150,6 @@ function LevelTrack({
         )}
 
         {thinking.map(function drawLevel({ level, note }) {
-          const isChosen = level == chosenLevel
           const { onLayout, ...pressParts } = marker.readChoiceEvents(level)
           const spokenLabel = [words[level], note].filter(Boolean).join(', ')
 
@@ -159,7 +158,7 @@ function LevelTrack({
               {...readRadioParts(level)}
               {...pressParts}
               accessibilityLabel={spokenLabel}
-              accessibilityState={{ checked: isChosen }}
+              accessibilityState={{ checked: level == chosenLevel }}
               hitSlop={TRACK_PADDING + 2}
               key={level}
               style={looks.level}

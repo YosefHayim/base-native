@@ -215,9 +215,8 @@ interface ComboboxValueProps {
 
 function SlotWords({ children, style }: SlotWordsProps) {
   const words = readWords(children)
-  const isWords = words != null
 
-  if (isWords) {
+  if (words != null) {
     return <Text style={style}>{words}</Text>
   }
 
@@ -232,9 +231,8 @@ function ComboboxMarkButton({
   onPress,
 }: ComboboxMarkButtonProps) {
   const looks = useLooks(describeLooks)
-  const isHidden = isShown == false
 
-  if (isHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -275,7 +273,6 @@ export function Combobox(props: ComboboxProps) {
     storedChoice,
     storedLabel,
   })
-  const isListEmpty = readIsListEmpty(knownChoices, typedWords)
   let untouchedLabel: string | null = null
 
   if (isFieldUntouched) {
@@ -289,22 +286,17 @@ export function Combobox(props: ComboboxProps) {
       }
 
       const already = previous.find(isSameChoice)
-      const isMissing = already == null
 
-      if (isMissing) {
+      if (already == null) {
         return [...previous, { choice, label }]
       }
 
-      const isSameLabel = already.label == label
-
-      if (isSameLabel) {
+      if (already.label == label) {
         return previous
       }
 
       function replaceLabel(known: KnownChoice) {
-        const isOther = known.choice != choice
-
-        if (isOther) {
+        if (known.choice != choice) {
           return known
         }
 
@@ -318,9 +310,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   function changeOpen(nextOpen: boolean) {
-    const isBlocked = isParentDisabled
-
-    if (isBlocked) {
+    if (isParentDisabled) {
       return
     }
 
@@ -371,9 +361,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   function choose(choice: string, label: string) {
-    const isBlocked = isParentDisabled
-
-    if (isBlocked) {
+    if (isParentDisabled) {
       return
     }
 
@@ -386,9 +374,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   function clearPicked() {
-    const isBlocked = isParentDisabled
-
-    if (isBlocked) {
+    if (isParentDisabled) {
       return
     }
 
@@ -401,9 +387,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   function tellTyped(typed: string) {
-    const isBlocked = isParentDisabled
-
-    if (isBlocked) {
+    if (isParentDisabled) {
       return
     }
 
@@ -422,7 +406,7 @@ export function Combobox(props: ComboboxProps) {
     choose,
     clearPicked,
     isFieldFocused,
-    isListEmpty,
+    isListEmpty: readIsListEmpty(knownChoices, typedWords),
     isOpen,
     isRowMarked,
     tellRowMark: setIsRowMarked,
@@ -451,7 +435,7 @@ export function Combobox(props: ComboboxProps) {
 
 export function ComboboxInput({
   label,
-  words: ownWords,
+  words: passedWords,
   children,
   disabled = false,
   showTrigger = true,
@@ -463,20 +447,15 @@ export function ComboboxInput({
   const design = useDesign()
   const { inputRef, ...shared } = useComboboxShared()
   const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
-  const isEditable = isBlocked == false
-  const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
-  const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
-  const words = useWords('combobox', englishWords, ownWords)
+  const words = useWords('combobox', englishWords, passedWords)
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
   }
 
   function handleFieldFocusEvent() {
-    const isFocusBlocked = isBlocked
-
-    if (isFocusBlocked) {
+    if (isBlocked) {
       return
     }
 
@@ -498,9 +477,7 @@ export function ComboboxInput({
   }
 
   function handleTriggerPressEvent() {
-    const willOpen = shared.isOpen == false
-
-    shared.changeOpen(willOpen)
+    shared.changeOpen(shared.isOpen == false)
   }
 
   function handleClearPressEvent() {
@@ -511,9 +488,9 @@ export function ComboboxInput({
     <View
       style={[
         looks.field,
-        buttonEndLook,
+        (showTrigger || showClear) && looks.fieldEndingInButton,
         pickFocusLook(shared, looks),
-        blockedLook,
+        isBlocked && looks.disabled,
         style,
       ]}
     >
@@ -521,7 +498,7 @@ export function ComboboxInput({
         accessibilityLabel={label}
         autoCapitalize="none"
         autoCorrect={false}
-        editable={isEditable}
+        editable={isBlocked == false}
         placeholder={hint}
         placeholderTextColor={design.mutedForeground}
         selectionColor={design.foreground}
@@ -697,9 +674,7 @@ function ListUnderField({ children, style }: ListUnderFieldProps) {
 }
 
 export function ComboboxList({ children, style }: ComboboxListProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View>{children}</View>
   }
 
@@ -714,7 +689,6 @@ export function ComboboxItem({
   const { markSlot, wordsChosen } = useLooks(describePanelLooks)
   const shared = useComboboxShared()
   const label = readChoiceLabel(children, choice)
-  const isKept = readLabelStays(label, shared.typedWords)
   const isPicked = shared.pickedChoice == choice
 
   function watchChoice() {
@@ -724,18 +698,14 @@ export function ComboboxItem({
   useEffect(watchChoice)
 
   function handleChoicePressEvent() {
-    const isBlocked = shared.isParentDisabled
-
-    if (isBlocked) {
+    if (shared.isParentDisabled) {
       return
     }
 
     shared.choose(choice, label)
   }
 
-  const isHidden = isKept == false
-
-  if (isHidden) {
+  if (readLabelStays(label, shared.typedWords) == false) {
     return null
   }
 
@@ -754,9 +724,7 @@ export function ComboboxItem({
 }
 
 export function ComboboxGroup({ children, style }: ComboboxGroupProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View role="group">{children}</View>
   }
 
@@ -778,9 +746,7 @@ export function ComboboxCollection({
   children,
   style,
 }: ComboboxCollectionProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return children
   }
 
@@ -790,9 +756,8 @@ export function ComboboxCollection({
 export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
   const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
-  const isSomethingKept = shared.isListEmpty == false
 
-  if (isSomethingKept) {
+  if (shared.isListEmpty == false) {
     return null
   }
 
@@ -818,11 +783,11 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
-  words: ownWords,
+  words: passedWords,
   showRemove = true,
   style,
 }: ComboboxChipProps) {
-  const words = useWords('combobox', englishWords, ownWords)
+  const words = useWords('combobox', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()
@@ -856,7 +821,6 @@ export function ComboboxChipsInput({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const { inputRef, ...shared } = useComboboxShared()
-  const isEditable = shared.isParentDisabled == false
   const hint = readHint(placeholder)
 
   function handleTypedChangeEvent(typed: string) {
@@ -882,7 +846,7 @@ export function ComboboxChipsInput({
       accessibilityLabel={label}
       autoCapitalize="none"
       autoCorrect={false}
-      editable={isEditable}
+      editable={shared.isParentDisabled == false}
       placeholder={hint}
       placeholderTextColor={design.mutedForeground}
       selectionColor={design.foreground}
@@ -908,12 +872,9 @@ export function ComboboxTrigger({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()
-  const blockedLook = pickBlockedLook(shared.isParentDisabled, looks)
 
   function handleTriggerPressEvent() {
-    const willOpen = shared.isOpen == false
-
-    shared.changeOpen(willOpen)
+    shared.changeOpen(shared.isOpen == false)
   }
 
   return (
@@ -925,7 +886,7 @@ export function ComboboxTrigger({
         expanded: shared.isOpen,
       }}
       disabled={shared.isParentDisabled}
-      style={[looks.field, blockedLook, style]}
+      style={[looks.field, shared.isParentDisabled && looks.disabled, style]}
       onPress={handleTriggerPressEvent}
     >
       {children}
@@ -937,17 +898,13 @@ export function ComboboxTrigger({
 export function ComboboxValue({ children, style }: ComboboxValueProps) {
   const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
-  const isNothingPicked = shared.pickedLabel == null
 
-  if (isNothingPicked) {
+  if (shared.pickedLabel == null) {
     return <Text style={[looks.hintWords, style]}>{children}</Text>
   }
 
   return <Text style={[looks.pickedWords, style]}>{shared.pickedLabel}</Text>
 }
-const FIELD_CHROME = 0
-const FILL_FLEX = 1
-const HAIRLINE_WIDTH = 1
 const CHEVRON_SIZE = 16
 const TALLEST_LIST_UNDER_FIELD = 240
 const BLUR_AFTER_TOUCH_MILLISECONDS = 500
@@ -980,7 +937,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: design.actionGap,
       minHeight: design.controlHeight,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
@@ -1001,11 +958,11 @@ function describeLooks(design: Design) {
         (design.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
     },
     query: {
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
-      margin: FIELD_CHROME,
-      padding: FIELD_CHROME,
-      outlineWidth: FIELD_CHROME,
+      flexGrow: 1,
+      flexShrink: 1,
+      margin: 0,
+      padding: 0,
+      outlineWidth: 0,
       color: design.foreground,
       fontSize: design.labelSize,
     },
@@ -1035,7 +992,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: design.actionGap,
       minHeight: design.controlHeight,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
@@ -1056,25 +1013,25 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     chipsQuery: {
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       minWidth: design.controlHeightLarge,
-      margin: FIELD_CHROME,
-      padding: FIELD_CHROME,
-      outlineWidth: FIELD_CHROME,
+      margin: 0,
+      padding: 0,
+      outlineWidth: 0,
       color: design.foreground,
       fontSize: design.labelSize,
     },
     pickedWords: {
       color: design.foreground,
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       fontSize: design.labelSize,
     },
     hintWords: {
       color: design.mutedForeground,
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       fontSize: design.labelSize,
     },
   })
@@ -1089,15 +1046,11 @@ function readPickedChoice(
   passedChoice: string | null | undefined,
   storedChoice: string | null,
 ): string | null {
-  const isUncontrolled = isControlled == false
-
-  if (isUncontrolled) {
+  if (isControlled == false) {
     return storedChoice
   }
 
-  const isCleared = passedChoice == null
-
-  if (isCleared) {
+  if (passedChoice == null) {
     return null
   }
 
@@ -1113,9 +1066,8 @@ function readKnownLabel(
   }
 
   const found = knownChoices.find(isPicked)
-  const isMissing = found == null
 
-  if (isMissing) {
+  if (found == null) {
     return null
   }
 
@@ -1124,22 +1076,18 @@ function readKnownLabel(
 
 function readPickedLabel(parts: PickedLabelParts): string | null {
   const pickedChoice = parts.pickedChoice
-  const isNothingPicked = pickedChoice == null
 
-  if (isNothingPicked) {
+  if (pickedChoice == null) {
     return null
   }
 
   const knownLabel = readKnownLabel(parts.knownChoices, pickedChoice)
-  const isKnown = knownLabel != null
 
-  if (isKnown) {
+  if (knownLabel != null) {
     return knownLabel
   }
 
-  const isStoredCurrent = parts.storedChoice == parts.pickedChoice
-
-  if (isStoredCurrent) {
+  if (parts.storedChoice == parts.pickedChoice) {
     return parts.storedLabel
   }
 
@@ -1147,9 +1095,7 @@ function readPickedLabel(parts: PickedLabelParts): string | null {
 }
 
 function readLabelStays(label: string, typedWords: string): boolean {
-  const isTypedBlank = typedWords == ''
-
-  if (isTypedBlank) {
+  if (typedWords == '') {
     return true
   }
 
@@ -1163,9 +1109,7 @@ function readIsListEmpty(
   knownChoices: readonly KnownChoice[],
   typedWords: string,
 ): boolean {
-  const isNoneKnown = knownChoices.length == 0
-
-  if (isNoneKnown) {
+  if (knownChoices.length == 0) {
     return false
   }
 
@@ -1174,15 +1118,12 @@ function readIsListEmpty(
   }
 
   const kept = knownChoices.filter(stays)
-  const isNoneKept = kept.length == 0
 
-  return isNoneKept
+  return kept.length == 0
 }
 
 function readWords(children: ReactNode): string | null {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
+  if (typeof children == 'string') {
     return children
   }
 
@@ -1216,9 +1157,8 @@ export function findPresetLabel(
 
 function readChoiceLabel(children: ReactNode, choice: string): string {
   const words = readWords(children)
-  const isMissing = words == null
 
-  if (isMissing) {
+  if (words == null) {
     return choice
   }
 
@@ -1226,9 +1166,7 @@ function readChoiceLabel(children: ReactNode, choice: string): string {
 }
 
 function readHint(hint: string | undefined): string {
-  const isMissing = hint == null
-
-  if (isMissing) {
+  if (hint == null) {
     return ''
   }
 
@@ -1239,9 +1177,7 @@ function readIsBlocked(
   isParentDisabled: boolean,
   isSelfDisabled: boolean,
 ): boolean {
-  const isBlockedByParent = isParentDisabled
-
-  if (isBlockedByParent) {
+  if (isParentDisabled) {
     return true
   }
 
@@ -1252,38 +1188,17 @@ function publishPicked(
   tellPicked: ((picked: string | null) => void) | undefined,
   picked: string | null,
 ) {
-  const isMissingTell = tellPicked == null
-
-  if (isMissingTell) {
+  if (tellPicked == null) {
     return
   }
 
   tellPicked(picked)
 }
 
-function pickBlockedLook(isBlocked: boolean, looks: Looks) {
-  const isLookBlocked = isBlocked
-
-  if (isLookBlocked) {
-    return looks.disabled
-  }
-
-  return null
-}
-
-function pickButtonEndLook(endsInButton: boolean, looks: Looks) {
-  if (endsInButton) {
-    return looks.fieldEndingInButton
-  }
-
-  return null
-}
-
 function useComboboxShared(): ComboboxShared {
   const shared = useContext(SharedCombobox)
-  const isMissingCombobox = shared == null
 
-  if (isMissingCombobox) {
+  if (shared == null) {
     throw new Error('Combobox parts must sit inside Combobox')
   }
 
@@ -1291,8 +1206,7 @@ function useComboboxShared(): ComboboxShared {
 }
 
 export function useComboboxAnchor() {
-  const anchorStartsAt = 0
-  const [anchor] = useState({ current: anchorStartsAt })
+  const [anchor] = useState({ current: 0 })
 
   return anchor
 }

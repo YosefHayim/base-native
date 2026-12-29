@@ -8,6 +8,7 @@ import {
 } from './deep-carousel-places'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { pickImportance } from './screen-reader-reach'
 import { useRightToLeft } from './use-right-to-left'
 
 interface CardShare {
@@ -151,7 +152,7 @@ export function CardInDepth({
       <View
         accessibilityElementsHidden={isInFront == false}
         aria-hidden={isInFront == false}
-        importantForAccessibility={pickReach(isInFront)}
+        importantForAccessibility={pickImportance(isInFront == false)}
         inert={isInFront == false}
         style={looks.content}
       >
@@ -182,14 +183,6 @@ export function CardInDepth({
 const DISTANCES = [-3, -2, -1, 0, 1, 2, 3]
 const LAYERS = 10
 const EYE_DISTANCE = 900
-
-function pickReach(isHeard: boolean) {
-  if (isHeard) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
-}
 
 function describeLooks(design: Design) {
   const cover = {

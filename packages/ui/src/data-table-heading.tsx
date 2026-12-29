@@ -19,6 +19,7 @@ import { type ShownColumn, useDataTable } from './data-table-state'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { neverScrolls } from './web-touches'
@@ -259,6 +260,8 @@ function ResizeEdge({ column }: ResizeEdgeProps) {
       width: table.readColumnWidth(column),
     }
     setIsHeld(true)
+
+    return KEEP_FINGER
   }
 
   function resize(event: GestureResponderEvent) {

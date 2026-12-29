@@ -23,6 +23,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER, keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
@@ -53,6 +54,7 @@ import {
   type ReorderMove,
 } from './reorder-list-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { ReorderListItem, ReorderListLayout, ReorderMove }
@@ -113,11 +115,11 @@ export function ReorderList<Item extends ReorderListItem>({
   maxHeight,
   disabled = false,
   hint,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ReorderListProps<Item>) {
-  const words = useWords('reorderList', englishReorderListWords, ownWords)
+  const words = useWords('reorderList', englishReorderListWords, passedWords)
   let spokenHint = hint ?? words.touchHint
 
   if (hint == null && Platform.OS == 'web') {
@@ -126,7 +128,11 @@ export function ReorderList<Item extends ReorderListItem>({
 
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const [storedItems, setStoredItems] = useState(defaultItems)
+  const [givenItems, changeItems] = useOwnValue(
+    items,
+    defaultItems,
+    onItemsChange,
+  )
   const [heights, setHeights] = useState<RowHeights>(new Map())
   const [hasPlaces, setHasPlaces] = useState(false)
   const [storedLift, setStoredLift] = useState<Lift | null>(null)
@@ -137,7 +143,6 @@ export function ReorderList<Item extends ReorderListItem>({
   const rows = useRef(new Map<string, ReorderRowActions>())
   const drag = useRef<FingerDrag | null>(null)
 
-  const givenItems = items ?? storedItems
   const lift = pickLift()
   const shownItems = pickShownItems()
   const tops = measureTops(shownItems, heights)
@@ -328,8 +333,7 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
-    setStoredItems(nextItems)
-    onItemsChange?.(nextItems)
+    changeItems(nextItems)
   }
 
   function readCarriedTop(id: string): number {
@@ -400,8 +404,7 @@ export function ReorderList<Item extends ReorderListItem>({
 
     liftRow(id, 'finger')
 
-    // Tells Android that the page around the list may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function placeWaitingRow(waitingId: string, pressedPlaceId: string) {
@@ -802,7 +805,7 @@ export function ReorderList<Item extends ReorderListItem>({
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
         onMoveShouldSetResponderCapture={takeLiftedRow}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

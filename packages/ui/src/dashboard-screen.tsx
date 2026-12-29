@@ -164,14 +164,14 @@ export function DashboardScreen({
   action,
   updatedAt,
   offline = false,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onTaskDone,
   onRefresh,
   onStart,
 }: DashboardScreenProps) {
-  const words = useWords('dashboardScreen', englishWords, ownWords)
+  const words = useWords('dashboardScreen', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const { doneTasks, taskProblem, finishTask } = useDoneTasks(

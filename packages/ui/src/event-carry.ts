@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 
 import { useVibration } from './design-provider'
+import { keepFinger } from './keep-finger'
 
 // A whole bar goes along with the finger, or only its end.
 export type CarryGrip = 'all' | 'end'
@@ -433,9 +434,7 @@ export function useCarry({
 
       return true
     },
-    onResponderGrant: function stopNativeScrolling() {
-      return true
-    },
+    onResponderGrant: keepFinger,
     onResponderMove: follow,
     onResponderRelease: release,
     onResponderTerminate: letGo,

@@ -63,7 +63,6 @@ const CAROUSEL_CASES: readonly CarouselCase[] = [
 
 const sampleWidth = 280
 const slideFrameHeight = 176
-const frameBorderWidth = 1
 
 const looks = StyleSheet.create({
   sample: {
@@ -78,7 +77,7 @@ const looks = StyleSheet.create({
     fontSize: design.labelSize,
   },
   frame: {
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.secondary,
@@ -93,7 +92,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     margin: design.actionGap,
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.background,
@@ -160,9 +159,7 @@ function pickDirectionLooks(orientation: CarouselSampleOrientation) {
 }
 
 function showSampleCaption(caption: string, showsCaption: boolean) {
-  const isCaptionHidden = showsCaption == false
-
-  if (isCaptionHidden) {
+  if (showsCaption == false) {
     return null
   }
 
@@ -180,9 +177,7 @@ function pickSampleLook(fillsTile: boolean) {
 }
 
 function showDotRow(isShown: boolean) {
-  const isHidden = isShown == false
-
-  if (isHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -199,7 +194,6 @@ export function CarouselSample({
   showsDots = false,
   visibleCount = 1,
 }: CarouselSampleProps) {
-  const isDotRowShown = showsDots == true
   const shownCaption = showSampleCaption(caption, showsCaption)
   const sampleLook = pickSampleLook(fillsTile)
   const directionLooks = pickDirectionLooks(orientation)
@@ -219,7 +213,7 @@ export function CarouselSample({
           </CarouselContent>
         </View>
 
-        {showDotRow(isDotRowShown)}
+        {showDotRow(showsDots == true)}
 
         <View style={directionLooks.controls}>
           <CarouselPrevious

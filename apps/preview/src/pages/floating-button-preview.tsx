@@ -73,7 +73,6 @@ export function FloatingButtonPreview() {
 }
 
 const pageHeight = 168
-const pageBorderWidth = 1
 
 const looks = StyleSheet.create({
   page: {
@@ -81,7 +80,7 @@ const looks = StyleSheet.create({
     width: '100%',
     height: pageHeight,
     overflow: 'hidden',
-    borderWidth: pageBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.secondary,

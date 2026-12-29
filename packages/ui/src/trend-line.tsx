@@ -94,12 +94,12 @@ export function TrendLine({
   showChange = true,
   goodDirection = 'up',
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('trendLine', englishWords, ownWords)
+  const words = useWords('trendLine', englishWords, passedWords)
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const plot = PLOTS[size]

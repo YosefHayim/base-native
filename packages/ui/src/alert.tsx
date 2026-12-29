@@ -84,9 +84,7 @@ function AlertActionButton({
   onPress,
   variant,
 }: AlertActionButtonProps) {
-  const isPressMissing = onPress == null
-
-  if (isPressMissing) {
+  if (onPress == null) {
     return <Button label={label} size="sm" variant={variant} />
   }
 
@@ -114,21 +112,15 @@ function createAlertActions(
   }: AlertActionFields,
   looks: Looks,
 ) {
-  const isStacked = layout == 'stacked'
-
-  if (isStacked) {
+  if (layout == 'stacked') {
     return null
   }
 
-  const isConfirmMissing = confirmLabel == null
-
-  if (isConfirmMissing) {
+  if (confirmLabel == null) {
     return null
   }
 
-  const isDismissMissing = dismissLabel == null
-
-  if (isDismissMissing) {
+  if (dismissLabel == null) {
     return null
   }
 
@@ -237,10 +229,9 @@ export function AlertTitle({ children, style }: AlertTextProps) {
   const variant = useContext(SharedAlertVariant)
   const chosenLook = pickAlertLook(variant, looks)
   const alertTitleLook = [looks.title, chosenLook.title, style]
-  const titleLineCount = 1
 
   return (
-    <Text numberOfLines={titleLineCount} style={alertTitleLook}>
+    <Text numberOfLines={1} style={alertTitleLook}>
       {children}
     </Text>
   )
@@ -259,8 +250,6 @@ export function AlertDescription({ children, style }: AlertTextProps) {
   return <Text style={alertDescriptionLook}>{children}</Text>
 }
 
-const alertBorderWidth = 1
-const alertTextFlex = 1
 const alertLineHeight = 20
 
 function describeLooks(design: Design) {
@@ -273,7 +262,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
       paddingHorizontal: design.buttonPaddingHorizontal,
       paddingVertical: design.buttonPaddingSmall,
-      borderWidth: alertBorderWidth,
+      borderWidth: 1,
       borderRadius: design.radiusNotice,
     },
     defaultPlate: {
@@ -298,8 +287,8 @@ function describeLooks(design: Design) {
       gap: design.dialogGap,
     },
     words: {
-      flexGrow: alertTextFlex,
-      flexShrink: alertTextFlex,
+      flexGrow: 1,
+      flexShrink: 1,
       gap: 2,
     },
     actions: {
@@ -383,9 +372,7 @@ function readActionsLook(
   layout: AlertLayout,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isFloating = layout == 'floating'
-
-  if (isFloating) {
+  if (layout == 'floating') {
     return [looks.actions, looks.floatingActions]
   }
 

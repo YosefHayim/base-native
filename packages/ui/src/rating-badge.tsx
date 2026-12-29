@@ -70,14 +70,14 @@ export function RatingBadge({
   value,
   size = 'md',
   variant = 'dark',
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const locale = useLocale()
-  const words = useWords('ratingBadge', englishWords, ownWords)
+  const words = useWords('ratingBadge', englishWords, passedWords)
   const rating = keepRatingInRange(value)
   const shownEntrance = entrance ?? design.motion.entrance
   const litRating = useGlide({

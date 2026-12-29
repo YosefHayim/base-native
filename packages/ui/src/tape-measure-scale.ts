@@ -66,7 +66,7 @@ export function readTickValue(tick: number, step: number): number {
 
 export function readKeyTarget(
   key: string,
-  held: number,
+  settledValue: number,
   scale: TapeScale & { pageSteps: number; isRightToLeft: boolean },
 ): number | null {
   let forwardKey = 'ArrowRight'
@@ -80,19 +80,19 @@ export function readKeyTarget(
   const page = scale.step * scale.pageSteps
 
   if (key == forwardKey || key == 'ArrowUp') {
-    return settleOnStep(held + scale.step, scale)
+    return settleOnStep(settledValue + scale.step, scale)
   }
 
   if (key == backwardKey || key == 'ArrowDown') {
-    return settleOnStep(held - scale.step, scale)
+    return settleOnStep(settledValue - scale.step, scale)
   }
 
   if (key == 'PageUp') {
-    return settleOnStep(held + page, scale)
+    return settleOnStep(settledValue + page, scale)
   }
 
   if (key == 'PageDown') {
-    return settleOnStep(held - page, scale)
+    return settleOnStep(settledValue - page, scale)
   }
 
   if (key == 'Home') {

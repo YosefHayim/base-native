@@ -36,6 +36,7 @@ import type { SharedWords, SomeWords } from './language'
 import { ArrowUpMark, CloseMark, PlusMark } from './marks'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type ChatFileStatus = 'uploading' | 'complete' | 'failed'
@@ -118,21 +119,20 @@ export function ChatInput({
   disabled = false,
   label,
   placeholder,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ChatInputProps) {
   const words = useWords('chatInput', englishWords, {
-    ...ownWords,
-    message: label ?? ownWords?.message,
-    writeAMessage: placeholder ?? ownWords?.writeAMessage,
+    ...passedWords,
+    message: label ?? passedWords?.message,
+    writeAMessage: placeholder ?? passedWords?.writeAMessage,
   })
 
-  const [storedText, setStoredText] = useState(defaultValue)
+  const [text, changeText] = useOwnValue(value, defaultValue, onChangeText)
   const [isFocused, setIsFocused] = useState(false)
   const fieldRef = useRef<TextInputInstance | null>(null)
   const looks = useLooks(describeLooks)
-  const text = value ?? storedText
   const canSend = canSendMessage({ text, files, busy, disabled })
 
   useImperativeHandle(
@@ -146,11 +146,6 @@ export function ChatInput({
     },
     [],
   )
-
-  function changeText(nextText: string) {
-    setStoredText(nextText)
-    onChangeText?.(nextText)
-  }
 
   function sendMessage() {
     if (canSend == false) {

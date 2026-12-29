@@ -22,6 +22,7 @@ import {
 } from './saved-cards-rules'
 import { Text } from './text'
 import { useMovedRowGuard } from './use-moved-row-guard'
+import { useOwnValue } from './use-own-value'
 import { useToday } from './use-today'
 import { useUndoSeconds } from './use-undo-hold'
 import { useWords } from './use-words'
@@ -78,17 +79,17 @@ export function SavedCards({
   undoSeconds = 8,
   today,
   label,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('savedCards', englishWords, ownWords)
+  const words = useWords('savedCards', englishWords, passedWords)
   const title = label ?? words.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
 
-  const [storedCardId, setStoredCardId] = useState(defaultValue)
+  const [chosenCardId, setChosenCardId] = useOwnValue(value, defaultValue)
   const [isEditing, setIsEditing] = useState(false)
   const [removals, setRemovals] = useState<Record<string, Removal>>({})
   // Removed cards with somebody on their row. Their time to undo stands still.
@@ -100,12 +101,6 @@ export function SavedCards({
   const [lostCardId, setLostCardId] = useState<string | null>(null)
   const [failedCardId, setFailedCardId] = useState<string | null>(null)
   const [spokenWords, setSpokenWords] = useState('')
-
-  let chosenCardId = storedCardId
-
-  if (value !== undefined) {
-    chosenCardId = value
-  }
 
   const shownCards = cards.filter(function isStillThere(card) {
     return removals[card.id] != 'gone'
@@ -133,7 +128,7 @@ export function SavedCards({
 
   if (isChoiceLost && lostCardId != chosenCardId) {
     setLostCardId(chosenCardId)
-    setStoredCardId(null)
+    setChosenCardId(null)
   }
 
   // The same card can be chosen and lost once more.
@@ -149,7 +144,7 @@ export function SavedCards({
   const isEditingNow = canEdit && isEditing
 
   function chooseCard(cardId: string | null) {
-    setStoredCardId(cardId)
+    setChosenCardId(cardId)
     onValueChange?.(cardId)
   }
 

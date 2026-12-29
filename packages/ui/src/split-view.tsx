@@ -27,6 +27,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FirstFrameRules } from './first-frame-rules'
 import { Icon, type IconName } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import { SplitViewDivider } from './split-view-divider'
 import { giveFocusBack, readFocusedElement } from './split-view-focus'
@@ -41,6 +42,7 @@ import { focusFirstButton } from './undo-focus'
 import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -108,19 +110,23 @@ export function SplitView({
   leastListWidth = 240,
   leastDetailWidth = 320,
   backButton = true,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: SplitViewProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('splitView', englishSplitViewWords, ownWords)
+  const words = useWords('splitView', englishSplitViewWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
     onOpenChange,
   )
   const [viewWidth, setViewWidth] = useState(NOT_MEASURED)
-  const [storedListWidth, setStoredListWidth] = useState(defaultListWidth)
+  const [settledListWidth, changeListWidth] = useOwnValue(
+    listWidth,
+    defaultListWidth,
+    onListWidthChange,
+  )
   const [movedListWidth, setMovedListWidth] = useState<number | null>(null)
 
   const viewId = `split-view-${useId().replaceAll(':', '')}`
@@ -128,7 +134,7 @@ export function SplitView({
   const isMeasured = viewWidth != NOT_MEASURED
   const isSplit = isMeasured && hasRoomForBoth(limits)
   const isStacked = isMeasured && isSplit == false
-  const wantedListWidth = movedListWidth ?? listWidth ?? storedListWidth
+  const wantedListWidth = movedListWidth ?? settledListWidth
   const shownListWidth = limitListWidth(wantedListWidth, limits)
 
   const shownDetail = useLastDetail(detail, isOpen)
@@ -147,8 +153,7 @@ export function SplitView({
 
   function settleListWidth(nextWidth: number) {
     setMovedListWidth(null)
-    setStoredListWidth(nextWidth)
-    onListWidthChange?.(nextWidth)
+    changeListWidth(nextWidth)
   }
 
   function pickListPlace() {
@@ -450,6 +455,8 @@ function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
     event.preventDefault()
     start.current = event.nativeEvent.pageX
     latest.current = { share: 0, time: Date.now(), speed: 0 }
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

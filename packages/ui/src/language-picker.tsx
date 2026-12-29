@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
@@ -22,6 +22,7 @@ import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { PickerLanguage } from './language-picker-rules'
@@ -62,16 +63,20 @@ export function LanguagePicker({
   onContinue,
   onBack,
   insets,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: LanguagePickerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('languagePicker', englishLanguagePickerWords, ownWords)
+  const words = useWords(
+    'languagePicker',
+    englishLanguagePickerWords,
+    passedWords,
+  )
   const locale = useLocale()
   const vibrate = useVibration()
   const phoneLocale = usePhoneLocale(phoneLanguage)
-  const [storedCode, setStoredCode] = useState(defaultValue)
+  const [currentCode, setCurrentCode] = useOwnValue(value, defaultValue)
 
   const shownLanguages = useMemo(
     function describeAll() {
@@ -80,11 +85,7 @@ export function LanguagePicker({
     [languages, locale],
   )
   const firstLanguage = findPhoneLanguage(shownLanguages, phoneLocale)
-  let chosenCode = storedCode
-
-  if (value !== undefined) {
-    chosenCode = value
-  }
+  let chosenCode = currentCode
 
   // On a whole screen the language of the phone is already chosen, so most
   // people only press the button.
@@ -97,7 +98,7 @@ export function LanguagePicker({
   })
 
   function choose(code: string) {
-    setStoredCode(code)
+    setCurrentCode(code)
 
     if (code != chosenCode) {
       vibrate('tick')
@@ -203,11 +204,11 @@ function ContinueFooter({
 }
 
 // A page that is built ahead of time doesn't know its visitor yet.
-function usePhoneLocale(ownPhoneLanguage: string | undefined): string {
+function usePhoneLocale(passedPhoneLanguage: string | undefined): string {
   const isInBuiltPage = useIsInBuiltPage()
 
-  if (ownPhoneLanguage != null) {
-    return ownPhoneLanguage
+  if (passedPhoneLanguage != null) {
+    return passedPhoneLanguage
   }
 
   if (isInBuiltPage) {

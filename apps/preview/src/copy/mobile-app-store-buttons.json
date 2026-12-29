@@ -4,11 +4,16 @@
   "showcaseLine": "Live departures and your ticket on your phone.",
   "showcaseOpening": "Opening",
   "showcaseBack": "Go back",
-  "description": "Buttons that open your app's page in four app stores. The logos are real, but the buttons are not the official badges. For ads, posters and other marketing, each store has its own badge to download and rules for using it.",
+  "description": "Buttons that open your app's page in four app stores. They are drawn close to the badges of the stores, but they are not the official ones.",
+  "officialBefore": "A shop page or an ad needs the picture the store gives you:",
+  "officialApple": "App Store badge",
+  "officialGoogle": "Google Play badge",
+  "officialSamsung": "Galaxy Store badge",
+  "officialHuawei": "AppGallery badge",
   "filledTitle": "Filled",
-  "filledNote": "A solid plate, in the medium and the large size. Press one to open that store.",
+  "filledNote": "Black with a thin gray line, on a light and on a dark page, in the medium and the large size. Press one to open that store. Leave a quarter of its height empty around it, as Apple and Google ask.",
   "outlinedTitle": "Outlined",
-  "outlinedNote": "A quiet plate with a thin border. The logos keep their colors.",
+  "outlinedNote": "White with a black line. Apple asks for the black one when several stores stand together.",
   "languagesTitle": "Other languages",
   "languagesNote": "The button grows with a long name. In a right-to-left language the logo moves to the right.",
   "germanCaseName": "Long German name",
@@ -28,7 +33,7 @@
   "appGalleryName": "AppGallery",
   "installCommand": "npx touchmade add mobile-app-store-buttons",
   "manualImport": "import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'",
-  "codeSample": "import { Linking } from 'react-native'\nimport { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'\n\nconst APP_STORE_PAGE = 'https://apps.apple.com/app/id000000000'\n\nexport function StoreButtonSample() {\n  function openAppStore() {\n    Linking.openURL(APP_STORE_PAGE)\n  }\n\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      eyebrow=\"Download on the\"\n      storeName=\"App Store\"\n      onPress={openAppStore}\n    />\n  )\n}",
+  "codeSample": "import { Linking } from 'react-native'\nimport { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'\n\nconst APP_STORE_PAGE = 'https://apps.apple.com/app/id000000000'\n\nexport function StoreButtonSample() {\n  function openAppStore() {\n    Linking.openURL(APP_STORE_PAGE)\n  }\n\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      onPress={openAppStore}\n    />\n  )\n}",
   "api": [
     {
       "name": "store",
@@ -38,12 +43,12 @@
     {
       "name": "eyebrow",
       "kind": "string",
-      "notes": "Required. The small line above the store name."
+      "notes": "The small line above the store name. Without it, the English words of the store itself. Apple and Google have their own translations."
     },
     {
       "name": "storeName",
       "kind": "string",
-      "notes": "Required. The larger store name."
+      "notes": "The larger store name. Without it, the name the store writes. Apple asks to keep App Store in English."
     },
     {
       "name": "onPress",

@@ -31,9 +31,8 @@ export function BrandIcon({
   const definition = readBrandIconDefinition(name)
   const size = width ?? height ?? 24
   const iconHeight = height ?? width ?? size
-  const isMonochrome = color != null
   const shadeId = useId()
-  const artwork = isMonochrome ? definition.monoSvg : definition.svg
+  const artwork = color != null ? definition.monoSvg : definition.svg
   const xml = artwork.replaceAll(BRAND_SHADE_ID, shadeId)
   const fill = color ?? design.foreground
 

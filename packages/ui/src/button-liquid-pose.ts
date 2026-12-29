@@ -135,13 +135,12 @@ export function readCorner(box: ButtonBox, roundness: number): number {
 }
 
 export function createRestingPose(goal: ButtonGoal): ButtonPose {
-  const isAsking = goal.moment == 'asking'
   const pose: ButtonPose = {
     springs: createSprings(),
     moment: goal.moment,
     secondsInMoment: 60,
     joiningSeconds: 0,
-    isSplit: isAsking,
+    isSplit: goal.moment == 'asking',
     hasNeck: false,
     nudgeNumber: goal.nudge.number,
   }

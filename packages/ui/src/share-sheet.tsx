@@ -156,10 +156,10 @@ function PanelBody({
   people = [],
   targets = [],
   actions = [],
-  words: ownWords,
+  words: passedWords,
   style,
 }: SharePanelProps) {
-  const words = useWords('shareSheet', englishWords, ownWords)
+  const words = useWords('shareSheet', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const [sendStates, setSendStates] = useState<Record<string, SendState>>({})

@@ -4,13 +4,17 @@ import {
   type RefObject,
   useContext,
   useEffect,
+  useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from 'react'
 import {
+  FlatList,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -19,11 +23,15 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { PlacedMessage } from './conversation-lines'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { ArrowDownMark } from './marks'
+import { createRowPlaces } from './message-row-places'
+import { pickReadingOrderScroll } from './reading-order-scroll'
+import { useConversationPlace } from './use-conversation-place'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -50,24 +58,32 @@ type MessageScrollerDirection = 'start' | 'end'
 interface ScrollerMeasure {
   offsetY: number
   viewportHeight: number
-  innerWidth: number
   innerHeight: number
+}
+
+// How MessageScrollerList goes somewhere. The viewport scrolls by itself.
+interface MessageListControls {
+  goToMessage: (messageId: string) => void
+  goToNewest: () => void
+  goToOldest: () => void
 }
 
 interface ScrollerShare {
   isEndVisible: boolean
   isScrollable: boolean
   isStartVisible: boolean
-  rememberInnerSize: (innerWidth: number, innerHeight: number) => void
-  rememberMeasure: (nextMeasure: ScrollerMeasure) => void
-  rememberViewportHeight: (nextHeight: number) => void
+  listControlsRef: RefObject<MessageListControls | null>
+  rememberMeasure: (change: Partial<ScrollerMeasure>) => void
   scrollToEnd: () => void
+  scrollToMessage: (messageId: string) => void
   scrollToOffset: (nextOffsetY: number) => boolean
   scrollToStart: () => void
 }
 
 interface MessageScrollerControls {
   scrollToEnd: () => void
+  // Only for MessageScrollerList. It knows its messages by their id.
+  scrollToMessage: (messageId: string) => void
   scrollToStart: () => void
 }
 
@@ -102,6 +118,38 @@ interface MessageScrollerItemProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface MessageScrollerListProps<Message extends PlacedMessage> {
+  // The oldest first. One that is yours comes into sight when you send it.
+  messages: readonly Message[]
+  renderMessage: (message: Message) => ReactNode
+  // Over the oldest message, such as a button that loads more.
+  header?: ReactNode
+  // Under the newest message, such as somebody who is writing.
+  footer?: ReactNode
+  onReachOldest?: () => void
+  itemStyle?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>
+}
+
+interface ScrollerListLine<Message extends PlacedMessage> {
+  kind: 'message'
+  key: string
+  message: Message
+}
+
+interface ListMeasure {
+  // How far the newest message is scrolled away.
+  scrolledUp: number
+  viewportHeight: number
+  innerHeight: number
+}
+
+interface DrawnMessageProps<Message extends PlacedMessage> {
+  message: Message
+  renderMessage: (message: Message) => ReactNode
+  style: StyleProp<ViewStyle>
+}
+
 interface MessageScrollerButtonProps {
   // What a screen reader says for the arrow. Nothing is shown.
   label?: string
@@ -133,9 +181,8 @@ type TurnLook = Looks['turned'] | null
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
   const looks = useLooks(describeLooks)
   const turnLook = pickTurnLook(direction, looks)
-  const isTurnMissing = turnLook == null
 
-  if (isTurnMissing) {
+  if (turnLook == null) {
     return <ArrowDownMark />
   }
 
@@ -153,9 +200,7 @@ function MessageScrollerCustomFace({
   const looks = useLooks(describeLooks)
   const turnLook = pickTurnLook(direction, looks)
 
-  const isTurnMissing = turnLook == null
-
-  if (isTurnMissing) {
+  if (turnLook == null) {
     return <View>{children}</View>
   }
 
@@ -185,44 +230,39 @@ export function MessageScrollerProvider({
   const isMotionReduced = useReducedMotion()
   const isScrollAnimated = isMotionReduced == false
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
-  const [measure, setMeasure] = useState(EMPTY_MEASURE)
+  const listControlsRef = useRef<MessageListControls | null>(null)
 
-  function rememberInnerSize(innerWidth: number, innerHeight: number) {
-    function keepMeasure(currentMeasure: ScrollerMeasure) {
-      return replaceInnerSize(currentMeasure, innerWidth, innerHeight)
-    }
+  // Every step of a scroll changes the measure. Only these three answers draw
+  // the messages again, so a scroll in the middle of a chat draws nothing.
+  const measureRef = useRef(EMPTY_MEASURE)
+  const [isStartVisible, setIsStartVisible] = useState(true)
+  const [isEndVisible, setIsEndVisible] = useState(true)
+  const [isScrollable, setIsScrollable] = useState(false)
 
-    setMeasure(keepMeasure)
+  function rememberMeasure(change: Partial<ScrollerMeasure>) {
+    const measure = { ...measureRef.current, ...change }
+
+    measureRef.current = measure
+    setIsStartVisible(readIsStartVisible(measure))
+    setIsEndVisible(readIsEndVisible(measure))
+    setIsScrollable(readIsScrollable(measure))
   }
 
-  function rememberMeasure(nextMeasure: ScrollerMeasure) {
-    function keepMeasure(currentMeasure: ScrollerMeasure) {
-      const isSame = readIsSameMeasure(currentMeasure, nextMeasure)
-
-      if (isSame) {
-        return currentMeasure
-      }
-
-      return nextMeasure
-    }
-
-    setMeasure(keepMeasure)
-  }
-
-  function rememberViewportHeight(nextHeight: number) {
-    function keepMeasure(currentMeasure: ScrollerMeasure) {
-      return replaceViewportHeight(currentMeasure, nextHeight)
-    }
-
-    setMeasure(keepMeasure)
+  function scrollToMessage(messageId: string) {
+    listControlsRef.current?.goToMessage(messageId)
   }
 
   function scrollToStart() {
+    const listControls = listControlsRef.current
+
+    if (listControls != null) {
+      listControls.goToOldest()
+      return
+    }
+
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return
     }
 
@@ -230,11 +270,16 @@ export function MessageScrollerProvider({
   }
 
   function scrollToEnd() {
+    const listControls = listControlsRef.current
+
+    if (listControls != null) {
+      listControls.goToNewest()
+      return
+    }
+
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return
     }
 
@@ -244,9 +289,7 @@ export function MessageScrollerProvider({
   function scrollToOffset(nextOffsetY: number) {
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return false
     }
 
@@ -256,13 +299,13 @@ export function MessageScrollerProvider({
   }
 
   const share: ScrollerShare = {
-    isEndVisible: readIsEndVisible(measure),
-    isScrollable: readIsScrollable(measure),
-    isStartVisible: readIsStartVisible(measure),
-    rememberInnerSize,
+    isEndVisible,
+    isScrollable,
+    isStartVisible,
+    listControlsRef,
     rememberMeasure,
-    rememberViewportHeight,
     scrollToEnd,
+    scrollToMessage,
     scrollToOffset,
     scrollToStart,
   }
@@ -306,11 +349,13 @@ export function MessageScrollerViewport({
   }
 
   function rememberViewport(layoutEvent: LayoutChangeEvent) {
-    shared.rememberViewportHeight(layoutEvent.nativeEvent.layout.height)
+    shared.rememberMeasure({
+      viewportHeight: layoutEvent.nativeEvent.layout.height,
+    })
   }
 
-  function publishInnerSize(innerWidth: number, innerHeight: number) {
-    shared.rememberInnerSize(innerWidth, innerHeight)
+  function publishInnerSize(_innerWidth: number, innerHeight: number) {
+    shared.rememberMeasure({ innerHeight })
   }
 
   return (
@@ -351,31 +396,23 @@ export function MessageScrollerItem({
   const placedOffsetRef = useRef<number | null>(null)
 
   function placeAnchor() {
-    const isNotAnchor = scrollAnchor == false
-
-    if (isNotAnchor) {
+    if (scrollAnchor == false) {
       return
     }
 
-    const hasAnchored = hasAnchoredRef.current
-
-    if (hasAnchored) {
+    if (hasAnchoredRef.current) {
       return
     }
 
     const placedOffset = placedOffsetRef.current
 
-    const isUnplaced = placedOffset == null
-
-    if (isUnplaced) {
+    if (placedOffset == null) {
       return
     }
 
     const didPlace = shared.scrollToOffset(placedOffset)
 
-    const isNotPlaced = didPlace == false
-
-    if (isNotPlaced) {
+    if (didPlace == false) {
       return
     }
 
@@ -390,9 +427,7 @@ export function MessageScrollerItem({
     placeAnchor()
   }
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View onLayout={rememberRowLayout}>{children}</View>
   }
 
@@ -403,27 +438,244 @@ export function MessageScrollerItem({
   )
 }
 
+// For chats of any length: only the messages near the screen are drawn. It
+// stands in place of the viewport, the content and the items.
+export function MessageScrollerList<Message extends PlacedMessage>(
+  props: MessageScrollerListProps<Message>,
+) {
+  const { messages } = props
+  const [lastMessages, setLastMessages] = useState(messages)
+  const [chatNumber, setChatNumber] = useState(0)
+
+  // A chat that is empty while it loads says nothing about which one it is.
+  if (messages != lastMessages && messages.length > 0) {
+    setLastMessages(messages)
+
+    if (isAnotherChat(lastMessages, messages)) {
+      setChatNumber(chatNumber + 1)
+    }
+  }
+
+  // Another chat opens at its own newest message, not where this one was read.
+  return <OneChatList key={chatNumber} {...props} />
+}
+
+function isAnotherChat(
+  lastMessages: readonly PlacedMessage[],
+  messages: readonly PlacedMessage[],
+) {
+  const messageIds = new Set(
+    messages.map(function readId({ id }) {
+      return id
+    }),
+  )
+  const hasSharedMessage = lastMessages.some(function isStillThere({ id }) {
+    return messageIds.has(id)
+  })
+
+  return lastMessages.length > 0 && hasSharedMessage == false
+}
+
+function OneChatList<Message extends PlacedMessage>({
+  messages,
+  renderMessage,
+  header,
+  footer,
+  onReachOldest,
+  itemStyle,
+  style,
+}: MessageScrollerListProps<Message>) {
+  const looks = useLooks(describeLooks)
+  const { listControlsRef, rememberMeasure } = useScrollerShare()
+  const listMeasureRef = useRef(EMPTY_LIST_MEASURE)
+  const [rowPlaces] = useState(createRowPlaces)
+
+  const newestFirst = useMemo(
+    function listNewestFirst() {
+      const lines = messages.map(
+        function describeLine(message): ScrollerListLine<Message> {
+          return { kind: 'message', key: message.id, message }
+        },
+      )
+
+      return lines.reverse()
+    },
+    [messages],
+  )
+
+  const {
+    list,
+    room,
+    keptPlace,
+    goToMessage,
+    goToNewest,
+    rememberRow,
+    followContent,
+    measureRoom,
+    followScroll,
+    followDrag,
+    followKeys,
+  } = useConversationPlace({
+    messages,
+    lines: newestFirst,
+    isShown: messages.length > 0,
+  })
+
+  useImperativeHandle(listControlsRef, function describeControls() {
+    return {
+      goToMessage,
+      goToNewest,
+      goToOldest() {
+        const oldestMessage = messages[0]
+
+        if (oldestMessage != null) {
+          goToMessage(oldestMessage.id)
+        }
+      },
+    }
+  })
+
+  // The list counts from the newest message up, and the buttons from the oldest
+  // one down.
+  function rememberListMeasure(change: Partial<ListMeasure>) {
+    const measure = { ...listMeasureRef.current, ...change }
+    const { scrolledUp, viewportHeight, innerHeight } = measure
+
+    listMeasureRef.current = measure
+    rememberMeasure({
+      offsetY: innerHeight - viewportHeight - scrolledUp,
+      viewportHeight,
+      innerHeight,
+    })
+  }
+
+  function handleScroll(scrollEvent: NativeSyntheticEvent<NativeScrollEvent>) {
+    const { contentOffset } = scrollEvent.nativeEvent
+
+    followScroll(scrollEvent)
+    rememberListMeasure({ scrolledUp: contentOffset.y })
+  }
+
+  function handleContentSize(_innerWidth: number, innerHeight: number) {
+    followContent()
+    rememberListMeasure({ innerHeight })
+  }
+
+  function handleLayout(layoutEvent: LayoutChangeEvent) {
+    const { height } = layoutEvent.nativeEvent.layout
+
+    measureRoom(layoutEvent)
+    rememberListMeasure({ viewportHeight: height })
+  }
+
+  function showLine({ item: line }: { item: ScrollerListLine<Message> }) {
+    return (
+      <View
+        ref={function remember(row) {
+          rememberRow(line.key, row)
+        }}
+        style={looks.listRow}
+        onLayout={function rememberRowHeight({ nativeEvent }) {
+          rowPlaces.rememberRowHeight(line.key, nativeEvent.layout.height)
+        }}
+      >
+        <DrawnMessage
+          message={line.message}
+          renderMessage={renderMessage}
+          style={itemStyle}
+        />
+      </View>
+    )
+  }
+
+  function readRowPlace(_lines: unknown, index: number) {
+    return rowPlaces.readPlace(newestFirst, index)
+  }
+
+  function rememberFooterHeight({ nativeEvent }: LayoutChangeEvent) {
+    rowPlaces.rememberHeightBefore(nativeEvent.layout.height)
+  }
+
+  // React Native's types leave out the keys of a browser.
+  const keyWatcher = { onKeyDown: followKeys }
+  // An app often writes isTyping && <TypingDots />, which can be false.
+  const hasFooter = footer != null && footer != false
+
+  return (
+    <View style={[looks.viewport, IS_WEB && looks.ringRoom, style]}>
+      {/* The room is as high as the list, whatever space the style leaves. */}
+      <View ref={room} style={looks.listRoom}>
+        <FlatList
+          {...keyWatcher}
+          contentContainerStyle={looks.listColumn}
+          data={newestFirst}
+          getItemLayout={readRowPlace}
+          initialNumToRender={MESSAGES_AT_FIRST}
+          inverted={true}
+          keyboardShouldPersistTaps="handled"
+          keyExtractor={readLineKey}
+          // Upside down, the head of the list is under the newest message.
+          ListFooterComponent={<View>{header}</View>}
+          ListHeaderComponent={
+            <View
+              style={hasFooter && looks.listFooter}
+              onLayout={rememberFooterHeight}
+            >
+              {footer}
+            </View>
+          }
+          maintainVisibleContentPosition={keptPlace}
+          ref={list}
+          renderItem={showLine}
+          renderScrollComponent={pickReadingOrderScroll()}
+          scrollEventThrottle={16}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          style={LIST_ROOM}
+          windowSize={SCREENS_DRAWN}
+          onContentSizeChange={handleContentSize}
+          onEndReached={onReachOldest}
+          onLayout={handleLayout}
+          onScroll={handleScroll}
+          onScrollBeginDrag={followDrag}
+        />
+      </View>
+    </View>
+  )
+}
+
+// While one message is written word by word, the others are not drawn again.
+function DrawnMessage<Message extends PlacedMessage>({
+  message,
+  renderMessage,
+  style,
+}: DrawnMessageProps<Message>) {
+  return useMemo(
+    function drawMessage() {
+      return <View style={style}>{renderMessage(message)}</View>
+    },
+    [message, renderMessage, style],
+  )
+}
+
 export function MessageScrollerButton({
   label,
   children,
   direction = 'end',
   onPress,
-  words: ownWords,
+  words: passedWords,
   style,
 }: MessageScrollerButtonProps) {
   const looks = useLooks(describeLooks)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
-  const words = useWords('messageScroller', englishWords, ownWords)
+  const words = useWords('messageScroller', englishWords, passedWords)
   const buttonChildren = children ?? null
-  const isHidden = readIsButtonHidden(direction, visibility)
 
   function handlePress() {
     scrollToward(direction, controls)
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -438,7 +690,7 @@ export function MessageScrollerButton({
     return [looks.button, style]
   }
 
-  if (isHidden) {
+  if (readIsButtonHidden(direction, visibility)) {
     return null
   }
 
@@ -479,8 +731,28 @@ function pickArrowLabel(
   return words.goToLatestMessage
 }
 
+function readLineKey({ key }: { key: string }) {
+  return key
+}
+
+const MESSAGES_AT_FIRST = 20
+
+// The one in sight, and three above and below it.
+const SCREENS_DRAWN = 7
+
+const EMPTY_LIST_MEASURE: ListMeasure = {
+  scrolledUp: 0,
+  viewportHeight: 0,
+  innerHeight: 0,
+}
+
+const IS_WEB = Platform.OS == 'web'
+
+// The list keeps the place in a browser by itself, so the browser must not. The
+// ring of the focus stands right around the list, where no message covers it.
+const LIST_ROOM = { flex: 1, overflowAnchor: 'none', outlineOffset: 0 }
+
 const START_MARK_TURN = '180deg'
-const buttonBorderWidth = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -498,13 +770,34 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
       gap: design.dialogGap,
     },
+    // The frame cuts off what is outside, so the ring needs this room in it.
+    ringRoom: {
+      padding: 2,
+    },
+    listRoom: {
+      flex: 1,
+      minHeight: 0,
+    },
+    // A short chat stands at the top. The list is upside down, so that is its end.
+    listColumn: {
+      flexGrow: 1,
+      justifyContent: 'flex-end',
+    },
+    // The oldest message has it too. Getting it only once older ones load above
+    // would move the messages somebody is reading.
+    listRow: {
+      paddingTop: design.dialogGap,
+    },
+    listFooter: {
+      paddingTop: design.dialogGap,
+    },
     button: {
       alignItems: 'center',
       justifyContent: 'center',
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       borderRadius: design.controlHeightSmall,
-      borderWidth: buttonBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
     },
@@ -539,127 +832,43 @@ function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
   return {
     offsetY: scroll.contentOffset.y,
     viewportHeight: scroll.layoutMeasurement.height,
-    innerWidth: scroll.contentSize.width,
     innerHeight: scroll.contentSize.height,
   }
 }
 
-function readIsSameMeasure(
-  left: ScrollerMeasure,
-  right: ScrollerMeasure,
-): boolean {
-  const isOffsetChanged = left.offsetY != right.offsetY
-
-  if (isOffsetChanged) {
-    return false
-  }
-
-  const isViewportChanged = left.viewportHeight != right.viewportHeight
-
-  if (isViewportChanged) {
-    return false
-  }
-
-  const isInnerWidthChanged = left.innerWidth != right.innerWidth
-
-  if (isInnerWidthChanged) {
-    return false
-  }
-
-  const isInnerHeightChanged = left.innerHeight != right.innerHeight
-
-  if (isInnerHeightChanged) {
-    return false
-  }
-
-  return true
+function readIsMeasured(measure: ScrollerMeasure): boolean {
+  return measure.viewportHeight > 0 && measure.innerHeight > 0
 }
 
-function replaceInnerSize(
-  currentMeasure: ScrollerMeasure,
-  innerWidth: number,
-  innerHeight: number,
-): ScrollerMeasure {
-  const isHeightChanged = currentMeasure.innerHeight != innerHeight
-
-  if (isHeightChanged) {
-    return {
-      offsetY: currentMeasure.offsetY,
-      viewportHeight: currentMeasure.viewportHeight,
-      innerWidth,
-      innerHeight,
-    }
-  }
-
-  const isSameWidth = currentMeasure.innerWidth == innerWidth
-
-  if (isSameWidth) {
-    return currentMeasure
-  }
-
-  return {
-    offsetY: currentMeasure.offsetY,
-    viewportHeight: currentMeasure.viewportHeight,
-    innerWidth,
-    innerHeight,
-  }
-}
-
-function replaceViewportHeight(
-  currentMeasure: ScrollerMeasure,
-  nextHeight: number,
-): ScrollerMeasure {
-  const isSameHeight = currentMeasure.viewportHeight == nextHeight
-
-  if (isSameHeight) {
-    return currentMeasure
-  }
-
-  return {
-    offsetY: currentMeasure.offsetY,
-    viewportHeight: nextHeight,
-    innerWidth: currentMeasure.innerWidth,
-    innerHeight: currentMeasure.innerHeight,
-  }
-}
-
+// Before the sizes are known no button shows, or it would flash up in a chat
+// that needs none.
 function readIsStartVisible(measure: ScrollerMeasure): boolean {
-  const isAtStart = measure.offsetY <= EDGE_SLOP
+  if (readIsMeasured(measure) == false) {
+    return true
+  }
 
-  return isAtStart
+  return measure.offsetY <= EDGE_SLOP
 }
 
 function readIsEndVisible(measure: ScrollerMeasure): boolean {
-  const isViewportUnmeasured = measure.viewportHeight == 0
-
-  if (isViewportUnmeasured) {
-    return false
-  }
-
-  const isInnerUnmeasured = measure.innerHeight == 0
-
-  if (isInnerUnmeasured) {
-    return false
+  if (readIsMeasured(measure) == false) {
+    return true
   }
 
   const seenBottom = measure.offsetY + measure.viewportHeight
   const endLine = measure.innerHeight - EDGE_SLOP
-  const isAtEnd = seenBottom >= endLine
 
-  return isAtEnd
+  return seenBottom >= endLine
 }
 
 function readIsScrollable(measure: ScrollerMeasure): boolean {
-  const isTaller = measure.innerHeight > measure.viewportHeight
-
-  return isTaller
+  return measure.innerHeight > measure.viewportHeight
 }
 
 function useScrollerHost(): RefObject<ScrollViewInstance | null> {
   const scrollerRef = useContext(SharedScrollerHost)
-  const isMissingHost = scrollerRef == null
 
-  if (isMissingHost) {
+  if (scrollerRef == null) {
     throw new Error(
       'useMessageScroller must sit inside MessageScrollerProvider',
     )
@@ -671,9 +880,7 @@ function useScrollerHost(): RefObject<ScrollViewInstance | null> {
 function useScrollerShare(): ScrollerShare {
   const shared = useContext(SharedScroller)
 
-  const isMissingShare = shared == null
-
-  if (isMissingShare) {
+  if (shared == null) {
     throw new Error(
       'useMessageScroller must sit inside MessageScrollerProvider',
     )
@@ -741,6 +948,7 @@ export function useMessageScroller(): MessageScrollerControls {
 
   return {
     scrollToEnd: shared.scrollToEnd,
+    scrollToMessage: shared.scrollToMessage,
     scrollToStart: shared.scrollToStart,
   }
 }
@@ -766,7 +974,6 @@ const EDGE_SLOP = 8
 const EMPTY_MEASURE: ScrollerMeasure = {
   offsetY: 0,
   viewportHeight: 0,
-  innerWidth: 0,
   innerHeight: 0,
 }
 

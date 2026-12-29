@@ -18,8 +18,7 @@ const COPY_BUTTON_MARGIN = -6
 const COPY_ICON_SIDE = 16
 const ICON_STROKE_WIDTH = 1.5
 
-const isWeb = Platform.OS == 'web'
-const canUseNativeDriver = isWeb == false
+const canUseNativeDriver = Platform.OS != 'web'
 
 interface CopyCodeButtonProps {
   sample: string
@@ -43,15 +42,11 @@ interface MarkFadeDone {
 type MarkPhase = 'idle' | 'shown'
 
 function isRecord(host: unknown): host is Record<string, unknown> {
-  const isObject = typeof host == 'object'
-
-  if (isObject == false) {
+  if (typeof host != 'object') {
     return false
   }
 
-  const isNull = host == null
-
-  if (isNull) {
+  if (host == null) {
     return false
   }
 
@@ -70,9 +65,8 @@ function isClipboardHost(host: object): host is ClipboardHost {
   }
 
   const navigatorHost = host.navigator
-  const isNavigatorRecord = isRecord(navigatorHost)
 
-  if (isNavigatorRecord == false) {
+  if (isRecord(navigatorHost) == false) {
     return false
   }
 
@@ -83,16 +77,14 @@ function isClipboardHost(host: object): host is ClipboardHost {
   }
 
   const clipboardHost = readField(navigatorHost, 'clipboard')
-  const isClipboardRecord = isRecord(clipboardHost)
 
-  if (isClipboardRecord == false) {
+  if (isRecord(clipboardHost) == false) {
     return false
   }
 
   const writeText = readField(clipboardHost, 'writeText')
-  const canWrite = typeof writeText == 'function'
 
-  if (canWrite == false) {
+  if (typeof writeText != 'function') {
     return false
   }
 
@@ -100,16 +92,13 @@ function isClipboardHost(host: object): host is ClipboardHost {
 }
 
 export async function writeClipboardSample(sample: string): Promise<boolean> {
-  const isBrowser = Platform.OS == 'web'
-
-  if (isBrowser == false) {
+  if (Platform.OS != 'web') {
     return false
   }
 
   const host: object = globalThis
-  const canCopy = isClipboardHost(host)
 
-  if (canCopy == false) {
+  if (isClipboardHost(host) == false) {
     return false
   }
 
@@ -184,8 +173,7 @@ export function CopyCodeButton({
   const markProgress = useAnimatedValue(0)
   const [markPhase, setMarkPhase] = useState<MarkPhase>('idle')
   const [copyCount, setCopyCount] = useState(0)
-  const isShowingMark = markPhase == 'shown'
-  const buttonLabel = isShowingMark ? copiedLabel : label
+  const buttonLabel = markPhase == 'shown' ? copiedLabel : label
   const copyOpacity = markProgress.interpolate({
     inputRange: [0, 1],
     outputRange: [1, 0],
@@ -245,9 +233,8 @@ export function CopyCodeButton({
 
       return function clearCopiedHold() {
         const pendingHold = holdTimer
-        const isWaiting = pendingHold != null
 
-        if (isWaiting) {
+        if (pendingHold != null) {
           clearTimeout(pendingHold)
         }
 
@@ -260,9 +247,8 @@ export function CopyCodeButton({
   async function handleCopyPress() {
     try {
       const didCopy = await writeClipboardSample(sample)
-      const isFailed = didCopy == false
 
-      if (isFailed) {
+      if (didCopy == false) {
         return
       }
 

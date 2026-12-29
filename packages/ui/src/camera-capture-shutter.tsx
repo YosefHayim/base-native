@@ -16,6 +16,7 @@ import { slideWhileFilming } from './camera-capture-zoom'
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { useTimeScale } from './use-reduced-motion'
 import { neverScrolls } from './web-touches'
 
@@ -115,6 +116,8 @@ export function CameraShutter({
   function startPress(event: GestureResponderEvent) {
     press.current = { pageY: event.nativeEvent.pageY, zoomPlace }
     setIsPressed(true)
+
+    return KEEP_FINGER
   }
 
   function slideForZoom(event: GestureResponderEvent) {

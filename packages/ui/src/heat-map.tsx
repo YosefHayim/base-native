@@ -105,13 +105,13 @@ export function HeatMap({
   min,
   max,
   formatValue = String,
-  words: ownWords,
+  words: passedWords,
   legend = true,
   style,
   entrance,
 }: HeatMapProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('heatMap', englishWords, ownWords)
+  const words = useWords('heatMap', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [heldCell, setHeldCell] = useState<HeatCell | null>(null)

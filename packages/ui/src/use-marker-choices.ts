@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react'
-import { type LayoutChangeEvent, Platform } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  type LayoutRectangle,
+  Platform,
+} from 'react-native'
 
 import {
   findNearestFrame,
@@ -16,11 +20,22 @@ interface MarkerChoicesSettings {
   onChoose: (name: string) => void
   // A narrower marker in the middle of its choice, as on a tab bar.
   markerWidth?: number
+  // The choices stand below each other, so left and width mean top and height.
+  isInColumn?: boolean
 }
 
 interface ChoiceFrame extends MarkerFrame {
   name: string
   height: number
+}
+
+// React Native Web hands over the element that it measured.
+interface BrowserChoice {
+  isConnected: boolean
+  offsetLeft: number
+  offsetTop: number
+  offsetWidth: number
+  offsetHeight: number
 }
 
 export interface MarkerChoices {
@@ -30,8 +45,12 @@ export interface MarkerChoices {
   thickness: number
   // The choice under the marker, also on the way and while a finger carries it.
   shownValue: string | null
+  // Nothing until this one has been measured.
+  readFrame: (name: string) => MarkerFrame | undefined
   followMarker: (center: number) => void
   rememberDisabled: (name: string, isDisabled: boolean) => void
+  // A browser doesn't say when choices move without a new size.
+  measureAgain: () => void
   touches: ReturnType<typeof useMarkerDrag>['touches']
   readChoiceEvents: (name: string) => ChoiceEvents
 }
@@ -48,12 +67,14 @@ export function useMarkerChoices({
   value,
   onChoose,
   markerWidth,
+  isInColumn = false,
 }: MarkerChoicesSettings): MarkerChoices {
   const [frames, setFrames] = useState<readonly ChoiceFrame[]>([])
   const [isPressed, setIsPressed] = useState(false)
   const [passedName, setPassedName] = useState<string | null>(null)
   const touchedName = useRef<string | null>(null)
   const disabledNames = useRef(new Set<string>())
+  const browserChoices = useRef(new Map<string, BrowserChoice>())
 
   const { heldCenter, hasJustDropped, touches } = useMarkerDrag({
     readStartCenter: readTouchedCenter,
@@ -94,8 +115,13 @@ export function useMarkerChoices({
     }
   }
 
+  // The chosen one may be disabled, and the marker still lies on it.
   function followMarker(center: number) {
-    const nearestFrame = findNearestEnabled(center)
+    const possibleFrames = frames.filter(function isPossible({ name }) {
+      return name == value || disabledNames.current.has(name) == false
+    })
+
+    const nearestFrame = findNearestFrame(possibleFrames, center)
 
     if (nearestFrame != null) {
       setPassedName(nearestFrame.name)
@@ -112,18 +138,62 @@ export function useMarkerChoices({
   }
 
   function rememberFrame(name: string, event: LayoutChangeEvent) {
-    const { x, width, height } = event.nativeEvent.layout
+    const browserChoice = readBrowserChoice(event.nativeEvent)
+
+    if (browserChoice != null) {
+      browserChoices.current.set(name, browserChoice)
+      measureAgain()
+      return
+    }
+
+    const nextFrame = describeFrame(name, event.nativeEvent.layout)
+
+    setFrames(function replaceFrame(currentFrames) {
+      const otherFrames = currentFrames.filter(function hasOtherName(frame) {
+        return frame.name != name
+      })
+
+      return [...otherFrames, nextFrame]
+    })
+  }
+
+  // A browser only reports a choice whose size changed, not the ones that it
+  // pushes along, as when the font arrives late. So all are measured together.
+  function measureAgain() {
+    if (Platform.OS != 'web') {
+      return
+    }
+
+    const nextFrames: ChoiceFrame[] = []
+
+    for (const [name, choice] of browserChoices.current) {
+      if (choice.isConnected) {
+        const nextFrame = describeFrame(name, {
+          x: choice.offsetLeft,
+          y: choice.offsetTop,
+          width: choice.offsetWidth,
+          height: choice.offsetHeight,
+        })
+
+        nextFrames.push(nextFrame)
+      }
+    }
+
+    setFrames(nextFrames)
+  }
+
+  function describeFrame(
+    name: string,
+    { x, y, width, height }: LayoutRectangle,
+  ): ChoiceFrame {
+    if (isInColumn) {
+      return { name, left: y, width: height, height: width }
+    }
+
     const shownWidth = markerWidth ?? width
     const left = x + (width - shownWidth) / 2
 
-    setFrames(function placeFrame(currentFrames) {
-      return replaceFrame(currentFrames, {
-        name,
-        left,
-        width: shownWidth,
-        height,
-      })
-    })
+    return { name, left, width: shownWidth, height }
   }
 
   function pickGoal() {
@@ -168,40 +238,27 @@ export function useMarkerChoices({
     goal: pickGoal(),
     thickness: chosenFrame?.height ?? 0,
     shownValue: passedName ?? value,
+    readFrame: findFrame,
     followMarker,
     rememberDisabled,
+    measureAgain,
     touches,
     readChoiceEvents,
   }
 }
 
-function replaceFrame(
-  frames: readonly ChoiceFrame[],
-  nextFrame: ChoiceFrame,
-): ChoiceFrame[] {
-  const oldFrame = frames.find(function hasSameName(frame) {
-    return frame.name == nextFrame.name
-  })
-
-  const otherFrames = frames.filter(function hasOtherName(frame) {
-    return frame.name != nextFrame.name
-  })
-
-  // A browser only reports a choice whose size changed, not the ones after it
-  // that it pushes along. This happens when the font arrives late.
-  if (oldFrame == null || Platform.OS != 'web') {
-    return [...otherFrames, nextFrame]
+function readBrowserChoice(measured: object): BrowserChoice | null {
+  if (Platform.OS != 'web' || 'target' in measured == false) {
+    return null
   }
 
-  const pushedBy = nextFrame.width - oldFrame.width
+  if (isBrowserChoice(measured.target)) {
+    return measured.target
+  }
 
-  const pushedFrames = otherFrames.map(function pushFrame(frame) {
-    if (frame.left < oldFrame.left) {
-      return frame
-    }
+  return null
+}
 
-    return { ...frame, left: frame.left + pushedBy }
-  })
-
-  return [...pushedFrames, nextFrame]
+function isBrowserChoice(target: unknown): target is BrowserChoice {
+  return typeof target == 'object' && target != null && 'offsetLeft' in target
 }

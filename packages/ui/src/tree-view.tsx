@@ -68,13 +68,10 @@ interface TreeBranchNestProps {
 function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isLeaf = hasNoChildren
 
-  if (isLeaf) {
+  if (hasNoChildren) {
     return <View style={looks.chevronSlot} />
   }
-
-  const chevronLook = pickChevronLook(isOpen, looks)
 
   return (
     <View style={looks.chevronSlot}>
@@ -82,7 +79,7 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
         accessibilityElementsHidden={true}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
-        style={chevronLook}
+        style={isOpen && looks.chevronOpen}
       >
         <ChevronRightMark color={design.mutedForeground} />
       </View>
@@ -92,9 +89,8 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
 
 function TreeMark({ mark }: TreeMarkProps) {
   const looks = useLooks(describeLooks)
-  const isMarkMissing = mark == null
 
-  if (isMarkMissing) {
+  if (mark == null) {
     return null
   }
 
@@ -121,9 +117,8 @@ function TreeBranchPlate({
   onPress,
 }: TreeBranchPlateProps) {
   const looks = useLooks(describeLooks)
-  const isLeaf = hasNoChildren
 
-  if (isLeaf) {
+  if (hasNoChildren) {
     return (
       <View style={branchLook}>
         <TreeChevron hasNoChildren={hasNoChildren} isOpen={isOpen} />
@@ -168,21 +163,16 @@ function TreeBranchNest({
   showsConnectors,
 }: TreeBranchNestProps) {
   const looks = useLooks(describeLooks)
-  const isClosed = isOpen == false
 
-  if (isClosed) {
+  if (isOpen == false) {
     return null
   }
 
-  const isEmpty = hasNoChildren
-
-  if (isEmpty) {
+  if (hasNoChildren) {
     return null
   }
 
-  const drawsLine = showsConnectors
-
-  if (drawsLine) {
+  if (showsConnectors) {
     return (
       <View style={looks.connectedNest}>
         <View style={looks.connector} />
@@ -208,9 +198,7 @@ function TreeBranchFace({
   const shownMark = readShownMark(showsMarks, branch.mark)
 
   function handleBranchPress() {
-    const isLeaf = hasNoChildren
-
-    if (isLeaf) {
+    if (hasNoChildren) {
       return
     }
 
@@ -290,7 +278,6 @@ export function TreeView({
 }
 
 const chevronSlotWidth = 16
-const hairline = 1
 const platePadding = chevronSlotWidth / 2
 
 function describeLooks(design: Design) {
@@ -353,7 +340,7 @@ function describeLooks(design: Design) {
       alignItems: 'stretch',
     },
     connector: {
-      width: hairline,
+      width: 1,
       marginStart: chevronSlotWidth,
       backgroundColor: design.border,
     },
@@ -377,23 +364,11 @@ function pickBranchLook(density: TreeSize, looks: Looks): BranchLook {
   }
 }
 
-function pickChevronLook(isOpen: boolean, looks: Looks): StyleProp<ViewStyle> {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  return looks.chevronOpen
-}
-
 function readShownMark(
   showsMarks: boolean,
   mark: string | null,
 ): string | null {
-  const hidesMarks = showsMarks == false
-
-  if (hidesMarks) {
+  if (showsMarks == false) {
     return null
   }
 

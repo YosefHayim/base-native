@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 import { DatePicker } from 'touchmade/date-picker'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/date-picker.json'
 
@@ -149,7 +151,11 @@ async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
 
   await expect(visit).toHaveTextContent('Mar 09 2027 09:00')
 
-  await expect(day).toHaveAccessibleName(`Open calendar, ${day.textContent}`)
+  await expect(day).toHaveTextContent('March 9, 2027')
+  await expect(day).toHaveTextContent('Tue')
+  await expect(day).toHaveAccessibleName(
+    'Open calendar, Tuesday, March 9, 2027',
+  )
   await userEvent.click(day)
   await userEvent.click(screen.getByRole('button', { name: 'March 8, 2027' }))
 
@@ -178,3 +184,91 @@ export const CalendarCard: Story = {
 export const Range: Story = {
   render: RangePicker,
 }
+
+function ChosenTuesday() {
+  return <DatePicker value={new Date(2027, 2, 9)} />
+}
+
+async function showTheWholeWeekday({ canvas }: PlayStep) {
+  const field = canvas.getByRole('button', {
+    name: 'Open calendar, Tuesday, March 9, 2027',
+  })
+  const weekday = canvas.getByText('Tue')
+
+  // As a phone draws it for somebody who chose the largest text.
+  weekday.style.fontSize = '36px'
+  weekday.style.lineHeight = '54px'
+
+  const weekdayFrame = weekday.getBoundingClientRect()
+  const leafFrame = weekday.parentElement?.getBoundingClientRect()
+  const fieldFrame = field.getBoundingClientRect()
+
+  await expect(leafFrame?.bottom).toBeGreaterThanOrEqual(weekdayFrame.bottom)
+  await expect(fieldFrame.bottom).toBeGreaterThan(weekdayFrame.bottom)
+}
+
+export const LargeText: Story = {
+  play: showTheWholeWeekday,
+  render: ChosenTuesday,
+}
+
+const roomyDesign = createDesign({ density: 'roomy' })
+
+function NarrowCards() {
+  return (
+    <View testID="narrow page" style={looks.narrowPage}>
+      <DatePicker layout="calendarCard" value={new Date(2027, 2, 9)} />
+
+      <DesignProvider design={roomyDesign}>
+        <DatePicker layout="calendarCard" value={new Date(2026, 4, 9)} />
+      </DesignProvider>
+    </View>
+  )
+}
+
+async function reachTheLastWeekday({ canvas }: PlayStep) {
+  const page = canvas.getByTestId('narrow page').getBoundingClientRect()
+  const saturday = canvas.getByRole('button', { name: 'March 13, 2027' })
+  const roomySaturday = canvas.getByRole('button', { name: 'May 16, 2026' })
+
+  await expect(saturday.getBoundingClientRect().right).toBeLessThan(page.right)
+
+  const { scrollWidth, clientWidth } = findSidewaysScroller(saturday)
+
+  await expect(scrollWidth).toBe(clientWidth)
+
+  // The large days need more room, so their month scrolls.
+  const scroller = findSidewaysScroller(roomySaturday)
+
+  scroller.scrollLeft = 1000
+
+  await expect(roomySaturday.getBoundingClientRect().right).toBeLessThan(
+    page.right,
+  )
+}
+
+function findSidewaysScroller(element: HTMLElement) {
+  let scroller = element
+
+  while (
+    scroller.parentElement != null &&
+    getComputedStyle(scroller).overflowX != 'auto'
+  ) {
+    scroller = scroller.parentElement
+  }
+
+  return scroller
+}
+
+export const NarrowCard: Story = {
+  play: reachTheLastWeekday,
+  render: NarrowCards,
+}
+
+const looks = StyleSheet.create({
+  // Little more than the seven days of a month.
+  narrowPage: {
+    gap: 24,
+    width: 258,
+  },
+})

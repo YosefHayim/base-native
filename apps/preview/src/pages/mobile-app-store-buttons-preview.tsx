@@ -6,6 +6,8 @@ import {
   MobileAppStoreButton,
   type MobileAppStoreVariant,
 } from 'touchmade/mobile-app-store-buttons'
+import { Text } from 'touchmade/text'
+import { TextLink } from 'touchmade/text-link'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -78,9 +80,28 @@ function showOutlinedStore(storeCase: StoreCase) {
   )
 }
 
+// A drawn button is fine inside an app. Elsewhere the stores want their own picture.
+function OfficialBadges() {
+  return (
+    <Text style={looks.official}>
+      {`${copy.officialBefore} `}
+      {OFFICIAL_BADGES.map(function showLink({ name, address }, position) {
+        return (
+          <Text key={name}>
+            {position > 0 && ', '}
+            <TextLink href={address}>{name}</TextLink>
+          </Text>
+        )
+      })}
+    </Text>
+  )
+}
+
 export function MobileAppStoreButtonsPreview() {
   return (
     <SampleBoard>
+      <OfficialBadges />
+
       <SampleGroup note={copy.filledNote} title={copy.filledTitle}>
         {STORES.map(showFilledStore)}
       </SampleGroup>
@@ -110,7 +131,33 @@ const looks = StyleSheet.create({
     maxWidth: '100%',
     gap: design.actionGap * 2,
   },
+  official: {
+    color: design.mutedForeground,
+    fontSize: 14,
+    lineHeight: 22,
+  },
 })
+
+const OFFICIAL_BADGES = [
+  {
+    name: copy.officialApple,
+    address: 'https://developer.apple.com/app-store/marketing/guidelines/',
+  },
+  {
+    name: copy.officialGoogle,
+    address:
+      'https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/',
+  },
+  {
+    name: copy.officialSamsung,
+    address: 'https://developer.samsung.com/galaxy-store/gsb-promotion.html',
+  },
+  {
+    name: copy.officialHuawei,
+    address:
+      'https://developer.huawei.com.cn/consumer/en/doc/development/AppGallery-connect-Guides/appgallery-agd-create-stamped',
+  },
+]
 
 const STORES: readonly StoreCase[] = [
   {

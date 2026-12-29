@@ -53,9 +53,7 @@ const ATTACHMENT_CASES: readonly AttachmentCase[] = [
 ]
 
 function showPdfIcon(media: AttachmentMediaKind) {
-  const isPdf = media == 'pdf'
-
-  if (isPdf) {
+  if (media == 'pdf') {
     const iconSide = 32
 
     return (

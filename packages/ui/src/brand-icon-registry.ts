@@ -63,9 +63,8 @@ export function readBrandIconDefinition(
   name: BrandIconName,
 ): BrandIconDefinition {
   const definition = brandIconDefinitions[name]
-  const isMissing = definition == null
 
-  if (isMissing) {
+  if (definition == null) {
     throw new Error(`brand icon name is unknown: ${String(name)}`)
   }
 

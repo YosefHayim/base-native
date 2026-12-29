@@ -84,12 +84,12 @@ export function ThinkingTrail({
   defaultOpen,
   onOpenChange,
   doneLabel,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ThinkingTrailProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('thinkingTrail', englishWords, ownWords)
+  const words = useWords('thinkingTrail', englishWords, passedWords)
   const doneHeading = doneLabel ?? words.stepCount(steps.length)
   const progress = readTrailProgress(steps, isBusy)
   const { isOpen, changeOpen } = useControlledOpen(

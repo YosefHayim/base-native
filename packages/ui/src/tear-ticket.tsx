@@ -27,6 +27,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -48,6 +49,7 @@ import {
   writePath,
 } from './tear-ticket-paper'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -118,18 +120,17 @@ export function TearTicket({
   defaultTorn = false,
   onTornChange,
   layout = 'horizontal',
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: TearTicketProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('tearTicket', englishWords, ownWords)
+  const words = useWords('tearTicket', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
-  const [storedTorn, setStoredTorn] = useState(defaultTorn)
-  const isTorn = torn ?? storedTorn
+  const [isTorn, changeTorn] = useOwnValue(torn, defaultTorn, onTornChange)
 
   const [motion] = useState(function createTicketMotion() {
     return createMotion(isTorn)
@@ -212,11 +213,8 @@ export function TearTicket({
     }
 
     vibrate('success')
-    setStoredTorn(true)
 
-    if (onTornChange != null) {
-      onTornChange(true)
-    }
+    changeTorn(true)
   }
 
   function canTakeTouch() {
@@ -234,6 +232,8 @@ export function TearTicket({
     hasHandTorn.current = false
     setIsHeld(true)
     setIsHeldStill(true)
+
+    return KEEP_FINGER
   }
 
   // An app may refuse, and then the same finger must not ask again.

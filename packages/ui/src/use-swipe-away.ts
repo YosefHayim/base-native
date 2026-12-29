@@ -6,8 +6,8 @@ import {
   type PointerEvent,
   useAnimatedValue,
 } from 'react-native'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
-
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ToastEdge = 'top' | 'bottom'
@@ -123,6 +123,8 @@ export function useSwipeAway({
     across.stopAnimation()
     down.stopAnimation()
     setIsSwiping(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {
@@ -369,9 +371,7 @@ function measureSpeed(axis: SwipeAxis, move: FingerMove): number {
 }
 
 export function isSwipedAway({ axis, distance, speed }: SwipeRelease): boolean {
-  const isFast = Math.abs(speed) >= FAST_PIXELS_PER_MILLISECOND
-
-  if (isFast) {
+  if (Math.abs(speed) >= FAST_PIXELS_PER_MILLISECOND) {
     return Math.sign(speed) == Math.sign(distance)
   }
 

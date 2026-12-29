@@ -166,10 +166,9 @@ export function AttachmentTitle({ children, style }: AttachmentTitleProps) {
   const attachmentShare = useContext(SharedAttachment)
   const chosenTitleSize = pickAttachmentTextSize(attachmentShare.size, looks)
   const titleLook = [looks.title, chosenTitleSize, style]
-  const titleLineCount = 1
 
   return (
-    <Text numberOfLines={titleLineCount} style={titleLook}>
+    <Text numberOfLines={1} style={titleLook}>
       {children}
     </Text>
   )
@@ -183,10 +182,9 @@ export function AttachmentDescription({
   const attachmentShare = useContext(SharedAttachment)
   const chosenColor = pickDescriptionColor(attachmentShare.phase, looks)
   const descriptionLook = [looks.description, chosenColor, style]
-  const descriptionLineCount = 1
 
   return (
-    <Text numberOfLines={descriptionLineCount} style={descriptionLook}>
+    <Text numberOfLines={1} style={descriptionLook}>
       {children}
     </Text>
   )
@@ -207,9 +205,7 @@ export function AttachmentAction({
   const looks = useLooks(describeLooks)
 
   function handleActionPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -245,9 +241,7 @@ export function AttachmentTrigger({
   const looks = useLooks(describeLooks)
 
   function handleTriggerPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -266,7 +260,6 @@ export function AttachmentTrigger({
   )
 }
 
-const attachmentBorderWidth = 1
 const triggerLayer = 1
 const actionLayer = 2
 
@@ -278,7 +271,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.actionGap,
-      borderWidth: attachmentBorderWidth,
+      borderWidth: 1,
       borderRadius: design.radiusLarge,
       backgroundColor: design.card,
     },

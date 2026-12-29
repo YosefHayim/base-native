@@ -293,6 +293,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/wave-progress'() {
     return (await import('./samples/wave-progress-sample')).WaveProgressSample
   },
+  async '/components/flying-progress'() {
+    return (await import('./samples/flying-progress-sample'))
+      .FlyingProgressSample
+  },
   async '/components/shape-loader'() {
     return (await import('./samples/shape-loader-sample')).ShapeLoaderSample
   },
@@ -495,6 +499,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/interval-timer'() {
     return (await import('./samples/interval-timer-sample')).IntervalTimerSample
   },
+  async '/components/frozen-card'() {
+    return (await import('./samples/frozen-card-sample')).FrozenCardSample
+  },
+  async '/components/shredder'() {
+    return (await import('./samples/shredder-sample')).ShredderSample
+  },
+  async '/components/turning-medal'() {
+    return (await import('./samples/turning-medal-sample')).TurningMedalSample
+  },
   async '/components/location-picker'() {
     return (await import('./samples/location-picker-sample'))
       .LocationPickerSample
@@ -519,6 +532,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/candle-timer'() {
     return (await import('./samples/candle-timer-sample')).CandleTimerSample
+  },
+  async '/components/waiting-shutter'() {
+    return (await import('./samples/waiting-shutter-sample'))
+      .WaitingShutterSample
   },
   async '/components/developing-photo'() {
     return (await import('./samples/developing-photo-sample'))
@@ -563,6 +580,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/selection-bar'() {
     return (await import('./samples/selection-bar-sample')).SelectionBarSample
   },
+  async '/components/drop-to-add'() {
+    return (await import('./samples/drop-to-add-sample')).DropToAddSample
+  },
   async '/components/reorder-list'() {
     return (await import('./samples/reorder-list-sample')).ReorderListSample
   },
@@ -571,6 +591,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/day-agenda'() {
     return (await import('./samples/day-agenda-sample')).DayAgendaSample
+  },
+  async '/components/task-to-hour'() {
+    return (await import('./samples/task-to-hour-sample')).TaskToHourSample
   },
   async '/components/tape-measure'() {
     return (await import('./samples/tape-measure-sample')).TapeMeasureSample
@@ -594,6 +617,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/sort-deck'() {
     return (await import('./samples/sort-deck-sample')).SortDeckSample
   },
+  async '/components/toss-bin'() {
+    return (await import('./samples/toss-bin-sample')).TossBinSample
+  },
   async '/components/receipt-printer'() {
     return (await import('./samples/receipt-printer-sample'))
       .ReceiptPrinterSample
@@ -613,6 +639,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/dial'() {
     return (await import('./samples/dial-sample')).DialSample
   },
+  async '/components/shutter-wheel'() {
+    return (await import('./samples/shutter-wheel-sample')).ShutterWheelSample
+  },
   async '/components/mood-slider'() {
     return (await import('./samples/mood-slider-sample')).MoodSliderSample
   },
@@ -626,6 +655,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/price-tug'() {
     return (await import('./samples/price-tug-sample')).PriceTugSample
   },
+  async '/components/weighing-scale'() {
+    return (await import('./samples/weighing-scale-sample')).WeighingScaleSample
+  },
+  async '/components/teleprompter'() {
+    return (await import('./samples/teleprompter-sample')).TeleprompterSample
+  },
+  async '/components/moon-dial'() {
+    return (await import('./samples/moon-dial-sample')).MoonDialSample
+  },
   async '/components/undo-button'() {
     return (await import('./samples/undo-button-sample')).UndoButtonSample
   },
@@ -637,6 +675,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/tear-ticket'() {
     return (await import('./samples/tear-ticket-sample')).TearTicketSample
+  },
+  async '/components/passport-stamps'() {
+    return (await import('./samples/passport-stamps-sample'))
+      .PassportStampsSample
   },
   async '/components/scratch-card'() {
     return (await import('./samples/scratch-card-sample')).ScratchCardSample
@@ -655,6 +697,12 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/sun-path'() {
     return (await import('./samples/sun-path-sample')).SunPathSample
+  },
+  async '/components/tide-chart'() {
+    return (await import('./samples/tide-chart-sample')).TideChartSample
+  },
+  async '/components/punch-card'() {
+    return (await import('./samples/punch-card-sample')).PunchCardSample
   },
   async '/components/departure-board'() {
     return (await import('./samples/departure-board-sample'))
@@ -837,6 +885,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/qr-code'() {
     return (await import('./samples/qr-code-sample')).QrCodeSample
   },
+  async '/components/ripple-code'() {
+    return (await import('./samples/ripple-code-sample')).RippleCodeSample
+  },
   async '/components/questionnaire'() {
     return (await import('./samples/questionnaire-sample')).QuestionnaireSample
   },
@@ -872,6 +923,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/sheet'() {
     return (await import('./samples/sheet-sample')).SheetSample
+  },
+  async '/components/step-tray'() {
+    return (await import('./samples/step-tray-sample')).StepTraySample
   },
   async '/components/show-more'() {
     return (await import('./samples/show-more-sample')).ShowMoreSample

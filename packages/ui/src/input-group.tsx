@@ -129,9 +129,8 @@ interface InputGroupTextareaProps {
 
 function AddonWords({ children }: AddonWordsProps) {
   const looks = useLooks(describeLooks)
-  const isWords = typeof children == 'string'
 
-  if (isWords) {
+  if (typeof children == 'string') {
     return <Text style={looks.mutedLabel}>{children}</Text>
   }
 
@@ -139,9 +138,7 @@ function AddonWords({ children }: AddonWordsProps) {
 }
 
 function ButtonWords({ children, labelLook }: ButtonWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
+  if (typeof children == 'string') {
     return <Text style={labelLook}>{children}</Text>
   }
 
@@ -178,15 +175,12 @@ export function InputGroup({
 
   function askFieldFocus() {
     const field = fieldHost.current
-    const isFieldMissing = field == null
 
-    if (isFieldMissing) {
+    if (field == null) {
       return
     }
 
-    const isFieldBlocked = isFieldEditable == false
-
-    if (isFieldBlocked) {
+    if (isFieldEditable == false) {
       return
     }
 
@@ -203,7 +197,7 @@ export function InputGroup({
   }
 
   const borderLook = pickGroupBorder(invalid, isFocused, looks)
-  const disabledLook = pickGroupDisabled(disabled, looks)
+  const disabledLook = disabled && looks.disabled
   const buckets = placeChildren(children)
   const groupStyle = [looks.group, borderLook, disabledLook, style]
 
@@ -238,9 +232,7 @@ export function InputGroupAddon({
   const alignLook = pickAddonAlign(align, looks)
 
   function handleAddonPress() {
-    const isGroupDisabled = shared.isDisabled
-
-    if (isGroupDisabled) {
+    if (shared.isDisabled) {
       return
     }
 
@@ -273,23 +265,17 @@ export function InputGroupButton({
   const sizeLook = pickButtonSize(size, looks)
   const labelSizeLook = pickButtonLabelSize(size, looks)
   const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
-  const disabledLook = pickButtonDisabledLook(
-    disabled,
-    shared.isDisabled,
-    looks,
-  )
+  // A disabled group is faded as a whole, so its button doesn't fade twice.
+  const isFadedByItself = disabled && shared.isDisabled == false
+  const disabledLook = isFadedByItself && looks.disabled
   const labelLook = [looks.buttonLabel, labelSizeLook, face.label]
 
   function handlePress() {
-    const isPressBlocked = isBlocked
-
-    if (isPressBlocked) {
+    if (isBlocked) {
       return
     }
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -329,7 +315,6 @@ export function InputGroupInput({
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
-  const isFieldDisabled = isEditable == false
 
   useEffect(function rememberFieldEditable() {
     shared.noteFieldEditable(isEditable)
@@ -352,7 +337,7 @@ export function InputGroupInput({
   return (
     <TextInput
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isFieldDisabled }}
+      accessibilityState={{ disabled: isEditable == false }}
       editable={isEditable}
       placeholderTextColor={design.mutedForeground}
       ref={keepField}
@@ -378,7 +363,6 @@ export function InputGroupTextarea({
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
-  const isFieldDisabled = isEditable == false
 
   useEffect(function rememberFieldEditable() {
     shared.noteFieldEditable(isEditable)
@@ -401,7 +385,7 @@ export function InputGroupTextarea({
   return (
     <TextInput
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isFieldDisabled }}
+      accessibilityState={{ disabled: isEditable == false }}
       editable={isEditable}
       multiline={true}
       placeholderTextColor={design.mutedForeground}
@@ -417,8 +401,6 @@ export function InputGroupTextarea({
 
 const ADDON_LINE = '100%'
 const BORDER_WIDTH = 1
-const ICON_PADDING = 0
-const fieldBorderWidth = 0
 const textareaMinHeight = 64
 
 function describeLooks(design: Design) {
@@ -505,14 +487,14 @@ function describeLooks(design: Design) {
     sizeIconXs: {
       width: design.controlHeightExtraSmall,
       height: design.controlHeightExtraSmall,
-      paddingHorizontal: ICON_PADDING,
-      paddingVertical: ICON_PADDING,
+      paddingHorizontal: 0,
+      paddingVertical: 0,
     },
     sizeIconSm: {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
-      paddingHorizontal: ICON_PADDING,
-      paddingVertical: ICON_PADDING,
+      paddingHorizontal: 0,
+      paddingVertical: 0,
     },
     defaultPlate: {
       backgroundColor: design.primary,
@@ -549,7 +531,7 @@ function describeLooks(design: Design) {
       minHeight: design.controlHeight - BORDER_WIDTH * 2,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.captionGap,
-      borderWidth: fieldBorderWidth,
+      borderWidth: 0,
       backgroundColor: design.transparent,
       color: design.foreground,
       fontSize: design.labelSize,
@@ -572,9 +554,7 @@ type Looks = ReturnType<typeof describeLooks>
 function useInputGroupShare(): InputGroupShare {
   const shared = useContext(InputGroupSlot)
 
-  const isShareMissing = shared == null
-
-  if (isShareMissing) {
+  if (shared == null) {
     throw new Error('Input group parts must sit inside InputGroup')
   }
 
@@ -583,9 +563,8 @@ function useInputGroupShare(): InputGroupShare {
 
 function useInputGroupFieldHost(): (field: TextInputInstance | null) => void {
   const keepField = useContext(InputGroupFieldHost)
-  const isHostMissing = keepField == null
 
-  if (isHostMissing) {
+  if (keepField == null) {
     throw new Error('Input group parts must sit inside InputGroup')
   }
 
@@ -595,25 +574,17 @@ function useInputGroupFieldHost(): (field: TextInputInstance | null) => void {
 function isAddonElement(
   child: ReactNode,
 ): child is ReactElement<InputGroupAddonProps> {
-  const isElement = isValidElement<InputGroupAddonProps>(child)
-
-  const isNotElement = isElement == false
-
-  if (isNotElement) {
+  if (isValidElement<InputGroupAddonProps>(child) == false) {
     return false
   }
 
-  const isAddon = child.type == InputGroupAddon
-
-  return isAddon
+  return child.type == InputGroupAddon
 }
 
 function readAddonPlace(
   align: InputGroupAddonAlign | undefined,
 ): InputGroupPlace {
-  const isAlignMissing = align == null
-
-  if (isAlignMissing) {
+  if (align == null) {
     return 'inline-start'
   }
 
@@ -633,11 +604,7 @@ function readAddonPlace(
 }
 
 function readChildPlace(child: ReactNode): InputGroupPlace {
-  const isAddon = isAddonElement(child)
-
-  const isNotAddon = isAddon == false
-
-  if (isNotAddon) {
+  if (isAddonElement(child) == false) {
     return 'field'
   }
 
@@ -694,19 +661,6 @@ function pickGroupBorder(
   looks: Looks,
 ): StyleProp<ViewStyle> {
   return [isFocused && looks.focused, isInvalid && looks.invalid]
-}
-
-function pickGroupDisabled(
-  isDisabled: boolean,
-  looks: Looks,
-): ViewStyle | null {
-  const isGroupDisabled = isDisabled
-
-  if (isGroupDisabled) {
-    return looks.disabled
-  }
-
-  return null
 }
 
 function pickAddonAlign(
@@ -792,9 +746,7 @@ function readIsControlBlocked(
   isGroupDisabled: boolean,
   isOwnDisabled: boolean,
 ): boolean {
-  const isBlockedByGroup = isGroupDisabled
-
-  if (isBlockedByGroup) {
+  if (isGroupDisabled) {
     return true
   }
 
@@ -805,39 +757,14 @@ function readIsFieldEditable(
   isGroupDisabled: boolean,
   isFieldDisabled: boolean,
 ): boolean {
-  const isBlocked = readIsControlBlocked(isGroupDisabled, isFieldDisabled)
-  const isEditable = isBlocked == false
-
-  return isEditable
-}
-
-function pickButtonDisabledLook(
-  isOwnDisabled: boolean,
-  isGroupDisabled: boolean,
-  looks: Looks,
-): ViewStyle | null {
-  const isOwnEnabled = isOwnDisabled == false
-
-  if (isOwnEnabled) {
-    return null
-  }
-
-  const isGroupFaded = isGroupDisabled
-
-  if (isGroupFaded) {
-    return null
-  }
-
-  return looks.disabled
+  return readIsControlBlocked(isGroupDisabled, isFieldDisabled) == false
 }
 
 function includeTyped(
   writing: FieldWriting,
   typed: string | undefined,
 ): FieldWriting {
-  const isTypedMissing = typed == null
-
-  if (isTypedMissing) {
+  if (typed == null) {
     return writing
   }
 
@@ -851,9 +778,7 @@ function includeChange(
   writing: FieldWriting,
   onChangeText: ((typed: string) => void) | undefined,
 ): FieldWriting {
-  const isChangeMissing = onChangeText == null
-
-  if (isChangeMissing) {
+  if (onChangeText == null) {
     return writing
   }
 
@@ -867,9 +792,7 @@ function includePlaceholder(
   writing: FieldWriting,
   placeholder: string | undefined,
 ): FieldWriting {
-  const isPlaceholderMissing = placeholder == null
-
-  if (isPlaceholderMissing) {
+  if (placeholder == null) {
     return writing
   }
 

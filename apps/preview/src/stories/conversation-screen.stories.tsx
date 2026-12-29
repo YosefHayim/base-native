@@ -1105,6 +1105,29 @@ export const FoundMessage: Story = {
   play: searchInsteadOfName,
 }
 
+// The list is upside down. The Tab key and a screen reader go by the order on
+// the page, so that has to be the order that is seen.
+export const ReadsFromTheOldest: Story = {
+  render: function showTenMessages() {
+    return <LongConversation firstMessageIndex={1990} />
+  },
+  async play({ canvas }) {
+    const newestMessage = await canvas.findByText('Cup 1999', { exact: false })
+    const earlierButton = canvas.getByRole('button', {
+      name: 'Earlier messages',
+    })
+    const placeOnPage = earlierButton.compareDocumentPosition(newestMessage)
+    const textsOnPage = canvas
+      .getAllByText('Cup ', { exact: false })
+      .map(function readText({ textContent }) {
+        return textContent
+      })
+
+    await expect(placeOnPage).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    await expect(textsOnPage).toEqual(textsOnPage.toSorted())
+  },
+}
+
 export const RightToLeft: Story = {
   render: function showRightToLeft(args) {
     return (

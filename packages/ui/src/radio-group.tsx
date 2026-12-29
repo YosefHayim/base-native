@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useRef,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useRef } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -24,6 +18,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 import { useArrowKeys } from './use-arrow-keys'
+import { useOwnValue } from './use-own-value'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -75,9 +70,8 @@ function ChoiceDot({ isSelected }: ChoiceDotProps) {
 
 function ChoiceWords({ children }: ChoiceWordsProps) {
   const looks = useLooks(describeLooks)
-  const isWords = typeof children == 'string'
 
-  if (isWords) {
+  if (typeof children == 'string') {
     return <Text style={looks.words}>{children}</Text>
   }
 
@@ -86,7 +80,7 @@ function ChoiceWords({ children }: ChoiceWordsProps) {
 
 export function RadioGroup({
   label,
-  value: controlledChoice,
+  value,
   defaultValue,
   onValueChange,
   disabled = false,
@@ -98,8 +92,11 @@ export function RadioGroup({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const vibrate = useVibration()
-  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
-  const selectedChoice = controlledChoice ?? storedChoice
+  const [selectedChoice, changeChoice] = useOwnValue(
+    value,
+    defaultValue ?? null,
+    onValueChange,
+  )
   const groupRef = useRef<ViewInstance | null>(null)
 
   useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both' })
@@ -109,19 +106,7 @@ export function RadioGroup({
       vibrate('tick')
     }
 
-    const isUncontrolled = controlledChoice == null
-
-    if (isUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const isThereNoListener = onValueChange == null
-
-    if (isThereNoListener) {
-      return
-    }
-
-    onValueChange(choice)
+    changeChoice(choice)
   }
 
   const selection: RadioGroupSelection = {
@@ -170,16 +155,12 @@ export function RadioGroupItem({
   )
 
   function handleChoicePress() {
-    const isPressBlocked = isChoiceBlocked
-
-    if (isPressBlocked) {
+    if (isChoiceBlocked) {
       return
     }
 
     selection.pickChoice(choice)
   }
-
-  const chosenChoiceLook = pickChoiceLook(isChoiceBlocked, looks)
 
   return (
     <Pressable
@@ -187,7 +168,7 @@ export function RadioGroupItem({
       accessibilityState={{ checked: isSelected, disabled: isChoiceBlocked }}
       aria-checked={isSelected}
       disabled={isChoiceBlocked}
-      style={[looks.choice, chosenChoiceLook, style]}
+      style={[looks.choice, isChoiceBlocked && looks.blocked, style]}
       onPress={handleChoicePress}
     >
       <View style={looks.circle}>
@@ -264,9 +245,7 @@ export function isRadioSelected(
   groupValue: string | null,
   itemValue: string,
 ): boolean {
-  const isNothingSelected = groupValue == null
-
-  if (isNothingSelected) {
+  if (groupValue == null) {
     return false
   }
 
@@ -294,23 +273,11 @@ function readIsChoiceBlocked(
   isGroupDisabled: boolean,
   isChoiceDisabled: boolean,
 ) {
-  const isBlockedByGroup = isGroupDisabled
-
-  if (isBlockedByGroup) {
+  if (isGroupDisabled) {
     return true
   }
 
   return isChoiceDisabled
-}
-
-function pickChoiceLook(isChoiceBlocked: boolean, looks: Looks) {
-  const isLookBlocked = isChoiceBlocked
-
-  if (isLookBlocked) {
-    return looks.blocked
-  }
-
-  return null
 }
 
 const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)

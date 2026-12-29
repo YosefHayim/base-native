@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useRef } from 'react'
 import {
   type AccessibilityActionEvent,
   type DimensionValue,
@@ -17,6 +17,8 @@ import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { keepBetween } from './keep-between'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { scrollsUpAndDown } from './web-touches'
 
 interface ImageComparisonProps {
@@ -68,11 +70,15 @@ export function ImageComparison({
 }: ImageComparisonProps) {
   const looks = useLooks(describeLooks)
   const direction = useDirection()
-  const [heldPercent, setHeldPercent] = useState(defaultValue)
+  const [currentPercent, setCurrentPercent] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const width = useRef(0)
   const drag = useRef<ComparisonDrag | null>(null)
 
-  const percent = keepInRange(value ?? heldPercent)
+  const percent = keepInRange(currentPercent)
   const spokenPercent = Math.round(percent)
 
   function changePercent(nextPercent: number) {
@@ -82,8 +88,7 @@ export function ImageComparison({
       return
     }
 
-    setHeldPercent(keptPercent)
-    onValueChange?.(keptPercent)
+    setCurrentPercent(keptPercent)
   }
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -148,6 +153,14 @@ export function ImageComparison({
     drag.current = null
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: finishDrag,
+    onLose: forgetDrag,
+  })
+
   function handleKeyDown(event: KeyDownEvent) {
     const nextPercent = readKeyedPercent({
       key: event.nativeEvent.key,
@@ -179,44 +192,42 @@ export function ImageComparison({
   // control and a browser does not start to drag the picture itself.
   return (
     <Entrance preset={entrance} style={[looks.root, style]}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: 100,
-          now: spokenPercent,
-          text: describePercent(spokenPercent, beforeLabel),
-        }}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        onResponderGrant={startDrag}
-        onResponderMove={followDrag}
-        onResponderRelease={finishDrag}
-        onResponderTerminate={forgetDrag}
-        onStartShouldSetResponder={canDrag}
-        style={[looks.frame, disabled && looks.frameDisabled]}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        <View style={looks.still}>
-          {after}
-          <CornerLabel corner="end" label={afterLabel} />
-        </View>
-
-        <View style={[looks.uncovered, { width: `${percent}%` }]}>
-          <View style={[looks.fullWidth, { width: readFullWidth(percent) }]}>
-            {before}
-            <CornerLabel corner="start" label={beforeLabel} />
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          accessibilityState={{ disabled }}
+          accessibilityValue={{
+            min: 0,
+            max: 100,
+            now: spokenPercent,
+            text: describePercent(spokenPercent, beforeLabel),
+          }}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[looks.frame, disabled && looks.frameDisabled]}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          <View style={looks.still}>
+            {after}
+            <CornerLabel corner="end" label={afterLabel} />
           </View>
-        </View>
 
-        <View style={[looks.divider, { start: `${percent}%` }]}>
-          <View style={looks.handle}>
-            <HandleArrows />
+          <View style={[looks.uncovered, { width: `${percent}%` }]}>
+            <View style={[looks.fullWidth, { width: readFullWidth(percent) }]}>
+              {before}
+              <CornerLabel corner="start" label={beforeLabel} />
+            </View>
+          </View>
+
+          <View style={[looks.divider, { start: `${percent}%` }]}>
+            <View style={looks.handle}>
+              <HandleArrows />
+            </View>
           </View>
         </View>
       </View>

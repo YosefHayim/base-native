@@ -78,15 +78,15 @@ export function CheckEmailScreen({
   resendSeconds = 30,
   onChangeEmail,
   onBack,
-  locale: ownLocale,
+  locale: passedLocale,
   picture,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: CheckEmailScreenProps) {
-  const words = useWords('checkEmailScreen', englishWords, ownWords)
+  const words = useWords('checkEmailScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const resendWait = useResendWait(resendSeconds)
   const { isSending, problem, send } = useScreenSend(words.failed)
 

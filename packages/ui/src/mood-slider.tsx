@@ -18,8 +18,10 @@ import { keepBetween } from './keep-between'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -64,9 +66,7 @@ interface MoodSliderProps {
 
 interface MoodDrag {
   startX: number
-  startY: number
   startMood: number
-  isTap: boolean
   isFollowing: boolean
 }
 
@@ -88,7 +88,7 @@ export function MoodSlider({
   value,
   defaultValue = 50,
   onValueChange,
-  words: ownWords,
+  words: passedWords,
   step = 1,
   variant = 'mood',
   size = 'md',
@@ -99,7 +99,7 @@ export function MoodSlider({
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const usual = useWords('moodSlider', englishWords)
-  const words = ownWords ?? [
+  const words = passedWords ?? [
     usual.awful,
     usual.bad,
     usual.okay,
@@ -107,12 +107,16 @@ export function MoodSlider({
     usual.great,
   ]
 
-  const [heldMood, setHeldMood] = useState(defaultValue)
+  const [currentMood, setCurrentMood] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isDragging, setIsDragging] = useState(false)
   const width = useRef(0)
   const drag = useRef<MoodDrag | null>(null)
 
-  const chosenMood = settleMood(value ?? heldMood, step)
+  const chosenMood = settleMood(currentMood, step)
   const motion = useFaceMotion(chosenMood, isDragging)
 
   const ballSide = BALL_SIDES[size]
@@ -137,8 +141,7 @@ export function MoodSlider({
     }
 
     vibrate('tick')
-    setHeldMood(settledMood)
-    onValueChange?.(settledMood)
+    setCurrentMood(settledMood)
   }
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -152,9 +155,7 @@ export function MoodSlider({
   function startDrag(event: GestureResponderEvent) {
     drag.current = {
       startX: event.nativeEvent.pageX,
-      startY: event.nativeEvent.pageY,
       startMood: motion.shownMood,
-      isTap: true,
       isFollowing: false,
     }
   }
@@ -165,15 +166,8 @@ export function MoodSlider({
     }
 
     const movedRight = event.nativeEvent.pageX - drag.current.startX
-    const movedDown = event.nativeEvent.pageY - drag.current.startY
-
-    // A finger that moves up or down scrolls the page, and that is no answer.
-    if (Math.abs(movedDown) >= SHORTEST_DRAG) {
-      drag.current.isTap = false
-    }
 
     if (Math.abs(movedRight) >= SHORTEST_DRAG) {
-      drag.current.isTap = false
       drag.current.isFollowing = true
     }
 
@@ -195,7 +189,7 @@ export function MoodSlider({
 
   // A tap without a drag brings the face to the finger.
   function finishDrag(event: GestureResponderEvent) {
-    if (drag.current?.isTap == true) {
+    if (drag.current?.isFollowing == false) {
       const tappedMood = moveMood({
         startMood: 50,
         movedRight: event.nativeEvent.locationX - width.current / 2,
@@ -213,6 +207,14 @@ export function MoodSlider({
     drag.current = null
     setIsDragging(false)
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: finishDrag,
+    onLose: stopDrag,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const nextMood = readKeyedMood({
@@ -258,57 +260,54 @@ export function MoodSlider({
         })}
       </View>
 
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: 100,
-          now: chosenMood,
-          text: chosenWord,
-        }}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        onResponderGrant={startDrag}
-        onResponderMove={followDrag}
-        onResponderRelease={finishDrag}
-        onResponderTerminate={stopDrag}
-        onResponderTerminationRequest={keepTouch}
-        onStartShouldSetResponder={canDrag}
-        style={[
-          looks.slider,
-          { height: ballSide, borderRadius: ballSide / 2 },
-          disabled && looks.sliderDisabled,
-        ]}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        <View style={[looks.tray, trayPlace, trayCorners]}>
-          <TrayLight mood={motion.shownMood} variant={variant} />
-          <View style={[looks.light, looks.trayDepth, trayCorners]} />
-        </View>
+      <View {...frameTouches} style={looks.sliderFrame}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          accessibilityState={{ disabled }}
+          accessibilityValue={{
+            min: 0,
+            max: 100,
+            now: chosenMood,
+            text: chosenWord,
+          }}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[
+            looks.slider,
+            { height: ballSide, borderRadius: ballSide / 2 },
+            disabled && looks.sliderDisabled,
+          ]}
+          tabIndex={pickTabIndex(disabled)}
+        >
+          <View style={[looks.tray, trayPlace, trayCorners]}>
+            <TrayLight mood={motion.shownMood} variant={variant} />
+            <View style={[looks.light, looks.trayDepth, trayCorners]} />
+          </View>
 
-        <View style={[looks.runway, runwayLook]}>
-          {listRests(step).map(function showRest(restingMood) {
-            return (
-              <View
-                key={restingMood}
-                style={[looks.rest, { start: `${restingMood}%` }]}
+          <View style={[looks.runway, runwayLook]}>
+            {listRests(step).map(function showRest(restingMood) {
+              return (
+                <View
+                  key={restingMood}
+                  style={[looks.rest, { start: `${restingMood}%` }]}
+                />
+              )
+            })}
+
+            <View
+              style={[looks.ball, ballLook, { start: `${motion.shownMood}%` }]}
+            >
+              <MoodSliderFace
+                mood={motion.shownMood / 100}
+                side={ballSide}
+                turn={motion.turn}
               />
-            )
-          })}
-
-          <View
-            style={[looks.ball, ballLook, { start: `${motion.shownMood}%` }]}
-          >
-            <MoodSliderFace
-              mood={motion.shownMood / 100}
-              side={ballSide}
-              turn={motion.turn}
-            />
+            </View>
           </View>
         </View>
       </View>
@@ -528,8 +527,10 @@ function describeLooks(design: Design) {
       letterSpacing: -0.9,
       lineHeight: design.pageTitleSize + 8,
     },
-    slider: {
+    sliderFrame: {
       width: '100%',
+    },
+    slider: {
       cursor: 'pointer',
       ...scrollsUpAndDown,
       userSelect: 'none',
@@ -621,10 +622,6 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   }
 
   return 0
-}
-
-function keepTouch() {
-  return false
 }
 
 function keepInRange(mood: number): number {

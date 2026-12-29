@@ -65,6 +65,7 @@ import {
   englishKanbanBoardWords,
   type KanbanBoardWords,
 } from './kanban-board-words'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
@@ -73,6 +74,7 @@ import {
 } from './reorder-list-page'
 import { useListScroll } from './reorder-list-scroll'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -128,15 +130,19 @@ export function KanbanBoard<Card extends KanbanCard>({
   renderCard,
   columnWidth = 248,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
 }: KanbanBoardProps<Card>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('kanbanBoard', englishKanbanBoardWords, ownWords)
+  const words = useWords('kanbanBoard', englishKanbanBoardWords, passedWords)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
-  const [storedCards, setStoredCards] = useState(defaultCards)
+  const [givenCards, changeCards] = useOwnValue(
+    cards,
+    defaultCards,
+    onCardsChange,
+  )
   const [heights, setHeights] = useState<CardHeights>(new Map())
   const [frameWidth, setFrameWidth] = useState(0)
   const [hasPlaces, setHasPlaces] = useState(false)
@@ -152,7 +158,6 @@ export function KanbanBoard<Card extends KanbanCard>({
   const drag = useRef<FingerDrag | null>(null)
   const boardScroll = useRef(0)
 
-  const givenCards = cards ?? storedCards
   const lift = pickLift()
   const shownCards = pickShownCards()
   const isCarriedByFinger = lift?.way == 'finger'
@@ -347,8 +352,7 @@ export function KanbanBoard<Card extends KanbanCard>({
 
     const nextCards = moveCard({ cards: givenCards, id, spot })
 
-    setStoredCards(nextCards)
-    onCardsChange?.(nextCards)
+    changeCards(nextCards)
   }
 
   function showColumn(columnId: string) {
@@ -931,7 +935,7 @@ export function KanbanBoard<Card extends KanbanCard>({
         aria-label={label}
         onLayout={measureFrame}
         onMoveShouldSetResponderCapture={takeLiftedCard}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

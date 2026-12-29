@@ -38,9 +38,8 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
 
   function handleTrackLayout(layoutEvent: LayoutChangeEvent) {
     const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
-    const isSameWidth = nextWidth == trackWidth
 
-    if (isSameWidth) {
+    if (nextWidth == trackWidth) {
       return
     }
 
@@ -49,9 +48,7 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
 
   useLayoutEffect(
     function splashFill() {
-      const isTrackUnmeasured = trackWidth == null
-
-      if (isTrackUnmeasured) {
+      if (trackWidth == null) {
         return
       }
 
@@ -61,9 +58,7 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
         isRightToLeft,
       )
 
-      const isFirstSplash = hasSplashed.current == false
-
-      if (isFirstSplash) {
+      if (hasSplashed.current == false) {
         const emptyShift = readFillShift(
           trackWidth,
           EMPTY_PROGRESS,
@@ -136,9 +131,7 @@ function describeLooks(design: Design) {
 }
 
 export function clampProgress(value: number | null): number {
-  const isMissing = value == null
-
-  if (isMissing) {
+  if (value == null) {
     return EMPTY_PROGRESS
   }
 

@@ -60,12 +60,12 @@ export function ShapeLoader({
   shapes = USUAL_SHAPES,
   size = 'md',
   label = null,
-  words: ownWords,
+  words: passedWords,
   color,
   style,
   entrance,
 }: ShapeLoaderProps) {
-  const words = useWords('shapeLoader', englishWords, ownWords)
+  const words = useWords('shapeLoader', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)

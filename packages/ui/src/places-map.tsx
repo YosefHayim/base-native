@@ -49,6 +49,7 @@ import { usePageFinger } from './places-map-page'
 import type { MapTiles } from './places-map-tiles'
 import { englishPlacesMapWords, type PlacesMapWords } from './places-map-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { usePlacesMapCamera } from './use-places-map-camera'
 import { usePlacesMapTouch } from './use-places-map-touch'
 import { useWords } from './use-words'
@@ -102,14 +103,18 @@ export function PlacesMap({
   onFindMyPlace,
   renderPlace,
   onLiftedChange,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PlacesMapProps) {
   const looks = useLooks(describeLooks)
   const { locale } = useLanguage()
-  const words = useWords('placesMap', englishPlacesMapWords, ownWords)
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const words = useWords('placesMap', englishPlacesMapWords, passedWords)
+  const [chosenId, changeChosenId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [startView] = useState(defaultView)
   const [list, setList] = useState<'closed' | 'view' | readonly MapPlace[]>(
@@ -121,13 +126,6 @@ export function PlacesMap({
   const mapRef = useRef<ComponentRef<typeof View>>(null)
   const listButton = useRef<ComponentRef<typeof View>>(null)
   const isInUse = useRef(false)
-
-  let chosenId = storedValue
-
-  // Null is an answer too: the app wants no place chosen.
-  if (value !== undefined) {
-    chosenId = value
-  }
 
   const shownId = useRef(chosenId)
 
@@ -254,8 +252,7 @@ export function PlacesMap({
       return
     }
 
-    setStoredValue(nextId)
-    onValueChange?.(nextId)
+    changeChosenId(nextId)
   }
 
   function choosePlace(place: MapPlace) {

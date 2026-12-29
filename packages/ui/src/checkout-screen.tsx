@@ -99,7 +99,7 @@ function CheckoutOfOrder({
   orderNumber = orderId,
   amounts,
   currency,
-  locale: ownLocale,
+  locale: passedLocale,
   status = 'ready',
   address,
   delivery,
@@ -117,13 +117,17 @@ function CheckoutOfOrder({
   onRetry,
   onBack,
   note,
-  words: ownWords,
+  words: passedWords,
   insets,
   style,
 }: CheckoutScreenProps) {
-  const words = useWords('checkoutScreen', englishCheckoutScreenWords, ownWords)
+  const words = useWords(
+    'checkoutScreen',
+    englishCheckoutScreenWords,
+    passedWords,
+  )
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const isOffline = status == 'offline'
   const { payment, pay, check } = useCheckoutPayment({
     orderId,

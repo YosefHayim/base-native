@@ -20,10 +20,12 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -121,27 +123,33 @@ export function VoiceNote({
   numberEffect,
   disabled = false,
   style,
-  words: ownWords,
+  words: passedWords,
 }: VoiceNoteProps) {
-  const words = useWords('voiceNote', englishVoiceNoteWords, ownWords)
+  const words = useWords('voiceNote', englishVoiceNoteWords, passedWords)
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const firstState = pickFirstState(defaultState)
   const [state, setState] = useState(firstState)
   const [notice, setNotice] = useState<Notice>('none')
   const [move, setMove] = useState(STILL)
-  const [ownPlaying, setOwnPlaying] = useState(false)
-  const [ownPosition, setOwnPosition] = useState(0)
-  const [ownTrim, setOwnTrim] = useState({ start: 0, end: Infinity })
+  const [isPlaying, changePlaying] = useOwnValue(
+    playing,
+    false,
+    onPlayingChange,
+  )
+  const [currentPosition, setCurrentPosition] = useOwnValue(position, 0)
+  const [currentTrim, setCurrentTrim] = useOwnValue(trim, {
+    start: 0,
+    end: Infinity,
+  })
   const scatter = useAnimatedValue(Number(firstState != 'locked'))
 
   // Read by the handlers, so two events before the next drawing run once.
   const currentState = useRef(firstState)
 
-  const isPlaying = playing ?? ownPlaying
-  const shownTrim = keepTrimInside({ trim: trim ?? ownTrim, seconds })
+  const shownTrim = keepTrimInside({ trim: currentTrim, seconds })
   const shownPosition = keepBetween(
-    position ?? ownPosition,
+    currentPosition,
     shownTrim.start,
     shownTrim.end,
   )
@@ -213,16 +221,8 @@ export function VoiceNote({
     setMove(STILL)
   }
 
-  function changePlaying(next: boolean) {
-    setOwnPlaying(next)
-
-    if (onPlayingChange != null) {
-      onPlayingChange(next)
-    }
-  }
-
   function seek(wanted: number) {
-    setOwnPosition(wanted)
+    setCurrentPosition(wanted)
 
     if (onSeek != null) {
       onSeek(wanted)
@@ -232,7 +232,7 @@ export function VoiceNote({
   function changeTrim(start: number, end: number) {
     const next = keepTrimInside({ trim: { start, end }, seconds })
 
-    setOwnTrim(next)
+    setCurrentTrim(next)
 
     if (onTrimChange != null) {
       onTrimChange(next)
@@ -250,8 +250,8 @@ export function VoiceNote({
     setIsJustStopped(false)
     setRecorderTakesFocus(false)
     heard.current = { count: 0, hasGrown: false }
-    setOwnTrim({ start: 0, end: Infinity })
-    setOwnPosition(0)
+    setCurrentTrim({ start: 0, end: Infinity })
+    setCurrentPosition(0)
     changeState(next)
 
     if (onStart != null) {
@@ -709,6 +709,8 @@ function HoldButton({
     if (isLocked == false) {
       onHoldStart()
     }
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

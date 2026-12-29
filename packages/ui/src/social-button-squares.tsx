@@ -18,6 +18,8 @@ interface SquaresPlan {
   width: number
   height: number
   contentWidth: number
+  // From the left. Without it the words stand in the middle of the button.
+  contentMiddle?: number
 }
 
 interface SquarePlace {
@@ -33,9 +35,15 @@ export function SquaresEffect({
   radius,
   paint,
   contentWidth,
+  contentMiddle,
 }: LoadingSceneProps) {
   const clock = useLoadingClock({ milliseconds: 4200, stillAt: 0.66 })
-  const squares = planDaySquares({ width, height, contentWidth })
+  const squares = planDaySquares({
+    width,
+    height,
+    contentWidth,
+    contentMiddle,
+  })
 
   function showSquare({ id, across, down, level, visibility }: DaySquare) {
     return (
@@ -164,8 +172,8 @@ export function planDaySquares(plate: SquaresPlan): DaySquare[] {
 
 // The logo and the words stand on a calm plate: 0 behind them, 1 far from them.
 function measureQuietness({ across, down, plate }: SquarePlace): number {
-  const { width, height, contentWidth } = plate
-  const beside = Math.abs(across - width / 2) - contentWidth / 2
+  const { width, height, contentWidth, contentMiddle = width / 2 } = plate
+  const beside = Math.abs(across - contentMiddle) - contentWidth / 2
   const aboveOrBelow = Math.abs(down - height / 2) - CONTENT_HEIGHT / 2
 
   const distance = Math.hypot(Math.max(0, beside), Math.max(0, aboveOrBelow))

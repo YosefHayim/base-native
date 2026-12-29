@@ -43,16 +43,13 @@ interface CompanionSlotProps {
 export function pickFloatingButtonSpan(
   secondaryLabel: string | null,
 ): FloatingButtonSpan {
-  const isSecondaryMissing = secondaryLabel == null
-
-  if (isSecondaryMissing) {
+  if (secondaryLabel == null) {
     return 'full'
   }
 
   const trimmedLabel = secondaryLabel.trim()
-  const isSecondaryBlank = trimmedLabel.length == 0
 
-  if (isSecondaryBlank) {
+  if (trimmedLabel.length == 0) {
     return 'full'
   }
 
@@ -60,15 +57,11 @@ export function pickFloatingButtonSpan(
 }
 
 function pickMainPlate(isDisabled: boolean, isPressed: boolean, looks: Looks) {
-  const isPressBlocked = isDisabled
-
-  if (isPressBlocked) {
+  if (isDisabled) {
     return [looks.mainPlate, looks.disabled]
   }
 
-  const isDown = isPressed
-
-  if (isDown) {
+  if (isPressed) {
     return [looks.mainPlate, looks.mainPressed]
   }
 
@@ -76,9 +69,7 @@ function pickMainPlate(isDisabled: boolean, isPressed: boolean, looks: Looks) {
 }
 
 function pickCompanionPlate(isPressed: boolean, looks: Looks) {
-  const isDown = isPressed
-
-  if (isDown) {
+  if (isPressed) {
     return [looks.companionPlate, looks.companionPressed]
   }
 
@@ -86,9 +77,7 @@ function pickCompanionPlate(isPressed: boolean, looks: Looks) {
 }
 
 function pickCompanionLabel(isPressed: boolean, looks: Looks) {
-  const isDown = isPressed
-
-  if (isDown) {
+  if (isPressed) {
     return [looks.companionLabel, looks.companionLabelPressed]
   }
 
@@ -101,9 +90,7 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
   const plateLook = pickMainPlate(isDisabled, isPressed, looks)
 
   function handlePressIn() {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
+    if (isDisabled) {
       return
     }
 
@@ -161,15 +148,11 @@ function CompanionButton({ label, onPress }: CompanionButtonProps) {
 }
 
 function CompanionSlot({ label, span, onPress }: CompanionSlotProps) {
-  const isFull = span == 'full'
-
-  if (isFull) {
+  if (span == 'full') {
     return null
   }
 
-  const isLabelMissing = label == null
-
-  if (isLabelMissing) {
+  if (label == null) {
     return null
   }
 
@@ -190,15 +173,11 @@ export function FloatingButton({
   const span = pickFloatingButtonSpan(companionLabel)
 
   function handleMainPress() {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
+    if (isDisabled) {
       return
     }
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -206,9 +185,7 @@ export function FloatingButton({
   }
 
   function handleCompanionPress() {
-    const isMissingPress = onSecondaryPress == null
-
-    if (isMissingPress) {
+    if (onSecondaryPress == null) {
       return
     }
 
@@ -233,9 +210,7 @@ export function FloatingButton({
   )
 }
 
-const barBorderWidth = 1
 const dockLayer = 2
-const mainFill = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -254,11 +229,11 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.dialogPadding,
       paddingVertical: design.dialogGap,
       backgroundColor: design.background,
-      borderTopWidth: barBorderWidth,
+      borderTopWidth: 1,
       borderTopColor: design.border,
     },
     mainPlate: {
-      flex: mainFill,
+      flex: 1,
       height: design.controlHeightLarge,
       paddingHorizontal: design.buttonPaddingLarge,
       borderRadius: design.radiusMedium,

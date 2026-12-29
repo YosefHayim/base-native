@@ -128,7 +128,7 @@ export function Button({
   icon,
   status,
   onStatusChange,
-  words: ownWords,
+  words: passedWords,
   failedReason,
   confirm,
   disabledReason,
@@ -161,8 +161,12 @@ export function Button({
     onStatusChange,
     staysFailed: failedReason != null,
   })
-  const words = useWords('button', englishWords, ownWords)
-  const unreadWords = useWords('unreadCount', englishUnreadCountWords, ownWords)
+  const words = useWords('button', englishWords, passedWords)
+  const unreadWords = useWords(
+    'unreadCount',
+    englishUnreadCountWords,
+    passedWords,
+  )
   const statusWords = {
     loadingLabel: words.loading,
     doneLabel: words.finished,
@@ -422,9 +426,7 @@ export function Button({
 
     takeBack()
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -520,15 +522,11 @@ export function Button({
       return [looks.label, chosenLook.label, looks.drainedLabel]
     }
 
-    const isLinkPressed = pressed
-
-    if (isLinkPressed == false) {
+    if (pressed == false) {
       return [looks.label, chosenLook.label]
     }
 
-    const isLink = variant == 'link'
-
-    if (isLink == false) {
+    if (variant != 'link') {
       return [looks.label, chosenLook.label]
     }
 
@@ -943,7 +941,6 @@ const ICON_SIZES: readonly ButtonSize[] = [
   'icon-sm',
   'icon-lg',
 ]
-const ICON_PADDING = 0
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
 function readTouchMargin(buttonHeight: number) {
@@ -981,22 +978,22 @@ function describeLooks(design: Design) {
     sizeIconExtraSmall: {
       width: design.controlHeightExtraSmall,
       height: design.controlHeightExtraSmall,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIconSmall: {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIcon: {
       width: design.controlHeight,
       height: design.controlHeight,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIconLarge: {
       width: design.controlHeightLarge,
       height: design.controlHeightLarge,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     primaryPlate: {
       backgroundColor: design.primary,

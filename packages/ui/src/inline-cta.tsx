@@ -39,6 +39,7 @@ import {
 import type { SharedWords, SomeWords } from './language'
 import { AnimatedText, Text } from './text'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -130,15 +131,15 @@ export function InlineCta({
   done,
   defaultDone = false,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: InlineCtaProps) {
-  const words = useWords('inlineCta', englishWords, ownWords)
+  const words = useWords('inlineCta', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const folds = useRef<ComponentRef<typeof View>>(null)
-  const [storedDone, setStoredDone] = useState(defaultDone)
+  const [isDone, setIsDone] = useOwnValue(done, defaultDone)
   const [isSending, setIsSending] = useState(false)
   const [hasFailed, setHasFailed] = useState(false)
   const [promptWidth, setPromptWidth] = useState(0)
@@ -148,7 +149,6 @@ export function InlineCta({
     receipt: null,
   })
 
-  const isDone = done ?? storedDone
   const { progress, isMoving } = useFold({ isDone, heights })
   const { promptHeight, isLeaving, hasLeft, leave } = useLeaving(onClose)
   const { questionHeight, receiptHeight } = readFoldedHeights(heights)
@@ -171,7 +171,7 @@ export function InlineCta({
 
   function finish() {
     setIsSending(false)
-    setStoredDone(true)
+    setIsDone(true)
     vibrate('success')
   }
 
@@ -200,7 +200,7 @@ export function InlineCta({
   }
 
   function handleUndo() {
-    setStoredDone(false)
+    setIsDone(false)
     onUndo?.()
   }
 
@@ -643,7 +643,6 @@ const CHECK_COMES_AT = 0.6
 const LEAVE_MILLISECONDS = 280
 
 const WIDEST_PROMPT = 640
-const LINE = 1
 const SIGN_SIDE = 24
 // With less room than this, the button takes a line of its own.
 const COMFORTABLE_COPY_WIDTH = 260
@@ -657,7 +656,7 @@ function describeLooks(design: Design) {
       maxWidth: WIDEST_PROMPT,
     },
     card: {
-      borderWidth: LINE,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',

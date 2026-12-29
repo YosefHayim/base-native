@@ -1,6 +1,6 @@
 {
   "title": "File upload",
-  "description": "A drop zone and the files already chosen.",
+  "description": "A row that adds a file, and the chosen files. The line under each one shows how far it has arrived.",
   "prompt": "Click to upload",
   "hint": "Add another file",
   "imagesOnlyHint": "Images only",

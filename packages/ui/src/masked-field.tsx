@@ -32,9 +32,7 @@ export function MaskedField({
   // Put the mask back before paint when a key does not change the digits.
   useLayoutEffect(
     function clearRejectedDraft() {
-      const isDraftOpen = draft != null
-
-      if (isDraftOpen) {
+      if (draft != null) {
         // A rejected key must reach the field, then leave before paint.
         // eslint-disable-next-line react-hooks/set-state-in-effect -- the same mask would leave that key in the input
         setDraft(null)
@@ -44,9 +42,7 @@ export function MaskedField({
   )
 
   function pickShown() {
-    const isDraftOpen = draft != null
-
-    if (isDraftOpen) {
+    if (draft != null) {
       return draft
     }
 
@@ -58,12 +54,9 @@ export function MaskedField({
   function handleType(typed: string) {
     const nextShown = fillMask(kind, typed)
     const nextDigits = keepDigits(nextShown)
-    const isSameDigits = nextDigits == value
 
-    if (isSameDigits) {
-      const isAlreadyMasked = typed == masked
-
-      if (isAlreadyMasked) {
+    if (nextDigits == value) {
+      if (typed == masked) {
         return
       }
 
@@ -147,9 +140,7 @@ function countDigitSlots(maskShape: string) {
   let digitCount = 0
 
   for (const slot of maskShape) {
-    const isDigitSlot = slot == DIGIT_SLOT
-
-    if (isDigitSlot) {
+    if (slot == DIGIT_SLOT) {
       digitCount = digitCount + 1
     }
   }
@@ -158,9 +149,7 @@ function countDigitSlots(maskShape: string) {
 }
 
 function clipDigits(digits: string, digitCapacity: number) {
-  const isOverCapacity = digits.length > digitCapacity
-
-  if (isOverCapacity) {
+  if (digits.length > digitCapacity) {
     return digits.slice(0, digitCapacity)
   }
 
@@ -172,12 +161,8 @@ function placeDigits(maskShape: string, digits: string) {
   let digitIndex = 0
 
   for (const slot of maskShape) {
-    const isDigitSlot = slot == DIGIT_SLOT
-
-    if (isDigitSlot) {
-      const isPastDigits = digitIndex >= digits.length
-
-      if (isPastDigits) {
+    if (slot == DIGIT_SLOT) {
+      if (digitIndex >= digits.length) {
         placed = placed + OPEN_SLOT
         continue
       }

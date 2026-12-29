@@ -40,13 +40,13 @@ interface OtherWaysProps {
 // Apple asks to stand no lower and no quieter than the others, and both
 // companies allow only their own words, such as "Continue with Apple".
 export function OtherWays({
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   onApple,
   onGoogle,
   onPasskey,
 }: OtherWaysProps) {
-  const words = useWords('screenOtherWays', englishWords, ownWords)
+  const words = useWords('screenOtherWays', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const hasNoWay = onApple == null && onGoogle == null && onPasskey == null

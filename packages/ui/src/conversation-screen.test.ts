@@ -1,12 +1,14 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  CLOSE_TO_NEWEST,
   type ConversationMessage,
   countMessagesAfter,
   countScrolledByHand,
   listConversationLines,
   listNewsIds,
   type MessageLine,
+  needsAnotherJump,
   pickConversationMove,
   pickKeptPlace,
   pickKeyScroll,
@@ -226,22 +228,20 @@ describe('where the conversation moves', function describeMoves() {
 })
 
 describe('what a phone holds in place', function describeKeptPlace() {
-  test('Android goes to a new message by itself, or it would stay out of sight', function followsOnAndroid() {
+  test('a new message, or somebody who starts writing, comes into sight', function followsNewest() {
     const keptPlace = pickKeptPlace({
-      phoneSystem: 'android',
       isAtNewest: true,
       isMotionReduced: false,
     })
 
     expect(keptPlace).toEqual({
       minIndexForVisible: 0,
-      autoscrollToTopThreshold: 40,
+      autoscrollToTopThreshold: CLOSE_TO_NEWEST,
     })
   })
 
-  test('without movement nothing glides to a new message on Android', function staysStillOnAndroid() {
+  test('without movement nothing glides to a new message', function staysStill() {
     const keptPlace = pickKeptPlace({
-      phoneSystem: 'android',
       isAtNewest: true,
       isMotionReduced: true,
     })
@@ -249,24 +249,28 @@ describe('what a phone holds in place', function describeKeptPlace() {
     expect(keptPlace).toBeUndefined()
   })
 
-  test('without movement Android still holds an older message in place', function holdsOlderOnAndroid() {
+  test('without movement an older message is still held in place', function holdsOlder() {
     const keptPlace = pickKeptPlace({
-      phoneSystem: 'android',
       isAtNewest: false,
       isMotionReduced: true,
     })
 
     expect(keptPlace?.minIndexForVisible).toBe(0)
   })
+})
 
-  test('an iPhone only holds what is being read', function holdsOnIphone() {
-    const keptPlace = pickKeptPlace({
-      phoneSystem: 'ios',
-      isAtNewest: true,
-      isMotionReduced: true,
-    })
+describe('a jump on a phone, where the list guesses heights', function describePhoneJumps() {
+  test('jumps again as long as the message still moves', function jumpsAgain() {
+    expect(needsAnotherJump([], 4000)).toBe(true)
+    expect(needsAnotherJump([4000], 4120)).toBe(true)
+  })
 
-    expect(keptPlace).toEqual({ minIndexForVisible: 0 })
+  test('stops once the message stays where it is', function stops() {
+    expect(needsAnotherJump([4000, 4120], 4120)).toBe(false)
+  })
+
+  test('gives up before it would jump forever', function givesUp() {
+    expect(needsAnotherJump([1, 200, 400, 600, 800], 1000)).toBe(false)
   })
 })
 

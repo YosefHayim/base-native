@@ -18,9 +18,7 @@ interface DialNoteProps {
 }
 
 function DialNote({ note }: DialNoteProps) {
-  const isMissing = note == null
-
-  if (isMissing) {
+  if (note == null) {
     return null
   }
 

@@ -36,6 +36,7 @@ import {
 import { Text } from './text'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -126,22 +127,21 @@ export function PlanComparison({
   defaultValue,
   onValueChange,
   defaultDifferencesOnly = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PlanComparisonProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('planComparison', englishWords, ownWords)
+  const words = useWords('planComparison', englishWords, passedWords)
   const { fontScale } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)
   const scrolled = useRef(0)
   const [firstPlanInView, setFirstPlanInView] = useState(0)
   const [width, setWidth] = useState(0)
-  const [storedPlan, setStoredPlan] = useState(defaultValue)
+  const [chosenName, setChosenName] = useOwnValue(value, defaultValue)
   const [isShort, setIsShort] = useState(defaultDifferencesOnly)
 
-  const chosenName = value ?? storedPlan
   const chosenIndex = plans.findIndex(function isChosen(plan) {
     return plan.name == chosenName
   })
@@ -186,7 +186,7 @@ export function PlanComparison({
   }
 
   function choosePlan(planName: string, planIndex: number) {
-    setStoredPlan(planName)
+    setChosenName(planName)
 
     if (planName != chosenName) {
       onValueChange?.(planName)

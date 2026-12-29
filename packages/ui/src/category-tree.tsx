@@ -23,6 +23,7 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -73,22 +74,24 @@ export function CategoryTree({
   open,
   defaultOpen = [],
   onOpenChange,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: CategoryTreeProps) {
-  const [storedPickedIds, setStoredPickedIds] = useState(defaultValue)
-  const [storedOpenIds, setStoredOpenIds] = useState(defaultOpen)
+  const [pickedIds, changePickedIds] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [openIds, changeOpenIds] = useOwnValue(open, defaultOpen, onOpenChange)
   const [lastFocusedId, setLastFocusedId] = useState<string | null>(null)
 
   const rowViews = useRef(new Map<string, ViewInstance>())
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
-  const words = useWords('categoryTree', englishWords, ownWords)
+  const words = useWords('categoryTree', englishWords, passedWords)
 
-  const pickedIds = value ?? storedPickedIds
-  const openIds = open ?? storedOpenIds
   const rows = listRows(categories, openIds)
   const lastFocusedRow = rows.find(function hadFocus({ category }) {
     return category.id == lastFocusedId
@@ -105,8 +108,7 @@ export function CategoryTree({
       nextOpenIds = [...otherOpenIds, id]
     }
 
-    setStoredOpenIds(nextOpenIds)
-    onOpenChange?.(nextOpenIds)
+    changeOpenIds(nextOpenIds)
   }
 
   function pickRow({ category, isDisabled }: CategoryRow) {
@@ -117,8 +119,7 @@ export function CategoryTree({
     const nextPickedIds = pressCategory(category, pickedIds)
 
     vibrate('tick')
-    setStoredPickedIds(nextPickedIds)
-    onValueChange?.(nextPickedIds)
+    changePickedIds(nextPickedIds)
   }
 
   function followKey(event: KeyDownEvent, currentRow: number) {

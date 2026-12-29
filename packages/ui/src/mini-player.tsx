@@ -17,6 +17,7 @@ import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   BarProgress,
@@ -134,7 +135,7 @@ export function MiniPlayer({
   defaultOpen = false,
   onOpenChange,
   panel,
-  words: ownWords,
+  words: passedWords,
   panelOpen,
   defaultPanelOpen = false,
   onPanelOpenChange,
@@ -144,7 +145,7 @@ export function MiniPlayer({
   bottomInset = 0,
   style,
 }: MiniPlayerProps) {
-  const words = useWords('miniPlayer', englishWords, ownWords)
+  const words = useWords('miniPlayer', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -364,7 +365,7 @@ export function MiniPlayer({
     const finger = touch.current
 
     if (finger == null) {
-      return
+      return false
     }
 
     finger.isDragging = true
@@ -373,6 +374,8 @@ export function MiniPlayer({
       finger.startGrowth = stoppedGrowth
     })
     setIsGrown(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

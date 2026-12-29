@@ -11,6 +11,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { MovingNumber } from './moving-number'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { ChipGroupChip }
@@ -63,20 +64,23 @@ export function ChipGroup(groupProps: ChipGroupProps) {
     visibleCount = Number.POSITIVE_INFINITY,
     fadeColor,
     disabled = false,
-    words: ownWords,
+    words: passedWords,
     style,
     entrance,
   } = groupProps
   const looks = useLooks(describeLooks)
-  const words = useWords('chipGroup', englishChipGroupWords, ownWords)
+  const words = useWords('chipGroup', englishChipGroupWords, passedWords)
   const vibrate = useVibration()
   const { pulse, playPulse } = useRefusalPulse()
-  const [storedValues, setStoredValues] = useState(function readStart() {
-    return listValues(groupProps.defaultValue)
-  })
+  const [currentValues, setCurrentValues] = useOwnValue(
+    groupProps.value,
+    function readStart() {
+      return listValues(groupProps.defaultValue)
+    },
+  )
   const [isRefused, setIsRefused] = useState(false)
 
-  const chosenValues = listValues(groupProps.value ?? storedValues)
+  const chosenValues = listValues(currentValues)
   const limit = readLimit(groupProps)
 
   function chooseOne(value: string) {
@@ -85,7 +89,7 @@ export function ChipGroup(groupProps: ChipGroupProps) {
     }
 
     vibrate('tick')
-    setStoredValues([value])
+    setCurrentValues([value])
     groupProps.onValueChange?.(value)
   }
 
@@ -107,7 +111,7 @@ export function ChipGroup(groupProps: ChipGroupProps) {
 
     vibrate('tick')
     setIsRefused(false)
-    setStoredValues(nextValues)
+    setCurrentValues(nextValues)
     groupProps.onValueChange?.(nextValues)
   }
 

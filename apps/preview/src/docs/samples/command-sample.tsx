@@ -22,7 +22,6 @@ const placeholder = 'Type a command…'
 const newNote = 'New note'
 const searchNotes = 'Search notes'
 const openSettings = 'Open settings'
-const borderWidth = 1
 
 const looks = StyleSheet.create({
   palette: {
@@ -36,7 +35,7 @@ const looks = StyleSheet.create({
     marginHorizontal: -design.captionGap,
     marginBottom: design.captionGap,
     paddingHorizontal: design.fieldPaddingHorizontal,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: 1,
     borderColor: design.border,
   },
 })

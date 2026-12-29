@@ -25,6 +25,7 @@ import {
   readTrackEnd,
 } from './profile-header-states'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useSpring } from './use-spring'
 import { useWords } from './use-words'
@@ -117,19 +118,19 @@ export function ProfileHeader({
   defaultValue,
   onValueChange,
   actions = NO_ACTIONS,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ProfileHeaderProps) {
-  const words = useWords('profileHeader', englishWords, ownWords)
+  const words = useWords('profileHeader', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const [ownState, setOwnState] = useState(defaultValue)
+  const [currentState, setCurrentState] = useOwnValue(value, defaultValue)
   const [hasMoved, setHasMoved] = useState(false)
   const [hasToWait, setHasToWait] = useState(false)
   const movedAt = useRef(0)
   const { isSending, problem, send } = useScreenSend(words.notChanged)
 
-  const place = findStatePlace(states, value ?? ownState)
+  const place = findStatePlace(states, currentState)
   const state = states[place]
   const nextState = findNextState(states, place)
   const shownDetail = detail != null && (
@@ -166,7 +167,7 @@ export function ProfileHeader({
       if (foundProblem == null) {
         movedAt.current = Date.now()
         setHasMoved(true)
-        setOwnState(stateId)
+        setCurrentState(stateId)
       }
 
       return foundProblem

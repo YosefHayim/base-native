@@ -46,11 +46,11 @@ export function StoryRings({
   seen = NOTHING_SEEN,
   onPress,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
 }: StoryRingsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('storyViewer', englishStoryViewerWords, ownWords)
+  const words = useWords('storyViewer', englishStoryViewerWords, passedWords)
   const storiesWithSlides = listStoriesWithSlides(stories)
   const side = RING_SIDES[size]
 

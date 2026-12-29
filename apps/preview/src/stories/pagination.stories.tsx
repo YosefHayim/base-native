@@ -152,10 +152,40 @@ async function turnToTheNextPage({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(nextPage)
 
-  const borderWidth = window.getComputedStyle(secondPage).borderTopWidth
-  const isOutlined = borderWidth == '1px'
+  await expect(secondPage).toHaveAttribute('aria-current', 'page')
+}
 
-  await expect(isOutlined).toBe(true)
+function PagesReadToTheSixth() {
+  return (
+    <PaginationNumbered
+      currentLabel="6"
+      framed={false}
+      nextLabel={copy.next}
+      pageLabels={['1', '2', '3', '10']}
+      previousLabel={copy.previous}
+      showBreak={true}
+      onPageChange={function stayHere() {}}
+    />
+  )
+}
+
+// The line under the pages is ink as far as the person has come.
+async function inksThePagesBefore({ canvas }: PlayStep) {
+  function readLineColor(page: HTMLElement) {
+    const line = page.lastElementChild ?? page
+
+    return window.getComputedStyle(line).backgroundColor
+  }
+
+  const [fourth, fifth, sixth, last] = ['4', '5', '6', copy.pageTen].map(
+    function findPage(name) {
+      return readLineColor(canvas.getByRole('link', { name }))
+    },
+  )
+
+  await expect(fourth).toBe(sixth)
+  await expect(fifth).toBe(sixth)
+  await expect(last).not.toBe(sixth)
 }
 
 interface NumberedStoryProps {
@@ -458,6 +488,85 @@ export const Turned: Story = {
   play: turnToTheNextPage,
 }
 
+const longPageLabels = ['1', '10438', '10439']
+
+function PagesWithLongNumbers() {
+  return (
+    <View style={looks.middle} testID="place">
+      <PaginationNumbered
+        currentLabel="10438"
+        framed={false}
+        nextLabel={copy.next}
+        pageLabels={longPageLabels}
+        previousLabel={copy.previous}
+        showBreak={false}
+        onPageChange={function stayHere() {}}
+      />
+      <PaginationButtonGroup
+        align="center"
+        currentLabel="10438"
+        nextLabel={copy.next}
+        pageLabels={longPageLabels}
+        previousLabel={copy.previous}
+      />
+    </View>
+  )
+}
+
+async function showsEveryDigit({ canvas }: PlayStep) {
+  const place = canvas.getByTestId('place')
+  const pageRow = place.firstElementChild
+
+  // In a place that puts everything in its middle, the row is still full width.
+  await expect(pageRow?.getBoundingClientRect().width).toBe(
+    place.getBoundingClientRect().width,
+  )
+
+  for (const label of longPageLabels) {
+    for (const words of canvas.getAllByText(label)) {
+      await expect(words.scrollWidth).toBeLessThanOrEqual(words.clientWidth)
+    }
+  }
+}
+
+function PagesAtTheStart() {
+  return (
+    <View testID="place">
+      <Pagination entrance="none" style={looks.fromTheStart}>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationLink active>{copy.pageOne}</PaginationLink>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    </View>
+  )
+}
+
+async function startsWhereThePageStarts({ canvas }: PlayStep) {
+  const firstPage = canvas.getByRole('link', { name: copy.pageOne })
+  const place = canvas.getByTestId('place')
+
+  await expect(firstPage.getBoundingClientRect().left).toBe(
+    place.getBoundingClientRect().left,
+  )
+}
+
+export const LongPageNumbersShowEveryDigit: Story = {
+  render: PagesWithLongNumbers,
+  play: showsEveryDigit,
+}
+
+export const TheAppPutsThePagesAtTheStart: Story = {
+  render: PagesAtTheStart,
+  play: startsWhereThePageStarts,
+}
+
+export const InkRunsToTheCurrentPage: Story = {
+  render: PagesReadToTheSixth,
+  play: inksThePagesBefore,
+}
+
 export const PageDefault: Story = {
   render: PageDefaultStory,
   play: nextOpensTheHiddenPage,
@@ -518,5 +627,13 @@ const looks = StyleSheet.create({
   },
   phonePages: {
     gap: 16,
+  },
+  middle: {
+    width: 700,
+    alignItems: 'center',
+    gap: 16,
+  },
+  fromTheStart: {
+    justifyContent: 'flex-start',
   },
 })

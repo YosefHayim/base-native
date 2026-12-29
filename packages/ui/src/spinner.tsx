@@ -35,9 +35,8 @@ export function Spinner({
 }: SpinnerProps) {
   const looks = useLooks(describeLooks)
   const words = useSharedWords()
-  const isLabelMissing = label == null
 
-  if (isLabelMissing) {
+  if (label == null) {
     return (
       <Entrance preset={entrance} style={[pickSpinnerBox(size), style]}>
         <View

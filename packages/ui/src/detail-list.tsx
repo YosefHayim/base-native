@@ -83,13 +83,13 @@ interface CopyGlyphProps {
 export function DetailList({
   details,
   columns = 'auto',
-  words: ownWords,
+  words: passedWords,
   onCopy,
   style,
   entrance,
 }: DetailListProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('detailList', englishWords, ownWords)
+  const words = useWords('detailList', englishWords, passedWords)
 
   function showDetail(detail: Detail) {
     return (

@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import {
   Animated,
   type StyleProp,
@@ -25,6 +19,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
@@ -93,9 +88,7 @@ interface TraceCollapsibleContentProps {
 }
 
 function showTraceLineChild(children: ReactNode, ink: TraceInk, looks: Looks) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={[looks.title, ink]}>{children}</Text>
   }
 
@@ -125,9 +118,7 @@ export function TraceLine({ children, status, style }: TraceLineProps) {
 }
 
 function showTraceIconChild(children: ReactNode, ink: TraceInk, looks: Looks) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={[looks.mark, ink]}>{children}</Text>
   }
 
@@ -156,10 +147,9 @@ export function TraceTitle({ children, style }: TraceTitleProps) {
   const looks = useLooks(describeLooks)
   const status = useContext(SharedTraceStatus)
   const ink = pickTraceLineInk(status, looks)
-  const titleLineCount = 1
 
   return (
-    <Text numberOfLines={titleLineCount} style={[looks.title, ink, style]}>
+    <Text numberOfLines={1} style={[looks.title, ink, style]}>
       {children}
     </Text>
   )
@@ -180,32 +170,15 @@ export function TraceCollapsible({
   style,
 }: TraceCollapsibleProps) {
   const looks = useLooks(describeLooks)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readShownOpen(open, storedOpen)
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const openFlags: TraceOpenFlags = { isOpen }
-
-  function publishOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
 
   return (
     <SharedTraceOpen value={openFlags}>
       <Collapsible
         defaultOpen={defaultOpen}
         disabled={disabled}
-        onOpenChange={publishOpen}
+        onOpenChange={changeOpen}
         open={isOpen}
         style={[looks.traceCollapsible, style]}
       >
@@ -219,10 +192,10 @@ function TraceMark() {
   const design = useDesign()
   const openFlags = useTraceOpen()
   const timeScale = useTimeScale()
-  let markTurn = MARK_FLAT
+  let markTurn = 0
 
   if (openFlags.isOpen) {
-    markTurn = MARK_TURNED
+    markTurn = 1
   }
 
   const turn = useAnimatedValue(markTurn)
@@ -241,7 +214,7 @@ function TraceMark() {
   )
 
   const rotation = turn.interpolate({
-    inputRange: [MARK_FLAT, MARK_TURNED],
+    inputRange: [0, 1],
     outputRange: ['0deg', '90deg'],
   })
 
@@ -274,9 +247,7 @@ export function TraceCollapsibleTrigger({
 }
 
 function showTraceCollapsibleChild(children: ReactNode, looks: Looks) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.description}>{children}</Text>
   }
 
@@ -378,30 +349,15 @@ function pickTraceLineInk(
   }
 }
 
-function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
-
 function useTraceOpen(): TraceOpenFlags {
   const openFlags = useContext(SharedTraceOpen)
 
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
+  if (openFlags == null) {
     throw new Error('Trace collapsible parts must sit inside TraceCollapsible')
   }
 
   return openFlags
 }
-
-const MARK_FLAT = 0
-const MARK_TURNED = 1
 
 // A View does not pass color down to its text, so the line shares its status
 // and each part picks the ink of the design that is shown now.

@@ -18,7 +18,6 @@ export function LabelSample() {
 }
 
 const placeholder = 'name@example.com'
-const borderWidth = 1
 
 const looks = StyleSheet.create({
   stack: {
@@ -29,7 +28,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: design.controlHeight,
     paddingHorizontal: design.fieldPaddingHorizontal,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.input,
     borderRadius: design.radiusMedium,
   },

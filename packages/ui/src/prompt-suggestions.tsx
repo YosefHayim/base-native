@@ -81,13 +81,13 @@ export function PromptSuggestions({
   title,
   label,
   disabled: isDisabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PromptSuggestionsProps) {
   const words = useWords('promptSuggestions', englishWords, {
-    ...ownWords,
-    suggestionList: label ?? ownWords?.suggestionList,
+    ...passedWords,
+    suggestionList: label ?? passedWords?.suggestionList,
   })
   const looks = useLooks(describeLooks)
   const [pickedId, setPickedId] = useState<string | null>(null)

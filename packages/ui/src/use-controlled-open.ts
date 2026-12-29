@@ -33,9 +33,7 @@ export function useControlledOpen(
       setStoredOpen(nextOpen)
     }
 
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
+    if (onOpenChange == null) {
       return
     }
 

@@ -105,7 +105,7 @@ function TypedLines({
     return (
       <View
         key={`${lineIndex} ${line}`}
-        style={pickLinePlace(isLooping, looks)}
+        style={isLooping && looks.lineInOnePlace}
       >
         <TypedLine
           hasCaret={isCurrentLine && isStandingStill == false}
@@ -277,14 +277,6 @@ function pickLinesLook(isLooping: boolean, looks: Looks) {
   }
 
   return looks.lines
-}
-
-function pickLinePlace(isLooping: boolean, looks: Looks) {
-  if (isLooping) {
-    return looks.lineInOnePlace
-  }
-
-  return null
 }
 
 function pickLetters(size: TypewriterSize, looks: Looks) {

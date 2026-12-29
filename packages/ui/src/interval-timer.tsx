@@ -75,7 +75,7 @@ export function IntervalTimer({
   rest = 20,
   prepare = 10,
   rounds = 8,
-  steps: ownSteps,
+  steps: passedSteps,
   value,
   defaultValue,
   onValueChange,
@@ -84,7 +84,7 @@ export function IntervalTimer({
   onFinish,
   clock = Date.now,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   numberEffect,
   disabled = false,
   style,
@@ -93,11 +93,16 @@ export function IntervalTimer({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
-  const words = useWords('intervalTimer', englishIntervalTimerWords, ownWords)
+  const words = useWords(
+    'intervalTimer',
+    englishIntervalTimerWords,
+    passedWords,
+  )
   const [width, setWidth] = useState<number | null>(null)
   const [news, setNews] = useState('')
 
-  const plannedSteps = ownSteps ?? planRounds({ prepare, work, rest, rounds })
+  const plannedSteps =
+    passedSteps ?? planRounds({ prepare, work, rest, rounds })
   const steps = keepStepsWithTime(plannedSteps)
   const roundCount = countRounds(steps)
 

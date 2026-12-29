@@ -56,12 +56,14 @@ import {
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import {
   useFadeScale,
   useReducedMotion,
   useTimeScale,
 } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 import { WindowTop } from './window-top'
@@ -134,20 +136,19 @@ export function StoryViewer({
   seen = NOTHING_SEEN,
   onSeen,
   stage = 'screen',
-  words: ownWords,
+  words: passedWords,
   style,
 }: StoryViewerProps) {
-  const words = useWords('storyViewer', englishStoryViewerWords, ownWords)
+  const words = useWords('storyViewer', englishStoryViewerWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
     onOpenChange,
   )
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownId, changeStory] = useOwnValue(value, defaultValue, onValueChange)
   const [isThere, setIsThere] = useState(isOpen)
   const [wasClosed, setWasClosed] = useState(isOpen == false)
 
-  const shownId = value ?? storedValue
   const storiesWithSlides = listStoriesWithSlides(stories)
   const chosenStory = storiesWithSlides.find(function isChosen(story) {
     return story.id == shownId
@@ -156,11 +157,6 @@ export function StoryViewer({
 
   if (isOpen && isThere == false) {
     setIsThere(true)
-  }
-
-  function changeStory(storyId: string) {
-    setStoredValue(storyId)
-    onValueChange?.(storyId)
   }
 
   function close() {
@@ -571,9 +567,15 @@ function StoryStage({
     setIsSettling(touch == 'turn' && isMotionReduced == false)
   }
 
-  function mayTakeTouchAway() {
-    return stage == 'frame' && touch == 'press'
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // On the whole screen a finger pulls the story away. In a page it scrolls.
+    alsoGoesUpOrDown: stage == 'screen',
+    canStart: takeTouch,
+    onStart: startTouch,
+    onMove: followTouch,
+    onEnd: endTouch,
+    onLose: dropTouch,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const { key } = event.nativeEvent
@@ -699,17 +701,13 @@ function StoryStage({
             ],
           },
         ]}
+        {...frameTouches}
       >
         <View
           onLayout={rememberCard}
-          onResponderGrant={startTouch}
-          onResponderMove={followTouch}
-          onResponderRelease={endTouch}
-          onResponderTerminate={dropTouch}
-          onResponderTerminationRequest={mayTakeTouchAway}
-          onStartShouldSetResponder={takeTouch}
           ref={cardRef}
           style={[looks.touch, stage == 'screen' && looks.wholeTouch]}
+          {...pictureTouches}
         >
           {shownPlaces.map(function showFace(story) {
             const storyPlace = stories.indexOf(story)

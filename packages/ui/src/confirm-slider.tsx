@@ -23,9 +23,11 @@ import {
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -109,25 +111,24 @@ export function ConfirmSlider({
   variant = 'primary',
   disabled = false,
   hint,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ConfirmSliderProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('confirmSlider', englishWords, ownWords)
+  const words = useWords('confirmSlider', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
-  const [storedConfirmed, setStoredConfirmed] = useState(false)
+  const [isConfirmed, setIsConfirmed] = useOwnValue(confirmed, false)
   const [plateWidth, setPlateWidth] = useState(0)
   const press = useRef({ pageX: 0, pageY: 0, hasMoved: false, answers: false })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
   const [heldLabel, setHeldLabel] = useState<string | null>(null)
 
-  const isConfirmed = confirmed ?? storedConfirmed
   const isAtEnd = busy || isConfirmed
   const isLocked = disabled || isAtEnd
   const isSlide = gesture == 'slide'
@@ -230,7 +231,7 @@ export function ConfirmSlider({
     // One question takes one answer, also when the app refuses it.
     question.takeBack()
     vibrate('success')
-    setStoredConfirmed(true)
+    setIsConfirmed(true)
     letGo()
     onConfirm()
   }
@@ -301,6 +302,8 @@ export function ConfirmSlider({
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
       dragStart.current = { pageX, progress: stoppedProgress }
     })
+
+    return KEEP_FINGER
   }
 
   function readProgress(event: GestureResponderEvent) {

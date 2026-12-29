@@ -33,6 +33,7 @@ import type { IconName } from './icon'
 import type { SomeWords } from './language'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { useLocale } from './locale'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -194,37 +195,37 @@ export function useDataTableState<Row extends DataTableRow>(
   const locale = useLocale()
   const words = useWords('dataTable', englishDataTableWords, settings.words)
 
-  const [sort, setSort] = useHeld(
+  const [sort, setSort] = useOwnValue(
     settings.sort,
     settings.defaultSort ?? null,
     settings.onSortChange,
   )
-  const [search, setSearch] = useHeld(
+  const [search, setSearch] = useOwnValue(
     settings.search,
     settings.defaultSearch ?? '',
     settings.onSearchChange,
   )
-  const [filters, setFilters] = useHeld(
+  const [filters, setFilters] = useOwnValue(
     settings.filters,
     settings.defaultFilters ?? NO_FILTERS,
     settings.onFiltersChange,
   )
-  const [selectedIds, setSelectedIds] = useHeld(
+  const [selectedIds, setSelectedIds] = useOwnValue(
     settings.selectedIds,
     settings.defaultSelectedIds ?? NOTHING_CHOSEN,
     settings.onSelectedIdsChange,
   )
-  const [hiddenColumnIds, setHiddenColumnIds] = useHeld(
+  const [hiddenColumnIds, setHiddenColumnIds] = useOwnValue(
     settings.hiddenColumnIds,
     settings.defaultHiddenColumnIds ?? NOTHING_CHOSEN,
     settings.onHiddenColumnIdsChange,
   )
-  const [columnWidths, setColumnWidths] = useHeld(
+  const [columnWidths, setColumnWidths] = useOwnValue(
     settings.columnWidths,
     settings.defaultColumnWidths ?? STARTING_WIDTHS,
     settings.onColumnWidthsChange,
   )
-  const [page, setPage] = useHeld(
+  const [page, setPage] = useOwnValue(
     settings.page,
     settings.defaultPage ?? 1,
     settings.onPageChange,
@@ -535,27 +536,6 @@ function guessTableWidth(): number {
   }
 
   return Dimensions.get('window').width
-}
-
-// The app holds the value when it passes one. Otherwise the table does.
-function useHeld<Value>(
-  passed: Value | undefined,
-  starting: Value,
-  onChange: ((value: NonNullable<Value>) => void) | undefined,
-): [Value, (value: NonNullable<Value>) => void] {
-  const [stored, setStored] = useState(starting)
-  let shown = stored
-
-  if (passed !== undefined) {
-    shown = passed
-  }
-
-  function change(value: NonNullable<Value>) {
-    setStored(value)
-    onChange?.(value)
-  }
-
-  return [shown, change]
 }
 
 interface PreparedRow<Row extends DataTableRow> {

@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -9,6 +9,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useOwnValue } from './use-own-value'
 
 interface CollapsibleOpen {
   isOpen: boolean
@@ -47,29 +48,14 @@ export function Collapsible({
   entrance,
 }: CollapsibleProps) {
   const looks = useLooks(describeLooks)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
+  const [isOpen, setIsOpen] = useOwnValue(open, defaultOpen, onOpenChange)
 
   function changeOpen(nextOpen: boolean) {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
+    if (disabled) {
       return
     }
 
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
+    setIsOpen(nextOpen)
   }
 
   const openFlags: CollapsibleOpen = {
@@ -133,15 +119,12 @@ export function CollapsibleContent({
   style,
 }: CollapsibleContentProps) {
   const openFlags = useCollapsibleOpen()
-  const isClosed = openFlags.isOpen == false
 
-  if (isClosed) {
+  if (openFlags.isOpen == false) {
     return null
   }
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View>{children}</View>
   }
 
@@ -174,22 +157,10 @@ function describeLooks(design: Design) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
-
 function useCollapsibleOpen(): CollapsibleOpen {
   const openFlags = useContext(SharedCollapsibleOpen)
 
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
+  if (openFlags == null) {
     throw new Error('Collapsible parts must sit inside Collapsible')
   }
 
@@ -201,9 +172,7 @@ function pickTriggerLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ) {
-  const isPressBlocked = isDisabled
-
-  if (isPressBlocked) {
+  if (isDisabled) {
     return [looks.trigger, looks.disabled, style]
   }
 

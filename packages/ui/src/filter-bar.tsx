@@ -34,6 +34,7 @@ import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { CloseMark, PlusMark } from './marks'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRowHeight } from './use-row-height'
 import { useWords } from './use-words'
 
@@ -85,17 +86,20 @@ export function FilterBar({
   defaultValue = NOTHING_CHOSEN,
   onValueChange,
   summary,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: FilterBarProps) {
   const looks = useLooks(describeLooks)
   const rowHeight = useRowHeight()
-  const words = useWords('filterBar', englishWords, ownWords)
-  const [storedChoices, setStoredChoices] = useState(defaultValue)
+  const words = useWords('filterBar', englishWords, passedWords)
+  const [choices, changeChoices] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [changedFilterId, setChangedFilterId] = useState('')
 
-  const choices = value ?? storedChoices
   const phrases = listPhrases(filters, choices)
   const filtersToAdd = listFiltersToAdd(filters, choices)
 
@@ -104,11 +108,6 @@ export function FilterBar({
   })
   // One phrase is removed in its own list.
   const canClear = removablePhrases.length > 1
-
-  function changeChoices(nextChoices: FilterChoices) {
-    setStoredChoices(nextChoices)
-    onValueChange?.(nextChoices)
-  }
 
   function choose(filter: Filter, pressedValue: string) {
     setChangedFilterId(filter.id)

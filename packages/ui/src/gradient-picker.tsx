@@ -43,6 +43,7 @@ import { Icon } from './icon'
 import type { SomeWords } from './language'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type {
@@ -136,19 +137,22 @@ export function GradientPicker({
   onValueChange,
   ratio = 8 / 5,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('gradientPicker', englishWords, ownWords)
+  const words = useWords('gradientPicker', englishWords, passedWords)
   const vibrate = useVibration()
 
-  const [storedGradient, setStoredGradient] = useState(function createFirst() {
-    return defaultValue ?? createGradient(colors)
-  })
-  const gradient = value ?? storedGradient
+  const [gradient, setGradient] = useOwnValue(
+    value,
+    function createFirst() {
+      return defaultValue ?? createGradient(colors)
+    },
+    onValueChange,
+  )
   const [chosenId, setChosenId] = useState(gradient.beads[0]?.id ?? '')
   const [held, setHeld] = useState<HeldBead | null>(null)
   const [lastPulledId, setLastPulledId] = useState('')
@@ -185,8 +189,7 @@ export function GradientPicker({
       return
     }
 
-    setStoredGradient(nextGradient)
-    onValueChange?.(nextGradient)
+    setGradient(nextGradient)
   }
 
   function changeBeads(beads: readonly GradientBead[]) {

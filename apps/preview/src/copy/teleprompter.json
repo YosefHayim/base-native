@@ -1,0 +1,108 @@
+{
+  "title": "Teleprompter",
+  "description": "Text that rolls at the pace you speak. A thumb wheel sets the words per minute.",
+  "showcase": {
+    "title": "Opening speech",
+    "line": "Press play and read aloud. Roll the wheel when it is too fast."
+  },
+  "speech": "Good evening, and thank you for coming on such a wet night.\nEleven years ago this hall was a garage. There was one light bulb, and it was usually broken.\nWe wrote our first song here, between two old vans. It was not a good song. But three people came to hear it, and one of them is still in the band.\nTonight there are four hundred of you. The light works. And the song has become a little better.\nSo before we play it, I want to thank the people who carried chairs, sold tickets and brought soup. You know who you are.\nPlease look at the person next to you and say hello. You will be singing together in a minute.\nThis is for the garage.",
+  "shortSpeech": "Ladies and gentlemen, please take your seats. The film starts in two minutes.",
+  "longWord": "Donaudampfschifffahrtsgesellschaft is one word, and it takes more than one line.",
+  "hebrew": "ערב טוב לכולם, ותודה שבאתם.\nלפני אחת עשרה שנה האולם הזה היה מוסך.\nכאן כתבנו את השיר הראשון שלנו.",
+  "speedTitle": "Pace and size",
+  "speedNote": "At 120 words per minute, two words pass in every second. The time that is left follows the wheel.",
+  "smallName": "Small letters, a slow voice",
+  "smallApi": "size=\"sm\"\ndefaultWordsPerMinute={90}",
+  "largeName": "Large letters",
+  "largeApi": "size=\"lg\"",
+  "limitsTitle": "Every kind of text",
+  "limitsNote": "The text starts on the reading line and stops when its last line gets there.",
+  "wordName": "A very long word",
+  "wordApi": "text={longWord}",
+  "emptyName": "Nothing to read",
+  "emptyApi": "text=\"\"",
+  "hebrewName": "From right to left",
+  "hebrewApi": "direction=\"rtl\"",
+  "mirroredName": "For a glass in front of the camera",
+  "mirroredApi": "mirrored",
+  "installCommand": "npx touchmade add teleprompter",
+  "manualImport": "import { Teleprompter } from 'touchmade/teleprompter'",
+  "codeSample": "import { Teleprompter } from 'touchmade/teleprompter'\n\nconst speech = `Good evening, and thank you for coming.\nEleven years ago this hall was a garage.\nWe wrote our first song here.`\n\nexport function OpeningSpeech() {\n  return <Teleprompter defaultWordsPerMinute={130} text={speech} />\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "What is read aloud. Every line break starts a new paragraph. Required."
+    },
+    {
+      "name": "wordsPerMinute",
+      "kind": "number",
+      "notes": "The pace, when your app holds it."
+    },
+    {
+      "name": "defaultWordsPerMinute",
+      "kind": "number",
+      "notes": "The first pace, when the control holds it. Default 130, a calm speaking voice."
+    },
+    {
+      "name": "onWordsPerMinuteChange",
+      "kind": "(wordsPerMinute: number) => void",
+      "notes": "Runs with every step of the wheel."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The slowest pace. Default 60."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The fastest pace. Default 240."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "How much one rib of the wheel changes. Default 5."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "Whether the text rolls, when your app holds it."
+    },
+    {
+      "name": "defaultPlaying",
+      "kind": "boolean",
+      "notes": "Starts by itself. Off by default."
+    },
+    {
+      "name": "onPlayingChange",
+      "kind": "(isPlaying: boolean) => void",
+      "notes": "Runs when somebody starts or stops the text, and when it stops at its end."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs once when the last word is spoken, such as to stop the recording."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the letters are. Default md."
+    },
+    {
+      "name": "mirrored",
+      "kind": "boolean",
+      "notes": "Turns the text around, for a phone under a sheet of glass. Off by default."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "The words when there is no text. Default No text yet."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a height. It is 340 high by default."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import { Icon } from './icon'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
 import { Text } from './text'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { scrollsUpAndDown } from './web-touches'
 
 interface CropBarProps {
@@ -208,11 +209,6 @@ function AdjustBar({
     return disabled == false
   }
 
-  // A page that scrolls may still take a finger that has not moved across.
-  function canLosePress() {
-    return Platform.OS != 'web' && drag.current.hasMoved == false
-  }
-
   function startDrag(event: GestureResponderEvent) {
     const { pageX, locationX } = event.nativeEvent
 
@@ -258,6 +254,14 @@ function AdjustBar({
   function cancelDrag() {
     onHeldChange(false)
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: finishDrag,
+    onLose: cancelDrag,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const nextAmount = readAmountAfterKey(event.nativeEvent.key)
@@ -321,26 +325,23 @@ function AdjustBar({
   }
 
   return (
-    <View
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={describeAmount()}
-      accessible
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      onLayout={rememberWidth}
-      onResponderGrant={startDrag}
-      onResponderMove={followDrag}
-      onResponderRelease={finishDrag}
-      onResponderTerminate={cancelDrag}
-      onResponderTerminationRequest={canLosePress}
-      onStartShouldSetResponder={canTakeTouch}
-      style={looks.bar}
-      tabIndex={pickTabIndex(disabled)}
-    >
-      <View pointerEvents="none">{children}</View>
+    <View {...frameTouches} style={looks.barFrame}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessibilityValue={describeAmount()}
+        accessible
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        onLayout={rememberWidth}
+        style={looks.bar}
+        tabIndex={pickTabIndex(disabled)}
+      >
+        <View pointerEvents="none">{children}</View>
+      </View>
     </View>
   )
 }
@@ -433,8 +434,11 @@ function describeLooks(design: Design) {
   const buttonSide = design.controlHeightLarge
 
   const looks = StyleSheet.create({
-    bar: {
+    barFrame: {
       flex: 1,
+    },
+    bar: {
+      flexGrow: 1,
       minHeight: buttonSide,
       justifyContent: 'center',
       cursor: 'pointer',

@@ -192,9 +192,8 @@ export function SpeedDial({
 
     if (afterTap.runsButton) {
       const press = button.onPress
-      const isMissingPress = press == null
 
-      if (isMissingPress == false) {
+      if (press != null) {
         press()
       }
     }
@@ -367,13 +366,8 @@ const LABELED_SIDE = 40
 const LABELED_RADIUS = 20
 const MARK_SIZE = 20
 const ICON_SIZE = 18
-const BORDER_WIDTH = 1
 const REVEAL_MILLISECONDS = 200
-const REVEAL_HIDDEN = 0
-const REVEAL_SHOWN = 1
-const RISE_REST = 0
 const RISE_DISTANCE = 8
-const STACK_LAYER = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -396,7 +390,7 @@ function describeLooks(design: Design) {
       ...StyleSheet.absoluteFill,
     },
     stackColumn: {
-      zIndex: STACK_LAYER,
+      zIndex: 1,
       position: 'relative',
       alignItems: 'flex-end',
       gap: design.actionGap,
@@ -414,7 +408,7 @@ function describeLooks(design: Design) {
     labelPlate: {
       backgroundColor: design.card,
       borderColor: design.border,
-      borderWidth: BORDER_WIDTH,
+      borderWidth: 1,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.buttonPaddingSmall,
       paddingVertical: design.captionGap,
@@ -435,7 +429,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       backgroundColor: design.card,
       borderColor: design.border,
-      borderWidth: BORDER_WIDTH,
+      borderWidth: 1,
     },
     circlePressed: {
       backgroundColor: design.secondaryPressed,
@@ -496,15 +490,15 @@ function pickRoundLabel(
 
 function pickReveal(isOpen: boolean): number {
   if (isOpen) {
-    return REVEAL_SHOWN
+    return 1
   }
 
-  return REVEAL_HIDDEN
+  return 0
 }
 
 function pickRise(isOpen: boolean): number {
   if (isOpen) {
-    return RISE_REST
+    return 0
   }
 
   return RISE_DISTANCE

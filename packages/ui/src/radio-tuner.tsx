@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -34,8 +34,10 @@ import {
   TunerStrip,
 } from './radio-tuner-window'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -86,7 +88,7 @@ export type RadioTunerProps = StationTunerProps | NumberTunerProps
 interface TunerProps extends SharedProps {
   stations: readonly TunerStation[]
   // Without a station of that id there is nothing to rest on.
-  heldPosition: number | null
+  chosenPosition: number | null
   onTune: (position: number) => void
   hasNumbersOnly: boolean
   words?: SomeWords<typeof englishWords>
@@ -129,36 +131,38 @@ function StationTuner({
   ...tunerProps
 }: StationTunerProps) {
   const vibrate = useVibration()
-  const [storedId, setStoredId] = useState(defaultValue)
-  const heldId = value ?? storedId
+  const [tunedId, changeTunedId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
 
-  const heldStation = options.find(function isHeld(option) {
-    return option.id == heldId
+  const tunedStation = options.find(function isTuned(option) {
+    return option.id == tunedId
   })
 
-  let heldPosition: number | null = null
+  let chosenPosition: number | null = null
 
-  if (heldStation != null) {
-    heldPosition = heldStation.position
+  if (tunedStation != null) {
+    chosenPosition = tunedStation.position
   }
 
   function tuneIn(position: number) {
     const station = findNearestStation(position, options)
 
-    if (station == null || station.id == heldId) {
+    if (station == null || station.id == tunedId) {
       return
     }
 
     vibrate('tick')
-    setStoredId(station.id)
-    onValueChange?.(station.id)
+    changeTunedId(station.id)
   }
 
   return (
     <Tuner
       {...tunerProps}
       hasNumbersOnly={false}
-      heldPosition={heldPosition}
+      chosenPosition={chosenPosition}
       onTune={tuneIn}
       stations={options}
     />
@@ -174,41 +178,43 @@ function NumberTuner({
 }: NumberTunerProps) {
   const { min = 0, max = 100, step = 1 } = tunerProps
   const vibrate = useVibration()
-  const [storedValue, setStoredValue] = useState(defaultValue ?? min)
-  const askedValue = value ?? storedValue
-  const heldValue = settleOnStep(askedValue, { min, max, step })
+  const [askedValue, changeValue] = useOwnValue(
+    value,
+    defaultValue ?? min,
+    onValueChange,
+  )
+  const tunedValue = settleOnStep(askedValue, { min, max, step })
   const lastMoved = useRef(askedValue)
+  const changeToMovedValue = useEffectEvent(changeValue)
 
   // New limits can move the value. The app has to hear where to, once.
   useEffect(
     function tellMovedValue() {
-      if (askedValue == heldValue || lastMoved.current == heldValue) {
+      if (askedValue == tunedValue || lastMoved.current == tunedValue) {
         lastMoved.current = askedValue
         return
       }
 
-      lastMoved.current = heldValue
-      setStoredValue(heldValue)
-      onValueChange?.(heldValue)
+      lastMoved.current = tunedValue
+      changeToMovedValue(tunedValue)
     },
-    [askedValue, heldValue, onValueChange],
+    [askedValue, tunedValue],
   )
 
   function tuneIn(position: number) {
-    if (position == heldValue) {
+    if (position == tunedValue) {
       return
     }
 
     vibrate('tick')
-    setStoredValue(position)
-    onValueChange?.(position)
+    changeValue(position)
   }
 
   return (
     <Tuner
       {...tunerProps}
       hasNumbersOnly={true}
-      heldPosition={heldValue}
+      chosenPosition={tunedValue}
       onTune={tuneIn}
       stations={NO_STATIONS}
     />
@@ -218,7 +224,7 @@ function NumberTuner({
 function Tuner({
   label,
   stations,
-  heldPosition,
+  chosenPosition,
   onTune,
   hasNumbersOnly,
   min = 0,
@@ -227,29 +233,28 @@ function Tuner({
   majorEvery = 10,
   unitLabel = '',
   formatMark = String,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: TunerProps) {
-  const words = useWords('radioTuner', englishWords, ownWords)
+  const words = useWords('radioTuner', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const scale = { min, max, step }
 
-  const [position, setPosition] = useState(heldPosition ?? (min + max) / 2)
+  const [position, setPosition] = useState(chosenPosition ?? (min + max) / 2)
   const [motion, setMotion] = useState<StripMotion>('still')
   const [width, setWidth] = useState(300)
 
   const strip = useAnimatedValue(position)
 
-  const lastTold = useRef(heldPosition)
+  const lastTold = useRef(chosenPosition)
   const drag = useRef({
     // Where the finger has pulled the scale to, before any station holds it.
     pulledPosition: position,
     startX: 0,
-    startY: 0,
     lastX: 0,
     lastTime: 0,
     speed: 0,
@@ -310,20 +315,20 @@ function Tuner({
 
   useEffect(
     function followHeldPosition() {
-      if (motion != 'still' || heldPosition == null) {
+      if (motion != 'still' || chosenPosition == null) {
         return
       }
 
-      lastTold.current = heldPosition
+      lastTold.current = chosenPosition
 
-      runStrip({ strip, target: heldPosition, step, timeScale })
+      runStrip({ strip, target: chosenPosition, step, timeScale })
     },
-    [strip, heldPosition, step, motion, timeScale],
+    [strip, chosenPosition, step, motion, timeScale],
   )
 
   function readTunedPosition(): number | null {
     if (motion == 'still') {
-      return heldPosition
+      return chosenPosition
     }
 
     if (hasNumbersOnly) {
@@ -378,12 +383,11 @@ function Tuner({
   }
 
   function grab(event: GestureResponderEvent) {
-    const { pageX, pageY, timestamp } = event.nativeEvent
+    const { pageX, timestamp } = event.nativeEvent
 
     drag.current = {
       pulledPosition: position,
       startX: pageX,
-      startY: pageY,
       lastX: pageX,
       lastTime: timestamp,
       speed: 0,
@@ -429,7 +433,7 @@ function Tuner({
   }
 
   function release(event: GestureResponderEvent) {
-    const { pageX, pageY, locationX, timestamp } = event.nativeEvent
+    const { pageX, locationX, timestamp } = event.nativeEvent
 
     if (disabled) {
       takeBack()
@@ -453,12 +457,6 @@ function Tuner({
       const restOfTheWay = readScaleWay(lastMove + carriedRight)
 
       runTo(findRest(drag.current.pulledPosition - restOfTheWay))
-      return
-    }
-
-    // A finger that slid up or down was no press.
-    if (Math.abs(pageY - drag.current.startY) >= SHORTEST_PULL) {
-      takeBack()
       return
     }
 
@@ -492,10 +490,13 @@ function Tuner({
     setMotion('still')
   }
 
-  // Until the strip follows, the finger may still belong to the scrolling page.
-  function mayTakeTouch() {
-    return Platform.OS != 'web' && drag.current.isFollowing == false
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canPull,
+    onStart: grab,
+    onMove: pull,
+    onEnd: release,
+    onLose: takeBack,
+  })
 
   function moveBy(stops: number) {
     if (disabled) {
@@ -594,43 +595,40 @@ function Tuner({
   const mark = formatMark(settleOnStep(position, scale))
 
   return (
-    <View
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={describeForScreenReader()}
-      accessible={true}
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      onResponderGrant={grab}
-      onResponderMove={pull}
-      onResponderRelease={release}
-      onResponderTerminate={takeBack}
-      onResponderTerminationRequest={mayTakeTouch}
-      onStartShouldSetResponder={canPull}
-      style={[looks.window, disabled && looks.disabled, style]}
-      tabIndex={0}
-    >
-      <View aria-hidden={true} onLayout={rememberWidth} style={looks.inside}>
-        <TunerLamp signal={readLampPower()} />
-        <TunerReadout
-          hasNumbersOnly={hasNumbersOnly}
-          mark={mark}
-          position={position}
-          stations={stations}
-          step={step}
-          unitLabel={unitLabel}
-        />
-        <TunerStrip
-          formatMark={formatMark}
-          isRightToLeft={isRightToLeft}
-          majorEvery={majorEvery}
-          position={position}
-          scale={scale}
-          stations={stations}
-          width={width}
-        />
+    <View {...frameTouches} style={[looks.frame, style]}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessibilityValue={describeForScreenReader()}
+        accessible={true}
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        style={[looks.window, disabled && looks.disabled]}
+        tabIndex={0}
+      >
+        <View aria-hidden={true} onLayout={rememberWidth} style={looks.inside}>
+          <TunerLamp signal={readLampPower()} />
+          <TunerReadout
+            hasNumbersOnly={hasNumbersOnly}
+            mark={mark}
+            position={position}
+            stations={stations}
+            step={step}
+            unitLabel={unitLabel}
+          />
+          <TunerStrip
+            formatMark={formatMark}
+            isRightToLeft={isRightToLeft}
+            majorEvery={majorEvery}
+            position={position}
+            scale={scale}
+            stations={stations}
+            width={width}
+          />
+        </View>
       </View>
     </View>
   )
@@ -730,8 +728,10 @@ function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    window: {
+    frame: {
       alignSelf: 'stretch',
+    },
+    window: {
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',

@@ -287,6 +287,12 @@ const TAB_PANELS: readonly TabCopy[] = [
 
 const GALLERY_SAMPLES: readonly TabsGallerySample[] = [
   {
+    api: copy.borderApi,
+    caption: copy.borderHorizontal,
+    orientation: HORIZONTAL_TABS,
+    variant: 'border',
+  },
+  {
     api: copy.brandApi,
     caption: copy.brandHorizontal,
     orientation: HORIZONTAL_TABS,
@@ -297,5 +303,11 @@ const GALLERY_SAMPLES: readonly TabsGallerySample[] = [
     caption: copy.underlineLook,
     orientation: HORIZONTAL_TABS,
     variant: 'underline',
+  },
+  {
+    api: copy.columnApi,
+    caption: copy.columnName,
+    orientation: 'vertical',
+    variant: 'default',
   },
 ]

@@ -120,7 +120,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   onRowPress,
   rowHeight = ROW_HEIGHT,
   indexLetters,
-  words: ownWords,
+  words: passedWords,
   onSectionChange,
   onRefresh,
   refreshing = false,
@@ -135,7 +135,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   entrance,
 }: SectionListProps<Row>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('sectionList', englishWords, ownWords)
+  const words = useWords('sectionList', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
   const list = useRef<FlatListInstance>(null)

@@ -13,6 +13,7 @@ import {
 import { Announcement } from './announcement'
 import { AgendaBlock, type AgendaWords, readKeySteps } from './day-agenda-block'
 import {
+  type EventCarry,
   type EventDrag,
   type EventHandle,
   useAgendaDrag,
@@ -20,12 +21,16 @@ import {
 import {
   type AgendaEvent,
   type AgendaTimes,
+  agendaFirstLineTop,
+  agendaHourHeights,
   changeTimes,
   isInDay,
   isSameTimes,
+  keepOrder,
   listHours,
   placeEvents,
   readDay,
+  readGutterWidth,
   readPressedTime,
   readSlotEnd,
   writeTime,
@@ -49,12 +54,17 @@ interface DayAgendaProps {
   onEmptyPress?: (minute: number) => void
   fromHour?: number
   toHour?: number
-  now?: number
+  now?: number | undefined
   step?: number
   size?: DayAgendaSize
   formatTime?: (minute: number) => string
   words?: SomeWords<AgendaWords>
   disabled?: boolean
+  // For a control that lets events leave the day, such as task-to-hour. The
+  // event in its hand is drawn as an open gap, and it hears where the finger is.
+  gapId?: string | undefined
+  focusedId?: string | undefined
+  onEventCarry?: (carry: EventCarry) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -80,9 +90,7 @@ interface GutterMark {
   look: 'now' | 'held'
 }
 
-const HOUR_HEIGHTS = { sm: 60, md: 80, lg: 96 }
 const LOWEST_BLOCK = 18
-const FIRST_LINE_TOP = 10
 const LABEL_HEIGHT = 16
 const NO_EVENTS: readonly AgendaEvent[] = []
 
@@ -116,8 +124,11 @@ export function DayAgenda({
   step = 15,
   size = 'md',
   formatTime = writeTime,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
+  gapId,
+  focusedId,
+  onEventCarry,
   style,
 }: DayAgendaProps) {
   const looks = useLooks(describeLooks)
@@ -125,13 +136,14 @@ export function DayAgenda({
   const [ownEvents, setOwnEvents] = useState(defaultEvents)
   const [slot, setSlot] = useState({ minute: fromHour * 60, isShown: false })
   const [lastStep, setLastStep] = useState({ id: '', count: 0 })
+  const [orderedIds, setOrderedIds] = useState<readonly string[]>([])
   const [news, setNews] = useState('')
 
-  const allLabels = useWords('dayAgenda', englishWords, ownWords)
+  const allLabels = useWords('dayAgenda', englishWords, passedWords)
   const day = readDay(fromHour, toHour)
   const hours = listHours(day)
-  const minuteHeight = HOUR_HEIGHTS[size] / 60
-  const leastMinutes = (LOWEST_BLOCK * 60) / HOUR_HEIGHTS[size]
+  const minuteHeight = agendaHourHeights[size] / 60
+  const leastMinutes = LOWEST_BLOCK / minuteHeight
   const shownEvents = (events ?? ownEvents).filter(function isShown(event) {
     return isInDay(event, day)
   })
@@ -147,9 +159,20 @@ export function DayAgenda({
       canLift: isChangeable,
       onDrop: changeEvent,
       onPress: pressEvent,
+      onCarry: onEventCarry,
     })
 
   const heldEvent = findEvent(drag?.id)
+  const gapEvent = findEvent(gapId)
+
+  const places = placeEvents(shownEvents, leastMinutes)
+  const idsByTime = places.map(function readId({ event }) {
+    return event.id
+  })
+
+  if (gapId == null && idsByTime.join() != orderedIds.join()) {
+    setOrderedIds(idsByTime)
+  }
 
   function findEvent(id: string | undefined) {
     return shownEvents.find(function hasId(event) {
@@ -158,7 +181,7 @@ export function DayAgenda({
   }
 
   function readDraggedTimes(event: AgendaEvent, isSnapped: boolean) {
-    if (drag == null || drag.id != event.id) {
+    if (drag == null || drag.id != event.id || event.id == gapId) {
       return event
     }
 
@@ -254,6 +277,11 @@ export function DayAgenda({
       shownMarks.push({ minute: now, look: 'now' })
     }
 
+    if (gapEvent != null) {
+      shownMarks.push({ minute: gapEvent.from, look: 'held' })
+      return shownMarks
+    }
+
     if (heldEvent != null && drag != null) {
       const times = readDraggedTimes(heldEvent, true)
 
@@ -270,7 +298,7 @@ export function DayAgenda({
   const hourLabels = hours.map(formatTime)
   const gutter = { width: readGutterWidth(hourLabels) }
   const gridHeight = {
-    height: readTop(day.to) + FIRST_LINE_TOP + LABEL_HEIGHT / 2,
+    height: readTop(day.to) + agendaFirstLineTop + LABEL_HEIGHT / 2,
   }
 
   return (
@@ -343,7 +371,7 @@ export function DayAgenda({
             />
           )}
 
-          {placeEvents(shownEvents, leastMinutes).map(function drawEvent({
+          {keepOrder(places, orderedIds).map(function drawEvent({
             event,
             start,
             share,
@@ -360,6 +388,8 @@ export function DayAgenda({
                 heldGrip={pickHeldGrip(drag, event.id)}
                 hintId={hintId}
                 isChangeable={isChangeable}
+                isFocused={event.id == focusedId}
+                isGap={event.id == gapId}
                 isPast={now != null && event.to <= now}
                 isPressable={disabled == false && onEventPress != null}
                 key={event.id}
@@ -538,14 +568,6 @@ function pickHeldGrip(drag: EventDrag | null, id: string) {
   return drag.grip
 }
 
-function readGutterWidth(hourLabels: readonly string[]) {
-  const lengths = hourLabels.map(function readLength(label) {
-    return label.length
-  })
-
-  return Math.max(...lengths) * 6.5 + 16
-}
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
@@ -561,7 +583,7 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'center',
       height: LABEL_HEIGHT,
-      marginTop: FIRST_LINE_TOP - LABEL_HEIGHT / 2,
+      marginTop: agendaFirstLineTop - LABEL_HEIGHT / 2,
     },
     hourLabel: {
       paddingEnd: 11,
@@ -604,7 +626,7 @@ function describeLooks(design: Design) {
     },
     lanes: {
       position: 'absolute',
-      top: FIRST_LINE_TOP + 1,
+      top: agendaFirstLineTop + 1,
       bottom: LABEL_HEIGHT / 2,
       end: 0,
     },

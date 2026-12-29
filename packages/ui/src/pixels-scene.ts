@@ -9,10 +9,9 @@ import {
   listMovingBlocks,
   listPixelSizes,
   type PixelBlock,
-  scatter,
 } from './pixels-wave'
 import { makePlayable } from './playable-scene'
-import { readTrack, type Track } from './scene-motion'
+import { readTrack, scatter, type Track } from './scene-motion'
 import { drawBox, type Point, placeOnCircle } from './spread-outlines'
 import { pickThemes } from './story-button'
 import type {
@@ -40,14 +39,16 @@ export const pixelsScene = makePlayable({
   secondPress: 'turns-back',
   draw: drawPixelsScene,
 
-  squarePainter: {
+  pagePainter: {
+    isSharp: false,
+
     readPage(page: ReadablePage) {
       const pixelSizes = listPixelSizes(page.width)
 
       return readPagePixels(page, pixelSizes)
     },
 
-    drawSquares: drawPageSquares,
+    drawPicture: drawPageSquares,
   },
 })
 

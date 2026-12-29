@@ -57,15 +57,15 @@ export function JourneyLine({
   now,
   layout = 'vertical',
   label,
-  words: ownWords,
+  words: passedWords,
   formatTime = formatClockTime,
   style,
 }: JourneyLineProps) {
   const looks = useLooks(describeLooks)
   const route = readRoute(stops, now)
   const shownWords = useWords('journeyLine', englishJourneyLineWords, {
-    ...ownWords,
-    journey: label ?? ownWords?.journey,
+    ...passedWords,
+    journey: label ?? passedWords?.journey,
   })
   const words = {
     ...shownWords,

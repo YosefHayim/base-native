@@ -10,6 +10,7 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {
@@ -83,7 +84,7 @@ interface InputOTPSeparatorProps {
 export function InputOTP({
   label,
   maxLength,
-  value: passedCode,
+  value,
   onChangeText,
   disabled = false,
   invalid = false,
@@ -95,16 +96,12 @@ export function InputOTP({
 }: InputOTPProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const [keptCode, setKeptCode] = useState('')
+  const [shownCode, changeCode] = useOwnValue(value, '', onChangeText)
   const [isFocused, setIsFocused] = useState(false)
 
-  const shownCode = passedCode ?? keptCode
   const isFieldDisabled = disabled
-  const isFieldInvalid = invalid
-  const isFieldSuccess = success
   const isFieldRequired = required
-  const isEditable = isFieldDisabled == false
-  const disabledLook = pickDisabledLook(isFieldDisabled, looks)
+  const disabledLook = isFieldDisabled && looks.disabled
   const fieldAccess = readFieldAccess(isFieldDisabled, isFieldRequired)
 
   function handleFocusEvent() {
@@ -118,27 +115,15 @@ export function InputOTP({
   function handleCodeChangeEvent(typed: string) {
     const nextCode = clipTypedCode(typed, maxLength)
 
-    const isUncontrolled = passedCode == null
-
-    if (isUncontrolled) {
-      setKeptCode(nextCode)
-    }
-
-    const isChangeMissing = onChangeText == null
-
-    if (isChangeMissing) {
-      return
-    }
-
-    onChangeText(nextCode)
+    changeCode(nextCode)
   }
 
   const shared: CodeFieldShared = {
     code: shownCode,
     isFocused,
     maxLength,
-    isInvalid: isFieldInvalid,
-    isSuccess: isFieldSuccess,
+    isInvalid: invalid,
+    isSuccess: success,
   }
   const fieldStyle = [looks.field, disabledLook, style]
 
@@ -154,7 +139,7 @@ export function InputOTP({
             autoComplete="one-time-code"
             autoCorrect={false}
             caretHidden={true}
-            editable={isEditable}
+            editable={isFieldDisabled == false}
             maxLength={maxLength}
             selectionColor={design.transparent}
             spellCheck={false}
@@ -185,9 +170,8 @@ export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
 
 function SlotCharacter({ character }: SlotCharacterProps) {
   const looks = useLooks(describeLooks)
-  const isSlotEmpty = character == null
 
-  if (isSlotEmpty) {
+  if (character == null) {
     return null
   }
 
@@ -196,9 +180,8 @@ function SlotCharacter({ character }: SlotCharacterProps) {
 
 function SlotCaret({ isShown }: SlotCaretProps) {
   const looks = useLooks(describeLooks)
-  const isCaretHidden = isShown == false
 
-  if (isCaretHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -243,12 +226,9 @@ export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
   return <View accessible={false} style={[looks.separator, style]} />
 }
 
-const caretWidth = 1
 const caretHeight = 16
 const separatorWidth = 8
 const slotGap = 4
-const separatorHeight = 1
-const slotBorderWidth = 1
 const successBorderColor = '#16a34a'
 
 function describeLooks(design: Design) {
@@ -292,7 +272,7 @@ function describeLooks(design: Design) {
       height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: slotBorderWidth,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
@@ -322,13 +302,13 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     caret: {
-      width: caretWidth,
+      width: 1,
       height: caretHeight,
       backgroundColor: design.foreground,
     },
     separator: {
       width: separatorWidth,
-      height: separatorHeight,
+      height: 1,
       backgroundColor: design.border,
     },
   })
@@ -339,9 +319,7 @@ function describeLooks(design: Design) {
 type Looks = ReturnType<typeof describeLooks>
 
 function clipTypedCode(typed: string, maxLength: number): string {
-  const isTooLong = typed.length > maxLength
-
-  if (isTooLong) {
+  if (typed.length > maxLength) {
     return typed.slice(0, maxLength)
   }
 
@@ -349,9 +327,7 @@ function clipTypedCode(typed: string, maxLength: number): string {
 }
 
 function readCaretIndex(code: string, maxLength: number): number {
-  const isCodeFull = code.length >= maxLength
-
-  if (isCodeFull) {
+  if (code.length >= maxLength) {
     return maxLength - 1
   }
 
@@ -359,9 +335,7 @@ function readCaretIndex(code: string, maxLength: number): number {
 }
 
 function readIsCaretSlot(check: CaretSlotCheck): boolean {
-  const isFieldIdle = check.isFocused == false
-
-  if (isFieldIdle) {
+  if (check.isFocused == false) {
     return false
   }
 
@@ -371,23 +345,11 @@ function readIsCaretSlot(check: CaretSlotCheck): boolean {
 }
 
 function readSlotCharacter(code: string, index: number): string | null {
-  const isPastEnd = index >= code.length
-
-  if (isPastEnd) {
+  if (index >= code.length) {
     return null
   }
 
   return code.slice(index, index + 1)
-}
-
-function pickDisabledLook(isDisabled: boolean, looks: Looks) {
-  const isFieldDisabled = isDisabled
-
-  if (isFieldDisabled) {
-    return looks.disabled
-  }
-
-  return null
 }
 
 function pickSlotBorder(check: SlotBorderCheck, looks: Looks) {

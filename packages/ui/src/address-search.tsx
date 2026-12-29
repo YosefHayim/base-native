@@ -25,6 +25,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type {
@@ -110,21 +111,21 @@ export function AddressSearch({
   value,
   defaultValue = null,
   onValueChange,
-  fields: ownFields,
+  fields: passedFields,
   errors = {},
-  label: ownLabel,
-  placeholder: ownPlaceholder,
+  label: passedLabel,
+  placeholder: passedPlaceholder,
   unitWords = ENGLISH_UNIT_WORDS,
   attribution,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: AddressSearchProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('addressSearch', englishWords, {
-    ...ownWords,
-    address: ownLabel ?? ownWords?.address,
-    startTyping: ownPlaceholder ?? ownWords?.startTyping,
+    ...passedWords,
+    address: passedLabel ?? passedWords?.address,
+    startTyping: passedPlaceholder ?? passedWords?.startTyping,
   })
   const label = words.address
   const placeholder = words.startTyping
@@ -135,22 +136,15 @@ export function AddressSearch({
     { part: 'region', label: words.state, width: 'half' },
     { part: 'postalCode', label: words.zipCode, width: 'half' },
   ]
-  const fields = ownFields ?? translatedFields
+  const fields = passedFields ?? translatedFields
 
-  const [storedAddress, setStoredAddress] = useState(defaultValue)
+  const [address, changeAddress] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [startPart, setStartPart] = useState<AddressPart | null>(null)
   const [startWords, setStartWords] = useState('')
-
-  let address = storedAddress
-
-  if (value !== undefined) {
-    address = value
-  }
-
-  function changeAddress(nextAddress: Address | null) {
-    setStoredAddress(nextAddress)
-    onValueChange?.(nextAddress)
-  }
 
   // No service knows the apartment, so the caret usually waits there.
   function openFoundAddress(foundAddress: Address) {

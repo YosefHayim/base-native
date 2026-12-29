@@ -1,56 +1,41 @@
 import { useRef, useState } from 'react'
-import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
-import { Calendar, type CalendarWords } from './calendar'
+import { StyleSheet, View, type ViewInstance } from 'react-native'
+import { Calendar } from './calendar'
+import { DayField } from './date-picker-day-field'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import {
+  type DateLimits,
   joinDayAndTime,
   readTimeLimits,
   readTimeOfDay,
 } from './date-picker-rules'
+import type { AllDatePickerWords } from './date-picker-words'
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
-import type { SomeWords } from './language'
-import { ChevronDownMark } from './marks'
-import { nameWithChoice } from './spoken-name'
-import { Text } from './text'
+import { prepareLooks, useLooks } from './design-provider'
 import { TimeField } from './time-picker-field'
 import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
   englishTimePickerWords,
-  type TimePickerWords,
   useTimeFormat,
 } from './time-picker-words'
 import { useWords } from './use-words'
-
-interface MomentWords {
-  openCalendar: string
-  placeholder: string
-  timeLabel: string
-  time?: SomeWords<TimePickerWords>
-  calendar?: SomeWords<CalendarWords>
-}
-
-interface DayLimits {
-  minDate?: Date
-  maxDate?: Date
-}
 
 interface MomentFieldsProps {
   mode: 'time' | 'date-time'
   moment: Date | null
   onMomentChange: (moment: Date | null) => void
-  writeDay: (day: Date) => string
-  words: MomentWords
-  dayLimits: DayLimits
+  words: AllDatePickerWords
+  dayLimits: DateLimits
   minuteStep: number
   clock: Clock | undefined
 }
 
 type OpenPart = 'calendar' | 'wheels' | 'none'
 
-const NARROWEST_DAY = 140
-const NARROWEST_TIME = 100
+// "September 29, 2027" and its leaf.
+const NARROWEST_DAY = 200
+const NARROWEST_TIME = 116
 
 // The day and the time stand side by side. The moment is ready once both are
 // there; until then the first one waits here.
@@ -58,14 +43,12 @@ export function MomentFields({
   mode,
   moment,
   onMomentChange,
-  writeDay,
   words,
   dayLimits,
   minuteStep,
   clock,
 }: MomentFieldsProps) {
   const looks = useLooks(describeLooks)
-  const design = useDesign()
   const format = useTimeFormat(clock)
   const fields = useRef<ViewInstance>(null)
   const [waitingDay, setWaitingDay] = useState<Date | null>(null)
@@ -124,27 +107,18 @@ export function MomentFields({
     setOpenPart('none')
   }
 
-  const dayText = writeDayOrHint(day, { writeDay, hint: words.placeholder })
-
   return (
     <View style={looks.column}>
       <View ref={fields} collapsable={false} style={looks.fields}>
         {mode == 'date-time' && (
-          <Pressable
-            accessibilityLabel={nameWithChoice(words.openCalendar, dayText)}
-            accessibilityRole="button"
-            accessibilityState={{ expanded: openPart == 'calendar' }}
-            onPress={toggleCalendar}
-            style={looks.dayField}
-          >
-            <Text
-              numberOfLines={1}
-              style={[looks.dayWords, day == null && looks.placeholder]}
-            >
-              {dayText}
-            </Text>
-            <ChevronDownMark color={design.mutedForeground} />
-          </Pressable>
+          <View style={looks.dayField}>
+            <DayField
+              day={day}
+              isOpen={openPart == 'calendar'}
+              words={words}
+              onPress={toggleCalendar}
+            />
+          </View>
         )}
 
         <View style={looks.timeField}>
@@ -171,7 +145,7 @@ export function MomentFields({
       >
         <Calendar
           {...dayLimits}
-          words={words.calendar ?? {}}
+          words={words.calendar}
           mode="single"
           onValueChange={takeDay}
           value={day}
@@ -190,19 +164,6 @@ export function MomentFields({
       />
     </View>
   )
-}
-
-interface DayWriter {
-  writeDay: (day: Date) => string
-  hint: string
-}
-
-function writeDayOrHint(day: Date | null, { writeDay, hint }: DayWriter) {
-  if (day == null) {
-    return hint
-  }
-
-  return writeDay(day)
 }
 
 function readMomentTime(moment: Date | null): number | null {
@@ -241,23 +202,6 @@ function describeLooks(design: Design) {
       flexShrink: 1,
       flexBasis: 0,
       minWidth: NARROWEST_DAY,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-      height: design.controlHeight,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      borderWidth: 1,
-      borderColor: design.input,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.background,
-    },
-    dayWords: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    placeholder: {
-      color: design.mutedForeground,
     },
     timeField: {
       flexGrow: 2,

@@ -63,7 +63,7 @@ export function Countdown({
   variant = 'boxes',
   size = 'md',
   units = UNITS_FROM_LARGEST,
-  words: ownWords,
+  words: passedWords,
   onFinish,
   numberEffect,
   style,
@@ -73,7 +73,7 @@ export function Countdown({
   const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onFinish)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
-  const words = useWords('countdown', englishWords, ownWords)
+  const words = useWords('countdown', englishWords, passedWords)
   const shownLabels = pickLabels(variant, words)
 
   // The first real time replaces the empty figures without a movement.

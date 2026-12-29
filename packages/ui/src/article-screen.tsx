@@ -114,7 +114,7 @@ export function ArticleScreen({
   next,
   defaultLetterSize = 'normal',
   firstPart,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
   onLetterSizeChange,
@@ -122,14 +122,15 @@ export function ArticleScreen({
   onFinish,
   onBack,
 }: ArticleScreenProps) {
-  const { letterSizes: ownLetterSizes, ...ownFlatWords } = ownWords ?? {}
-  const words = useWords('articleScreen', englishWords, ownFlatWords)
+  const { letterSizes: passedLetterSizes, ...passedFlatWords } =
+    passedWords ?? {}
+  const words = useWords('articleScreen', englishWords, passedFlatWords)
   const letterSizes: Record<ArticleLetterSize, string> = {
     small: words.letterSizeSmall,
     normal: words.letterSizeNormal,
     large: words.letterSizeLarge,
     huge: words.letterSizeHuge,
-    ...ownLetterSizes,
+    ...passedLetterSizes,
   }
   const looks = useLooks(describeLooks)
   const [letterSize, setLetterSize] = useState(defaultLetterSize)

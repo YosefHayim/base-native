@@ -39,18 +39,19 @@ const SharedVibrate = createContext<Vibrate | null>(null)
 // inside another one takes over everything it doesn't say itself.
 export function DesignProvider({
   children,
-  design: ownDesign,
-  colorMode: ownColorMode,
-  language: ownLanguage,
-  vibrate: ownVibrate,
+  design: passedDesign,
+  colorMode: passedColorMode,
+  language: passedLanguage,
+  vibrate: passedVibrate,
 }: DesignProviderProps) {
   const outerVibrate = useContext(SharedVibrate)
-  const appDesign = useJoinedDesign(ownDesign)
-  const colorMode = useJoinedColorMode(ownColorMode)
-  const language = useJoinedLanguage(ownLanguage)
+  const appDesign = useJoinedDesign(passedDesign)
+  const colorMode = useJoinedColorMode(passedColorMode)
+  const language = useJoinedLanguage(passedLanguage)
 
   const isOutermost = useContext(SharedColorMode) == null
-  const hasOwnLook = isOutermost || ownDesign != null || ownColorMode != null
+  const hasOwnLook =
+    isOutermost || passedDesign != null || passedColorMode != null
   const outerShownDesign = useDesign()
   const isDeviceDark = useIsDeviceDark()
   const isDark = colorMode == 'dark' || (colorMode == 'system' && isDeviceDark)
@@ -65,7 +66,7 @@ export function DesignProvider({
       <SharedColorMode value={colorMode}>
         <SharedDesign value={shownDesign}>
           <SharedLanguage value={language}>
-            <SharedVibrate value={ownVibrate ?? outerVibrate}>
+            <SharedVibrate value={passedVibrate ?? outerVibrate}>
               {isOutermost && (
                 <DesignColorSheet colorMode={colorMode} design={appDesign} />
               )}
@@ -95,28 +96,28 @@ export function useVibration(): Vibrate {
   )
 }
 
-function useJoinedDesign(ownDesign: AppDesign | undefined): AppDesign {
+function useJoinedDesign(passedDesign: AppDesign | undefined): AppDesign {
   const outerDesign = useContext(SharedAppDesign)
 
-  if (ownDesign == null) {
+  if (passedDesign == null) {
     return outerDesign
   }
 
-  return joinDesigns(outerDesign, ownDesign)
+  return joinDesigns(outerDesign, passedDesign)
 }
 
-function useJoinedLanguage(ownLanguage: Language | undefined): Language {
+function useJoinedLanguage(passedLanguage: Language | undefined): Language {
   const outerLanguage = useContext(SharedLanguage)
 
   return useMemo(
     function pickLanguage() {
-      if (ownLanguage == null) {
+      if (passedLanguage == null) {
         return outerLanguage
       }
 
-      return joinLanguages(outerLanguage, ownLanguage)
+      return joinLanguages(outerLanguage, passedLanguage)
     },
-    [outerLanguage, ownLanguage],
+    [outerLanguage, passedLanguage],
   )
 }
 
@@ -125,11 +126,11 @@ export function useAppDesign(): AppDesign {
   return useContext(SharedAppDesign)
 }
 
-function useJoinedColorMode(ownColorMode: ColorMode | undefined): ColorMode {
+function useJoinedColorMode(passedColorMode: ColorMode | undefined): ColorMode {
   const outerColorMode = useContext(SharedColorMode)
 
-  if (ownColorMode != null) {
-    return ownColorMode
+  if (passedColorMode != null) {
+    return passedColorMode
   }
 
   if (outerColorMode != null) {

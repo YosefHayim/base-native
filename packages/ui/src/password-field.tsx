@@ -19,6 +19,7 @@ import {
   STRENGTH_PARTS,
 } from './password-field-strength'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -87,30 +88,28 @@ export function PasswordField({
   purpose = 'current',
   rules = NO_RULES,
   strength,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: PasswordFieldProps) {
   const words = useWords('passwordField', englishWords, {
-    ...ownWords,
-    password: label ?? ownWords?.password,
+    ...passedWords,
+    password: label ?? passedWords?.password,
   })
   const strengthWords = [words.weak, words.fair, words.good, words.strong]
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const labelId = useId()
-  const [ownPassword, setOwnPassword] = useState(defaultValue)
+  const [typedPassword, handleType] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isShown, setIsShown] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const [isEyeFocused, setIsEyeFocused] = useState(false)
   const [wasVisited, setWasVisited] = useState(false)
   const [isCapsLockOn, setIsCapsLockOn] = useState(false)
-
-  let typedPassword = ownPassword
-
-  if (value != null) {
-    typedPassword = value
-  }
 
   let autoComplete: 'new-password' | 'current-password' = 'current-password'
 
@@ -135,11 +134,6 @@ export function PasswordField({
   // Someone at the eye button is still busy with the password.
   const isLeft = wasVisited && !isFocused && !isEyeFocused
   const showsMissedRules = isLeft && typedPassword.length > 0
-
-  function handleType(nextPassword: string) {
-    setOwnPassword(nextPassword)
-    onValueChange?.(nextPassword)
-  }
 
   function handleFocus() {
     setIsFocused(true)

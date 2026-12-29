@@ -58,9 +58,7 @@ function showCodeSlot(slot: CodeSlotPart) {
 }
 
 function readOtpName(isDisabled: boolean) {
-  const isFieldDisabled = isDisabled
-
-  if (isFieldDisabled) {
+  if (isDisabled) {
     return copy.disabledName
   }
 
@@ -68,9 +66,7 @@ function readOtpName(isDisabled: boolean) {
 }
 
 function readOtpApi(isDisabled: boolean) {
-  const isFieldDisabled = isDisabled
-
-  if (isFieldDisabled) {
+  if (isDisabled) {
     return copy.disabledApi
   }
 
@@ -78,9 +74,7 @@ function readOtpApi(isDisabled: boolean) {
 }
 
 function readInitialCode(typedCode: string | null) {
-  const isCodeMissing = typedCode == null
-
-  if (isCodeMissing) {
+  if (typedCode == null) {
     return ''
   }
 
@@ -185,8 +179,7 @@ function showCodeTile(tile: CodeTile) {
 }
 
 export function InputOTPPreview({ disabled = false }: InputOTPPreviewProps) {
-  const isDisabled = disabled
-  const codeTiles = readCodeTiles(isDisabled)
+  const codeTiles = readCodeTiles(disabled)
 
   return (
     <SampleBoard>

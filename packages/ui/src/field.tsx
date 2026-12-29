@@ -37,7 +37,6 @@ interface FieldErrorNote {
 type FieldDirection = Looks['stack'] | Looks['row']
 type FieldLegendLook = Looks['legend'] | Looks['label']
 type MarkedColor = Looks['marked'] | null
-type DisabledLook = Looks['disabled'] | null
 
 interface FieldSetProps {
   children: ReactNode
@@ -132,7 +131,7 @@ export function Field({
 }: FieldProps) {
   const looks = useLooks(describeLooks)
   const chosenDirection = pickFieldDirection(orientation, looks)
-  const disabledLook = pickFieldDisabledLook(disabled, looks)
+  const disabledLook = disabled && looks.disabled
   const fieldRef = useRef<ViewInstance | null>(null)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid, fieldRef }
   const fieldStyle = [chosenDirection, disabledLook]
@@ -182,9 +181,8 @@ export function FieldDescription({ children, style }: FieldDescriptionProps) {
 
 function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
   const looks = useLooks(describeLooks)
-  const isPlainWords = typeof children == 'string'
 
-  if (isPlainWords) {
+  if (typeof children == 'string') {
     return <Text style={looks.separatorWords}>{children}</Text>
   }
 
@@ -193,10 +191,8 @@ function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
 
 export function FieldSeparator({ children, style }: FieldSeparatorProps) {
   const looks = useLooks(describeLooks)
-  // The row keeps flex on the width, so the hairline does not grow taller.
-  const hasChildren = children != null
-
-  if (hasChildren) {
+  // The row keeps flex on the width, so the line does not grow taller.
+  if (children != null) {
     return (
       <View style={[looks.separator, style]}>
         <View style={looks.rule} />
@@ -253,9 +249,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
     return null
   }
 
-  const isSingleMessage = singleMessage != null
-
-  if (isSingleMessage) {
+  if (singleMessage != null) {
     return (
       <Text
         accessibilityRole="alert"
@@ -286,7 +280,6 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
   )
 }
 const FIELD_FONT_WEIGHT = '500' as const
-const fieldRuleThickness = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -347,7 +340,7 @@ function describeLooks(design: Design) {
       width: '100%',
     },
     rule: {
-      height: fieldRuleThickness,
+      height: 1,
       flex: 1,
       backgroundColor: design.border,
     },
@@ -399,64 +392,38 @@ function pickFieldLegendLook(
   }
 }
 
-function pickMarkedColor(isInvalid: boolean, looks: Looks): MarkedColor {
-  const isMarked = isInvalid
+function useMarkedColor(): MarkedColor {
+  const looks = useLooks(describeLooks)
+  const fieldInvalid = useContext(SharedFieldInvalid)
 
-  if (isMarked) {
+  if (fieldInvalid.isInvalid) {
     return looks.marked
   }
 
   return null
 }
 
-function pickFieldDisabledLook(
-  isDisabled: boolean,
-  looks: Looks,
-): DisabledLook {
-  const isBlocked = isDisabled
-
-  if (isBlocked) {
-    return looks.disabled
-  }
-
-  return null
-}
-
-function useMarkedColor(): MarkedColor {
-  const looks = useLooks(describeLooks)
-  const fieldInvalid = useContext(SharedFieldInvalid)
-
-  return pickMarkedColor(fieldInvalid.isInvalid, looks)
-}
-
 function listFieldErrorMessages(
   notes: readonly (FieldErrorNote | null)[] | undefined,
 ): string[] {
-  const isNotesMissing = notes == null
-
-  if (isNotesMissing) {
+  if (notes == null) {
     return []
   }
 
   const messages: string[] = []
 
   for (const note of notes) {
-    const isNoteMissing = note == null
-
-    if (isNoteMissing) {
+    if (note == null) {
       continue
     }
 
     const message = note.message
-    const isMessageMissing = message == null
 
-    if (isMessageMissing) {
+    if (message == null) {
       continue
     }
 
-    const isMessageBlank = message == ''
-
-    if (isMessageBlank) {
+    if (message == '') {
       continue
     }
 
@@ -467,17 +434,13 @@ function listFieldErrorMessages(
 }
 
 function readSingleMessage(messages: readonly string[]): string | null {
-  const isNotOneMessage = messages.length != 1
-
-  if (isNotOneMessage) {
+  if (messages.length != 1) {
     return null
   }
 
   const onlyMessage = messages[0]
 
-  const isOnlyMessageMissing = onlyMessage == null
-
-  if (isOnlyMessageMissing) {
+  if (onlyMessage == null) {
     return null
   }
 

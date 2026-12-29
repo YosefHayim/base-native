@@ -19,6 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { pickImportance } from './screen-reader-reach'
 import {
   choosePage,
   isOnWholePage,
@@ -52,6 +53,8 @@ interface TabsPagesProps {
   // Follows the finger, so the marker in the list can follow it too.
   position: Animated.Value
   fillsHeight: boolean
+  // The list is a column, and the pages take the width that it leaves.
+  isBesideList: boolean
   isRightToLeft: boolean
   onSelectTab: (nextTab: string) => void
 }
@@ -78,6 +81,7 @@ export function TabsPages({
   selectedPage,
   position,
   fillsHeight,
+  isBesideList,
   isRightToLeft,
   onSelectTab,
 }: TabsPagesProps) {
@@ -332,7 +336,9 @@ export function TabsPages({
   }
 
   return (
-    <Animated.View style={[looks.frame, describeHeight()]}>
+    <Animated.View
+      style={[looks.frame, isBesideList && looks.fill, describeHeight()]}
+    >
       <ScrollView
         ref={scroller}
         contentContainerStyle={[
@@ -380,7 +386,7 @@ function PageFrame({
       accessibilityElementsHidden={isSelected == false}
       aria-hidden={isSelected == false}
       aria-labelledby={writeTabId(tabsId, page.tab)}
-      importantForAccessibility={pickImportance(isSelected)}
+      importantForAccessibility={pickImportance(isSelected == false)}
       inert={isSelected == false}
       role="tabpanel"
       {...(isRightToLeft && describeDirection('rtl'))}
@@ -411,14 +417,6 @@ function pickDirectionLook(direction: 'ltr' | 'rtl'): ViewStyle | null {
   }
 
   return { direction }
-}
-
-function pickImportance(isSelected: boolean) {
-  if (isSelected) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 // Before the first measuring the selected page stands alone and fills the width.

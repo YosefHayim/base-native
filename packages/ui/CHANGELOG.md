@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-31 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -36,7 +36,7 @@ Take the new files of all your components together. They share files such as `de
 
 If you keep a complete `WordsOfControls` object, these groups you already have need new words too: `button.yes`, `button.no`, `button.tryAgain`, `confirmSlider.pressAgain`, `audioPlayer.volume`, `audioPlayer.mute`, `audioPlayer.unmute`, `videoPlayer.play` and `profileScreen.openPicture`.
 
-These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more.
+These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more. `readStoreButtonPalette` of the app store buttons has no `design` argument any more.
 
 ### New names, and parts that did nothing
 
@@ -279,12 +279,102 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A wrong field keeps its red line and also shows the ring while somebody types in it
 - When signing in or signing up fails, the message stands under the last field and is shorter. No button moves
 - A command menu is a little taller, because its rows have air to the edge
+- When your app stops passing a value, a component goes back to its own last value, not to the last one you passed
+
+### Fourteen components with a design of their own
+
+They are drawn new, by ourselves. Your code stays as it is, apart from the words in the tables above.
+
+**Activity gauge**
+
+- Every ring starts beside its own name and amount, and a full ring is three quarters of a circle
+- The list below is gone, so the gauge is lower. With long names it is wider than its rings, and where there is no room for that, a name ends in dots
+
+**App store buttons**
+
+- They are close to the badges of the stores, and stay black or white with their own corners in every design, also in dark
+- `eyebrow` and `storeName` can be left out, and the button then says what the store writes on its badge. A name that is too long for its place goes on in a second line
+
+**Badge link**
+
+- It is one label in two parts, a filled start and an open rest. Long words take a second line
+- The arrow is only there with `onPress`
+
+**Date picker**
+
+- A small calendar leaf in the field names the weekday, and a screen reader says it too. A range is two leaves on one line
+- In a narrow place the time stands below the day, so neither is cut off
+- `presetCaption` and `noPreset` are only heard, because the chosen preset shows its own mark
+
+**Empty**
+
+- `variant="icon"` draws the open place of the first row around your icon
+- The dashed frame around everything is gone. `borderWidth`, `borderStyle` and `borderColor` in `style` bring one back
+
+**Featured icon**
+
+- The plate is round except at the corner towards its words. Its sizes stay the same
+
+**File upload**
+
+- The line under a file shows how far it has arrived, and is read out as progress
+- The place to add a file is a row, no longer a dashed box
+- Long file names take two lines, and a long reason for a failure wraps
+
+**Header navigation**
+
+- The current link and the smaller links below it are one sheet, and the header has less room around its content
+- The menu opens at its button without darkening the page, and the arrow keys walk through it. It is the panel of the other menus, so `touchmade add header-navigation` copies more files
+- `closeMenuLabel` is now the name of the menu button while the menu is open
+
+**Pagination**
+
+- Pages stand on a line, close together, and its ink runs as far as the person has come. Dots and segments before the current page are ink too
+- In a row that you build yourself, `passed` on `PaginationLink` and `PaginationEllipsis` runs the ink under the pages before the current one. Without it only the current page has ink
+- In the button group the current page is gray on ink instead of black. `PaginationAdvanced` goes on in a second row and shows only arrows on a phone
+
+**Sidebar**
+
+- The open page has an ink mark at the edge of the column, however deep it lies. Rows reach from edge to edge, and pages that aren't open are gray
+- `SidebarContent`, `SidebarGroup` and `SidebarMenu` no longer have room at their sides, and there is none between rows. Your own content in them needs `paddingHorizontal: 16`
+- A long name ends in dots before its badge or its button. A badge is a plain number without a frame
+- Folded to its signs, it hides the badges and buttons of its rows, because they covered the signs
+- From right to left, a sidebar on a phone opens on the side where it stands on a wide screen
+
+**Social button**
+
+- The logo has its own place at the start and the words begin beside it, so buttons under each other line up. In a wide button the words are no longer in the middle
+- A button that is done shows the check in the place of the logo, and its words stay
+- The Google and Microsoft logos keep their own colors in every `variant`, as both companies ask. `variant="gray"` is now a gray plate with a black or white logo, no longer a gray logo
+- The Apple button follows Apple's rules for sign-in buttons. It is only black and white, whatever `foreground` your app has, and white in `variant="color"` and `"gray"`. Its words are 43% of its height, so they are larger than on the other buttons, and with words it is at least 140 wide. The two new colors in `design.ts` are `applePlate` and `appleInk`
+- A button without a `label` is a square everywhere, also inside a column
+
+**Table**
+
+- A strong line opens the rows and a double line closes the total. Rows are taller, and headings are gray
+- Rows of a `default` table have no lines between them. `variant="divided"` brings them back
+- A selected row has a mark at its start, so it looks different from a striped one
+- A `TableCaption` stays in place while a wide table scrolls. There is no scroll bar under the rows, the column that is cut off at the edge shows that there is more
+
+**Tabs**
+
+- The open tab is open towards its page, and `border` is one line that climbs over it. Every tab is as high as a button
+- Tabs in a row stay on one line. When they need more room they scroll, and the open one comes into view. `flexWrap` in the `style` of `TabsList` no longer makes a second row
+- The words of `line`, `underline` and `minimal` tabs start where the page starts, and these tabs no longer grow by themselves. `style={{ flex: 1 }}` on each `TabsTrigger` fills the row
+
+**Utility buttons**
+
+- They are gray and turn black, with a line around them, under the pointer or the finger. `variant="secondary"` is a gray plate and has no border at rest
+- `UtilityCloseButton` has a thin line, so it can also be found on a picture of its own color
 
 ### New components
 
-- For choosing: chip group, time slots, month picker, language picker, location picker, product options, model selector
-- For numbers: stacked meter, gauge, live chart, scatter chart, treemap, review summary
-- For pictures and video: picture, sortable grid, video trimmer
+- Ideas of our own, to press, pull and turn: drop to add, step tray, frozen card, shredder, turning medal, toss bin, ripple code, waiting shutter, shutter wheel, tide chart, task to hour, flying progress, passport stamps, punch card, weighing scale, teleprompter, moon dial
+- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, month picker, language picker, location picker, product options, model selector
+- For numbers: stacked meter, gauge, goal bar, hundred squares, ranked list, live chart, scatter chart, bars with a line, waterfall chart, money flow, treemap, review summary
+- For shops: buy bar, address book, coupon wallet, gift card
+- For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments
+- For text: text link, compare changes
 - For getting around: menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
 - For places: places map, dot globe
 - For movement: glow border, tilt card, rotating words
@@ -303,12 +393,13 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - `npx touchmade add button card` copies both. In 3.0.0 it copied only the first and said nothing about the other
 - A name that doesn't exist stops the command before anything is copied, and it answers with the closest names. An option it doesn't know, such as `--replcae`, stops it too
 - A button can ask before it acts, and say why it failed or why it is disabled
-- The theme button can bring the new theme with a small scene, such as an archer, a cat or a falling page. You copy only the scene you use
+- The theme button can bring the new theme with a small scene, such as an archer, a cat, a magnet, a paper bird, falling letters or the flaps of a station board. You copy only the scene you use
 - Drawn people can be described, with hair, skin and clothes, in the avatar and in 18 other components
 - 20 more logos, among them Claude, ChatGPT, Gemini, Cursor, npm and pnpm, and a cookie icon
 - Color picker, image picker, gradient picker, filter bar, progress steps and the choices of a questionnaire tell your app what was chosen
 - The audio player has a volume, and the video player shows a video that you draw yourself
 - Conversation screen: reactions (`onReact`), more to do with a message (`listMessageTools`), your own buttons in the field (`showFieldActions`), and a place for a recorder or a search (`insteadOfField`, `insteadOfBar`)
+- Message scroller: `MessageScrollerList` for chats of any length. A chat of 5,000 messages opens as fast as one of 50, because only the messages near the screen are drawn. You give it `messages` and `renderMessage`, in place of `MessageScrollerViewport`, `MessageScrollerContent` and `MessageScrollerItem`. Those three still work as before and stay the simpler way for a short chat. `useMessageScroller` can also go to one message (`scrollToMessage`)
 - Voice note: a longest time (`maxSeconds`), and it can start while it already records
 - Order tracking: rows for the receipt and for returns (`receipt`, `returns`)
 - Cart screen: it tells your app when the coupon changes (`onCouponChange`)
@@ -319,10 +410,14 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 
 - The type check passes in a new Expo 58 and Expo 59 app. In 3.0.0 it failed in up to 50 files, for example on `dir` in `email-code-field.tsx`
 - Dragging is never the only way. Swiped rows, sortable lists, split panes, the confirm slider and the ticket that tears also work with single presses
+- On Android, the page no longer scrolls away while you drag a control. On a wide control, such as the stars, a song or the tide chart, a finger that moves up or down still scrolls the page and changes nothing
 - A slider reaches its highest value, and its two ends never cross
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
 - The first press in a chat works while the keyboard is open
+- In a browser, the Tab key and a screen reader go through the conversation screen from the oldest message to the newest. They went the other way round
+- On an iPhone, somebody who starts writing no longer appears out of sight under the newest message of the conversation screen
+- Scrolling in the message scroller no longer draws every message again, and its button no longer flashes up in a chat that fits
 - The country list of the phone field starts in its search, the arrow keys start at the chosen country, and what the search finds shows at once
 - A welcome screen that was hidden and comes back keeps its page and its words
 - Pagination opens hidden pages one by one, and no page comes before the first

@@ -9,8 +9,6 @@ import {
 import copy from '@/copy/tooltip.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const triggerBorderWidth = 1
-
 export function TooltipPreview() {
   return (
     <SampleBoard>
@@ -36,7 +34,7 @@ const looks = StyleSheet.create({
     backgroundColor: design.background,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: design.buttonPaddingSmall,
     paddingVertical: design.captionGap,
   },

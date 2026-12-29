@@ -2,6 +2,7 @@ import {
   type ComponentRef,
   useCallback,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -19,6 +20,7 @@ import {
   isSameTimes,
 } from './day-agenda-places'
 import { useVibration } from './design-provider'
+import { keepFinger } from './keep-finger'
 
 export interface EventHandle {
   id: string
@@ -29,11 +31,30 @@ export interface EventDrag extends EventHandle {
   minutes: number
 }
 
+export interface ScreenBox {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+// A whole event in the hand of whoever wants to take it out of the day. The
+// box is where it was on the screen when the finger lifted it.
+export interface EventCarry {
+  id: string
+  phase: 'lifted' | 'moved' | 'dropped' | 'stopped'
+  pageX: number
+  pageY: number
+  box: ScreenBox | null
+}
+
 interface TouchedHandle extends EventHandle {
   times: AgendaTimes
 }
 
 interface Hold extends TouchedHandle {
+  source: unknown
+  startX: number
   startY: number
   isMouse: boolean
   isLifted: boolean
@@ -52,6 +73,12 @@ interface AgendaDragOptions {
   canLift: boolean
   onDrop: (drag: EventDrag) => void
   onPress: (id: string) => void
+  // Whoever carries whole events also decides about their times meanwhile.
+  onCarry?: ((carry: EventCarry) => void) | undefined
+}
+
+interface ScreenPart {
+  getBoundingClientRect: () => ScreenBox
 }
 
 // The little of a browser element that a phone's type list leaves out.
@@ -83,6 +110,7 @@ export function useAgendaDrag({
   canLift,
   onDrop,
   onPress,
+  onCarry,
 }: AgendaDragOptions) {
   const vibrate = useVibration()
   const gridRef = useRef<ComponentRef<typeof View>>(null)
@@ -97,7 +125,7 @@ export function useAgendaDrag({
     return (
       lifted != null &&
       event.id == lifted.id &&
-      isSameTimes(event, lifted.times)
+      (isCarriedAway(lifted.grip) || isSameTimes(event, lifted.times))
     )
   })
   const isInterrupted = canLift == false || isStillTheSame == false
@@ -117,18 +145,53 @@ export function useAgendaDrag({
     hold.current = null
   }, [])
 
+  const stopCarrying = useEffectEvent(function stopCarrying() {
+    const held = hold.current
+
+    if (held?.isLifted && isCarriedAway(held.grip)) {
+      onCarry?.({
+        id: held.id,
+        phase: 'stopped',
+        pageX: 0,
+        pageY: 0,
+        box: null,
+      })
+    }
+  })
+
   useEffect(
     function endInterruptedDrag() {
       if (isOver) {
+        stopCarrying()
         dropHold()
       }
     },
     [isOver, dropHold],
   )
 
-  function letGo() {
+  function isCarriedAway(grip: AgendaGrip) {
+    return onCarry != null && grip == 'all'
+  }
+
+  function putDown() {
     dropHold()
     setLifted(null)
+  }
+
+  function letGo() {
+    const held = hold.current
+
+    putDown()
+
+    if (held?.isLifted && isCarriedAway(held.grip)) {
+      onCarry?.({
+        id: held.id,
+        phase: 'stopped',
+        pageX: 0,
+        pageY: 0,
+        box: null,
+      })
+    }
   }
 
   useEffect(function keepPageStillWhileDragging() {
@@ -169,6 +232,16 @@ export function useAgendaDrag({
     held.isLifted = true
     vibrate('tick')
     showLifted(held, 0)
+
+    if (isCarriedAway(held.grip)) {
+      onCarry?.({
+        id: held.id,
+        phase: 'lifted',
+        pageX: held.startX,
+        pageY: held.startY,
+        box: readScreenBox(held.source),
+      })
+    }
   }
 
   function showLifted({ id, grip, times }: Hold, minutes: number) {
@@ -181,6 +254,8 @@ export function useAgendaDrag({
 
     const held: Hold = {
       ...handle,
+      source: event.currentTarget,
+      startX: event.nativeEvent.pageX,
       startY: event.nativeEvent.pageY,
       isMouse: isMousePress.current,
       isLifted: false,
@@ -194,6 +269,20 @@ export function useAgendaDrag({
     hold.current = held
   }
 
+  // An event that may leave the day can also start its way sideways.
+  function readDistance(
+    { grip, startX, startY }: Hold,
+    { nativeEvent }: GestureResponderEvent,
+  ) {
+    const movedDown = nativeEvent.pageY - startY
+
+    if (isCarriedAway(grip)) {
+      return Math.hypot(nativeEvent.pageX - startX, movedDown)
+    }
+
+    return Math.abs(movedDown)
+  }
+
   function follow(event: GestureResponderEvent) {
     const held = hold.current
 
@@ -202,7 +291,7 @@ export function useAgendaDrag({
     }
 
     const movedDown = event.nativeEvent.pageY - held.startY
-    const distance = Math.abs(movedDown)
+    const distance = readDistance(held, event)
 
     if (held.isLifted == false && held.isMouse == false) {
       if (distance > SCROLL_DISTANCE) {
@@ -216,6 +305,13 @@ export function useAgendaDrag({
       lift()
     }
 
+    if (held.isLifted && isCarriedAway(held.grip)) {
+      const { pageX, pageY } = event.nativeEvent
+
+      onCarry?.({ id: held.id, phase: 'moved', pageX, pageY, box: null })
+      return
+    }
+
     if (held.isLifted) {
       showLifted(held, movedDown / minuteHeight)
     }
@@ -224,17 +320,26 @@ export function useAgendaDrag({
   function release(event: GestureResponderEvent) {
     const held = hold.current
 
+    forgetDragSoon()
+
     if (held == null) {
       return
     }
 
-    letGo()
+    putDown()
 
     if (held.isLifted) {
-      const movedDown = event.nativeEvent.pageY - held.startY
+      const { pageX, pageY } = event.nativeEvent
+      const movedDown = pageY - held.startY
       const { id, grip } = held
 
       vibrate('tick')
+
+      if (isCarriedAway(grip)) {
+        onCarry?.({ id, phase: 'dropped', pageX, pageY, box: null })
+        return
+      }
+
       onDrop({ id, grip, minutes: movedDown / minuteHeight })
       return
     }
@@ -243,6 +348,14 @@ export function useAgendaDrag({
     if (Platform.OS != 'web') {
       onPress(held.id)
     }
+  }
+
+  // A browser sends the click of a drag right after the release, or not at all.
+  // Any later click is a press.
+  function forgetDragSoon() {
+    setTimeout(function forgetDrag() {
+      wasDragged.current = false
+    }, 0)
   }
 
   function handleWebClick(id: string) {
@@ -294,9 +407,7 @@ export function useAgendaDrag({
 
       return true
     },
-    onResponderGrant: function stopNativeScrolling() {
-      return true
-    },
+    onResponderGrant: keepFinger,
     onResponderMove: follow,
     onResponderRelease: release,
     onResponderTerminate: letGo,
@@ -328,6 +439,22 @@ function takeTouch() {
 
 function keepTouch() {
   return false
+}
+
+function readScreenBox(node: unknown): ScreenBox | null {
+  if (isScreenPart(node)) {
+    const { left, top, width, height } = node.getBoundingClientRect()
+
+    return { left, top, width, height }
+  }
+
+  return null
+}
+
+function isScreenPart(node: unknown): node is ScreenPart {
+  return (
+    typeof node == 'object' && node != null && 'getBoundingClientRect' in node
+  )
 }
 
 function isPageElement(node: unknown): node is PageElement {

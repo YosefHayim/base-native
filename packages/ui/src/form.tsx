@@ -89,9 +89,8 @@ export function FormField({
 
   const fieldShare: FormFieldShare = { name, error, id }
   const controlRef = useRef<ViewInstance | null>(null)
-  const isStyleMissing = style == null
 
-  if (isStyleMissing) {
+  if (style == null) {
     return (
       <SharedFormField value={fieldShare}>
         <SharedFormControl value={controlRef}>{children}</SharedFormControl>
@@ -118,9 +117,7 @@ export function FormLabel({ children, style }: FormLabelProps) {
   const looks = useLooks(describeLooks)
   const fieldShare = useFormField()
 
-  const isErrorMissing = fieldShare.error == null
-
-  if (isErrorMissing) {
+  if (fieldShare.error == null) {
     return (
       <View style={looks.labelRow}>
         <Text style={[looks.label, style]}>{children}</Text>
@@ -150,9 +147,8 @@ export function FormControl({ children, style }: FormControlProps) {
 
 export function FormDescription({ children, style }: FormDescriptionProps) {
   const looks = useLooks(describeLooks)
-  const isChildrenMissing = children == null
 
-  if (isChildrenMissing) {
+  if (children == null) {
     return null
   }
 
@@ -164,9 +160,8 @@ function FormMessageFromField({ style }: FormMessageFromFieldProps) {
   const fieldShare = useFormField()
 
   const messageId = useTiedMessage(fieldShare.error)
-  const isErrorMissing = fieldShare.error == null
 
-  if (isErrorMissing) {
+  if (fieldShare.error == null) {
     return null
   }
 
@@ -180,9 +175,8 @@ function FormMessageFromField({ style }: FormMessageFromFieldProps) {
 export function FormMessage({ children, style }: FormMessageProps) {
   const looks = useLooks(describeLooks)
   const messageId = useTiedMessage(children)
-  const isChildrenMissing = children == null
 
-  if (isChildrenMissing) {
+  if (children == null) {
     return <FormMessageFromField style={style} />
   }
 
@@ -261,9 +255,7 @@ function describeLooks(design: Design) {
 export function useFormField(): FormFieldShare {
   const fieldShare = useContext(SharedFormField)
 
-  const isOutsideFormField = fieldShare == null
-
-  if (isOutsideFormField) {
+  if (fieldShare == null) {
     throw new Error('useFormField must sit inside FormField')
   }
 

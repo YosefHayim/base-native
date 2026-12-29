@@ -138,13 +138,9 @@ interface CodeBlockFooterProps {
 }
 
 function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
-    const singleLineCount = 1
-
+  if (isWrapped == false) {
     return (
-      <Text numberOfLines={singleLineCount} style={style}>
+      <Text numberOfLines={1} style={style}>
         {children}
       </Text>
     )
@@ -175,9 +171,8 @@ function CodeTextLines({ lineNumbers, lines, startLine }: CodeTextLinesProps) {
   function showCodeLine(line: string, offset: number) {
     const lineNumber = startLine + offset
     const lineKey = createLineKey(lineNumber, line)
-    const isNumbered = lineNumbers
 
-    if (isNumbered) {
+    if (lineNumbers) {
       return (
         <NumberedLine key={lineKey} lineNumber={lineNumber}>
           <CodeBlockLine>{line}</CodeBlockLine>
@@ -197,9 +192,8 @@ function NodeLines({ children, startLine }: NodeLinesProps) {
   function showNodeLine(child: ReactNode, offset: number) {
     const lineNumber = startLine + offset
     const lineKey = String(lineNumber)
-    const isStringLine = typeof child == 'string'
 
-    if (isStringLine) {
+    if (typeof child == 'string') {
       return (
         <NumberedLine key={lineKey} lineNumber={lineNumber}>
           <CodeBlockLine>{child}</CodeBlockLine>
@@ -223,9 +217,8 @@ function CodeBlockLines({
   startLine,
 }: CodeBlockLinesProps) {
   const codeLines = readCodeLines(children)
-  const hasCodeLines = codeLines != null
 
-  if (hasCodeLines) {
+  if (codeLines != null) {
     return (
       <CodeTextLines
         lineNumbers={lineNumbers}
@@ -235,9 +228,7 @@ function CodeBlockLines({
     )
   }
 
-  const isNumbered = lineNumbers
-
-  if (isNumbered) {
+  if (lineNumbers) {
     return <NodeLines startLine={startLine}>{children}</NodeLines>
   }
 
@@ -264,9 +255,8 @@ function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
 
 function CopyFace({ label, isCopied }: CopyFaceProps) {
   const looks = useLooks(describeLooks)
-  const isMarkCopied = isCopied
 
-  if (isMarkCopied) {
+  if (isCopied) {
     return (
       <View style={looks.copiedFace}>
         <CheckMark />
@@ -309,11 +299,10 @@ export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
 
 export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
   const looks = useLooks(describeLooks)
-  const titleLineCount = 1
   const titleLook = [looks.title, style]
 
   return (
-    <Text numberOfLines={titleLineCount} style={titleLook}>
+    <Text numberOfLines={1} style={titleLook}>
       {children}
     </Text>
   )
@@ -327,7 +316,7 @@ export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
 }
 
 export function CodeBlockCopyButton({
-  value: heldCode,
+  value: passedCode,
   label,
   copiedLabel,
   onCopy,
@@ -338,9 +327,7 @@ export function CodeBlockCopyButton({
 
   useEffect(
     function holdCopiedMark() {
-      const isStillIdle = isCopied == false
-
-      if (isStillIdle) {
+      if (isCopied == false) {
         return
       }
 
@@ -362,7 +349,7 @@ export function CodeBlockCopyButton({
   )
 
   async function handleCopyPress() {
-    const didCopy = await copyText(heldCode, onCopy)
+    const didCopy = await copyText(passedCode, onCopy)
 
     if (didCopy) {
       setIsCopied(true)
@@ -376,7 +363,7 @@ export function CodeBlockCopyButton({
     <Pressable
       accessibilityLabel={shownLabel}
       accessibilityRole="button"
-      accessibilityValue={{ text: heldCode }}
+      accessibilityValue={{ text: passedCode }}
       onPress={handleCopyPress}
       style={copyLook}
     >
@@ -452,8 +439,6 @@ const nowrapWidthCap = 100000
 // On web a one-line text drops the spaces that indent the code.
 const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
 
-const codeBorderWidth = 1
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
@@ -463,7 +448,7 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
       width: '100%',
       overflow: 'hidden',
-      borderWidth: codeBorderWidth,
+      borderWidth: 1,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
     },
@@ -479,7 +464,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.captionGap,
-      borderBottomWidth: codeBorderWidth,
+      borderBottomWidth: 1,
       borderBottomColor: design.border,
     },
     title: {
@@ -531,7 +516,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.captionGap,
-      borderTopWidth: codeBorderWidth,
+      borderTopWidth: 1,
       borderTopColor: design.border,
     },
     numberedLine: {
@@ -654,9 +639,7 @@ function pickColumnLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [looks.column, looks.columnStart]
   }
 
@@ -667,9 +650,7 @@ function pickNumberedLineLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return looks.numberedLine
   }
 
@@ -680,9 +661,7 @@ function pickCodeSlotLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return looks.codeSlot
   }
 
@@ -693,9 +672,7 @@ function pickLineFrame(
   { isWrapped, metrics, lineLook }: LineShape,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [looks.line, metrics.frame, lineLook.fill]
   }
 
@@ -706,9 +683,7 @@ function pickCodeFace(
   { isWrapped, metrics, lineLook }: LineShape,
   looks: Looks,
 ): StyleProp<TextStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [
       looks.codeFace,
       looks.nowrapFace,
@@ -722,9 +697,7 @@ function pickCodeFace(
 }
 
 function listCodeLines(code: string): string[] {
-  const hasTrailingBreak = code.endsWith('\n')
-
-  if (hasTrailingBreak) {
+  if (code.endsWith('\n')) {
     const trailingBreakLength = 1
     const endIndex = code.length - trailingBreakLength
     const withoutTrailingBreak = code.slice(0, endIndex)
@@ -736,9 +709,7 @@ function listCodeLines(code: string): string[] {
 }
 
 function readCodeLines(children: ReactNode): string[] | null {
-  const isStringCode = typeof children == 'string'
-
-  if (isStringCode) {
+  if (typeof children == 'string') {
     return listCodeLines(children)
   }
 
@@ -746,34 +717,25 @@ function readCodeLines(children: ReactNode): string[] | null {
 }
 
 function isLineEmpty(children: ReactNode): boolean {
-  const isMissing = children == null
-
-  if (isMissing) {
+  if (children == null) {
     return true
   }
 
-  const isBlank = children == ''
-
-  if (isBlank) {
+  if (children == '') {
     return true
   }
 
-  const isList = Array.isArray(children)
-
-  if (isList == false) {
+  if (Array.isArray(children) == false) {
     return false
   }
 
   const listedChildren = Children.toArray(children)
-  const isListEmpty = listedChildren.length == 0
 
-  return isListEmpty
+  return listedChildren.length == 0
 }
 
 function pickShownLine(children: ReactNode, isEmpty: boolean): ReactNode {
-  const isLineBlank = isEmpty
-
-  if (isLineBlank) {
+  if (isEmpty) {
     // A blank line keeps a glyph so the row does not collapse.
     return ' '
   }
@@ -790,9 +752,7 @@ function pickShownCopyLabel(
   idleLabel: string,
   copiedLabel: string,
 ): string {
-  const isMarkCopied = isCopied
-
-  if (isMarkCopied) {
+  if (isCopied) {
     return copiedLabel
   }
 

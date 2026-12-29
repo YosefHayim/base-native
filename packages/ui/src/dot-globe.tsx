@@ -25,6 +25,7 @@ import { PlacesMapCard } from './places-map-card'
 import type { MapPlace } from './places-map-groups'
 import { PlacesMapList } from './places-map-list'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -66,27 +67,24 @@ export function DotGlobe({
   turnsAlone = true,
   renderPlace,
   onLiftedChange,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: DotGlobeProps) {
   const looks = useLooks(describeLooks)
   const { locale } = useLanguage()
-  const words = useWords('dotGlobe', englishDotGlobeWords, ownWords)
+  const words = useWords('dotGlobe', englishDotGlobeWords, passedWords)
   const isMotionReduced = useReducedMotion()
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [chosenId, changeChosenId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isListOpen, setIsListOpen] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [choiceCount, setChoiceCount] = useState(0)
 
   const listButton = useRef<ComponentRef<typeof View>>(null)
-
-  let chosenId = storedValue
-
-  // Null is an answer too: the app wants no place chosen.
-  if (value !== undefined) {
-    chosenId = value
-  }
 
   const chosenPlace =
     places.find(function isChosen(place) {
@@ -107,8 +105,7 @@ export function DotGlobe({
       return
     }
 
-    setStoredValue(nextId)
-    onValueChange?.(nextId)
+    changeChosenId(nextId)
   }
 
   function handleListPress() {

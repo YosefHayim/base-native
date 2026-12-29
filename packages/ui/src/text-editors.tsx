@@ -92,7 +92,7 @@ interface MousePress {
 
 export function TextEditor({
   children,
-  words: ownWords,
+  words: passedWords,
   size = 'md',
   level = 'basic',
   toolbar = 'static',
@@ -106,7 +106,7 @@ export function TextEditor({
   entrance,
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('textEditors', englishTextEditorsWords, ownWords)
+  const words = useWords('textEditors', englishTextEditorsWords, passedWords)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })
   const [isReading, setIsReading] = useState(false)
   const [isLinking, setIsLinking] = useState(false)

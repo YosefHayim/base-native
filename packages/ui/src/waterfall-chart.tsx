@@ -253,13 +253,12 @@ function WaterfallFrame({
         <View style={looks.names}>
           {rows.map(function showName(row, index) {
             const rowName = `name-${index}`
-            const isTotal = row.kind == 'total'
 
             return (
               <View key={rowName} style={looks.row}>
                 <Text
                   numberOfLines={2}
-                  style={[looks.name, isTotal && looks.totalWords]}
+                  style={[looks.name, row.kind == 'total' && looks.totalWords]}
                 >
                   {row.name}
                 </Text>
@@ -284,14 +283,16 @@ function WaterfallFrame({
         <View style={looks.amounts}>
           {rows.map(function showAmount(row, index) {
             const amountName = `amount-${index}`
-            const isTotal = row.kind == 'total'
 
             return (
               <View key={amountName} style={[looks.row, looks.amountRow]}>
                 <ChartAmount
                   mostLetters={mostLetters}
                   room={width * WIDEST_AMOUNTS}
-                  style={[looks.amount, isTotal && looks.totalWords]}
+                  style={[
+                    looks.amount,
+                    row.kind == 'total' && looks.totalWords,
+                  ]}
                 >
                   {writeRowAmount(row)}
                 </ChartAmount>
@@ -360,12 +361,11 @@ function WaterfallBars({
           rowHeight: ROW_HEIGHT,
           barHeight: BAR_HEIGHT,
         })
-        const isLast = index == rows.length - 1
         const balancePlace = readAmountX(moment.to[index] ?? 0, size)
 
         return (
           <G key={barName}>
-            {isLast == false && (
+            {index != rows.length - 1 && (
               <Line
                 opacity={moment.reach}
                 stroke={design.mutedForeground}

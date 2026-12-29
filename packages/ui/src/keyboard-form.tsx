@@ -80,13 +80,13 @@ const englishWords = {
 export function KeyboardForm({
   children,
   bar = 'with-keyboard',
-  words: ownWords,
+  words: passedWords,
   contentStyle,
   style,
   entrance,
 }: KeyboardFormProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('keyboardForm', englishWords, ownWords)
+  const words = useWords('keyboardForm', englishWords, passedWords)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const keyboardTop = useKeyboardTop()

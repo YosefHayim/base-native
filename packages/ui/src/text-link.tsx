@@ -49,11 +49,11 @@ export function TextLink({
   href,
   onOpenInApp,
   leavesApp,
-  words: ownWords,
+  words: passedWords,
   style,
 }: TextLinkProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('textLink', englishWords, ownWords)
+  const words = useWords('textLink', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [isPressed, setIsPressed] = useState(false)
   const place = pickPlace(readLinkPlace(href), leavesApp)

@@ -46,8 +46,6 @@ export function TextField({
   const labelId = useId()
   const keyboardType = readKeyboardType(kind)
   const autoCapitalize = readCapitalize(kind)
-  const isPassword = kind == 'password'
-  const isFieldEditable = isDisabled == false
 
   function handleFocus() {
     setIsFocused(true)
@@ -61,36 +59,6 @@ export function TextField({
     onChangeText(nextTypedText)
   }
 
-  function pickRingLook() {
-    if (isFocused) {
-      return looks.fieldFocused
-    }
-
-    return null
-  }
-
-  function pickInvalidLook() {
-    if (isInvalid) {
-      return looks.fieldInvalid
-    }
-
-    return null
-  }
-
-  function pickShellLook() {
-    const isFieldDisabled = isDisabled
-
-    if (isFieldDisabled) {
-      return looks.disabled
-    }
-
-    return null
-  }
-
-  const ringLook = pickRingLook()
-  const invalidLook = pickInvalidLook()
-  const shellLook = pickShellLook()
-
   function showField(fieldLook: StyleProp<TextStyle>) {
     return (
       <TextInput
@@ -99,11 +67,11 @@ export function TextField({
         accessibilityState={{ disabled: isDisabled }}
         aria-invalid={isInvalid}
         autoCapitalize={autoCapitalize}
-        editable={isFieldEditable}
+        editable={isDisabled == false}
         keyboardType={keyboardType}
         placeholder={placeholder}
         placeholderTextColor={design.mutedForeground}
-        secureTextEntry={isPassword}
+        secureTextEntry={kind == 'password'}
         style={fieldLook}
         value={value}
         onBlur={handleBlur}
@@ -113,7 +81,11 @@ export function TextField({
     )
   }
 
-  const wholeLook = [looks.field, ringLook, invalidLook]
+  const wholeLook = [
+    looks.field,
+    isFocused && looks.fieldFocused,
+    isInvalid && looks.fieldInvalid,
+  ]
   let field = showField(wholeLook)
 
   if (Platform.OS == 'android') {
@@ -129,7 +101,7 @@ export function TextField({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={shellLook}>
+      <View style={isDisabled && looks.disabled}>
         <Text nativeID={labelId} style={looks.caption}>
           {label}
         </Text>
@@ -198,9 +170,7 @@ function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
 }
 
 function readCapitalize(fieldKind: FieldKind) {
-  const isPlainText = fieldKind == 'text'
-
-  if (isPlainText) {
+  if (fieldKind == 'text') {
     return 'sentences' as const
   }
 

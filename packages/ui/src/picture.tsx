@@ -69,12 +69,12 @@ export function Picture({
   renderImage,
   onLoad,
   onError,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PictureProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('picture', englishPictureWords, ownWords)
+  const words = useWords('picture', englishPictureWords, passedWords)
   const [box, setBox] = useState<PictureSize | null>(null)
   const asked = useAskedPicture({ source, box, zoom })
   const { askedPicture, keptPicture, attempt, isBroken } = asked

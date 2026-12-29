@@ -108,9 +108,7 @@ interface ChartBarsProps {
 }
 
 function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
-  const isCopyMissing = copy == null
-
-  if (isCopyMissing) {
+  if (copy == null) {
     return null
   }
 
@@ -177,9 +175,8 @@ export function ChartTooltipContent({
   style,
 }: ChartTooltipContentProps) {
   const looks = useLooks(describeLooks)
-  const isTooltipEmpty = isBothMissing(label, value)
 
-  if (isTooltipEmpty) {
+  if (isBothMissing(label, value)) {
     return null
   }
 
@@ -196,9 +193,8 @@ export function ChartTooltipContent({
 
 export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
   const looks = useLooks(describeLooks)
-  const isThereNoName = names.length == 0
 
-  if (isThereNoName) {
+  if (names.length == 0) {
     return null
   }
 
@@ -322,7 +318,6 @@ const MARK_SIZE = 8
 
 const chartHeight = 200
 const indicatorLineWidth = 2
-const tooltipBorderWidth = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -337,7 +332,7 @@ function describeLooks(design: Design) {
       alignSelf: 'flex-start',
       gap: design.captionGap,
       padding: design.captionGap,
-      borderWidth: tooltipBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
@@ -416,21 +411,15 @@ function pickIndicatorLook(
 }
 
 function isBothMissing(label: string | undefined, amount: string | undefined) {
-  const isLabelPresent = label != null
-
-  if (isLabelPresent) {
+  if (label != null) {
     return false
   }
 
-  const isAmountMissing = amount == null
-
-  return isAmountMissing
+  return amount == null
 }
 
 export function ChartTooltip({ children, style }: ChartTooltipProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return children
   }
 
@@ -438,9 +427,7 @@ export function ChartTooltip({ children, style }: ChartTooltipProps) {
 }
 
 export function ChartLegend({ children, style }: ChartLegendProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return children
   }
 

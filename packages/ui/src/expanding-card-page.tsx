@@ -31,6 +31,7 @@ import {
   shouldCloseAfterPull,
   type Travel,
 } from './expanding-card-travel'
+import { KEEP_FINGER } from './keep-finger'
 import { CloseMark } from './marks'
 import { AnimatedText } from './text'
 import { useWindowBackButton } from './use-back-button'
@@ -252,6 +253,8 @@ export function ExpandingCardPage({
     if (touchRef.current != null) {
       touchRef.current.isPulling = true
     }
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

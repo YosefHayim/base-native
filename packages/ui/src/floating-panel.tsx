@@ -63,6 +63,7 @@ import { canUseNativeDriver } from './native-driver'
 import type { PanelKeys, SidewaysStep } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
 import { readPoints } from './read-points'
+import { pickImportance } from './screen-reader-reach'
 import { clearShrinkingPicture, shrinkPicture } from './shrinking-picture'
 import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
@@ -645,7 +646,7 @@ function OpenPanel({
     <View
       accessibilityElementsHidden={isClosing}
       {...pickPageDirection(isRightToLeft)}
-      importantForAccessibility={pickReading(isClosing)}
+      importantForAccessibility={pickImportance(isClosing)}
       pointerEvents={pickTouches(isClosing || ignoresTouches)}
       ref={roomNode}
       style={shownLooks.room}
@@ -808,14 +809,6 @@ function pickPageDirection(isRightToLeft: boolean) {
   }
 
   return {}
-}
-
-function pickReading(isClosing: boolean) {
-  if (isClosing) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 function pickTouches(isUntouchable: boolean) {

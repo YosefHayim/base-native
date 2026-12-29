@@ -31,6 +31,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { SomeWords } from './language'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { CandleMark, CandleVariant }
@@ -73,7 +74,7 @@ export function CandleTimer({
   onFinish,
   marks = listQuarterMarks(seconds),
   label,
-  words: ownWords,
+  words: passedWords,
   formatTime = formatClockTime,
   showTime: isTimeShown = true,
   variant = 'ivory',
@@ -83,12 +84,15 @@ export function CandleTimer({
 }: CandleTimerProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('candleTimer', englishCandleTimerWords, {
-    ...ownWords,
-    timerName: label ?? ownWords?.timerName,
+    ...passedWords,
+    timerName: label ?? passedWords?.timerName,
   })
   const [isPressed, setIsPressed] = useState(false)
-  const [isLitByPress, setIsLitByPress] = useState(defaultRunning)
-  const isRunning = running ?? isLitByPress
+  const [isRunning, changeRunning] = useOwnValue(
+    running,
+    defaultRunning,
+    onRunningChange,
+  )
 
   const shownSeconds = useSecondsLeft({
     seconds,
@@ -113,11 +117,6 @@ export function CandleTimer({
   })
 
   useFinish({ isBurning, isBurnedDown, onBurnedDown: finish })
-
-  function changeRunning(isNowRunning: boolean) {
-    setIsLitByPress(isNowRunning)
-    onRunningChange?.(isNowRunning)
-  }
 
   function finish() {
     changeRunning(false)

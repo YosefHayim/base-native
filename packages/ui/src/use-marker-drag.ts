@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GestureResponderEvent } from 'react-native'
+import { KEEP_FINGER } from './keep-finger'
 
 interface MarkerDragSettings {
   // Where the marker's middle is when the finger takes it, or nothing to take.
@@ -73,6 +74,8 @@ export function useMarkerDrag({
   function pickUp() {
     startCenter.current = readStartCenter()
     setHeldCenter(startCenter.current)
+
+    return KEEP_FINGER
   }
 
   function carry(event: GestureResponderEvent) {

@@ -16,10 +16,10 @@ import {
 
 import {
   CLOSE_TO_NEWEST,
-  type ConversationLine,
-  type ConversationMessage,
   countMessagesAfter,
   countScrolledByHand,
+  needsAnotherJump,
+  type PlacedMessage,
   pickConversationMove,
   pickKeptPlace,
   pickKeyScroll,
@@ -44,6 +44,8 @@ interface AimedLine {
   height: number
   // Where the last jump ended. Unknown while the list glides there.
   jumpedTo: ScrollStand | null
+  // Where the jumps before this one came to a standstill.
+  earlierEnds: readonly number[]
 }
 
 interface HeldLine {
@@ -81,11 +83,17 @@ function isWebRoom(listRoom: unknown): listRoom is WebRoom {
   )
 }
 
-interface ConversationPlace {
-  messages: readonly ConversationMessage[]
+// A row of the list: a message, or a line between two of them.
+interface PlacedLine {
+  kind: string
+  key: string
+}
+
+interface ConversationPlace<Line extends PlacedLine> {
+  messages: readonly PlacedMessage[]
   // The newest first, because the list is turned upside down: it starts at the
   // newest message, and older ones never push what is being read.
-  lines: readonly ConversationLine[]
+  lines: readonly Line[]
   // Whether the messages stand on the screen, and not a sign that they load.
   isShown: boolean
 }
@@ -95,13 +103,13 @@ const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
 
-export function useConversationPlace({
+export function useConversationPlace<Line extends PlacedLine>({
   messages,
   lines,
   isShown,
-}: ConversationPlace) {
+}: ConversationPlace<Line>) {
   const isMotionReduced = useReducedMotion()
-  const list = useRef<FlatList<ConversationLine>>(null)
+  const list = useRef<FlatList<Line>>(null)
   const room = useRef<ViewInstance>(null)
   const rows = useRef(new Map<string, ViewInstance>())
   const place = useRef({
@@ -265,8 +273,17 @@ export function useConversationPlace({
   function hasMissedAim() {
     const aimed = aimedLine.current
 
-    if (IS_WEB == false || aimed == null || room.current == null) {
+    if (aimed == null || room.current == null) {
       return false
+    }
+
+    if (IS_WEB == false) {
+      const { scrolled } = place.current
+      const isStillMoving = needsAnotherJump(aimed.earlierEnds, scrolled)
+
+      aimed.earlierEnds = [...aimed.earlierEnds, scrolled]
+
+      return isStillMoving
     }
 
     if (aimed.jumpedTo != null) {
@@ -406,8 +423,16 @@ export function useConversationPlace({
   }
 
   function goToMessage(messageId: string) {
-    aimedLine.current = { key: messageId, height: 0.7, jumpedTo: null }
-    goToAimedLine(true)
+    // Gliding to a message that isn't drawn would pass a long empty way.
+    const isDrawn = rows.current.has(messageId)
+
+    aimedLine.current = {
+      key: messageId,
+      height: 0.7,
+      jumpedTo: null,
+      earlierEnds: [],
+    }
+    goToAimedLine(isDrawn)
   }
 
   function rememberRow(key: string, row: ViewInstance | null) {
@@ -555,7 +580,12 @@ export function useConversationPlace({
       return
     }
 
-    aimedLine.current = { key: 'unread', height: 1, jumpedTo: null }
+    aimedLine.current = {
+      key: 'unread',
+      height: 1,
+      jumpedTo: null,
+      earlierEnds: [],
+    }
     goToAimedLine(false)
   }
 
@@ -623,6 +653,13 @@ export function useConversationPlace({
     return wayScrolled == 0
   }
 
+  // The same on a phone, where a finger drags the list away from a jump.
+  function followDrag() {
+    if (isPlaced) {
+      forgetJump()
+    }
+  }
+
   // Upside down, a browser would take the arrow keys the wrong way round.
   function followKeys(event: KeyDownEvent) {
     const distance = pickKeyScroll(
@@ -643,7 +680,6 @@ export function useConversationPlace({
     isPlaced,
     isAtNewest,
     keptPlace: pickKeptPlace({
-      phoneSystem: Platform.OS,
       isAtNewest,
       isMotionReduced,
     }),
@@ -655,6 +691,7 @@ export function useConversationPlace({
     followContent,
     measureRoom,
     followScroll,
+    followDrag,
     followKeys,
   }
 }

@@ -1,9 +1,10 @@
-import type {
-  PageBrush,
-  PagePart,
-  PartBox,
-  PartLook,
-  WordLook,
+import {
+  isOutsideWindow,
+  type PageBrush,
+  type PagePart,
+  type PartBox,
+  type PartLook,
+  type WordLook,
 } from './page-painting'
 import { readLength } from './page-painting-signs'
 
@@ -17,17 +18,49 @@ declare const document: { createRange: () => TextRange }
 
 type PartStyle = Record<string, string>
 
-// The browser knows where it put each word. A line break is never inside one.
-export function paintWords(text: PagePart, { style, brush, zoom }: WordLook) {
+// A browser takes a while to find the place of a word. So a long text is first
+// looked through in groups of words, and only the seen ones are painted.
+export function paintWords(text: PagePart, look: WordLook) {
   const words = (text.textContent ?? '').split(' ')
+  const groupCount = Math.ceil(words.length / WORDS_IN_GROUP)
   const range = document.createRange()
   let place = 0
 
-  pickWordLook(style, brush)
+  pickWordLook(look.style, look.brush)
 
+  for (const order of Array(groupCount).keys()) {
+    const start = order * WORDS_IN_GROUP
+    const group = words.slice(start, start + WORDS_IN_GROUP)
+    const groupEnd = place + group.join(' ').length
+
+    range.setStart(text, place)
+    range.setEnd(text, groupEnd)
+
+    if (isOutsideWindow(range.getBoundingClientRect()) == false) {
+      paintGroup({ text, words: group, place }, look)
+    }
+
+    place = groupEnd + 1
+  }
+}
+
+const WORDS_IN_GROUP = 40
+
+interface WordGroup {
+  text: PagePart
+  words: readonly string[]
+  // Where it starts in the text.
+  place: number
+}
+
+// The browser knows where it put each word. A line break is never inside one.
+function paintGroup(group: WordGroup, { style, brush, zoom }: WordLook) {
+  const { text } = group
   const { fontBoundingBoxAscent } = brush.measureText('x')
+  const range = document.createRange()
+  let { place } = group
 
-  for (const word of words) {
+  for (const word of group.words) {
     const wordEnd = place + word.length
 
     range.setStart(text, place)

@@ -72,12 +72,12 @@ export function ListFooter({
   onLoadMore,
   automatic = false,
   onRetry = onLoadMore,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ListFooterProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('listFooter', englishWords, ownWords)
+  const words = useWords('listFooter', englishWords, passedWords)
   const spokenWords = pickSpokenWords({
     status,
     loadingLabel: words.loadingMore,

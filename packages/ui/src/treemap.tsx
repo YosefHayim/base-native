@@ -37,6 +37,7 @@ import {
   writeTilePath,
 } from './treemap-areas'
 import { useGlide } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -129,10 +130,14 @@ export function Treemap({
   const shownWords = useWords('treemap', englishWords, words)
   const heading = useRef<ComponentRef<typeof View>>(null)
   const [width, setWidth] = useState(0)
-  const [ownPath, setOwnPath] = useState(defaultPath)
+  const [currentPath, setCurrentPath] = useOwnValue(
+    path,
+    defaultPath,
+    onPathChange,
+  )
   const [chosenName, setChosenName] = useState<string | null>(null)
 
-  const openParts = findOpenParts(parts, path ?? ownPath)
+  const openParts = findOpenParts(parts, currentPath)
   const openPart = openParts.at(-1)
   const levelParts = openPart?.parts ?? parts
   const isMeasured = width > 0
@@ -171,8 +176,7 @@ export function Treemap({
     })
 
     setChosenName(null)
-    setOwnPath(nextPath)
-    onPathChange?.(nextPath)
+    setCurrentPath(nextPath)
 
     // The button that was pressed is gone, so the keyboard goes on from here.
     if (Platform.OS == 'web') {

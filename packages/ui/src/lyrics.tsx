@@ -85,12 +85,12 @@ export function Lyrics({
   onSeek,
   size = 'md',
   label,
-  words: ownWords,
+  words: passedWords,
   style,
 }: LyricsProps) {
   const words = useWords('lyrics', englishWords, {
-    ...ownWords,
-    lyrics: label ?? ownWords?.lyrics,
+    ...passedWords,
+    lyrics: label ?? passedWords?.lyrics,
   })
   const design = useDesign()
   const looks = useLooks(describeLooks)

@@ -156,7 +156,6 @@ function PlayingPiece({ ask, onEnd, children }: PlayingPieceProps) {
   const isMotionReduced = useReducedMotion()
   const startNextRound = useEffectEvent(onEnd)
   const [isDrawn, setIsDrawn] = useState(false)
-  const isInPhone = standsInPhone(name)
 
   useEffect(
     function tellCardWhenDrawn() {
@@ -231,7 +230,7 @@ function PlayingPiece({ ask, onEnd, children }: PlayingPieceProps) {
 
   return (
     <ScreenGroundContext value={windowGround}>
-      <div data-in-phone={isInPhone} id="piece" ref={place}>
+      <div data-in-phone={standsInPhone(name)} id="piece" ref={place}>
         {children}
       </div>
     </ScreenGroundContext>

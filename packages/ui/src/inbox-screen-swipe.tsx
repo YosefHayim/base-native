@@ -25,6 +25,7 @@ import {
   readRowPull,
   START_ACTION_DISTANCE,
 } from './inbox-swipe'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
@@ -173,6 +174,8 @@ export function InboxSwipe({
     touch.current.speed = 0
     onPulledChange(true)
     setIsUncovered(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger({ nativeEvent }: GestureResponderEvent) {

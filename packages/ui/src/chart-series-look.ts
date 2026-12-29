@@ -30,7 +30,7 @@ export function readLineDash(seriesIndex: number): string {
 export function readSeriesColor(
   seriesIndex: number,
   design: Design,
-  ownColor?: string,
+  passedColor?: string,
 ): string {
   const colors = [
     design.primaryInk,
@@ -39,7 +39,7 @@ export function readSeriesColor(
     design.mutedForeground,
   ]
 
-  return ownColor ?? colors[seriesIndex % colors.length] ?? design.primaryInk
+  return passedColor ?? colors[seriesIndex % colors.length] ?? design.primaryInk
 }
 
 export function isDrawnAsLine(type: ChartType): boolean {

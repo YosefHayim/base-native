@@ -52,15 +52,11 @@ export function Checkbox({
   const accessibilityChecked = pickAccessibilityChecked(mark)
 
   function handleCheckboxPress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
+    if (disabled) {
       return
     }
 
-    const isMissingChange = onCheckedChange == null
-
-    if (isMissingChange) {
+    if (onCheckedChange == null) {
       return
     }
 
@@ -72,9 +68,8 @@ export function Checkbox({
 
   function pickBoxLook() {
     const boxFill = pickBoxFill(mark, looks)
-    const isPressBlocked = disabled
 
-    if (isPressBlocked) {
+    if (disabled) {
       return [looks.box, boxFill, looks.disabled]
     }
 
@@ -82,18 +77,12 @@ export function Checkbox({
   }
 
   function showCheckboxMark() {
-    const isEmpty = mark == 'empty'
-
-    if (isEmpty) {
+    if (mark == 'empty') {
       return null
     }
 
-    const isThereNoMark = children == null
-
-    if (isThereNoMark) {
-      const isMixed = mark == 'mixed'
-
-      if (isMixed) {
+    if (children == null) {
+      if (mark == 'mixed') {
         return (
           <Icon
             color="primaryForeground"
@@ -108,9 +97,7 @@ export function Checkbox({
       return <CheckMark color={design.primaryForeground} />
     }
 
-    const isGlyphWords = typeof children == 'string'
-
-    if (isGlyphWords) {
+    if (typeof children == 'string') {
       return (
         <Text accessible={false} style={looks.mark}>
           {children}
@@ -217,9 +204,7 @@ export function pickNextChecked(checked: CheckboxChecked): boolean {
 }
 
 function pickBoxFill(mark: CheckboxMark, looks: Looks) {
-  const isEmpty = mark == 'empty'
-
-  if (isEmpty) {
+  if (mark == 'empty') {
     return looks.boxEmpty
   }
 

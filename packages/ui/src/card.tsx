@@ -95,9 +95,7 @@ export function CardAction({ children, style }: CardActionProps) {
 }
 
 export function CardContent({ children, style }: CardContentProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View>{children}</View>
   }
 
@@ -113,8 +111,6 @@ export function CardFooter({ children, style }: CardFooterProps) {
 // The corner action is out of flow, so the title and description keep this much clear.
 const ACTION_SLOT_WIDTH = 64
 
-const cardBorderWidth = 1
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
@@ -125,7 +121,7 @@ function describeLooks(design: Design) {
       gap: design.dialogGap,
       width: '100%',
       padding: design.dialogPadding,
-      borderWidth: cardBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusLarge,
       backgroundColor: design.card,

@@ -21,6 +21,8 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { PlayButton } from './play-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { FILM_HEIGHT, Film, writePercent } from './video-trimmer-film'
 import { FilmHandle, HANDLE_WIDTH, Playhead } from './video-trimmer-handle'
@@ -106,29 +108,36 @@ export function VideoTrimmer({
   onPlayingChange,
   loop = true,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: VideoTrimmerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoTrimmer', englishVideoTrimmerWords, ownWords)
+  const words = useWords('videoTrimmer', englishVideoTrimmerWords, passedWords)
   const vibrate = useVibration()
 
-  const [storedRange, setStoredRange] = useState(defaultValue)
-  const [storedPosition, setStoredPosition] = useState<number | null>(null)
-  const [storedPlaying, setStoredPlaying] = useState(false)
+  const [currentRange, changeRange] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [currentPosition, goTo] = useOwnValue(position, null, onPositionChange)
+  const [isPlaying, changePlaying] = useOwnValue(
+    playing,
+    false,
+    onPlayingChange,
+  )
   const [filmWidth, setFilmWidth] = useState(0)
   const [heldPart, setHeldPart] = useState<HeldPart | null>(null)
   const [chosenHandle, setChosenHandle] = useState<TrimHandle>('start')
   const drag = useRef<FilmDrag | null>(null)
 
   const limits = { duration, frameRate, minLength, maxLength }
-  const givenRange = value ?? storedRange ?? { start: 0, end: duration }
+  const givenRange = currentRange ?? { start: 0, end: duration }
   const range = fitRange(givenRange, limits)
-  const isPlaying = playing ?? storedPlaying
   const isLengthKnown = duration > 0
   const isLocked = disabled || isLengthKnown == false
-  const knownPosition = position ?? storedPosition ?? range.start
+  const knownPosition = currentPosition ?? range.start
   const shownPosition = keepInRange(knownPosition, range)
   const oneFrame = 1 / frameRate
 
@@ -148,16 +157,6 @@ export function VideoTrimmer({
     },
     [isCut, range.start, range.end],
   )
-
-  function changePlaying(nextPlaying: boolean) {
-    setStoredPlaying(nextPlaying)
-    onPlayingChange?.(nextPlaying)
-  }
-
-  function goTo(seconds: number) {
-    setStoredPosition(seconds)
-    onPositionChange?.(seconds)
-  }
 
   const isBefore = knownPosition < range.start - oneFrame
   const isAtEnd = knownPosition >= range.end - ROUNDING_ROOM
@@ -219,8 +218,7 @@ export function VideoTrimmer({
     }
 
     if (isSameRange(range, nextRange) == false) {
-      setStoredRange(nextRange)
-      onValueChange?.(nextRange)
+      changeRange(nextRange)
     }
 
     return stop
@@ -258,15 +256,7 @@ export function VideoTrimmer({
 
     drag.current = { part, lastX: pageX, startY: pageY, seconds }
     vibrate('tick')
-    stopPlaying()
     setHeldPart({ part, isFine: false, stop: null })
-
-    if (part == 'playhead') {
-      placePlayhead(seconds)
-      return
-    }
-
-    placeHandle(part, seconds)
   }
 
   function follow(event: GestureResponderEvent) {
@@ -283,6 +273,7 @@ export function VideoTrimmer({
 
     drag.current.lastX = pageX
     drag.current.seconds = seconds
+    stopPlaying()
 
     if (part == 'playhead') {
       placePlayhead(seconds)
@@ -299,6 +290,12 @@ export function VideoTrimmer({
     setHeldPart({ part, isFine: fineness < 1, stop })
   }
 
+  // A press never moved, so only here the playhead comes to the finger.
+  function finish(event: GestureResponderEvent) {
+    follow(event)
+    letGo()
+  }
+
   function letGo() {
     drag.current = null
     setHeldPart(null)
@@ -307,6 +304,14 @@ export function VideoTrimmer({
   function canTakeTouch() {
     return isLocked == false && filmWidth > 0
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: grab,
+    onMove: follow,
+    onEnd: finish,
+    onLose: letGo,
+  })
 
   function stepHandle(handle: TrimHandle, seconds: number) {
     stopPlaying()
@@ -394,61 +399,58 @@ export function VideoTrimmer({
             )}
           </View>
 
-          <View
-            onLayout={measureFilm}
-            onResponderGrant={grab}
-            onResponderMove={follow}
-            onResponderRelease={letGo}
-            onResponderTerminate={letGo}
-            onResponderTerminationRequest={keepTouch}
-            onStartShouldSetResponder={canTakeTouch}
-            style={[looks.touchArea, isLocked && looks.locked]}
-          >
-            <View style={looks.track}>
-              <Film
-                duration={duration}
-                frames={frames}
-                range={range}
-                renderFrame={renderFrame}
-                width={filmWidth}
-              />
+          <View {...frameTouches}>
+            <View
+              {...pictureTouches}
+              onLayout={measureFilm}
+              style={[looks.touchArea, isLocked && looks.locked]}
+            >
+              <View style={looks.track}>
+                <Film
+                  duration={duration}
+                  frames={frames}
+                  range={range}
+                  renderFrame={renderFrame}
+                  width={filmWidth}
+                />
 
-              {isLengthKnown && (
-                <>
-                  <View style={[looks.chosenPart, chosenPart]} />
+                {isLengthKnown && (
+                  <>
+                    <View style={[looks.chosenPart, chosenPart]} />
 
-                  <FilmHandle
-                    {...movable}
-                    handle="start"
-                    held={heldPart?.part == 'start'}
-                    label={words.start}
-                    limits={{ start: 0, end: range.end }}
-                    onFocus={chooseStart}
-                    onStep={stepStart}
-                    seconds={range.start}
-                  />
-                  <Playhead
-                    {...movable}
-                    filmWidth={filmWidth}
-                    hidden={isHandleHeld || isLocked}
-                    label={words.playhead}
-                    limits={range}
-                    onStep={stepPlayhead}
-                    playing={isPlaying}
-                    seconds={shownPosition}
-                  />
-                  <FilmHandle
-                    {...movable}
-                    handle="end"
-                    held={heldPart?.part == 'end'}
-                    label={words.end}
-                    limits={{ start: range.start, end: duration }}
-                    onFocus={chooseEnd}
-                    onStep={stepEnd}
-                    seconds={range.end}
-                  />
-                </>
-              )}
+                    <FilmHandle
+                      {...movable}
+                      handle="start"
+                      held={heldPart?.part == 'start'}
+                      label={words.start}
+                      limits={{ start: 0, end: range.end }}
+                      onFocus={chooseStart}
+                      onStep={stepStart}
+                      seconds={range.start}
+                    />
+                    <Playhead
+                      {...movable}
+                      filmWidth={filmWidth}
+                      hidden={isHandleHeld || isLocked}
+                      label={words.playhead}
+                      limits={range}
+                      onStep={stepPlayhead}
+                      playing={isPlaying}
+                      seconds={shownPosition}
+                    />
+                    <FilmHandle
+                      {...movable}
+                      handle="end"
+                      held={heldPart?.part == 'end'}
+                      label={words.end}
+                      limits={{ start: range.start, end: duration }}
+                      onFocus={chooseEnd}
+                      onStep={stepEnd}
+                      seconds={range.end}
+                    />
+                  </>
+                )}
+              </View>
             </View>
           </View>
 
@@ -520,10 +522,6 @@ function pickPlayMark(isPlaying: boolean) {
 
 function writeSeconds(words: string, seconds: number): string {
   return words.replace('{seconds}', seconds.toFixed(1))
-}
-
-function keepTouch() {
-  return false
 }
 
 function describeLooks(design: Design) {

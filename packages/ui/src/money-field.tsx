@@ -25,6 +25,7 @@ import {
 } from './number-field-frame'
 import { readNumberSigns, typeNumber } from './number-field-rules'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 
 interface MoneyFieldProps extends TypedFieldProps {
   currency: string
@@ -49,7 +50,7 @@ export function MoneyField({
   defaultValue = null,
   onValueChange,
   allowNegative = false,
-  locale: ownLocale,
+  locale: passedLocale,
   placeholder,
   description,
   error,
@@ -58,14 +59,14 @@ export function MoneyField({
   entrance,
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
   const inputRef = useRef<TextInputInstance>(null)
 
-  const [storedCents, setStoredCents] = useState(defaultValue)
+  const [cents, changeCents] = useOwnValue(value, defaultValue, onValueChange)
   const [draft, setDraft] = useState<string | null>(null)
   const [isFocused, setIsFocused] = useState(false)
 
@@ -80,7 +81,6 @@ export function MoneyField({
   )
 
   const { decimals } = currencyLook
-  const cents = pickCents(value, storedCents)
   const shownText = pickShownText()
 
   // What was typed stays as it is: 12.5 only becomes 12.50 at the end.
@@ -115,8 +115,7 @@ export function MoneyField({
       return
     }
 
-    setStoredCents(typedCents)
-    onValueChange?.(typedCents)
+    changeCents(typedCents)
   }
 
   function startTyping() {
@@ -267,17 +266,6 @@ function describeLooks(design: Design) {
   })
 
   return looks
-}
-
-function pickCents(
-  value: number | null | undefined,
-  storedCents: number | null,
-): number | null {
-  if (value === undefined) {
-    return storedCents
-  }
-
-  return value
 }
 
 function pickKeyboard(allowNegative: boolean, decimals: number) {
