@@ -193,68 +193,11 @@ function describePageWeight() {
     await page.evaluate(function pressLink() {
       document.querySelector('a[href="/components/slider"]').click()
     })
-    const start = Date.now()
-    const notes = []
-    const session = await page.context().newCDPSession(page)
-    await session.send('Profiler.enable')
-    await session.send('Debugger.enable')
-    session.on('Debugger.paused', async ({ callFrames, asyncStackTrace }) => {
-      for (const frame of callFrames.slice(0, 14)) {
-        const { scriptSource } = await session
-          .send('Debugger.getScriptSource', { scriptId: frame.location.scriptId })
-          .catch(() => ({ scriptSource: '' }))
-        const line = scriptSource.split('\n')[frame.location.lineNumber] ?? ''
-
-        say(`FRAME ${frame.functionName} ${frame.url.slice(-30)}:${frame.location.lineNumber}:${frame.location.columnNumber} ${line.slice(Math.max(0, frame.location.columnNumber - 160), frame.location.columnNumber + 120)}`)
-      }
-      for (const frame of asyncStackTrace?.callFrames.slice(0, 5) ?? []) say(`ASYNC ${frame.functionName} ${frame.url.slice(-30)}:${frame.lineNumber}:${frame.columnNumber}`)
-      await session.send('Debugger.resume').catch(() => {})
-    })
-    const say = (text) => notes.push(`NOTE ${Date.now() - start} ${text}`)
-
-    page.on('console', (message) => say(`console ${message.text().slice(0, 300)}`))
-    page.on('pageerror', (error) => say(`error ${error.message.slice(0, 300)}`))
-    page.on('framenavigated', (frame) => say(`frame ${frame.url().slice(-50)}`))
-
-    const within = (promise, name) =>
-      Promise.race([
-        promise.catch((error) => `${name} error ${error.message.slice(0, 200)}`),
-        new Promise((resolve) => setTimeout(() => resolve(`${name} HANGS`), 3000)),
-      ])
-
-    try {
-      await expect
-        .poll(function readTitle() {
-          say('asks')
-          const title = page.locator('#docs-scroller #stage-title').innerText()
-
-          title.then((text) => say(`reads ${text}`), (error) => say(`error ${error.message.slice(0, 300)}`))
-
-          return title
-        })
-        .toBe('Slider')
-    } finally {
-      say('end')
-      if (Date.now() - start > 9000) {
-        for (let look = 0; look < 3; look += 1) {
-          say(`pause ${await within(session.send('Debugger.pause'), 'pause')}`)
-          await new Promise((resolve) => setTimeout(resolve, 1500))
-        }
-      }
-      say(await within(page.evaluate(() => JSON.stringify({
-        path: location.pathname,
-        moment: document.getElementById('page-turn')?.dataset.moment,
-        layer: document.getElementById('page-turn')?.childElementCount,
-        titles: [...document.querySelectorAll('#stage-title')].map((title) =>
-          `${title.closest('#page-turn') ? 'picture' : 'page'} ${title.closest('#docs-scroller') ? 'scroller' : ''} ${title.innerText}`),
-        frames: document.querySelectorAll('iframe').length,
-        now: Math.round(performance.now()),
-      })), 'state'))
-      say(`count ${await within(page.locator('#docs-scroller #stage-title').count(), 'count')}`)
-      say(`text ${await within(page.locator('#docs-scroller #stage-title').first().innerText(), 'text')}`)
-      say(`frames ${page.frames().map((frame) => frame.url().slice(-40)).join(' ')}`)
-      console.log(notes.join('\n'))
-    }
+    await expect
+      .poll(function readTitle() {
+        return page.locator('#docs-scroller #stage-title').innerText()
+      })
+      .toBe('Slider')
     await page.evaluate(function stopAboveFirstCard() {
       const scroller = document.getElementById('docs-scroller')
       const cards = document.getElementById('similar-components')

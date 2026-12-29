@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        busy: ['1', '2', '3', '4', '5', '6', '7', '8']
+        busy: ['1']
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -42,4 +42,4 @@ jobs:
       - working-directory: apps/preview
         env:
           BUSY: ${{ matrix.busy }}
-        run: pnpm exec vitest run --config built-site/vitest.config.mts --project rules --shard=4/8 --reporter=verbose
+        run: pnpm exec vitest run --config built-site/vitest.config.mts --project rules slow-phone --reporter=verbose
