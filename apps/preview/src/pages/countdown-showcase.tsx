@@ -38,7 +38,7 @@ export function CountdownShowcase() {
         <Countdown
           endsAt={endsAt}
           entrance="none"
-          onEnd={handleSaleEnd}
+          onFinish={handleSaleEnd}
           size="sm"
         />
       </View>

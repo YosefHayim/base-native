@@ -25,7 +25,7 @@ export const timeSlotsPlayground = createPlayground({
   start: (
     <TimeSlots
       clock={24}
-      loading={false}
+      busy={false}
       onTimeZoneChange={changesSetting('timeZone')}
       onValueChange={changesSetting('value')}
       slots={slots}

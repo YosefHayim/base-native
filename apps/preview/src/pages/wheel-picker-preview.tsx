@@ -90,7 +90,7 @@ const WHEEL_PICKER_SAMPLES: readonly WheelPickerSample[] = [
 ]
 
 function showWheelPickerSample(sample: WheelPickerSample) {
-  const labels: WheelPickerWords = {
+  const words: WheelPickerWords = {
     cancel: copy.cancel,
     confirm: copy.confirm,
     title: sample.title,
@@ -108,7 +108,7 @@ function showWheelPickerSample(sample: WheelPickerSample) {
         defaultValue={sample.chosenIds}
         defaultOpen={true}
         entrance="none"
-        words={labels}
+        words={words}
       />
     </SampleCase>
   )

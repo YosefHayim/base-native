@@ -47,7 +47,7 @@ interface TimeSlotsProps {
   timeZone?: string
   onTimeZoneChange?: (id: string) => void
   clock?: Clock
-  loading?: boolean
+  busy?: boolean
   failed?: boolean
   onTryAgain?: () => void
   words?: SomeWords<TimeSlotsWords>
@@ -70,7 +70,7 @@ export function TimeSlots({
   timeZone,
   onTimeZoneChange,
   clock,
-  loading = false,
+  busy = false,
   failed = false,
   onTryAgain,
   words: ownWords,
@@ -128,7 +128,7 @@ export function TimeSlots({
 
   // The website is built in another time zone than the one it is read in. So
   // without a zone, a built page can't know the times yet.
-  const isWaiting = loading || (isInBuiltPage && zoneId == null)
+  const isWaiting = busy || (isInBuiltPage && zoneId == null)
 
   function pickShownKey() {
     if (openedKey != '') {

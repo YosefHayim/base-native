@@ -105,7 +105,7 @@ async function applyLastSevenDays({ canvas, userEvent }: PlayStep) {
 function PickerUntil2020() {
   return (
     <DatePicker
-      words={{ ...copy.labels, calendar: { chooseMonth: 'All months' } }}
+      words={{ calendar: { chooseMonth: 'All months' } }}
       layout="rangePresets"
       maxDate={new Date(2020, 5, 10)}
     />

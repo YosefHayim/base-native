@@ -31,7 +31,7 @@ interface LinkPreviewProps {
   // The address of a picture, or a picture the app draws itself.
   picture?: ReactNode
   layout?: LinkPreviewLayout
-  loading?: boolean
+  busy?: boolean
   onPress?: (url: string) => void
   onRemove?: () => void
   words?: SomeWords<LinkPreviewWords>
@@ -63,7 +63,7 @@ export function LinkPreview({
   description,
   picture,
   layout = 'wide',
-  loading = false,
+  busy = false,
   onPress,
   onRemove,
   words: ownWords,
@@ -78,7 +78,7 @@ export function LinkPreview({
   const siteName = readSiteName(url)
   const isWide = layout == 'wide'
   const hasPicture =
-    loading == false && picture != null && picture != failedPicture
+    busy == false && picture != null && picture != failedPicture
   const isPressable = onPress != null || canOpenAddress(url)
 
   function forgetPicture() {
@@ -100,7 +100,7 @@ export function LinkPreview({
     spokenLabel = `${title}, ${siteName}`
   }
 
-  if (loading) {
+  if (busy) {
     spokenLabel = `${words.loadingPreview}, ${siteName}`
   }
 
@@ -118,7 +118,7 @@ export function LinkPreview({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="link"
-        accessibilityState={{ busy: loading }}
+        accessibilityState={{ busy: busy }}
         disabled={isPressable == false}
         style={looks.pressArea}
         {...(isPressable && press)}
@@ -142,15 +142,15 @@ export function LinkPreview({
               </Text>
             </View>
 
-            {loading && <LoadingLines />}
+            {busy && <LoadingLines />}
 
-            {loading == false && title != null && (
+            {busy == false && title != null && (
               <Text numberOfLines={2} style={looks.title}>
                 {title}
               </Text>
             )}
 
-            {loading == false && description != null && (
+            {busy == false && description != null && (
               <Text numberOfLines={pickMostLines(isWide)} style={looks.line}>
                 {description}
               </Text>

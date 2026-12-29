@@ -134,7 +134,7 @@
       "notes": "The time left. The poll counts down by itself and closes at the end."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs once when the time is up."
     },

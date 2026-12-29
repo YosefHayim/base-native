@@ -38,7 +38,7 @@ export function StreamingTextShowcase() {
         <View style={looks.answer}>
           <StreamingText
             instant={isInstant}
-            onEnd={rememberEnd}
+            onFinish={rememberEnd}
             size="sm"
             status={answer.status}
             text={answer.text}

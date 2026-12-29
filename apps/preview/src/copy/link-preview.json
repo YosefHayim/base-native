@@ -30,7 +30,7 @@
   "arrivingTitle": "While it loads",
   "arrivingNote": "The words keep their place, so the messages around it don’t jump.",
   "arrivingName": "Loading, then there",
-  "arrivingApi": "loading={isLoading}",
+  "arrivingApi": "busy={isLoading}",
   "arrivingToggle": "Loading",
   "installCommand": "npx touchmade add link-preview",
   "manualImport": "import { LinkPreview } from 'touchmade/link-preview'",
@@ -62,7 +62,7 @@
       "notes": "The picture above the words, or a small one beside them. Default wide."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Whether the page is still being read. Off by default."
     },

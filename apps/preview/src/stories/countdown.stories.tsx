@@ -20,7 +20,7 @@ function TicketSale({ secondsLeft }: TicketSaleProps) {
 
   return (
     <View>
-      <Countdown endsAt={endsAt} entrance="none" onEnd={handleSaleEnd} />
+      <Countdown endsAt={endsAt} entrance="none" onFinish={handleSaleEnd} />
       <Text>{`Ended ${timesEnded} times`}</Text>
     </View>
   )

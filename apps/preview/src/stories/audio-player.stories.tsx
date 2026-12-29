@@ -47,7 +47,7 @@ function showLoadingPlayer() {
   return (
     <AudioPlayer
       levels={[0.2, 0.8, 0.4]}
-      loading
+      busy
       playing
       position={10}
       words={{ positionInRecording: copy.sampleLabel }}

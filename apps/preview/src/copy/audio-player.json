@@ -78,7 +78,7 @@
       "notes": "Runs on play and pause. Start or stop your sound here."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Play was pressed and the sound is still on its way. The button shows a turning ring and the clock waits. Off by default."
     },

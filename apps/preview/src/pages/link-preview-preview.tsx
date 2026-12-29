@@ -63,7 +63,7 @@ function ArrivingPreview() {
     <View style={looks.arriving}>
       <LinkPreview
         description={copy.wideDescription}
-        loading={isLoading}
+        busy={isLoading}
         words={{ loadingPreview: copy.loadingLabel }}
         picture={<MadeiraPicture place="headland" />}
         style={looks.card}

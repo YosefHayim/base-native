@@ -67,7 +67,7 @@
       "notes": "Default { across: 0.5, down: 0.65 }. Where a burst starts, from 0 to 1 of the view. Other patterns ignore it."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs when a shower is over and its pieces are gone. With reduced motion nothing flies, and it still runs after the same time."
     },

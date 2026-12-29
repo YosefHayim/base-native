@@ -2,12 +2,12 @@ import { useEffect, useEffectEvent, useState } from 'react'
 
 interface PollClock {
   secondsLeft: number | undefined
-  onEnd: (() => void) | undefined
+  onFinish: (() => void) | undefined
 }
 
 // Counts from the moment the app handed the seconds over, with a true clock, so
 // a phone that slept shows the right time.
-export function usePollClock({ secondsLeft, onEnd }: PollClock) {
+export function usePollClock({ secondsLeft, onFinish }: PollClock) {
   const [startSeconds, setStartSeconds] = useState(secondsLeft)
   const [passedSeconds, setPassedSeconds] = useState(0)
 
@@ -17,7 +17,7 @@ export function usePollClock({ secondsLeft, onEnd }: PollClock) {
   }
 
   const tellApp = useEffectEvent(function tellApp() {
-    onEnd?.()
+    onFinish?.()
   })
 
   useEffect(

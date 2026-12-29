@@ -18,7 +18,7 @@ const oneSpeed = [1]
 // What both players of a song have to know about its sound.
 function describeSound(sound: Sound) {
   return {
-    loading: sound.isLoading,
+    busy: sound.isLoading,
     onPlayingChange: sound.setIsPlaying,
     playing: sound.isPlaying,
     position: sound.position,

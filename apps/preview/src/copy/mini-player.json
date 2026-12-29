@@ -101,7 +101,7 @@
       "notes": "Runs on play and pause on the bar. Required."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Play was pressed and the sound is still on its way. The pause mark becomes a turning ring. Off by default."
     },

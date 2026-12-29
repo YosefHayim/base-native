@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor } from 'storybook/test'
+import { Text } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
+import { GlowBorder } from 'touchmade/glow-border'
 
 import copy from '@/copy/glow-border.json'
 import { GlowBorderPreview } from '@/pages/glow-border-preview'
@@ -89,4 +91,30 @@ export const WorkStopped: Story = {
 export const Once: Story = {
   render: showPreview,
   play: lightUpOnce,
+}
+
+const handleRoundIsOver = fn()
+
+function showOneRound() {
+  return (
+    <GlowBorder active once onFinish={handleRoundIsOver}>
+      <Text>{copy.showcaseQuestion}</Text>
+    </GlowBorder>
+  )
+}
+
+async function waitForTheRound() {
+  handleRoundIsOver.mockClear()
+
+  await waitFor(
+    async function roundIsOver() {
+      await expect(handleRoundIsOver).toHaveBeenCalledOnce()
+    },
+    { timeout: 12000 },
+  )
+}
+
+export const TellsTheAppAfterOneRound: Story = {
+  render: showOneRound,
+  play: waitForTheRound,
 }

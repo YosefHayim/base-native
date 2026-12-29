@@ -107,7 +107,7 @@ function DeliveryAddress() {
   }
 
   return (
-    <GlowBorder active={isNew} onEnd={forgetChange} once style={looks.wide}>
+    <GlowBorder active={isNew} onFinish={forgetChange} once style={looks.wide}>
       <Card entrance="none">
         <CardTitle>{copy.onceTitle}</CardTitle>
         <CardDescription>{address}</CardDescription>

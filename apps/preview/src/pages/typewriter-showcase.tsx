@@ -38,7 +38,7 @@ export function TypewriterShowcase() {
       </View>
 
       <View style={looks.answer}>
-        <Typewriter lines={topic.answer} onEnd={finishAnswer} />
+        <Typewriter lines={topic.answer} onFinish={finishAnswer} />
       </View>
 
       <Button

@@ -76,7 +76,7 @@ interface MiniPlayerProps {
   playing: boolean
   onPlayingChange: (playing: boolean) => void
   // Play was pressed, and the sound is still on its way.
-  loading?: boolean
+  busy?: boolean
   position?: number
   seconds?: number
   onNext?: () => void
@@ -125,7 +125,7 @@ export function MiniPlayer({
   children,
   playing,
   onPlayingChange,
-  loading = false,
+  busy = false,
   position,
   seconds = 0,
   onNext,
@@ -795,14 +795,14 @@ export function MiniPlayer({
               <Pressable
                 accessibilityLabel={playWords}
                 accessibilityRole="button"
-                aria-busy={playing && loading}
+                aria-busy={playing && busy}
                 disabled={isOpen}
                 onPress={togglePlaying}
                 style={pickButtonLook}
               >
                 <PlayPauseMark
                   color={design.foreground}
-                  loading={loading}
+                  busy={busy}
                   playing={playing}
                   side={28}
                 />
@@ -829,7 +829,7 @@ export function MiniPlayer({
           {position != null && seconds > 0 && (
             <Animated.View style={[looks.progressPlace, { opacity: barLight }]}>
               <BarProgress
-                playing={playing && loading == false}
+                playing={playing && busy == false}
                 position={position}
                 seconds={seconds}
               />

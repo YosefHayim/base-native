@@ -32,7 +32,7 @@ export function AudioPlayerShowcase() {
 
       <AudioPlayer
         levels={song.track.levels}
-        loading={sound.isLoading}
+        busy={sound.isLoading}
         onNext={playNext}
         onPlayingChange={sound.setIsPlaying}
         onPrevious={playPrevious}

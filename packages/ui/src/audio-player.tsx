@@ -56,7 +56,7 @@ interface AudioPlayerProps {
   playing?: boolean
   onPlayingChange?: (playing: boolean) => void
   // Play was pressed, and the sound is still on its way.
-  loading?: boolean
+  busy?: boolean
   // From 0, muted, to 1. Shown only together with onVolumeChange.
   volume?: number
   onVolumeChange?: (volume: number) => void
@@ -80,7 +80,7 @@ export function AudioPlayer({
   onSeek,
   playing,
   onPlayingChange,
-  loading = false,
+  busy = false,
   volume = 1,
   onVolumeChange,
   speed,
@@ -107,7 +107,7 @@ export function AudioPlayer({
 
   const isPlaying = playing ?? ownPlaying
   const currentSpeed = speed ?? ownSpeed
-  const isHeard = isPlaying && loading == false
+  const isHeard = isPlaying && busy == false
 
   const { shown, moveTo } = usePlayingPosition({
     position,
@@ -326,7 +326,7 @@ export function AudioPlayer({
           <Pressable
             accessibilityLabel={playWords}
             accessibilityRole="button"
-            aria-busy={isPlaying && loading}
+            aria-busy={isPlaying && busy}
             disabled={disabled}
             onPress={togglePlaying}
             style={function pickPlayLook({ pressed }) {
@@ -335,7 +335,7 @@ export function AudioPlayer({
           >
             <PlayPauseMark
               color={design.primaryForeground}
-              loading={loading}
+              busy={busy}
               playing={isPlaying}
               side={30}
             />

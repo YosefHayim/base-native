@@ -34,7 +34,7 @@ interface PollProps {
   changeable?: boolean
   closed?: boolean
   secondsLeft?: number
-  onEnd?: () => void
+  onFinish?: () => void
   disabled?: boolean
   words?: SomeWords<PollWords>
   style?: StyleProp<ViewStyle>
@@ -52,7 +52,7 @@ export function Poll({
   changeable = true,
   closed = false,
   secondsLeft,
-  onEnd,
+  onFinish,
   disabled = false,
   words: ownWords,
   style,
@@ -63,7 +63,7 @@ export function Poll({
 
   // Several answers are collected first and given all at once.
   const [draft, setDraft] = useState<readonly string[] | null>(null)
-  const shownSecondsLeft = usePollClock({ secondsLeft, onEnd })
+  const shownSecondsLeft = usePollClock({ secondsLeft, onFinish })
 
   const answer = value ?? storedAnswer
   const hasVoted = answer.length > 0

@@ -44,7 +44,7 @@ interface CountdownProps {
   size?: CountdownSize
   units?: readonly CountdownUnit[]
   words?: SomeWords<CountdownWords>
-  onEnd?: () => void
+  onFinish?: () => void
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -64,13 +64,13 @@ export function Countdown({
   size = 'md',
   units = UNITS_FROM_LARGEST,
   words: ownWords,
-  onEnd,
+  onFinish,
   numberEffect,
   style,
   entrance,
 }: CountdownProps) {
   const looks = useLooks(describeLooks)
-  const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onEnd)
+  const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onFinish)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
   const words = useWords('countdown', englishWords, ownWords)
@@ -174,13 +174,13 @@ function CountdownWord({
 // clock than the browser that opens it.
 function useMillisecondsLeft(
   endsAt: number,
-  onEnd: (() => void) | undefined,
+  onFinish: (() => void) | undefined,
 ): number | null {
   const [millisecondsLeft, setMillisecondsLeft] = useState<number | null>(null)
-  const latestOnEnd = useRef(onEnd)
+  const latestOnFinish = useRef(onFinish)
 
   useEffect(function rememberOnEnd() {
-    latestOnEnd.current = onEnd
+    latestOnFinish.current = onFinish
   })
 
   useEffect(
@@ -201,7 +201,7 @@ function useMillisecondsLeft(
         setMillisecondsLeft(timeLeft)
 
         if (timeLeft == 0) {
-          latestOnEnd.current?.()
+          latestOnFinish.current?.()
           return
         }
 

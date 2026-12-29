@@ -42,7 +42,7 @@
   "overApi": "endsAt={new Date('2024-01-01')}",
   "installCommand": "npx touchmade add countdown",
   "manualImport": "import { Countdown } from 'touchmade/countdown'",
-  "codeSample": "import { Countdown } from 'touchmade/countdown'\n\nconst SALE_ENDS_AT = new Date('2027-07-03T18:00:00Z')\n\ninterface SaleCountdownProps {\n  onSaleEnd: () => void\n}\n\nexport function SaleCountdown({ onSaleEnd }: SaleCountdownProps) {\n  return <Countdown endsAt={SALE_ENDS_AT} onEnd={onSaleEnd} />\n}",
+  "codeSample": "import { Countdown } from 'touchmade/countdown'\n\nconst SALE_ENDS_AT = new Date('2027-07-03T18:00:00Z')\n\ninterface SaleCountdownProps {\n  onSaleEnd: () => void\n}\n\nexport function SaleCountdown({ onSaleEnd }: SaleCountdownProps) {\n  return <Countdown endsAt={SALE_ENDS_AT} onFinish={onSaleEnd} />\n}",
   "api": [
     {
       "name": "endsAt",
@@ -70,7 +70,7 @@
       "notes": "Replace only the words you want: days, hours, minutes, seconds, shortDays, shortHours, shortMinutes, shortSeconds, countDays, countHours, countMinutes, timeLeft, lastMinute and timeIsUp. The others stay English."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs once when time is over, and also when it is over already on the first screen."
     },
