@@ -201,7 +201,7 @@ export function useCurrentSection(sections: readonly PageSection[]) {
   useEffect(function openLinkedSection() {
     const linkedId = window.location.hash.slice(1)
 
-    if (linkedId != '') {
+    if (linkedId != '' && isReaderElsewhere(linkedId) == false) {
       document.getElementById(linkedId)?.scrollIntoView()
     }
   }, [])
@@ -226,6 +226,19 @@ export function useCurrentSection(sections: readonly PageSection[]) {
   )
 
   return { currentId, goTo }
+}
+
+// The bar wakes up late. Until then the browser has followed the link, and
+// somebody may have scrolled on to another place.
+function isReaderElsewhere(linkedId: string) {
+  const scroller = document.getElementById(SCROLLER_ID)
+  const section = document.getElementById(linkedId)
+
+  if (scroller == null || section == null || scroller.scrollTop == 0) {
+    return false
+  }
+
+  return Math.abs(section.getBoundingClientRect().top) > window.innerHeight
 }
 
 function findCurrentSection(sections: readonly PageSection[]) {

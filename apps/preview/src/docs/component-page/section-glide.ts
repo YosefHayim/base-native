@@ -12,6 +12,8 @@ export function glideToSection(sectionId: string, onArrival: () => void) {
   const section = document.getElementById(sectionId)
 
   if (scroller == null || section == null) {
+    onArrival()
+
     return
   }
 

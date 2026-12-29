@@ -14,7 +14,7 @@ import { WakingPart } from '@/docs/window/waking-part'
 import en from '@/en.json'
 import type { ApiRow } from './api-parts'
 import type { InstallStep } from './install-section'
-import { pageBars, pageSections } from './late-page-sections'
+import { pageBars, pageSections, useWholePage } from './late-page-sections'
 import { ANSWERS_ID } from './page-section-ids'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
@@ -22,6 +22,7 @@ import { settingsDrawers } from './stage/late-settings-drawer'
 import { hasChoices } from './stage/page-choices'
 import { Stage } from './stage/stage'
 import { useLinkedChoices } from './stage/use-linked-choices'
+import { useWasBuiltAhead } from './stage/use-was-built-ahead'
 import { ComponentStructuredData } from './structured-data'
 
 export interface ComponentReference {
@@ -67,6 +68,12 @@ export function ComponentPage(props: ComponentPageProps) {
   const isInDevice = useIsInDevice()
   const isInPreviewRoom = useIsInPreviewRoom()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+
+  const wasBuiltAhead = useWasBuiltAhead()
+  const isInWindow = isInDevice || isInPreviewRoom
+
+  // Only the component stands in such a window.
+  useWholePage(wasBuiltAhead || isInWindow)
 
   const linkedChoices = useLinkedChoices(playground)
 
