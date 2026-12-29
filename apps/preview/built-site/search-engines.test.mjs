@@ -182,6 +182,7 @@ function describeSearchEngines() {
 
     for (const page of searchPages) {
       expect(page.mainHeadings, page.address).toHaveLength(1)
+      expect(page.title, page.address).not.toBe('')
       expect(page.title.length, page.title).toBeLessThanOrEqual(LONGEST_TITLE)
     }
   })
