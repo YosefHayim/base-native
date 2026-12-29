@@ -181,9 +181,8 @@ type TurnLook = Looks['turned'] | null
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
   const looks = useLooks(describeLooks)
   const turnLook = pickTurnLook(direction, looks)
-  const isTurnMissing = turnLook == null
 
-  if (isTurnMissing) {
+  if (turnLook == null) {
     return <ArrowDownMark />
   }
 
@@ -201,9 +200,7 @@ function MessageScrollerCustomFace({
   const looks = useLooks(describeLooks)
   const turnLook = pickTurnLook(direction, looks)
 
-  const isTurnMissing = turnLook == null
-
-  if (isTurnMissing) {
+  if (turnLook == null) {
     return <View>{children}</View>
   }
 
@@ -265,9 +262,7 @@ export function MessageScrollerProvider({
 
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return
     }
 
@@ -284,9 +279,7 @@ export function MessageScrollerProvider({
 
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return
     }
 
@@ -296,9 +289,7 @@ export function MessageScrollerProvider({
   function scrollToOffset(nextOffsetY: number) {
     const scroller = scrollerRef.current
 
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+    if (scroller == null) {
       return false
     }
 
@@ -405,31 +396,23 @@ export function MessageScrollerItem({
   const placedOffsetRef = useRef<number | null>(null)
 
   function placeAnchor() {
-    const isNotAnchor = scrollAnchor == false
-
-    if (isNotAnchor) {
+    if (scrollAnchor == false) {
       return
     }
 
-    const hasAnchored = hasAnchoredRef.current
-
-    if (hasAnchored) {
+    if (hasAnchoredRef.current) {
       return
     }
 
     const placedOffset = placedOffsetRef.current
 
-    const isUnplaced = placedOffset == null
-
-    if (isUnplaced) {
+    if (placedOffset == null) {
       return
     }
 
     const didPlace = shared.scrollToOffset(placedOffset)
 
-    const isNotPlaced = didPlace == false
-
-    if (isNotPlaced) {
+    if (didPlace == false) {
       return
     }
 
@@ -444,9 +427,7 @@ export function MessageScrollerItem({
     placeAnchor()
   }
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View onLayout={rememberRowLayout}>{children}</View>
   }
 
@@ -695,14 +676,11 @@ export function MessageScrollerButton({
   const visibility = useMessageScrollerVisibility()
   const words = useWords('messageScroller', englishWords, passedWords)
   const buttonChildren = children ?? null
-  const isHidden = readIsButtonHidden(direction, visibility)
 
   function handlePress() {
     scrollToward(direction, controls)
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -717,7 +695,7 @@ export function MessageScrollerButton({
     return [looks.button, style]
   }
 
-  if (isHidden) {
+  if (readIsButtonHidden(direction, visibility)) {
     return null
   }
 
@@ -780,7 +758,6 @@ const IS_WEB = Platform.OS == 'web'
 const LIST_ROOM = { flex: 1, overflowAnchor: 'none', outlineOffset: 0 }
 
 const START_MARK_TURN = '180deg'
-const buttonBorderWidth = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -826,7 +803,7 @@ function describeLooks(design: Design) {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       borderRadius: design.controlHeightSmall,
-      borderWidth: buttonBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
     },
@@ -876,9 +853,7 @@ function readIsStartVisible(measure: ScrollerMeasure): boolean {
     return true
   }
 
-  const isAtStart = measure.offsetY <= EDGE_SLOP
-
-  return isAtStart
+  return measure.offsetY <= EDGE_SLOP
 }
 
 function readIsEndVisible(measure: ScrollerMeasure): boolean {
@@ -888,22 +863,18 @@ function readIsEndVisible(measure: ScrollerMeasure): boolean {
 
   const seenBottom = measure.offsetY + measure.viewportHeight
   const endLine = measure.innerHeight - EDGE_SLOP
-  const isAtEnd = seenBottom >= endLine
 
-  return isAtEnd
+  return seenBottom >= endLine
 }
 
 function readIsScrollable(measure: ScrollerMeasure): boolean {
-  const isTaller = measure.innerHeight > measure.viewportHeight
-
-  return isTaller
+  return measure.innerHeight > measure.viewportHeight
 }
 
 function useScrollerHost(): RefObject<ScrollViewInstance | null> {
   const scrollerRef = useContext(SharedScrollerHost)
-  const isMissingHost = scrollerRef == null
 
-  if (isMissingHost) {
+  if (scrollerRef == null) {
     throw new Error(
       'useMessageScroller must sit inside MessageScrollerProvider',
     )
@@ -915,9 +886,7 @@ function useScrollerHost(): RefObject<ScrollViewInstance | null> {
 function useScrollerShare(): ScrollerShare {
   const shared = useContext(SharedScroller)
 
-  const isMissingShare = shared == null
-
-  if (isMissingShare) {
+  if (shared == null) {
     throw new Error(
       'useMessageScroller must sit inside MessageScrollerProvider',
     )

@@ -545,7 +545,6 @@ export function clampStepperAmount(
   }
 
   // The highest number need not be on a step, so it never snaps away from itself.
-
   if (candidate >= mostAmount) {
     return mostAmount
   }

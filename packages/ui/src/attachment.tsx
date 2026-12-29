@@ -260,6 +260,7 @@ export function AttachmentTrigger({
   )
 }
 
+const triggerLayer = 1
 const actionLayer = 2
 
 function describeLooks(design: Design) {
@@ -371,7 +372,7 @@ function describeLooks(design: Design) {
       start: 0,
       end: 0,
       bottom: 0,
-      zIndex: 1,
+      zIndex: triggerLayer,
     },
   })
 

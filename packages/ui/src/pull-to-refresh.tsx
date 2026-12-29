@@ -300,15 +300,11 @@ export function PullToRefresh({
       return
     }
 
-    const isRefreshing = pullSession.isRefreshing
-
-    if (isRefreshing) {
+    if (pullSession.isRefreshing) {
       return
     }
 
-    const isFinished = pullSession.isFinished
-
-    if (isFinished) {
+    if (pullSession.isFinished) {
       return
     }
 
@@ -341,9 +337,7 @@ export function PullToRefresh({
       return
     }
 
-    const isRefreshing = pullSession.isRefreshing
-
-    if (isRefreshing) {
+    if (pullSession.isRefreshing) {
       return
     }
 

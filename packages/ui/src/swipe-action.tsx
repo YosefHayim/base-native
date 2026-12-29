@@ -699,8 +699,8 @@ function pickLeadingRest(
   }
 
   const threshold = leadingWidth * openFraction
-  // Past the threshold stays open. Landing on it snaps shut.
 
+  // Past the threshold stays open. Landing on it snaps shut.
   if (offset > threshold) {
     return 'leading'
   }
@@ -719,8 +719,8 @@ function pickTrailingRest(
 
   const threshold = trailingWidth * openFraction
   const distance = -offset
-  // Past the threshold stays open. Landing on it snaps shut.
 
+  // Past the threshold stays open. Landing on it snaps shut.
   if (distance > threshold) {
     return 'trailing'
   }

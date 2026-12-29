@@ -73,15 +73,13 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
     return <View style={looks.chevronSlot} />
   }
 
-  const chevronLook = pickChevronLook(isOpen, looks)
-
   return (
     <View style={looks.chevronSlot}>
       <View
         accessibilityElementsHidden={true}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
-        style={chevronLook}
+        style={isOpen && looks.chevronOpen}
       >
         <ChevronRightMark color={design.mutedForeground} />
       </View>
@@ -174,9 +172,7 @@ function TreeBranchNest({
     return null
   }
 
-  const drawsLine = showsConnectors
-
-  if (drawsLine) {
+  if (showsConnectors) {
     return (
       <View style={looks.connectedNest}>
         <View style={looks.connector} />
@@ -368,21 +364,11 @@ function pickBranchLook(density: TreeSize, looks: Looks): BranchLook {
   }
 }
 
-function pickChevronLook(isOpen: boolean, looks: Looks): StyleProp<ViewStyle> {
-  if (isOpen == false) {
-    return null
-  }
-
-  return looks.chevronOpen
-}
-
 function readShownMark(
   showsMarks: boolean,
   mark: string | null,
 ): string | null {
-  const hidesMarks = showsMarks == false
-
-  if (hidesMarks) {
+  if (showsMarks == false) {
     return null
   }
 

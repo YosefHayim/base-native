@@ -339,6 +339,7 @@ export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
 
 const CIRCLE_DIVISOR = 2
 
+const imageLayer = 1
 const ringLayer = 2
 const badgeLayer = 3
 
@@ -379,7 +380,7 @@ function describeLooks(design: Design) {
     },
     image: {
       ...StyleSheet.absoluteFill,
-      zIndex: 1,
+      zIndex: imageLayer,
       overflow: 'hidden',
       borderRadius: avatarRadius,
     },

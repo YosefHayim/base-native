@@ -674,9 +674,7 @@ function pickDotTone(isCurrent: boolean, looks: Looks): StyleProp<ViewStyle> {
 }
 
 function CarouselStepMark({ mark }: CarouselStepMarkProps) {
-  const isPrevious = mark == '‹'
-
-  if (isPrevious) {
+  if (mark == '‹') {
     return <ChevronLeftMark />
   }
 

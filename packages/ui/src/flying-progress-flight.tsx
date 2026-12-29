@@ -187,10 +187,9 @@ function RingOnItsWay({ ends, job, icon, onLand }: RingOnItsWayProps) {
     return share.interpolate({ inputRange: FLIGHT_MOMENTS, outputRange: stops })
   }
 
-  const isGoingLeft = ends.to.left < ends.from.left
   let lean = '10deg'
 
-  if (isGoingLeft) {
+  if (ends.to.left < ends.from.left) {
     lean = '-10deg'
   }
 
