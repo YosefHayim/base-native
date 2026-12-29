@@ -91,11 +91,11 @@ async function measureOnce(site, path) {
 
   const times = await page.evaluate(function readTimes() {
     const [firstPaint] = performance.getEntriesByName('first-contentful-paint')
-    const scripts = performance.getEntriesByType('resource').filter(
-      function isScript({ initiatorType }) {
+    const scripts = performance
+      .getEntriesByType('resource')
+      .filter(function isScript({ initiatorType }) {
         return initiatorType == 'script'
-      },
-    )
+      })
 
     return {
       drawn: Math.round(firstPaint?.startTime),
