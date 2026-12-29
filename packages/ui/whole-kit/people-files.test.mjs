@@ -1,21 +1,21 @@
-import { existsSync } from 'node:fs'
-import { basename, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { basename } from 'node:path'
 import { expect, test } from 'vitest'
 
-import { listComponentFiles } from './component-files.mjs'
-
-const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
+import {
+  listComponentFiles,
+  pickComponentFile,
+} from '../src/component-files.mjs'
+import { kitFolder } from './kit-files.mjs'
 
 // The parts of a look start with its name, such as people-soft-hair.
 const looks = ['people-soft', 'people-cut', 'people-ink'].filter(
   function isDrawn(look) {
-    return existsSync(join(sourceDirectory, `${look}.tsx`))
+    return pickComponentFile(look, kitFolder) != null
   },
 )
 
 function listLooksIn(controlName) {
-  const files = listComponentFiles(sourceDirectory, controlName)
+  const files = listComponentFiles(kitFolder, controlName)
 
   return looks.filter(function isCopied(look) {
     return files.some(function belongsToLook(file) {

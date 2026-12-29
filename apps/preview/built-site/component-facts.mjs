@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename } from 'node:path'
+import { basename, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { listComponentFiles } from '../../../packages/ui/src/component-files.mjs'
+import {
+  listComponentFiles,
+  pickComponentFile,
+} from '../../../packages/ui/src/component-files.mjs'
 
 const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024
@@ -55,13 +58,22 @@ function readCommand([, command]) {
   return command
 }
 
-// The files that "touchmade add" writes. Some pages install two components.
-export function listCopiedFiles(command) {
-  const names = command.split('\n').map(function readName(line) {
+function listAddedNames(command) {
+  return command.split('\n').map(function readName(line) {
     return line.replace(ADD_COMMAND, '').trim()
   })
+}
 
-  const copiedFiles = names.flatMap(function listFiles(name) {
+// Where the last component of the command lies, such as "buttons/button.tsx".
+function findSourceFile(command) {
+  const name = listAddedNames(command).at(-1)
+
+  return relative(kitFolder, pickComponentFile(name, kitFolder))
+}
+
+// The files that "touchmade add" writes. Some pages install two components.
+export function listCopiedFiles(command) {
+  const copiedFiles = listAddedNames(command).flatMap(function listFiles(name) {
     const files = listComponentFiles(kitFolder, name)
 
     if (files == null) {
@@ -90,6 +102,7 @@ function describeCommand(command) {
     files: files.length,
     kilobytes: Math.round(bytes / BYTES_IN_A_KILOBYTE),
     needsSvg,
+    sourceFile: findSourceFile(command),
   }
 }
 

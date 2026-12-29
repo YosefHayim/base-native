@@ -1,10 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 
-const folder = fileURLToPath(new URL('.', import.meta.url))
+import { declaresWords, kitFiles } from './kit-files.mjs'
 
 const WHY_LINE =
   "// The app's list of words knows the words of the controls it uses, and no others."
@@ -57,19 +54,7 @@ const TEXTS_FOR_THE_CODE = [
 
 const STARTS_OF_STYLES = ['inset ', 'linear-gradient(', '0 auto ']
 
-const kitFiles = readdirSync(folder)
-  .filter(function isShipped(fileName) {
-    const isCode = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
-
-    return isCode && fileName.includes('.test.') == false
-  })
-  .map(function readFile(fileName) {
-    return { fileName, source: readFileSync(`${folder}${fileName}`, 'utf8') }
-  })
-
-const filesWithWords = kitFiles.filter(function declaresWords({ source }) {
-  return source.includes("declare module './language'")
-})
+const filesWithWords = kitFiles.filter(declaresWords)
 
 // The line inside the declaration, such as "    multiSelect: MultiSelectWords".
 function readControlKey({ source }) {
@@ -226,8 +211,10 @@ function listKeysOfEnglishList(file) {
 test('every control names its group of words after itself', function namesTheGroup() {
   for (const file of filesWithWords) {
     expect(readControlKey(file)).toBe(writeControlKey(file.fileName))
-    expect(file.source).toContain(`${WHY_LINE}\ndeclare module './language'`)
+    expect(file.source).toContain(`${WHY_LINE}\ndeclare module '`)
   }
+
+  expect(filesWithWords.length).toBeGreaterThan(150)
 })
 
 test('a shared word is written once', function writesSharedWordsOnce() {

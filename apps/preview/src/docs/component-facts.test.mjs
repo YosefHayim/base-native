@@ -37,9 +37,13 @@ function addToEmptyApp(name) {
     })
 
     const folder = join(app, 'components', 'ui')
-    const files = readdirSync(folder).map(function addFolder(fileName) {
-      return join(folder, fileName)
-    })
+    const files = readdirSync(folder, { recursive: true })
+      .map(function addFolder(path) {
+        return join(folder, path)
+      })
+      .filter(function isFile(path) {
+        return statSync(path).isFile()
+      })
 
     let bytes = 0
 
@@ -65,7 +69,7 @@ function describeFacts() {
     function matchesTheCommand(name) {
       const shownFacts = facts.byInstallCommand[`npx touchmade add ${name}`]
 
-      expect(shownFacts).toEqual(addToEmptyApp(name))
+      expect(shownFacts).toMatchObject(addToEmptyApp(name))
     },
   )
 

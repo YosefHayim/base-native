@@ -25,5 +25,5 @@
       "touchmade/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "whole-kit"]
 }

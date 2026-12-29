@@ -1,14 +1,16 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { join, posix } from 'node:path'
+import { basename, dirname, join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { pickComponentFile } from '../component-files.mjs'
 import { readFirstSettings, writeDesignFile } from './design-file.mjs'
 import { kitComponents, kitScreens } from './kit-list.mjs'
 import { writePickedFile } from './picked-file.mjs'
 import { listRouteFiles } from './route-files.mjs'
 import { isSameCode } from './same-code.mjs'
 
-const templateFolder = fileURLToPath(new URL('../kit', import.meta.url))
+const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
+const templateFolder = join(sourceDirectory, 'kit')
 
 const COMPONENTS_FOLDER = 'components/ui'
 const KIT_FOLDER = 'kit'
@@ -136,13 +138,29 @@ function isKitComponent(importName) {
 function connectImports({ path, content }) {
   const componentsFolder = writeWay(path, COMPONENTS_FOLDER)
   const kitFolder = writeWay(path, KIT_FOLDER)
+  let connectedContent = content.replaceAll(
+    " from '#kit/",
+    ` from '${kitFolder}/`,
+  )
 
-  return {
-    path,
-    content: content
-      .replaceAll(" from 'touchmade/", ` from '${componentsFolder}/`)
-      .replaceAll(" from '#kit/", ` from '${kitFolder}/`),
+  for (const importName of listImports(content).filter(isKitComponent)) {
+    const name = importName.replace('touchmade/', '')
+    const folder = findFolderOfComponent(name)
+
+    connectedContent = connectedContent.replace(
+      ` from '${importName}'`,
+      ` from '${componentsFolder}/${folder}/${name}'`,
+    )
   }
+
+  return { path, content: connectedContent }
+}
+
+// The button lies in components/ui/buttons, like in the kit.
+function findFolderOfComponent(name) {
+  const componentFile = pickComponentFile(name, sourceDirectory)
+
+  return basename(dirname(componentFile))
 }
 
 // Whether a design file is still what the command wrote, for whatever code.

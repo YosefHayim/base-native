@@ -1,0 +1,64 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { expect, test } from 'vitest'
+
+import packageDetails from '../package.json'
+import { kitFiles, kitFolder } from './kit-files.mjs'
+
+function readImportPlaces(settingsFile) {
+  const settings = JSON.parse(
+    readFileSync(new URL(settingsFile, import.meta.url), 'utf8'),
+  )
+
+  return settings.compilerOptions.paths['touchmade/*'].toSorted()
+}
+
+test('every file lies in a folder, and no two files share a name', function isSorted() {
+  const looseFiles = kitFiles.filter(function isLoose({ fileName, path }) {
+    return fileName == path
+  })
+  const names = kitFiles.map(function readFileName({ fileName }) {
+    return fileName
+  })
+  // The command finds a component by its name alone.
+  const repeatedNames = names.filter(function isRepeated(name, position) {
+    return names.indexOf(name) != position
+  })
+
+  expect(looseFiles).toEqual([])
+  expect(repeatedNames).toEqual([])
+})
+
+test('every published name leads to a file', function leadsToAFile() {
+  const publishedPaths = Object.values(packageDetails.exports)
+  const lostPaths = publishedPaths.filter(function isLost(path) {
+    return existsSync(join(kitFolder, '..', path)) == false
+  })
+
+  expect(publishedPaths.length).toBeGreaterThan(400)
+  expect(lostPaths).toEqual([])
+})
+
+test('the website and a kit find the files of every folder', function findsFolders() {
+  const folders = kitFiles.map(function readFolder({ path }) {
+    return path.split('/')[0]
+  })
+  const placesInTheKit = [
+    // The start of a whole app is touchmade/kit/kit-app, with its folder.
+    'src/*',
+    ...[...new Set(folders)].map(function writePlace(folder) {
+      return `src/${folder}/*`
+    }),
+  ].toSorted()
+
+  expect(readImportPlaces('../tsconfig.json')).toEqual(
+    placesInTheKit.map(function fromTheKit(place) {
+      return `./${place}`
+    }),
+  )
+  expect(readImportPlaces('../../../apps/preview/tsconfig.json')).toEqual(
+    placesInTheKit.map(function fromTheWebsite(place) {
+      return `../../packages/ui/${place}`
+    }),
+  )
+})
