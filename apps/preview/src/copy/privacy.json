@@ -70,11 +70,11 @@
   },
   "pageTotals": {
     "title": "Counting opened pages, without a note",
-    "line": "Cloudflare also counts how often a page is opened. It needs no note in your browser for that, so it also counts after a No, and it can’t tell us whether you were here before.",
+    "line": "Cloudflare also counts how often a page is opened. It needs no note in your browser for that, so it also counts after a No and in a browser that asks not to be tracked. It can’t tell us whether you were here before.",
     "points": [
       {
         "name": "What is counted",
-        "text": "The address of the page and of the page you came from, both without the part behind the question mark. Your country, your browser, your device and its system, and how fast the page loaded and answered."
+        "text": "The address of the page and of the page you came from, both without the part behind the question mark. Your country, your browser, your device and its system, and how fast the page loaded and answered, with the part of the page that was slowest, the kind of press it answered, and how much memory it used."
       },
       {
         "name": "Why",
