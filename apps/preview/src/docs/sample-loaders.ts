@@ -333,6 +333,18 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/saved-cards'() {
     return (await import('./samples/saved-cards-sample')).SavedCardsSample
   },
+  async '/components/buy-bar'() {
+    return (await import('./samples/buy-bar-sample')).BuyBarSample
+  },
+  async '/components/address-book'() {
+    return (await import('./samples/address-book-sample')).AddressBookSample
+  },
+  async '/components/coupon-wallet'() {
+    return (await import('./samples/coupon-wallet-sample')).CouponWalletSample
+  },
+  async '/components/gift-card'() {
+    return (await import('./samples/gift-card-sample')).GiftCardSample
+  },
   async '/components/order-summary'() {
     return (await import('./samples/order-summary-sample')).OrderSummarySample
   },

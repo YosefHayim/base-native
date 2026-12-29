@@ -5,6 +5,7 @@ import { AccordionSample } from './samples/accordion-sample'
 import { ActionSheetSample } from './samples/action-sheet-sample'
 import { ActivityFeedSample } from './samples/activity-feed-sample'
 import { ActivityGaugeSample } from './samples/activity-gauge-sample'
+import { AddressBookSample } from './samples/address-book-sample'
 import { AddressSearchSample } from './samples/address-search-sample'
 import { AlertDialogSample } from './samples/alert-dialog-sample'
 import { AlertSample } from './samples/alert-sample'
@@ -28,6 +29,7 @@ import { BubbleChoiceSample } from './samples/bubble-choice-sample'
 import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
 import { ButtonSample } from './samples/button-sample'
+import { BuyBarSample } from './samples/buy-bar-sample'
 import { CalendarSample } from './samples/calendar-sample'
 import { CallScreenSample } from './samples/call-screen-sample'
 import { CameraCaptureSample } from './samples/camera-capture-sample'
@@ -64,6 +66,7 @@ import { ConversationScreenSample } from './samples/conversation-screen-sample'
 import { CopyButtonSample } from './samples/copy-button-sample'
 import { CountdownSample } from './samples/countdown-sample'
 import { CouponFieldSample } from './samples/coupon-field-sample'
+import { CouponWalletSample } from './samples/coupon-wallet-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
 import { DashboardScreenSample } from './samples/dashboard-screen-sample'
 import { DataTableSample } from './samples/data-table-sample'
@@ -115,6 +118,7 @@ import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sam
 import { FormSample } from './samples/form-sample'
 import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
+import { GiftCardSample } from './samples/gift-card-sample'
 import { GlassSample } from './samples/glass-sample'
 import { GlowBorderSample } from './samples/glow-border-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
@@ -438,6 +442,10 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/address-search': AddressSearchSample,
   '/components/coupon-field': CouponFieldSample,
   '/components/saved-cards': SavedCardsSample,
+  '/components/buy-bar': BuyBarSample,
+  '/components/address-book': AddressBookSample,
+  '/components/coupon-wallet': CouponWalletSample,
+  '/components/gift-card': GiftCardSample,
   '/components/order-summary': OrderSummarySample,
   '/components/heat-map': HeatMapSample,
   '/components/candlestick-chart': CandlestickChartSample,

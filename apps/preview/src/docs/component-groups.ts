@@ -78,6 +78,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/morph-button',
       '/components/floating-toolbar',
       '/components/floating-bubble',
+      '/components/buy-bar',
     ],
   },
   {
@@ -143,6 +144,8 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/address-search',
       '/components/coupon-field',
       '/components/saved-cards',
+      '/components/address-book',
+      '/components/coupon-wallet',
       '/components/chip-group',
       '/components/bubble-choice',
       '/components/time-slots',
@@ -244,6 +247,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/lesson-path',
       '/components/flashcards',
       '/components/interval-timer',
+      '/components/gift-card',
     ],
   },
   {
