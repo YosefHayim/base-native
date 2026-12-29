@@ -27,5 +27,5 @@ export const languagePickerPlayground = createPlayground({
     />
   ),
   isScreen: true,
-  leavesOut: ['languages', 'defaultValue', 'layout', 'insets', 'labels'],
+  leavesOut: ['languages', 'defaultValue', 'layout', 'insets', 'words'],
 })

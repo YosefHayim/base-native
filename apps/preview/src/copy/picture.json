@@ -23,7 +23,7 @@
   "brokenTitle": "When it fails",
   "brokenNote": "The description takes the place of the picture, so what it said isn't lost. In a small box only the button is left.",
   "brokenName": "Enough room",
-  "brokenApi": "tryAgainLabel",
+  "brokenApi": "words={{ tryAgain: … }}",
   "smallName": "Small ones",
   "smallApi": "style={{ width: 72, height: 72 }}",
   "focusTitle": "The same photo in every shape",
@@ -97,14 +97,9 @@
       "notes": "Runs each time it fails, also after another try."
     },
     {
-      "name": "brokenLabel",
-      "kind": "string",
-      "notes": "The line below the description when it failed. This image didn't load by default."
-    },
-    {
-      "name": "tryAgainLabel",
-      "kind": "string",
-      "notes": "The button that loads it again. Try again by default."
+      "name": "words",
+      "kind": "Partial<PictureWords>",
+      "notes": "Replace only the words you want: broken and tryAgain. The others stay English."
     },
     {
       "name": "style",

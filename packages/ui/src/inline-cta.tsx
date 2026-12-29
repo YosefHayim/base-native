@@ -35,7 +35,7 @@ import {
   readFoldedHeights,
   useFold,
 } from './inline-cta-fold'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { useIsRightToLeft } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import { glideEase } from './use-glide'
@@ -77,9 +77,7 @@ export interface InlineCtaProps {
   done?: boolean
   defaultDone?: boolean
   disabled?: boolean
-  failedLabel?: string
-  undoLabel?: string
-  closeLabel?: string
+  words?: SomeWords<InlineCtaWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -131,17 +129,11 @@ export function InlineCta({
   done,
   defaultDone = false,
   disabled = false,
-  failedLabel,
-  undoLabel,
-  closeLabel,
+  words: ownWords,
   style,
   entrance,
 }: InlineCtaProps) {
-  const words = useWords('inlineCta', englishWords, {
-    failed: failedLabel,
-    undo: undoLabel,
-    notNow: closeLabel,
-  })
+  const words = useWords('inlineCta', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const folds = useRef<ComponentRef<typeof View>>(null)

@@ -53,7 +53,7 @@ function OneStepTour() {
       />
 
       <FeatureTour
-        doneLabel={copy.plainDone}
+        words={{ done: copy.plainDone }}
         onOpenChange={setIsOpen}
         open={isOpen}
         steps={[
@@ -147,13 +147,15 @@ function GermanTour() {
       />
 
       <FeatureTour
-        backLabel={copy.german.back}
-        describeProgress={writeGermanProgress}
-        doneLabel={copy.german.done}
-        nextLabel={copy.german.next}
+        words={{
+          back: copy.german.back,
+          progress: writeGermanProgress,
+          done: copy.german.done,
+          next: copy.german.next,
+          skip: copy.german.skip,
+        }}
         onOpenChange={setIsOpen}
         open={isOpen}
-        skipLabel={copy.german.skip}
         steps={[
           { target: searchPart, ...searchStep },
           { target: accountPart, ...accountStep },

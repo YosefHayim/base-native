@@ -39,7 +39,7 @@ interface MonthPickerBaseProps {
   defaultMonth?: Date
   minDate?: Date
   maxDate?: Date
-  labels?: SomeWords<MonthPickerWords>
+  words?: SomeWords<MonthPickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -76,7 +76,7 @@ export function MonthPicker(props: MonthPickerProps) {
   const { layout = 'inline', minDate, maxDate, style } = props
   const looks = useLooks(describeLooks)
   const locale = useLocale()
-  const words = useWords('monthPicker', englishMonthPickerWords, props.labels)
+  const words = useWords('monthPicker', englishMonthPickerWords, props.words)
   const mode = props.mode ?? 'month'
   const { chosenDate, span, choose } = useChosenMonths(props)
   const [isOpen, setIsOpen] = useState(false)

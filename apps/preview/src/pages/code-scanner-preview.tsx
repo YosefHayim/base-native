@@ -42,7 +42,7 @@ export function CodeScannerPreview() {
         <SampleCase api={copy.invalidApi} name={copy.invalidName} span="half">
           <CodeScanner
             code={sceneCode}
-            invalidLabel={copy.invalidWords}
+            words={{ invalid: copy.invalidWords }}
             label={copy.invalidLabel}
             status="invalid"
             style={looks.scanner}
@@ -112,7 +112,7 @@ function ScannerWithTyping() {
     <CodeScanner
       label={copy.typeLabel}
       onTypePress={openForm}
-      searchingLabel={words}
+      words={{ searching: words }}
       style={looks.scanner}
     >
       <CodeScannerScene ticket={null} />

@@ -91,7 +91,7 @@ export function DayAgendaShowcase() {
       <DayAgenda
         events={events}
         fromHour={9}
-        labels={{ add: copy.showcaseAdd }}
+        words={{ add: copy.showcaseAdd }}
         now={NOW}
         onEmptyPress={addWalkIn}
         onEventChange={moveClient}

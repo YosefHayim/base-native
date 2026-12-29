@@ -21,6 +21,7 @@ import {
 } from './design-provider'
 import { useDirection } from './direction'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { CloseMark } from './marks'
 import { Fold } from './swipe-reply-fold'
 import {
@@ -271,7 +272,7 @@ interface ReplyQuoteProps {
   picture?: ReactNode
   onPress?: () => void
   onClose?: () => void
-  closeLabel?: string
+  words?: SomeWords<SwipeReplyWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -281,14 +282,12 @@ export function ReplyQuote({
   picture,
   onPress,
   onClose,
-  closeLabel,
+  words: ownWords,
   style,
 }: ReplyQuoteProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('swipeReply', englishWords, {
-    stopReplying: closeLabel,
-  })
+  const words = useWords('swipeReply', englishWords, ownWords)
 
   // The last one stays drawn while it folds away.
   const [drawnMessage, setDrawnMessage] = useState(message)

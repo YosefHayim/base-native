@@ -137,7 +137,7 @@ function GrowingBill() {
       <ConfirmSlider
         confirmedLabel={copy.showcase.paid}
         label={`Slide to pay ${price}`}
-        pressAgainLabel="Press again and it is paid"
+        words={{ pressAgain: 'Press again and it is paid' }}
         onConfirm={ignorePayment}
       />
       <Button onPress={addDessert} title="Add dessert" />

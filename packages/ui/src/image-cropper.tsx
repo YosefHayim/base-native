@@ -51,12 +51,13 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
+import type { SomeWords } from './language'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type ImageCropperShape = 'rectangle' | 'circle'
 
-export interface ImageCropperLabels {
+export interface ImageCropperWords {
   photo: string
   hint: string
   zoom: string
@@ -81,7 +82,7 @@ interface ImageCropperProps {
   maxZoom?: number
   tools?: boolean
   disabled?: boolean
-  labels?: Partial<ImageCropperLabels>
+  words?: SomeWords<ImageCropperWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -107,7 +108,7 @@ interface PhotoDrag {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    imageCropper: ImageCropperLabels
+    imageCropper: ImageCropperWords
   }
 }
 
@@ -140,12 +141,12 @@ export function ImageCropper({
   maxZoom = 4,
   tools = true,
   disabled = false,
-  labels,
+  words: ownWords,
   style,
 }: ImageCropperProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('imageCropper', englishWords, labels)
+  const words = useWords('imageCropper', englishWords, ownWords)
 
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
   const shapes = {

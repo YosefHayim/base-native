@@ -28,7 +28,7 @@ export const candleTimerPlayground = createPlayground({
     'defaultRunning',
     'marks',
     'formatTime',
-    'describeTimeLeft',
+    'words',
   ],
   kinds: {
     seconds: { type: 'number', least: 60, most: 3600, step: 60 },

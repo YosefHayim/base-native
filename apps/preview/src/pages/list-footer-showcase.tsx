@@ -107,10 +107,12 @@ function OrderList() {
       ListFooterComponent={
         <ListFooter
           automatic={true}
-          endMessage={copy.showcaseEnd}
+          words={{
+            endReached: copy.showcaseEnd,
+            loadingFailed: copy.showcaseError,
+            loadingMore: copy.showcaseLoading,
+          }}
           entrance="none"
-          errorMessage={copy.showcaseError}
-          loadingLabel={copy.showcaseLoading}
           status={status}
           style={looks.footer}
           onLoadMore={loadMore}

@@ -26,29 +26,9 @@
       "notes": "Called when a tone is chosen, by the button or by holding a hand."
     },
     {
-      "name": "groupLabels",
-      "kind": "Partial<Record<EmojiGroup | 'recent', string>>",
-      "notes": "Your words for the group titles. Default English."
-    },
-    {
-      "name": "searchLabel",
-      "kind": "string",
-      "notes": "Words in the search field. Default 'Search emoji'."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Shown when the search finds nothing. Default 'No emoji found'."
-    },
-    {
-      "name": "skinToneLabel",
-      "kind": "string",
-      "notes": "Names the tone button and the hold action. Default 'Skin tone'."
-    },
-    {
-      "name": "skinToneLabels",
-      "kind": "Partial<Record<EmojiSkinTone, string>>",
-      "notes": "Your words for the six tones. Default English."
+      "name": "words",
+      "kind": "Partial<EmojiPickerWords>",
+      "notes": "Replace only the words you want: recent, smileys, people, animals, food, activities, travel, objects, symbols, searchEmoji, noEmojiFound, skinTone, defaultTone, lightTone, mediumLightTone, mediumTone, mediumDarkTone and darkTone. The others stay English."
     },
     {
       "name": "style",
@@ -70,7 +50,7 @@
   "wordsTitle": "Your words",
   "wordsNote": "Group titles and the search field in another language.",
   "wordsName": "In Portuguese",
-  "wordsApi": "groupLabels searchLabel",
+  "wordsApi": "words={{ searchEmoji: …, smileys: …, people: … }}",
   "searchPortuguese": "Procurar emoji",
   "groups": {
     "smileys": "Caras",

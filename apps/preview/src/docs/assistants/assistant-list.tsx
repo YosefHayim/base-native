@@ -50,7 +50,7 @@ export function AssistantList({ question }: AssistantListProps) {
 
       <View style={looks.search}>
         <SearchBar
-          clearLabel={words.clear}
+          words={{ clearSearch: words.clear }}
           entrance="none"
           label={words.search}
           placeholder={words.search}

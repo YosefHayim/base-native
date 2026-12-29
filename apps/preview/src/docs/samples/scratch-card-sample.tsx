@@ -9,7 +9,7 @@ export function ScratchCardSample() {
     <ScratchCard
       defaultScratch={HALF_SCRATCHED}
       label={copy.scratchLabel}
-      revealLabel={copy.revealLabel}
+      words={{ reveal: copy.revealLabel }}
       style={looks.card}
     >
       <Text style={looks.big}>{copy.sampleBig}</Text>

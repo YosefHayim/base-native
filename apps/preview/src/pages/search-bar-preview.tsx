@@ -78,7 +78,7 @@ function LoadingSample() {
     <SearchBar
       entrance="none"
       busy
-      busyLabel={copy.busyLabel}
+      words={{ searching: copy.busyLabel }}
       value={typedWords}
       onChangeText={setTypedWords}
     />
@@ -134,7 +134,7 @@ function RecentSearchesSample() {
   return (
     <View style={looks.recent}>
       <SearchBar
-        cancelLabel={copy.submitCancel}
+        words={{ cancel: copy.submitCancel }}
         entrance="none"
         placeholder={copy.submitPlaceholder}
         value={typedWords}

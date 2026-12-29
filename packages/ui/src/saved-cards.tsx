@@ -6,13 +6,13 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import {
   type CardRowElement,
@@ -33,7 +33,7 @@ import { useWords } from './use-words'
 
 export type { SavedCard } from './saved-cards-rules'
 
-export interface SavedCardsLabels extends SavedCardsRowLabels {
+export interface SavedCardsWords extends SavedCardsRowLabels {
   // Over the cards, unless they have their own label.
   payWith: string
   add: string
@@ -48,7 +48,7 @@ export interface SavedCardsLabels extends SavedCardsRowLabels {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    savedCards: SavedCardsLabels
+    savedCards: SavedCardsWords
   }
 }
 
@@ -65,7 +65,7 @@ interface SavedCardsProps {
   // The device decides without it.
   today?: Date
   label?: string
-  labels?: Partial<SavedCardsLabels>
+  words?: SomeWords<SavedCardsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -83,12 +83,12 @@ export function SavedCards({
   undoSeconds = 8,
   today,
   label,
-  labels: ownLabels,
+  words: ownWords,
   style,
   entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('savedCards', englishWords, ownLabels)
+  const labels = useWords('savedCards', englishWords, ownWords)
   const title = label ?? labels.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
@@ -420,7 +420,7 @@ const englishWords = {
   },
 }
 
-function pickEditLabel(isEditing: boolean, labels: SavedCardsLabels): string {
+function pickEditLabel(isEditing: boolean, labels: SavedCardsWords): string {
   if (isEditing) {
     return labels.done
   }

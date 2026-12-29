@@ -65,7 +65,7 @@ export function ReviewSummaryPreview() {
               <ReviewSummary
                 counts={copy.counts}
                 defaultValue={byWord}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 locale="he-IL"
                 topics={copy.hebrewTopics}
               />

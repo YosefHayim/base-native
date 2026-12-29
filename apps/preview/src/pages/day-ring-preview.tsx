@@ -20,11 +20,10 @@ export function DayRingPreview() {
         <SampleCase api={copy.shiftApi} name={copy.shiftName} span="half">
           <DayRing
             defaultValue={SHIFT}
-            endLabel={copy.shiftEndLabel}
+            words={{ to: copy.shiftEndLabel, from: copy.shiftStartLabel }}
             endSign={<Text style={looks.sign}>{copy.closeSign}</Text>}
             longest={600}
             size="sm"
-            startLabel={copy.shiftStartLabel}
             startSign={<Text style={looks.sign}>{copy.openSign}</Text>}
           />
         </SampleCase>

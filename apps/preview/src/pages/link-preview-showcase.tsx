@@ -139,9 +139,11 @@ function WalkPreview({ loading, onRemove }: WalkPreviewProps) {
     <LinkPreview
       description={copy.peaksDescription}
       loading={loading}
-      loadingLabel={copy.loadingLabel}
+      words={{
+        loadingPreview: copy.loadingLabel,
+        removePreview: copy.removeLabel,
+      }}
       picture={<MadeiraPicture place="peaks" />}
-      removeLabel={copy.removeLabel}
       title={copy.peaksTitle}
       url={copy.peaksUrl}
       {...(onRemove != null && removal)}

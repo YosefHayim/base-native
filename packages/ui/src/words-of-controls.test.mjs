@@ -71,7 +71,7 @@ const filesWithWords = kitFiles.filter(function declaresWords({ source }) {
   return source.includes("declare module './language'")
 })
 
-// The line inside the declaration, such as "    multiSelect: MultiSelectLabels".
+// The line inside the declaration, such as "    multiSelect: MultiSelectWords".
 function readControlKey({ source }) {
   const [, afterStart] = source.split('interface WordsOfControls {\n')
   const [key] = afterStart.trim().split(':')

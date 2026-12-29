@@ -16,7 +16,7 @@ import type { CarryHandle, CarryTouches } from './event-carry'
 import { GRIP_WIDTH, readGripOverhang } from './project-timeline-scale'
 import type { TaskMove, TimelineTask } from './project-timeline-tasks'
 import {
-  type ProjectTimelineLabels,
+  type ProjectTimelineWords,
   type TimelineWriter,
   writeSpanWithDays,
 } from './project-timeline-words'
@@ -25,7 +25,7 @@ import { usePointedAt } from './use-pointed-at'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface TimelineTools {
-  labels: ProjectTimelineLabels
+  labels: ProjectTimelineWords
   writer: TimelineWriter
   isRightToLeft: boolean
   isChangeable: boolean

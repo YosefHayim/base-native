@@ -123,9 +123,9 @@
       "notes": "Optional. Shows these letters at the side, to press or to slide over. Letters without a section are pale. A section's letter is the first one of its title, or its own letter."
     },
     {
-      "name": "indexLabel",
-      "kind": "string",
-      "notes": "Default Letters. What a screen reader calls the letters at the side."
+      "name": "words",
+      "kind": "Partial<SectionListWords>",
+      "notes": "Replace only the words you want: letters and refreshing. The others stay English."
     },
     {
       "name": "onSectionChange",
@@ -141,11 +141,6 @@
       "name": "refreshing",
       "kind": "boolean",
       "notes": "Default false. Shows that new rows are on their way."
-    },
-    {
-      "name": "refreshingLabel",
-      "kind": "string",
-      "notes": "Default Refreshing. Read by a screen reader in a browser."
     },
     {
       "name": "header",

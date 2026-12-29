@@ -9,11 +9,11 @@ import {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    projectTimeline: ProjectTimelineLabels
+    projectTimeline: ProjectTimelineWords
   }
 }
 
-export interface ProjectTimelineLabels
+export interface ProjectTimelineWords
   extends Pick<SharedWords, 'today' | 'undo'> {
   days: string
   weeks: string
@@ -112,7 +112,7 @@ export function createTimelineWriter(locale: string | undefined) {
 export function writeSpanWithDays(
   task: TimelineTask,
   writer: TimelineWriter,
-  labels: ProjectTimelineLabels,
+  labels: ProjectTimelineWords,
 ): string {
   if (task.milestone) {
     return writer.span(task)

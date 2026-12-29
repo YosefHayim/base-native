@@ -12,9 +12,10 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
+import type { SomeWords } from './language'
 import { ChevronDownMark } from './marks'
 import { ChosenChips } from './multi-select-chips'
-import { type MultiSelectLabels, OptionList } from './multi-select-list'
+import { type MultiSelectWords, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -22,7 +23,7 @@ import { useWords } from './use-words'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    multiSelect: MultiSelectLabels
+    multiSelect: MultiSelectWords
   }
 }
 
@@ -38,7 +39,7 @@ interface MultiSelectProps {
   showSelectAll?: boolean
   disabled?: boolean
   invalid?: boolean
-  labels?: Partial<MultiSelectLabels>
+  words?: SomeWords<MultiSelectWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -61,7 +62,7 @@ export function MultiSelect({
   showSelectAll = true,
   disabled = false,
   invalid = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: MultiSelectProps) {
@@ -72,7 +73,7 @@ export function MultiSelect({
   const [storedValues, setStoredValues] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
 
-  const words = useWords('multiSelect', englishWords, labels)
+  const words = useWords('multiSelect', englishWords, ownWords)
   const chosenValues = value ?? storedValues
   const chosenOptions = listChosenOptions(chosenValues, options)
   const hasRoomForAll = limit == null || limit >= options.length

@@ -67,7 +67,7 @@ export function SwipeReplyShowcase() {
 
       <View>
         <ReplyQuote
-          closeLabel={copy.closeQuote}
+          words={{ stopReplying: copy.closeQuote }}
           message={reply}
           onClose={forgetReply}
           style={looks.quote}

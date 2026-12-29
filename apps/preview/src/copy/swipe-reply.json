@@ -109,9 +109,9 @@
       "notes": "Shows a cross, for somebody who doesn’t want to answer it after all."
     },
     {
-      "name": "ReplyQuote closeLabel",
-      "kind": "string",
-      "notes": "What the cross says to a screen reader. Default Do not reply to this."
+      "name": "ReplyQuote words",
+      "kind": "Partial<SwipeReplyWords>",
+      "notes": "Replace only the words you want: stopReplying. The others stay English."
     },
     {
       "name": "ReplyQuote style",

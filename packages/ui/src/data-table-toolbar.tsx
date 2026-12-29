@@ -72,10 +72,10 @@ export function DataTableToolbar({ style }: TablePartProps) {
     <View style={[looks.toolbar, style]}>
       {table.showSearch && (
         <SearchBar
-          clearLabel={table.labels.clearSearch}
+          words={{ clearSearch: table.words.clearSearch }}
           entrance="none"
           onChangeText={table.searchFor}
-          placeholder={table.labels.search}
+          placeholder={table.words.search}
           showCancel={false}
           style={looks.search}
           value={table.search}
@@ -93,21 +93,21 @@ export function DataTableToolbar({ style }: TablePartProps) {
 function ChosenRows() {
   const looks = useLooks(describeLooks)
   const table = useDataTable()
-  const { labels, selectedIds, selected, matchingLines } = table
+  const { words, selectedIds, selected, matchingLines } = table
   const matchingIds = matchingLines.map(readId)
   const chosenInSight = countChosen(matchingIds, selected)
   const hiddenCount = selectedIds.length - chosenInSight
-  const countLabel = labels.selected(writeCount(selectedIds.length, table))
+  const countLabel = words.selected(writeCount(selectedIds.length, table))
   let hiddenLabel = ''
 
   // An action also reaches the rows that a filter hides, so this says so.
   if (hiddenCount > 0 && table.isFiltered) {
-    hiddenLabel = labels.notShown(writeCount(hiddenCount, table))
+    hiddenLabel = words.notShown(writeCount(hiddenCount, table))
   }
 
   // With a server the table knows one page only, and not why a row is missing.
   if (hiddenCount > 0 && table.isSortedElsewhere) {
-    hiddenLabel = labels.notOnThisPage(writeCount(hiddenCount, table))
+    hiddenLabel = words.notOnThisPage(writeCount(hiddenCount, table))
   }
 
   const isWholePageChosen =
@@ -121,7 +121,7 @@ function ChosenRows() {
       <ToolButton
         icon="close"
         isLabelShown={false}
-        label={labels.clearSelection}
+        label={words.clearSelection}
         onPress={table.clearSelection}
       />
 
@@ -143,7 +143,7 @@ function ChosenRows() {
           style={looks.everyMatch}
         >
           <Text numberOfLines={1} style={looks.everyMatchLabel}>
-            {labels.selectMatching(writeCount(matchingIds.length, table))}
+            {words.selectMatching(writeCount(matchingIds.length, table))}
           </Text>
         </Pressable>
       )}
@@ -186,7 +186,7 @@ function ChosenAction({ action }: ChosenActionProps) {
 }
 
 function FilterMenu() {
-  const { filters, isNarrow, labels, preparedColumns } = useDataTable()
+  const { filters, isNarrow, words, preparedColumns } = useDataTable()
   const buttonRef = useRef<PressableInstance | null>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [columnId, setColumnId] = useState<string | null>(null)
@@ -225,7 +225,7 @@ function FilterMenu() {
         expanded={isOpen}
         icon="filter"
         isLabelShown={isNarrow == false}
-        label={labels.filter}
+        label={words.filter}
         onPress={openMenu}
       />
 
@@ -233,14 +233,14 @@ function FilterMenu() {
         anchorRef={buttonRef}
         isOpen={isOpen}
         onClose={closeMenu}
-        title={chosenColumn?.heading ?? labels.filter}
+        title={chosenColumn?.heading ?? words.filter}
       >
         {chosenColumn != null && (
           <>
             <ColumnFilter column={chosenColumn} />
             <PanelLine
               icon="chevron-left"
-              label={labels.back}
+              label={words.back}
               onPress={goBack}
             />
           </>
@@ -269,7 +269,7 @@ function FilterMenu() {
 function ColumnsMenu() {
   const looks = useLooks(describeLooks)
   const table = useDataTable()
-  const { hiddenColumnIds, isNarrow, labels, preparedColumns } = table
+  const { hiddenColumnIds, isNarrow, words, preparedColumns } = table
   const buttonRef = useRef<PressableInstance | null>(null)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -288,7 +288,7 @@ function ColumnsMenu() {
         expanded={isOpen}
         icon="eye"
         isLabelShown={isNarrow == false}
-        label={labels.columns}
+        label={words.columns}
         onPress={openMenu}
       />
 
@@ -296,7 +296,7 @@ function ColumnsMenu() {
         anchorRef={buttonRef}
         isOpen={isOpen}
         onClose={closeMenu}
-        title={labels.columns}
+        title={words.columns}
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -374,7 +374,7 @@ function FilterChip({ filter }: FilterChipProps) {
   }
 
   const heading = column?.heading ?? filter.columnId
-  const { link, picked } = sayFilter(filter, table.labels, writeValue)
+  const { link, picked } = sayFilter(filter, table.words, writeValue)
 
   return (
     <FilterClause
@@ -382,7 +382,7 @@ function FilterChip({ filter }: FilterChipProps) {
       onRemove={removeChip}
       operatorLabel={link}
       pickedLabel={picked}
-      removeLabel={table.labels.removeFilter(heading)}
+      removeLabel={table.words.removeFilter(heading)}
     />
   )
 }

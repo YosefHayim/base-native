@@ -18,7 +18,7 @@ export const lessonPathPlayground = createPlayground({
     <LessonPath
       doneCount={1}
       label={copy.startLabel}
-      startLabel="Start"
+      words={{ start: 'Start' }}
       steps={firstAidSteps}
       style={stageWidth}
       onStepPress={changesSettingTo('doneCount', 2, 'finishStep')}

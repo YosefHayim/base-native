@@ -152,7 +152,7 @@ export function NewPasswordScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <View>
           <View accessibilityLiveRegion="polite">

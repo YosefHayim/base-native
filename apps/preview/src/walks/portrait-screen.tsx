@@ -60,7 +60,7 @@ export function PortraitScreen({
       <ImageViewer
         defaultOpen={true}
         entrance="none"
-        labels={pictureWords}
+        words={pictureWords}
         pictures={[
           {
             address: '',

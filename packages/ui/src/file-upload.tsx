@@ -1,6 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -14,6 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -33,12 +35,12 @@ interface FileUploadProps {
   prompt: string
   hint: string
   retryLabel: string
-  removeLabel?: string
   files: readonly UploadFile[]
   onPress: () => void
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
   disabled?: boolean
+  words?: SomeWords<FileUploadWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -214,7 +216,7 @@ export function FileUpload({
   prompt,
   hint,
   retryLabel,
-  removeLabel,
+  words: ownWords,
   files,
   onPress,
   onRemove,
@@ -224,14 +226,10 @@ export function FileUpload({
   entrance,
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('fileUpload', englishWords)
+  const words = useWords('fileUpload', englishWords, ownWords)
 
   function showFile(file: UploadFile) {
-    let removeName = words.removeFile(file.name)
-
-    if (removeLabel != null) {
-      removeName = `${removeLabel} ${file.name}`
-    }
+    const removeName = words.removeFile(file.name)
 
     return { file, retryLabel, removeName, onRemove, onRetry }
   }

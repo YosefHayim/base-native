@@ -17,8 +17,7 @@ export function EmojiPickerPreview() {
       <SampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <EmojiPicker
-            groupLabels={copy.groups}
-            searchLabel={copy.searchPortuguese}
+            words={{ ...copy.groups, searchEmoji: copy.searchPortuguese }}
           />
         </SampleCase>
       </SampleGroup>

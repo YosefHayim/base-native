@@ -11,7 +11,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import type { Direction } from './direction'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
 import {
@@ -64,8 +64,7 @@ interface SortDeckProps {
   empty?: ReactNode
   cardHeight?: number
   label?: string
-  undoLabel?: string
-  countLabel?: (count: number) => string
+  words?: SomeWords<SortDeckWords>
   numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -82,8 +81,7 @@ export function SortDeck({
   empty,
   cardHeight = 220,
   label,
-  undoLabel,
-  countLabel,
+  words: ownWords,
   numberEffect,
   disabled = false,
   style,
@@ -91,9 +89,8 @@ export function SortDeck({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const words = useWords('sortDeck', englishWords, {
-    cardsToSort: label,
-    undo: undoLabel,
-    cardsLeft: countLabel,
+    ...ownWords,
+    cardsToSort: label ?? ownWords?.cardsToSort,
   })
 
   const [storedDecisions, setStoredDecisions] = useState(defaultValue)

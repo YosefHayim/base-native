@@ -13,6 +13,7 @@ import type { ColorToken, Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import type { SomeWords } from './language'
 import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
 import { Text } from './text'
 import { UnreadCount } from './unread-count'
@@ -20,6 +21,7 @@ import {
   type DescribeUnread,
   englishUnreadCountWords,
   readUnreadLabel,
+  type UnreadCountWords,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useTimeScale } from './use-reduced-motion'
@@ -42,8 +44,7 @@ interface TabBarProps {
   value?: string
   defaultValue?: string
   onValueChange?: (nextName: string) => void
-  // Said after a tab's label for its count or its dot.
-  describeUnread?: DescribeUnread
+  words?: SomeWords<UnreadCountWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -87,14 +88,12 @@ export function TabBar({
   value: passedName,
   defaultValue,
   onValueChange,
-  describeUnread,
+  words: ownWords,
   style,
   entrance,
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('unreadCount', englishUnreadCountWords, {
-    unread: describeUnread,
-  })
+  const words = useWords('unreadCount', englishUnreadCountWords, ownWords)
   const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const selectionMotion = useSelectionMotion()

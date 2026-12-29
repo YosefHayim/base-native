@@ -50,10 +50,9 @@ export function DayRingShowcase() {
       </View>
 
       <DayRing
-        endLabel={copy.wakeLabel}
+        words={{ to: copy.wakeLabel, from: copy.bedtimeLabel }}
         numberEffect="flip"
         onValueChange={setSleep}
-        startLabel={copy.bedtimeLabel}
         step={15}
         value={sleep}
       />

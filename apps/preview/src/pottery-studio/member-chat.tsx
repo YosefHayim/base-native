@@ -63,7 +63,7 @@ export function MemberChat() {
         label={copy.chatFieldLabel}
         onSend={addReply}
         placeholder={copy.chatPlaceholder}
-        sendLabel={copy.chatSend}
+        words={{ send: copy.chatSend }}
       />
     </Card>
   )

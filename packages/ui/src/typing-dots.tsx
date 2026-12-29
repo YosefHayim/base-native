@@ -11,6 +11,7 @@ import { Announcement } from './announcement'
 import { Avatar, AvatarGroup, AvatarImage } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import type { DrawnPerson } from './people-description'
 import { Fold } from './swipe-reply-fold'
@@ -19,6 +20,7 @@ import {
   describeWriters,
   englishTypingDotsWords,
   listDotMoments,
+  type TypingDotsWords,
 } from './typing-dots-words'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -36,7 +38,7 @@ interface TypingDotsProps {
   people: readonly TypingPerson[]
   layout?: TypingDotsLayout
   avatars?: boolean
-  describe?: (names: readonly string[]) => string
+  words?: SomeWords<TypingDotsWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -44,11 +46,11 @@ export function TypingDots({
   people,
   layout = 'bubble',
   avatars: hasAvatars = true,
-  describe,
+  words: ownWords,
   style,
 }: TypingDotsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('typingDots', englishTypingDotsWords)
+  const words = useWords('typingDots', englishTypingDotsWords, ownWords)
   const isWriting = people.length > 0
 
   // The last ones stay drawn while the row folds away.
@@ -60,10 +62,6 @@ export function TypingDots({
 
   function writeSentence(writers: readonly TypingPerson[]): string {
     const names = writers.map(readName)
-
-    if (describe != null) {
-      return describe(names)
-    }
 
     return describeWriters(names, words)
   }

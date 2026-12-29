@@ -84,7 +84,7 @@ export function SavedCardsShowcase() {
 
       <Button
         disabled={cardId == null}
-        doneLabel={copy.paid}
+        words={{ finished: copy.paid }}
         entrance="none"
         label={payLabel}
         size="lg"

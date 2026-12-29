@@ -57,13 +57,12 @@ export function LivePillShowcase() {
         <LivePill
           color={DELIVERY_GREEN}
           description={step.description}
-          detailsLabel={words.details}
+          words={{ details: words.details, progress: words.progress }}
           layout={pickLayout(isAtDoor)}
           leading={<StepMark mark={step.mark} />}
           onOpenChange={setIsOpen}
           open={isOpen}
           progress={step.progress}
-          progressLabel={words.progress}
           style={looks.pillPlace}
           title={step.title}
         >

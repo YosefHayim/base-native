@@ -3,6 +3,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -42,9 +43,8 @@ interface CountdownProps {
   variant?: CountdownVariant
   size?: CountdownSize
   units?: readonly CountdownUnit[]
-  labels?: Partial<CountdownLabels>
+  words?: SomeWords<CountdownWords>
   onEnd?: () => void
-  describeTimeLeft?: (parts: readonly CountdownPart[]) => string
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -63,9 +63,8 @@ export function Countdown({
   variant = 'boxes',
   size = 'md',
   units = UNITS_FROM_LARGEST,
-  labels,
+  words: ownWords,
   onEnd,
-  describeTimeLeft,
   numberEffect,
   style,
   entrance,
@@ -74,8 +73,8 @@ export function Countdown({
   const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onEnd)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
-  const words = useWords('countdown', englishWords)
-  const shownLabels = { ...pickLabels(variant, words), ...labels }
+  const words = useWords('countdown', englishWords, ownWords)
+  const shownLabels = pickLabels(variant, words)
 
   // The first real time replaces the empty figures without a movement.
   function pickNumberEffect() {
@@ -107,10 +106,6 @@ export function Countdown({
   function pickSpokenTime() {
     if (isWaitingForClock) {
       return undefined
-    }
-
-    if (describeTimeLeft != null) {
-      return describeTimeLeft(parts)
     }
 
     return sayTimeLeft(parts, words)

@@ -50,7 +50,7 @@ interface TimeSlotsProps {
   loading?: boolean
   failed?: boolean
   onTryAgain?: () => void
-  labels?: SomeWords<TimeSlotsWords>
+  words?: SomeWords<TimeSlotsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -73,12 +73,12 @@ export function TimeSlots({
   loading = false,
   failed = false,
   onTryAgain,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: TimeSlotsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('timeSlots', englishTimeSlotsWords, labels)
+  const words = useWords('timeSlots', englishTimeSlotsWords, ownWords)
   const format = useTimeFormat(clock)
   const vibrate = useVibration()
   const isInBuiltPage = useIsInBuiltPage()

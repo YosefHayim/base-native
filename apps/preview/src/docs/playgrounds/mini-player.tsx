@@ -58,5 +58,5 @@ export const miniPlayerPlayground = createPlayground({
     topInset: { type: 'number', least: 0, most: 60, step: 4 },
     bottomInset: { type: 'number', least: 0, most: 40, step: 2 },
   },
-  leavesOut: ['defaultOpen', 'panelOpen', 'defaultPanelOpen', 'panelLabel'],
+  leavesOut: ['defaultOpen', 'panelOpen', 'defaultPanelOpen', 'words'],
 })

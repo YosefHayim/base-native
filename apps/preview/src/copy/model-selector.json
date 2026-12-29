@@ -43,7 +43,7 @@
   "belowName": "Opens down, with two models",
   "belowApi": "side=\"bottom\"",
   "hebrewName": "In Hebrew",
-  "hebrewApi": "labels={…}",
+  "hebrewApi": "words={…}",
   "hebrewLabels": {
     "thinking": "כמה לחשוב",
     "quick": "קצר",
@@ -122,7 +122,7 @@
       "notes": "Keeps the list closed, such as while an answer is written. Default false."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<ModelSelectorWords>",
       "notes": "Other words, such as thinking, quick and takeInstead. The app's list of words by default."
     },

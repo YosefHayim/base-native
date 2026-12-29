@@ -6,7 +6,6 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button, type ButtonStatus } from './button'
 import {
@@ -21,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { ScreenField } from './screen-field'
@@ -32,11 +32,11 @@ export type { Coupon, CouponAnswer } from './coupon-field-rules'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    couponField: CouponFieldLabels
+    couponField: CouponFieldWords
   }
 }
 
-export interface CouponFieldLabels {
+export interface CouponFieldWords {
   // Over the field, unless it has its own label.
   couponCode: string
   add: string
@@ -66,7 +66,7 @@ interface CouponFieldProps {
   error?: string | undefined
   label?: string
   locale?: string
-  labels?: Partial<CouponFieldLabels>
+  words?: SomeWords<CouponFieldWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -88,13 +88,13 @@ export function CouponField({
   error,
   label,
   locale: ownLocale,
-  labels: ownLabels,
+  words: ownWords,
   style,
   entrance,
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
-  const labels = useWords('couponField', englishWords, ownLabels)
+  const labels = useWords('couponField', englishWords, ownWords)
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
@@ -211,7 +211,7 @@ export function CouponField({
                 disabled={tidyCode(typedCode) == ''}
                 entrance="none"
                 label={labels.apply}
-                loadingLabel={labels.checking}
+                words={{ loading: labels.checking }}
                 status={pickButtonStatus(isChecking)}
                 style={looks.apply}
                 onPress={checkCode}

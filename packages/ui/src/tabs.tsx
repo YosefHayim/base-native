@@ -1,6 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+
 import {
   Children,
   createContext,
@@ -28,6 +29,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { MarkerLane, useIsRightToLeft } from './moving-marker'
 import {
   findNearestFrame,
@@ -43,6 +45,7 @@ import {
   type DescribeUnread,
   englishUnreadCountWords,
   readUnreadLabel,
+  type UnreadCountWords,
 } from './unread-count-words'
 import { useArrowKeys } from './use-arrow-keys'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -156,7 +159,7 @@ interface TabsTriggerProps {
   disabled?: boolean
   count?: number | null
   hasDot?: boolean
-  describeUnread?: DescribeUnread
+  words?: SomeWords<UnreadCountWords>
 }
 
 interface SpokenTrigger {
@@ -626,12 +629,10 @@ export function TabsTrigger({
   disabled,
   count = null,
   hasDot = false,
-  describeUnread,
+  words: ownWords,
 }: TabsTriggerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('unreadCount', englishUnreadCountWords, {
-    unread: describeUnread,
-  })
+  const words = useWords('unreadCount', englishUnreadCountWords, ownWords)
   const shared = useTabsShared()
   const listFields = useTabsListFields()
   const isDisabled = disabled == true

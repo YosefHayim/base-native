@@ -14,6 +14,7 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
@@ -64,9 +65,7 @@ interface PriceTugProps {
   formatPrice?: (price: number) => string
   numberEffect?: NumberEffect
   label?: string
-  yourLabel?: string
-  theirLabel?: string
-  likelyLabel?: string
+  words?: SomeWords<typeof englishWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -105,17 +104,13 @@ export function PriceTug({
   formatPrice: ownFormatPrice,
   numberEffect,
   label,
-  yourLabel,
-  theirLabel,
-  likelyLabel,
+  words: ownWords,
   disabled = false,
   style,
 }: PriceTugProps) {
   const words = useWords('priceTug', englishWords, {
-    yourOffer: yourLabel,
-    theirAsk: theirLabel,
-    likely: likelyLabel,
-    price: label,
+    ...ownWords,
+    price: label ?? ownWords?.price,
   })
   const looks = useLooks(describeLooks)
   const locale = useLocale()

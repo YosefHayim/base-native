@@ -121,7 +121,7 @@
       "notes": "Room for the status bar and the home line, with layout screen. None by default."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<LanguagePickerWords>",
       "notes": "Other words, such as title. The app's words by default."
     },

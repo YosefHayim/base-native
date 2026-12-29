@@ -23,7 +23,7 @@ import {
 import {
   readTimeNow,
   type TimeFormat,
-  type TimePickerLabels,
+  type TimePickerWords,
   writeTime,
 } from './time-picker-words'
 
@@ -33,7 +33,7 @@ interface TimeFieldProps {
   onTimeChange: (time: number | null) => void
   limits: TimeLimits
   format: TimeFormat
-  labels: TimePickerLabels
+  labels: TimePickerWords
   placeholder: string
   isOpen: boolean
   onOpenPress: () => void

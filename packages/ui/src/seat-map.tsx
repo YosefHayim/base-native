@@ -13,6 +13,7 @@ import {
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import {
   chooseSeat,
   keepFreeIds,
@@ -28,7 +29,7 @@ import {
   walkSeats,
 } from './seat-map-rules'
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
-import { englishSeatMapWords, writeAfter } from './seat-map-words'
+import { englishSeatMapWords, type SeatMapWords } from './seat-map-words'
 import { Text } from './text'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
@@ -51,18 +52,7 @@ interface SeatMapProps {
   layout?: SeatMapLayout
   disabled?: boolean
   formatPrice?: (price: number) => string
-  stageLabel?: string
-  rowLabel?: string
-  seatLabel?: string
-  freeLabel?: string
-  takenLabel?: string
-  chosenLabel?: string
-  legroomLabel?: string
-  wheelchairLabel?: string
-  closerLabel?: string
-  wholeLabel?: string
-  fullLabel?: string
-  noRoomLabel?: string
+  words?: SomeWords<SeatMapWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -109,35 +99,11 @@ export function SeatMap({
   layout = 'curved',
   disabled = false,
   formatPrice = formatTwoDecimals,
-  stageLabel,
-  rowLabel,
-  seatLabel,
-  freeLabel,
-  takenLabel,
-  chosenLabel,
-  legroomLabel,
-  wheelchairLabel,
-  closerLabel,
-  wholeLabel,
-  fullLabel,
-  noRoomLabel,
+  words: ownWords,
   style,
 }: SeatMapProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('seatMap', englishSeatMapWords, {
-    stage: stageLabel,
-    rowName: writeAfter(rowLabel),
-    seatName: writeAfter(seatLabel),
-    free: freeLabel,
-    taken: takenLabel,
-    chosen: chosenLabel,
-    extraLegroom: legroomLabel,
-    wheelchairPlace: wheelchairLabel,
-    closer: closerLabel,
-    wholeRoom: wholeLabel,
-    noMoreSeats: fullLabel,
-    noRoomTogether: noRoomLabel,
-  })
+  const words = useWords('seatMap', englishSeatMapWords, ownWords)
   const [storedIds, setStoredIds] = useState(defaultValue)
   const [windowWidth, setWindowWidth] = useState(0)
   const [zoom, setZoom] = useState(1)

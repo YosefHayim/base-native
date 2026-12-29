@@ -62,7 +62,7 @@ interface ModelSelectorProps {
   side?: PanelSide
   align?: PanelAlign
   disabled?: boolean
-  labels?: SomeWords<ModelSelectorWords>
+  words?: SomeWords<ModelSelectorWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -79,14 +79,14 @@ export function ModelSelector({
   side = 'top',
   align = 'start',
   disabled = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: ModelSelectorProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('modelSelector', englishModelSelectorWords, labels)
+  const words = useWords('modelSelector', englishModelSelectorWords, ownWords)
   const buttonRef = useRef<ViewInstance | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,

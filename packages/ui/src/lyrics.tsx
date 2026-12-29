@@ -19,6 +19,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
+import type { SomeWords } from './language'
 import {
   findRowMiddle,
   findRowNumber,
@@ -42,8 +43,7 @@ interface LyricsProps {
   onSeek?: (seconds: number) => void
   size?: LyricsSize
   label?: string
-  followLabel?: string
-  breakLabel?: string
+  words?: SomeWords<LyricsWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -77,14 +77,12 @@ export function Lyrics({
   onSeek,
   size = 'md',
   label,
-  followLabel,
-  breakLabel,
+  words: ownWords,
   style,
 }: LyricsProps) {
   const words = useWords('lyrics', englishWords, {
-    lyrics: label,
-    backToSong: followLabel,
-    musicWithoutWords: breakLabel,
+    ...ownWords,
+    lyrics: label ?? ownWords?.lyrics,
   })
   const design = useDesign()
   const looks = useLooks(describeLooks)

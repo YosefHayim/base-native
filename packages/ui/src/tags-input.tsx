@@ -16,6 +16,7 @@ import { Announcement } from './announcement'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text, TextInput } from './text'
 import { useWords } from './use-words'
 
@@ -52,9 +53,7 @@ interface TagsInputProps {
   maxTags?: number
   disabled?: boolean
   invalid?: boolean
-  doubleMessage?: (tag: string) => string
-  limitMessage?: string
-  removeLabel?: (tag: string) => string
+  words?: SomeWords<TagsInputWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -107,19 +106,13 @@ export function TagsInput({
   maxTags = Number.POSITIVE_INFINITY,
   disabled = false,
   invalid = false,
-  doubleMessage,
-  limitMessage,
-  removeLabel,
+  words: ownWords,
   style,
   entrance,
 }: TagsInputProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('tagsInput', englishWords, {
-    alreadyOnList: doubleMessage,
-    listIsFull: limitMessage,
-    removeTag: removeLabel,
-  })
+  const words = useWords('tagsInput', englishWords, ownWords)
   const labelId = useId()
   const field = useRef<TextInputInstance>(null)
   const lastBackspaceAt = useRef(0)

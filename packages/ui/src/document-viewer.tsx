@@ -21,7 +21,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -54,10 +53,11 @@ import {
 } from './document-viewer-rules'
 import { SmallPages } from './document-viewer-small-pages'
 import {
-  type DocumentViewerLabels,
+  type DocumentViewerWords,
   englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
@@ -67,7 +67,7 @@ import { useWords } from './use-words'
 
 export type { DrawnPage, RenderPage } from './document-viewer-page'
 export type { DocumentHit, DocumentPage } from './document-viewer-rules'
-export type { DocumentViewerLabels } from './document-viewer-words'
+export type { DocumentViewerWords } from './document-viewer-words'
 
 interface DocumentViewerProps {
   title: string
@@ -92,7 +92,7 @@ interface DocumentViewerProps {
   searching?: boolean
   status?: 'ready' | 'loading' | 'failed'
   onRetry?: () => void
-  labels?: Partial<DocumentViewerLabels>
+  words?: SomeWords<DocumentViewerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -137,7 +137,7 @@ export function DocumentViewer({
   searching = false,
   status = 'ready',
   onRetry,
-  labels: givenLabels,
+  words: ownWords,
   style,
 }: DocumentViewerProps) {
   const looks = useLooks(describeLooks)
@@ -147,7 +147,7 @@ export function DocumentViewer({
   const labels = useWords(
     'documentViewer',
     englishDocumentViewerWords,
-    givenLabels,
+    ownWords,
   )
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)

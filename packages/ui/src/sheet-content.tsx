@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { CloseMark } from './marks'
 import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
@@ -25,7 +26,7 @@ import {
   type SheetSide,
 } from './sheet-rules'
 import { sharedSheetPanel, useSheet } from './sheet-shared'
-import { englishSheetWords } from './sheet-words'
+import { englishSheetWords, type SheetWords } from './sheet-words'
 import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
@@ -43,9 +44,8 @@ interface SheetContentProps {
   stop?: number
   defaultStop?: number
   onStopChange?: (nextStop: number) => void
-  handleLabel?: string
+  words?: SomeWords<SheetWords>
   showCloseButton?: boolean
-  closeLabel?: string
   label?: string
   topInset?: number
   bottomInset?: number
@@ -75,18 +75,14 @@ export function SheetContent({
   stop,
   defaultStop,
   onStopChange,
-  handleLabel,
+  words: ownWords,
   showCloseButton = true,
-  closeLabel,
   label,
   topInset = 0,
   bottomInset = 0,
   style,
 }: SheetContentProps) {
-  const words = useWords('sheet', englishSheetWords, {
-    sheetHeight: handleLabel,
-    close: closeLabel,
-  })
+  const words = useWords('sheet', englishSheetWords, ownWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen, panelStyle } = useSheet()

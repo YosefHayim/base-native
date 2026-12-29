@@ -115,29 +115,9 @@
       "notes": "Language of the counts, such as 1,284 or 12.4K. The app's language by default, or else the device's."
     },
     {
-      "name": "playLabel",
-      "kind": "string",
-      "notes": "What a screen reader says before the title while it's paused. Default Play."
-    },
-    {
-      "name": "pauseLabel",
-      "kind": "string",
-      "notes": "The same while it plays. Default Pause."
-    },
-    {
-      "name": "progressLabel",
-      "kind": "string",
-      "notes": "The name of the line. Default Place in the clip."
-    },
-    {
-      "name": "earlierLabel",
-      "kind": "string",
-      "notes": "The name of the upper arrow. Default Clip before."
-    },
-    {
-      "name": "laterLabel",
-      "kind": "string",
-      "notes": "The name of the lower arrow. Default Next clip."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['videoFeed']>",
+      "notes": "Replace only the words you want: play, pause, positionInClip, clipBefore and nextClip. The others stay English."
     },
     {
       "name": "style",

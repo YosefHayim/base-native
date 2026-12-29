@@ -6,7 +6,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   AddressSearchBox,
   type AddressSearchBoxLabels,
@@ -24,6 +23,7 @@ import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -99,7 +99,7 @@ interface AddressSearchProps {
   unitWords?: readonly string[]
   // Under the results. Some address services ask for their name there.
   attribution?: ReactNode
-  labels?: Partial<AddressSearchLabels>
+  words?: SomeWords<AddressSearchWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -116,15 +116,15 @@ export function AddressSearch({
   placeholder: ownPlaceholder,
   unitWords = ENGLISH_UNIT_WORDS,
   attribution,
-  labels: ownLabels,
+  words: ownWords,
   style,
   entrance,
 }: AddressSearchProps) {
   const looks = useLooks(describeLooks)
   const labels = useWords('addressSearch', englishWords, {
-    ...ownLabels,
-    address: ownLabel,
-    startTyping: ownPlaceholder,
+    ...ownWords,
+    address: ownLabel ?? ownWords?.address,
+    startTyping: ownPlaceholder ?? ownWords?.startTyping,
   })
   const label = labels.address
   const placeholder = labels.startTyping

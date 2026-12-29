@@ -29,6 +29,7 @@ import {
   englishIntervalTimerWords,
   type IntervalTimerWords,
 } from './interval-timer-words'
+import type { SomeWords } from './language'
 import type { NumberEffect } from './moving-number'
 import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
@@ -62,7 +63,7 @@ interface IntervalTimerProps {
   // The time now, in milliseconds.
   clock?: () => number
   size?: IntervalTimerSize
-  labels?: Partial<IntervalTimerWords>
+  words?: SomeWords<IntervalTimerWords>
   numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -83,7 +84,7 @@ export function IntervalTimer({
   onFinish,
   clock = Date.now,
   size = 'md',
-  labels,
+  words: ownWords,
   numberEffect,
   disabled = false,
   style,
@@ -92,7 +93,7 @@ export function IntervalTimer({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
-  const words = useWords('intervalTimer', englishIntervalTimerWords, labels)
+  const words = useWords('intervalTimer', englishIntervalTimerWords, ownWords)
   const [width, setWidth] = useState<number | null>(null)
   const [news, setNews] = useState('')
 

@@ -77,14 +77,9 @@
       "notes": "Shows a cross, for a preview that isn’t sent yet."
     },
     {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "What the cross says to a screen reader. Default Remove the preview."
-    },
-    {
-      "name": "loadingLabel",
-      "kind": "string",
-      "notes": "What a screen reader says while it loads. Default Loading the preview."
+      "name": "words",
+      "kind": "Partial<LinkPreviewWords>",
+      "notes": "Replace only the words you want: removePreview and loadingPreview. The others stay English."
     },
     {
       "name": "style",

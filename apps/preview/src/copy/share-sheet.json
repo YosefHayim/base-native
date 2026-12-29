@@ -84,28 +84,10 @@
       "kind": "(open: boolean) => void",
       "notes": "The person closed it."
     },
-    { "name": "sendingLabel", "kind": "string", "notes": "Default 'Sending'." },
     {
-      "name": "sentLabel",
-      "kind": "string",
-      "notes": "Under a person or app that got it. Default 'Sent'."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "Beside a finished action. Default 'Done'."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "When the promise fails. Default 'Try again'."
-    },
-    { "name": "copyLabel", "kind": "string", "notes": "Default 'Copy'." },
-    { "name": "copiedLabel", "kind": "string", "notes": "Default 'Copied'." },
-    {
-      "name": "formatSent",
-      "kind": "(name: string) => string",
-      "notes": "What a screen reader hears. Default 'Sent to Noa'."
+      "name": "words",
+      "kind": "Partial<ShareSheetWords>",
+      "notes": "Replace only the words you want: sending, sent, finished, tryAgain, copy, copied and sentTo. The others stay English."
     },
     {
       "name": "style",

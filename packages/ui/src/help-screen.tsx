@@ -146,7 +146,7 @@ export function HelpScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={footer}
       insets={insets}
       picture={picture}

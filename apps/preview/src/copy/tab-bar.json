@@ -44,9 +44,9 @@
       "notes": "Each tab has a name, a label, an icon, a count, and a dot flag. Above 99 the count is 99+, and a new count moves in."
     },
     {
-      "name": "describeUnread",
-      "kind": "(count: number | null) => string",
-      "notes": "Words a screen reader says after a tab's label. Default 3 unread, or new for the dot."
+      "name": "words",
+      "kind": "Partial<UnreadCountWords>",
+      "notes": "Replace only the words you want: unread. The others stay English."
     },
     {
       "name": "value",

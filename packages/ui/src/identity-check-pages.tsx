@@ -67,7 +67,7 @@ export function WhyPage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={<ScreenButton label={words.start} onPress={onStart} />}
       insets={insets}
       pageId="why"
@@ -126,7 +126,7 @@ export function DocumentPage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       insets={insets}
       pageId="document"
       onBack={onBack}
@@ -201,7 +201,7 @@ export function ReadyPage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <View>
           {problem != null && (
@@ -414,7 +414,7 @@ function AnswerFrame({
 
   return (
     <ScreenFrame
-      backLabel={words.close}
+      words={{ back: words.close }}
       backSign="close"
       footer={button}
       insets={insets}

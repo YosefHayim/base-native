@@ -14,6 +14,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
@@ -33,8 +34,7 @@ interface LinkPreviewProps {
   loading?: boolean
   onPress?: (url: string) => void
   onRemove?: () => void
-  removeLabel?: string
-  loadingLabel?: string
+  words?: SomeWords<LinkPreviewWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -66,16 +66,12 @@ export function LinkPreview({
   loading = false,
   onPress,
   onRemove,
-  removeLabel,
-  loadingLabel,
+  words: ownWords,
   style,
   entrance,
 }: LinkPreviewProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('linkPreview', englishWords, {
-    removePreview: removeLabel,
-    loadingPreview: loadingLabel,
-  })
+  const words = useWords('linkPreview', englishWords, ownWords)
   const design = useDesign()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
 

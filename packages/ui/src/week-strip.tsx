@@ -27,7 +27,7 @@ import {
 } from './design-provider'
 import { useDirection } from './direction'
 import { drawInsideRing } from './inside-ring'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -80,14 +80,11 @@ interface WeekStripProps {
   defaultValue?: Date | null
   onValueChange?: (day: Date) => void
   marks?: readonly WeekStripMark[]
-  formatMarks?: (count: number) => string
+  words?: SomeWords<WeekStripWords>
   minDate?: Date
   maxDate?: Date
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
   locale?: string
-  previousLabel?: string
-  nextLabel?: string
-  todayLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -131,22 +128,14 @@ export function WeekStrip({
   defaultValue = null,
   onValueChange,
   marks = [],
-  formatMarks,
+  words: ownWords,
   minDate,
   maxDate,
   weekStartsOn: ownWeekStart,
   locale: ownLocale,
-  previousLabel,
-  nextLabel,
-  todayLabel,
   style,
 }: WeekStripProps) {
-  const words = useWords('weekStrip', englishWords, {
-    previousWeek: previousLabel,
-    nextWeek: nextLabel,
-    today: todayLabel,
-    marked: formatMarks,
-  })
+  const words = useWords('weekStrip', englishWords, ownWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()

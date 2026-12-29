@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import type { DocumentViewerLabels } from './document-viewer-words'
+import type { DocumentViewerWords } from './document-viewer-words'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { neverScrolls } from './web-touches'
@@ -27,7 +27,7 @@ interface DocumentRailProps {
   marks: readonly RailMark[]
   pageNumber: number
   pageCount: number
-  labels: DocumentViewerLabels
+  labels: DocumentViewerWords
   onProgressChange: (progress: number) => void
   onPageChange: (pageNumber: number) => void
   onFlyingChange: (isFlying: boolean) => void

@@ -10,10 +10,12 @@ export const socialButtonPlayground = createPlayground({
   importsByPath: { 'touchmade/social-button': { SocialButton } },
   start: (
     <SocialButton
-      doneLabel={copy.showcaseWelcome}
-      failedLabel={copy.showcaseTryAgain}
+      words={{
+        finished: copy.showcaseWelcome,
+        failed: copy.showcaseTryAgain,
+        loading: copy.showcaseOpeningGoogle,
+      }}
       label={copy.showcaseGoogle}
-      loadingLabel={copy.showcaseOpeningGoogle}
       platform="google"
       status="loading"
     />

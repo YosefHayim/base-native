@@ -40,14 +40,14 @@ import { ButtonUnreadCount } from './button-unread-count'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { useIsRightToLeft } from './moving-marker'
 import { pressedButton } from './pressed-button'
 import { Text } from './text'
 import {
-  type DescribeUnread,
   englishUnreadCountWords,
   readUnreadLabel,
+  type UnreadCountWords,
 } from './unread-count-words'
 import { useButtonQuestion } from './use-button-question'
 import { useReducedMotion } from './use-reduced-motion'
@@ -103,9 +103,7 @@ interface ButtonProps {
   disabled?: boolean
   status?: ButtonStatus
   onStatusChange?: (nextStatus: ButtonStatus) => void
-  loadingLabel?: string
-  doneLabel?: string
-  failedLabel?: string
+  words?: SomeWords<ButtonWords & UnreadCountWords>
   // Beside the failed button, which then stays failed until the next try.
   failedReason?: string
   // Asked before `onPress`. The button comes apart into the two answers.
@@ -114,7 +112,6 @@ interface ButtonProps {
   disabledReason?: string
   count?: number | null
   hasDot?: boolean
-  describeUnread?: DescribeUnread
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -132,15 +129,12 @@ export function Button({
   icon,
   status,
   onStatusChange,
-  loadingLabel,
-  doneLabel,
-  failedLabel,
+  words: ownWords,
   failedReason,
   confirm,
   disabledReason,
   count,
   hasDot,
-  describeUnread,
   style,
   entrance,
 }: ButtonProps) {
@@ -168,14 +162,8 @@ export function Button({
     onStatusChange,
     staysFailed: failedReason != null,
   })
-  const words = useWords('button', englishWords, {
-    loading: loadingLabel,
-    finished: doneLabel,
-    failed: failedLabel,
-  })
-  const unreadWords = useWords('unreadCount', englishUnreadCountWords, {
-    unread: describeUnread,
-  })
+  const words = useWords('button', englishWords, ownWords)
+  const unreadWords = useWords('unreadCount', englishUnreadCountWords, ownWords)
   const statusWords = {
     loadingLabel: words.loading,
     doneLabel: words.finished,

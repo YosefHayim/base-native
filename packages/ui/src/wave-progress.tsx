@@ -17,6 +17,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { mixAmounts, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
@@ -49,7 +50,7 @@ interface WaveProgressProps {
   paused?: boolean
   size?: WaveProgressSize
   label?: string
-  pausedLabel?: string
+  words?: SomeWords<typeof englishWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -79,13 +80,13 @@ export function WaveProgress({
   paused = false,
   size = 'md',
   label,
-  pausedLabel,
+  words: ownWords,
   style,
   entrance,
 }: WaveProgressProps) {
   const words = useWords('waveProgress', englishWords, {
-    progress: label,
-    paused: pausedLabel,
+    ...ownWords,
+    progress: label ?? ownWords?.progress,
   })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

@@ -78,7 +78,11 @@ export function AudioPlayerPreview() {
             <DirectionProvider direction="rtl">
               <AudioPlayer
                 chapters={copy.hebrewParts}
-                finerLabel={copy.hebrewFiner}
+                words={{
+                  finer: copy.hebrewFiner,
+                  positionInRecording: copy.hebrewPlace,
+                  scrubHint: copy.hebrewHint,
+                }}
                 levels={tracks.ferry.levels}
                 loading={hebrew.isLoading}
                 onPlayingChange={hebrew.setIsPlaying}
@@ -87,8 +91,6 @@ export function AudioPlayerPreview() {
                 onVolumeChange={hebrew.setVolume}
                 playing={hebrew.isPlaying}
                 position={hebrew.position}
-                positionLabel={copy.hebrewPlace}
-                scrubHint={copy.hebrewHint}
                 seconds={tracks.ferry.seconds}
                 skipSeconds={5}
                 speed={hebrew.speed}

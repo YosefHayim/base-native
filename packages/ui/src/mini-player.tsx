@@ -18,6 +18,7 @@ import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import {
   BarProgress,
   FocusEdge,
@@ -83,7 +84,7 @@ interface MiniPlayerProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   panel?: ReactNode
-  panelLabel?: string
+  words?: SomeWords<MiniPlayerWords>
   panelOpen?: boolean
   defaultPanelOpen?: boolean
   onPanelOpenChange?: (open: boolean) => void
@@ -91,11 +92,6 @@ interface MiniPlayerProps {
   tabBarHeight?: number
   topInset?: number
   bottomInset?: number
-  openLabel?: string
-  closeLabel?: string
-  playLabel?: string
-  pauseLabel?: string
-  nextLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -137,7 +133,7 @@ export function MiniPlayer({
   defaultOpen = false,
   onOpenChange,
   panel,
-  panelLabel,
+  words: ownWords,
   panelOpen,
   defaultPanelOpen = false,
   onPanelOpenChange,
@@ -145,21 +141,9 @@ export function MiniPlayer({
   tabBarHeight = 0,
   topInset = 0,
   bottomInset = 0,
-  openLabel,
-  closeLabel,
-  playLabel,
-  pauseLabel,
-  nextLabel,
   style,
 }: MiniPlayerProps) {
-  const words = useWords('miniPlayer', englishWords, {
-    lyrics: panelLabel,
-    openPlayer: openLabel,
-    closePlayer: closeLabel,
-    play: playLabel,
-    pause: pauseLabel,
-    next: nextLabel,
-  })
+  const words = useWords('miniPlayer', englishWords, ownWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

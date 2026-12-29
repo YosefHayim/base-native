@@ -11,12 +11,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import { writeMoney } from './money-text'
@@ -101,7 +101,7 @@ interface OrderSummaryProps extends OrderAmounts {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   variant?: OrderSummaryVariant
-  labels?: Partial<OrderSummaryLabels>
+  words?: SomeWords<OrderSummaryWords>
   numberEffect?: NumberEffect
   // Between the lines and the sums, such as a coupon field.
   children?: ReactNode
@@ -146,7 +146,7 @@ export function OrderSummary({
   defaultOpen = false,
   onOpenChange,
   variant = 'outline',
-  labels: ownLabels,
+  words: ownWords,
   numberEffect,
   children,
   style,
@@ -158,8 +158,8 @@ export function OrderSummary({
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
   const labels = useWords('orderSummary', englishWords, {
-    ...ownLabels,
-    title: ownTitle,
+    ...ownWords,
+    title: ownTitle ?? ownWords?.title,
   })
   const parts = listOrderParts({
     lines,

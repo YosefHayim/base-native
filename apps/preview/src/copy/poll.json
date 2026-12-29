@@ -144,34 +144,9 @@
       "notes": "Dims the poll and blocks it. Off by default."
     },
     {
-      "name": "voteLabel",
-      "kind": "string",
-      "notes": "The button that sends several answers. Default Vote."
-    },
-    {
-      "name": "changeLabel",
-      "kind": "string",
-      "notes": "The button that opens several answers again. Default Change my vote."
-    },
-    {
-      "name": "closedLabel",
-      "kind": "string",
-      "notes": "Stands where the time was. Default Closed."
-    },
-    {
-      "name": "formatVotes",
-      "kind": "(totalVotes: number) => string",
-      "notes": "Writes the number of votes. Default 41 votes."
-    },
-    {
-      "name": "formatTimeLeft",
-      "kind": "(secondsLeft: number) => string",
-      "notes": "Writes the time left. Default 12 min left."
-    },
-    {
-      "name": "describeResult",
-      "kind": "(label: string, count: PollCount) => string",
-      "notes": "What a screen reader says for an answer with its result."
+      "name": "words",
+      "kind": "Partial<PollWords>",
+      "notes": "Replace only the words you want: vote, changeVote, closed, votes, daysLeft, hoursLeft, minutesLeft, secondsLeft and describeResult. The others stay English."
     },
     {
       "name": "style",

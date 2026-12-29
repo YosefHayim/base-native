@@ -51,7 +51,7 @@
   "differentName": "Only differences from the start",
   "differentApi": "defaultDifferencesOnly",
   "twoName": "Two plans",
-  "twoApi": "differencesLabel=\"What changes\"",
+  "twoApi": "words={{ onlyDifferences: 'What changes' }}",
   "twoLabel": "Phone contract",
   "twoDifferences": "What changes",
   "twoPlans": [
@@ -104,19 +104,9 @@
       "notes": "Whether rows that are the same start hidden. Off by default."
     },
     {
-      "name": "differencesLabel",
-      "kind": "string",
-      "notes": "Words on the button that hides them. It is only there when some rows are the same. Default Only differences."
-    },
-    {
-      "name": "includedLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for a check. Default Included."
-    },
-    {
-      "name": "missingLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for a dash. Default Not included."
+      "name": "words",
+      "kind": "Partial<PlanComparisonWords>",
+      "notes": "Replace only the words you want: onlyDifferences, included and notIncluded. The others stay English."
     },
     {
       "name": "style",

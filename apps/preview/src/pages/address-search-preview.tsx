@@ -51,7 +51,7 @@ export function AddressSearchPreview() {
             defaultValue={copy.germanAddress}
             fields={germanFields}
             label={copy.germanLabel}
-            labels={germanLabels}
+            words={germanLabels}
             onSearch={searchExampleAddresses}
           />
         </SampleCase>

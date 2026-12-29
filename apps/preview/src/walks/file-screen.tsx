@@ -134,7 +134,7 @@ function PhotoScreen({ file, photos, insets, onBack }: FileScreenProps) {
         defaultIndex={Math.max(0, firstPlace)}
         defaultOpen={true}
         entrance="none"
-        labels={pictureWords}
+        words={pictureWords}
         pictures={photos.map(function describePhoto(photo) {
           const picture = { address: photo.address, label: photo.name }
 

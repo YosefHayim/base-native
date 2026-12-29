@@ -25,6 +25,7 @@ import {
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -73,7 +74,7 @@ interface ApprovalCardProps {
   defaultValue?: ApprovalValue
   onValueChange?: (value: ApprovalValue) => void
   timeLabel?: string
-  labels?: Partial<ApprovalLabels>
+  words?: SomeWords<ApprovalCardWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -93,7 +94,7 @@ export function ApprovalCard({
   defaultValue = 'waiting',
   onValueChange,
   timeLabel,
-  labels,
+  words: ownWords,
   style,
 }: ApprovalCardProps) {
   const design = useDesign()
@@ -106,7 +107,7 @@ export function ApprovalCard({
   const [buttonsWidth, setButtonsWidth] = useState(0)
 
   const shownValue = value ?? storedValue
-  const shownLabels = useWords('approvalCard', englishWords, labels)
+  const shownLabels = useWords('approvalCard', englishWords, ownWords)
   const riskLabel = ownRiskLabel ?? pickRiskWords(risk, shownLabels)
   const answerWords = pickAnswerWords(shownValue, shownLabels)
   const isWaiting = shownValue == 'waiting'

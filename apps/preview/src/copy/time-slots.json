@@ -154,7 +154,7 @@
       "notes": "Adds a button to load the times again."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<TimeSlotsWords>",
       "notes": "Other words, such as morning or nextFree. The app's words by default."
     },

@@ -24,6 +24,7 @@ import { useIsRightToLeft } from './chart-axis'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { CloseMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -86,10 +87,7 @@ interface NotificationStackProps {
   onPress?: (notificationName: string) => void
   // Without it nothing can be swiped away.
   onRemove?: (notificationNames: readonly string[]) => void
-  countLabel?: string
-  showLessLabel?: string
-  clearLabel?: string
-  removeLabel?: string
+  words?: SomeWords<NotificationStackWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -118,19 +116,12 @@ export function NotificationStack({
   onOpenChange,
   onPress,
   onRemove,
-  countLabel,
-  showLessLabel,
-  clearLabel,
-  removeLabel,
+  words: ownWords,
   style,
   entrance,
 }: NotificationStackProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('notificationStack', englishWords, {
-    showLess: showLessLabel,
-    clearAll: clearLabel,
-    remove: removeLabel,
-  })
+  const words = useWords('notificationStack', englishWords, ownWords)
   const { fontScale } = useWindowDimensions()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -151,11 +142,7 @@ export function NotificationStack({
   const listedNames = notifications.map(readName)
   const listKey = listedNames.join(' ')
   const [knownList, setKnownList] = useState(listKey)
-  let spokenCount = words.countNotifications(count)
-
-  if (countLabel != null) {
-    spokenCount = `${count} ${countLabel}`
-  }
+  const spokenCount = words.countNotifications(count)
 
   const [shownHeight] = useState(function createShownHeight() {
     return new Animated.Value(height)

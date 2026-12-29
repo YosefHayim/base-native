@@ -12,7 +12,7 @@ export function AudioPlayerSample() {
       <AudioPlayer
         levels={tracks.umbrella.levels}
         position={19}
-        positionLabel={copy.sampleLabel}
+        words={{ positionInRecording: copy.sampleLabel }}
         seconds={tracks.umbrella.seconds}
         speeds={oneSpeed}
       />

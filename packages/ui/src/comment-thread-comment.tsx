@@ -14,7 +14,7 @@ import {
   hasWords,
   type ThreadComment,
 } from './comment-thread-rules'
-import type { CommentThreadLabels } from './comment-thread-words'
+import type { CommentThreadWords } from './comment-thread-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
@@ -25,7 +25,7 @@ import { useUndoHold, useUndoSeconds } from './use-undo-hold'
 
 interface CommentRowProps {
   comment: ThreadComment
-  labels: CommentThreadLabels
+  labels: CommentThreadWords
   canChange: boolean
   // A fine line leads down to the next one.
   hasNext: boolean
@@ -200,7 +200,7 @@ export function CommentRow({
 }
 
 interface LeavingCommentProps {
-  labels: CommentThreadLabels
+  labels: CommentThreadWords
   onCommit: () => void
   onCountingChange: (isCounting: boolean) => void
 }
@@ -231,7 +231,7 @@ function LeavingComment({
         paused={isHeld}
         seconds={seconds}
         size="sm"
-        undoLabel={labels.undo}
+        words={{ undo: labels.undo }}
         variant="outline"
       />
     </View>

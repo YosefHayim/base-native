@@ -84,7 +84,7 @@ export function WaysPage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       insets={insets}
       line={words.line.replace('{account}', account)}
       title={words.title}
@@ -186,7 +186,7 @@ export function KeyPage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           {canRetry && (
@@ -255,7 +255,7 @@ export function PhonePage({
 }: PhonePageProps) {
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <ScreenButton
           isWaiting={isSending}
@@ -337,7 +337,7 @@ export function CodePage({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <ScreenButton
           isWaiting={isSending}

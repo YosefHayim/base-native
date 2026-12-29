@@ -52,7 +52,7 @@ function WalkCard({ layout, place }: WalkCardProps) {
 
   return (
     <ExpandingCard
-      closeLabel={copy.close}
+      words={{ close: copy.close }}
       description={describeWalk(walk, isPlanned)}
       layout={layout}
       picture={<MadeiraPicture place={place} />}

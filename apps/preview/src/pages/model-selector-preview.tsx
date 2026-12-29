@@ -64,7 +64,7 @@ export function ModelSelectorPreview() {
           <DirectionProvider direction="rtl">
             <ModelSelector
               defaultValue={{ modelId: 'heron', thinking: 'balanced' }}
-              labels={copy.hebrewLabels}
+              words={copy.hebrewLabels}
               models={hebrewModels}
             />
           </DirectionProvider>

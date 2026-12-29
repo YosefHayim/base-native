@@ -162,8 +162,8 @@
       "notes": "Runs when that picture is pressed."
     },
     {
-      "name": "labels",
-      "kind": "Partial<CameraCaptureLabels>",
+      "name": "words",
+      "kind": "Partial<CameraCaptureWords>",
       "notes": "What a screen reader says: modes, takePicture, startFilming, stopFilming, zoom, grid, flip and lastPicture. English by default."
     },
     {

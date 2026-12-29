@@ -56,7 +56,7 @@ export const fileBrowserPlayground = createPlayground({
     'defaultLayout',
     'defaultOrder',
     'folderId',
-    'labels',
+    'words',
   ],
   dataTypes: {
     entries: 'BrowserEntry[]',

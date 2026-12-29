@@ -34,6 +34,7 @@ import {
   type PanelAlign,
   type PanelSide,
 } from './floating-panel-rules'
+import type { SomeWords } from './language'
 import { ChevronDownMark, CloseMark } from './marks'
 import { opensPanel } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
@@ -129,8 +130,7 @@ interface ComboboxProps {
 interface ComboboxInputProps {
   // What a screen reader says. Nothing is shown.
   label?: string
-  openLabel?: string
-  clearLabel?: string
+  words?: SomeWords<ComboboxWords>
   children?: ReactNode
   disabled?: boolean
   showTrigger?: boolean
@@ -190,7 +190,7 @@ interface ComboboxChipsProps {
 
 interface ComboboxChipProps {
   children: ReactNode
-  removeLabel?: string
+  words?: SomeWords<ComboboxWords>
   showRemove?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -451,8 +451,7 @@ export function Combobox(props: ComboboxProps) {
 
 export function ComboboxInput({
   label,
-  openLabel,
-  clearLabel,
+  words: ownWords,
   children,
   disabled = false,
   showTrigger = true,
@@ -468,10 +467,7 @@ export function ComboboxInput({
   const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
   const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
-  const words = useWords('combobox', englishWords, {
-    showChoices: openLabel,
-    clearChoice: clearLabel,
-  })
+  const words = useWords('combobox', englishWords, ownWords)
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
@@ -822,13 +818,11 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
-  removeLabel,
+  words: ownWords,
   showRemove = true,
   style,
 }: ComboboxChipProps) {
-  const words = useWords('combobox', englishWords, {
-    removeChoice: removeLabel,
-  })
+  const words = useWords('combobox', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()

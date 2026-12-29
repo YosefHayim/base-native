@@ -193,8 +193,8 @@
       "notes": "Shows under the results. Some address services ask for their name there."
     },
     {
-      "name": "labels",
-      "kind": "Partial<AddressSearchLabels>",
+      "name": "words",
+      "kind": "Partial<AddressSearchWords>",
       "notes": "Other words for byHand, searchAgain, clear, searching, optional, noMatch, failed, tryAgain and found."
     },
     {

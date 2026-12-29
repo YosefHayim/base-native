@@ -85,8 +85,8 @@
       "notes": "Default: false. Shows the gradient, but nothing can be changed."
     },
     {
-      "name": "GradientPicker labels",
-      "kind": "Partial<GradientPickerLabels>",
+      "name": "GradientPicker words",
+      "kind": "Partial<GradientPickerWords>",
       "notes": "The words for this one. Words for the whole app go into its list of words."
     },
     {

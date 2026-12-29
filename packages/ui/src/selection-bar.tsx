@@ -15,6 +15,7 @@ import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { listShownActions } from './selection-bar-actions'
 import { AnimatedText, Text } from './text'
@@ -62,8 +63,7 @@ interface SelectionBarProps {
   count: number
   actions?: readonly SelectionBarAction[]
   onClear?: () => void
-  formatCount?: ((count: number) => string) | undefined
-  clearLabel?: string
+  words?: SomeWords<SelectionBarWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -100,14 +100,10 @@ export function SelectionBar({
   count,
   actions,
   onClear,
-  formatCount,
-  clearLabel,
+  words: ownWords,
   style,
 }: SelectionBarProps) {
-  const words = useWords('selectionBar', englishWords, {
-    selected: formatCount,
-    clearSelection: clearLabel,
-  })
+  const words = useWords('selectionBar', englishWords, ownWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

@@ -45,7 +45,7 @@ export function SplitButtonShowcase() {
           actions={actions}
           entrance="none"
           label={way?.label ?? ''}
-          menuLabel={copy.menuLabel}
+          words={{ moreOptions: copy.menuLabel }}
           onPress={publish}
           size="lg"
           style={looks.button}

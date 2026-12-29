@@ -118,7 +118,7 @@ export function CheckEmailScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         onOpenMail != null && (
           <ScreenButton label={words.openMail} onPress={onOpenMail} />

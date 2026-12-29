@@ -30,7 +30,7 @@
   "hoursName": "Hours and minutes",
   "hoursApi": "units={['hours', 'minutes']}",
   "wordsName": "Own words",
-  "wordsApi": "units={['days', 'hours']}\nlabels={{ days: 'Tage', hours: 'Stunden' }}",
+  "wordsApi": "units={['days', 'hours']}\nwords={{ days: 'Tage', hours: 'Stunden' }}",
   "germanLabels": {
     "days": "Tage",
     "hours": "Stunden"
@@ -65,19 +65,14 @@
       "notes": "Default days, hours, minutes and seconds. Always shown from large to small."
     },
     {
-      "name": "labels",
-      "kind": "Partial<Record<CountdownUnit, string>>",
-      "notes": "The word of each unit. Default Days, Hours, Minutes and Seconds in boxes, and d, h, m and s in a line."
+      "name": "words",
+      "kind": "Partial<CountdownWords>",
+      "notes": "Replace only the words you want: days, hours, minutes, seconds, shortDays, shortHours, shortMinutes, shortSeconds, countDays, countHours, countMinutes, timeLeft, lastMinute and timeIsUp. The others stay English."
     },
     {
       "name": "onEnd",
       "kind": "() => void",
       "notes": "Runs once when time is over, and also when it is over already on the first screen."
-    },
-    {
-      "name": "describeTimeLeft",
-      "kind": "(parts: readonly CountdownPart[]) => string",
-      "notes": "What a screen reader says. Default English, without the seconds: 2 days, 4 hours left."
     },
     {
       "name": "numberEffect",

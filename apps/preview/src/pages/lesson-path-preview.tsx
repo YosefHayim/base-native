@@ -12,7 +12,7 @@ export function LessonPathPreview() {
           <LessonPath
             doneCount={0}
             label={copy.startLabel}
-            startLabel={copy.startWord}
+            words={{ start: copy.startWord }}
             steps={firstAidSteps}
           />
         </SampleCase>

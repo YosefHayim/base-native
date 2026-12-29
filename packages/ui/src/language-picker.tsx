@@ -41,7 +41,7 @@ interface LanguagePickerProps {
   onContinue?: (code: string) => void
   onBack?: () => void
   insets?: ScreenInsets
-  labels?: SomeWords<LanguagePickerWords>
+  words?: SomeWords<LanguagePickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -61,12 +61,12 @@ export function LanguagePicker({
   onContinue,
   onBack,
   insets,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: LanguagePickerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('languagePicker', englishLanguagePickerWords, labels)
+  const words = useWords('languagePicker', englishLanguagePickerWords, ownWords)
   const locale = useLocale()
   const vibrate = useVibration()
   const phoneLocale = usePhoneLocale(phoneLanguage)
@@ -126,7 +126,7 @@ export function LanguagePicker({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <ContinueFooter
           disabled={disabled}

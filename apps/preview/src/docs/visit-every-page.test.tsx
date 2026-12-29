@@ -2,8 +2,6 @@ import type { ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
-import datePickerCopy from '@/copy/date-picker.json'
-
 import { catalogueSamples } from './catalogue-samples'
 
 interface Visit {
@@ -112,11 +110,7 @@ async function drawAllPages(visit: Visit): Promise<DrawnPages> {
   }
 
   const limitedPicker = renderToStaticMarkup(
-    <DatePicker
-      labels={datePickerCopy.labels}
-      layout="rangePresets"
-      maxDate={new Date(2026, 11, 31)}
-    />,
+    <DatePicker layout="rangePresets" maxDate={new Date(2026, 11, 31)} />,
   )
 
   drawnPages.set(LIMITED_PICKER, limitedPicker)

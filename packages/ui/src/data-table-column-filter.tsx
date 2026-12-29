@@ -51,7 +51,7 @@ export function ColumnFilter({ column }: ColumnFilterProps) {
 
 function TextFilter({ column }: ColumnFilterProps) {
   const looks = useLooks(describeLooks)
-  const { filters, labels, putFilter } = useDataTable()
+  const { filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let typedText = ''
 
@@ -67,7 +67,7 @@ function TextFilter({ column }: ColumnFilterProps) {
     <View style={looks.fields}>
       <TextField
         entrance="none"
-        label={`${column.heading} ${labels.contains}`}
+        label={`${column.heading} ${words.contains}`}
         onChangeText={handleType}
         placeholder=""
         value={typedText}
@@ -78,7 +78,7 @@ function TextFilter({ column }: ColumnFilterProps) {
 
 function RangeFilter({ column }: ColumnFilterProps) {
   const looks = useLooks(describeLooks)
-  const { filters, labels, putFilter } = useDataTable()
+  const { filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let startingLeast = ''
   let startingMost = ''
@@ -116,7 +116,7 @@ function RangeFilter({ column }: ColumnFilterProps) {
       <TextField
         entrance="none"
         kind="number"
-        label={labels.from}
+        label={words.from}
         onChangeText={handleLeast}
         placeholder="0"
         style={looks.rangeField}
@@ -125,7 +125,7 @@ function RangeFilter({ column }: ColumnFilterProps) {
       <TextField
         entrance="none"
         kind="number"
-        label={labels.to}
+        label={words.to}
         onChangeText={handleMost}
         placeholder=""
         style={looks.rangeField}
@@ -138,7 +138,7 @@ function RangeFilter({ column }: ColumnFilterProps) {
 // One day means from that day on, a second day closes the span.
 function DateFilter({ column }: ColumnFilterProps) {
   const looks = useLooks(describeLooks)
-  const { allLines, filters, labels, putFilter } = useDataTable()
+  const { allLines, filters, words, putFilter } = useDataTable()
   const filter = findFilter(filters, column.id)
   let earliest: string | null = null
   let latest: string | null = null
@@ -169,7 +169,7 @@ function DateFilter({ column }: ColumnFilterProps) {
   const firstChosenDay = earliest ?? latest
   const hasOneEnd = (earliest == null) != (latest == null)
   let chosenSpan: CalendarSpan | null = null
-  let turnAroundLabel = labels.byDayInstead
+  let turnAroundLabel = words.byDayInstead
 
   if (firstChosenDay != null) {
     chosenSpan = { from: readDay(firstChosenDay), to: null }
@@ -180,7 +180,7 @@ function DateFilter({ column }: ColumnFilterProps) {
   }
 
   if (earliest == null) {
-    turnAroundLabel = labels.fromDayInstead
+    turnAroundLabel = words.fromDayInstead
   }
 
   // Opens where the rows are, which may be years from today.

@@ -83,9 +83,9 @@
       "notes": "What a screen reader says for the sealed envelope. Default Open the letter."
     },
     {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "The words on the envelope under the open letter. A press there puts it back. Default Put it back."
+      "name": "words",
+      "kind": "Partial<EnvelopeWords>",
+      "notes": "Replace only the words you want: putBack. The others stay English."
     },
     {
       "name": "style",

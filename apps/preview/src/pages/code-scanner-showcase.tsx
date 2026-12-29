@@ -94,11 +94,13 @@ export function CodeScannerShowcase() {
         <CodeScanner
           code={code}
           entrance="none"
-          foundLabel={copy.showcaseFound}
-          invalidLabel={copy.showcaseInvalid}
+          words={{
+            found: copy.showcaseFound,
+            invalid: copy.showcaseInvalid,
+            searching: copy.showcaseSearching,
+          }}
           label={copy.showcaseLabel}
           onTorchChange={setIsTorchOn}
-          searchingLabel={copy.showcaseSearching}
           status={status}
           torch={isTorchOn}
         >

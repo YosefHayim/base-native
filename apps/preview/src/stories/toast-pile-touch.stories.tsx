@@ -66,7 +66,7 @@ function PhotoAlbum({
       })}
       <Text>Album</Text>
       <Toaster
-        closeLabel={copy.closeLabel}
+        words={{ close: copy.closeLabel }}
         duration={duration}
         showCloseButton={showCloseButton}
       />

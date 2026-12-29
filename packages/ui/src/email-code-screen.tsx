@@ -169,7 +169,7 @@ export function EmailCodeScreen({
 
   return (
     <ScreenFrame
-      backLabel={shownWords.back}
+      words={{ back: shownWords.back }}
       footer={
         <ScreenButton
           disabled={isRight}

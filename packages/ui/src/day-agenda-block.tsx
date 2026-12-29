@@ -18,7 +18,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
-export interface AgendaLabels {
+export interface AgendaWords {
   add: string
   end: string
   moveEarlier: string
@@ -55,7 +55,7 @@ interface AgendaBlockProps {
   isChangeable: boolean
   isPressable: boolean
   stepCount: number
-  labels: AgendaLabels
+  labels: AgendaWords
   hintId: string
   describeTouches: (event: AgendaEvent, grip: AgendaGrip) => BlockTouches
   onWebClick: (id: string) => void
@@ -414,7 +414,7 @@ export function readKeySteps(key: string): number {
 interface ActionChoice {
   isChangeable: boolean
   isPressable: boolean
-  labels: AgendaLabels
+  labels: AgendaWords
 }
 
 function listActions({ isChangeable, isPressable, labels }: ActionChoice) {

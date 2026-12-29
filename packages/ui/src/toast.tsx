@@ -27,6 +27,7 @@ import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords, SomeWords } from './language'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, InfoMark, WarningMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -93,7 +94,7 @@ interface ToastViewportProps extends ToastPlaceProps {
 interface ToasterProps extends ToastPlaceProps {
   duration?: number
   showCloseButton?: boolean
-  closeLabel?: string
+  words?: SomeWords<Pick<SharedWords, 'close'>>
   toasterId?: string
   entrance?: EntrancePreset
 }
@@ -196,7 +197,7 @@ function PlacedToaster({
   position = 'bottom-center',
   duration = USUAL_STAY_MILLISECONDS,
   showCloseButton = true,
-  closeLabel,
+  words: ownWords,
   topInset = 0,
   bottomInset = 0,
   toasterId,
@@ -205,7 +206,7 @@ function PlacedToaster({
 }: ToasterProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords({ close: closeLabel })
+  const words = useSharedWords(ownWords)
   const key = useId()
   const shownToasts = useShownToasts()
   const dialog = useDialogPlaces()

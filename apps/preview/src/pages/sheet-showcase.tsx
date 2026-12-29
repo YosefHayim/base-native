@@ -53,7 +53,7 @@ export function SheetShowcase() {
       />
 
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetContent closeLabel={copy.close} stops={CAFE_STOPS}>
+        <SheetContent words={{ close: copy.close }} stops={CAFE_STOPS}>
           <SheetHeader>
             <SheetTitle>{copy.showcase.sheetTitle}</SheetTitle>
           </SheetHeader>

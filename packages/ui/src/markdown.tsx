@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 import { View } from 'react-native'
+import type { SomeWords } from './language'
 
 import { readBlocks, switchTask } from './markdown-blocks'
 import { MarkdownBlocks } from './markdown-parts'
@@ -32,8 +33,7 @@ interface MarkdownProps {
   onLinkPress?: (link: string) => void
   onCopy?: (code: string) => void | Promise<void>
   size?: MarkdownSize
-  copyLabel?: string
-  copiedLabel?: string
+  words?: SomeWords<MarkdownWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -44,11 +44,10 @@ export function Markdown({
   onLinkPress,
   onCopy,
   size = 'md',
-  copyLabel,
-  copiedLabel,
+  words: ownWords,
   style,
 }: MarkdownProps) {
-  const words = useWords('markdown', englishWords, { copyCode: copyLabel })
+  const words = useWords('markdown', englishWords, ownWords)
 
   const blocks = useMemo(
     function readText() {
@@ -66,7 +65,7 @@ export function Markdown({
       return {
         size,
         copyLabel: words.copyCode,
-        copiedLabel,
+        copiedLabel: words.copied,
         copying: describeCopying(onCopy),
         onLinkPress,
         // Text that is still arriving would undo the tick.
@@ -77,7 +76,7 @@ export function Markdown({
     [
       size,
       words.copyCode,
-      copiedLabel,
+      words.copied,
       onCopy,
       onLinkPress,
       onTextChange,

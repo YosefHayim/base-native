@@ -13,6 +13,7 @@ import {
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
   drawTear,
@@ -68,9 +69,7 @@ interface ReceiptPrinterProps {
   speed?: number
   onTear?: () => void
   label?: string
-  tearLabel?: string
-  tornLabel?: string
-  printingLabel?: string
+  words?: SomeWords<typeof englishWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -84,16 +83,12 @@ export function ReceiptPrinter({
   speed = 7,
   onTear,
   label,
-  tearLabel,
-  tornLabel,
-  printingLabel,
+  words: ownWords,
   style,
 }: ReceiptPrinterProps) {
   const words = useWords('receiptPrinter', englishWords, {
-    receipt: label,
-    tearOff: tearLabel,
-    tornOff: tornLabel,
-    printing: printingLabel,
+    ...ownWords,
+    receipt: label ?? ownWords?.receipt,
   })
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

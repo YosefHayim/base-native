@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CommentFace, CommentRow, QuietButton } from './comment-thread-comment'
@@ -24,13 +23,14 @@ import {
   type ThreadComment,
 } from './comment-thread-rules'
 import {
-  type CommentThreadLabels,
+  type CommentThreadWords,
   englishCommentWords,
 } from './comment-thread-words'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useStillRows } from './use-still-rows'
 import { useWords } from './use-words'
@@ -41,7 +41,7 @@ export type {
   CommentChange,
   ThreadComment,
 } from './comment-thread-rules'
-export type { CommentThreadLabels } from './comment-thread-words'
+export type { CommentThreadWords } from './comment-thread-words'
 
 interface CommentThreadProps {
   // Oldest first. The first one is the question, the others are its answers.
@@ -62,7 +62,7 @@ interface CommentThreadProps {
   quote?: string
   onQuotePress?: () => void
   onRetry?: (commentId: string) => void
-  labels?: Partial<CommentThreadLabels>
+  words?: SomeWords<CommentThreadWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -81,11 +81,11 @@ export function CommentThread({
   quote,
   onQuotePress,
   onRetry,
-  labels: givenLabels,
+  words: ownWords,
   style,
 }: CommentThreadProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('commentThread', englishCommentWords, givenLabels)
+  const labels = useWords('commentThread', englishCommentWords, ownWords)
 
   const [ownComments, setOwnComments] = useState(defaultComments)
   const [isOwnResolved, setIsOwnResolved] = useState(defaultResolved)
@@ -408,7 +408,7 @@ interface ThreadHeadingProps {
   onQuotePress: (() => void) | undefined
   canResolve: boolean
   onResolve: () => void
-  labels: CommentThreadLabels
+  labels: CommentThreadWords
 }
 
 function ThreadHeading({
@@ -484,7 +484,7 @@ interface ResolvedLineProps {
   // Shows or hides the comments, without opening the thread again.
   onPress: () => void
   onReopen: (() => void) | false
-  labels: CommentThreadLabels
+  labels: CommentThreadWords
 }
 
 function ResolvedLine({

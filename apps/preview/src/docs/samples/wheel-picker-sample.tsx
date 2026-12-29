@@ -3,7 +3,7 @@ import {
   type WheelChoice,
   type WheelColumn,
   WheelPicker,
-  type WheelPickerLabels,
+  type WheelPickerWords,
 } from 'touchmade/wheel-picker'
 
 import copy from '@/copy/wheel-picker.json'
@@ -22,7 +22,7 @@ export function WheelPickerSample() {
           defaultValue={chosenTime}
           defaultOpen
           entrance="none"
-          labels={pickerLabels}
+          words={pickerLabels}
         />
       </View>
     </FittedSample>
@@ -42,7 +42,7 @@ function createChoice(label: string): WheelChoice {
   return { id: label, label }
 }
 
-const pickerLabels: WheelPickerLabels = {
+const pickerLabels: WheelPickerWords = {
   cancel: copy.cancel,
   confirm: copy.confirm,
   title: copy.whenTitle,

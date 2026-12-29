@@ -8,7 +8,7 @@ import {
   type PageStep,
 } from './calendar-periods'
 import {
-  type CalendarLabels,
+  type CalendarWords,
   readPageWords,
   writePageTitle,
 } from './calendar-words'
@@ -29,7 +29,7 @@ export type CalendarButtonVariant = 'ghost' | 'default'
 interface CalendarCaptionProps {
   page: CalendarPage
   limits: CalendarLimits
-  labels: CalendarLabels
+  labels: CalendarWords
   captionLayout: CalendarCaptionLayout
   buttonVariant: CalendarButtonVariant
   isMonthKnown: boolean

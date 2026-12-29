@@ -17,7 +17,7 @@ import {
   type DocumentHit,
   type DocumentPage,
 } from './document-viewer-rules'
-import type { DocumentViewerLabels } from './document-viewer-words'
+import type { DocumentViewerWords } from './document-viewer-words'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -29,7 +29,7 @@ interface SmallPagesProps {
   onPagePress: (pageNumber: number) => void
   // Beside the pages where there is room, under them on a phone.
   orientation: 'vertical' | 'horizontal'
-  labels: DocumentViewerLabels
+  labels: DocumentViewerWords
 }
 
 export function SmallPages({

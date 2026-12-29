@@ -60,7 +60,7 @@ export function CouponFieldPreview() {
           <CouponField
             currency="EUR"
             defaultValue={germanCoupon}
-            labels={germanLabels}
+            words={germanLabels}
             locale="de-DE"
             onCheck={checkPotteryCode}
           />

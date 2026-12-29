@@ -87,7 +87,7 @@ export function ToastShowcase() {
       </View>
 
       <Toaster
-        closeLabel={copy.closeLabel}
+        words={{ close: copy.closeLabel }}
         position="top-center"
         toasterId={ROTA_TOASTER}
       />

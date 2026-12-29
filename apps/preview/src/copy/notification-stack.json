@@ -134,24 +134,9 @@
       "notes": "Runs with the names that were swiped away. Take them out of the list. Without it nothing can be swiped."
     },
     {
-      "name": "countLabel",
-      "kind": "string",
-      "notes": "What a screen reader says after the number in the pile. Default notifications."
-    },
-    {
-      "name": "showLessLabel",
-      "kind": "string",
-      "notes": "Words on the button that piles them up again. Default Show less."
-    },
-    {
-      "name": "clearLabel",
-      "kind": "string",
-      "notes": "Words on the button that takes them all away. Default Clear all."
-    },
-    {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for taking one away. Default Remove."
+      "name": "words",
+      "kind": "Partial<NotificationStackWords>",
+      "notes": "Replace only the words you want: countNotifications, showLess, clearAll and remove. The others stay English."
     },
     {
       "name": "style",

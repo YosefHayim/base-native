@@ -113,7 +113,6 @@ export function ImageViewerPreview() {
             <ImageViewer
               entrance="none"
               open={isFrameOpen}
-              labels={copy.labels}
               onOpenChange={handleFrameOpenChange}
               onIndexChange={handleFramePlaceChange}
               pictures={copy.pictures}
@@ -124,7 +123,6 @@ export function ImageViewerPreview() {
             <ImageViewer
               entrance="none"
               open={isScreenOpen}
-              labels={copy.labels}
               onOpenChange={handleScreenOpenChange}
               onIndexChange={handleScreenPlaceChange}
               pictures={copy.pictures}

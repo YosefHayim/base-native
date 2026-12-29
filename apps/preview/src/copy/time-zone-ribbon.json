@@ -23,13 +23,13 @@
   "daysTitle": "Across midnight",
   "daysNote": "The first city is home. A city in another day says which one.",
   "nextDayName": "Already tomorrow",
-  "nextDayApi": "nextDayLabel=\"Fri\"",
+  "nextDayApi": "words={{ nextDay: 'Fri' }}",
   "nextDayCities": [
     { "name": "San Francisco", "offset": -480 },
     { "name": "Tokyo", "offset": 540 }
   ],
   "previousDayName": "Still yesterday",
-  "previousDayApi": "previousDayLabel=\"Wed\"",
+  "previousDayApi": "words={{ dayBefore: 'Wed' }}",
   "previousDayCities": [
     { "name": "Auckland", "offset": 780 },
     { "name": "Honolulu", "offset": -600 }
@@ -89,29 +89,9 @@
       "notes": "What a screen reader calls the ribbon. Default Time."
     },
     {
-      "name": "sharedLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds in the marked hours. Default Everyone is at work."
-    },
-    {
-      "name": "previousDayLabel",
-      "kind": "string",
-      "notes": "Stands beside a time in the day before the first city's. Default Day before."
-    },
-    {
-      "name": "nextDayLabel",
-      "kind": "string",
-      "notes": "Stands beside a time in the day after the first city's. Default Next day."
-    },
-    {
-      "name": "morningLabel",
-      "kind": "string",
-      "notes": "The word for the morning on a 12-hour clock. Default AM."
-    },
-    {
-      "name": "afternoonLabel",
-      "kind": "string",
-      "notes": "The word for the afternoon on a 12-hour clock. Default PM."
+      "name": "words",
+      "kind": "Partial<TimeZoneRibbonWords>",
+      "notes": "Replace only the words you want: everyoneAtWork, dayBefore, nextDay, morning and afternoon. The others stay English."
     },
     {
       "name": "disabled",

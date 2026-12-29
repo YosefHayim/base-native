@@ -49,7 +49,7 @@ export function DictationButtonShowcase() {
             listening={voice.isListening}
             onChangeText={setText}
             onListeningChange={voice.changeListening}
-            stopLabel={copy.stopLabel}
+            words={{ stopDictating: copy.stopLabel }}
             text={text}
           />
         }

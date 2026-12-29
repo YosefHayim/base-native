@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { ChevronDownMark } from './marks'
 import { ShimmerText } from './shimmer-text'
 import { Text } from './text'
@@ -64,9 +65,7 @@ interface ThinkingTrailProps {
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
   doneLabel?: string
-  workingLabel?: string
-  waitingLabel?: string
-  failedLabel?: string
+  words?: SomeWords<ThinkingTrailWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -85,18 +84,12 @@ export function ThinkingTrail({
   defaultOpen,
   onOpenChange,
   doneLabel,
-  workingLabel,
-  waitingLabel,
-  failedLabel,
+  words: ownWords,
   style,
 }: ThinkingTrailProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('thinkingTrail', englishWords, {
-    working: workingLabel,
-    waiting: waitingLabel,
-    failed: failedLabel,
-  })
+  const words = useWords('thinkingTrail', englishWords, ownWords)
   const doneHeading = doneLabel ?? words.stepCount(steps.length)
   const progress = readTrailProgress(steps, isBusy)
   const { isOpen, changeOpen } = useControlledOpen(

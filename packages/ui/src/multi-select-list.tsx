@@ -34,7 +34,7 @@ import { SearchLine } from './search-line'
 import { Text } from './text'
 import { useRowHeight } from './use-row-height'
 
-export interface MultiSelectLabels extends Pick<SharedWords, 'search'> {
+export interface MultiSelectWords extends Pick<SharedWords, 'search'> {
   selectAll: string
   clearAll: string
   nothingFound: string
@@ -50,7 +50,7 @@ interface OptionListProps {
   limit: number | null
   showSearch: boolean
   showSelectAll: boolean
-  labels: MultiSelectLabels
+  labels: MultiSelectWords
 }
 
 interface OptionRowProps {

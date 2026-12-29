@@ -16,6 +16,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import type { SomeWords } from './language'
 import type { SceneChoice, ThemeChange } from './scene-choice'
 import { drawSunAndMoon } from './sun-and-moon'
 import { Text } from './text'
@@ -55,8 +56,7 @@ interface ThemeToggleProps {
   // The name of an effect, or a whole scene such as skeletonScene.
   spread?: ThemeSpread | SceneChoice
   duration?: number
-  lightLabel?: string
-  darkLabel?: string
+  words?: SomeWords<ThemeToggleWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -70,17 +70,13 @@ export function ThemeToggle({
   onColorModeChange,
   spread,
   duration,
-  lightLabel,
-  darkLabel,
+  words: ownWords,
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const stateLabelId = useId()
-  const words = useWords('themeToggle', englishWords, {
-    lightThemeIsOn: lightLabel,
-    darkThemeIsOn: darkLabel,
-  })
+  const words = useWords('themeToggle', englishWords, ownWords)
   const stateLabels = {
     light: words.lightThemeIsOn,
     dark: words.darkThemeIsOn,

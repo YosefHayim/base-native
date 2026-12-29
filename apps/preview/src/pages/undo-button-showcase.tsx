@@ -39,12 +39,11 @@ export function UndoButtonShowcase() {
 
       <View style={looks.sending}>
         <UndoButton
-          doneLabel={copy.showcase.sent}
+          words={{ jobDone: copy.showcase.sent, undo: copy.undo }}
           label={pickButtonLabel(isSent)}
           onCommit={markSent}
           onCountingChange={setIsSending}
           size="lg"
-          undoLabel={copy.undo}
         />
 
         <Text style={[looks.quiet, looks.status]}>

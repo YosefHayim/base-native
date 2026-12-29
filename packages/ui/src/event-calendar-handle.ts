@@ -12,15 +12,12 @@ import {
   type EventMove,
   isDayLong,
 } from './event-calendar-times'
-import type {
-  CalendarWriter,
-  EventCalendarLabels,
-} from './event-calendar-words'
+import type { CalendarWriter, EventCalendarWords } from './event-calendar-words'
 import type { CarryTouches } from './event-carry'
 
 // What every drawn event needs from the calendar it lies in.
 export interface EventTools {
-  labels: EventCalendarLabels
+  labels: EventCalendarWords
   writer: CalendarWriter
   now: Date | undefined
   step: number

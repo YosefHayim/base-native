@@ -3,7 +3,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { HEAD_HEIGHT } from './project-timeline-grid'
 import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
-import type { ProjectTimelineLabels } from './project-timeline-words'
+import type { ProjectTimelineWords } from './project-timeline-words'
 import { Text } from './text'
 
 export const GROUP_HEIGHT = 36
@@ -17,7 +17,7 @@ interface TimelineNamesProps {
   rowsHeight: number
   taskHeight: number
   isNarrow: boolean
-  labels: ProjectTimelineLabels
+  labels: ProjectTimelineWords
   // Where a held task would land. It stands beside its name.
   heldTaskId: string | undefined
   heldWords: string
@@ -102,7 +102,7 @@ interface TaskNameProps {
   isNarrow: boolean
   daysTooEarly: number
   heldWords: string
-  labels: ProjectTimelineLabels
+  labels: ProjectTimelineWords
   onPress: (day: Date) => void
 }
 

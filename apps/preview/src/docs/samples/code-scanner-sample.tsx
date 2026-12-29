@@ -11,7 +11,7 @@ export function CodeScannerSample() {
     <CodeScanner
       code={findSceneCode(SAMPLE_WIDTH)}
       entrance="none"
-      foundLabel={copy.sampleFound}
+      words={{ found: copy.sampleFound }}
       label={copy.sampleLabel}
       status="found"
       style={looks.scanner}

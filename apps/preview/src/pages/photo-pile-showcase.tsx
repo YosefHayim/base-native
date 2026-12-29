@@ -135,11 +135,10 @@ export function PhotoPileShowcase() {
   return (
     <ShowcaseSheet>
       <PhotoPile
-        closeLabel={copy.closeLabel}
+        words={{ putsPhotoBack: copy.closeLabel, opensPhoto: copy.openLabel }}
         description={copy.tripDates}
         items={MADEIRA_PHOTOS}
         label={copy.tripName}
-        openLabel={copy.openLabel}
       />
     </ShowcaseSheet>
   )

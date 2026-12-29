@@ -89,7 +89,7 @@ function PickerInTown({ place, onConfirm }: PickerInTownProps) {
   return (
     <LocationPicker
       entrance="none"
-      labels={labels}
+      words={labels}
       onConfirm={onConfirm}
       onFindAddress={town.findAddress}
       onFindMyPlace={findMyPlace}

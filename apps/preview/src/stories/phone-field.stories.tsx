@@ -115,15 +115,17 @@ function HebrewPhoneField() {
   return (
     <DirectionProvider direction="rtl" entrance="none">
       <PhoneField
-        closeLabel="סגירה"
+        words={{
+          closeList: 'סגירה',
+          country: 'מדינה',
+          noCountryFound: 'לא נמצאה מדינה',
+          searchCountries: 'חיפוש מדינה',
+        }}
         countries={Object.keys(hebrewNames)}
-        countryLabel="מדינה"
         countryNames={hebrewNames}
         defaultCountry="IL"
-        emptyLabel="לא נמצאה מדינה"
         entrance="none"
         label="טלפון"
-        searchLabel="חיפוש מדינה"
       />
     </DirectionProvider>
   )

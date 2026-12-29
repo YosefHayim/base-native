@@ -33,7 +33,7 @@ export const wheelPickerPlayground = createPlayground({
       <Button label={copy.showcaseChange} onPress={openPicker} />
       <WheelPicker
         columns={copy.playgroundColumns}
-        labels={pickerLabels}
+        words={pickerLabels}
         open={true}
         onOpenChange={changesSetting('open')}
       />

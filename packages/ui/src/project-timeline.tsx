@@ -34,7 +34,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { countDaysBetween } from './event-calendar-times'
 import { pickWeekStart } from './event-calendar-week'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
-import type { WeekStart } from './language'
+import type { SomeWords, WeekStart } from './language'
 import { useLocale } from './locale'
 import {
   BAR_HEIGHT,
@@ -80,7 +80,7 @@ import {
 import {
   createTimelineWriter,
   englishProjectTimelineWords,
-  type ProjectTimelineLabels,
+  type ProjectTimelineWords,
   writeSpanWithDays,
 } from './project-timeline-words'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
@@ -90,7 +90,7 @@ import { useWords } from './use-words'
 
 export type { TimelineZoom } from './project-timeline-scale'
 export type { TimelineTask } from './project-timeline-tasks'
-export type { ProjectTimelineLabels } from './project-timeline-words'
+export type { ProjectTimelineWords } from './project-timeline-words'
 
 interface ProjectTimelineProps {
   tasks?: readonly TimelineTask[]
@@ -103,7 +103,7 @@ interface ProjectTimelineProps {
   onZoomChange?: (zoom: TimelineZoom) => void
   now?: Date
   weekStartsOn?: WeekStart
-  labels?: Partial<ProjectTimelineLabels>
+  words?: SomeWords<ProjectTimelineWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -140,7 +140,7 @@ export function ProjectTimeline({
   onZoomChange,
   now,
   weekStartsOn,
-  labels,
+  words: ownWords,
   disabled = false,
   style,
   entrance,
@@ -174,7 +174,7 @@ export function ProjectTimeline({
   const allLabels = useWords(
     'projectTimeline',
     englishProjectTimelineWords,
-    labels,
+    ownWords,
   )
   const writer = createTimelineWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH

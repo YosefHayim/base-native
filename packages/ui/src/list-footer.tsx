@@ -4,7 +4,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { WarningMark } from './marks'
 import { Spinner } from './spinner'
@@ -18,11 +18,7 @@ interface ListFooterProps {
   onLoadMore: () => void
   automatic?: boolean
   onRetry?: () => void
-  moreLabel?: string
-  loadingLabel?: string
-  errorMessage?: string
-  retryLabel?: string
-  endMessage?: string
+  words?: SomeWords<ListFooterWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -76,22 +72,12 @@ export function ListFooter({
   onLoadMore,
   automatic = false,
   onRetry = onLoadMore,
-  moreLabel,
-  loadingLabel,
-  errorMessage,
-  retryLabel,
-  endMessage,
+  words: ownWords,
   style,
   entrance,
 }: ListFooterProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('listFooter', englishWords, {
-    loadMore: moreLabel,
-    loadingMore: loadingLabel,
-    loadingFailed: errorMessage,
-    tryAgain: retryLabel,
-    endReached: endMessage,
-  })
+  const words = useWords('listFooter', englishWords, ownWords)
   const spokenWords = pickSpokenWords({
     status,
     loadingLabel: words.loadingMore,

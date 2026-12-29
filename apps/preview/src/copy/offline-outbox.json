@@ -71,59 +71,9 @@
       "notes": "Drops a waiting or failed change in the list. Without it there is no remove button."
     },
     {
-      "name": "offlineLabel",
-      "kind": "string",
-      "notes": "The headline without a connection. Default Offline."
-    },
-    {
-      "name": "sendingLabel",
-      "kind": "string",
-      "notes": "The headline and row word while sending. Default Sending."
-    },
-    {
-      "name": "waitingLabel",
-      "kind": "string",
-      "notes": "Row word of a waiting change. Default Waiting."
-    },
-    {
-      "name": "sentLabel",
-      "kind": "string",
-      "notes": "Row word of a sent change. Default Sent."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Row word of a failed change. Default Not sent."
-    },
-    {
-      "name": "retryLabel",
-      "kind": "string",
-      "notes": "The retry button. Default Try again."
-    },
-    {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "The remove button. Default Remove."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Said when there is nothing. Default Nothing to send."
-    },
-    {
-      "name": "waitingCountLabel",
-      "kind": "(count: number) => string",
-      "notes": "How many still wait. Default 3 waiting."
-    },
-    {
-      "name": "failedCountLabel",
-      "kind": "(count: number) => string",
-      "notes": "How many did not go. Default 1 not sent."
-    },
-    {
-      "name": "allSentLabel",
-      "kind": "(count: number) => string",
-      "notes": "Said when all went. Default All 4 sent."
+      "name": "words",
+      "kind": "Partial<OutboxWords>",
+      "notes": "Replace only the words you want: offline, sending, waiting, sent, notSent, tryAgain, remove, nothingToSend, waitingCount, notSentCount and allSent. The others stay English."
     },
     {
       "name": "style",

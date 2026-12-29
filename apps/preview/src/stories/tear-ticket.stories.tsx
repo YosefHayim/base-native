@@ -194,9 +194,8 @@ function LockedTicket() {
     <View style={looks.door}>
       <TearTicket
         disabled={isLocked}
-        stampLabel="Used"
+        words={{ used: 'Used', tearOffStub: 'Tear off row 4' }}
         stub={<Text>Row 4</Text>}
-        tearLabel="Tear off row 4"
       >
         <Text>Harbour concert</Text>
       </TearTicket>

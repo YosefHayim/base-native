@@ -23,7 +23,7 @@ export function CardWalletPreview() {
             cards={everydayCards}
             defaultValue="library"
             label={copy.walletLabel}
-            putBackLabel={copy.putBack}
+            words={{ putBack: copy.putBack }}
           />
         </SampleCase>
 
@@ -31,7 +31,7 @@ export function CardWalletPreview() {
           <CardWallet
             cards={everydayCards}
             label={copy.walletLabel}
-            putBackLabel={copy.putBack}
+            words={{ putBack: copy.putBack }}
             variant="primary"
           />
         </SampleCase>
@@ -43,7 +43,7 @@ export function CardWalletPreview() {
             cardHeight={132}
             cards={roomCards}
             label={copy.twoLabel}
-            putBackLabel={copy.putBack}
+            words={{ putBack: copy.putBack }}
           />
         </SampleCase>
 
@@ -51,7 +51,7 @@ export function CardWalletPreview() {
           <CardWallet
             cards={loyaltyCards}
             label={copy.manyLabel}
-            putBackLabel={copy.putBack}
+            words={{ putBack: copy.putBack }}
           />
         </SampleCase>
       </SampleGroup>

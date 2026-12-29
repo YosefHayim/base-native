@@ -29,6 +29,7 @@ import {
   useVibration,
 } from './design-provider'
 import { useDirection } from './direction'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
   bendPoint,
@@ -80,8 +81,7 @@ interface TearTicketProps {
   defaultTorn?: boolean
   onTornChange?: (isTorn: boolean) => void
   layout?: TearTicketLayout
-  stampLabel?: string
-  tearLabel?: string
+  words?: SomeWords<TearTicketWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -119,16 +119,12 @@ export function TearTicket({
   defaultTorn = false,
   onTornChange,
   layout = 'horizontal',
-  stampLabel,
-  tearLabel,
+  words: ownWords,
   disabled = false,
   style,
 }: TearTicketProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('tearTicket', englishWords, {
-    used: stampLabel,
-    tearOffStub: tearLabel,
-  })
+  const words = useWords('tearTicket', englishWords, ownWords)
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()

@@ -11,11 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
-import {
-  AgendaBlock,
-  type AgendaLabels,
-  readKeySteps,
-} from './day-agenda-block'
+import { AgendaBlock, type AgendaWords, readKeySteps } from './day-agenda-block'
 import {
   type EventDrag,
   type EventHandle,
@@ -36,10 +32,11 @@ import {
 } from './day-agenda-places'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
-export type { AgendaLabels } from './day-agenda-block'
+export type { AgendaWords } from './day-agenda-block'
 export type { AgendaEvent, AgendaVariant } from './day-agenda-places'
 
 export type DayAgendaSize = 'sm' | 'md' | 'lg'
@@ -56,7 +53,7 @@ interface DayAgendaProps {
   step?: number
   size?: DayAgendaSize
   formatTime?: (minute: number) => string
-  labels?: Partial<AgendaLabels>
+  words?: SomeWords<AgendaWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -92,7 +89,7 @@ const NO_EVENTS: readonly AgendaEvent[] = []
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    dayAgenda: AgendaLabels
+    dayAgenda: AgendaWords
   }
 }
 
@@ -119,7 +116,7 @@ export function DayAgenda({
   step = 15,
   size = 'md',
   formatTime = writeTime,
-  labels,
+  words: ownWords,
   disabled = false,
   style,
 }: DayAgendaProps) {
@@ -130,7 +127,7 @@ export function DayAgenda({
   const [lastStep, setLastStep] = useState({ id: '', count: 0 })
   const [news, setNews] = useState('')
 
-  const allLabels = useWords('dayAgenda', englishWords, labels)
+  const allLabels = useWords('dayAgenda', englishWords, ownWords)
   const day = readDay(fromHour, toHour)
   const hours = listHours(day)
   const minuteHeight = HOUR_HEIGHTS[size] / 60

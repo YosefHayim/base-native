@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   type CalendarButtonVariant,
@@ -47,7 +46,7 @@ import {
   writePageKey,
 } from './calendar-periods'
 import {
-  type CalendarLabels,
+  type CalendarWords,
   englishCalendarWords,
   readPageWords,
   writePageTitle,
@@ -61,6 +60,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
@@ -75,7 +75,7 @@ export {
   readOpeningMonth,
   shiftMonth,
 } from './calendar-days'
-export type { CalendarLabels } from './calendar-words'
+export type { CalendarWords } from './calendar-words'
 
 interface CalendarBaseProps {
   month?: Date
@@ -88,7 +88,7 @@ interface CalendarBaseProps {
   captionLayout?: CalendarCaptionLayout
   buttonVariant?: CalendarButtonVariant
   showToday?: boolean
-  labels?: Partial<CalendarLabels>
+  words?: SomeWords<CalendarWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -224,12 +224,12 @@ function CalendarFrame({
   buttonVariant = 'ghost',
   defaultView = 'days',
   showToday = false,
-  labels,
+  words: ownWords,
   style,
 }: CalendarRoomProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const allLabels = useWords('calendar', englishCalendarWords, labels)
+  const allLabels = useWords('calendar', englishCalendarWords, ownWords)
 
   function waitForVisit() {}
 
@@ -279,7 +279,7 @@ function CalendarPages({
   captionLayout = 'label',
   buttonVariant = 'ghost',
   showToday = false,
-  labels,
+  words: ownWords,
   style,
   onDayChoose,
   onTodayChoose,
@@ -294,7 +294,7 @@ function CalendarPages({
   const isInBuiltPage = useIsInBuiltPage()
   const limits = { minDate, maxDate }
   const isTodayAllowed = isPeriodAllowed('days', today, limits)
-  const allLabels = useWords('calendar', englishCalendarWords, labels)
+  const allLabels = useWords('calendar', englishCalendarWords, ownWords)
 
   const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
     if (defaultMonth != null) {

@@ -39,10 +39,12 @@ export function BreathPacerPreview() {
       <SampleGroup note={copy.useNote} title={copy.useTitle}>
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <BreathPacer
-            pauseLabel={copy.wordsPause}
-            phaseLabels={spanishLabels}
+            words={{
+              pause: copy.wordsPause,
+              ...spanishLabels,
+              start: copy.wordsStart,
+            }}
             size="sm"
-            startLabel={copy.wordsStart}
           />
         </SampleCase>
 

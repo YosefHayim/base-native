@@ -53,7 +53,7 @@ export function SectionHeaderShowcase() {
           folded={isFolded}
           foundCount={foundBreads.length}
           onSearchTextChange={setSearchText}
-          searchHint={copy.searchHint}
+          words={{ search: copy.searchHint }}
           searchText={searchText}
           style={looks.header}
           title={copy.sectionTitle}

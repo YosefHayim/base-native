@@ -11,6 +11,7 @@ import {
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import {
   putLink,
@@ -33,10 +34,7 @@ import {
   editorShare,
   useEditorShare,
 } from './text-editors-share'
-import {
-  type EditorLabels,
-  englishTextEditorsWords,
-} from './text-editors-words'
+import { type EditorWords, englishTextEditorsWords } from './text-editors-words'
 import { useEditorWriting } from './use-editor-writing'
 import { useWords } from './use-words'
 
@@ -47,11 +45,11 @@ export type {
   EditorSize,
   EditorToolbarMode,
 } from './text-editors-share'
-export type { EditorLabels } from './text-editors-words'
+export type { EditorWords } from './text-editors-words'
 
 interface TextEditorProps {
   children: ReactNode
-  labels?: Partial<EditorLabels>
+  words?: SomeWords<EditorWords>
   size?: EditorSize
   level?: EditorLevel
   toolbar?: EditorToolbarMode
@@ -94,7 +92,7 @@ interface MousePress {
 
 export function TextEditor({
   children,
-  labels,
+  words: ownWords,
   size = 'md',
   level = 'basic',
   toolbar = 'static',
@@ -108,7 +106,7 @@ export function TextEditor({
   entrance,
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('textEditors', englishTextEditorsWords, labels)
+  const words = useWords('textEditors', englishTextEditorsWords, ownWords)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })
   const [isReading, setIsReading] = useState(false)
   const [isLinking, setIsLinking] = useState(false)

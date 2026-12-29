@@ -8,14 +8,14 @@ import type {
 import type { EditorFormat, EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
 import type { CanShowPicture } from './text-editors-pictures'
-import type { EditorLabels } from './text-editors-words'
+import type { EditorWords } from './text-editors-words'
 
 export type EditorSize = 'sm' | 'md'
 export type EditorLevel = 'basic' | 'advanced'
 export type EditorToolbarMode = 'static' | 'floating' | 'contextual'
 
 interface EditorShare {
-  labels: EditorLabels
+  labels: EditorWords
   size: EditorSize
   level: EditorLevel
   toolbar: EditorToolbarMode

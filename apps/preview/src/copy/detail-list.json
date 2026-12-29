@@ -62,7 +62,7 @@
     {
       "name": "details",
       "kind": "Detail[]",
-      "notes": "The rows. Each has a label and a value, where null shows emptyLabel. copyable makes a press copy the value, copyValue is copied in its place, and content is drawn in its place. Every label is there once. Required."
+      "notes": "The rows. Each has a label and a value, where null shows the word notSet. copyable makes a press copy the value, copyValue is copied in its place, and content is drawn in its place. Every label is there once. Required."
     },
     {
       "name": "columns",
@@ -70,19 +70,9 @@
       "notes": "Default auto. Two columns as soon as each has 260 pixels."
     },
     {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Default Not set. Shown for a missing value."
-    },
-    {
-      "name": "copyLabel",
-      "kind": "string",
-      "notes": "Default Copy. A screen reader says it for a row that copies."
-    },
-    {
-      "name": "copiedLabel",
-      "kind": "string",
-      "notes": "Default Copied. Stands in place of the label for a moment, and is said."
+      "name": "words",
+      "kind": "Partial<DetailListWords>",
+      "notes": "Replace only the words you want: notSet, copy and copied. The others stay English."
     },
     {
       "name": "onCopy",

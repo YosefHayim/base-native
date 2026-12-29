@@ -9,9 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, G, Path } from 'react-native-svg'
-
 import { useIsRightToLeft } from './chart-axis'
 import { useDesign } from './design-provider'
+import type { SomeWords } from './language'
 import { LessonPathStop } from './lesson-path-stop'
 import {
   drawHillRing,
@@ -38,8 +38,7 @@ interface LessonPathProps {
   steps: readonly LessonStep[]
   doneCount: number
   onStepPress?: (id: string) => void
-  startLabel?: string
-  describeStep?: (step: LessonStep, state: LessonStepState) => string
+  words?: SomeWords<LessonPathWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -88,11 +87,10 @@ export function LessonPath({
   steps,
   doneCount,
   onStepPress,
-  startLabel,
-  describeStep: ownDescribeStep,
+  words: ownWords,
   style,
 }: LessonPathProps) {
-  const words = useWords('lessonPath', englishWords, { start: startLabel })
+  const words = useWords('lessonPath', englishWords, ownWords)
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(EXPECTED_WIDTH)
 
@@ -103,14 +101,6 @@ export function LessonPath({
 
   function measureWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
-  }
-
-  function describeStep(step: LessonStep, state: LessonStepState): string {
-    if (ownDescribeStep != null) {
-      return ownDescribeStep(step, state)
-    }
-
-    return describeStepWithWords(step, state, words)
   }
 
   function drawStop(step: LessonStep, index: number) {
@@ -134,7 +124,7 @@ export function LessonPath({
         index={index}
         key={step.id}
         onPress={handlePress}
-        spokenLabel={describeStep(step, readStepState(index, doneCount))}
+        spokenLabel={describeStep(step, readStepState(index, doneCount), words)}
         startLabel={words.start}
         state={state}
         step={step}
@@ -298,7 +288,7 @@ function useWalk(target: number): number {
   return walked
 }
 
-function describeStepWithWords(
+function describeStep(
   step: LessonStep,
   state: LessonStepState,
   words: LessonPathWords,

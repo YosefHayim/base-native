@@ -75,8 +75,7 @@ export function FlipCardShowcase() {
         }
         key={shownWord.word}
         onFlippedChange={setIsMeaningShown}
-        turnLabel={copy.showMeaning}
-        turnBackLabel={copy.showWord}
+        words={{ showBack: copy.showMeaning, showFront: copy.showWord }}
         style={looks.card}
       />
 

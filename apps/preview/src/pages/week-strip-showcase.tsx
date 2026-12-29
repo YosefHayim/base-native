@@ -79,7 +79,7 @@ export function WeekStripShowcase() {
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <WeekStrip
-        formatMarks={formatClasses}
+        words={{ marked: formatClasses }}
         locale="en-GB"
         marks={marks}
         onValueChange={setDay}

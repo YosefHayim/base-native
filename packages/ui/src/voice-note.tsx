@@ -18,6 +18,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -39,7 +40,7 @@ import {
   VoiceNoteWave,
   VoiceNoteWaveTrack,
 } from './voice-note-wave'
-import { englishVoiceNoteWords } from './voice-note-words'
+import { englishVoiceNoteWords, type VoiceNoteWords } from './voice-note-words'
 import { neverScrolls } from './web-touches'
 
 export type { VoiceNoteTrim } from './voice-note-rules'
@@ -47,23 +48,7 @@ export type { VoiceNoteTrim } from './voice-note-rules'
 export type VoiceNoteState = 'idle' | 'holding' | 'locked' | 'review'
 
 export interface VoiceNoteLabels {
-  recordLabel: string
-  stopLabel: string
-  cancelLabel: string
-  sendLabel: string
-  deleteLabel: string
-  playLabel: string
-  pauseLabel: string
-  positionLabel: string
-  trimStartLabel: string
-  trimEndLabel: string
-  holdHint: string
-  slideHint: string
-  releaseHint: string
-  tooShortHint: string
-  recordingLabel: string
-  cancelledLabel: string
-  sentLabel: string
+  words?: SomeWords<VoiceNoteWords>
 }
 
 interface VoiceNoteProps extends Partial<VoiceNoteLabels> {
@@ -141,43 +126,9 @@ export function VoiceNote({
   numberEffect,
   disabled = false,
   style,
-  recordLabel,
-  stopLabel,
-  cancelLabel,
-  sendLabel,
-  deleteLabel,
-  playLabel,
-  pauseLabel,
-  positionLabel,
-  trimStartLabel,
-  trimEndLabel,
-  holdHint,
-  slideHint,
-  releaseHint,
-  tooShortHint,
-  recordingLabel,
-  cancelledLabel,
-  sentLabel,
+  words: ownWords,
 }: VoiceNoteProps) {
-  const words = useWords('voiceNote', englishVoiceNoteWords, {
-    record: recordLabel,
-    stopRecording: stopLabel,
-    cancelRecording: cancelLabel,
-    send: sendLabel,
-    deleteNote: deleteLabel,
-    play: playLabel,
-    pause: pauseLabel,
-    positionInNote: positionLabel,
-    trimStart: trimStartLabel,
-    trimEnd: trimEndLabel,
-    holdHint,
-    slideHint,
-    releaseHint,
-    tooShortHint,
-    recording: recordingLabel,
-    recordingCancelled: cancelledLabel,
-    noteSent: sentLabel,
-  })
+  const words = useWords('voiceNote', englishVoiceNoteWords, ownWords)
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const firstState = pickFirstState(defaultState)

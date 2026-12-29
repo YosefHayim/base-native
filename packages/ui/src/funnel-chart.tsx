@@ -23,6 +23,7 @@ import {
   writeNeckPath,
   writeShare,
 } from './funnel-chart-steps'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
@@ -39,10 +40,7 @@ interface FunnelChartProps {
   defaultValue?: string
   onValueChange?: (stepName: string) => void
   formatValue?: FormatValue
-  ofFirstLabel?: string
-  ofBeforeLabel?: string
-  lostLabel?: string
-  biggestDropLabel?: string
+  words?: SomeWords<FunnelChartWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -98,10 +96,7 @@ export function FunnelChart({
   defaultValue,
   onValueChange,
   formatValue = String,
-  ofFirstLabel,
-  ofBeforeLabel,
-  lostLabel,
-  biggestDropLabel,
+  words: ownWords,
   style,
   entrance,
 }: FunnelChartProps) {
@@ -110,12 +105,7 @@ export function FunnelChart({
   const measuredSteps = measureSteps(steps)
   const biggestDrop = findBiggestDrop(measuredSteps)
   const shownStep = pickShownStep()
-  const words = useWords('funnelChart', englishWords, {
-    ofEveryone: ofFirstLabel,
-    ofStepBefore: ofBeforeLabel,
-    leftBeforeThis: lostLabel,
-    biggestDrop: biggestDropLabel,
-  })
+  const words = useWords('funnelChart', englishWords, ownWords)
 
   // Nobody has to look for the weak spot: it is open from the start.
   function pickShownStep() {

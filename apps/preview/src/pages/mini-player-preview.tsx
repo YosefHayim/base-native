@@ -100,10 +100,13 @@ export function MiniPlayerPreview() {
                 cover={<Cover art="ferry" />}
                 description={copy.hebrewBand}
                 onNext={startHebrewAgain}
-                openLabel={copy.hebrewOpen}
+                words={{
+                  openPlayer: copy.hebrewOpen,
+                  lyrics: copy.hebrewPanel,
+                }}
                 panel={
                   <Lyrics
-                    followLabel={lyricsCopy.hebrewFollow}
+                    words={{ backToSong: lyricsCopy.hebrewFollow }}
                     lines={lyricsCopy.hebrewLines}
                     onSeek={hebrew.setPosition}
                     playing={hebrew.isPlaying && hebrew.isLoading == false}
@@ -111,7 +114,6 @@ export function MiniPlayerPreview() {
                     style={looks.lyrics}
                   />
                 }
-                panelLabel={copy.hebrewPanel}
                 tint="#2f9a94"
                 title={copy.hebrewSong}
               >

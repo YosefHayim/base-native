@@ -120,8 +120,8 @@
       "notes": "Opens a failed folder again."
     },
     {
-      "name": "labels",
-      "kind": "Partial<FileBrowserLabels>",
+      "name": "words",
+      "kind": "Partial<FileBrowserWords>",
       "notes": "The browser's own words, for another language."
     },
     {

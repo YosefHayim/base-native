@@ -21,6 +21,7 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
 import {
@@ -66,9 +67,7 @@ interface PeekProps {
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
   textStyle?: StyleProp<TextStyle>
-  hiddenLabel?: string
-  revealLabel?: string
-  hideLabel?: string
+  words?: SomeWords<PeekControlWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -98,16 +97,10 @@ export function Peek({
   defaultOpen = false,
   onOpenChange,
   textStyle,
-  hiddenLabel,
-  revealLabel,
-  hideLabel,
+  words: ownWords,
   style,
 }: PeekProps) {
-  const words = useWords('peek', englishWords, {
-    hidden: hiddenLabel,
-    reveal: revealLabel,
-    hide: hideLabel,
-  })
+  const words = useWords('peek', englishWords, ownWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()

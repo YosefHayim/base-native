@@ -71,7 +71,7 @@ function HeldBar({ startCount, actions, formatCount }: HeldBarProps) {
     <SelectionBar
       actions={actions}
       count={count}
-      formatCount={formatCount}
+      words={{ selected: formatCount }}
       onClear={takeOneAway}
     />
   )

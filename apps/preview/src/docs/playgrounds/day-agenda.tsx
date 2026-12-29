@@ -34,7 +34,7 @@ export const dayAgendaPlayground = createPlayground({
       toHour={13}
     />
   ),
-  leavesOut: ['events', 'formatTime', 'labels'],
+  leavesOut: ['events', 'formatTime', 'words'],
   kinds: {
     fromHour: { type: 'number', least: 6, most: 11, step: 1 },
     toHour: { type: 'number', least: 12, most: 20, step: 1 },

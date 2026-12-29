@@ -11,7 +11,7 @@ import { Announcement } from './announcement'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTypedPage } from './document-viewer-rules'
-import type { DocumentViewerLabels } from './document-viewer-words'
+import type { DocumentViewerWords } from './document-viewer-words'
 import { Icon, type IconName } from './icon'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
@@ -54,7 +54,7 @@ interface SearchRowProps {
   wasPressedOpen: boolean
   onStep: (step: 1 | -1) => void
   onClose: () => void
-  labels: DocumentViewerLabels
+  labels: DocumentViewerWords
 }
 
 export function SearchRow({
@@ -167,7 +167,7 @@ interface FootBarProps {
   onSmallPagesChange: (hasSmallPages: boolean) => void
   // Without room for the size in numbers.
   isNarrow: boolean
-  labels: DocumentViewerLabels
+  labels: DocumentViewerWords
 }
 
 export function FootBar({
@@ -246,7 +246,7 @@ interface PageFieldProps {
   pageNumber: number
   pageCount: number
   onPageChange: (pageNumber: number) => void
-  labels: DocumentViewerLabels
+  labels: DocumentViewerWords
 }
 
 // The number of the page is a field: type another one and go there.

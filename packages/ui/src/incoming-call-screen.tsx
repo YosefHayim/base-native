@@ -434,7 +434,7 @@ function ReplyChoices({
         label={words.ownReply}
         maxLines={3}
         placeholder={words.ownReply}
-        sendLabel={words.send}
+        words={{ send: words.send }}
         value={ownReply}
         onChangeText={onOwnReplyChange}
         onSend={sendOwnReply}

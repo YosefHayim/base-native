@@ -13,7 +13,7 @@ import { copyText } from './copy-text'
 import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
@@ -59,15 +59,7 @@ interface ReplyActionsProps {
   reasons?: readonly string[]
   onReasonPress?: (reason: string) => void
   label?: string
-  copyLabel?: string
-  copiedLabel?: string
-  retryLabel?: string
-  shareLabel?: string
-  goodLabel?: string
-  badLabel?: string
-  reasonsLabel?: string
-  thanksLabel?: string
-  closeLabel?: string
+  words?: SomeWords<ReplyActionsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -92,29 +84,13 @@ export function ReplyActions({
   reasons,
   onReasonPress,
   label,
-  copyLabel,
-  copiedLabel,
-  retryLabel,
-  shareLabel,
-  goodLabel,
-  badLabel,
-  reasonsLabel,
-  thanksLabel,
-  closeLabel,
+  words: ownWords,
   style,
   entrance,
 }: ReplyActionsProps) {
   const words = useWords('replyActions', englishWords, {
-    aboutThisAnswer: label,
-    copy: copyLabel,
-    copied: copiedLabel,
-    tryAgain: retryLabel,
-    share: shareLabel,
-    goodAnswer: goodLabel,
-    badAnswer: badLabel,
-    whatWasWrong: reasonsLabel,
-    thanks: thanksLabel,
-    close: closeLabel,
+    ...ownWords,
+    aboutThisAnswer: label ?? ownWords?.aboutThisAnswer,
   })
   const offeredReasons = reasons ?? [
     words.notCorrect,

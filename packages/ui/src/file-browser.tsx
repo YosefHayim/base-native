@@ -6,7 +6,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
@@ -36,6 +35,7 @@ import {
 } from './file-browser-words'
 import { readByteLabel } from './file-upload'
 import type { IconName } from './icon'
+import type { SomeWords } from './language'
 import { SelectionBar } from './selection-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
@@ -74,7 +74,7 @@ interface FileBrowserProps {
   // How the open folder itself is doing.
   status?: 'ready' | 'loading' | 'failed'
   onRetry?: () => void
-  labels?: Partial<FileBrowserLabels>
+  words?: SomeWords<FileBrowserLabels>
   style?: StyleProp<ViewStyle>
 }
 
@@ -98,12 +98,12 @@ export function FileBrowser({
   onOrderChange,
   status = 'ready',
   onRetry,
-  labels: givenLabels,
+  words: ownWords,
   style,
 }: FileBrowserProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('fileBrowser', englishFileBrowserWords, givenLabels)
-  const formatBytes = givenLabels?.formatBytes ?? readByteLabel
+  const words = useWords('fileBrowser', englishFileBrowserWords, ownWords)
+  const formatBytes = ownWords?.formatBytes ?? readByteLabel
   const labels = { ...words, formatBytes }
 
   const [ownFolderId, setOwnFolderId] = useState(defaultFolderId)
@@ -388,7 +388,7 @@ export function FileBrowser({
         <SelectionBar
           actions={barActions}
           count={keptIds.length}
-          formatCount={labels.formatChosen}
+          words={{ selected: labels.formatChosen }}
           onClear={stopChoosing}
           style={looks.selectionBar}
         />
