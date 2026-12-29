@@ -696,6 +696,33 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M2.75 17H7V7h5v10h5V7h4.25')],
     movement: draw,
   },
+  'drop-to-add': {
+    still: [
+      box({ x: 3.5, y: 3.75, width: 17, height: 4, corner: 2 }),
+      box({ x: 3.5, y: 16.25, width: 17, height: 4, corner: 2 }),
+    ],
+    moving: [line('M12 9.25v5.5M9.25 12h5.5')],
+    movement: arriveFrom({ x: 7, y: 5 }),
+  },
+  'frozen-card': {
+    still: [box({ x: 2.5, y: 5, width: 19, height: 14, corner: 3 })],
+    moving: [line('M12 8.25v7.5M8.75 10.125l6.5 3.75M15.25 10.125l-6.5 3.75')],
+    movement: draw,
+  },
+  'turning-medal': {
+    still: [circle(12, 12, 8.75)],
+    moving: [line('M12 7.25v9.5M9 9.500v5M15 9.500v5')],
+    movement: slide({ x: 2.5, y: 0 }),
+  },
+  shredder: {
+    still: [line('M2.75 11.5h18.5'), line('M6.5 11.5V3.25h11v8.25')],
+    moving: [
+      line(
+        'M6.500 14.500v6M10.25 14.500v4.500M13.75 14.500v6M17.500 14.500v3.500',
+      ),
+    ],
+    movement: arriveFrom({ y: -4 }),
+  },
 
   icon: {
     still: [line('M3.5 20.5l3-10 7-2 4.5 4.5-2 7z'), line('M3.5 20.5l6-6')],

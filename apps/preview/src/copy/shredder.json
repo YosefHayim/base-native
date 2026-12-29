@@ -1,0 +1,103 @@
+{
+  "title": "Shredder",
+  "description": "Delete a document by pulling it through a shredder. It comes out as strips, and until you let go you can pull it back out whole.",
+  "showcase": {
+    "paperTitle": "Offer letter",
+    "paperName": "offer-letter.pdf",
+    "company": "Halden Boatworks",
+    "date": "12 March",
+    "lines": [
+      "Dear Mira,",
+      "We would like to offer you the position of lead carpenter, starting on 1 May.",
+      "Your salary would be $5,400 a month, with 28 days of leave."
+    ],
+    "again": "Print it again"
+  },
+  "sample": { "title": "Old contract", "text": "Ended in 2019" },
+  "playLabel": "Old contract",
+  "papersTitle": "Papers",
+  "papersNote": "The strips show what was really on the paper, because they are cut from your own content.",
+  "letterName": "A letter",
+  "letterApi": "children",
+  "noteName": "A short note",
+  "noteApi": "hint=\"Shred the code\"",
+  "noteLabel": "Door code",
+  "noteTitle": "Door code",
+  "noteText": "4 8 1 5",
+  "noteHint": "Shred the code",
+  "stateTitle": "State",
+  "stateNote": "A press feeds the paper half way and asks. That is also the way for a keyboard and a screen reader.",
+  "shreddedName": "Shredded",
+  "shreddedApi": "defaultShredded",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlLabel": "חוזה ישן",
+  "rtlTitle": "חוזה ישן",
+  "rtlText": "הסתיים לפני שש שנים",
+  "rtlHint": "מושכים את הדף לתוך החריץ",
+  "rtlShred": "לגרוס",
+  "rtlTakeOut": "להוציא",
+  "rtlShredded": "נגרס",
+  "installCommand": "npx touchmade add shredder",
+  "manualImport": "import { Shredder } from 'touchmade/shredder'",
+  "codeSample": "import { Text, View } from 'react-native'\nimport { Shredder } from 'touchmade/shredder'\n\nexport function DeleteContract() {\n  function forgetContract() {\n    // Tell your server.\n  }\n\n  return (\n    <Shredder label=\"Old contract\" onShreddedChange={forgetContract}>\n      <View style={{ padding: 24, backgroundColor: 'white' }}>\n        <Text>Old contract</Text>\n      </View>\n    </Shredder>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The document. It is drawn again for every strip, so keep it to words and small pictures. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the document. Required."
+    },
+    {
+      "name": "shredded",
+      "kind": "boolean",
+      "notes": "Whether the document is gone, when your app keeps it."
+    },
+    {
+      "name": "defaultShredded",
+      "kind": "boolean",
+      "notes": "Whether it starts gone, when the shredder keeps it. Off by default."
+    },
+    {
+      "name": "onShreddedChange",
+      "kind": "(shredded: boolean) => void",
+      "notes": "Runs once the last strip has fallen. Delete the document here."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "The words under a resting shredder. Default Pull it into the slot."
+    },
+    {
+      "name": "shredLabel",
+      "kind": "string",
+      "notes": "The button that shreds. Default Shred."
+    },
+    {
+      "name": "takeOutLabel",
+      "kind": "string",
+      "notes": "The button that gives the paper back. Default Take it out."
+    },
+    {
+      "name": "shreddedLabel",
+      "kind": "string",
+      "notes": "The words when it is done. Default Shredded."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the paper where it is. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

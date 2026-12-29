@@ -1,0 +1,101 @@
+{
+  "title": "Frozen card",
+  "description": "Frost creeps over a card that is blocked. Rub it away with a finger, or press the button, and the card works again.",
+  "showcase": {
+    "heading": "Card left in the taxi",
+    "clear": "It can be used everywhere",
+    "frozen": "Nobody can pay with it now",
+    "label": "Card ending in 4821",
+    "company": "Northwind",
+    "holder": "Mira Okafor",
+    "lastDigits": "4821",
+    "expiry": "04/29"
+  },
+  "sample": { "label": "Card ending in 7310", "company": "Halden" },
+  "cardsTitle": "Cards",
+  "cardsNote": "The frost lies over whatever you put inside and takes its size.",
+  "frozenName": "Frozen from the start",
+  "frozenApi": "defaultFrozen",
+  "clearName": "Clear",
+  "clearApi": "frozen={false}",
+  "tileName": "Your own card",
+  "tileApi": "children",
+  "tileLabel": "Gym membership",
+  "tileTitle": "Gym membership",
+  "tileText": "Paused until 1 September, and you keep the old price of $29.00 a month.",
+  "tileFreeze": "Pause it",
+  "tileThaw": "Start again",
+  "stubbornName": "Harder to thaw",
+  "stubbornApi": "thawAt={0.8}",
+  "stateTitle": "State",
+  "stateNote": "A disabled card can be neither rubbed nor thawed.",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlLabel": "כרטיס שמסתיים ב־4821",
+  "rtlTitle": "מנוי לבריכה",
+  "rtlText": "בהקפאה עד אחרי החגים",
+  "rtlFreeze": "להקפיא",
+  "rtlThaw": "להפשיר",
+  "installCommand": "npx touchmade add frozen-card",
+  "manualImport": "import { FrozenCard } from 'touchmade/frozen-card'",
+  "codeSample": "import { useState } from 'react'\nimport { CreditCard } from 'touchmade/credit-card'\nimport { FrozenCard } from 'touchmade/frozen-card'\n\nexport function BankCard() {\n  const [isFrozen, setIsFrozen] = useState(false)\n\n  return (\n    <FrozenCard\n      frozen={isFrozen}\n      label=\"Card ending in 4821\"\n      onFrozenChange={setIsFrozen}\n    >\n      <CreditCard\n        company=\"Northwind\"\n        expiry=\"04/29\"\n        holder=\"Mira Okafor\"\n        lastDigits=\"4821\"\n      />\n    </FrozenCard>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The card. While it is frozen, nothing on it can be pressed. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the card. Required."
+    },
+    {
+      "name": "frozen",
+      "kind": "boolean",
+      "notes": "Whether the card is blocked, when your app keeps it."
+    },
+    {
+      "name": "defaultFrozen",
+      "kind": "boolean",
+      "notes": "Whether it starts blocked, when the card keeps it. Off by default."
+    },
+    {
+      "name": "onFrozenChange",
+      "kind": "(frozen: boolean) => void",
+      "notes": "Runs when a person freezes the card or thaws it."
+    },
+    {
+      "name": "thawAt",
+      "kind": "number",
+      "notes": "The share of the frost to rub away before the card thaws. Default 0.5."
+    },
+    {
+      "name": "freezeLabel",
+      "kind": "string",
+      "notes": "The button on a clear card. Default Freeze card."
+    },
+    {
+      "name": "thawLabel",
+      "kind": "string",
+      "notes": "The button on a frozen card. Default Unfreeze card."
+    },
+    {
+      "name": "cornerRadius",
+      "kind": "number",
+      "notes": "How round the corners of your card are. Default is the corner of the kit's cards."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the card as it is. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

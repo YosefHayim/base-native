@@ -118,6 +118,14 @@ export const firstSigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ y: 3.5 }),
   },
+  'step-tray': {
+    still: [
+      box({ x: 3.5, y: 9.5, width: 17, height: 11, corner: 3.5 }),
+      line('M7 16.75h10'),
+    ],
+    moving: [line('M6 6.25h12M8.5 3.25h7')],
+    movement: arriveFrom({ y: 4 }),
+  },
   tooltip: {
     still: [line('M7.5 20.5h9')],
     moving: [
