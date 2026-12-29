@@ -74,7 +74,7 @@ export function CouponTicket({
 
 // A bite out of the paper above and below, and the holes between them. The two
 // other pieces of the ticket can grow with large letters, so this one can too.
-function TicketSeam() {
+export function TicketSeam() {
   const design = useDesign()
   const looks = useLooks(describeLooks)
 

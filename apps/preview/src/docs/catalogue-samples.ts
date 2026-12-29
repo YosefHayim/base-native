@@ -5,6 +5,7 @@ import { AccordionSample } from './samples/accordion-sample'
 import { ActionSheetSample } from './samples/action-sheet-sample'
 import { ActivityFeedSample } from './samples/activity-feed-sample'
 import { ActivityGaugeSample } from './samples/activity-gauge-sample'
+import { AddressBookSample } from './samples/address-book-sample'
 import { AddressSearchSample } from './samples/address-search-sample'
 import { AlertDialogSample } from './samples/alert-dialog-sample'
 import { AlertSample } from './samples/alert-sample'
@@ -19,14 +20,17 @@ import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
+import { BarsWithLineSample } from './samples/bars-with-line-sample'
 import { BillSplitterSample } from './samples/bill-splitter-sample'
 import { BodyMapSample } from './samples/body-map-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
 import { BreadcrumbSample } from './samples/breadcrumb-sample'
 import { BreathPacerSample } from './samples/breath-pacer-sample'
+import { BubbleChoiceSample } from './samples/bubble-choice-sample'
 import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
 import { ButtonSample } from './samples/button-sample'
+import { BuyBarSample } from './samples/buy-bar-sample'
 import { CalendarSample } from './samples/calendar-sample'
 import { CallScreenSample } from './samples/call-screen-sample'
 import { CameraCaptureSample } from './samples/camera-capture-sample'
@@ -38,6 +42,7 @@ import { CardWalletSample } from './samples/card-wallet-sample'
 import { CarouselSample } from './samples/carousel-sample'
 import { CartScreenSample } from './samples/cart-screen-sample'
 import { CascadePickerSample } from './samples/cascade-picker-sample'
+import { CategoryTreeSample } from './samples/category-tree-sample'
 import { ChartSample } from './samples/chart-sample'
 import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckEmailScreenSample } from './samples/check-email-screen-sample'
@@ -52,6 +57,7 @@ import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
 import { CommandSample } from './samples/command-sample'
 import { CommentThreadSample } from './samples/comment-thread-sample'
+import { CompareChangesSample } from './samples/compare-changes-sample'
 import { CompassFieldSample } from './samples/compass-field-sample'
 import { ConfettiSample } from './samples/confetti-sample'
 import { ConfidenceTextSample } from './samples/confidence-text-sample'
@@ -61,12 +67,14 @@ import { ConversationScreenSample } from './samples/conversation-screen-sample'
 import { CopyButtonSample } from './samples/copy-button-sample'
 import { CountdownSample } from './samples/countdown-sample'
 import { CouponFieldSample } from './samples/coupon-field-sample'
+import { CouponWalletSample } from './samples/coupon-wallet-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
 import { DashboardScreenSample } from './samples/dashboard-screen-sample'
 import { DataTableSample } from './samples/data-table-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
 import { DayRingSample } from './samples/day-ring-sample'
+import { DeepCarouselSample } from './samples/deep-carousel-sample'
 import { DeleteAccountScreenSample } from './samples/delete-account-screen-sample'
 import { DepartureBoardSample } from './samples/departure-board-sample'
 import { DetailListSample } from './samples/detail-list-sample'
@@ -105,13 +113,16 @@ import { FloatingButtonSample } from './samples/floating-button-sample'
 import { FloatingToolbarSample } from './samples/floating-toolbar-sample'
 import { FlockSample } from './samples/flock-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
+import { FlyingCommentsSample } from './samples/flying-comments-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
 import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
+import { GiftCardSample } from './samples/gift-card-sample'
 import { GlassSample } from './samples/glass-sample'
 import { GlowBorderSample } from './samples/glow-border-sample'
+import { GoalBarSample } from './samples/goal-bar-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { GroupedBarsSample } from './samples/grouped-bars-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
@@ -121,6 +132,7 @@ import { HelpScreenSample } from './samples/help-screen-sample'
 import { HighlightTextSample } from './samples/highlight-text-sample'
 import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
+import { HundredSquaresSample } from './samples/hundred-squares-sample'
 import { IconSample } from './samples/icon-sample'
 import { IdentityCheckScreenSample } from './samples/identity-check-screen-sample'
 import { IllustrationSample } from './samples/illustration-sample'
@@ -172,6 +184,7 @@ import { MiniPlayerSample } from './samples/mini-player-sample'
 import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
 import { ModelSelectorSample } from './samples/model-selector-sample'
 import { MoneyFieldSample } from './samples/money-field-sample'
+import { MoneyFlowSample } from './samples/money-flow-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
@@ -225,6 +238,7 @@ import { QuestionsScreenSample } from './samples/questions-screen-sample'
 import { RadarChartSample } from './samples/radar-chart-sample'
 import { RadioGroupSample } from './samples/radio-group-sample'
 import { RadioTunerSample } from './samples/radio-tuner-sample'
+import { RankedListSample } from './samples/ranked-list-sample'
 import { RatingSample } from './samples/rating-sample'
 import { ReactionPickerSample } from './samples/reaction-picker-sample'
 import { ReceiptPrinterSample } from './samples/receipt-printer-sample'
@@ -291,6 +305,7 @@ import { TapeMeasureSample } from './samples/tape-measure-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
+import { TextLinkSample } from './samples/text-link-sample'
 import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
@@ -319,8 +334,10 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
+import { WeeklyHoursSample } from './samples/weekly-hours-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
 import { WhatsNewScreenSample } from './samples/whats-new-screen-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -341,6 +358,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/badge-group': BadgeGroupSample,
   '/components/brand-icon': BrandIconSample,
   '/components/breadcrumb': BreadcrumbSample,
+  '/components/text-link': TextLinkSample,
   '/components/bubble': BubbleSample,
   '/components/button': ButtonSample,
   '/components/button-group': ButtonGroupSample,
@@ -348,6 +366,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/card': CardSample,
   '/components/card-header': CardHeaderSample,
   '/components/carousel': CarouselSample,
+  '/components/deep-carousel': DeepCarouselSample,
   '/components/chart': ChartSample,
   '/components/chat-input': ChatInputSample,
   '/components/checkbox': CheckboxSample,
@@ -391,6 +410,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/audio-player': AudioPlayerSample,
   '/components/lyrics': LyricsSample,
   '/components/video-feed': VideoFeedSample,
+  '/components/flying-comments': FlyingCommentsSample,
   '/components/double-tap-like': DoubleTapLikeSample,
   '/components/photo-grid': PhotoGridSample,
   '/components/code-scanner': CodeScannerSample,
@@ -404,6 +424,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/price-range': PriceRangeSample,
   '/components/trend-line': TrendLineSample,
   '/components/funnel-chart': FunnelChartSample,
+  '/components/money-flow': MoneyFlowSample,
+  '/components/hundred-squares': HundredSquaresSample,
+  '/components/ranked-list': RankedListSample,
   '/components/plan-comparison': PlanComparisonSample,
   '/components/notification-stack': NotificationStackSample,
   '/components/glass': GlassSample,
@@ -422,11 +445,16 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/highlight-text': HighlightTextSample,
   '/components/loading-cover': LoadingCoverSample,
   '/components/detail-list': DetailListSample,
+  '/components/compare-changes': CompareChangesSample,
   '/components/event-calendar': EventCalendarSample,
   '/components/project-timeline': ProjectTimelineSample,
   '/components/address-search': AddressSearchSample,
   '/components/coupon-field': CouponFieldSample,
   '/components/saved-cards': SavedCardsSample,
+  '/components/buy-bar': BuyBarSample,
+  '/components/address-book': AddressBookSample,
+  '/components/coupon-wallet': CouponWalletSample,
+  '/components/gift-card': GiftCardSample,
   '/components/order-summary': OrderSummarySample,
   '/components/heat-map': HeatMapSample,
   '/components/candlestick-chart': CandlestickChartSample,
@@ -435,11 +463,13 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/comment-thread': CommentThreadSample,
   '/components/document-viewer': DocumentViewerSample,
   '/components/chip-group': ChipGroupSample,
+  '/components/bubble-choice': BubbleChoiceSample,
   '/components/stacked-meter': StackedMeterSample,
   '/components/picture': PictureSample,
   '/components/sortable-grid': SortableGridSample,
   '/components/video-trimmer': VideoTrimmerSample,
   '/components/time-slots': TimeSlotsSample,
+  '/components/weekly-hours': WeeklyHoursSample,
   '/components/month-picker': MonthPickerSample,
   '/components/language-picker': LanguagePickerSample,
   '/components/floating-toolbar': FloatingToolbarSample,
@@ -457,6 +487,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/gauge': GaugeSample,
   '/components/live-chart': LiveChartSample,
   '/components/scatter-chart': ScatterChartSample,
+  '/components/bars-with-line': BarsWithLineSample,
+  '/components/waterfall-chart': WaterfallChartSample,
+  '/components/goal-bar': GoalBarSample,
   '/components/treemap': TreemapSample,
   '/components/product-options': ProductOptionsSample,
   '/components/review-summary': ReviewSummarySample,
@@ -476,6 +509,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/choice-card': ChoiceCardSample,
   '/components/password-field': PasswordFieldSample,
   '/components/cascade-picker': CascadePickerSample,
+  '/components/category-tree': CategoryTreeSample,
   '/components/emoji-picker': EmojiPickerSample,
   '/components/week-strip': WeekStripSample,
   '/components/image-cropper': ImageCropperSample,

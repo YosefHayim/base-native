@@ -4,6 +4,9 @@ import { writeFile } from 'node:fs/promises'
 import { githubUrl, siteUrl } from '../src/docs/docs-urls.ts'
 import { builtFolder } from './open-built-site.mjs'
 
+// So many pages are read at the same time.
+const PAGE_COUNT = 4
+
 function readCopy(fileName) {
   const file = new URL(`../src/${fileName}`, import.meta.url)
 
@@ -236,27 +239,41 @@ function writeComponentList(groups) {
   return `${paragraphs.join('\n\n')}\n`
 }
 
+// Takes one waiting component after the other, until none is left.
+async function saveTextsOnOnePage(context, address, waitingComponents) {
+  const page = await context.newPage()
+
+  while (waitingComponents.length > 0) {
+    const listed = waitingComponents.pop()
+
+    await page.goto(`${address}/components/${listed.fileName}`)
+
+    const component = await page.evaluate(readComponent)
+    const text = writeComponentText(component, listed.fileName)
+
+    listed.title = component.title
+    listed.description = component.description
+    await writeFile(`${builtFolder}/components/${listed.fileName}.md`, text)
+  }
+}
+
 // Reads the finished pages, so a text always says what its page says.
 export async function saveAssistantTexts(site) {
   const context = await site.browser.newContext({ javaScriptEnabled: false })
-  const page = await context.newPage()
+  const listPage = await context.newPage()
 
-  await page.goto(`${site.address}/components/index`)
+  await listPage.goto(`${site.address}/components/index`)
 
-  const groups = await page.evaluate(readGroups)
+  const groups = await listPage.evaluate(readGroups)
+  const waitingComponents = groups.flatMap(function listComponents(group) {
+    return group.components
+  })
 
-  for (const group of groups) {
-    for (const listed of group.components) {
-      await page.goto(`${site.address}/components/${listed.fileName}`)
+  const pages = Array.from({ length: PAGE_COUNT }, function openPage() {
+    return saveTextsOnOnePage(context, site.address, waitingComponents)
+  })
 
-      const component = await page.evaluate(readComponent)
-      const text = writeComponentText(component, listed.fileName)
-
-      listed.title = component.title
-      listed.description = component.description
-      await writeFile(`${builtFolder}/components/${listed.fileName}.md`, text)
-    }
-  }
+  await Promise.all(pages)
 
   await writeFile(`${builtFolder}/llms.txt`, writeComponentList(groups))
   await context.close()

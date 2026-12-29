@@ -14,12 +14,14 @@ export type CatalogueHref =
   | '/components/badge-group'
   | '/components/brand-icon'
   | '/components/breadcrumb'
+  | '/components/text-link'
   | '/components/bubble'
   | '/components/button'
   | '/components/button-group'
   | '/components/calendar'
   | '/components/card'
   | '/components/carousel'
+  | '/components/deep-carousel'
   | '/components/chart'
   | '/components/chat-input'
   | '/components/checkbox'
@@ -60,6 +62,7 @@ export type CatalogueHref =
   | '/components/audio-player'
   | '/components/lyrics'
   | '/components/video-feed'
+  | '/components/flying-comments'
   | '/components/double-tap-like'
   | '/components/photo-grid'
   | '/components/code-scanner'
@@ -73,6 +76,9 @@ export type CatalogueHref =
   | '/components/price-range'
   | '/components/trend-line'
   | '/components/funnel-chart'
+  | '/components/money-flow'
+  | '/components/hundred-squares'
+  | '/components/ranked-list'
   | '/components/plan-comparison'
   | '/components/notification-stack'
   | '/components/glass'
@@ -91,11 +97,16 @@ export type CatalogueHref =
   | '/components/highlight-text'
   | '/components/loading-cover'
   | '/components/detail-list'
+  | '/components/compare-changes'
   | '/components/event-calendar'
   | '/components/project-timeline'
   | '/components/address-search'
   | '/components/coupon-field'
   | '/components/saved-cards'
+  | '/components/buy-bar'
+  | '/components/address-book'
+  | '/components/coupon-wallet'
+  | '/components/gift-card'
   | '/components/order-summary'
   | '/components/heat-map'
   | '/components/candlestick-chart'
@@ -104,11 +115,13 @@ export type CatalogueHref =
   | '/components/comment-thread'
   | '/components/document-viewer'
   | '/components/chip-group'
+  | '/components/bubble-choice'
   | '/components/stacked-meter'
   | '/components/picture'
   | '/components/sortable-grid'
   | '/components/video-trimmer'
   | '/components/time-slots'
+  | '/components/weekly-hours'
   | '/components/month-picker'
   | '/components/language-picker'
   | '/components/floating-toolbar'
@@ -126,6 +139,9 @@ export type CatalogueHref =
   | '/components/gauge'
   | '/components/live-chart'
   | '/components/scatter-chart'
+  | '/components/bars-with-line'
+  | '/components/waterfall-chart'
+  | '/components/goal-bar'
   | '/components/treemap'
   | '/components/product-options'
   | '/components/review-summary'
@@ -145,6 +161,7 @@ export type CatalogueHref =
   | '/components/choice-card'
   | '/components/password-field'
   | '/components/cascade-picker'
+  | '/components/category-tree'
   | '/components/emoji-picker'
   | '/components/week-strip'
   | '/components/image-cropper'
@@ -373,6 +390,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Badge group', '/components/badge-group'),
   createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
+  createLiveCard('Text link', '/components/text-link'),
   createLiveCard('Bubble', '/components/bubble'),
   {
     kind: 'live',
@@ -384,6 +402,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Calendar', '/components/calendar'),
   createLiveCard('Card', '/components/card'),
   createLiveCard('Carousel', '/components/carousel'),
+  createLiveCard('Deep carousel', '/components/deep-carousel'),
   createLiveCard('Chart', '/components/chart'),
   createLiveCard('Chat input', '/components/chat-input'),
   createLiveCard('Checkbox', '/components/checkbox'),
@@ -429,6 +448,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Audio player', '/components/audio-player'),
   createLiveCard('Lyrics', '/components/lyrics'),
   createLiveCard('Video feed', '/components/video-feed'),
+  createLiveCard('Flying comments', '/components/flying-comments'),
   createLiveCard('Double tap like', '/components/double-tap-like'),
   createLiveCard('Photo grid', '/components/photo-grid'),
   createLiveCard('Code scanner', '/components/code-scanner'),
@@ -442,6 +462,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Price range', '/components/price-range'),
   createLiveCard('Trend line', '/components/trend-line'),
   createLiveCard('Funnel chart', '/components/funnel-chart'),
+  createLiveCard('Money flow', '/components/money-flow'),
+  createLiveCard('Hundred squares', '/components/hundred-squares'),
+  createLiveCard('Ranked list', '/components/ranked-list'),
   createLiveCard('Plan comparison', '/components/plan-comparison'),
   createLiveCard('Notification stack', '/components/notification-stack'),
   createLiveCard('Glass', '/components/glass'),
@@ -460,11 +483,16 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Highlight text', '/components/highlight-text'),
   createLiveCard('Loading cover', '/components/loading-cover'),
   createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Compare changes', '/components/compare-changes'),
   createLiveCard('Event calendar', '/components/event-calendar'),
   createLiveCard('Project timeline', '/components/project-timeline'),
   createLiveCard('Address search', '/components/address-search'),
   createLiveCard('Coupon field', '/components/coupon-field'),
   createLiveCard('Saved cards', '/components/saved-cards'),
+  createLiveCard('Buy bar', '/components/buy-bar'),
+  createLiveCard('Address book', '/components/address-book'),
+  createLiveCard('Coupon wallet', '/components/coupon-wallet'),
+  createLiveCard('Gift card', '/components/gift-card'),
   createLiveCard('Order summary', '/components/order-summary'),
   createLiveCard('Heat map', '/components/heat-map'),
   createLiveCard('Candlestick chart', '/components/candlestick-chart'),
@@ -473,11 +501,13 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Comment thread', '/components/comment-thread'),
   createLiveCard('Document viewer', '/components/document-viewer'),
   createLiveCard('Chip group', '/components/chip-group'),
+  createLiveCard('Bubble choice', '/components/bubble-choice'),
   createLiveCard('Stacked meter', '/components/stacked-meter'),
   createLiveCard('Image', '/components/picture'),
   createLiveCard('Sortable grid', '/components/sortable-grid'),
   createLiveCard('Video trimmer', '/components/video-trimmer'),
   createLiveCard('Time slots', '/components/time-slots'),
+  createLiveCard('Weekly hours', '/components/weekly-hours'),
   createLiveCard('Month picker', '/components/month-picker'),
   createLiveCard('Language picker', '/components/language-picker'),
   createLiveCard('Floating toolbar', '/components/floating-toolbar'),
@@ -495,6 +525,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Gauge', '/components/gauge'),
   createLiveCard('Live chart', '/components/live-chart'),
   createLiveCard('Scatter chart', '/components/scatter-chart'),
+  createLiveCard('Bars with a line', '/components/bars-with-line'),
+  createLiveCard('Waterfall chart', '/components/waterfall-chart'),
+  createLiveCard('Goal bar', '/components/goal-bar'),
   createLiveCard('Treemap', '/components/treemap'),
   createLiveCard('Product options', '/components/product-options'),
   createLiveCard('Review summary', '/components/review-summary'),
@@ -514,6 +547,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Choice card', '/components/choice-card'),
   createLiveCard('Password field', '/components/password-field'),
   createLiveCard('Cascade picker', '/components/cascade-picker'),
+  createLiveCard('Category tree', '/components/category-tree'),
   createLiveCard('Emoji picker', '/components/emoji-picker'),
   createLiveCard('Week strip', '/components/week-strip'),
   createLiveCard('Image cropper', '/components/image-cropper'),

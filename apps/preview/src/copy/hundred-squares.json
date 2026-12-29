@@ -1,0 +1,127 @@
+{
+  "title": "Hundred squares",
+  "description": "Shares of a whole as a hundred squares that can be counted. They always add up to exactly 100, and a share too small for a square says so.",
+  "showcaseTitle": "Where guests come from",
+  "showcaseLine": "4,820 nights in the summer of 2027",
+  "showcaseLabel": "Nights by country",
+  "showcaseParts": [
+    { "name": "Italy", "amount": 2284 },
+    { "name": "Germany", "amount": 1302 },
+    { "name": "France", "amount": 787 },
+    { "name": "Spain", "amount": 433 },
+    { "name": "Iceland", "amount": 14 }
+  ],
+  "sampleLabel": "Sales",
+  "sampleParts": [
+    { "name": "Shop", "amount": 540 },
+    { "name": "Website", "amount": 310 },
+    { "name": "Market", "amount": 150 }
+  ],
+  "roundingTitle": "Always a hundred",
+  "roundingNote": "Every part gets its full squares first. The squares that are left go to the largest remainders, one each.",
+  "thirdsName": "Three equal parts",
+  "thirdsLine": "34, 33 and 33 squares, and 33.3% written beside each",
+  "thirdsLabel": "Votes",
+  "thirdsParts": [
+    { "name": "Lake", "amount": 12 },
+    { "name": "Mountains", "amount": 12 },
+    { "name": "City", "amount": 12 }
+  ],
+  "tinyName": "A tiny share",
+  "tinyApi": "defaultValue=\"Works\"",
+  "tinyLabel": "Checked parcels",
+  "tinyOpen": "Works",
+  "tinyParts": [
+    { "name": "Works", "amount": 99970 },
+    { "name": "Broken on arrival", "amount": 30 }
+  ],
+  "amountTitle": "Many, few and none",
+  "amountNote": "Five parts can be told apart without any color of your own. The smallest above that become one.",
+  "manyName": "Many parts",
+  "manyApi": "mostParts={4}",
+  "manyLabel": "Drinks sold",
+  "manyParts": [
+    { "name": "Flat white", "amount": 412 },
+    { "name": "Espresso", "amount": 240 },
+    { "name": "Tea", "amount": 118 },
+    { "name": "Hot chocolate", "amount": 64 },
+    { "name": "Juice", "amount": 41 },
+    { "name": "Water", "amount": 9 }
+  ],
+  "belowName": "An amount below zero",
+  "belowLine": "It can't be a part of a whole, so it stands outside of it",
+  "belowLabel": "Result by shop",
+  "belowParts": [
+    { "name": "Harbour", "amount": 620 },
+    { "name": "Station", "amount": 380 },
+    { "name": "Old town", "amount": -90 }
+  ],
+  "oneName": "One part",
+  "oneLine": "All hundred squares are its own",
+  "oneLabel": "Paid with",
+  "oneParts": [{ "name": "Card", "amount": 86 }],
+  "emptyName": "Nothing yet",
+  "emptyApi": "parts={[]}",
+  "emptyLabel": "Votes",
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "rightToLeftLabel": "הזמנות",
+  "rightToLeftParts": [
+    { "name": "משלוח", "amount": 61 },
+    { "name": "איסוף", "amount": 27 },
+    { "name": "במקום", "amount": 12 }
+  ],
+  "rightToLeftWords": {
+    "eachSquare": "כל ריבוע הוא 1%"
+  },
+  "installCommand": "npx touchmade add hundred-squares",
+  "manualImport": "import { HundredSquares } from 'touchmade/hundred-squares'",
+  "codeSample": "import { HundredSquares } from 'touchmade/hundred-squares'\n\nconst sales = [\n  { name: 'Shop', amount: 540 },\n  { name: 'Website', amount: 310 },\n  { name: 'Market', amount: 150 },\n]\n\nexport function SalesByPlace() {\n  return <HundredSquares label=\"Sales\" parts={sales} />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the chart. Required."
+    },
+    {
+      "name": "parts",
+      "kind": "readonly SquaresPart[]",
+      "notes": "The parts of the whole, each with a name of its own, an amount and, if you like, a color. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "Name of the part that stands out, when your app decides. Null shows all alike."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "Name of the part that stands out at the start. Default null."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(partName: string | null) => void",
+      "notes": "Runs with the name of the part somebody presses, or null after a second press."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes an amount. Default is the plain number."
+    },
+    {
+      "name": "mostParts",
+      "kind": "number",
+      "notes": "How many parts are shown. The smallest above it become one. Default 5. Give parts a color of their own for more."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<HundredSquaresWords>",
+      "notes": "The words on the chart, such as Too small for a square. Each one you leave out stays English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
