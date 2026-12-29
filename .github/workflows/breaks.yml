@@ -16,11 +16,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: nothing broken
-            change: 'true'
-          - name: React is not told that a part is there
+          - name: a page doesn't wait for its parts
             change: >-
-              perl -0pi -e 's/  const ArrivedPart = use\(/  const KnownPart = parts.find(name)\n\n  if (KnownPart != null) {\n    return { Part: KnownPart }\n  }\n\n  const ArrivedPart = use(/' src/docs/window/waking-part.tsx
+              sed -i 's/useWholePage(wasBuiltAhead || isInWindow)/useWholePage(true)/' src/docs/component-page/component-page.tsx
+          - name: a sleeping list is not hidden
+            change: >-
+              sed -i 's/isListHidden && looks.hidden/false && looks.hidden/' src/docs/shell/docs-shell.tsx
+          - name: a lost search does nothing
+            change: >-
+              sed -i "s#router.push('/components')#router.prefetch('/components')#" src/docs/shell/docs-top-bar.tsx
+          - name: the bar always goes to the linked section
+            change: >-
+              sed -i 's/ \&\& isReaderElsewhere(linkedId) == false//' src/docs/component-page/section-bar.web.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
@@ -45,4 +52,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview build:site
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts marker first-moment waking-parts --retry=0
+        run: pnpm exec vitest run --config built-site/vitest.config.mts waking-parts --retry=0
