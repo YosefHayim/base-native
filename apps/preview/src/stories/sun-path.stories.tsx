@@ -6,6 +6,7 @@ import { SunPath } from 'touchmade/sun-path'
 import copy from '@/copy/sun-path.json'
 import { SunPathPreview } from '@/pages/sun-path-preview'
 import { SunPathShowcase } from '@/pages/sun-path-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Sun path',
@@ -18,17 +19,8 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 async function dragFromNoonToTheRight({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const sky = canvas.getByRole('slider')
   const place = sky.getBoundingClientRect()

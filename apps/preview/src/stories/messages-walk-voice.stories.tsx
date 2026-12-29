@@ -4,8 +4,8 @@ import { expect, fn, waitFor } from 'storybook/test'
 
 import { takeTurn } from '@/sound/one-at-a-time'
 import { useFilmsTakeTurns } from '@/sound/use-films-take-turns'
+import { wait } from '@/stories/wait'
 import { MessagesWalk } from '@/walks/messages-walk'
-
 import {
   changePageVisibility,
   findInFront,
@@ -91,14 +91,22 @@ async function recordAndSend(step: PlayStep) {
   })
 
   await pressInFront(step, 'Send')
-  await expect(
-    await findInFront(step, 'button', /^You, .*: Voice message$/),
-  ).toBeVisible()
+
+  const sentMessage = await findInFront(
+    step,
+    'button',
+    /^You, .*: Voice message$/,
+  )
   // The end of a sound can be cut by a few milliseconds.
-  await expect(
-    await findInFront(step, 'button', /^Play, 0:0(1|2)$/),
-  ).toBeVisible()
-  await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+  const playButton = await findInFront(step, 'button', /^Play, 0:0(1|2)$/)
+  const messageField = await findInFront(step, 'textbox', 'Message')
+
+  // The message is there at once, but it fades in.
+  await waitFor(async function everythingHasFadedIn() {
+    await expect(sentMessage).toBeVisible()
+    await expect(playButton).toBeVisible()
+    await expect(messageField).toBeVisible()
+  })
   await findInFront(step, 'button', /^Noa Levi, .*: Just listened/)
 }
 
@@ -670,9 +678,7 @@ export const TwoFastPressesTakeOnePhoto: Story = {
 
     await findInFront(step, 'button', 'Remove photo.jpg')
     // A second photo would come a little later than the first.
-    await new Promise(function waitForAnother(finish) {
-      setTimeout(finish, DEVELOP_MILLISECONDS)
-    })
+    await wait(DEVELOP_MILLISECONDS)
     await expect(
       step.canvas.getAllByRole('button', { name: 'Remove photo.jpg' }),
     ).toHaveLength(1)

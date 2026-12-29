@@ -20,6 +20,16 @@ interface GapStep {
   direction: 'up' | 'down'
 }
 
+interface NamedRow {
+  id: string
+}
+
+export interface LandingPlace {
+  index: number
+  // Null after the last row.
+  rowBelowId: string | null
+}
+
 export const ROW_GAP = 8
 
 // At the usual size, in a list on a narrow phone.
@@ -115,6 +125,29 @@ export function findGapIndex(plus: CarriedPlus): number | null {
   }
 
   return nearestGap
+}
+
+// While the plus sinks into its gap, the app may add or take away rows. The new
+// row still goes above the row it was dropped above.
+export function findLandingIndex(
+  items: readonly NamedRow[],
+  landing: LandingPlace,
+): number {
+  const { index, rowBelowId } = landing
+
+  if (rowBelowId == null) {
+    return items.length
+  }
+
+  const indexOfRowBelow = items.findIndex(function isRowBelow(item) {
+    return item.id == rowBelowId
+  })
+
+  if (indexOfRowBelow == -1) {
+    return Math.min(index, items.length)
+  }
+
+  return indexOfRowBelow
 }
 
 export function insertItem<Item>(

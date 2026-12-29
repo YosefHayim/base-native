@@ -8,7 +8,7 @@ import { FrozenCard } from 'touchmade/frozen-card'
 
 import { FrozenCardPreview } from '@/pages/frozen-card-preview'
 import { FrozenCardShowcase } from '@/pages/frozen-card-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Frozen card',
@@ -61,7 +61,7 @@ async function rubRows(canvas: PlayStep['canvas'], shares: readonly number[]) {
 
     for (const clientX of [left, right]) {
       // React Native ignores a second move within the same millisecond.
-      await waitMilliseconds(16)
+      await wait(16)
       fireEvent.mouseMove(ice, { buttons: 1, clientX, clientY })
     }
   }
@@ -82,6 +82,22 @@ async function rubOnlyOnce({ canvas }: PlayStep) {
   await expect(
     canvas.getByRole('button', { name: 'Unfreeze card' }),
   ).toBeVisible()
+}
+
+// The traces of the first time may not help the second time.
+async function freezeAgainAtOnce({ canvas, userEvent }: PlayStep) {
+  await rubRows(canvas, [0.15, 0.4, 0.65, 0.9])
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Freeze card' }),
+  )
+
+  await rubRows(canvas, [0.15])
+  await expect(
+    canvas.getByRole('button', { name: 'Unfreeze card' }),
+  ).toBeVisible()
+
+  await rubRows(canvas, [0.15, 0.4, 0.65, 0.9])
+  await canvas.findByRole('button', { name: 'Freeze card' })
 }
 
 async function thawWithTheKeyboard({ canvas, userEvent }: PlayStep) {
@@ -112,6 +128,11 @@ export const RubbedAway: Story = {
 export const RubbedTooLittle: Story = {
   render: showFrozenCard,
   play: rubOnlyOnce,
+}
+
+export const FrozenAgainAtOnce: Story = {
+  render: showFrozenCard,
+  play: freezeAgainAtOnce,
 }
 
 export const WithTheKeyboard: Story = {

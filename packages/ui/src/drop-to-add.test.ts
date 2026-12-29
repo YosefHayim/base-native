@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   findGapIndex,
   findGapTop,
+  findLandingIndex,
   insertItem,
   pickGapHeight,
   stackRows,
@@ -67,6 +68,27 @@ describe('the arrow keys', () => {
     expect(stepGap({ gapIndex: 0, rowCount: 3, direction: 'up' })).toBe(0)
     expect(stepGap({ gapIndex: 2, rowCount: 3, direction: 'down' })).toBe(3)
     expect(stepGap({ gapIndex: 3, rowCount: 3, direction: 'down' })).toBe(3)
+  })
+})
+
+describe('rows that change while the plus sinks into its gap', () => {
+  const abovePears = { index: 1, rowBelowId: 'pears' }
+
+  test('the new row still goes above the row it was dropped above', () => {
+    const withTea = [{ id: 'tea' }, { id: 'bread' }, { id: 'pears' }]
+
+    expect(findLandingIndex(withTea, abovePears)).toBe(2)
+  })
+
+  test('dropped at the end, it goes after the last row there is now', () => {
+    const rows = [{ id: 'bread' }, { id: 'pears' }, { id: 'oil' }]
+
+    expect(findLandingIndex(rows, { index: 1, rowBelowId: null })).toBe(3)
+  })
+
+  test('when the row below is gone, it keeps a place that exists', () => {
+    expect(findLandingIndex([{ id: 'bread' }], abovePears)).toBe(1)
+    expect(findLandingIndex([], abovePears)).toBe(0)
   })
 })
 

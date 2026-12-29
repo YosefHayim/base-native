@@ -1,22 +1,29 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
-  type GestureResponderEvent,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
   StyleSheet,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { Announcement } from './announcement'
 import { Button } from './button'
-import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { type Carry, useCarry } from './event-carry'
+import { focusOn } from './menu-button-focus'
 import { canUseNativeDriver } from './native-driver'
 import {
   countTicks,
@@ -27,12 +34,12 @@ import {
 } from './shredder-rules'
 import { Strips } from './shredder-strips'
 import { Text } from './text'
+import { useBackButton } from './use-back-button'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
-import { neverScrolls } from './web-touches'
 
 const englishWords = {
-  hint: 'Pull it into the slot',
+  hint: 'Hold it, then pull it into the slot',
   letGoToKeep: 'Let go to take it back',
   letGoToShred: 'Let go to shred it',
   takeOut: 'Take it out',
@@ -55,15 +62,8 @@ declare module 'react-native' {
   }
 }
 
-// Under a finger, half way in and asking, on its way back or on its way through.
-type Stage = 'resting' | 'pulled' | 'asking' | 'returning' | 'running'
-
-interface PaperDrag {
-  startY: number
-  // How far a finger had pulled to get the paper where it is now.
-  pulledBefore: number
-  hasMoved: boolean
-}
+// Half way in and asking, on its way back or on its way through.
+type Stage = 'resting' | 'asking' | 'returning' | 'running'
 
 interface ShredderProps {
   // The document. Nothing on it can be pressed.
@@ -73,6 +73,8 @@ interface ShredderProps {
   shredded?: boolean
   defaultShredded?: boolean
   onShreddedChange?: (shredded: boolean) => void
+  // An iPhone scrolls the page along with the finger. Only the app can stop it.
+  onLiftedChange?: (lifted: boolean) => void
   hint?: string
   shredLabel?: string
   takeOutLabel?: string
@@ -87,6 +89,7 @@ export function Shredder({
   shredded,
   defaultShredded = false,
   onShreddedChange,
+  onLiftedChange,
   hint,
   shredLabel,
   takeOutLabel,
@@ -106,20 +109,48 @@ export function Shredder({
 
   const [storedShredded, setStoredShredded] = useState(defaultShredded)
   const [stage, setStage] = useState<Stage>('resting')
-  const [isPastReturn, setIsPastReturn] = useState(false)
   const [documentSize, setDocumentSize] = useState({ width: 0, height: 0 })
+  // How far a finger would have pulled to get the paper where it waits.
+  const [pulledBefore, setPulledBefore] = useState(0)
   const [fed] = useState(createZero)
   const [fall] = useState(createZero)
 
-  // The finger moves faster than the screen is drawn again.
   const fedLength = useRef(0)
-  const drag = useRef<PaperDrag | null>(null)
+  const wasLetGo = useRef(false)
+  const paper = useRef<ViewInstance>(null)
+  const footer = useRef<ViewInstance>(null)
 
   const isShredded = shredded ?? storedShredded
+  const isOff = disabled || isShredded
+  const canPull = isOff == false && (stage == 'resting' || stage == 'asking')
 
+  // A quick swipe over the paper scrolls the page. Only a paper that was held
+  // for a moment comes along, or one that is pulled with a mouse.
+  const {
+    carry,
+    areaRef,
+    areaTouches,
+    describeTouches,
+    handleWebClick,
+    letGo,
+  } = useCarry({
+    canCarry: canPull,
+    onDrop: dropPaper,
+    onPress: pressPaper,
+    onLiftedChange: handleLiftedChange,
+  })
+
+  const isPulled = carry != null
+  const isAsking = stage == 'asking' && isPulled == false
+  const pulledLength = readPulledLength()
+  const isPastReturn =
+    stage == 'running' ||
+    (isPulled && isShreddedWhenReleased(pulledLength, documentSize.height))
+
+  // Also when the app did not agree to shred it: then the paper comes back.
   useEffect(
-    function putNewPaperIn() {
-      if (isShredded) {
+    function putPaperIn() {
+      if (isShredded || stage != 'resting') {
         return
       }
 
@@ -127,84 +158,75 @@ export function Shredder({
       fed.setValue(0)
       fall.setValue(0)
     },
-    [fall, fed, isShredded],
+    [fall, fed, isShredded, stage],
   )
 
-  const canPull = disabled == false && isShredded == false && stage != 'running'
+  useEffect(
+    function followFinger() {
+      if (isPulled == false) {
+        return
+      }
 
-  function feedTo(nextLength: number) {
-    const ticksBefore = countTicks(fedLength.current, documentSize.height)
-    const ticksNow = countTicks(nextLength, documentSize.height)
-    const isPastNow = isShreddedWhenReleased(nextLength, documentSize.height)
+      const { height } = documentSize
+      const lengthBefore = fedLength.current
+      const wasPastReturn = isShreddedWhenReleased(lengthBefore, height)
 
-    fedLength.current = nextLength
+      fedLength.current = pulledLength
+      fed.setValue(pulledLength)
 
-    if (isPastNow != isPastReturn) {
-      setIsPastReturn(isPastNow)
-      vibrate('warning')
+      if (wasPastReturn != isPastReturn) {
+        vibrate('warning')
+        return
+      }
+
+      if (
+        countTicks(lengthBefore, height) != countTicks(pulledLength, height)
+      ) {
+        vibrate('tick')
+      }
+    },
+    [documentSize, fed, isPastReturn, isPulled, pulledLength, vibrate],
+  )
+
+  function readPulledLength(): number {
+    if (carry == null) {
+      return 0
+    }
+
+    return readFedLength(carry.moveY + pulledBefore, documentSize.height)
+  }
+
+  function handleLiftedChange(lifted: boolean) {
+    onLiftedChange?.(lifted)
+
+    if (lifted) {
+      wasLetGo.current = false
       return
     }
 
-    if (ticksNow != ticksBefore) {
-      vibrate('tick')
+    // The page took the finger, or the app switched the shredder off.
+    if (wasLetGo.current == false) {
+      takeOut()
     }
   }
 
-  function takePaper(event: GestureResponderEvent) {
-    fed.stopAnimation()
-    drag.current = {
-      startY: event.nativeEvent.pageY,
-      pulledBefore: readPulledWay(fedLength.current),
-      hasMoved: false,
-    }
+  function dropPaper({ moveY }: Carry) {
+    wasLetGo.current = true
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
-  }
-
-  function pullPaper(event: GestureResponderEvent) {
-    if (drag.current == null) {
-      return
-    }
-
-    const movedDown = event.nativeEvent.pageY - drag.current.startY
-
-    if (Math.abs(movedDown) < SMALLEST_PULL && drag.current.hasMoved == false) {
-      return
-    }
-
-    drag.current.hasMoved = true
-    setStage('pulled')
-
-    const nextLength = readFedLength(
-      movedDown + drag.current.pulledBefore,
-      documentSize.height,
-    )
-
-    fed.setValue(nextLength)
-    feedTo(nextLength)
-  }
-
-  function letGo() {
-    const wasPress = drag.current?.hasMoved == false
-
-    drag.current = null
-
-    if (wasPress) {
+    // A slow press, by a finger that never pulled.
+    if (Math.abs(moveY) < SMALLEST_PULL) {
       pressPaper()
       return
     }
 
-    if (isShreddedWhenReleased(fedLength.current, documentSize.height)) {
+    const lastLength = readFedLength(moveY + pulledBefore, documentSize.height)
+
+    if (isShreddedWhenReleased(lastLength, documentSize.height)) {
+      fedLength.current = lastLength
       shred()
       return
     }
 
-    takeOut()
-  }
-
-  function loseTouch() {
-    drag.current = null
     takeOut()
   }
 
@@ -218,8 +240,11 @@ export function Shredder({
       return
     }
 
-    glideTo(documentSize.height * ASKING_SHARE, 'asking')
+    const askingLength = documentSize.height * ASKING_SHARE
+
     setStage('asking')
+    setPulledBefore(readPulledWay(askingLength))
+    glideTo(askingLength, 'asking')
   }
 
   function glideTo(nextLength: number, stageAtTheEnd: Stage) {
@@ -242,15 +267,48 @@ export function Shredder({
   // The strips grow together again on the way out.
   function takeOut() {
     setStage('returning')
-    setIsPastReturn(false)
+    setPulledBefore(0)
     glideTo(0, 'resting')
   }
 
+  const stopPull = useEffectEvent(function stopPull() {
+    letGo()
+
+    if (stage == 'asking') {
+      takeOut()
+    }
+  })
+
+  useEffect(
+    function stopWhenOff() {
+      if (isOff) {
+        stopPull()
+      }
+    },
+    [isOff],
+  )
+
+  useBackButton(isAsking, takeOut)
+
+  // Both buttons go away, so the keyboard and the screen reader need a new place.
+  function answerTakeOut() {
+    takeOut()
+    focusOn(paper.current)
+  }
+
+  function answerShred() {
+    shred()
+    focusOn(footer.current)
+  }
+
   function shred() {
+    setStage('running')
+    setPulledBefore(0)
+  }
+
+  const runThroughMachine = useEffectEvent(function runThroughMachine() {
     const way = 1 - fedLength.current / Math.max(documentSize.height, 1)
 
-    setStage('running')
-    setIsPastReturn(true)
     fedLength.current = documentSize.height
 
     const running = Animated.sequence([
@@ -270,7 +328,6 @@ export function Shredder({
 
     running.start(function finish({ finished }) {
       setStage('resting')
-      setIsPastReturn(false)
 
       if (finished == false) {
         return
@@ -280,7 +337,16 @@ export function Shredder({
       setStoredShredded(true)
       onShreddedChange?.(true)
     })
-  }
+  })
+
+  useEffect(
+    function runWhenReleased() {
+      if (stage == 'running') {
+        runThroughMachine()
+      }
+    },
+    [stage],
+  )
 
   function handleKeyDown(event: KeyDownEvent) {
     const { key, repeat } = event.nativeEvent
@@ -298,20 +364,14 @@ export function Shredder({
     }
   }
 
-  function handleWebClick(event: GestureResponderEvent) {
-    if (isScreenReaderClick(event.nativeEvent)) {
-      pressPaper()
-    }
+  function pressOnTheWeb() {
+    handleWebClick(PAPER_HANDLE.id)
   }
 
   function measureDocument(event: LayoutChangeEvent) {
     const { width, height } = event.nativeEvent.layout
 
     setDocumentSize({ width, height })
-  }
-
-  function canTakeTouch() {
-    return canPull
   }
 
   // A machine that works shakes a little, back and forth with the paper.
@@ -322,7 +382,7 @@ export function Shredder({
 
   let footerWords = words.hint
 
-  if (stage == 'pulled') {
+  if (isPulled) {
     footerWords = words.letGoToKeep
   }
 
@@ -341,9 +401,11 @@ export function Shredder({
     spokenWords = `${label}, ${words.shredded}`
   }
 
+  const isPaperInMachine = stage != 'resting' || isPulled
+
   return (
     <View style={[looks.outside, disabled && looks.off, style]}>
-      <View style={looks.tray}>
+      <View ref={areaRef} style={looks.tray} {...areaTouches}>
         <Animated.View
           accessibilityLabel={`${words.shred}, ${label}`}
           accessibilityRole="button"
@@ -353,19 +415,15 @@ export function Shredder({
           onAccessibilityTap={pressPaper}
           onKeyDown={handleKeyDown}
           onLayout={measureDocument}
-          onResponderGrant={takePaper}
-          onResponderMove={pullPaper}
-          onResponderRelease={letGo}
-          onResponderTerminate={loseTouch}
-          onResponderTerminationRequest={keepTouch}
-          onStartShouldSetResponder={canTakeTouch}
+          ref={paper}
           style={[
             looks.document,
             isShredded && looks.gone,
             { transform: [{ translateY: fed }] },
           ]}
-          tabIndex={readTabStop(isShredded || disabled)}
-          {...(Platform.OS == 'web' && { onClick: handleWebClick })}
+          tabIndex={readTabStop(isOff)}
+          {...describeTouches(PAPER_HANDLE)}
+          {...(Platform.OS == 'web' && { onClick: pressOnTheWeb })}
         >
           <View aria-hidden inert style={looks.untouchable}>
             {children}
@@ -381,33 +439,38 @@ export function Shredder({
       </Animated.View>
 
       <View style={looks.bin}>
-        {stage != 'resting' && documentSize.height > 0 && (
+        {isPaperInMachine && documentSize.height > 0 && (
           <Strips documentSize={documentSize} fall={fall} fed={fed}>
             {children}
           </Strips>
         )}
       </View>
 
-      <View style={looks.footer}>
-        {stage == 'asking' && (
+      <View
+        accessible={isAsking == false}
+        ref={footer}
+        style={looks.footer}
+        tabIndex={-1}
+      >
+        {isAsking && (
           <>
             <Button
               entrance="none"
               label={words.takeOut}
-              onPress={takeOut}
+              onPress={answerTakeOut}
               size="sm"
               variant="outline"
             />
             <Button
               entrance="none"
               label={words.shred}
-              onPress={shred}
+              onPress={answerShred}
               size="sm"
               variant="destructive"
             />
           </>
         )}
-        {stage != 'asking' && (
+        {isAsking == false && (
           <Text style={[looks.hint, isPastReturn && looks.warningHint]}>
             {footerWords}
           </Text>
@@ -423,10 +486,6 @@ function createZero() {
   return new Animated.Value(0)
 }
 
-function keepTouch() {
-  return false
-}
-
 function readTabStop(isOff: boolean): 0 | -1 {
   if (isOff) {
     return -1
@@ -435,6 +494,7 @@ function readTabStop(isOff: boolean): 0 | -1 {
   return 0
 }
 
+const PAPER_HANDLE = { id: 'paper', grip: 'all' } as const
 const SMALLEST_PULL = 4
 const ASKING_SHARE = POINT_OF_NO_RETURN - 0.15
 const GLIDE_MILLISECONDS = 380
@@ -461,7 +521,6 @@ function describeLooks(design: Design) {
     },
     document: {
       cursor: 'pointer',
-      ...neverScrolls,
       userSelect: 'none',
     },
     gone: {

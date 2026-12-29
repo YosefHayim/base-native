@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -6,6 +12,7 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -71,13 +78,12 @@ export function SortDeckCard({
     return new Animated.ValueXY(start)
   })
 
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
+  const sunk = useAnimatedValue(depth)
 
-  // onGone is new on every picture and must not restart the flight. releases and
-  // seenAs are there to send a card home after a drag that decided nothing.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  const tellGone = useEffectEvent(onGone)
+
+  // releases and seenAs send a card home after a drag that decided nothing.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: releases, seenAs and depth are not read here, a change of one starts the flight again
   useEffect(
     function moveToItsPlace() {
       const movement = Animated.timing(position, {
@@ -89,11 +95,10 @@ export function SortDeckCard({
 
       movement.start(function reportGone({ finished }) {
         if (finished && leavingSide != null) {
-          onGone()
+          tellGone()
         }
       })
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [leavingSide, releases, seenAs, depth, width, height, position, timeScale],
   )
 

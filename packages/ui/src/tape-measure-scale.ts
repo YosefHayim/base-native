@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface TapeScale {
   min: number
   max: number
@@ -29,7 +31,7 @@ export function settleOnStep(position: number, scale: TapeScale): number {
 }
 
 export function keepInside(position: number, scale: TapeScale): number {
-  return Math.min(Math.max(position, scale.min), scale.max)
+  return keepBetween(position, scale.min, scale.max)
 }
 
 export function resistAtEnds(position: number, scale: TapeScale): number {

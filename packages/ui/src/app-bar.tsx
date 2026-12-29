@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -12,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
 
@@ -57,9 +57,7 @@ export function keepAppBarCommands<Command>(
 function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   const looks = useLooks(describeLooks)
   const fadeScale = useFadeScale()
-  const [wash] = useState(function createWash() {
-    return new Animated.Value(washResting)
-  })
+  const wash = useAnimatedValue(washResting)
 
   function handlePressIn() {
     const isPressBlocked = command.disabled
@@ -234,12 +232,10 @@ function fadeAppBarWash(
   nextWash: number,
   fadeScale: number,
 ) {
-  const isWeb = Platform.OS == 'web'
-
   const fade = Animated.timing(wash, {
     toValue: nextWash,
     duration: washMilliseconds * fadeScale,
-    useNativeDriver: isWeb == false,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   fade.start()

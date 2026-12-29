@@ -1,15 +1,33 @@
 import copy from '@/copy/money-field.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MoneyFieldPage } from '@/pages/money-field-page'
+import { moneyFieldPlayground } from '@/docs/playgrounds/money-field'
+import { MoneyFieldPreview } from '@/pages/money-field-preview'
+import { MoneyFieldShowcase } from '@/pages/money-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Money field',
+    copy.title,
     '/components/money-field',
     copy.description,
   )
 }
 
-export default function MoneyFieldRoute() {
-  return <MoneyFieldPage />
+export default function MoneyFieldPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={moneyFieldPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MoneyFieldShowcase />}
+      title={copy.title}
+    >
+      <MoneyFieldPreview />
+    </ComponentPage>
+  )
 }

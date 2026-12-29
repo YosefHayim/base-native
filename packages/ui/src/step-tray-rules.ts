@@ -13,6 +13,7 @@ const FAR_ENOUGH = 0.35
 const FLICK_SPEED = 0.6
 const SMALLEST_FLICK = 24
 const MOST_LIFT = 26
+const DOUBLE_TAP_MILLISECONDS = 350
 
 // An id that no step has, such as one of an older version, starts at the first.
 export function findStepIndex(
@@ -32,6 +33,12 @@ export function pickNextStepId(
   stepIndex: number,
 ): string | null {
   return steps[stepIndex + 1]?.id ?? null
+}
+
+// The next step has its button in the same place. The second tap of a double tap
+// would press that one too, and it may be the one that pays or deletes.
+export function isSecondTap(pressedAt: number, lastPressedAt: number): boolean {
+  return pressedAt - lastPressedAt < DOUBLE_TAP_MILLISECONDS
 }
 
 // Null at the first step: then going back closes the tray.

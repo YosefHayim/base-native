@@ -7,10 +7,10 @@ import {
 } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -84,9 +85,7 @@ interface AccordionContentProps {
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [turn] = useState(function createTurn() {
-    return createChevronTurn(isOpen)
-  })
+  const turn = useAnimatedValue(pickChevronTurn(isOpen))
 
   useEffect(
     function turnChevron() {
@@ -155,11 +154,11 @@ export function Accordion(accordionProps: AccordionProps) {
   const entrance = accordionProps.entrance
 
   return (
-    <sharedAccordionOpen.Provider value={accordionOpen}>
+    <SharedAccordionOpen value={accordionOpen}>
       <Entrance preset={entrance} style={looks.root}>
         <View style={accordionProps.style}>{accordionProps.children}</View>
       </Entrance>
-    </sharedAccordionOpen.Provider>
+    </SharedAccordionOpen>
   )
 }
 
@@ -176,9 +175,9 @@ export function AccordionItem({
   }
 
   return (
-    <sharedAccordionSection.Provider value={section}>
+    <SharedAccordionSection value={section}>
       <View style={[looks.section, style]}>{children}</View>
-    </sharedAccordionSection.Provider>
+    </SharedAccordionSection>
   )
 }
 
@@ -251,9 +250,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
   const fadeScale = useFadeScale()
-  const [opacity] = useState(function createOpacity() {
-    return createPanelOpacity(isOpen)
-  })
+  const opacity = useAnimatedValue(Number(isOpen))
   const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
     const isClosed = isOpen == false
 
@@ -410,30 +407,6 @@ export function pickChevronTurn(isOpen: boolean): number {
   }
 
   return 0
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
-}
-
-function createChevronTurn(isOpen: boolean) {
-  return new Animated.Value(pickChevronTurn(isOpen))
-}
-
-function createPanelOpacity(isOpen: boolean) {
-  const isOpened = isOpen
-
-  if (isOpened) {
-    return new Animated.Value(1)
-  }
-
-  return new Animated.Value(0)
 }
 
 function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {
@@ -633,7 +606,7 @@ function publishOpenKeys(
 }
 
 function useAccordionOpen(): AccordionOpen {
-  const accordionOpen = useContext(sharedAccordionOpen)
+  const accordionOpen = useContext(SharedAccordionOpen)
 
   const isAccordionMissing = accordionOpen == null
 
@@ -645,7 +618,7 @@ function useAccordionOpen(): AccordionOpen {
 }
 
 function useAccordionSection(): AccordionSection {
-  const section = useContext(sharedAccordionSection)
+  const section = useContext(SharedAccordionSection)
 
   const isSectionMissing = section == null
 
@@ -685,7 +658,7 @@ function pickTriggerLook(
 
 const CHEVRON_TURN_MILLISECONDS = 200
 
-const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
-const sharedAccordionSection = createContext<AccordionSection | null>(null)
+const SharedAccordionOpen = createContext<AccordionOpen | null>(null)
+const SharedAccordionSection = createContext<AccordionSection | null>(null)
 
 prepareLooks(describeLooks)

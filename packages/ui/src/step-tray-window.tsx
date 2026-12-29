@@ -65,6 +65,7 @@ export function StepTrayWindow({
   const [shift] = useState(function createShift() {
     return new Animated.Value(0)
   })
+  const [pulledAwayCount, setPulledAwayCount] = useState(0)
   const drag = useRef<TrayDrag | null>(null)
   const trayHeight = useRef(0)
 
@@ -93,6 +94,16 @@ export function StepTrayWindow({
       })
     },
     [isMounted, isOpen, share, shift, timeScale],
+  )
+
+  // Pulled away, but the app kept it open, or opened it again on its way out.
+  useEffect(
+    function comeBackWhenKeptOpen() {
+      if (isOpen && pulledAwayCount > 0) {
+        springBack(shift)
+      }
+    },
+    [isOpen, pulledAwayCount, shift],
   )
 
   const goBack = useWindowBackButton(isMounted, function leaveStep() {
@@ -154,19 +165,12 @@ export function StepTrayWindow({
     })
 
     if (isClosing) {
+      setPulledAwayCount(pulledAwayCount + 1)
       onClose()
       return
     }
 
-    const comingBack = Animated.spring(shift, {
-      toValue: 0,
-      stiffness: 320,
-      damping: 26,
-      mass: 0.9,
-      useNativeDriver: canUseNativeDriver(),
-    })
-
-    comingBack.start()
+    springBack(shift)
   }
 
   function rememberHeight(event: LayoutChangeEvent) {
@@ -261,6 +265,18 @@ function takeTouch() {
 
 function keepTouch() {
   return false
+}
+
+function springBack(shift: Animated.Value) {
+  const comingBack = Animated.spring(shift, {
+    toValue: 0,
+    stiffness: 320,
+    damping: 26,
+    mass: 0.9,
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  comingBack.start()
 }
 
 const OPEN_MILLISECONDS = 320

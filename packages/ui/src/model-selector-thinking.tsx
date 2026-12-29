@@ -8,11 +8,12 @@ import {
   type ThinkingLevel,
 } from './model-selector-rules'
 import type { ModelSelectorWords } from './model-selector-words'
-import { MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MovingMarker } from './moving-marker'
 import { MovingNumber } from './moving-number'
 import { Text } from './text'
 import { useMarkerChoices } from './use-marker-choices'
 import { useRadioKeys } from './use-radio-keys'
+import { useRightToLeft } from './use-right-to-left'
 import { scrollsUpAndDown } from './web-touches'
 
 interface ThinkingBarsProps {
@@ -110,7 +111,7 @@ function LevelTrack({
 }: LevelTrackProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   function chooseLevel(pressedLevel: string) {
     for (const { level } of thinking) {

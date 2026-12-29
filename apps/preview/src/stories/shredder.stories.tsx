@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { Shredder } from 'touchmade/shredder'
 
 import { ShredderPreview } from '@/pages/shredder-preview'
 import { ShredderShowcase } from '@/pages/shredder-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Shredder',
@@ -33,6 +35,41 @@ function showContract() {
   )
 }
 
+// The app counts, but keeps the document. It can also switch the shredder off.
+function KeptContract() {
+  const [shredCount, setShredCount] = useState(0)
+  const [isOff, setIsOff] = useState(false)
+
+  function countShred() {
+    setShredCount(shredCount + 1)
+  }
+
+  function switchOff() {
+    setIsOff(true)
+  }
+
+  return (
+    <View style={looks.place} testID="place">
+      <Shredder
+        disabled={isOff}
+        label="Contract"
+        onShreddedChange={countShred}
+        shredded={false}
+      >
+        <View style={looks.paper}>
+          <Text>Signed in 2019</Text>
+        </View>
+      </Shredder>
+      <Button entrance="none" label="Switch off" onPress={switchOff} />
+      <Text>{`Shredded ${shredCount} times`}</Text>
+    </View>
+  )
+}
+
+function showKeptContract() {
+  return <KeptContract />
+}
+
 function showCalmContract() {
   return <DesignProvider design={calmDesign}>{showContract()}</DesignProvider>
 }
@@ -54,10 +91,20 @@ async function waitForSize(paper: HTMLElement) {
   })
 }
 
-async function pullPaper(
-  canvas: PlayStep['canvas'],
-  distances: readonly number[],
-) {
+interface Pull {
+  canvas: PlayStep['canvas']
+  distances: readonly number[]
+  pointerType?: 'mouse' | 'touch'
+}
+
+async function pullPaper(pull: Pull) {
+  const release = await holdPaper(pull)
+
+  release()
+}
+
+// Gives back how to let go.
+async function holdPaper({ canvas, distances, pointerType = 'mouse' }: Pull) {
   const paper = canvas.getByRole('button', { name: 'Shred, Contract' })
 
   await waitForSize(paper)
@@ -67,20 +114,63 @@ async function pullPaper(
   const startY = frame.top + 20
   let clientY = startY
 
+  fireEvent.pointerDown(paper, { pointerType, clientX, clientY })
   fireEvent.mouseDown(paper, { buttons: 1, clientX, clientY })
 
   for (const distance of distances) {
     clientY = startY + distance
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(16)
+    await wait(16)
     fireEvent.mouseMove(paper, { buttons: 1, clientX, clientY })
   }
 
-  fireEvent.mouseUp(paper, { clientX, clientY })
+  return function letGo() {
+    fireEvent.mouseUp(paper, { clientX, clientY })
+  }
+}
+
+async function swipeOverIt({ canvas }: PlayStep) {
+  const release = await holdPaper({
+    canvas,
+    distances: [40, 90, 140],
+    pointerType: 'touch',
+  })
+
+  const paper = canvas.getByRole('button', { name: 'Shred, Contract' })
+
+  await expect(canvas.queryByText('Let go to shred it')).toBeNull()
+  release()
+  await expect(canvas.getByText(RESTING_WORDS)).toBeVisible()
+  await expect(paper).toBeVisible()
+}
+
+async function switchItOffHalfWay({ canvas }: PlayStep) {
+  const release = await holdPaper({ canvas, distances: [40, 90, 140] })
+
+  await canvas.findByText('Let go to shred it')
+  // Only a click. A whole press would also let go of the paper.
+  fireEvent.click(canvas.getByRole('button', { name: 'Switch off' }))
+  await canvas.findByText(RESTING_WORDS)
+  release()
+
+  await expect(canvas.getByText(RESTING_WORDS)).toBeVisible()
+  await expect(canvas.getByText('Shredded 0 times')).toBeInTheDocument()
+}
+
+async function shredWhatTheAppKeeps({ canvas }: PlayStep) {
+  await pullPaper({ canvas, distances: [40, 90, 140] })
+  await findWords(canvas, 'Shredded 1 times')
+
+  const paper = await canvas.findByRole('button', { name: 'Shred, Contract' })
+  const top = canvas.getByTestId('place').getBoundingClientRect().top
+
+  await waitFor(function isBack() {
+    expect(paper.getBoundingClientRect().top - top).toBeLessThan(40)
+  })
 }
 
 async function pullItThrough({ canvas }: PlayStep) {
-  await pullPaper(canvas, [40, 90, 130])
+  await pullPaper({ canvas, distances: [40, 90, 130] })
   await expect(await findWords(canvas, 'Shredded')).toBeVisible()
   await expect(
     canvas.queryByRole('button', { name: 'Shred, Contract' }),
@@ -88,8 +178,8 @@ async function pullItThrough({ canvas }: PlayStep) {
 }
 
 async function changeMindOnTheWay({ canvas }: PlayStep) {
-  await pullPaper(canvas, [90, 130, 30])
-  await expect(await canvas.findByText('Pull it into the slot')).toBeVisible()
+  await pullPaper({ canvas, distances: [90, 130, 30] })
+  await expect(await canvas.findByText(RESTING_WORDS)).toBeVisible()
   await expect(
     canvas.getByRole('button', { name: 'Shred, Contract' }),
   ).toBeVisible()
@@ -113,7 +203,13 @@ async function takeItOutWithEscape({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{Enter}')
   await canvas.findByRole('button', { name: 'Take it out' })
   await userEvent.keyboard('{Escape}')
-  await expect(await canvas.findByText('Pull it into the slot')).toBeVisible()
+  await expect(await canvas.findByText(RESTING_WORDS)).toBeVisible()
+
+  await userEvent.keyboard('{Enter}')
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Take it out' }),
+  )
+  await expect(paper).toHaveFocus()
 }
 
 function findWords(canvas: PlayStep['canvas'], words: string) {
@@ -121,6 +217,7 @@ function findWords(canvas: PlayStep['canvas'], words: string) {
 }
 
 const PAPER_HEIGHT = 160
+const RESTING_WORDS = 'Hold it, then pull it into the slot'
 
 const looks = StyleSheet.create({
   place: { width: 300, padding: 20 },
@@ -139,6 +236,18 @@ export const PulledThrough: Story = {
 export const ChangedMind: Story = {
   render: showContract,
   play: changeMindOnTheWay,
+}
+
+export const SwipedOver: Story = { render: showContract, play: swipeOverIt }
+
+export const SwitchedOffHalfWay: Story = {
+  render: showKeptContract,
+  play: switchItOffHalfWay,
+}
+
+export const KeptByTheApp: Story = {
+  render: showKeptContract,
+  play: shredWhatTheAppKeeps,
 }
 
 export const WithTheKeyboard: Story = {

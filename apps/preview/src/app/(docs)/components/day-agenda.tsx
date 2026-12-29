@@ -1,15 +1,33 @@
 import copy from '@/copy/day-agenda.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DayAgendaPage } from '@/pages/day-agenda-page'
+import { dayAgendaPlayground } from '@/docs/playgrounds/day-agenda'
+import { DayAgendaPreview } from '@/pages/day-agenda-preview'
+import { DayAgendaShowcase } from '@/pages/day-agenda-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Day agenda',
+    copy.title,
     '/components/day-agenda',
     copy.description,
   )
 }
 
-export default function DayAgendaRoute() {
-  return <DayAgendaPage />
+export default function DayAgendaPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={dayAgendaPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DayAgendaShowcase />}
+      title={copy.title}
+    >
+      <DayAgendaPreview />
+    </ComponentPage>
+  )
 }

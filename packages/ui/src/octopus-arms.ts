@@ -1,6 +1,7 @@
 import { drawTaperedLimb, FIGURE_LINE } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { findGripPlace } from './octopus-cloth'
-import { clamp, drawOval, mix, mixPoints, smoothen } from './scene-motion'
+import { drawOval, mix, mixPoints, smoothen } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneScreen, SceneShape } from './theme-scene'
 
@@ -38,7 +39,7 @@ export function findArmLine(
   screen: SceneScreen,
 ): Point[] {
   const { button } = screen
-  const isFree = clamp(1 - arm.reach * 6, 0, 1)
+  const isFree = keepBetween(1 - arm.reach * 6, 0, 1)
   const held = mixPoints(
     findGripPlace(arm.position, arm.reach, screen),
     { x: body.x, y: body.y + 9 },
@@ -85,7 +86,7 @@ export function findArmLine(
   )
 
   // A short arm has hardly any curl, so that eight small tips can be told apart.
-  const curlSize = clamp((length - 12) / 40, 0.12, 1) * body.size
+  const curlSize = keepBetween((length - 12) / 40, 0.12, 1) * body.size
   const lastStep = lineToHem.at(-2) ?? button
   const direction = Math.atan2(hem.y - lastStep.y, hem.x - lastStep.x)
   const curl = curlTip({
@@ -177,7 +178,7 @@ function drawSuckers(
   }
 
   const length = Math.hypot(hem.x - root.x, hem.y - root.y)
-  const isLongEnough = smoothen(clamp((length - 60) / 30, 0, 1))
+  const isLongEnough = smoothen(keepBetween((length - 60) / 30, 0, 1))
 
   if (isLongEnough == 0) {
     return []

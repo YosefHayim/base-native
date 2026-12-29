@@ -12,7 +12,8 @@ import { keepCodeDigits } from './email-code-digits'
 import { EmailCodeField } from './email-code-field'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
 import { useResendWait } from './use-resend-wait'
@@ -72,8 +73,6 @@ const englishWords = {
   codeIncomplete: 'The code isn’t complete yet',
   failed: 'That didn’t go through. Check your connection and try again.',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function EmailCodeScreen({
   email,

@@ -1,15 +1,33 @@
 import copy from '@/copy/mobile-app-store-buttons.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MobileAppStoreButtonsPage } from '@/pages/mobile-app-store-buttons-page'
+import { mobileAppStoreButtonsPlayground } from '@/docs/playgrounds/mobile-app-store-buttons'
+import { MobileAppStoreButtonsPreview } from '@/pages/mobile-app-store-buttons-preview'
+import { MobileAppStoreButtonsShowcase } from '@/pages/mobile-app-store-buttons-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Mobile app store buttons',
+    copy.title,
     '/components/mobile-app-store-buttons',
     copy.description,
   )
 }
 
-export default function MobileAppStoreButtonsRoute() {
-  return <MobileAppStoreButtonsPage />
+export default function MobileAppStoreButtonsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={mobileAppStoreButtonsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MobileAppStoreButtonsShowcase />}
+      title={copy.title}
+    >
+      <MobileAppStoreButtonsPreview />
+    </ComponentPage>
+  )
 }

@@ -6,6 +6,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { isScreenReaderClick } from './confirm-slider'
@@ -74,9 +75,7 @@ export function Blister({
   const isTaken = look == 'taken'
   const shape = dose.shape ?? 'round'
 
-  const [press] = useState(function createPress() {
-    return new Animated.Value(readRestingPress(isTaken))
-  })
+  const press = useAnimatedValue(readRestingPress(isTaken))
 
   useEffect(function keepLatestTake() {
     latestTake.current = onTake

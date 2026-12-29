@@ -1,4 +1,4 @@
-import { I18nManager, Platform, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import {
   type ChartScale,
   type ChartSeries,
@@ -13,9 +13,9 @@ import { ChartSwatch } from './chart-swatch'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Text } from './text'
 import { CHANGE_MILLISECONDS } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ChartLegendRowProps {
   series: readonly ChartSeries[]
@@ -155,7 +155,7 @@ export function TickRow({ scale, size }: AxisProps) {
 // Zero starts at its line and the peak ends at its line, so none hangs out.
 function TickBelowPlot({ tick, size }: TickProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const share = readShare(tick.amount, size)
   let shift = writePercent(-share)
 
@@ -234,17 +234,6 @@ export function SideLabels({ labels }: Pick<LabelsProps, 'labels'>) {
       </View>
     </CrossFade>
   )
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

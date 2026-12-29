@@ -6,6 +6,7 @@ import { type BrowserEntry, FileBrowser } from 'touchmade/file-browser'
 
 import copy from '@/copy/file-browser.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { studioFiles } from '@/pages/file-browser-files'
 import { PotteryPhoto } from '@/pages/file-browser-photo'
 
@@ -88,7 +89,7 @@ export function FileBrowserShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <FileBrowser
         actions={[
@@ -148,12 +149,6 @@ function moveUpload(file: BrowserEntry): BrowserEntry {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   browser: {
     minHeight: 384,
   },

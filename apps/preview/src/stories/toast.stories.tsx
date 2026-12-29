@@ -25,9 +25,10 @@ import {
 } from '@/pages/toast-preview'
 import { ToastShowcase } from '@/pages/toast-showcase'
 import { AppWithMotion } from '@/stories/app-with-motion'
-import { dragSlowly, waitMilliseconds } from '@/stories/drag'
+import { dragSlowly } from '@/stories/drag'
 import { holdMovements } from '@/stories/held-movements'
 import { isToastInButton } from '@/stories/toast-in-button'
+import { wait } from '@/stories/wait'
 
 const SHORT_STAY_MILLISECONDS = 600
 const CALLED_MESSAGE = 'Rota published'
@@ -338,7 +339,7 @@ async function keepAFingerOnIt({ canvas, userEvent }: PlayStep) {
   const toastPlate = await canvas.findByRole('alert')
 
   fireEvent.touchStart(toastPlate)
-  await waitMilliseconds(SHORT_STAY_MILLISECONDS * 2)
+  await wait(SHORT_STAY_MILLISECONDS * 2)
   await expect(canvas.getByText(CALLED_MESSAGE)).toBeVisible()
 
   fireEvent.touchEnd(toastPlate)
@@ -351,7 +352,7 @@ async function holdTheMouseOverIt({ canvas, userEvent }: PlayStep) {
   const toastPlate = await canvas.findByRole('alert')
 
   await userEvent.hover(toastPlate)
-  await waitMilliseconds(SHORT_STAY_MILLISECONDS * 2)
+  await wait(SHORT_STAY_MILLISECONDS * 2)
   await expect(canvas.getByText(CALLED_MESSAGE)).toBeVisible()
 
   await userEvent.unhover(toastPlate)
@@ -458,7 +459,7 @@ async function arriveInItsPlace({ userEvent }: PlayStep) {
   await expect(await screen.findByText(CALLED_MESSAGE)).toBeInTheDocument()
 
   // A drop would show up in the button now, and stay there while it is held.
-  await waitMilliseconds(100)
+  await wait(100)
   await expect(isToastInButton(button)).toBe(false)
 
   await endMovements()

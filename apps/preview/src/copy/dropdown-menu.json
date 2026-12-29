@@ -51,11 +51,6 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
-      "name": "DropdownMenuPortal children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
       "name": "DropdownMenuTrigger label",
       "kind": "string",
       "notes": "Names a trigger that shows only an icon, for screen readers."

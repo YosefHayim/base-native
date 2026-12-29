@@ -14,7 +14,8 @@ import { suggestEmail } from './email-typo'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
 import { useResendWait } from './use-resend-wait'
@@ -82,8 +83,6 @@ const englishWords = {
   emailIncomplete: 'This email isn’t complete, like name@example.com',
   failed: 'That didn’t go through. Check your connection and try again.',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const SECONDS_BEFORE_SENDING_AGAIN = 30
 
 export function ForgotPasswordScreen({

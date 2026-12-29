@@ -7,7 +7,8 @@ import {
 import type { Design } from 'touchmade/design'
 import { useDesign, useLooks } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
-import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { Text } from 'touchmade/text'
 

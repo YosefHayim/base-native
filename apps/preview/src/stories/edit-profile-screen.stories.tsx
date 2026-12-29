@@ -3,6 +3,7 @@ import { expect, fn } from 'storybook/test'
 import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 
 import copy from '@/copy/edit-profile-screen.json'
+import { waitForever } from '@/stories/wait'
 
 async function checkUserName(userName: string) {
   return {
@@ -161,7 +162,7 @@ export const NoConnection: Story = {
 export const Waiting: Story = {
   args: {
     onSave: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

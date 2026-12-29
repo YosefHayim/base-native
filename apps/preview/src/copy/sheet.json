@@ -277,11 +277,6 @@
       "name": "SheetOverlay style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "The dim area behind the panel. SheetContent already draws one."
-    },
-    {
-      "name": "SheetPortal children",
-      "kind": "ReactNode",
-      "notes": "Draws its children. SheetContent already opens above the page."
     }
   ]
 }

@@ -1,5 +1,11 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, Pressable, StyleSheet } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+} from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -33,9 +39,7 @@ export function ActionButton({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [pressCount, setPressCount] = useState(0)
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function answerPress() {

@@ -110,16 +110,16 @@ export function Bubble({
 
   return (
     <Entrance preset={entrance}>
-      <sharedBubbleVariant.Provider value={variant}>
+      <SharedBubbleVariant value={variant}>
         <View style={bubbleLook}>{children}</View>
-      </sharedBubbleVariant.Provider>
+      </SharedBubbleVariant>
     </Entrance>
   )
 }
 
 export function BubbleContent({ children, style }: BubbleContentProps) {
   const looks = useLooks(describeLooks)
-  const variant = useContext(sharedBubbleVariant)
+  const variant = useContext(SharedBubbleVariant)
   const chosenLook = pickBubbleLook(variant, looks)
   const contentLook = [looks.content, chosenLook.plate, style]
   const messageLook = [looks.message, chosenLook.label]
@@ -364,6 +364,6 @@ function pickReactionsAlign(
 }
 
 // A View does not pass color down to its text.
-const sharedBubbleVariant = createContext<BubbleVariant>('primary')
+const SharedBubbleVariant = createContext<BubbleVariant>('primary')
 
 prepareLooks(describeLooks)

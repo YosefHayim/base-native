@@ -15,10 +15,10 @@ import {
   Modal,
   PanResponder,
   type PanResponderGestureState,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -26,7 +26,9 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { keepBetween } from './keep-between'
 import { useModalRoom } from './modal-room'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -384,13 +386,7 @@ export function ImageViewer({
   const [shift, setShift] = useState(function createShift() {
     return REST_SHIFT
   })
-  const [fade] = useState(function createFade() {
-    if (shownOpen) {
-      return new Animated.Value(1)
-    }
-
-    return new Animated.Value(0)
-  })
+  const fade = useAnimatedValue(Number(shownOpen))
   const [isMounted, setIsMounted] = useState(function createMounted() {
     return shownOpen
   })
@@ -411,15 +407,9 @@ export function ImageViewer({
   const lastPlaceRef = useRef(shownPlace)
   const changePlaceRef = useRef<PlaceChanger>(ignorePlace)
   const applyZoomRef = useRef<ZoomApplier>(ignoreZoom)
-  const [acrossMotion] = useState(function createAcrossMotion() {
-    return new Animated.Value(0)
-  })
-  const [downMotion] = useState(function createDownMotion() {
-    return new Animated.Value(0)
-  })
-  const [zoomMotion] = useState(function createZoomMotion() {
-    return new Animated.Value(MIN_ZOOM)
-  })
+  const acrossMotion = useAnimatedValue(0)
+  const downMotion = useAnimatedValue(0)
+  const zoomMotion = useAnimatedValue(MIN_ZOOM)
   const isOpenRef = useRef(shownOpen)
 
   const changePlace = useCallback(
@@ -880,17 +870,7 @@ function clampPicturePlace(place: number, pictureCount: number): number {
 
   const wholePlace = Math.trunc(place)
 
-  if (wholePlace <= 0) {
-    return 0
-  }
-
-  const lastPlace = pictureCount - 1
-
-  if (wholePlace >= lastPlace) {
-    return lastPlace
-  }
-
-  return wholePlace
+  return keepBetween(wholePlace, 0, pictureCount - 1)
 }
 
 function readShownPlace(
@@ -960,35 +940,7 @@ function clampPictureZoom(zoom: number): number {
     return MIN_ZOOM
   }
 
-  const isBelow = zoom < MIN_ZOOM
-
-  if (isBelow) {
-    return MIN_ZOOM
-  }
-
-  const isAbove = zoom > MAX_ZOOM
-
-  if (isAbove) {
-    return MAX_ZOOM
-  }
-
-  return zoom
-}
-
-function clampSpan(span: number, limit: number): number {
-  const isLow = span < -limit
-
-  if (isLow) {
-    return -limit
-  }
-
-  const isHigh = span > limit
-
-  if (isHigh) {
-    return limit
-  }
-
-  return span
+  return keepBetween(zoom, MIN_ZOOM, MAX_ZOOM)
 }
 
 function clampPictureShift(
@@ -1009,8 +961,8 @@ function clampPictureShift(
   const downLimit = (extra * wellHeight) / 2
 
   return {
-    across: clampSpan(across, acrossLimit),
-    down: clampSpan(down, downLimit),
+    across: keepBetween(across, -acrossLimit, acrossLimit),
+    down: keepBetween(down, -downLimit, downLimit),
   }
 }
 
@@ -1172,16 +1124,6 @@ function shouldMountPicture(isOpen: boolean, isMounted: boolean): boolean {
   }
 
   if (isMounted) {
-    return false
-  }
-
-  return true
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
     return false
   }
 

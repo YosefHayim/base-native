@@ -68,6 +68,11 @@
       "notes": "Runs when a person freezes the card or thaws it."
     },
     {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a finger starts to rub and when it is gone. On an iPhone, set scrollEnabled of the ScrollView around the card to false while it is true. Android and the web need nothing."
+    },
+    {
       "name": "thawAt",
       "kind": "number",
       "notes": "The share of the frost to rub away before the card thaws. Default 0.5."

@@ -123,6 +123,11 @@
       "notes": "Runs with all rows once a new one is in."
     },
     {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when the plus is carried and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
+    },
+    {
       "name": "label",
       "kind": "string",
       "notes": "What a screen reader says for the list. Required."

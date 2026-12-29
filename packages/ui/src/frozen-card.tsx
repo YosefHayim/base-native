@@ -21,6 +21,7 @@ import {
   readScratchedShare,
   type ScratchPoint,
 } from './scratch-card-grid'
+import { useLiftedChange } from './use-lifted-change'
 import { useMovingPose } from './use-moving-pose'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
@@ -56,6 +57,8 @@ interface FrozenCardProps {
   frozen?: boolean
   defaultFrozen?: boolean
   onFrozenChange?: (frozen: boolean) => void
+  // An iPhone scrolls the page along with the finger. Only the app can stop it.
+  onLiftedChange?: (lifted: boolean) => void
   // The share of the frost that has to be rubbed away, from 0 to 1.
   thawAt?: number
   freezeLabel?: string
@@ -72,6 +75,7 @@ export function FrozenCard({
   frozen,
   defaultFrozen = false,
   onFrozenChange,
+  onLiftedChange,
   thawAt = 0.5,
   freezeLabel,
   thawLabel,
@@ -97,6 +101,7 @@ export function FrozenCard({
   const rubbedCells = useRef(new Set<number>())
 
   const isFrozen = frozen ?? storedFrozen
+  const [wasFrozen, setWasFrozen] = useState(isFrozen)
   const goal: FrostPose = {
     growth: Number(isFrozen),
     rub: Number(isRubbing),
@@ -114,7 +119,13 @@ export function FrozenCard({
 
   const isFrozenOver = pose.rub == 0 && isRubbing == false
 
-  if (isFrozenOver && rubbed != '') {
+  const isFreshlyFrozen = wasFrozen == false && isFrozen
+
+  if (wasFrozen != isFrozen) {
+    setWasFrozen(isFrozen)
+  }
+
+  if ((isFrozenOver || isFreshlyFrozen) && rubbed != '') {
     setRubbed('')
   }
 
@@ -126,6 +137,18 @@ export function FrozenCard({
     },
     [isFrozenOver],
   )
+
+  // New frost has no traces yet, also when the old ones had no time to go.
+  useEffect(
+    function startWithoutTraces() {
+      if (isFrozen) {
+        rubbedCells.current.clear()
+      }
+    },
+    [isFrozen],
+  )
+
+  useLiftedChange(isRubbing, onLiftedChange)
 
   function changeFrozen(nextFrozen: boolean) {
     setStoredFrozen(nextFrozen)

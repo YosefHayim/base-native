@@ -64,10 +64,6 @@ interface AlertDialogTriggerProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface AlertDialogPortalProps {
-  children: ReactNode
-}
-
 interface AlertDialogOverlayProps {
   style?: StyleProp<ViewStyle>
 }
@@ -177,9 +173,9 @@ export function AlertDialog({
 
   return (
     <Entrance preset={entrance}>
-      <sharedAlertDialogOpen.Provider value={openFlags}>
+      <SharedAlertDialogOpen value={openFlags}>
         {children}
-      </sharedAlertDialogOpen.Provider>
+      </SharedAlertDialogOpen>
     </Entrance>
   )
 }
@@ -257,45 +253,43 @@ export function AlertDialogContent({
   )
 
   return (
-    <AlertDialogPortal>
-      <Modal
-        animationType="fade"
-        navigationBarTranslucent={room.coversBars}
-        statusBarTranslucent={room.coversBars}
-        transparent
-        visible={openFlags.isOpen}
-        onRequestClose={goBack}
-      >
-        <View style={looks.stage}>
-          <AlertDialogOverlay />
+    <Modal
+      animationType="fade"
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
+      transparent
+      visible={openFlags.isOpen}
+      onRequestClose={goBack}
+    >
+      <View style={looks.stage}>
+        <AlertDialogOverlay />
 
+        <View
+          pointerEvents="box-none"
+          style={[
+            looks.center,
+            {
+              marginTop: room.top,
+              marginBottom: room.bottom + room.keyboard,
+            },
+          ]}
+        >
           <View
-            pointerEvents="box-none"
-            style={[
-              looks.center,
-              {
-                marginTop: room.top,
-                marginBottom: room.bottom + room.keyboard,
-              },
-            ]}
+            accessibilityViewIsModal
+            aria-labelledby={titleId}
+            aria-modal
+            ref={questionRef}
+            role="alertdialog"
+            style={[looks.content, arrangement, widthLook, style]}
+            tabIndex={-1}
           >
-            <View
-              accessibilityViewIsModal
-              aria-labelledby={titleId}
-              aria-modal
-              ref={questionRef}
-              role="alertdialog"
-              style={[looks.content, arrangement, widthLook, style]}
-              tabIndex={-1}
-            >
-              <WindowTop coversBars={room.coversBars}>
-                <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
-              </WindowTop>
-            </View>
+            <WindowTop coversBars={room.coversBars}>
+              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
+            </WindowTop>
           </View>
         </View>
-      </Modal>
-    </AlertDialogPortal>
+      </View>
+    </Modal>
   )
 }
 
@@ -690,7 +684,7 @@ function pickChoiceHeight(
 }
 
 function useAlertDialogOpen(): AlertDialogOpen {
-  const openFlags = useContext(sharedAlertDialogOpen)
+  const openFlags = useContext(SharedAlertDialogOpen)
 
   const isMissingOpen = openFlags == null
 
@@ -706,11 +700,7 @@ function keepAsking() {
   return
 }
 
-export function AlertDialogPortal({ children }: AlertDialogPortalProps) {
-  return children
-}
-
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
+const SharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
 
 prepareLooks(describeLooks)

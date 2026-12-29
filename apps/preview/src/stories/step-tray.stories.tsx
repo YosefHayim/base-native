@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Text } from 'react-native'
 import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { StepTray } from 'touchmade/step-tray'
 
 import { StepTrayPreview } from '@/pages/step-tray-preview'
 import { StepTrayShowcase } from '@/pages/step-tray-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Step tray',
@@ -63,12 +64,94 @@ function showExamples() {
   return <StepTrayPreview />
 }
 
+// The app keeps it open, whatever the person does.
+function showStubbornBooking() {
+  return <StepTray open steps={steps} />
+}
+
+function CountedBooking() {
+  const [finishCount, setFinishCount] = useState(0)
+  const [isOpen, setIsOpen] = useState(true)
+
+  function countFinish() {
+    setFinishCount(finishCount + 1)
+  }
+
+  function openAgain() {
+    setIsOpen(true)
+  }
+
+  return (
+    <>
+      <Button entrance="none" label="Open again" onPress={openAgain} />
+      <StepTray
+        onFinish={countFinish}
+        onOpenChange={setIsOpen}
+        open={isOpen}
+        steps={steps}
+      />
+      <Text>{`Booked ${finishCount} times`}</Text>
+    </>
+  )
+}
+
+function showCountedBooking() {
+  return <CountedBooking />
+}
+
+// A press right after another counts as a double tap, so a test that is faster
+// than any hand presses until the step has gone.
+async function pressBookIt(userEvent: PlayStep['userEvent']) {
+  const bookButton = await screen.findByRole('button', { name: 'Book it' })
+
+  await waitFor(async function isBooked() {
+    await userEvent.click(bookButton)
+    expect(screen.queryByRole('button', { name: 'Book it' })).toBeNull()
+  })
+}
+
 async function bookToTheEnd({ canvas, userEvent }: PlayStep) {
   await userEvent.click(await screen.findByRole('button', { name: 'Next' }))
-  await userEvent.click(await screen.findByRole('button', { name: 'Book it' }))
+  await pressBookIt(userEvent)
 
   await canvas.findByText('Booked')
   await waitForClosedTray()
+}
+
+async function doubleTapThroughTheSteps({ canvas, userEvent }: PlayStep) {
+  await userEvent.dblClick(await screen.findByRole('button', { name: 'Next' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Book it' }))
+  await expect(canvas.getByText('Booked 0 times')).toBeInTheDocument()
+
+  await pressBookIt(userEvent)
+  await waitForClosedTray()
+  await expect(canvas.getByText('Booked 1 times')).toBeInTheDocument()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Open again' }))
+  await expect(
+    await screen.findByRole('img', { name: 'Step 1 of 2' }),
+  ).toBeInTheDocument()
+}
+
+async function pullTheStubbornOne() {
+  const place = await screen.findByRole('img', { name: 'Step 1 of 2' })
+
+  const closeButton = screen.getByRole('button', { name: 'Close' })
+
+  function readShift() {
+    const tray = closeButton.closest<HTMLElement>('[style*="translateY"]')
+
+    return new DOMMatrix(tray?.style.transform).f
+  }
+
+  await waitFor(function hasComeUp() {
+    expect(readShift()).toBe(0)
+  })
+
+  await pullPlaceDown(place)
+  await waitFor(function isBack() {
+    expect(Math.abs(readShift())).toBeLessThan(1)
+  })
 }
 
 async function goBackAStep({ userEvent }: PlayStep) {
@@ -91,6 +174,12 @@ async function closeWithEscape({ canvas, userEvent }: PlayStep) {
 
 async function pullAway() {
   const place = await screen.findByRole('img', { name: 'Step 1 of 2' })
+
+  await pullPlaceDown(place)
+  await waitForClosedTray()
+}
+
+async function pullPlaceDown(place: HTMLElement) {
   const frame = place.getBoundingClientRect()
   const clientX = frame.left + frame.width / 2
   const clientY = frame.top + frame.height / 2
@@ -98,11 +187,9 @@ async function pullAway() {
   fireEvent.mouseDown(place, { buttons: 1, clientX, clientY })
   fireEvent.mouseMove(place, { buttons: 1, clientX, clientY: clientY + 80 })
   // React Native ignores a second move within the same millisecond.
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(place, { buttons: 1, clientX, clientY: clientY + 220 })
   fireEvent.mouseUp(place, { clientX, clientY: clientY + 220 })
-
-  await waitForClosedTray()
 }
 
 async function waitForClosedTray() {
@@ -128,3 +215,13 @@ export const BackAStep: Story = { render: showBooking, play: goBackAStep }
 export const Escape: Story = { render: showBooking, play: closeWithEscape }
 
 export const PulledAway: Story = { render: showBooking, play: pullAway }
+
+export const DoubleTapped: Story = {
+  render: showCountedBooking,
+  play: doubleTapThroughTheSteps,
+}
+
+export const KeptOpen: Story = {
+  render: showStubbornBooking,
+  play: pullTheStubbornOne,
+}

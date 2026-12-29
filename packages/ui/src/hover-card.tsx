@@ -121,11 +121,11 @@ export function HoverCard({
 
   return (
     <Entrance preset={entrance} style={[looks.root, style]}>
-      <sharedHoverCard.Provider
+      <SharedHoverCard
         value={{ isOpen, closeNow, moveSoon: setNextMove, triggerRef }}
       >
         <View style={looks.root}>{children}</View>
-      </sharedHoverCard.Provider>
+      </SharedHoverCard>
     </Entrance>
   )
 }
@@ -220,7 +220,7 @@ function describeLooks(design: Design) {
 }
 
 function useHoverCard(): HoverCardShared {
-  const hoverCard = useContext(sharedHoverCard)
+  const hoverCard = useContext(SharedHoverCard)
 
   if (hoverCard == null) {
     throw new Error('Hover card parts must sit inside HoverCard')
@@ -230,6 +230,6 @@ function useHoverCard(): HoverCardShared {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedHoverCard = createContext<HoverCardShared | null>(null)
+const SharedHoverCard = createContext<HoverCardShared | null>(null)
 
 prepareLooks(describeLooks)

@@ -5,7 +5,7 @@ import ButtonRoute from '@/app/(docs)/components/button'
 import CartScreenRoute from '@/app/(docs)/components/cart-screen'
 import { saveDeviceChoice } from '@/docs/stage/device-choice'
 import { savePhoneChoice } from '@/docs/stage/phone-choice'
-
+import { waitForFrame } from '@/stories/wait'
 import en from '../en.json'
 import { WebsiteWindow } from './website-window'
 
@@ -221,7 +221,7 @@ async function pressThreeDevicesQuickly({ canvas }: PlayStep) {
 
   for (const name of [en.stageTablet, en.stageWeb, en.stagePhone]) {
     bar.getByRole('button', { name }).click()
-    await new Promise(requestAnimationFrame)
+    await waitForFrame()
   }
 
   const film = await filmStage(hasDeviceInSight)

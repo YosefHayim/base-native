@@ -1,18 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
-
 import {
   RING_GROWTH,
   RING_MILLISECONDS,
   RING_NUMBERS,
   RING_OPACITY,
 } from './call-rings-plan'
+import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
 
 export interface CallRingsProps {
@@ -36,9 +37,7 @@ interface CallRingProps extends CallRingsProps {
 
 function CallRing({ ringNumber, side, color, style }: CallRingProps) {
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function keepRinging() {
@@ -51,7 +50,7 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
           toValue: 1,
           duration: RING_MILLISECONDS,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: canUseNativeDriver(),
         }),
       )
 

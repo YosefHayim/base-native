@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import {
@@ -12,7 +14,7 @@ import {
 import copy from '@/copy/drop-to-add.json'
 import { DropToAddPreview } from '@/pages/drop-to-add-preview'
 import { DropToAddShowcase } from '@/pages/drop-to-add-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Drop to add',
@@ -46,6 +48,81 @@ function showGroceries() {
       />
     </View>
   )
+}
+
+const tea: DropToAddItem = { id: 'tea', label: 'Tea' }
+
+// The app changes the rows, or switches the list off, while the plus moves.
+function BusyGroceries() {
+  const [items, setItems] = useState(groceries)
+  const [isOff, setIsOff] = useState(false)
+
+  function addTea() {
+    setItems([tea, ...items])
+  }
+
+  function switchOff() {
+    setIsOff(true)
+  }
+
+  return (
+    <View style={looks.list}>
+      <DropToAdd
+        createItem={createMilk}
+        disabled={isOff}
+        items={items}
+        label="Groceries"
+        onItemsChange={setItems}
+      />
+      <Button entrance="none" label="Add tea" onPress={addTea} />
+      <Button entrance="none" label="Switch off" onPress={switchOff} />
+    </View>
+  )
+}
+
+function showBusyGroceries() {
+  return <BusyGroceries />
+}
+
+async function changeRowsWhileItLands({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'Add a row' }).focus()
+  await userEvent.keyboard('{Enter}{ArrowUp}')
+  await canvas.findByText('Place 3 of 4')
+  await userEvent.keyboard('{Enter}')
+  fireEvent.click(canvas.getByRole('button', { name: 'Add tea' }))
+
+  await waitFor(function hasBothRows() {
+    expect(readRows(canvas)).toEqual(['Tea', 'Bread', 'Pears', 'Milk', 'Oil'])
+  })
+}
+
+async function switchOffWhileItWaits({ canvas, userEvent }: PlayStep) {
+  const plus = canvas.getByRole('button', { name: 'Add a row' })
+  const restingTop = plus.getBoundingClientRect().top
+
+  plus.focus()
+  await userEvent.keyboard('{Enter}{ArrowUp}')
+  await canvas.findByText('Place 3 of 4')
+  fireEvent.click(canvas.getByRole('button', { name: 'Switch off' }))
+  await userEvent.keyboard('{Enter}')
+  await userEvent.click(canvas.getByText('Bread'))
+
+  await waitFor(function restsAgain() {
+    expect(plus.getBoundingClientRect().top).toBeCloseTo(restingTop, 0)
+  })
+  await expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
+}
+
+async function cancelWithAPress({ canvas, userEvent }: PlayStep) {
+  const plus = canvas.getByRole('button', { name: 'Add a row' })
+
+  await userEvent.click(plus)
+  await userEvent.click(await canvas.findByRole('button', { name: 'Cancel' }))
+  await canvas.findByText('Nothing added')
+
+  await expect(canvas.queryByRole('button', { name: 'Cancel' })).toBeNull()
+  await expect(plus).toHaveFocus()
+  await expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
 }
 
 function showCalmGroceries() {
@@ -89,9 +166,9 @@ async function carryPlusTo(canvas: PlayStep['canvas'], target: Element) {
   fireEvent.mouseDown(plus, start)
   fireEvent.mouseMove(plus, { ...end, clientY: end.clientY + 20 })
   // React Native ignores a second move within the same millisecond.
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(plus, end)
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseUp(plus, end)
 }
 
@@ -115,9 +192,9 @@ async function putPlusBack({ canvas }: PlayStep) {
 
   fireEvent.mouseDown(plus, { buttons: 1, clientX: 300, clientY: 300 })
   fireEvent.mouseMove(plus, { buttons: 1, clientX: 300, clientY: 280 })
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(plus, { buttons: 1, clientX: 300, clientY: 296 })
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseUp(plus, { clientX: 300, clientY: 296 })
 
   await waitFor(function restsAgain() {
@@ -198,6 +275,21 @@ export const WithTheKeyboard: Story = {
 export const WithoutMotion: Story = {
   render: showCalmGroceries,
   play: addWithTheKeyboard,
+}
+
+export const RowsChangeWhileItLands: Story = {
+  render: showBusyGroceries,
+  play: changeRowsWhileItLands,
+}
+
+export const SwitchedOffWhileItWaits: Story = {
+  render: showBusyGroceries,
+  play: switchOffWhileItWaits,
+}
+
+export const Cancelled: Story = {
+  render: showGroceries,
+  play: cancelWithAPress,
 }
 
 export const ChangedMind: Story = { render: showGroceries, play: changeMind }

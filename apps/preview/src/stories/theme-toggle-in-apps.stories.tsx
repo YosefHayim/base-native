@@ -5,7 +5,7 @@ import { expect, fn } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
-
+import { wait } from '@/stories/wait'
 import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const quickMilliseconds = 300
@@ -169,12 +169,6 @@ function ToggleWithoutASpread() {
       />
     </View>
   )
-}
-
-async function wait(milliseconds: number) {
-  await new Promise(function endWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function leaveWithThePress({ canvas }: PlayStep) {

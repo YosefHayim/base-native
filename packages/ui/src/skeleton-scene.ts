@@ -1,7 +1,7 @@
 import { drawStickerEdge } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import {
-  clamp,
   drawLine,
   drawOval,
   mix,
@@ -105,8 +105,8 @@ function poseMoment(moment: SceneMoment): SkeletonPose {
     ropeBow: promise.heavySpeed * 0.7,
     tailAngle: Math.sin(promise.clockSeconds * 3.1) * -0.09,
     kid: poseWatchingKid(moment),
-    open: clamp(promise.spring, 0, 1.15),
-    drop: clamp(promise.springSpeed * 0.45, -3, 4),
+    open: keepBetween(promise.spring, 0, 1.15),
+    drop: keepBetween(promise.springSpeed * 0.45, -3, 4),
     turned: turnSign(rope.edge, moment),
   }
 }
@@ -150,7 +150,7 @@ function poseLooseRope(moment: SceneMoment) {
 
       return {
         edge: action.y,
-        sag: clamp(8 + action.speed * 0.02, 0, deepestSag),
+        sag: keepBetween(8 + action.speed * 0.02, 0, deepestSag),
         ropeEnd: { x: action.x, y: action.y },
       }
     }
@@ -169,7 +169,7 @@ function poseLooseRope(moment: SceneMoment) {
 
       return {
         edge,
-        sag: 26 * clamp(1 - seconds / fallSeconds, 0, 1),
+        sag: 26 * keepBetween(1 - seconds / fallSeconds, 0, 1),
         ropeEnd: { x: returnRope(moment), y: rollUp(y, 0.34, seconds) },
       }
     }
@@ -208,7 +208,7 @@ function returnRope({ action, ...screen }: SceneMoment): number {
   const { ropeX } = findPlaces(screen)
 
   if (action.kind == 'finishing' || action.kind == 'rolling-up') {
-    return mix(action.x, ropeX, clamp(action.seconds * 4, 0, 1))
+    return mix(action.x, ropeX, keepBetween(action.seconds * 4, 0, 1))
   }
 
   return ropeX
@@ -258,7 +258,7 @@ function poseWatchingKid(moment: SceneMoment): KidPose | null {
     mouthOpen: 0.5 * Number(isCheering),
     hairLift: 0,
     isHandOpen: isCheering,
-    handSize: clamp(peek * 2 - 0.4, 0, 1),
+    handSize: keepBetween(peek * 2 - 0.4, 0, 1),
   }
 }
 
@@ -299,7 +299,7 @@ function hangNewPage(
   }
 
   const straightEdge = Math.max(edge - sag, 0)
-  const tipX = clamp(ropeEnd.x, 0, width)
+  const tipX = keepBetween(ropeEnd.x, 0, width)
 
   return {
     kind: 'cut',

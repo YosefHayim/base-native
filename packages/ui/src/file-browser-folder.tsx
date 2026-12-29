@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { BrowserEntry } from './file-browser-rules'
@@ -36,9 +36,7 @@ export function FolderPicture({
 }: FolderPictureProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(0)
-  })
+  const lift = useAnimatedValue(0)
 
   useEffect(
     function liftPapers() {

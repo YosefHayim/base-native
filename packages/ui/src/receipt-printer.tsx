@@ -7,6 +7,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -103,12 +104,8 @@ export function ReceiptPrinter({
   const [tornContent, setTornContent] = useState<string | null>(null)
   const [rowBottoms, setRowBottoms] = useState<Record<string, number>>({})
   const [paper, setPaper] = useState({ width: 0, height: 0 })
-  const [reach] = useState(function createReach() {
-    return new Animated.Value(0)
-  })
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const reach = useAnimatedValue(0)
+  const pull = useAnimatedValue(0)
 
   const pullStart = useRef({ pageX: 0, pageY: 0, content: '' })
 

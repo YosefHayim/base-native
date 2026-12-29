@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -6,6 +6,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewProps,
   type ViewStyle,
@@ -226,9 +227,7 @@ export function PieceStack({
 function useTurns(isTurning: boolean, turnCount: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
   const isMoving = isTurning && isMotionReduced == false
-  const [turns] = useState(function createTurns() {
-    return new Animated.Value(0)
-  })
+  const turns = useAnimatedValue(0)
 
   useEffect(
     function takeTurns() {

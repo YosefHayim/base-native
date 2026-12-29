@@ -6,6 +6,7 @@ import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/textarea.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const REPLY_LIMIT = 200
 
@@ -25,7 +26,7 @@ export function TextareaShowcase() {
   if (isPosted) {
     return (
       <ShowcaseSheet view="posted">
-        <Text style={looks.title}>{copy.showcasePosted}</Text>
+        <ShowcaseTitle>{copy.showcasePosted}</ShowcaseTitle>
         <Text style={looks.words}>{reply}</Text>
         <Button
           entrance="none"
@@ -39,7 +40,7 @@ export function TextareaShowcase() {
 
   return (
     <ShowcaseSheet view="form">
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
       <Text style={looks.review}>{copy.showcaseReview}</Text>
 
       <Textarea
@@ -67,12 +68,6 @@ export function TextareaShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   review: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

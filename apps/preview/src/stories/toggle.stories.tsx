@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Toggle',
@@ -39,9 +40,7 @@ async function pressToggle({ canvas, userEvent }: PlayStep) {
 
   const fadeWaitMilliseconds = 400
 
-  await new Promise(function waitForPressedPlate(finishWait) {
-    setTimeout(finishWait, fadeWaitMilliseconds)
-  })
+  await wait(fadeWaitMilliseconds)
 
   const plateOpacity = window.getComputedStyle(pressedPlate).opacity
 

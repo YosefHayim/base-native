@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -10,10 +16,13 @@ import {
   type StyleProp,
   StyleSheet,
   View,
+  type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
+
 import { Announcement } from './announcement'
+import { Button } from './button'
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import {
@@ -26,8 +35,10 @@ import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './drop-to-add-row'
 import {
   findGapIndex,
   findGapTop,
+  findLandingIndex,
   hasVeryLongWord,
   insertItem,
+  type LandingPlace,
   pickGapHeight,
   ROW_GAP,
   type RowPlace,
@@ -35,9 +46,13 @@ import {
   stepGap,
 } from './drop-to-add-rules'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
+import { focusOn } from './menu-button-focus'
 import { canUseNativeDriver } from './native-driver'
 import { ReorderGap } from './reorder-list-row'
 import { Text } from './text'
+import { useBackButton } from './use-back-button'
+import { useLiftedChange } from './use-lifted-change'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -56,10 +71,11 @@ interface DropToAddPlace {
 
 const englishWords = {
   hint: 'Drag the plus to where it belongs',
-  placeHint: 'Press a row to add above it, or the plus to add here',
+  placeHint: 'Above which row?',
   empty: 'Nothing here yet',
   // Only heard, with a screen reader.
   add: 'Add a row',
+  addHere: 'Press again to add it here',
   moveUp: 'One place up',
   moveDown: 'One place down',
   notAdded: 'Nothing added',
@@ -74,9 +90,13 @@ const englishWords = {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    dropToAdd: typeof englishWords
+    dropToAdd: DropToAddWords
   }
 }
+
+type OwnWords = typeof englishWords
+
+interface DropToAddWords extends OwnWords, Pick<SharedWords, 'cancel'> {}
 
 export interface NewItemPlace<Item> {
   index: number
@@ -88,6 +108,8 @@ interface DropToAddProps<Item extends DropToAddItem> {
   items?: readonly Item[]
   defaultItems?: readonly Item[]
   onItemsChange?: (items: Item[]) => void
+  // An iPhone scrolls the page along with the finger. Only the app can stop it.
+  onLiftedChange?: (lifted: boolean) => void
   // The new row. The list puts it where the plus was let go.
   createItem: (place: NewItemPlace<Item>) => Item
   renderItem?: (item: Item) => ReactNode
@@ -114,6 +136,12 @@ interface FingerDrag {
   hasMoved: boolean
 }
 
+interface Landing extends LandingPlace {
+  plusX: number
+  plusY: number
+  edges: PlusEdges
+}
+
 interface AskedRow {
   knownIds: readonly string[]
   edges: PlusEdges
@@ -123,6 +151,7 @@ export function DropToAdd<Item extends DropToAddItem>({
   items: ownItems,
   defaultItems = [],
   onItemsChange,
+  onLiftedChange,
   createItem,
   renderItem,
   label,
@@ -145,7 +174,7 @@ export function DropToAdd<Item extends DropToAddItem>({
 
   const [storedItems, setStoredItems] = useState(defaultItems)
   const [carry, setCarry] = useState<Carry | null>(null)
-  const [isLanding, setIsLanding] = useState(false)
+  const [landing, setLanding] = useState<Landing | null>(null)
   const [askedRow, setAskedRow] = useState<AskedRow | null>(null)
   const [spokenWords, setSpokenWords] = useState('')
 
@@ -164,8 +193,16 @@ export function DropToAdd<Item extends DropToAddItem>({
   const listSize = useRef({ width: 0, height: 0 })
   const footerHeight = useRef(PLUS_SIZE)
   const drag = useRef<FingerDrag | null>(null)
+  const plusButton = useRef<ViewInstance>(null)
+
+  // Switched off in the middle of a move: nothing is added any more.
+  if (disabled && carry != null) {
+    setCarry(null)
+    setLanding(null)
+  }
 
   const items = ownItems ?? storedItems
+  const isLanding = landing != null
   const isCarried = carry != null
   const isWaiting = carry?.way == 'presses'
   const gapIndex = carry?.gapIndex ?? null
@@ -268,43 +305,36 @@ export function DropToAdd<Item extends DropToAddItem>({
     movePlus(0, 0).start()
   }
 
+  // The button goes away, so the keyboard needs its old place back.
+  function cancel() {
+    bringPlusBack()
+    focusOn(plusButton.current)
+  }
+
   // The plus sinks into the middle of the gap and only then becomes the row.
   function landAt(openCarry: Carry, index: number, plusX: number) {
-    const middleX = findHome().x + plusX
-    const half = PLUS_SIZE / 2
-    const edges = {
-      left: Math.max(middleX - half, 0),
-      right: Math.max(listSize.current.width - middleX - half, 0),
-    }
-    const knownIds = items.map(function readId(item) {
-      return item.id
-    })
-
     drag.current = null
-    setIsLanding(true)
     setCarry({ ...openCarry, gapIndex: index })
-
-    const landing = movePlus(plusX, measureWayToGap(openCarry, index))
-
-    landing.start(function addRow() {
-      vibrate('success')
-      setIsLanding(false)
-      setCarry(null)
-      setAskedRow({ knownIds, edges })
-      setSpokenWords(
-        words.describeAdded({ position: index + 1, count: items.length + 1 }),
-      )
-      growNextPlus()
-      addItem(index)
+    setLanding({
+      index,
+      rowBelowId: items[index]?.id ?? null,
+      plusX,
+      plusY: measureWayToGap(openCarry, index),
+      edges: measurePlusEdges(plusX),
     })
   }
 
-  function addItem(index: number) {
-    const newItem = createItem({ index, items })
-    const nextItems = insertItem(items, index, newItem)
+  function measurePlusEdges(plusX: number): PlusEdges {
+    const middleX = findHome().x + plusX
+    const half = PLUS_SIZE / 2
+    const left = Math.max(middleX - half, 0)
+    const right = Math.max(listSize.current.width - middleX - half, 0)
 
-    setStoredItems(nextItems)
-    onItemsChange?.(nextItems)
+    if (isRightToLeft) {
+      return { start: right, end: left }
+    }
+
+    return { start: left, end: right }
   }
 
   function growNextPlus() {
@@ -323,6 +353,74 @@ export function DropToAdd<Item extends DropToAddItem>({
     growing.start()
   }
 
+  // It sees the rows of this moment, also when the app changed them meanwhile.
+  const addLandedRow = useEffectEvent(function addLandedRow(landed: Landing) {
+    const index = findLandingIndex(items, landed)
+    const knownIds = items.map(function readId(item) {
+      return item.id
+    })
+    const newItem = createItem({ index, items })
+    const nextItems = insertItem(items, index, newItem)
+
+    vibrate('success')
+    setLanding(null)
+    setCarry(null)
+    setAskedRow({ knownIds, edges: landed.edges })
+    setSpokenWords(
+      words.describeAdded({ position: index + 1, count: nextItems.length }),
+    )
+    growNextPlus()
+    setStoredItems(nextItems)
+    onItemsChange?.(nextItems)
+  })
+
+  useEffect(
+    function landPlus() {
+      if (landing == null) {
+        return
+      }
+
+      const sinking = Animated.timing(away, {
+        toValue: { x: landing.plusX, y: landing.plusY },
+        duration: LANDING_MILLISECONDS * timeScale,
+        easing: Easing.out(Easing.back(1.4)),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      sinking.start(function becomeRow({ finished }) {
+        if (finished) {
+          addLandedRow(landing)
+        }
+      })
+
+      // The list left the screen, or the app switched it off: nothing is added.
+      return function stopSinking() {
+        sinking.stop()
+      }
+    },
+    [away, landing, timeScale],
+  )
+
+  useEffect(
+    function bringPlusHomeWhenOff() {
+      if (disabled == false) {
+        return
+      }
+
+      const goingHome = Animated.timing(away, {
+        toValue: { x: 0, y: 0 },
+        duration: LANDING_MILLISECONDS * timeScale,
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      goingHome.start()
+    },
+    [away, disabled, timeScale],
+  )
+
+  useBackButton(isWaiting && isLanding == false, bringPlusBack)
+  useLiftedChange(carry?.way == 'finger', onLiftedChange)
+
   function canTakeTouch() {
     return disabled == false && isLanding == false
   }
@@ -337,7 +435,7 @@ export function DropToAdd<Item extends DropToAddItem>({
   }
 
   function carryPlus(event: GestureResponderEvent) {
-    if (drag.current == null) {
+    if (drag.current == null || disabled) {
       return
     }
 
@@ -548,7 +646,7 @@ export function DropToAdd<Item extends DropToAddItem>({
   let spokenHint = words.hint
 
   if (isWaiting) {
-    spokenHint = words.placeHint
+    spokenHint = words.addHere
   }
 
   const plusLook = {
@@ -582,7 +680,16 @@ export function DropToAdd<Item extends DropToAddItem>({
               },
             ]}
           >
-            <Text style={looks.quiet}>{words.placeHint}</Text>
+            <View style={looks.gapHint}>
+              <Text style={looks.quiet}>{words.placeHint}</Text>
+            </View>
+            <Button
+              entrance="none"
+              label={words.cancel}
+              onPress={cancel}
+              size="sm"
+              variant="outline"
+            />
           </View>
         )}
 
@@ -623,6 +730,7 @@ export function DropToAdd<Item extends DropToAddItem>({
             onResponderTerminate={bringPlusBack}
             onResponderTerminationRequest={keepTouch}
             onStartShouldSetResponder={canTakeTouch}
+            ref={plusButton}
             style={looks.plus}
             tabIndex={0}
             {...(Platform.OS == 'web' && { onClick: handleWebClick })}
@@ -729,9 +837,16 @@ function describeLooks(design: Design) {
       position: 'absolute',
       start: 0,
       end: 0,
-      justifyContent: 'center',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
       paddingStart: WORDS_EDGE,
-      paddingEnd: PLUS_SIZE + 12,
+      // The plus is a little larger while it waits there.
+      paddingEnd: PLUS_SIZE + 14,
+    },
+    gapHint: {
+      flex: 1,
+      minWidth: 0,
     },
     unseen: {
       opacity: 0,

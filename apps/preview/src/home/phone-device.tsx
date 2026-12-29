@@ -1,5 +1,12 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import { design } from 'touchmade/design'
 import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
@@ -256,9 +263,7 @@ function useFacing(isUsed: boolean, isStraight: boolean) {
   const isMotionReduced = useReducedMotion()
   const isFacing = isStraight || (isUsed && isMotionReduced == false)
 
-  const [facing] = useState(function createFacing() {
-    return new Animated.Value(Number(isFacing))
-  })
+  const facing = useAnimatedValue(Number(isFacing))
 
   useEffect(
     function turnPhone() {

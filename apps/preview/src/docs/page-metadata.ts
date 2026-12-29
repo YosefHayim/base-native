@@ -1,5 +1,5 @@
 import en from '../en.json'
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 import { siteUrl } from './docs-urls'
 import { writeSearchDescription, writeSearchTitle } from './search-words'
 

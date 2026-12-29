@@ -7,6 +7,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -398,9 +399,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
 
 function useTurn(isOpen: boolean): Animated.Value {
   const timeScale = useTimeScale()
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const turn = useAnimatedValue(Number(isOpen))
 
   useEffect(
     function turnChevron() {

@@ -1,9 +1,10 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
   Platform,
   type PointerEvent,
+  useAnimatedValue,
   type ViewInstance,
 } from 'react-native'
 
@@ -39,9 +40,9 @@ export function useTilt(listenToPhone: ListenToPhone | undefined) {
   const frame = useRef<ViewInstance>(null)
   const isTouched = useRef(false)
   const restingAngle = useRef<PhoneAngle | null>(null)
-  const [across] = useState(createStillValue)
-  const [down] = useState(createStillValue)
-  const [strength] = useState(createStillValue)
+  const across = useAnimatedValue(0)
+  const down = useAnimatedValue(0)
+  const strength = useAnimatedValue(0)
 
   function move({ lean, strength: nextStrength }: CardMovement) {
     Animated.parallel([
@@ -133,10 +134,6 @@ export function useTilt(listenToPhone: ListenToPhone | undefined) {
       onTouchCancel: lieFlat,
     }
   }
-}
-
-function createStillValue() {
-  return new Animated.Value(0)
 }
 
 // Heavy enough to feel like a card, and it swings a little when let go.

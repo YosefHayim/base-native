@@ -1,15 +1,33 @@
 import copy from '@/copy/reply-actions.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ReplyActionsPage } from '@/pages/reply-actions-page'
+import { replyActionsPlayground } from '@/docs/playgrounds/reply-actions'
+import { ReplyActionsPreview } from '@/pages/reply-actions-preview'
+import { ReplyActionsShowcase } from '@/pages/reply-actions-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Reply actions',
+    copy.title,
     '/components/reply-actions',
     copy.description,
   )
 }
 
-export default function ReplyActionsRoute() {
-  return <ReplyActionsPage />
+export default function ReplyActionsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={replyActionsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ReplyActionsShowcase />}
+      title={copy.title}
+    >
+      <ReplyActionsPreview />
+    </ComponentPage>
+  )
 }

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -143,9 +144,7 @@ const LIQUID_SETTLES_MILLISECONDS = 1200
 // The lid waits until the last drop is in and the liquid has calmed down.
 function useLidMotion(isFull: boolean) {
   const isMotionReduced = useReducedMotion()
-  const [lid] = useState(function createLid() {
-    return new Animated.Value(Number(isFull))
-  })
+  const lid = useAnimatedValue(Number(isFull))
 
   useEffect(
     function moveLid() {

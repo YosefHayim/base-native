@@ -26,7 +26,7 @@
   "noteText": "4 8 1 5",
   "noteHint": "Shred the code",
   "stateTitle": "State",
-  "stateNote": "A press feeds the paper half way and asks. That is also the way for a keyboard and a screen reader.",
+  "stateNote": "A finger holds the paper for a moment before it comes along, so a swipe over it only scrolls the page. A press feeds it half way and asks. That is also the way for a keyboard and a screen reader.",
   "shreddedName": "Shredded",
   "shreddedApi": "defaultShredded",
   "disabledName": "Disabled",
@@ -67,12 +67,17 @@
     {
       "name": "onShreddedChange",
       "kind": "(shredded: boolean) => void",
-      "notes": "Runs once the last strip has fallen. Delete the document here."
+      "notes": "Runs once the last strip has fallen. Delete the document here. If your app keeps shredded false, the paper comes back."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when the paper is held and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the shredder to false while it is true. Android and the web need nothing."
     },
     {
       "name": "hint",
       "kind": "string",
-      "notes": "The words under a resting shredder. Default Pull it into the slot."
+      "notes": "The words under a resting shredder. Default Hold it, then pull it into the slot."
     },
     {
       "name": "shredLabel",

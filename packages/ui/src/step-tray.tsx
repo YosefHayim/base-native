@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 import { useVibration } from './design-provider'
 import type { SharedWords } from './language'
 import { StepTrayCard, type StepTrayStep } from './step-tray-card'
 import {
   findStepIndex,
+  isSecondTap,
   pickEarlierStepId,
   pickNextStepId,
 } from './step-tray-rules'
@@ -91,10 +92,25 @@ export function StepTray({
   const stepIndex = findStepIndex(steps, chosenStep ?? storedStep)
   const [shownIndex, setShownIndex] = useState(stepIndex)
   const [slidesFrom, setSlidesFrom] = useState(0)
+  const [wasOpen, setWasOpen] = useState(isOpen)
+  const lastPressedAt = useRef(Number.NEGATIVE_INFINITY)
 
   if (shownIndex != stepIndex) {
     setShownIndex(stepIndex)
     setSlidesFrom(readSide(shownIndex, stepIndex, isRightToLeft))
+  }
+
+  // Opened again it starts over, and not at the step where it was closed.
+  if (wasOpen != isOpen) {
+    setWasOpen(isOpen)
+  }
+
+  if (wasOpen == false && isOpen && chosenStep == null) {
+    const firstIndex = findStepIndex(steps, defaultStep)
+
+    setStoredStep(defaultStep)
+    setShownIndex(firstIndex)
+    setSlidesFrom(0)
   }
 
   function goTo(stepId: string) {
@@ -103,11 +119,23 @@ export function StepTray({
     onStepChange?.(stepId)
   }
 
+  // The tray can still be pressed while it goes away.
   function close() {
-    changeOpen(false)
+    if (isOpen) {
+      changeOpen(false)
+    }
   }
 
   function goNext() {
+    const pressedAt = Date.now()
+    const isGoingAway = layout == 'window' && isOpen == false
+
+    if (isGoingAway || isSecondTap(pressedAt, lastPressedAt.current)) {
+      return
+    }
+
+    lastPressedAt.current = pressedAt
+
     const nextStepId = pickNextStepId(steps, stepIndex)
 
     if (nextStepId != null) {

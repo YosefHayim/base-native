@@ -18,10 +18,11 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { useTimeScale } from './use-reduced-motion'
 
-// How far the plus stood from both sides of the list when it was let go.
+// How far the plus stood from both sides of the list when it was let go. Start
+// and end, because a phone in a right to left language swaps left and right.
 export interface PlusEdges {
-  left: number
-  right: number
+  start: number
+  end: number
 }
 
 interface DropToAddRowProps {
@@ -133,13 +134,13 @@ export function DropToAddRow({
           style={[
             looks.grownPlus,
             {
-              left: unfold.interpolate({
+              start: unfold.interpolate({
                 inputRange: [0, 0.6, 1],
-                outputRange: [unfoldsFrom.left, 0, 0],
+                outputRange: [unfoldsFrom.start, 0, 0],
               }),
-              right: unfold.interpolate({
+              end: unfold.interpolate({
                 inputRange: [0, 0.6, 1],
-                outputRange: [unfoldsFrom.right, 0, 0],
+                outputRange: [unfoldsFrom.end, 0, 0],
               }),
               borderRadius: unfold.interpolate({
                 inputRange: [0, 0.6, 1],

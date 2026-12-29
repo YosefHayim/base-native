@@ -6,6 +6,7 @@ import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface FlightFactProps {
   label: string
@@ -53,7 +54,7 @@ export function LoadingCoverShowcase() {
       <LoadingCover busy={isChanging} label={copy.showcaseBusy}>
         <View style={looks.flight}>
           <View style={looks.words}>
-            <Text style={looks.title}>{copy.showcaseRoute}</Text>
+            <ShowcaseTitle>{copy.showcaseRoute}</ShowcaseTitle>
             <Text style={looks.line}>{copy.showcaseDay}</Text>
           </View>
 
@@ -96,12 +97,6 @@ const looks = StyleSheet.create({
   },
   words: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

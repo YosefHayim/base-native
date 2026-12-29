@@ -9,11 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg from 'react-native-svg'
-import {
-  LABEL_LINE_HEIGHT,
-  SIDE_COLUMN_WIDTH,
-  useIsRightToLeft,
-} from './chart-axis'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
 import { readBarGrowth } from './chart-places'
 import { type FormatValue, ReadingArea } from './chart-reading'
 import { describeWindowView } from './chart-window'
@@ -40,6 +36,7 @@ import {
 import { Text } from './text'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { HeatValue } from './heat-map-scale'
@@ -114,7 +111,7 @@ export function HeatMap({
 }: HeatMapProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('heatMap', englishWords, { noData: missingLabel })
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [heldCell, setHeldCell] = useState<HeatCell | null>(null)
   const grid = { rowCount: rows.length, columnCount: columns.length }

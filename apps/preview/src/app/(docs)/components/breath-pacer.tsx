@@ -1,15 +1,33 @@
 import copy from '@/copy/breath-pacer.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { BreathPacerPage } from '@/pages/breath-pacer-page'
+import { breathPacerPlayground } from '@/docs/playgrounds/breath-pacer'
+import { BreathPacerPreview } from '@/pages/breath-pacer-preview'
+import { BreathPacerShowcase } from '@/pages/breath-pacer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Breath pacer',
+    copy.title,
     '/components/breath-pacer',
     copy.description,
   )
 }
 
-export default function BreathPacerRoute() {
-  return <BreathPacerPage />
+export default function BreathPacerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={breathPacerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BreathPacerShowcase />}
+      title={copy.title}
+    >
+      <BreathPacerPreview />
+    </ComponentPage>
+  )
 }

@@ -32,7 +32,7 @@ export type MessageToCard = RoomReadyMessage | PieceShownMessage
 const namesInPhone: readonly string[] = [
   'action-sheet',
   'alert-dialog',
-  'card-header',
+  'profile-header',
   'combobox',
   'context-menu',
   'date-picker',

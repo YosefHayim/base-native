@@ -141,7 +141,7 @@
     {
       "name": "defaultStep",
       "kind": "string",
-      "notes": "The step at the start, when the tray keeps it. Default is the first."
+      "notes": "The step it opens with every time, when the tray keeps it. Default is the first."
     },
     {
       "name": "onStepChange",

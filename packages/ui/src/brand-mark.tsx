@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -24,7 +24,7 @@ interface PressedLetterProps {
 
 // The o of the word, which gives way under a fingertip.
 export function BrandMark() {
-  const [press] = useState(createPress)
+  const press = useAnimatedValue(1)
 
   return (
     <Svg height={MARK_SIZE} viewBox="-56 -624 636 636" width={MARK_SIZE}>
@@ -36,7 +36,7 @@ export function BrandMark() {
 export function BrandWord({ label, style }: BrandWordProps) {
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [press] = useState(createPress)
+  const press = useAnimatedValue(1)
 
   function movePress(toValue: number) {
     Animated.timing(press, {
@@ -106,10 +106,6 @@ function PressedLetter({ press }: PressedLetterProps) {
       <MovingCircle cx={262} cy={fingertipY} fill={design.foreground} r={86} />
     </>
   )
-}
-
-function createPress() {
-  return new Animated.Value(1)
 }
 
 const looks = StyleSheet.create({

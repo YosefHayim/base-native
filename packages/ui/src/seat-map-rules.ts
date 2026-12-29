@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type SeatState = 'free' | 'taken'
 export type SeatKind = 'legroom' | 'wheelchair'
 export type SeatMapLayout = 'curved' | 'straight'
@@ -319,5 +321,5 @@ export function limitShift(shift: number, windowSize: number, size: number) {
     return (windowSize - size) / 2
   }
 
-  return Math.min(0, Math.max(windowSize - size, shift))
+  return keepBetween(shift, windowSize - size, 0)
 }

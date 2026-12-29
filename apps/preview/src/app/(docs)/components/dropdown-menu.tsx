@@ -1,15 +1,33 @@
 import copy from '@/copy/dropdown-menu.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DropdownMenuPage } from '@/pages/dropdown-menu-page'
+import { dropdownMenuPlayground } from '@/docs/playgrounds/dropdown-menu'
+import { DropdownMenuPreview } from '@/pages/dropdown-menu-preview'
+import { DropdownMenuShowcase } from '@/pages/dropdown-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Dropdown menu',
+    copy.title,
     '/components/dropdown-menu',
     copy.description,
   )
 }
 
-export default function DropdownMenuRoute() {
-  return <DropdownMenuPage />
+export default function DropdownMenuPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={dropdownMenuPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DropdownMenuShowcase />}
+      title={copy.title}
+    >
+      <DropdownMenuPreview />
+    </ComponentPage>
+  )
 }

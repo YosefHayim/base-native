@@ -9,10 +9,10 @@ import {
   Animated,
   Easing,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
 } from 'react-native'
-
 import {
   type ButtonNotePlace,
   GAP_BELOW,
@@ -21,10 +21,10 @@ import {
 import { readRoomEdges } from './button-note-room'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useIsRightToLeft } from './moving-marker'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ButtonNoteProps {
   words: string
@@ -47,15 +47,13 @@ export function ButtonNote({
 }: ButtonNoteProps) {
   const looks = useLooks(describeLooks)
   const { width: screenWidth } = useWindowDimensions()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const button = useRef<ViewInstance>(null)
   const note = useRef<ViewInstance>(null)
   const [place, setPlace] = useState<ButtonNotePlace | null>(null)
   const [noteSize, setNoteSize] = useState({ width: 0, height: 0 })
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(0)
-  })
+  const arrival = useAnimatedValue(0)
   const [mostWidth, setMostWidth] = useState(MOST_WIDTH)
 
   useLayoutEffect(

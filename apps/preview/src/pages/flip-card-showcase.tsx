@@ -6,6 +6,7 @@ import { FlipCard } from 'touchmade/flip-card'
 
 import copy from '@/copy/flip-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function FlipCardShowcase() {
   const [wordIndex, setWordIndex] = useState(0)
@@ -33,7 +34,7 @@ export function FlipCardShowcase() {
   if (shownWord == null) {
     return (
       <ShowcaseSheet>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
         <View style={looks.result}>
           <Text style={looks.score}>
@@ -54,7 +55,7 @@ export function FlipCardShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>
           {`${wordIndex + 1} ${copy.showcaseOf} ${words.length}`}
         </Text>
@@ -126,12 +127,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -1,4 +1,4 @@
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 import { createLateParts } from './late-parts'
 
 // The small pictures of the components, as in the catalogue.

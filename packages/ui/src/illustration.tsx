@@ -28,7 +28,7 @@ import {
   readIllustrationDesign,
 } from './illustration-registry'
 import { searchScene } from './illustration-search'
-import { type IllustrationScene, StageProvider } from './illustration-stage'
+import { type IllustrationScene, SharedStage } from './illustration-stage'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type IllustrationSubject =
@@ -145,7 +145,7 @@ export function Illustration({
         style={{ width: canvas, height }}
         onStartShouldSetResponder={answerTouch}
       >
-        <StageProvider value={stage}>
+        <SharedStage value={stage}>
           {hasOwnContent && (
             <IllustrationPlate
               accent={scene.accent}
@@ -156,7 +156,7 @@ export function Illustration({
           )}
 
           {hasOwnContent == false && <Picture {...scene} />}
-        </StageProvider>
+        </SharedStage>
       </View>
     </Entrance>
   )
@@ -186,13 +186,13 @@ export function IllustrationIcon({
 
   return (
     <View aria-hidden style={{ width: mark, height: mark * 0.8 }}>
-      <StageProvider value={stage}>
+      <SharedStage value={stage}>
         <Picture
           {...pickAccent(status, design)}
           isDetailed={false}
           isRefused={status == 'error'}
         />
-      </StageProvider>
+      </SharedStage>
     </View>
   )
 }

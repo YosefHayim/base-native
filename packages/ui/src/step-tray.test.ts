@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   findStepIndex,
   isPulledAway,
+  isSecondTap,
   pickEarlierStepId,
   pickNextStepId,
   readTrayShift,
@@ -15,6 +16,12 @@ describe('going through the steps', () => {
     expect(pickNextStepId(steps, 0)).toBe('person')
     expect(pickNextStepId(steps, 1)).toBe('check')
     expect(pickNextStepId(steps, 2)).toBeNull()
+  })
+
+  test('a double tap presses the button of one step, not of two', () => {
+    expect(isSecondTap(1200, 1000)).toBe(true)
+    expect(isSecondTap(1600, 1000)).toBe(false)
+    expect(isSecondTap(1000, Number.NEGATIVE_INFINITY)).toBe(false)
   })
 
   test('back leads to the step before, and the first one has none', () => {
