@@ -146,7 +146,7 @@ async function changeCartThenSettings({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(findSettingsButton())
 
-  const settings = within(canvas.getByRole('complementary'))
+  const settings = within(await canvas.findByRole('complementary'))
 
   await userEvent.click(settings.getByText('USD'))
 

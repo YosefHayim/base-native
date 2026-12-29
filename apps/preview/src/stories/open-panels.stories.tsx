@@ -973,7 +973,7 @@ async function chooseDayWithKeys(step: PlayStep) {
 
   const firstDay = document.activeElement
 
-  await expect(firstDay).toHaveAttribute('aria-pressed')
+  await expect(firstDay).toHaveAttribute('aria-selected')
   await userEvent.keyboard('{ArrowRight}')
   await expect(document.activeElement).not.toBe(firstDay)
   await userEvent.keyboard('{Enter}')
