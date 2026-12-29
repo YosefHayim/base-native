@@ -137,6 +137,19 @@ async function saysDisabled({ expect }) {
   await page.close()
 }
 
+async function walksToTakenPill({ expect }) {
+  const { page } = await openFolder('play')
+  const pills = page.locator('#pill-pack')
+  const duePill = pills.getByRole('button', { name: 'due now' })
+
+  await duePill.press('ArrowLeft')
+
+  const reached = pills.locator(':focus')
+
+  expect(await reached.getAttribute('aria-label')).toContain(', taken')
+  await page.close()
+}
+
 describe('a new Expo app in the browser', function describeNewApp() {
   beforeAll(openApp)
   afterAll(closeApp)
@@ -152,4 +165,5 @@ describe('a new Expo app in the browser', function describeNewApp() {
   )
   test.concurrent('a screen reader hears which tab was opened', saysNewState)
   test.concurrent('a screen reader hears a locked switch', saysDisabled)
+  test.concurrent('the arrow keys reach a taken pill', walksToTakenPill)
 })

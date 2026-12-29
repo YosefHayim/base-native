@@ -315,7 +315,7 @@
     },
     "npx touchmade add combobox": {
       "files": 53,
-      "kilobytes": 218,
+      "kilobytes": 217,
       "needsSvg": true,
       "sourceFile": "choices/combobox.tsx"
     },
@@ -411,7 +411,7 @@
     },
     "npx touchmade add data-table": {
       "files": 125,
-      "kilobytes": 612,
+      "kilobytes": 611,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/data-table.tsx"
     },
@@ -609,7 +609,7 @@
     },
     "npx touchmade add file-browser": {
       "files": 104,
-      "kilobytes": 446,
+      "kilobytes": 445,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/file-browser.tsx"
     },
@@ -759,7 +759,7 @@
     },
     "npx touchmade add grouped-bars": {
       "files": 50,
-      "kilobytes": 195,
+      "kilobytes": 196,
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
     },
@@ -771,7 +771,7 @@
     },
     "npx touchmade add header-navigation": {
       "files": 77,
-      "kilobytes": 341,
+      "kilobytes": 340,
       "needsSvg": true,
       "sourceFile": "navigation/header-navigation.tsx"
     },
@@ -885,7 +885,7 @@
     },
     "npx touchmade add input-otp": {
       "files": 21,
-      "kilobytes": 76,
+      "kilobytes": 75,
       "needsSvg": false,
       "sourceFile": "fields/input-otp.tsx"
     },
@@ -1053,7 +1053,7 @@
     },
     "npx touchmade add mention-input": {
       "files": 96,
-      "kilobytes": 450,
+      "kilobytes": 449,
       "needsSvg": true,
       "sourceFile": "chat/mention-input.tsx"
     },
@@ -1269,7 +1269,7 @@
     },
     "npx touchmade add password-field": {
       "files": 23,
-      "kilobytes": 84,
+      "kilobytes": 83,
       "needsSvg": true,
       "sourceFile": "fields/password-field.tsx"
     },
@@ -1461,7 +1461,7 @@
     },
     "npx touchmade add radio-group": {
       "files": 31,
-      "kilobytes": 117,
+      "kilobytes": 116,
       "needsSvg": false,
       "sourceFile": "choices/radio-group.tsx"
     },
@@ -1581,7 +1581,7 @@
     },
     "npx touchmade add scroll-progress": {
       "files": 56,
-      "kilobytes": 221,
+      "kilobytes": 220,
       "needsSvg": true,
       "sourceFile": "navigation/scroll-progress.tsx"
     },
@@ -1959,7 +1959,7 @@
     },
     "npx touchmade add time-slots": {
       "files": 102,
-      "kilobytes": 410,
+      "kilobytes": 409,
       "needsSvg": true,
       "sourceFile": "dates-and-times/time-slots.tsx"
     },
@@ -2013,7 +2013,7 @@
     },
     "npx touchmade add tree-view": {
       "files": 27,
-      "kilobytes": 100,
+      "kilobytes": 99,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/tree-view.tsx"
     },

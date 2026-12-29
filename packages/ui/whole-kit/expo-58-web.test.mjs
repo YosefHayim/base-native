@@ -15,6 +15,9 @@ const READS_EVERY_FILE_WITHIN = 60_000
 // ignores accessibilityHint, but React Native has no aria- prop for a hint.
 const IGNORED_BY_EXPO_58 = ['accessibilityState', 'accessibilityValue']
 
+// Says it in its name as well, and the file tells why.
+const SILENT_ON_PURPOSE = ['play/pill-pack-blister.tsx: accessibilityState']
+
 const require = createRequire(import.meta.url)
 
 function parseCode(fileName, source) {
@@ -86,5 +89,5 @@ test('a screen reader hears every state in the browser of an Expo 58 app', funct
     })
   })
 
-  expect(silent).toEqual([])
+  expect(silent.toSorted()).toEqual(SILENT_ON_PURPOSE)
 })

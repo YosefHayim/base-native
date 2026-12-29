@@ -226,7 +226,9 @@ export function Blister({
       accessibilityActions={[{ name: 'activate' }]}
       accessibilityLabel={spokenName}
       accessibilityRole="button"
-      aria-disabled={takeable == false}
+      // With aria-disabled, the arrow keys couldn't reach a taken pill in the
+      // browser of an Expo 58 app. Its name already says that it is taken.
+      accessibilityState={{ disabled: takeable == false }}
       accessible={true}
       onAccessibilityAction={takeNow}
       onBlur={letGo}
