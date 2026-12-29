@@ -37,6 +37,12 @@ function waitForAnotherTry() {
   })
 }
 
+// React looks for these two on a promise, and then draws at once instead of
+// waiting for a moment: https://react.dev/reference/react/use
+function markAsThere<Value>(promise: Promise<Value>, value: Value) {
+  Object.assign(promise, { status: 'fulfilled', value })
+}
+
 // Parts of a page that are scripts of their own. Each is loaded once.
 export function createLateParts<
   Name extends string,
@@ -81,6 +87,13 @@ export function createLateParts<
     const partOnItsWay = keepPart(name)
 
     partsOnTheirWay.set(name, partOnItsWay)
+    // Whoever asked says what happens when it is lost.
+    partOnItsWay.then(
+      function noteArrival(Part) {
+        markAsThere(partOnItsWay, Part)
+      },
+      function leaveToTheOthers() {},
+    )
 
     return partOnItsWay
   }
@@ -106,7 +119,15 @@ export function createLateParts<
       return knownWait
     }
 
-    const wait = loadAgainUntilThere(name)
+    const ArrivedPart = partsThatArrived.get(name)
+    let wait: Promise<ComponentType<Props>>
+
+    if (ArrivedPart == null) {
+      wait = loadAgainUntilThere(name)
+    } else {
+      wait = Promise.resolve(ArrivedPart)
+      markAsThere(wait, ArrivedPart)
+    }
 
     partsWaitedFor.set(name, wait)
 

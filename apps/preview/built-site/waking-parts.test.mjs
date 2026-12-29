@@ -1,6 +1,7 @@
+import { readdir, readFile } from 'node:fs/promises'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { openBuiltSite } from './open-built-site.mjs'
+import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 const PATH = '/components/button'
 const LIST_SCRIPT = '**/website-list-*'
@@ -22,6 +23,26 @@ async function openSite() {
 
 async function closeSite() {
   await site.close()
+}
+
+// A script that two places share has only a number for a name, so it is found by
+// what it draws.
+async function findScriptsThatDraw(id) {
+  const folder = `${builtFolder}/_expo/static/js/web`
+  const names = await readdir(folder)
+  const found = []
+
+  for (const name of names) {
+    const script = await readFile(`${folder}/${name}`, 'utf8')
+
+    if (name.endsWith('.js') && script.includes(`"${id}"`)) {
+      found.push(name)
+    }
+  }
+
+  expect(found, `scripts that draw #${id}`).toHaveLength(1)
+
+  return `**/${found[0]}`
 }
 
 // The page itself loads, and these scripts wait until the test lets them come.
@@ -57,6 +78,14 @@ function isAwake(selector) {
 
 function readPlace(scroller) {
   return scroller.scrollTop
+}
+
+// The group of the component is still folded, so the filter finds it.
+async function openFromList(page) {
+  const list = page.locator('#docs-list')
+
+  await list.getByRole('textbox').fill('button')
+  await list.locator(`a[href="${PATH}"]`).click()
 }
 
 function waitUntilAwake(page, selector) {
@@ -227,7 +256,7 @@ function describeWakingParts() {
   test('the search opens with the first press, also before its script is there', async function opensSearch() {
     const { page, letThemCome } = await openWithLateScripts({
       viewport: phone,
-      scripts: '**/component-search-*',
+      scripts: await findScriptsThatDraw('docs-found'),
     })
 
     await page.locator('#docs-search').click()
@@ -245,7 +274,7 @@ function describeWakingParts() {
     })
 
     await waitUntilAwake(page, '#docs-list')
-    await page.locator(`#docs-list a[href="${PATH}"]`).click()
+    await openFromList(page)
     await page.waitForURL(`**${PATH}`)
     await page.waitForTimeout(TIME_FOR_ONE_PAGE)
     expect(await page.locator('#stage-title').count()).toBe(0)
@@ -279,7 +308,7 @@ function describeWakingParts() {
     })
     await page.goto(`${site.address}/getting-started`)
     await waitUntilAwake(page, '#docs-list')
-    await page.locator(`#docs-list a[href="${PATH}"]`).click()
+    await openFromList(page)
 
     const message = page.locator('#page-wait').getByRole('alert')
 
@@ -316,7 +345,9 @@ function describeWakingParts() {
   test('without its search, the search button leads to the list of all components', async function leadsToTheList() {
     const page = await site.browser.newPage({ viewport: laptop })
 
-    await page.route('**/component-search-*', function lose(route) {
+    const searchScript = await findScriptsThatDraw('docs-found')
+
+    await page.route(searchScript, function lose(route) {
       return route.abort()
     })
     await page.goto(`${site.address}${PATH}`)
