@@ -28,6 +28,11 @@ Take the new files of all your components together. They share files such as `de
 | A complete `WordsOfControls` object         | Use `createLanguage` with the words you translate, or add the new groups and words        |
 | The translated word `breadcrumb.more`       | `breadcrumb.earlierPages(count)`, a function that returns the words                       |
 | `LICENSE-libphonenumber.txt` in the package | `licenses/libphonenumber.txt`                                                             |
+| `<sharedHeadingLevel.Provider>`             | `<SharedHeadingLevel value={level}>`                                                      |
+| `<sharedMarkedRow.Provider>`                | `<SharedMarkedRow value={rowId}>`                                                         |
+| `<sharedScenePages.Provider>`               | `<SharedScenePages value={pages}>`                                                        |
+| `sharedToggleFill`                          | `SharedToggleFillContext`                                                                 |
+| Other exported `shared…` contexts           | The same name with a capital `S`, or with `Context` at its end where a type has that name |
 
 If you keep a complete `WordsOfControls` object, these groups you already have need new words too: `button.yes`, `button.no`, `button.tryAgain`, `confirmSlider.pressAgain`, `audioPlayer.volume`, `audioPlayer.mute`, `audioPlayer.unmute`, `videoPlayer.play` and `profileScreen.openPicture`.
 

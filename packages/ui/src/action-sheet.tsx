@@ -22,6 +22,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { drawInsideRing } from './inside-ring'
 import { useModalRoom } from './modal-room'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
@@ -262,7 +263,7 @@ function useSlidingPanel(isOpen: boolean) {
         Animated.timing(fade, {
           toValue: 1,
           duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-          useNativeDriver: true,
+          useNativeDriver: canUseNativeDriver(),
         }).start()
         return
       }
@@ -276,7 +277,7 @@ function useSlidingPanel(isOpen: boolean) {
       Animated.timing(fade, {
         toValue: 0,
         duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start(finishClose)
     },
     [isOpen, isMounted, fade, fadeScale],
