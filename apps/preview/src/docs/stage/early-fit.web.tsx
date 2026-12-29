@@ -60,7 +60,10 @@ function writeScript(heightAroundPhones: number) {
   }
 
   function fitPhonesAgain(_changes, wordsObserver) {
-    if (phones.matches('[data-testid=waiting-phones]') == false) {
+    const isWaiting = phones.matches('[data-testid=waiting-phones]')
+
+    // The real phones have taken over, or the visitor went to another page.
+    if (isWaiting == false || phones.isConnected == false) {
       wordsObserver.disconnect()
 
       return
