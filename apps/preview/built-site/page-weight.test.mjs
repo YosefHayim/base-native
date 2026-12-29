@@ -195,6 +195,21 @@ function describePageWeight() {
     })
     const start = Date.now()
     const notes = []
+    const session = await page.context().newCDPSession(page)
+    await session.send('Profiler.enable')
+    await session.send('Debugger.enable')
+    session.on('Debugger.paused', async ({ callFrames, asyncStackTrace }) => {
+      for (const frame of callFrames.slice(0, 14)) {
+        const { scriptSource } = await session
+          .send('Debugger.getScriptSource', { scriptId: frame.location.scriptId })
+          .catch(() => ({ scriptSource: '' }))
+        const line = scriptSource.split('\n')[frame.location.lineNumber] ?? ''
+
+        say(`FRAME ${frame.functionName} ${frame.url.slice(-30)}:${frame.location.lineNumber}:${frame.location.columnNumber} ${line.slice(Math.max(0, frame.location.columnNumber - 160), frame.location.columnNumber + 120)}`)
+      }
+      for (const frame of asyncStackTrace?.callFrames.slice(0, 5) ?? []) say(`ASYNC ${frame.functionName} ${frame.url.slice(-30)}:${frame.lineNumber}:${frame.columnNumber}`)
+      await session.send('Debugger.resume').catch(() => {})
+    })
     const say = (text) => notes.push(`NOTE ${Date.now() - start} ${text}`)
 
     page.on('console', (message) => say(`console ${message.text().slice(0, 300)}`))
@@ -220,6 +235,12 @@ function describePageWeight() {
         .toBe('Slider')
     } finally {
       say('end')
+      if (Date.now() - start > 9000) {
+        for (let look = 0; look < 3; look += 1) {
+          say(`pause ${await within(session.send('Debugger.pause'), 'pause')}`)
+          await new Promise((resolve) => setTimeout(resolve, 1500))
+        }
+      }
       say(await within(page.evaluate(() => JSON.stringify({
         path: location.pathname,
         moment: document.getElementById('page-turn')?.dataset.moment,
