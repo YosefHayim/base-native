@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
 import { SortDeck } from 'touchmade/sort-deck'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const taxi = { id: 'taxi', label: 'Taxi', content: <Text>Taxi card</Text> }
 const hotel = { id: 'hotel', label: 'Hotel', content: <Text>Hotel card</Text> }
@@ -45,21 +46,13 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 // A busy phone hands over two waiting presses before it draws the first one.
 async function pressTwiceBeforeTheDeckIsDrawn({ canvas }: PlayStep) {
   const approve = canvas.getByRole('button', { name: 'Approve' })
 
   approve.click()
   approve.click()
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   await expect(canvas.getByText('Decided: taxi')).toBeVisible()
 
@@ -69,7 +62,7 @@ async function pressTwiceBeforeTheDeckIsDrawn({ canvas }: PlayStep) {
 }
 
 async function touchWithTwoFingers({ canvas }: PlayStep) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const card = canvas.getByText('Taxi card')
   const place = card.getBoundingClientRect()
@@ -108,7 +101,7 @@ async function touchWithTwoFingers({ canvas }: PlayStep) {
     touches: [second],
   })
   await fireEvent.touchEnd(card, { changedTouches: [second], touches: [] })
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   await expect(canvas.getByText('3 left')).toBeVisible()
 }
@@ -140,7 +133,7 @@ function showInHebrew() {
 
 // A card on its way to the left leaves its right end in sight.
 async function readWordsFromRightToLeft({ canvas }: PlayStep) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const stage = canvas.getByRole('group').getBoundingClientRect()
   const middle = stage.left + stage.width / 2

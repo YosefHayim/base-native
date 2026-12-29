@@ -8,6 +8,7 @@ import { UndoButton } from 'touchmade/undo-button'
 import copy from '@/copy/undo-button.json'
 import { UndoButtonPreview } from '@/pages/undo-button-preview'
 import { UndoButtonShowcase } from '@/pages/undo-button-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Undo button',
@@ -202,12 +203,6 @@ function showPhotoScreen() {
 
 function showExamples() {
   return <UndoButtonPreview />
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(finishWaiting) {
-    setTimeout(finishWaiting, milliseconds)
-  })
 }
 
 const LONG_WAIT = { timeout: 8000 }

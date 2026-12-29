@@ -29,10 +29,10 @@ declare const ResizeObserver: {
   ): { observe: (element: ScrollingElement) => void; disconnect: () => void }
 }
 
-const sharedSidewaysScroll = createContext(false)
+const SharedSidewaysScroll = createContext(false)
 
 export function useIsScrolledSideways(): boolean {
-  return useContext(sharedSidewaysScroll)
+  return useContext(SharedSidewaysScroll)
 }
 
 // A browser keeps headings and columns in place by itself, without a delay.
@@ -123,7 +123,7 @@ export function DataTableScroller({
   const afterLook = { ...looks.after, width: tableWidth }
 
   return (
-    <sharedSidewaysScroll.Provider value={isScrolled}>
+    <SharedSidewaysScroll value={isScrolled}>
       <div
         onScroll={followPlace}
         ref={scrollerRef}
@@ -139,7 +139,7 @@ export function DataTableScroller({
 
       {isScrolled && <PinnedShade pinnedWidth={pinnedWidth} />}
       {hasMore && rowsHeight > 0 && <EdgeShade />}
-    </sharedSidewaysScroll.Provider>
+    </SharedSidewaysScroll>
   )
 }
 

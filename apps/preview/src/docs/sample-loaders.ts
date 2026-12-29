@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 
 type LoadSample = () => Promise<ComponentType>
 
@@ -43,14 +43,17 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/badge'() {
     return (await import('./samples/badge-sample')).BadgeSample
   },
-  async '/components/badge-group'() {
-    return (await import('./samples/badge-group-sample')).BadgeGroupSample
+  async '/components/badge-link'() {
+    return (await import('./samples/badge-link-sample')).BadgeLinkSample
   },
   async '/components/brand-icon'() {
     return (await import('./samples/brand-icon-sample')).BrandIconSample
   },
   async '/components/breadcrumb'() {
     return (await import('./samples/breadcrumb-sample')).BreadcrumbSample
+  },
+  async '/components/text-link'() {
+    return (await import('./samples/text-link-sample')).TextLinkSample
   },
   async '/components/bubble'() {
     return (await import('./samples/bubble-sample')).BubbleSample
@@ -67,11 +70,14 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/card'() {
     return (await import('./samples/card-sample')).CardSample
   },
-  async '/components/card-header'() {
-    return (await import('./samples/card-header-sample')).CardHeaderSample
+  async '/components/profile-header'() {
+    return (await import('./samples/profile-header-sample')).ProfileHeaderSample
   },
   async '/components/carousel'() {
     return (await import('./samples/carousel-sample')).CarouselSample
+  },
+  async '/components/deep-carousel'() {
+    return (await import('./samples/deep-carousel-sample')).DeepCarouselSample
   },
   async '/components/chart'() {
     return (await import('./samples/chart-sample')).ChartSample
@@ -205,6 +211,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/video-feed'() {
     return (await import('./samples/video-feed-sample')).VideoFeedSample
   },
+  async '/components/flying-comments'() {
+    return (await import('./samples/flying-comments-sample'))
+      .FlyingCommentsSample
+  },
   async '/components/double-tap-like'() {
     return (await import('./samples/double-tap-like-sample'))
       .DoubleTapLikeSample
@@ -250,6 +260,16 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/funnel-chart'() {
     return (await import('./samples/funnel-chart-sample')).FunnelChartSample
+  },
+  async '/components/money-flow'() {
+    return (await import('./samples/money-flow-sample')).MoneyFlowSample
+  },
+  async '/components/hundred-squares'() {
+    return (await import('./samples/hundred-squares-sample'))
+      .HundredSquaresSample
+  },
+  async '/components/ranked-list'() {
+    return (await import('./samples/ranked-list-sample')).RankedListSample
   },
   async '/components/plan-comparison'() {
     return (await import('./samples/plan-comparison-sample'))
@@ -309,6 +329,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/detail-list'() {
     return (await import('./samples/detail-list-sample')).DetailListSample
   },
+  async '/components/compare-changes'() {
+    return (await import('./samples/compare-changes-sample'))
+      .CompareChangesSample
+  },
   async '/components/event-calendar'() {
     return (await import('./samples/event-calendar-sample')).EventCalendarSample
   },
@@ -324,6 +348,18 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/saved-cards'() {
     return (await import('./samples/saved-cards-sample')).SavedCardsSample
+  },
+  async '/components/buy-bar'() {
+    return (await import('./samples/buy-bar-sample')).BuyBarSample
+  },
+  async '/components/address-book'() {
+    return (await import('./samples/address-book-sample')).AddressBookSample
+  },
+  async '/components/coupon-wallet'() {
+    return (await import('./samples/coupon-wallet-sample')).CouponWalletSample
+  },
+  async '/components/gift-card'() {
+    return (await import('./samples/gift-card-sample')).GiftCardSample
   },
   async '/components/order-summary'() {
     return (await import('./samples/order-summary-sample')).OrderSummarySample
@@ -351,6 +387,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/chip-group'() {
     return (await import('./samples/chip-group-sample')).ChipGroupSample
   },
+  async '/components/bubble-choice'() {
+    return (await import('./samples/bubble-choice-sample')).BubbleChoiceSample
+  },
   async '/components/stacked-meter'() {
     return (await import('./samples/stacked-meter-sample')).StackedMeterSample
   },
@@ -365,6 +404,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/time-slots'() {
     return (await import('./samples/time-slots-sample')).TimeSlotsSample
+  },
+  async '/components/weekly-hours'() {
+    return (await import('./samples/weekly-hours-sample')).WeeklyHoursSample
   },
   async '/components/month-picker'() {
     return (await import('./samples/month-picker-sample')).MonthPickerSample
@@ -423,6 +465,16 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/scatter-chart'() {
     return (await import('./samples/scatter-chart-sample')).ScatterChartSample
+  },
+  async '/components/bars-with-line'() {
+    return (await import('./samples/bars-with-line-sample')).BarsWithLineSample
+  },
+  async '/components/waterfall-chart'() {
+    return (await import('./samples/waterfall-chart-sample'))
+      .WaterfallChartSample
+  },
+  async '/components/goal-bar'() {
+    return (await import('./samples/goal-bar-sample')).GoalBarSample
   },
   async '/components/treemap'() {
     return (await import('./samples/treemap-sample')).TreemapSample
@@ -483,6 +535,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/cascade-picker'() {
     return (await import('./samples/cascade-picker-sample')).CascadePickerSample
+  },
+  async '/components/category-tree'() {
+    return (await import('./samples/category-tree-sample')).CategoryTreeSample
   },
   async '/components/emoji-picker'() {
     return (await import('./samples/emoji-picker-sample')).EmojiPickerSample

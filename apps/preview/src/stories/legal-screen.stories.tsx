@@ -4,6 +4,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { LegalScreen } from 'touchmade/legal-screen'
 
 import copy from '@/copy/legal-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const meta = {
   title: 'Legal screen',
@@ -115,7 +116,7 @@ export const NoConnection: Story = {
 export const Waiting: Story = {
   args: {
     onAccept: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

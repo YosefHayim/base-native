@@ -111,10 +111,10 @@ function expectColumnsInLine(rows: readonly (readonly string[])[]) {
     const headPlace = readPlace(head)
 
     for (const row of bodyRows) {
-      const cellPlace = readPlace(row[column] ?? '')
+      const CellPlaceContext = readPlace(row[column] ?? '')
 
-      expect(cellPlace.left).toBeCloseTo(headPlace.left, 0)
-      expect(cellPlace.right).toBeCloseTo(headPlace.right, 0)
+      expect(CellPlaceContext.left).toBeCloseTo(headPlace.left, 0)
+      expect(CellPlaceContext.right).toBeCloseTo(headPlace.right, 0)
     }
   }
 }

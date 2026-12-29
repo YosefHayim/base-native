@@ -22,7 +22,7 @@ import { FloatingPanel } from './floating-panel'
 import { PANEL_GAP } from './floating-panel-rules'
 import { opensPanel } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
-import { sharedCloseMenu } from './panel-menu'
+import { SharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
 import { useControlledOpen } from './use-controlled-open'
 
@@ -55,10 +55,6 @@ interface DropdownMenuProps {
   entrance?: EntrancePreset
 }
 
-interface DropdownMenuPortalProps {
-  children: ReactNode
-}
-
 interface DropdownMenuTriggerProps {
   children: ReactNode
   label?: string
@@ -89,9 +85,9 @@ export function DropdownMenu({
 
   return (
     <Entrance preset={entrance}>
-      <sharedMenuOpen.Provider value={{ isOpen, changeOpen, triggerRef }}>
+      <SharedMenuOpen value={{ isOpen, changeOpen, triggerRef }}>
         <View style={[looks.root, style]}>{children}</View>
-      </sharedMenuOpen.Provider>
+      </SharedMenuOpen>
     </Entrance>
   )
 }
@@ -163,15 +159,9 @@ export function DropdownMenuContent({
       scrolls
       style={[rows, style]}
     >
-      <sharedCloseMenu.Provider value={closeMenu}>
-        {children}
-      </sharedCloseMenu.Provider>
+      <SharedCloseMenu value={closeMenu}>{children}</SharedCloseMenu>
     </FloatingPanel>
   )
-}
-
-export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
-  return children
 }
 
 function describeLooks(design: Design) {
@@ -191,7 +181,7 @@ function describeLooks(design: Design) {
 }
 
 function useMenuOpen(): MenuOpen {
-  const menuOpen = useContext(sharedMenuOpen)
+  const menuOpen = useContext(SharedMenuOpen)
 
   if (menuOpen == null) {
     throw new Error('Dropdown menu parts must sit inside DropdownMenu')
@@ -201,6 +191,6 @@ function useMenuOpen(): MenuOpen {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedMenuOpen = createContext<MenuOpen | null>(null)
+const SharedMenuOpen = createContext<MenuOpen | null>(null)
 
 prepareLooks(describeLooks)

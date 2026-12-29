@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -96,8 +102,15 @@ export function FlashcardsCard({
   })
   const wasTurned = useRef(isTurned)
 
+  const liftShadow = useEffectEvent(function liftShadow() {
+    Animated.sequence([
+      glide(shade, 0, SHADE_MILLISECONDS),
+      Animated.delay(SHADE_MILLISECONDS * timeScale),
+      glide(shade, 1, SHADE_MILLISECONDS),
+    ]).start()
+  })
+
   // A card that stands on its edge has no shadow as wide as it is lying down.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only a turn starts it
   useEffect(
     function liftShadowWhileTurning() {
       if (wasTurned.current == isTurned) {
@@ -105,39 +118,35 @@ export function FlashcardsCard({
       }
 
       wasTurned.current = isTurned
-
-      Animated.sequence([
-        glide(shade, 0, SHADE_MILLISECONDS),
-        Animated.delay(SHADE_MILLISECONDS * timeScale),
-        glide(shade, 1, SHADE_MILLISECONDS),
-      ]).start()
+      liftShadow()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isTurned],
   )
 
-  // onGone is new on every picture and must not start the movement again.
+  const startMovement = useEffectEvent(function startMovement() {
+    const movement = moveCard()
+
+    movement.start(function endMovement({ finished }) {
+      if (finished == false) {
+        return
+      }
+
+      const isOutBeside = leaving == 'again' && isSlidingUnder == false
+
+      setIsSlidingUnder(isOutBeside)
+
+      if (leaving != null && isOutBeside == false) {
+        onGone()
+      }
+    })
+  })
+
   // releases sends a card home that was let go too early.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these are not read here, a change of one starts the movement again
   useEffect(
     function moveToItsPlace() {
-      const movement = moveCard()
-
-      movement.start(function endMovement({ finished }) {
-        if (finished == false) {
-          return
-        }
-
-        const isOutBeside = leaving == 'again' && isSlidingUnder == false
-
-        setIsSlidingUnder(isOutBeside)
-
-        if (leaving != null && isOutBeside == false) {
-          onGone()
-        }
-      })
+      startMovement()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [leaving, isSlidingUnder, releases, depth, width, timeScale, forward],
   )
 

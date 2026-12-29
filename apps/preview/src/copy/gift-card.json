@@ -1,0 +1,139 @@
+{
+  "title": "Gift card",
+  "description": "A card tied with a ribbon. Open it, read the message, and scratch the foil off the code. It knows what is left on it, and until when.",
+  "locale": "en-US",
+  "to": "Maya",
+  "from": "Dan and Ruth",
+  "message": "Buy the blue teapot you keep looking at. Happy birthday!",
+  "longMessage": "We could not agree on a colour, so we decided that you should. Take your time, have a coffee in the shop, let them show you the new glazes in the back room, and send us a picture of whatever comes home with you.",
+  "longTo": "Maximiliane Alexandra von Hohenstein-Wallenrodt",
+  "code": "GH7K2MWQ91TP",
+  "scratchHint": "Tie it again",
+  "getTitle": "Receiving",
+  "getNote": "The amount is a surprise until the ribbon is off, and the code stays under foil until somebody wants it.",
+  "wrappedName": "Tied with a ribbon",
+  "wrappedApi": "defaultOpen={false}",
+  "openName": "Open",
+  "openApi": "code=\"GH7K2MWQ91TP\"",
+  "partName": "Partly used",
+  "partApi": "balance={1250}",
+  "emptyName": "Nothing left",
+  "emptyApi": "balance={0}",
+  "endedName": "Ended",
+  "endedApi": "validUntil={…}",
+  "giveTitle": "Giving",
+  "giveNote": "Without a code it is the picture beside your form, and follows what somebody types.",
+  "giveName": "Before it is paid",
+  "giveApi": "to=\"Maya\"\nmessage=\"…\"",
+  "onlyName": "Only an amount",
+  "onlyApi": "amount={2500}",
+  "longName": "Very long words and a large amount",
+  "longApi": "amount={123456789}",
+  "hebrewName": "From right to left",
+  "hebrewApi": "labels={{…}}",
+  "hebrewTo": "מאיה",
+  "hebrewFrom": "דן ורות",
+  "hebrewMessage": "תקני את הקומקום הכחול שאת מסתכלת עליו כל פעם. מזל טוב!",
+  "hebrewWords": {
+    "giftCard": "כרטיס מתנה",
+    "open": "פתיחה",
+    "scratchForCode": "גרדו כאן",
+    "showCode": "הצגת הקוד",
+    "empty": "לא נשאר כלום"
+  },
+  "hebrewFor": "ל{name}",
+  "hebrewFromName": "מ{name}",
+  "hebrewLeft": "נשארו מתוך {amount}",
+  "hebrewUntil": "עד {day}",
+  "hebrewEnded": "הסתיים ב־{day}",
+  "installCommand": "npx touchmade add gift-card",
+  "manualImport": "import { GiftCard } from 'touchmade/gift-card'",
+  "codeSample": "import { GiftCard } from 'touchmade/gift-card'\n\n// Your server sends the code only to the person who got the card.\nexport function ReceivedGift() {\n  return (\n    <GiftCard\n      amount={5000}\n      code=\"GH7K2MWQ91TP\"\n      currency=\"USD\"\n      defaultOpen={false}\n      from=\"Dan and Ruth\"\n      message=\"Buy the blue teapot you keep looking at.\"\n      to=\"Maya\"\n      validUntil={new Date(2029, 2, 31)}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "amount",
+      "kind": "number",
+      "notes": "What it was bought for, in cents. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "balance",
+      "kind": "number",
+      "notes": "The cents that are left. Without it nothing was spent."
+    },
+    {
+      "name": "validUntil",
+      "kind": "Date",
+      "notes": "The last day it works, which counts in full."
+    },
+    {
+      "name": "to",
+      "kind": "string",
+      "notes": "Who gets it."
+    },
+    {
+      "name": "from",
+      "kind": "string",
+      "notes": "Who gives it."
+    },
+    {
+      "name": "message",
+      "kind": "string",
+      "notes": "A few words that come with it."
+    },
+    {
+      "name": "code",
+      "kind": "string",
+      "notes": "Lies under foil, to be scratched or shown with a button. Leave it out while somebody still gives the card. It isn't shown when nothing is left or the card has ended."
+    },
+    {
+      "name": "onCodeShow",
+      "kind": "() => void",
+      "notes": "Runs when the foil is off."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the ribbon is off, when your app holds it."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default true. With false it is tied, and the amount is a surprise."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Runs when somebody opens it."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "Decides whether it has ended. The device decides by default."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<GiftCardLabels>",
+      "notes": "Other words for giftCard, open, scratchForCode, showCode, empty, forName, fromName, leftOf, until and ended."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

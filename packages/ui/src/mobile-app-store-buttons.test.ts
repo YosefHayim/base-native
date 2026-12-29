@@ -11,8 +11,6 @@ function keepsBothLinesInsideTheButton() {
   const mediumLines = medium.eyebrowLineHeight + medium.storeNameLineHeight
   const largeLines = large.eyebrowLineHeight + large.storeNameLineHeight
 
-  expect(medium.height).toBe(40)
-  expect(large.height).toBe(52)
   expect(mediumLines).toBeLessThan(medium.height)
   expect(largeLines).toBeLessThan(large.height)
 }

@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/map-stops.json'
 import { MapStopsShowcase } from '@/pages/map-stops-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Map stops',
@@ -15,17 +16,8 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a row its height one frame after it is drawn.
-function waitForHeights() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 async function reachTheMarketInTime({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
   await expect(canvas.getByText('1 stop too late')).toBeVisible()
 
   const handle = canvas.getByRole('button', { name: 'Fish market, 4 of 5' })
@@ -44,7 +36,7 @@ async function reachTheMarketInTime({ canvas, userEvent }: PlayStep) {
 }
 
 async function chooseOnTheMap({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   await userEvent.click(
     canvas.getByRole('button', { name: 'On the map: stop 3, Clock museum' }),

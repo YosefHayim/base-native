@@ -218,7 +218,7 @@ export function Alert({
 
   return (
     <Entrance preset={entrance}>
-      <sharedAlertVariant.Provider value={variant}>
+      <SharedAlertVariant value={variant}>
         <AlertPlate
           actions={actions}
           layout={layout}
@@ -227,14 +227,14 @@ export function Alert({
         >
           {children}
         </AlertPlate>
-      </sharedAlertVariant.Provider>
+      </SharedAlertVariant>
     </Entrance>
   )
 }
 
 export function AlertTitle({ children, style }: AlertTextProps) {
   const looks = useLooks(describeLooks)
-  const variant = useContext(sharedAlertVariant)
+  const variant = useContext(SharedAlertVariant)
   const chosenLook = pickAlertLook(variant, looks)
   const alertTitleLook = [looks.title, chosenLook.title, style]
   const titleLineCount = 1
@@ -248,7 +248,7 @@ export function AlertTitle({ children, style }: AlertTextProps) {
 
 export function AlertDescription({ children, style }: AlertTextProps) {
   const looks = useLooks(describeLooks)
-  const variant = useContext(sharedAlertVariant)
+  const variant = useContext(SharedAlertVariant)
   const chosenLook = pickAlertLook(variant, looks)
   const alertDescriptionLook = [
     looks.description,
@@ -393,6 +393,6 @@ function readActionsLook(
 }
 
 // A View does not pass color down to its text.
-const sharedAlertVariant = createContext<AlertVariant>('default')
+const SharedAlertVariant = createContext<AlertVariant>('default')
 
 prepareLooks(describeLooks)

@@ -5,11 +5,8 @@ import { design } from 'touchmade/design'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/home.json'
-import {
-  type CatalogueLiveEntry,
-  catalogueEntries,
-  pickLiveEntries,
-} from '@/docs/catalogue'
+import { catalogueEntries } from '@/docs/catalogue'
+import type { CatalogueEntry } from '@/docs/component-groups'
 import { docsColors } from '@/docs/docs-colors'
 import { loadedSamples } from '@/docs/loaded-samples'
 import en from '@/en.json'
@@ -33,11 +30,9 @@ export function LinkPictureScreen() {
     readComponentName,
     readNoComponent,
   )
-  const entry = pickLiveEntries(catalogueEntries).find(
-    function isShown(liveEntry) {
-      return liveEntry.href == `/components/${componentName}`
-    },
-  )
+  const entry = catalogueEntries.find(function isShown({ href }) {
+    return href == `/components/${componentName}`
+  })
 
   if (entry == null) {
     return <SitePicture />
@@ -54,7 +49,7 @@ export function LinkPictureScreen() {
 
 interface ComponentPictureProps {
   componentName: string
-  entry: CatalogueLiveEntry
+  entry: CatalogueEntry
 }
 
 function ComponentPicture({ componentName, entry }: ComponentPictureProps) {

@@ -336,7 +336,7 @@ export function StreakMap({
   const monthStarts = listMonthStarts(shownWeeks)
   const monthName = new Intl.DateTimeFormat(locale, { month: 'short' })
   const weekdayName = new Intl.DateTimeFormat(locale, { weekday: 'short' })
-  const cellPlace = { width: cellSide, height: cellSide }
+  const CellPlaceContext = { width: cellSide, height: cellSide }
   const chosenPlace = rangeKeys.indexOf(chosenKey)
 
   function drawWeekday(row: number) {
@@ -360,7 +360,7 @@ export function StreakMap({
   function drawDay(day: Date | null, row: number) {
     // The whole cell answers a press, also the gap around the square.
     if (day == null) {
-      return <View key={row} style={cellPlace} />
+      return <View key={row} style={CellPlaceContext} />
     }
 
     const dayKey = readDayKey(day)
@@ -384,7 +384,7 @@ export function StreakMap({
           chooseDay(day)
         }}
         onStartShouldSetResponderCapture={rememberPress}
-        style={[looks.cell, cellPlace]}
+        style={[looks.cell, CellPlaceContext]}
         tabIndex={-1}
         testID={`streak-day-${dayKey}`}
       >

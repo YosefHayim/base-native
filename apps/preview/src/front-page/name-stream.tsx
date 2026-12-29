@@ -3,20 +3,16 @@ import { type MouseEvent, memo } from 'react'
 import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 
-import {
-  type CatalogueLiveEntry,
-  catalogueEntries,
-  pickLiveEntries,
-} from '@/docs/catalogue'
+import { catalogueEntries } from '@/docs/catalogue'
+import type { CatalogueEntry } from '@/docs/component-groups'
 import { docsColors } from '@/docs/docs-colors'
 import { HoverLink } from '@/docs/hover-link'
 import { writeWithKitCounts } from '@/docs/kit-counts'
 
 import words from './words.json'
 
-const entries = pickLiveEntries(catalogueEntries)
-const half = Math.ceil(entries.length / 2)
-const lines = [entries.slice(0, half), entries.slice(half)]
+const half = Math.ceil(catalogueEntries.length / 2)
+const lines = [catalogueEntries.slice(0, half), catalogueEntries.slice(half)]
 
 // Every component of the kit by its name, in two lines that never end.
 export const NameStream = memo(function NameStream() {
@@ -49,7 +45,7 @@ export const NameStream = memo(function NameStream() {
 })
 
 // The link above leads a keyboard and a screen reader to the same names.
-function NameLine({ line }: { line: readonly CatalogueLiveEntry[] }) {
+function NameLine({ line }: { line: readonly CatalogueEntry[] }) {
   const router = useRouter()
 
   function goToPage(event: MouseEvent<HTMLElement>, href: Href) {

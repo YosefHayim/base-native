@@ -9,7 +9,7 @@ import { DotGlobe } from 'touchmade/dot-globe'
 import copy from '@/copy/dot-globe.json'
 import { DotGlobeShowcase } from '@/pages/dot-globe-showcase'
 
-import { waitMilliseconds } from './drag'
+import { wait } from '@/stories/wait'
 
 const LISBON = { latitude: 38.72, longitude: -9.14 }
 const PACIFIC = { latitude: 20, longitude: -160 }
@@ -79,7 +79,7 @@ async function dragSideways(globe: HTMLElement, right: number) {
 
   for (const share of [0.25, 0.5, 0.75, 1]) {
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(BETWEEN_MOVES_MILLISECONDS)
+    await wait(BETWEEN_MOVES_MILLISECONDS)
     fireEvent.mouseMove(globe, {
       buttons: 1,
       clientX: clientX + right * share,

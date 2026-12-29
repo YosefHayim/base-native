@@ -6,6 +6,7 @@ import { StoryViewer } from 'touchmade/story-viewer'
 import copy from '@/copy/story-viewer.json'
 import { StoryViewerPreview } from '@/pages/story-viewer-preview'
 import { StoryViewerShowcase } from '@/pages/story-viewer-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Story viewer',
@@ -104,9 +105,7 @@ function showShortStory() {
 async function moveOnByItself({ canvas, userEvent }: PlayStep) {
   tellClosed.mockClear()
   await userEvent.click(canvas.getByRole('button', { name: 'Pause' }))
-  await new Promise(function waitLongerThanASlide(resolve) {
-    setTimeout(resolve, 900)
-  })
+  await wait(900)
   await expect(tellClosed).not.toHaveBeenCalled()
 
   await userEvent.click(canvas.getByRole('button', { name: 'Play' }))

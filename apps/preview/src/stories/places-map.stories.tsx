@@ -15,7 +15,7 @@ import {
 } from '@/pages/places-map-examples'
 import { PlacesMapShowcase } from '@/pages/places-map-showcase'
 
-import { waitMilliseconds } from './drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Places map',
@@ -85,7 +85,7 @@ async function dragMap(surface: HTMLElement, right: number, down: number) {
 
   for (const share of steps) {
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(BETWEEN_MOVES_MILLISECONDS)
+    await wait(BETWEEN_MOVES_MILLISECONDS)
     fireEvent.mouseMove(surface, {
       buttons: 1,
       clientX: start.clientX + right * share,
@@ -94,7 +94,7 @@ async function dragMap(surface: HTMLElement, right: number, down: number) {
   }
 
   // A mouse that rests before it lets go doesn't throw the map.
-  await waitMilliseconds(REST_MILLISECONDS)
+  await wait(REST_MILLISECONDS)
   fireEvent.mouseUp(surface, {
     clientX: start.clientX + right,
     clientY: start.clientY + down,
@@ -121,7 +121,7 @@ async function pinchMap(surface: HTMLElement, ends: Finger[][]) {
   fireEvent.touchStart(surface, touchWith(start))
 
   for (const fingers of ends) {
-    await waitMilliseconds(BETWEEN_MOVES_MILLISECONDS)
+    await wait(BETWEEN_MOVES_MILLISECONDS)
     fireEvent.touchMove(surface, touchWith(fingers))
   }
 

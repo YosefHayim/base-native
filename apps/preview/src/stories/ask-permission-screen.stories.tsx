@@ -5,6 +5,7 @@ import { Icon } from 'touchmade/icon'
 import { NotificationWeek } from 'touchmade/notification-week'
 
 import copy from '@/copy/ask-permission-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const { title, line, caption, week, settingsSteps } = copy.notifications
 
@@ -99,7 +100,7 @@ export const NotNow: Story = {
 export const Waiting: Story = {
   args: {
     onAllow: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

@@ -155,7 +155,7 @@ function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
 
 function NumberedLine({ children, lineNumber }: NumberedLineProps) {
   const looks = useLooks(describeLooks)
-  const reading = useContext(sharedCodeBlockReading)
+  const reading = useContext(SharedCodeBlockReading)
   const metrics = pickCodeMetrics(reading.size, looks)
   const isWrapped = reading.wrap
 
@@ -286,16 +286,16 @@ export function CodeBlock({
   entrance,
 }: CodeBlockProps) {
   const looks = useLooks(describeLooks)
-  const reading = useContext(sharedCodeBlockReading)
+  const reading = useContext(SharedCodeBlockReading)
   const borderLook = pickCodeBlockBorder(variant, looks)
   const blockLook = [looks.block, borderLook]
   const nextReading = { size, wrap: reading.wrap }
 
   return (
     <Entrance preset={entrance} style={[looks.frame, style]}>
-      <sharedCodeBlockReading.Provider value={nextReading}>
+      <SharedCodeBlockReading value={nextReading}>
         <View style={blockLook}>{children}</View>
-      </sharedCodeBlockReading.Provider>
+      </SharedCodeBlockReading>
     </Entrance>
   )
 }
@@ -392,17 +392,17 @@ export function CodeBlockContent({
   startLine = 1,
   style,
 }: CodeBlockContentProps) {
-  const reading = useContext(sharedCodeBlockReading)
+  const reading = useContext(SharedCodeBlockReading)
   const nextReading = { size: reading.size, wrap }
 
   return (
-    <sharedCodeBlockReading.Provider value={nextReading}>
+    <SharedCodeBlockReading value={nextReading}>
       <CodeBlockScroller style={style} wrap={wrap}>
         <CodeBlockLines lineNumbers={lineNumbers} startLine={startLine}>
           {children}
         </CodeBlockLines>
       </CodeBlockScroller>
-    </sharedCodeBlockReading.Provider>
+    </SharedCodeBlockReading>
   )
 }
 
@@ -412,7 +412,7 @@ export function CodeBlockLine({
   style,
 }: CodeBlockLineProps) {
   const looks = useLooks(describeLooks)
-  const reading = useContext(sharedCodeBlockReading)
+  const reading = useContext(SharedCodeBlockReading)
   const metrics = pickCodeMetrics(reading.size, looks)
   const lineLook = pickLineLook(variant, looks)
   const isEmpty = isLineEmpty(children)
@@ -799,7 +799,7 @@ function pickShownCopyLabel(
   return idleLabel
 }
 
-const sharedCodeBlockReading = createContext<CodeBlockReading>({
+const SharedCodeBlockReading = createContext<CodeBlockReading>({
   size: 'md',
   wrap: false,
 })
