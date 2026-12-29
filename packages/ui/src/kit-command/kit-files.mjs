@@ -189,7 +189,7 @@ function writeWay(path, folder) {
   return `./${way}`
 }
 
-const MY_KIT_FILE = `import type { ScreenInsets } from 'touchmade/screen-frame'
+const MY_KIT_FILE = `import type { ScreenInsets } from 'touchmade/screen-insets'
 
 import { AppDesign } from './app-design'
 import { KitApp } from './kit-app'
