@@ -109,7 +109,8 @@ function ToolChoice({
     <Pressable
       accessibilityLabel={`${label} ${writeAmount(amount)}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen, disabled }}
+      aria-selected={isChosen}
+      aria-disabled={disabled}
       aria-pressed={isChosen}
       disabled={disabled}
       style={looks.tool}

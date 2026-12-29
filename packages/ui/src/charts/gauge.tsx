@@ -210,7 +210,11 @@ export function Gauge({
   let spokenRange = {}
 
   if (Platform.OS == 'web') {
-    spokenRange = { min, max, now: value }
+    spokenRange = {
+      'aria-valuemin': min,
+      'aria-valuemax': max,
+      'aria-valuenow': value,
+    }
   }
 
   const spokenWords = writeSpokenWords({
@@ -260,7 +264,8 @@ export function Gauge({
     >
       <View
         accessibilityLabel={label}
-        accessibilityValue={{ ...spokenRange, text: spokenWords }}
+        {...spokenRange}
+        aria-valuetext={spokenWords}
         accessible={true}
         role="meter"
         style={looks.frame}

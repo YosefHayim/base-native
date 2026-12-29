@@ -289,7 +289,7 @@ export function TurningMedal({
         accessibilityHint={words.turn}
         accessibilityLabel={describeSide(readSide(halfTurns))}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         accessible
         onAccessibilityTap={turnOver}
         onKeyDown={handleKeyDown}

@@ -103,7 +103,7 @@ export function CommentMark({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected }}
+      aria-selected={selected}
       aria-pressed={selected}
       onPress={onPress}
       style={[looks.touchArea, pickPlace(), selected && looks.above, style]}

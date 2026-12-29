@@ -419,7 +419,8 @@ export function ConfirmSlider({
         accessibilityHint={hint ?? pickHint(words)}
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
-        accessibilityState={{ busy, disabled: isLocked }}
+        aria-busy={busy}
+        aria-disabled={isLocked}
         accessible={true}
         onAccessibilityAction={confirm}
         onBlur={leave}

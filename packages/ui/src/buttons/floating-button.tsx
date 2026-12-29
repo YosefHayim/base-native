@@ -104,7 +104,7 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={onPress}
       onPressIn={handlePressIn}

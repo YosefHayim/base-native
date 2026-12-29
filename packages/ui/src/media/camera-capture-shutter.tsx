@@ -219,7 +219,7 @@ export function CameraShutter({
       accessibilityActions={actions}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       accessible={true}
       onAccessibilityAction={handleAction}
       onKeyDown={handleKeyDown}

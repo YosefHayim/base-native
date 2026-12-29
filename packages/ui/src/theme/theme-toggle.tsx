@@ -127,7 +127,7 @@ function describeStateOnPhone(stateLabel: string) {
     return {}
   }
 
-  return { accessibilityValue: { text: stateLabel } }
+  return { 'aria-valuetext': stateLabel }
 }
 
 function pickScene(spread: ThemeSpread | SceneChoice | undefined) {

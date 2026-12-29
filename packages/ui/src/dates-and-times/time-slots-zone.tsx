@@ -92,7 +92,7 @@ export function TimeSlotsZone({
     <View style={looks.place}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
         onPress={function open() {
           setIsOpen(isOpen == false)
         }}

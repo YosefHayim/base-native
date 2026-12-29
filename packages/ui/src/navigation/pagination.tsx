@@ -238,7 +238,7 @@ function PaginationControl({
       ref={stopRef}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="link"
-      accessibilityState={{ selected: isSelected }}
+      aria-selected={isSelected}
       aria-current={isSelected && 'page'}
       style={function pickControlLook({ pressed }) {
         return [
@@ -615,7 +615,7 @@ function GroupPage({ isCurrent, isPassed, label, onPress }: GroupPageProps) {
       ref={stopRef}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickPageLook({ pressed }) {
         return [
@@ -881,7 +881,7 @@ function PageStroke({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={style}
       onPress={function pickThisPage() {

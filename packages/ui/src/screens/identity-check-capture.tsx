@@ -447,7 +447,8 @@ function Shutter({ label, isWaiting, onPress }: ShutterProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isWaiting, disabled: isWaiting }}
+      aria-busy={isWaiting}
+      aria-disabled={isWaiting}
       disabled={isWaiting}
       style={pickDiscLook}
       onPress={onPress}

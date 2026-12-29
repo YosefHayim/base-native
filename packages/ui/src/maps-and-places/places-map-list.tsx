@@ -128,7 +128,7 @@ function PlaceRow({ place, chosen, onChoose }: PlaceRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: chosen }}
+      aria-selected={chosen}
       onPress={handlePress}
       style={function pickStyle({ pressed }) {
         return [looks.row, (pressed || chosen) && looks.markedRow]

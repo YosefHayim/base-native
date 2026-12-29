@@ -221,7 +221,6 @@ export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
   return (
     <Pressable
       accessibilityRole="menuitem"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       aria-haspopup={pickMenuPopup()}
       onKeyDown={openWithKeys}

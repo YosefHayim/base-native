@@ -411,7 +411,7 @@ export function LooseSticker({
       accessibilityHint={hint}
       accessibilityLabel={spokenLabel}
       accessibilityRole="button"
-      accessibilityState={{ disabled: locked }}
+      aria-disabled={locked}
       accessible={true}
       dir="ltr"
       onAccessibilityAction={onAction}

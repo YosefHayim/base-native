@@ -30,7 +30,7 @@ export function ResizableShowcase() {
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ selected: note.title == chosenTitle }}
+        aria-selected={note.title == chosenTitle}
         key={note.title}
         onPress={chooseNote}
         style={pickRowLook(note.title == chosenTitle)}

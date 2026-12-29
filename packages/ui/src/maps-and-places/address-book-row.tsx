@@ -97,7 +97,8 @@ export function AddressBookRow({
         <Pressable
           {...radioParts}
           accessibilityLabel={spokenParts.join(', ')}
-          accessibilityState={{ checked: isChosen, disabled: isBlocked }}
+          aria-checked={isChosen}
+          aria-disabled={isBlocked}
           disabled={isBlocked}
           style={pickChoiceLook}
           onPress={onChoose}
@@ -133,7 +134,6 @@ export function AddressBookRow({
           <Pressable
             accessibilityLabel={words.moreFor(name)}
             accessibilityRole="button"
-            accessibilityState={{ expanded: isUnfolded }}
             aria-expanded={isUnfolded}
             style={pickMoreLook}
             onPress={onUnfold}

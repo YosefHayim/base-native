@@ -58,7 +58,7 @@ export function PlacesMapPin({
         <Pressable
           accessibilityLabel={label}
           accessibilityRole="button"
-          accessibilityState={{ selected: chosen }}
+          aria-selected={chosen}
           onPress={handlePress}
           style={[looks.touch, isAlone && looks.touchOnPin]}
           // The list of places is the way for the keys, not a hundred stops.

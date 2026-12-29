@@ -91,7 +91,8 @@ function MapButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isBusy, disabled }}
+      aria-busy={isBusy}
+      aria-disabled={disabled}
       disabled={disabled || isBusy}
       onPress={onPress}
       style={function pickStyle({ pressed }) {

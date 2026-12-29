@@ -318,10 +318,15 @@ function AdjustBar({
     if (Platform.OS == 'web') {
       const now = Math.round(amount * 100) / 100
 
-      return { min: least, max: most, now, text: words }
+      return {
+        'aria-valuemin': least,
+        'aria-valuemax': most,
+        'aria-valuenow': now,
+        'aria-valuetext': words,
+      }
     }
 
-    return { text: words }
+    return { 'aria-valuetext': words }
   }
 
   return (
@@ -331,8 +336,8 @@ function AdjustBar({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeAmount()}
+        aria-disabled={disabled}
+        {...describeAmount()}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
@@ -366,7 +371,7 @@ export function CropButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       hitSlop={4}
       onPress={onPress}

@@ -121,7 +121,6 @@ export function JumpSeparator({
     <View style={[looks.jumpLine, style]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         onPress={open}

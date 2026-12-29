@@ -252,7 +252,7 @@ function TaskBox({ item }: { item: ListItem }) {
     <Pressable
       accessibilityLabel={readTaskWords(item)}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isDone, disabled: !canChangeTasks }}
+      aria-disabled={!canChangeTasks}
       aria-checked={isDone}
       disabled={canChangeTasks == false}
       hitSlop={TASK_BOX_TOUCH_ROOM}

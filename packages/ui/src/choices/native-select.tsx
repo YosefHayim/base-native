@@ -187,7 +187,7 @@ export function NativeSelect({
           <Pressable
             accessibilityLabel={nameWithChoice(label, chosenLabel)}
             accessibilityRole="combobox"
-            accessibilityState={{ disabled, expanded: isListOpen }}
+            aria-disabled={disabled}
             aria-expanded={isListOpen}
             disabled={disabled}
             style={[

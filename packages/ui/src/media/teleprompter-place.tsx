@@ -121,12 +121,10 @@ export function PlaceLine({
       accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        min: 0,
-        max: wordCount,
-        now: Math.round(place),
-        text: spokenPlace,
-      }}
+      aria-valuemin={0}
+      aria-valuemax={wordCount}
+      aria-valuenow={Math.round(place)}
+      aria-valuetext={spokenPlace}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

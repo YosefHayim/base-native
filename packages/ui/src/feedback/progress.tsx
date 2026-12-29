@@ -87,11 +87,9 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
       <View
         accessibilityLabel={label}
         accessibilityRole="progressbar"
-        accessibilityValue={{
-          min: EMPTY_PROGRESS,
-          max: FULL_PROGRESS,
-          now: clampedProgress,
-        }}
+        aria-valuemin={EMPTY_PROGRESS}
+        aria-valuemax={FULL_PROGRESS}
+        aria-valuenow={clampedProgress}
         onLayout={handleTrackLayout}
         style={looks.measure}
       >

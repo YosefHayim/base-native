@@ -226,7 +226,7 @@ export function Blister({
       accessibilityActions={[{ name: 'activate' }]}
       accessibilityLabel={spokenName}
       accessibilityRole="button"
-      accessibilityState={{ disabled: takeable == false }}
+      aria-disabled={takeable == false}
       accessible={true}
       onAccessibilityAction={takeNow}
       onBlur={letGo}

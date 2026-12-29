@@ -454,12 +454,6 @@ function VoiceNoteSlider({
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        min: 0,
-        max: Math.round(most),
-        now: Math.round(now),
-        text: valueText,
-      }}
       accessible={true}
       onAccessibilityAction={stepByScreenReader}
       onBlur={function hideFocus() {

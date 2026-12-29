@@ -318,13 +318,11 @@ export function PriceTug({
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={words.price}
           accessibilityRole="adjustable"
-          accessibilityState={{ disabled }}
-          accessibilityValue={{
-            min: Math.min(yourPrice, theirPrice),
-            max: Math.max(yourPrice, theirPrice),
-            now: price,
-            text: describePrice(),
-          }}
+          aria-disabled={disabled}
+          aria-valuemin={Math.min(yourPrice, theirPrice)}
+          aria-valuemax={Math.max(yourPrice, theirPrice)}
+          aria-valuenow={price}
+          aria-valuetext={describePrice()}
           accessible
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}

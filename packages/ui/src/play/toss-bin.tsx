@@ -698,7 +698,7 @@ export function TossBin({
           accessibilityActions={[{ name: 'activate', label: binLabel }]}
           accessibilityLabel={binLabel}
           accessibilityRole="button"
-          accessibilityState={{ disabled: takesBinTouch() == false }}
+          aria-disabled={takesBinTouch() == false}
           accessible
           onAccessibilityAction={takeTopThingBack}
           onKeyDown={handleBinKeyDown}

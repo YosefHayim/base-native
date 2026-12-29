@@ -132,7 +132,8 @@ function ListSign({ line }: ListSignProps) {
     return (
       <View
         accessibilityRole="checkbox"
-        accessibilityState={{ checked: line.isTaskDone, disabled: true }}
+        aria-checked={line.isTaskDone}
+        aria-disabled={true}
         style={[looks.task, line.isTaskDone && looks.taskDone]}
       >
         {line.isTaskDone && (

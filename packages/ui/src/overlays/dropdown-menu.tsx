@@ -111,7 +111,6 @@ export function DropdownMenuTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       aria-haspopup={pickMenuPopup()}
       onKeyDown={openWithArrows}

@@ -196,13 +196,11 @@ export function PhotoSlideArea({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: -MOST_AMOUNT,
-          max: MOST_AMOUNT,
-          now: amount,
-          text: writeAmount(amount),
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={-MOST_AMOUNT}
+        aria-valuemax={MOST_AMOUNT}
+        aria-valuenow={amount}
+        aria-valuetext={writeAmount(amount)}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

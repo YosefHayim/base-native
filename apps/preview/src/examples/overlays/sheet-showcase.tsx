@@ -108,7 +108,7 @@ function CafeRow({ name, detail, isChosen, onPress }: CafeRowProps) {
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen }}
+      aria-checked={isChosen}
       style={looks.cafe}
       onPress={onPress}
     >

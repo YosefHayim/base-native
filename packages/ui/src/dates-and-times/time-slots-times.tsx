@@ -185,7 +185,7 @@ export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
   return (
     <View
       accessibilityLabel={words.loading}
-      accessibilityState={{ busy: true }}
+      aria-busy={true}
       accessible
       role="status"
       style={looks.parts}

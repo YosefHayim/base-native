@@ -418,7 +418,8 @@ export function TabsTrigger({
     <Pressable
       accessibilityLabel={spokenLabel}
       accessibilityRole="tab"
-      accessibilityState={{ selected: isOpen, disabled }}
+      aria-selected={isOpen}
+      aria-disabled={disabled}
       disabled={disabled}
       hitSlop={FINGER_ROOM}
       id={writeTabId(tabsId, value)}
