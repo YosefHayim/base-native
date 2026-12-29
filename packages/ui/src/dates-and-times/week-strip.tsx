@@ -15,7 +15,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -33,6 +32,7 @@ import { useLocale } from '../design/locale'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWeekStart } from '../hooks/use-week-start'

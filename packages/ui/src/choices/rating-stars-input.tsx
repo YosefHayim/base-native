@@ -6,13 +6,13 @@ import {
   type KeyDownEvent,
   type PointerEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import {
   keepRatingInRange,

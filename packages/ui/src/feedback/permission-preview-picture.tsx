@@ -3,7 +3,6 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -11,6 +10,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import {

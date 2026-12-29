@@ -22,7 +22,6 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -33,6 +32,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { readPoints } from '../device/read-points'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton, useWindowBackButton } from '../hooks/use-back-button'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'

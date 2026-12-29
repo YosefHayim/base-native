@@ -6,7 +6,6 @@ import {
   type GestureResponderEvent,
   type KeyDownEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -14,6 +13,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import { keepShare, readScrubShare, writeClock } from './video-feed-rules'

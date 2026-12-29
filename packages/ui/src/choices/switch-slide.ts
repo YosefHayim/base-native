@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
+import { Animated } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import type { SwitchPlaces } from './switch-places'
 

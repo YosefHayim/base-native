@@ -4,10 +4,9 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
-
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,

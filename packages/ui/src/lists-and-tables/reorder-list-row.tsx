@@ -12,7 +12,6 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
@@ -22,6 +21,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 export type ReorderListLayout = 'handle' | 'row'

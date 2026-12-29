@@ -17,13 +17,13 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'

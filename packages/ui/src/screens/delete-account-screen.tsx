@@ -4,7 +4,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -13,6 +12,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'

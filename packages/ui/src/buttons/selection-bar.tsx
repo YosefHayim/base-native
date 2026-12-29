@@ -8,7 +8,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -17,6 +16,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'

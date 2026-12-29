@@ -4,11 +4,11 @@ import {
   type GestureResponderEvent,
   Platform,
   type PointerEvent,
-  useAnimatedValue,
   type ViewInstance,
 } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import {
   FLAT,

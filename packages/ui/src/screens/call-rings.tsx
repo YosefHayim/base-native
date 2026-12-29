@@ -4,10 +4,10 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import {
   RING_GROWTH,

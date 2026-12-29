@@ -5,12 +5,12 @@ import {
   type LayoutChangeEvent,
   Modal,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import {
   drawThemeSpread,

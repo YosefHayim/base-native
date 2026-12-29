@@ -10,7 +10,6 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -19,6 +18,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'

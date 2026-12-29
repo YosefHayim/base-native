@@ -14,7 +14,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -22,6 +21,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'

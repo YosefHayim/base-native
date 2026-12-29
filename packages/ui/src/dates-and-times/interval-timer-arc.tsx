@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { Animated, Easing, useAnimatedValue } from 'react-native'
+import { Animated, Easing } from 'react-native'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { MovingCircle } from '../motion/moving-drawing'
 
 export interface IntervalTimerArcProps {

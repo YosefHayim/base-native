@@ -7,7 +7,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -17,6 +16,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useReducedMotion } from '../hooks/use-reduced-motion'

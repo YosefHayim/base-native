@@ -26,18 +26,18 @@ function nameBuiltFile(path) {
   return `${path}.html`
 }
 
-async function sendBuiltFile(request, response) {
+async function sendBuiltFile({ siteFolder, request, response }) {
   const path = new URL(request.url, 'http://localhost').pathname
   const fileName = nameBuiltFile(path)
   const fileEnding = fileName.split('.').at(-1)
 
   try {
-    const file = await readFile(`${builtFolder}${fileName}`)
+    const file = await readFile(`${siteFolder}${fileName}`)
 
     response.setHeader('Content-Type', contentTypes[fileEnding] ?? '')
     response.end(file)
   } catch {
-    const lostPage = await readFile(`${builtFolder}/404.html`).catch(
+    const lostPage = await readFile(`${siteFolder}/404.html`).catch(
       function sendNothing() {
         return ''
       },
@@ -49,8 +49,10 @@ async function sendBuiltFile(request, response) {
 }
 
 // The site as a visitor gets it, in a browser on this computer.
-export async function openBuiltSite() {
-  const server = createServer(sendBuiltFile)
+export async function openBuiltSite(siteFolder = builtFolder) {
+  const server = createServer(function answer(request, response) {
+    return sendBuiltFile({ siteFolder, request, response })
+  })
 
   await new Promise(function waitUntilOpen(resolve) {
     server.listen(0, '127.0.0.1', resolve)

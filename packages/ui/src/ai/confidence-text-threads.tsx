@@ -6,13 +6,13 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import type { Confidence, ConfidencePart } from './confidence-text'

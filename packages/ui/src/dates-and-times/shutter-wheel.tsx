@@ -8,7 +8,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,6 +17,7 @@ import { keepBetween } from '../device/keep-between'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useSprungNumber } from '../hooks/use-sprung-number'

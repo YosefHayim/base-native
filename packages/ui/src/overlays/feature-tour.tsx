@@ -15,7 +15,6 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -27,6 +26,7 @@ import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { readStatusBarHeight } from '../device/status-bar-height'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'

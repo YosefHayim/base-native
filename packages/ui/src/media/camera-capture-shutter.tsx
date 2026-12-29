@@ -7,7 +7,6 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
@@ -15,6 +14,7 @@ import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { slideWhileFilming } from './camera-capture-zoom'
 

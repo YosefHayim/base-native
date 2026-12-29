@@ -1,14 +1,9 @@
 import { useEffect } from 'react'
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import type { PlacesGroup } from './places-map-groups'

@@ -10,7 +10,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputKeyPressEvent,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -21,6 +20,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'

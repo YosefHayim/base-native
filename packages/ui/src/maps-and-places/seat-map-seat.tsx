@@ -4,13 +4,13 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  useAnimatedValue,
   type View,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import type { SeatKind } from './seat-map-rules'
 

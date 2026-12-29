@@ -7,11 +7,11 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ScrollFadeEdges as FadedEdges } from './scroll-fade-edges'

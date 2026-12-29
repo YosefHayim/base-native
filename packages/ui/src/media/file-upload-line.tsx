@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
 interface ArrivalLineProps {

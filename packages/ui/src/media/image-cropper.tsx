@@ -56,6 +56,8 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
+import { tellLoadedSize } from './loaded-picture-size'
+import { hasSize } from './picture-rules'
 
 export type ImageCropperShape = 'rectangle' | 'circle'
 
@@ -632,11 +634,15 @@ function usePhotoRatio(
   const [loadedRatio, setLoadedRatio] = useState<number | undefined>()
 
   function readLoadedRatio(event: ImageLoadEvent) {
-    const { width, height } = event.nativeEvent.source
-
-    if (width > 0 && height > 0) {
-      setLoadedRatio(width / height)
-    }
+    tellLoadedSize({
+      event,
+      source,
+      onSize: function rememberRatio(size) {
+        if (hasSize(size)) {
+          setLoadedRatio(size.width / size.height)
+        }
+      },
+    })
   }
 
   function readKnownRatio() {

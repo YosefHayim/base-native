@@ -1,13 +1,8 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  Dimensions,
-  Easing,
-  useAnimatedValue,
-  type ViewInstance,
-} from 'react-native'
+import { Animated, Dimensions, Easing, type ViewInstance } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 
 const SHORTEST_PAUSE = 2300

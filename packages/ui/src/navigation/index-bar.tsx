@@ -9,7 +9,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,6 +17,7 @@ import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

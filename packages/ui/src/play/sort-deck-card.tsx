@@ -12,7 +12,6 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -21,6 +20,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
 import {

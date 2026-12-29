@@ -5,7 +5,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -16,6 +15,7 @@ import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { type CopyForApp, copyText } from '../device/copy-text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'

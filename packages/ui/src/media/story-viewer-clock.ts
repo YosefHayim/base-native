@@ -11,10 +11,10 @@ import {
   AppState,
   Easing,
   Platform,
-  useAnimatedValue,
 } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 
 interface SlideClock {
   // A new key starts from nothing, the same key goes on where it stopped.

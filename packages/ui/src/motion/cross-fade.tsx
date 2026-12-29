@@ -12,13 +12,13 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 
 import { keepFocusInNewSheet } from '../device/cross-fade-focus'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 

@@ -14,7 +14,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -26,6 +25,7 @@ import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { readPoints } from '../device/read-points'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

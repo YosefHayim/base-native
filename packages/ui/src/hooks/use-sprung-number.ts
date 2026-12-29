@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
-
+import { Animated } from 'react-native'
+import { useAnimatedValue } from './use-animated-value'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SprungNumber {

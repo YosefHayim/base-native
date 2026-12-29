@@ -5,12 +5,12 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text, TextInput } from '../words-and-labels/text'
 import type { Memory } from './memory-shelf-list'

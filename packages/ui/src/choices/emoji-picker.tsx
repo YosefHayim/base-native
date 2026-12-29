@@ -13,7 +13,6 @@ import {
   StyleSheet,
   type TextInputInstance,
   type TextInputKeyPressEvent,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -23,6 +22,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Text, TextInput } from '../words-and-labels/text'

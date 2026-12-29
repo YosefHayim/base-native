@@ -3,7 +3,6 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -12,6 +11,7 @@ import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { copyText } from '../device/copy-text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

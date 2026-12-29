@@ -15,7 +15,6 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -31,6 +30,7 @@ import {
 } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

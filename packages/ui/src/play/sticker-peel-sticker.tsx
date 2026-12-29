@@ -15,12 +15,12 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { StickerFigure } from './sticker-peel-figure'
 import {

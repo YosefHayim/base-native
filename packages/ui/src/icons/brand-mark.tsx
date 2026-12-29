@@ -2,13 +2,13 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { MovingCircle, MovingPath } from '../motion/moving-drawing'
 
