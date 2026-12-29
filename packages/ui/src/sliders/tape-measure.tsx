@@ -9,7 +9,6 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -24,6 +23,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
 import { Text } from '../design/text'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'

@@ -4,7 +4,6 @@ import {
   Easing,
   Pressable,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
@@ -13,6 +12,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { PlusMark } from '../icons/marks'
 import {

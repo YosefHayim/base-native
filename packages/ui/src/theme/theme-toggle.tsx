@@ -6,7 +6,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -19,6 +18,7 @@ import {
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import type { SceneChoice, ThemeChange } from './scene-choice'

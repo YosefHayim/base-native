@@ -10,7 +10,6 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -20,6 +19,7 @@ import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { rememberFocus } from '../device/loading-cover-focus'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { planCoverStep } from './loading-cover-time'
 import { Spinner } from './spinner'

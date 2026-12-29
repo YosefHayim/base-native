@@ -4,7 +4,6 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, {
@@ -21,6 +20,7 @@ import Svg, {
 import type { ScannedCode } from 'touchmade/code-scanner'
 import { canUseNativeDriver } from 'touchmade/native-driver'
 import { readQrModules } from 'touchmade/qr-code'
+import { useAnimatedValue } from 'touchmade/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/code-scanner.json'

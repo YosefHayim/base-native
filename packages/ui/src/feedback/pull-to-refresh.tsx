@@ -14,7 +14,6 @@ import {
   type PanResponderGestureState,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -26,6 +25,7 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
 import { ChevronDownMark, ChevronUpMark } from '../icons/marks'

@@ -5,7 +5,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -15,6 +14,7 @@ import type { SomeWords } from '../design/language'
 import { AnimatedText } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

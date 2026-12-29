@@ -5,11 +5,11 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 interface DigitReelProps {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { LIQUID_FEEL } from '../motion/liquid-body'
 

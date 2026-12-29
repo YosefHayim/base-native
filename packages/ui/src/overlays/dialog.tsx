@@ -12,7 +12,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -21,6 +20,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { ToastWindow } from '../feedback/toast-window'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'

@@ -11,13 +11,13 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'
 import type { PhotoGridPhoto } from './photo-grid-layout'

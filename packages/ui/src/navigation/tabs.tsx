@@ -16,7 +16,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -32,6 +31,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useArrowKeys } from '../hooks/use-arrow-keys'
 import {
   type MarkerChoices,

@@ -4,7 +4,6 @@ import {
   Pressable,
   StyleSheet,
   type TextInputInstance,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -16,6 +15,7 @@ import {
   readStrength,
   STRENGTH_PARTS,
 } from '../fields/password-field-strength'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'

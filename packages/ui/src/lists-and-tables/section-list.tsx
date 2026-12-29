@@ -18,7 +18,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -28,6 +27,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Text } from '../design/text'
 import { Spinner } from '../feedback/spinner'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'

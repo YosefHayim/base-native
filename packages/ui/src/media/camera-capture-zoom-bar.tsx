@@ -7,7 +7,6 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -15,6 +14,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { CameraZoomStep } from './camera-capture-zoom'

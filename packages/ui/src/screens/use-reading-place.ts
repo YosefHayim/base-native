@@ -1,12 +1,11 @@
 import { useRef, useState } from 'react'
-import {
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  type ScrollViewInstance,
-  useAnimatedValue,
-  type ViewInstance,
+import type {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollViewInstance,
+  ViewInstance,
 } from 'react-native'
-
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 
 interface ReadingPlaceOptions {

@@ -17,7 +17,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -28,6 +27,7 @@ import { Text } from '../design/text'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { canUseNativeDriver } from '../device/native-driver'
 import { focusFirstButton } from '../device/undo-focus'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { glideEase } from '../hooks/use-glide'

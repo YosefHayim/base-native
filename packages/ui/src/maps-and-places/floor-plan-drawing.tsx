@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react'
-import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
+import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, {
   Circle,
   ClipPath,
@@ -15,6 +15,7 @@ import Svg, {
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import {
   type Area,

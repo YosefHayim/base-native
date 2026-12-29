@@ -8,7 +8,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -18,6 +17,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

@@ -6,7 +6,6 @@ import {
   Pressable,
   type PressableProps,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -15,6 +14,7 @@ import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'

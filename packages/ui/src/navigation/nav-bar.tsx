@@ -6,7 +6,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -15,6 +14,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { AnimatedText, Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { ChevronLeftMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'

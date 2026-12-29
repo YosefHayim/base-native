@@ -7,11 +7,11 @@ import {
   type ImageSourcePropType,
   type ImageStyle,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import {
   hasSize,

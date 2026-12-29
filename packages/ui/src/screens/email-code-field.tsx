@@ -4,7 +4,6 @@ import {
   Platform,
   StyleSheet,
   type TextInputInstance,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -12,6 +11,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 interface EmailCodeFieldProps {

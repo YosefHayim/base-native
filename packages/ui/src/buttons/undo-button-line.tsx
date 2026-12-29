@@ -4,10 +4,10 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import {
   drawHalfOutline,

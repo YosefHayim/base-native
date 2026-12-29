@@ -6,13 +6,13 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { CHANGE_MILLISECONDS, glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { writeBox } from './chart-boxes'

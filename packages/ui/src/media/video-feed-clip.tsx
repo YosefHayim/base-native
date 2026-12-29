@@ -8,7 +8,6 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
@@ -17,6 +16,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'

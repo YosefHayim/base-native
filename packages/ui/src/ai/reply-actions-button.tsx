@@ -1,14 +1,9 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-} from 'react-native'
+import { Animated, Easing, Pressable, StyleSheet } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 // A second try goes round once. A thumb rocks like a hand that means it.

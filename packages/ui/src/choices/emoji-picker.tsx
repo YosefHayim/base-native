@@ -13,7 +13,6 @@ import {
   StyleSheet,
   type TextInputInstance,
   type TextInputKeyPressEvent,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -24,6 +23,7 @@ import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'

@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent } from 'react'
-import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
+import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { FLIGHT_STOPS, type Place, planFlight } from './double-tap-like-taps'
 

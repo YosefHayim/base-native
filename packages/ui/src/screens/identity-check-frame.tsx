@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
+import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { IdentityPiece, Unmirrored } from './identity-check-piece'
 import {

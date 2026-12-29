@@ -9,7 +9,6 @@ import {
   Animated,
   Easing,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
 } from 'react-native'
@@ -17,6 +16,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {

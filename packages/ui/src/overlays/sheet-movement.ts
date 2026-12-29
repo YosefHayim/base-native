@@ -5,9 +5,9 @@ import {
   type GestureResponderEvent,
   Keyboard,
   type LayoutChangeEvent,
-  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import {

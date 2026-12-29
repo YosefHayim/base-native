@@ -6,7 +6,6 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
@@ -15,6 +14,7 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { pickSheetEnd } from './map-stops-times'
 

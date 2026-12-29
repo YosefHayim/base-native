@@ -1,14 +1,9 @@
 import { useEffect } from 'react'
-import {
-  Animated,
-  Easing,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
 import { CloseMark } from '../icons/marks'

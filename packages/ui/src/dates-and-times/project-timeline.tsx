@@ -14,7 +14,6 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -30,6 +29,7 @@ import type { SomeWords, WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
 import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'

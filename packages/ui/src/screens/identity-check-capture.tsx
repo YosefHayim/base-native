@@ -7,7 +7,6 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
@@ -20,6 +19,7 @@ import {
 import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { ScreenProblem } from '../hooks/use-screen-send'

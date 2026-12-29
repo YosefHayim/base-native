@@ -15,10 +15,10 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { EdgeShade, PinnedShade } from './data-table-edge'
 

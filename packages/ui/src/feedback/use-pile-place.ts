@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
+import { Animated } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { LIQUID_FEEL } from '../motion/liquid-body'
 import type { PilePlace } from './toast-pile-places'

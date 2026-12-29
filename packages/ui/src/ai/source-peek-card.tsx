@@ -15,7 +15,6 @@ import {
   Pressable,
   type PressableInstance,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -27,6 +26,7 @@ import type { Direction } from '../design/direction'
 import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useModalSize } from '../device/status-bar-height'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'

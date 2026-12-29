@@ -18,7 +18,6 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -30,6 +29,7 @@ import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { Spinner } from '../feedback/spinner'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'

@@ -6,13 +6,13 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 import { type ColorToken, type Design, readDesignColor } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import { AnimatedText } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import {
   MovingNumber,

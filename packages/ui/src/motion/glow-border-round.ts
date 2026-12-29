@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { Animated, Easing, useAnimatedValue } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 
 interface GlowPlan {

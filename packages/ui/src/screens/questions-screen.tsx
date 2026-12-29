@@ -11,7 +11,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputInstance,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -19,6 +18,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'

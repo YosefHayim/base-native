@@ -4,10 +4,9 @@ import {
   type GestureResponderEvent,
   Platform,
   type PointerEvent,
-  useAnimatedValue,
 } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
-
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 export type ToastEdge = 'top' | 'bottom'
