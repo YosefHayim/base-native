@@ -189,43 +189,47 @@ function describePageWeight() {
 
   test('on the next page, a similar component wakes up before it can be seen', async function wakesUpInTime() {
     const { page } = await openPage('/components/button')
+
+    await page.evaluate(function pressLink() {
+      document.querySelector('a[href="/components/slider"]').click()
+    })
     const start = Date.now()
-    const say = (text) => console.log(`NOTE ${Date.now() - start} ${text}`)
+    const notes = []
+    const say = (text) => notes.push(`NOTE ${Date.now() - start} ${text}`)
 
-    page.on('console', (message) => say(`console ${message.text().slice(0, 400)}`))
-    page.on('pageerror', (error) => say(`error ${error.message.slice(0, 400)}`))
-    page.on('request', (request) => say(`asks ${request.url().slice(-70)}`))
-    page.on('requestfailed', (request) => say(`failed ${request.url().slice(-70)}`))
-    page.on('requestfinished', (request) => say(`has ${request.url().slice(-70)}`))
-    say(`pressed ${await page.evaluate(() => {
-      const link = document.querySelector('a[href="/components/slider"]')
+    try {
+      await expect
+        .poll(async function readTitle() {
+          say('asks')
 
-      link.click()
+          try {
+            const title = await page
+              .locator('#docs-scroller #stage-title')
+              .innerText()
 
-      return Object.keys(link).join()
-    })}`)
-    let last = ''
-    const timer = setInterval(async () => {
-      const state = await page.evaluate(() => JSON.stringify({
+            say(`reads ${title}`)
+
+            return title
+          } catch (error) {
+            say(`error ${error.message.slice(0, 300)}`)
+
+            throw error
+          }
+        })
+        .toBe('Slider')
+    } finally {
+      say('end')
+      say(await page.evaluate(() => JSON.stringify({
         path: location.pathname,
         moment: document.getElementById('page-turn')?.dataset.moment,
         layer: document.getElementById('page-turn')?.childElementCount,
-        isHidden: document.hidden,
         titles: [...document.querySelectorAll('#stage-title')].map((title) =>
           `${title.closest('#page-turn') ? 'picture' : 'page'} ${title.closest('#docs-scroller') ? 'scroller' : ''} ${title.innerText}`),
-      })).catch((error) => error.message.slice(0, 80))
-
-      if (state != last) {
-        last = state
-        say(state)
-      }
-    }, 100)
-    setTimeout(() => clearInterval(timer), 13000)
-    await expect
-      .poll(function readTitle() {
-        return page.locator('#docs-scroller #stage-title').innerText()
-      })
-      .toBe('Slider')
+        scripts: performance.getEntriesByType('resource').filter((entry) => entry.name.includes('slider')).map((entry) => [entry.name.slice(-40), Math.round(entry.startTime), Math.round(entry.responseEnd)]),
+        now: Math.round(performance.now()),
+      })))
+      console.log(notes.join('\n'))
+    }
     await page.evaluate(function stopAboveFirstCard() {
       const scroller = document.getElementById('docs-scroller')
       const cards = document.getElementById('similar-components')
