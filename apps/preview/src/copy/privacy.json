@@ -140,8 +140,8 @@
       }
     ],
     "supportPoint": {
-      "name": "The question for support",
-      "text": "That you were asked once, so nobody asks you again."
+      "name": "The invitation to support us",
+      "text": "When you last saw it, so you don't see it again for 90 days."
     }
   },
   "waitingList": {

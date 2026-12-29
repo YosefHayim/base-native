@@ -193,40 +193,9 @@
   animation: consent-stay 1ms 2.4s;
 }
 
-.consent-card[data-step="support"] .consent-answer {
-  animation: consent-stay-longer 1ms 8s;
-}
-
-/* Not while somebody points at it, or is in it with the keyboard. */
-.consent-card[data-step="support"]:is(
-    :hover,
-    :focus-visible,
-    :has(:focus-visible)
-  )
-  .consent-answer {
-  animation-play-state: paused;
-}
-
 @keyframes consent-stay {
   to {
     visibility: visible;
-  }
-}
-
-@keyframes consent-stay-longer {
-  to {
-    visibility: visible;
-  }
-}
-
-.consent-card[data-step="support"] .consent-answer p {
-  animation: consent-arrive 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes consent-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
   }
 }
 
@@ -351,11 +320,6 @@
   height: 44px;
   color: var(--consent-heart);
   pointer-events: none;
-  transition: opacity 0.25s;
-}
-
-.consent-card[data-step="support"] .consent-hearts {
-  opacity: 0;
 }
 
 .consent-rising-heart,
@@ -470,36 +434,6 @@
   }
 }
 
-.consent-support {
-  position: absolute;
-  inset-block-end: 9px;
-  inset-inline-end: 54px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 40px;
-  padding-inline: 14px 16px;
-  border: 1px solid var(--consent-edge);
-  border-radius: 12px;
-  color: var(--tm-foreground);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  animation: consent-arrive 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-.consent-support:hover {
-  background: var(--docs-fill);
-}
-
-.consent-support svg {
-  color: var(--consent-heart);
-}
-
-.consent-support path {
-  fill: currentColor;
-}
-
 /* Beside the list of components, below the component itself. */
 @container consent (width >= 1180px) {
   :root:has(#stage-dock) .consent-card {
@@ -563,14 +497,6 @@
     inset-block-end: max(16px, env(safe-area-inset-bottom));
     inset-inline-end: 20px;
     width: calc(50% - 24px);
-  }
-
-  .consent-support {
-    inset-block-end: max(16px, env(safe-area-inset-bottom));
-    inset-inline: 20px;
-    justify-content: center;
-    height: 48px;
-    font-size: 16px;
   }
 
   .consent-close {

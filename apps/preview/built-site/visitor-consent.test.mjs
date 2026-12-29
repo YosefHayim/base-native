@@ -223,8 +223,8 @@ describe('asking visitors', { timeout: LONGEST_VISIT_MILLISECONDS }, () => {
 })
 
 describe('the thank you', { timeout: LONGEST_VISIT_MILLISECONDS }, () => {
-  test('without a page for support an OK ends with the thank you', async () => {
-    await startVisit({})
+  test('an OK ends with the thank you, and never asks for support', async () => {
+    await startVisit({ supportAddress: TEST_SUPPORT_ADDRESS })
     await findInBanner('OK').click()
     await findBanner().getByText('Thank you for helping us').waitFor()
     await waitUntilBannerIsGone()
@@ -234,38 +234,6 @@ describe('the thank you', { timeout: LONGEST_VISIT_MILLISECONDS }, () => {
     })
 
     expect(askedAt).toBe(null)
-  })
-
-  test('support is asked for once ever, and leaves by itself', async () => {
-    await startVisit({ supportAddress: TEST_SUPPORT_ADDRESS })
-    await findInBanner('OK').click()
-
-    const supportLink = findBanner().getByRole('link', { name: 'Support us' })
-
-    await supportLink.waitFor()
-    expect(await supportLink.getAttribute('href')).toBe(TEST_SUPPORT_ADDRESS)
-    await waitUntilBannerIsGone()
-
-    await visit.page.reload()
-    await openSettingsFromFooter()
-    await findInBanner('OK').click()
-    await findBanner().getByText('Thank you for helping us').waitFor()
-    await visit.page.waitForTimeout(3500)
-    expect(await supportLink.count()).toBe(0)
-  })
-
-  test('the question for support stays while somebody points at it', async () => {
-    await startVisit({ supportAddress: TEST_SUPPORT_ADDRESS })
-    await findInBanner('OK').click()
-
-    const supportLink = findBanner().getByRole('link', { name: 'Support us' })
-
-    await supportLink.hover()
-    await visit.page.waitForTimeout(9500)
-    expect(await supportLink.isVisible()).toBe(true)
-
-    await findInBanner('Close').click()
-    await waitUntilBannerIsGone()
   })
 
   test('with less motion there is a thank you and no flying heart', async () => {
