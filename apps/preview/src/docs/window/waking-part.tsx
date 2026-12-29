@@ -3,7 +3,9 @@ import {
   memo,
   type ReactNode,
   Suspense,
+  startTransition,
   use,
+  useEffect,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
@@ -35,7 +37,44 @@ export function WakingPart<Name extends string, Props extends object>({
     propsStore.write(partProps)
   })
 
-  return <SleepingPart {...part} propsStore={propsStore} />
+  const isScriptThere = useArrivalSoon(part)
+
+  return (
+    <SleepingPart
+      {...part}
+      isScriptThere={isScriptThere}
+      propsStore={propsStore}
+    />
+  )
+}
+
+// React wakes what the build drew only when it has nothing else to do, and a
+// busy phone always has. A change makes it wake the part first, in small steps.
+// With the script there, that takes nothing away.
+function useArrivalSoon<Name extends string, Props extends object>({
+  parts,
+  name,
+}: Pick<WakingPartProps<Name, Props>, 'parts' | 'name'>) {
+  const [isScriptThere, setIsScriptThere] = useState(false)
+
+  useEffect(
+    function followArrival() {
+      function noticeArrival() {
+        if (parts.find(name) != null) {
+          startTransition(function wakeSoon() {
+            setIsScriptThere(true)
+          })
+        }
+      }
+
+      noticeArrival()
+
+      return parts.followArrivals(noticeArrival)
+    },
+    [parts, name],
+  )
+
+  return isScriptThere
 }
 
 // For what stands around a part. True in the built page, which has every part.
@@ -59,14 +98,19 @@ function isThereInBuiltPage() {
 interface SleepingPartProps<Name extends string, Props extends object>
   extends Omit<WakingPartProps<Name, Props>, 'partProps'> {
   propsStore: PropsStore<Props>
+  isScriptThere: boolean
 }
 
 // React takes away what the build drew when anything about this changes before
-// the script is there. So it never does: new props wait in their store.
+// the script is there. So nothing does until then: new props wait in their store.
 const SleepingPart = memo(function SleepingPart<
   Name extends string,
   Props extends object,
->({ placeId, ...part }: SleepingPartProps<Name, Props>) {
+>({
+  placeId,
+  isScriptThere: _isScriptThere,
+  ...part
+}: SleepingPartProps<Name, Props>) {
   return (
     <Suspense fallback={<LastPicture placeId={placeId} />}>
       <AwakePart {...part} />
@@ -76,11 +120,15 @@ const SleepingPart = memo(function SleepingPart<
   props: SleepingPartProps<Name, Props>,
 ) => ReactNode
 
-function AwakePart<Name extends string, Props extends object>({
-  parts,
-  name,
-  propsStore,
-}: Omit<SleepingPartProps<Name, Props>, 'placeId'>) {
+type AwakePartProps<Name extends string, Props extends object> = Omit<
+  SleepingPartProps<Name, Props>,
+  'placeId' | 'isScriptThere'
+>
+
+const AwakePart = memo(function AwakePart<
+  Name extends string,
+  Props extends object,
+>({ parts, name, propsStore }: AwakePartProps<Name, Props>) {
   const { Part } = usePartOnceThere(parts, name)
   // It wakes up as the build drew it, and changes right after.
   const partProps = useSyncExternalStore(
@@ -90,7 +138,9 @@ function AwakePart<Name extends string, Props extends object>({
   )
 
   return <Part {...partProps} />
-}
+}) as <Name extends string, Props extends object>(
+  props: AwakePartProps<Name, Props>,
+) => ReactNode
 
 type PropsStore<Props extends object> = ReturnType<
   typeof createPropsStore<Props>

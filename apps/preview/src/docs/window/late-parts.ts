@@ -61,6 +61,12 @@ export function createLateParts<
 
       partsThatArrived.set(name, Part)
 
+      const wait = partsWaitedFor.get(name)
+
+      if (wait != null) {
+        markAsThere(wait, Part)
+      }
+
       for (const noticeArrival of arrivalListeners) {
         noticeArrival()
       }
