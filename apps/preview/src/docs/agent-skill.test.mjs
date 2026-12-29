@@ -16,6 +16,8 @@ const IMPORT_START = "from '@/components/ui/"
 const ADD_COMMAND = 'npx touchmade add '
 const COPIES_FOLDER = 'components/ui/'
 const ORIGINALS_FOLDER = 'node_modules/touchmade/src/'
+const NAME_LETTERS = 'abcdefghijklmnopqrstuvwxyz-'
+const OTHER_STARTS = ['expo-', 'react-native-', '--']
 
 // Letters, from https://agentskills.io/specification.
 const LONGEST_DESCRIPTION = 1024
@@ -169,6 +171,42 @@ test('every copied file the skill names is in the kit', function areInKit() {
 
   expect(copiedNames).toContain('design-provider')
   expect(missingNames).toEqual([])
+})
+
+test('every component the sentences of the skill name is in the kit', function areKnown() {
+  const wordsInCode = skillTexts.flatMap(function listWords(text) {
+    // Every second piece stands between two marks.
+    const sentences = text
+      .split('```')
+      .filter(function isOutsideCode(_piece, position) {
+        return position % 2 == 0
+      })
+      .join('')
+
+    return sentences.split('`').filter(function isInMarks(_word, position) {
+      return position % 2 == 1
+    })
+  })
+
+  const dashedNames = wordsInCode.filter(function isDashedName(word) {
+    const hasOnlyNameLetters = [...word].every(function isNameLetter(letter) {
+      return NAME_LETTERS.includes(letter)
+    })
+    const isPackageOrOption = OTHER_STARTS.some(function isStart(start) {
+      return word.startsWith(start)
+    })
+
+    return (
+      hasOnlyNameLetters && word.includes('-') && isPackageOrOption == false
+    )
+  })
+
+  const unknownNames = dashedNames.filter(function isUnknown(name) {
+    return findKitFile(name) == null
+  })
+
+  expect(dashedNames).toContain('checkout-screen')
+  expect(unknownNames).toEqual([])
 })
 
 test('every import in the skill is exported by its file', function canImport() {

@@ -26,26 +26,39 @@ The first command never overwrites a changed file. It lists the ones that differ
 
 Read [what changed](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) first. A new main version can rename props.
 
-Name **all** components of the app in every command below. They share files, and a mix of old and new ones fails the type check.
+Update **all** components of the app together. They share files, and a mix of old and new ones fails the type check.
 
-`--replace` takes the new version of every file they need, also of the ones the app changed. So commit first, and save the app's changes.
+`--replace` overwrites every file they need, also the ones the app changed. **Never run it before step 1 is done.**
 
-1. Before the update, run `npx touchmade add button card`. If it lists no file, go to step 3.
-2. For each file it lists, keep the app's file and the old original:
+1. Save everything in a commit. `git status` must then show nothing in `components/ui`. If the app has no git, copy the whole `components/ui` folder to a place outside the app first.
+2. Before the update, find the files the app changed. Use **one command per component**, because version 3 reads only the first name and says nothing about the others:
+
+   ```sh
+   npx touchmade add button
+   npx touchmade add card
+   ```
+
+3. For each file listed under `Kept`, keep the app's file and the old original:
 
    ```sh
    cp components/ui/button.tsx button.mine.tsx
    cp ../node_modules/touchmade/src/button.tsx button.old.tsx
    ```
 
-3. Take the new version:
+4. Install the new version. Go on only when `npm ls touchmade` shows it:
 
    ```sh
    npm install touchmade@latest
+   npm ls touchmade
+   ```
+
+5. Take the new files. From version 4 on, one command takes all names:
+
+   ```sh
    npx touchmade add button card --replace
    ```
 
-4. Put the app's changes back into each file from step 2:
+6. Put the app's changes back into each file from step 3:
 
    ```sh
    git merge-file button.mine.tsx button.old.tsx components/ui/button.tsx
@@ -53,4 +66,4 @@ Name **all** components of the app in every command below. They share files, and
    rm button.old.tsx
    ```
 
-5. Solve what is marked with `<<<<<<<`, if anything. Then check the types and look at the components.
+7. Solve what is marked with `<<<<<<<`, if anything. Look through `git diff` for lines of the app that are gone: the commit from step 1 still has them. Then check the types and look at the components.

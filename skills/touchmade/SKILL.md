@@ -1,7 +1,7 @@
 ---
 
 name: touchmade
-description: Builds React Native and Expo screens from Touchmade, a library of components and whole app screens that are copied into the app. Use when an app has `touchmade` in its package.json or a `components/ui/design-provider.tsx` file, when the user names Touchmade, or when an Expo or React Native app needs UI (a screen, form, button, picker, calendar, chart, chat, sheet, toast, checkout, sign in, onboarding, dark mode, theme) and has no other component library.
+description: Builds React Native and Expo screens from Touchmade, a library of components and whole app screens that are copied into the app. Use when an app has `touchmade` in its package.json or a `components/ui/design-provider.tsx` file, or when the user names Touchmade. Also use when an Expo or React Native app without any component library needs UI (a screen, form, button, picker, calendar, chart, chat, sheet, toast, checkout, sign in, onboarding, dark mode, theme), to ask the user whether to add Touchmade before anything is installed or changed.
 license: MIT
 ---
 
@@ -11,25 +11,37 @@ A command copies the source of a component into the app, and from then on the fi
 
 Never write a component, a prop or an import from memory. The list grows, so read it each time.
 
-If the app already uses another component library, ask the user before you add this one.
+## Before you change anything
+
+Go on when one of these is true:
+
+- The app has `touchmade` in `package.json`, or a `components/ui/design-provider.tsx`.
+- The user named Touchmade in the request.
+
+Otherwise **stop and ask the user first**. Say that Touchmade would install two packages, copy files into the app, and change the root layout and `app.json`. If the app has another component library, name it in the question. Without a yes, or when you can't ask, build the screen without Touchmade.
 
 ## 1. Prepare the app once
 
-Skip what is already there.
+Check every step, also in an app that has Touchmade already. Only skip what you have seen in the file that the step names.
 
 1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
-2. Install the package and what the components draw with, with the package manager of the app:
+2. `touchmade` is in `package.json`. If not, install it with the package manager of the app:
 
    ```sh
    npm install touchmade
+   ```
+
+3. **`react-native-svg` is in `package.json` too.** Most components draw with it. npm also puts it into `node_modules` by itself, and that isn't enough: the app has to name it. If it isn't in `package.json`, run this, even when `node_modules` has it:
+
+   ```sh
    npx expo install react-native-svg
    ```
 
-   This skill is written for version 4. Version 3 lacks some components of the list, and copies only the first one you name. If the app has version 3, ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
-3. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
-4. Find the folder of the code. The files land in `components/ui/` **of the folder you are in**. In a new Expo app that is `src`, because `@/` means `src` there, so `cd src` before every `touchmade add`. Without a `src` folder, stay next to `package.json`. In a monorepo, go into the app.
-5. Add the first components (part 3). They bring `design.ts` and `design-provider.tsx`.
-6. Put one provider around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it, and put the provider around it:
+4. Look at the installed version with `npm ls touchmade`. This skill is written for version 4. Version 3 lacks some components of the list, and copies only the first one you name, so give it one name per command. Ask the user before you update an app that has version 3: [references/change-a-copy.md](references/change-a-copy.md).
+5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
+6. Find the folder of the code. The files land in `components/ui/` **of the folder you are in**. In a new Expo app that is `src`, because `@/` means `src` there, so `cd src` before every `touchmade add`. Without a `src` folder, stay next to `package.json`. In a monorepo, go into the app.
+7. Add the first components (part 3). They bring `design.ts` and `design-provider.tsx`.
+8. Put one provider around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it, and put the provider around it:
 
    ```tsx
    import { Stack } from 'expo-router'
@@ -82,7 +94,7 @@ Skip what is already there.
 
 ## 3. Add them
 
-Name everything the screen needs in one command:
+Name everything the screen needs in one command (version 3 needs one command per name):
 
 ```sh
 npx touchmade add time-slots choice-card button text
@@ -120,7 +132,7 @@ The text of the component has the exact props and an example. Ask the user befor
 
 ## 7. Common mistakes
 
-- **An import with `@/` doesn't find a copied file:** the command ran next to `src`. Delete the `components` folder it made there, and run it inside `src`.
+- **An import with `@/` doesn't find a copied file:** the command ran next to `src`. Run it again inside `src`. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
 - **Type errors inside `components/ui/`:** old and new files are mixed, or another file has the name of a component. Look at what the command lists under `Kept`. Don't repair the copied file.
 - **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
@@ -133,8 +145,9 @@ The text of the component has the exact props and an example. Ask the user befor
 
 ## 8. Check the result
 
-1. `npx tsc --noEmit` has no errors. If only `global.css` or `.module.css` aren't found, the app was never started: `npx expo customize tsconfig.json` writes the missing types.
-2. `npx expo export -p web` works, if the app runs on the web.
-3. Look at every screen, light and dark, 390 wide and 320 wide. Nothing is cut off, and every text can be read.
-4. Press through it: nothing chosen yet, the request that fails, the way back.
-5. Tell the user what is a stand-in and what you didn't check, such as a real phone.
+1. `touchmade` and `react-native-svg` are both in `package.json`. The type check and the web don't notice when `react-native-svg` is missing there.
+2. `npx tsc --noEmit` has no errors. If only `global.css` or `.module.css` aren't found, the app was never started: `npx expo customize tsconfig.json` writes the missing types.
+3. `npx expo export -p web` works, if the app runs on the web.
+4. Look at every screen, light and dark, 390 wide and 320 wide. Nothing is cut off, and every text can be read.
+5. Press through it: nothing chosen yet, the request that fails, the way back.
+6. Tell the user what is a stand-in and what you didn't check, such as a real phone.
