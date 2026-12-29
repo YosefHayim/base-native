@@ -1,78 +1,63 @@
-import {
-  type FontFile,
-  type LoadedLetters,
-  PHONE_FONTS,
-  type SiteFont,
-} from './site-font'
+import arabicMedium from '../../assets/fonts/plex-arabic-medium.woff2'
+import arabicRegular from '../../assets/fonts/plex-arabic-regular.woff2'
+import arabicSemibold from '../../assets/fonts/plex-arabic-semibold.woff2'
+import hebrewMedium from '../../assets/fonts/plex-hebrew-medium.woff2'
+import hebrewRegular from '../../assets/fonts/plex-hebrew-regular.woff2'
+import hebrewSemibold from '../../assets/fonts/plex-hebrew-semibold.woff2'
+import latinLetters from '../../assets/fonts/plex-sans.woff2'
 
-// A browser loads a file only when the page shows a letter of its range.
-const LETTER_RANGES = {
-  latin:
-    'U+0000-024F,U+02BC-02DD,U+2000-2044,U+20A9,U+20AB-20BF,U+2100-22FF,U+2C60-2C7F',
-  hebrew: 'U+0590-05FF,U+20AA,U+FB1D-FB4F',
-  arabic: 'U+0600-06FF',
+// The font of the whole website: IBM Plex Sans with its Hebrew and Arabic. This
+// is the one place to change it. The kit keeps the font of the phone.
+
+// Every page shows English letters at once, so this file starts to load first.
+export const firstFontFile = latinLetters
+
+const LATIN =
+  'U+0000-024F,U+02BC-02DD,U+2000-20A9,U+20AB-20BF,U+2100-22FF,U+2713'
+const HEBREW = 'U+0590-05FF,U+20AA,U+FB1D-FB4F'
+const ARABIC = 'U+0600-06FF'
+
+// The space above and below the letters is the one of the font of an iPhone, so
+// words stand in the middle of a button as they do in the kit.
+const LINE_SPACE =
+  'ascent-override:94.4%;descent-override:24.6%;line-gap-override:0%'
+
+interface FontFace {
+  file: string
+  weight: number
+  letters: string
 }
 
-// The rules that put one font on the whole website. Every place that writes a
-// font reads --site-font, so only this file decides what stands in it.
-export function createFontStyleSheet(font: SiteFont, page = ':root'): string {
-  const { id, letters } = font
+// A browser loads a file only when the page shows one of its letters. It joins
+// scripts of the same weight only, so English is listed for each weight too.
+const fontFaces: FontFace[] = [
+  { file: latinLetters, weight: 400, letters: LATIN },
+  { file: latinLetters, weight: 500, letters: LATIN },
+  { file: latinLetters, weight: 600, letters: LATIN },
+  { file: hebrewRegular, weight: 400, letters: HEBREW },
+  { file: hebrewMedium, weight: 500, letters: HEBREW },
+  { file: hebrewSemibold, weight: 600, letters: HEBREW },
+  { file: arabicRegular, weight: 400, letters: ARABIC },
+  { file: arabicMedium, weight: 500, letters: ARABIC },
+  { file: arabicSemibold, weight: 600, letters: ARABIC },
+]
 
-  if (letters == null) {
-    return `${page}{--site-font:${PHONE_FONTS};--site-title-weight:600}`
-  }
-
-  const fontFaces = letters.files.map(function writeFace(file) {
-    return writeFontFace({ family: id, file, letters })
+export function createFontStyleSheet(): string {
+  const loadedFaces = fontFaces.map(function writeFace({
+    file,
+    weight,
+    letters,
+  }) {
+    return `@font-face{font-family:"Site";src:url("${file}") format("woff2");font-weight:${weight};font-display:swap;unicode-range:${letters};${LINE_SPACE}}`
   })
 
-  const titles = `${page} :is(h1,h2)`
-
   return [
-    ...fontFaces,
-    writeStandInFace(id, letters),
-    `${page}{--site-font:"${id}","${id}-stand-in",${PHONE_FONTS};--site-title-weight:${letters.titleWeight}}`,
-    `${titles}{font-weight:var(--site-title-weight)!important;letter-spacing:${letters.titleSpacing}em!important}`,
+    ...loadedFaces,
+    // Arial is exactly as wide, so nothing moves once the letters have loaded.
+    `@font-face{font-family:"Site stand-in";src:local("Arial"),local("Liberation Sans");${LINE_SPACE}}`,
+    ':root{--site-font:"Site","Site stand-in",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--site-title-weight:400}',
+    ':is(h1,h2){font-weight:var(--site-title-weight)!important;letter-spacing:-.032em!important}',
     // Arabic letters are joined, and Hebrew ones already stand close.
-    `${titles}:dir(rtl){letter-spacing:0!important}`,
+    ':is(h1,h2):dir(rtl){letter-spacing:0!important}',
   ].join('')
-}
-
-interface FontFaceProps {
-  family: string
-  file: FontFile
-  letters: LoadedLetters
-}
-
-function writeFontFace({ family, file, letters }: FontFaceProps) {
-  const lineSpace = writeLineSpace(letters.capitalHeight, 1)
-
-  return `@font-face{font-family:"${family}";src:url("${file.address}") format("woff2");font-weight:${file.weights};font-display:swap;unicode-range:${LETTER_RANGES[file.script]};${lineSpace}}`
-}
-
-// Arial in the width of the real letters, so no line breaks elsewhere once they
-// have loaded.
-function writeStandInFace(id: string, letters: LoadedLetters) {
-  const { capitalHeight, widthNextToArial } = letters
-  const lineSpace = writeLineSpace(capitalHeight, widthNextToArial)
-  const width = writePercent(widthNextToArial)
-
-  return `@font-face{font-family:"${id}-stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:${width};${lineSpace}}`
-}
-
-// The space above and below the letters that the font of an iPhone has. Capital
-// letters then stand in the middle of a button in every font.
-const LINE_HEIGHT = 1.19
-
-function writeLineSpace(capitalHeight: number, sizeChange: number) {
-  const above = (LINE_HEIGHT + capitalHeight) / 2 / sizeChange
-  const below = (LINE_HEIGHT - capitalHeight) / 2 / sizeChange
-
-  return `ascent-override:${writePercent(above)};descent-override:${writePercent(below)};line-gap-override:0%`
-}
-
-function writePercent(part: number) {
-  const percent = part * 100
-
-  return `${percent.toFixed(1)}%`
 }
