@@ -1,7 +1,7 @@
 {
   "name": "touchmade",
   "version": "4.0.0",
-  "description": "Component library for React Native and Expo. 323 components, from buttons to whole app screens, that you copy into your app and change as you like.",
+  "description": "Component library for React Native and Expo. 326 components, from buttons to whole app screens, that you copy into your app and change as you like.",
   "keywords": [
     "react-native",
     "expo",
@@ -169,6 +169,9 @@
     "./gauge": "./src/gauge.tsx",
     "./live-chart": "./src/live-chart.tsx",
     "./scatter-chart": "./src/scatter-chart.tsx",
+    "./bars-with-line": "./src/bars-with-line.tsx",
+    "./waterfall-chart": "./src/waterfall-chart.tsx",
+    "./goal-bar": "./src/goal-bar.tsx",
     "./treemap": "./src/treemap.tsx",
     "./product-options": "./src/product-options.tsx",
     "./review-summary": "./src/review-summary.tsx",

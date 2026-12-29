@@ -19,6 +19,7 @@ import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
+import { BarsWithLineSample } from './samples/bars-with-line-sample'
 import { BillSplitterSample } from './samples/bill-splitter-sample'
 import { BodyMapSample } from './samples/body-map-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
@@ -112,6 +113,7 @@ import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
 import { GlassSample } from './samples/glass-sample'
 import { GlowBorderSample } from './samples/glow-border-sample'
+import { GoalBarSample } from './samples/goal-bar-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { GroupedBarsSample } from './samples/grouped-bars-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
@@ -319,6 +321,7 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
@@ -457,6 +460,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/gauge': GaugeSample,
   '/components/live-chart': LiveChartSample,
   '/components/scatter-chart': ScatterChartSample,
+  '/components/bars-with-line': BarsWithLineSample,
+  '/components/waterfall-chart': WaterfallChartSample,
+  '/components/goal-bar': GoalBarSample,
   '/components/treemap': TreemapSample,
   '/components/product-options': ProductOptionsSample,
   '/components/review-summary': ReviewSummarySample,

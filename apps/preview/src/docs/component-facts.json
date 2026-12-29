@@ -91,6 +91,11 @@
       "kilobytes": 69,
       "needsSvg": true
     },
+    "npx touchmade add bars-with-line": {
+      "files": 43,
+      "kilobytes": 173,
+      "needsSvg": true
+    },
     "npx touchmade add bill-splitter": {
       "files": 58,
       "kilobytes": 279,
@@ -153,7 +158,7 @@
     },
     "npx touchmade add candlestick-chart": {
       "files": 48,
-      "kilobytes": 202,
+      "kilobytes": 203,
       "needsSvg": true
     },
     "npx touchmade add card": {
@@ -556,6 +561,11 @@
       "kilobytes": 83,
       "needsSvg": true
     },
+    "npx touchmade add goal-bar": {
+      "files": 41,
+      "kilobytes": 167,
+      "needsSvg": true
+    },
     "npx touchmade add gradient-picker": {
       "files": 33,
       "kilobytes": 141,
@@ -563,7 +573,7 @@
     },
     "npx touchmade add grouped-bars": {
       "files": 45,
-      "kilobytes": 190,
+      "kilobytes": 191,
       "needsSvg": true
     },
     "npx touchmade add habit-garden": {
@@ -1589,6 +1599,11 @@
     "npx touchmade add voice-orb": {
       "files": 21,
       "kilobytes": 87,
+      "needsSvg": true
+    },
+    "npx touchmade add waterfall-chart": {
+      "files": 40,
+      "kilobytes": 161,
       "needsSvg": true
     },
     "npx touchmade add wave-progress": {

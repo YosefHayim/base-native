@@ -126,6 +126,9 @@ export type CatalogueHref =
   | '/components/gauge'
   | '/components/live-chart'
   | '/components/scatter-chart'
+  | '/components/bars-with-line'
+  | '/components/waterfall-chart'
+  | '/components/goal-bar'
   | '/components/treemap'
   | '/components/product-options'
   | '/components/review-summary'
@@ -495,6 +498,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Gauge', '/components/gauge'),
   createLiveCard('Live chart', '/components/live-chart'),
   createLiveCard('Scatter chart', '/components/scatter-chart'),
+  createLiveCard('Bars with a line', '/components/bars-with-line'),
+  createLiveCard('Waterfall chart', '/components/waterfall-chart'),
+  createLiveCard('Goal bar', '/components/goal-bar'),
   createLiveCard('Treemap', '/components/treemap'),
   createLiveCard('Product options', '/components/product-options'),
   createLiveCard('Review summary', '/components/review-summary'),
