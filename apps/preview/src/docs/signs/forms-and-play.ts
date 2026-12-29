@@ -565,6 +565,26 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [crossingLine],
     movement: draw,
   },
+  'download-list': {
+    // Two files, and one of them is still coming.
+    still: [line('M3.5 6h9M3.5 12h5M3.5 18h9')],
+    moving: [line('M17.5 7.500v9M14 13.250l3.500 3.500 3.500-3.500')],
+    movement: slide({ y: 2.5 }),
+  },
+  'rate-app': {
+    // A note on the wall of the store, and its star.
+    still: [
+      line(
+        'M6.500 4h11A2.750 2.750 0 0 1 20.250 6.750v7.500A2.750 2.750 0 0 1 17.500 17H11l-4.250 3.500V17H6.500a2.750 2.750 0 0 1-2.750-2.750v-7.500A2.750 2.750 0 0 1 6.500 4z',
+      ),
+    ],
+    moving: [
+      line(
+        'M12 6.900l1.150 2.350 2.600.350-1.900 1.800.450 2.550L12 12.700l-2.300 1.250.450-2.550-1.900-1.800 2.600-.350z',
+      ),
+    ],
+    movement: turn(36, { x: 12, y: 10.5 }),
+  },
   'permission-preview': {
     still: [
       line('M3.5 8.5c4.5-6.5 12.5-6.5 17 0-4.5 6.5-12.5 6.5-17 0z'),

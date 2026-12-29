@@ -215,6 +215,8 @@ const writtenGroups = [
       { href: '/components/confetti', name: 'Confetti' },
       { href: '/components/live-pill', name: 'Live pill' },
       { href: '/components/offline-outbox', name: 'Offline outbox' },
+      { href: '/components/download-list', name: 'Download list' },
+      { href: '/components/rate-app', name: 'Rate app' },
       { href: '/components/permission-preview', name: 'Permission preview' },
       { href: '/components/notification-stack', name: 'Notification stack' },
       { href: '/components/wave-progress', name: 'Wave progress' },

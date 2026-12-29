@@ -31,6 +31,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   '/components/dial': { inTitle: 'Dial, circular slider' },
   '/components/direction': { inTitle: 'Right-to-left layout' },
   '/components/dot': { inTitle: 'Status dot' },
+  '/components/download-list': {
+    inTitle: 'Download list and progress',
+    others: ['Download manager', 'Offline files'],
+  },
   '/components/empty': { inTitle: 'Empty state' },
   '/components/entrance': { inTitle: 'Entrance animations' },
   '/components/feature-tour': { inTitle: 'Feature tour, app tour' },
@@ -48,6 +52,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
   },
   '/components/phone-field': { inTitle: 'Phone number input' },
   '/components/price-range': { inTitle: 'Price range slider' },
+  '/components/rate-app': {
+    inTitle: 'Rate app, app review prompt',
+    others: ['In-app review', 'Rate us'],
+  },
   '/components/reorder-list': {
     inTitle: 'Drag and drop reorder list',
     others: ['Drag and drop list'],

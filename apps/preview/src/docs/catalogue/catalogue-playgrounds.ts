@@ -113,6 +113,7 @@ import { weekStripPlayground } from '@/docs/playgrounds/dates-and-times/week-str
 import { weeklyHoursPlayground } from '@/docs/playgrounds/dates-and-times/weekly-hours'
 import { directionPlayground } from '@/docs/playgrounds/design/direction'
 import { alertPlayground } from '@/docs/playgrounds/feedback/alert'
+import { downloadListPlayground } from '@/docs/playgrounds/feedback/download-list'
 import { emptyPlayground } from '@/docs/playgrounds/feedback/empty'
 import { flyingProgressPlayground } from '@/docs/playgrounds/feedback/flying-progress'
 import { livePillPlayground } from '@/docs/playgrounds/feedback/live-pill'
@@ -123,6 +124,7 @@ import { offlineOutboxPlayground } from '@/docs/playgrounds/feedback/offline-out
 import { permissionPreviewPlayground } from '@/docs/playgrounds/feedback/permission-preview'
 import { progressPlayground } from '@/docs/playgrounds/feedback/progress'
 import { pullToRefreshPlayground } from '@/docs/playgrounds/feedback/pull-to-refresh'
+import { rateAppPlayground } from '@/docs/playgrounds/feedback/rate-app'
 import { shapeLoaderPlayground } from '@/docs/playgrounds/feedback/shape-loader'
 import { skeletonPlayground } from '@/docs/playgrounds/feedback/skeleton'
 import { spinnerPlayground } from '@/docs/playgrounds/feedback/spinner'
@@ -601,6 +603,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/pagination': paginationPlayground,
   '/components/password-field': passwordFieldPlayground,
   '/components/peek': peekPlayground,
+  '/components/download-list': downloadListPlayground,
+  '/components/rate-app': rateAppPlayground,
   '/components/permission-preview': permissionPreviewPlayground,
   '/components/photo-pile': photoPilePlayground,
   '/components/pie-chart': pieChartPlayground,

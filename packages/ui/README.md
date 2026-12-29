@@ -1,6 +1,6 @@
 # Touchmade
 
-Touchmade is a library of 359 components for React Native and Expo, and 36 of them are whole app screens.
+Touchmade is a library of 361 components for React Native and Expo, and 36 of them are whole app screens.
 
 <p><a href="https://touchmade.dev">
   <picture>
@@ -24,7 +24,7 @@ This copies the button into your project, and from then on it is your own code. 
 | Forms | 69 | Typing, choosing and picking |
 | Navigation | 18 | Moving between screens and steps |
 | Overlays | 15 | Anything that opens on top |
-| Feedback | 17 | What happened and what is running |
+| Feedback | 19 | What happened and what is running |
 | Play | 28 | Moments people remember |
 | Motion | 11 | Movement that says something |
 | Data | 64 | Lists, numbers and charts |
@@ -51,7 +51,7 @@ All of them follow one design. You choose the color, the corners and the spacing
 
 **Overlays** [dialog](https://touchmade.dev/components/dialog), [alert-dialog](https://touchmade.dev/components/alert-dialog), [sheet](https://touchmade.dev/components/sheet), [step-tray](https://touchmade.dev/components/step-tray), [action-sheet](https://touchmade.dev/components/action-sheet), [popover](https://touchmade.dev/components/popover), [tooltip](https://touchmade.dev/components/tooltip), [hover-card](https://touchmade.dev/components/hover-card), [dropdown-menu](https://touchmade.dev/components/dropdown-menu), [context-menu](https://touchmade.dev/components/context-menu), [hint](https://touchmade.dev/components/hint), [feature-tour](https://touchmade.dev/components/feature-tour), [image-viewer](https://touchmade.dev/components/image-viewer), [expanding-card](https://touchmade.dev/components/expanding-card), [share-sheet](https://touchmade.dev/components/share-sheet)
 
-**Feedback** [toast](https://touchmade.dev/components/toast), [alert](https://touchmade.dev/components/alert), [notice-bar](https://touchmade.dev/components/notice-bar), [progress](https://touchmade.dev/components/progress), [spinner](https://touchmade.dev/components/spinner), [skeleton](https://touchmade.dev/components/skeleton), [empty](https://touchmade.dev/components/empty), [pull-to-refresh](https://touchmade.dev/components/pull-to-refresh), [confetti](https://touchmade.dev/components/confetti), [live-pill](https://touchmade.dev/components/live-pill), [offline-outbox](https://touchmade.dev/components/offline-outbox), [permission-preview](https://touchmade.dev/components/permission-preview), [notification-stack](https://touchmade.dev/components/notification-stack), [wave-progress](https://touchmade.dev/components/wave-progress), [flying-progress](https://touchmade.dev/components/flying-progress), [shape-loader](https://touchmade.dev/components/shape-loader), [loading-cover](https://touchmade.dev/components/loading-cover)
+**Feedback** [toast](https://touchmade.dev/components/toast), [alert](https://touchmade.dev/components/alert), [notice-bar](https://touchmade.dev/components/notice-bar), [progress](https://touchmade.dev/components/progress), [spinner](https://touchmade.dev/components/spinner), [skeleton](https://touchmade.dev/components/skeleton), [empty](https://touchmade.dev/components/empty), [pull-to-refresh](https://touchmade.dev/components/pull-to-refresh), [confetti](https://touchmade.dev/components/confetti), [live-pill](https://touchmade.dev/components/live-pill), [offline-outbox](https://touchmade.dev/components/offline-outbox), [download-list](https://touchmade.dev/components/download-list), [rate-app](https://touchmade.dev/components/rate-app), [permission-preview](https://touchmade.dev/components/permission-preview), [notification-stack](https://touchmade.dev/components/notification-stack), [wave-progress](https://touchmade.dev/components/wave-progress), [flying-progress](https://touchmade.dev/components/flying-progress), [shape-loader](https://touchmade.dev/components/shape-loader), [loading-cover](https://touchmade.dev/components/loading-cover)
 
 **Play** [card-wallet](https://touchmade.dev/components/card-wallet), [tear-ticket](https://touchmade.dev/components/tear-ticket), [punch-card](https://touchmade.dev/components/punch-card), [passport-stamps](https://touchmade.dev/components/passport-stamps), [scratch-card](https://touchmade.dev/components/scratch-card), [envelope](https://touchmade.dev/components/envelope), [habit-garden](https://touchmade.dev/components/habit-garden), [sort-deck](https://touchmade.dev/components/sort-deck), [toss-bin](https://touchmade.dev/components/toss-bin), [weighing-scale](https://touchmade.dev/components/weighing-scale), [teleprompter](https://touchmade.dev/components/teleprompter), [moon-dial](https://touchmade.dev/components/moon-dial), [receipt-printer](https://touchmade.dev/components/receipt-printer), [photo-pile](https://touchmade.dev/components/photo-pile), [breath-pacer](https://touchmade.dev/components/breath-pacer), [candle-timer](https://touchmade.dev/components/candle-timer), [waiting-shutter](https://touchmade.dev/components/waiting-shutter), [developing-photo](https://touchmade.dev/components/developing-photo), [sticker-peel](https://touchmade.dev/components/sticker-peel), [poll](https://touchmade.dev/components/poll), [leaderboard](https://touchmade.dev/components/leaderboard), [lesson-path](https://touchmade.dev/components/lesson-path), [flashcards](https://touchmade.dev/components/flashcards), [interval-timer](https://touchmade.dev/components/interval-timer), [frozen-card](https://touchmade.dev/components/frozen-card), [shredder](https://touchmade.dev/components/shredder), [turning-medal](https://touchmade.dev/components/turning-medal), [gift-card](https://touchmade.dev/components/gift-card)
 
@@ -130,7 +130,7 @@ Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of al
 
 - Expo 58 or 59, with React 19.3 and React Native 0.88 or 0.89.
 - iPhone, Android or the web.
-- `react-native-svg` for most components, because they draw icons or charts with it. 66 of the 359 work without it.
+- `react-native-svg` for most components, because they draw icons or charts with it. 66 of the 361 work without it.
 
 There is no Babel plugin and nothing to set up. The components use the `StyleSheet` and `Animated` of React Native.
 
@@ -168,7 +168,7 @@ One page in the documentation counts as one component, for Touchmade too. Some l
 
 | Library | Components | Counted in |
 | --- | --: | --- |
-| [Touchmade](https://touchmade.dev) | 359 | [touchmade.dev/components](https://touchmade.dev/components) |
+| [Touchmade](https://touchmade.dev) | 361 | [touchmade.dev/components](https://touchmade.dev/components) |
 | [ExpoKit](https://expokit.in) | 165 | [expokit.in/sitemap.xml](https://expokit.in/sitemap.xml) |
 | [Reacticx](https://www.reacticx.com) | 156 | [github.com/rit3zh/reacticx](https://github.com/rit3zh/reacticx) |
 | [HeroUI Native, with Pro](https://heroui.com) | 110 | [heroui.com/en/docs/native/components](https://heroui.com/en/docs/native/components) |

@@ -986,6 +986,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       await import('@/docs/card-pictures/feedback/offline-outbox-card-picture')
     ).OfflineOutboxCardPicture
   },
+  async '/components/download-list'() {
+    return (
+      await import('@/docs/card-pictures/feedback/download-list-card-picture')
+    ).DownloadListCardPicture
+  },
+  async '/components/rate-app'() {
+    return (await import('@/docs/card-pictures/feedback/rate-app-card-picture'))
+      .RateAppCardPicture
+  },
   async '/components/permission-preview'() {
     return (
       await import(

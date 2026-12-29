@@ -114,6 +114,7 @@ import { WeeklyHoursCardPicture } from '@/docs/card-pictures/dates-and-times/wee
 import { DirectionCardPicture } from '@/docs/card-pictures/design/direction-card-picture'
 import { AlertCardPicture } from '@/docs/card-pictures/feedback/alert-card-picture'
 import { ConfettiCardPicture } from '@/docs/card-pictures/feedback/confetti-card-picture'
+import { DownloadListCardPicture } from '@/docs/card-pictures/feedback/download-list-card-picture'
 import { EmptyCardPicture } from '@/docs/card-pictures/feedback/empty-card-picture'
 import { FlyingProgressCardPicture } from '@/docs/card-pictures/feedback/flying-progress-card-picture'
 import { LivePillCardPicture } from '@/docs/card-pictures/feedback/live-pill-card-picture'
@@ -124,6 +125,7 @@ import { OfflineOutboxCardPicture } from '@/docs/card-pictures/feedback/offline-
 import { PermissionPreviewCardPicture } from '@/docs/card-pictures/feedback/permission-preview-card-picture'
 import { ProgressCardPicture } from '@/docs/card-pictures/feedback/progress-card-picture'
 import { PullToRefreshCardPicture } from '@/docs/card-pictures/feedback/pull-to-refresh-card-picture'
+import { RateAppCardPicture } from '@/docs/card-pictures/feedback/rate-app-card-picture'
 import { ShapeLoaderCardPicture } from '@/docs/card-pictures/feedback/shape-loader-card-picture'
 import { SkeletonCardPicture } from '@/docs/card-pictures/feedback/skeleton-card-picture'
 import { SpinnerCardPicture } from '@/docs/card-pictures/feedback/spinner-card-picture'
@@ -553,6 +555,8 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/seat-map': SeatMapCardPicture,
   '/components/thumb-menu': ThumbMenuCardPicture,
   '/components/offline-outbox': OfflineOutboxCardPicture,
+  '/components/download-list': DownloadListCardPicture,
+  '/components/rate-app': RateAppCardPicture,
   '/components/permission-preview': PermissionPreviewCardPicture,
   '/components/sort-deck': SortDeckCardPicture,
   '/components/toss-bin': TossBinCardPicture,
