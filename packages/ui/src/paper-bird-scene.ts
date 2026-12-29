@@ -132,11 +132,10 @@ function drawFoldedPage(
 function listFolds(seconds: number, screen: SceneScreen): PaperFold[] {
   const { x, y } = findMiddle(screen)
   const half = Math.min(screen.width, screen.height) / 2
-  const isWide = screen.width > screen.height
   const inHalf = readFold(seconds, FOLDS_IN_HALF_AT)
   let sides = [UP, DOWN]
 
-  if (isWide) {
+  if (screen.width > screen.height) {
     sides = [LEFT, RIGHT]
   }
 

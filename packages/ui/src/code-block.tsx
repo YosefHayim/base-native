@@ -138,9 +138,7 @@ interface CodeBlockFooterProps {
 }
 
 function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return (
       <Text numberOfLines={1} style={style}>
         {children}
@@ -641,9 +639,7 @@ function pickColumnLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [looks.column, looks.columnStart]
   }
 
@@ -654,9 +650,7 @@ function pickNumberedLineLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return looks.numberedLine
   }
 
@@ -667,9 +661,7 @@ function pickCodeSlotLook(
   isWrapped: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return looks.codeSlot
   }
 
@@ -680,9 +672,7 @@ function pickLineFrame(
   { isWrapped, metrics, lineLook }: LineShape,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [looks.line, metrics.frame, lineLook.fill]
   }
 
@@ -693,9 +683,7 @@ function pickCodeFace(
   { isWrapped, metrics, lineLook }: LineShape,
   looks: Looks,
 ): StyleProp<TextStyle> {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
+  if (isWrapped == false) {
     return [
       looks.codeFace,
       looks.nowrapFace,

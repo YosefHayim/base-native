@@ -213,16 +213,13 @@ function readVersionTable(table: readonly number[], version: number): number {
 
 function readRawModuleCount(version: number): number {
   let count = (16 * version + 128) * version + 64
-  const hasAlignment = version >= 2
 
-  if (hasAlignment) {
+  if (version >= 2) {
     const alignmentCount = Math.floor(version / 7) + 2
 
     count -= (25 * alignmentCount - 10) * alignmentCount - 55
 
-    const hasVersionInfo = version >= 7
-
-    if (hasVersionInfo) {
+    if (version >= 7) {
       const versionInfoModules = 36
 
       count -= versionInfoModules
@@ -1075,9 +1072,7 @@ function readLinePenalty(cells: readonly boolean[], side: number): number {
 
     pushRun(history, runLength, side)
 
-    const wasLight = runIsDark == false
-
-    if (wasLight) {
+    if (runIsDark == false) {
       score += readFinderPatternScore(history) * finderLikePenalty
     }
 
