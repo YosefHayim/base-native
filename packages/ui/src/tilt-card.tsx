@@ -128,12 +128,12 @@ export function TiltCard({
   }
 
   const inside = (
-    <TiltContext.Provider value={sharedTilt}>
+    <TiltContext value={sharedTilt}>
       {children}
       {hasLight && (
         <CardLight across={across} box={box} down={down} strength={strength} />
       )}
-    </TiltContext.Provider>
+    </TiltContext>
   )
 
   return (

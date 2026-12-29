@@ -1,0 +1,160 @@
+{
+  "title": "Money flow",
+  "description": "Where money comes from and where it goes, as bands as thick as their amounts. What is missing or left over is drawn too, so both sides always add up.",
+  "showcaseTitle": "Our money",
+  "showcaseLine": "A family of four in 2027",
+  "showcaseLabel": "Money of the month",
+  "showcaseStart": "March",
+  "showcaseMonths": [
+    {
+      "name": "March",
+      "sources": [
+        { "name": "Salary Mia", "amount": 3180 },
+        { "name": "Salary Tom", "amount": 2240 },
+        { "name": "Child benefit", "amount": 480 }
+      ],
+      "uses": [
+        { "name": "Rent", "amount": 1850 },
+        { "name": "Groceries", "amount": 940 },
+        { "name": "Nursery", "amount": 720 },
+        { "name": "Car", "amount": 410 },
+        { "name": "Power", "amount": 165 }
+      ]
+    },
+    {
+      "name": "December",
+      "sources": [
+        { "name": "Salary Mia", "amount": 3180 },
+        { "name": "Salary Tom", "amount": 1120 },
+        { "name": "Child benefit", "amount": 480 }
+      ],
+      "uses": [
+        { "name": "Rent", "amount": 1850 },
+        { "name": "Groceries", "amount": 1310 },
+        { "name": "Presents", "amount": 860 },
+        { "name": "Nursery", "amount": 720 },
+        { "name": "Car", "amount": 1095 }
+      ]
+    }
+  ],
+  "sampleLabel": "Money in May",
+  "sampleSources": [
+    { "name": "Tickets", "amount": 5200 },
+    { "name": "Drinks", "amount": 1800 }
+  ],
+  "sampleUses": [
+    { "name": "Band", "amount": 3400 },
+    { "name": "Hall", "amount": 1900 },
+    { "name": "Staff", "amount": 900 }
+  ],
+  "balanceTitle": "Money that doesn't add up",
+  "balanceNote": "The two sides always end up equally high. The difference has a dashed outline, because nobody earned it or spent it.",
+  "missingName": "More out than in",
+  "missingLine": "The gap stands below the income and is open from the start",
+  "missingLabel": "A trip",
+  "missingSources": [{ "name": "Saved", "amount": 640 }],
+  "missingUses": [
+    { "name": "Flights", "amount": 520 },
+    { "name": "Hotel", "amount": 430 },
+    { "name": "Food", "amount": 180 }
+  ],
+  "refundName": "An amount below zero",
+  "refundLine": "A refunded cost moves to the side of the income",
+  "refundLabel": "Studio in June",
+  "refundSources": [{ "name": "Lessons", "amount": 2100 }],
+  "refundUses": [
+    { "name": "Rent", "amount": 1100 },
+    { "name": "Clay and glaze", "amount": 380 },
+    { "name": "Power refund", "amount": -260 }
+  ],
+  "amountTitle": "Much, little and nothing",
+  "amountNote": "Every name keeps room for a finger, however thin its band is.",
+  "manyName": "Many entries",
+  "manyApi": "mostBands={5}",
+  "manyLabel": "Club year",
+  "manySources": [
+    { "name": "Members", "amount": 48200 },
+    { "name": "Sponsors with a very long name", "amount": 12500 }
+  ],
+  "manyUses": [
+    { "name": "Pitch", "amount": 21400 },
+    { "name": "Coaches", "amount": 18350 },
+    { "name": "Travel", "amount": 7900 },
+    { "name": "Shirts", "amount": 4200 },
+    { "name": "Insurance", "amount": 3100 },
+    { "name": "Balls", "amount": 940 },
+    { "name": "Website", "amount": 180 },
+    { "name": "Stamps", "amount": 12 }
+  ],
+  "oneName": "One entry",
+  "oneLine": "Nothing spent yet, so all of it is left over",
+  "oneLabel": "First week",
+  "oneSources": [{ "name": "Pocket money", "amount": 20 }],
+  "emptyName": "Nothing yet",
+  "emptyApi": "sources={[]} uses={[]}",
+  "emptyLabel": "New account",
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "rightToLeftLabel": "הכסף של מרץ",
+  "rightToLeftSources": [
+    { "name": "משכורת", "amount": 9800 },
+    { "name": "שכר דירה", "amount": 2400 }
+  ],
+  "rightToLeftUses": [
+    { "name": "משכנתא", "amount": 5200 },
+    { "name": "סופר", "amount": 3100 },
+    { "name": "רכב", "amount": 1350 }
+  ],
+  "rightToLeftWords": {
+    "moneyIn": "נכנס",
+    "moneyOut": "יצא",
+    "leftOver": "נשאר",
+    "ofEverything": "מהכול",
+    "moreIn": "נכנס יותר משיצא"
+  },
+  "installCommand": "npx touchmade add money-flow",
+  "manualImport": "import { MoneyFlow } from 'touchmade/money-flow'",
+  "codeSample": "import { MoneyFlow } from 'touchmade/money-flow'\n\nconst income = [\n  { name: 'Tickets', amount: 5200 },\n  { name: 'Drinks', amount: 1800 },\n]\n\nconst costs = [\n  { name: 'Band', amount: 3400 },\n  { name: 'Hall', amount: 1900 },\n  { name: 'Staff', amount: 900 },\n]\n\nfunction writeDollars(amount: number) {\n  return `$${amount.toLocaleString('en')}`\n}\n\nexport function ConcertMoney() {\n  return (\n    <MoneyFlow\n      formatValue={writeDollars}\n      label=\"Money of the concert\"\n      sources={income}\n      uses={costs}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the chart. Required."
+    },
+    {
+      "name": "sources",
+      "kind": "readonly FlowPart[]",
+      "notes": "Where the money comes from, each with a name, an amount and, if you like, a color. Required."
+    },
+    {
+      "name": "uses",
+      "kind": "readonly FlowPart[]",
+      "notes": "Where it goes, written the same way. An amount below zero moves to the other side. Required."
+    },
+    {
+      "name": "onPartPress",
+      "kind": "(name: string, side: 'in' | 'out') => void",
+      "notes": "Runs with the name and the side of the band somebody presses."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes an amount. Default is the plain number."
+    },
+    {
+      "name": "mostBands",
+      "kind": "number",
+      "notes": "How many entries a side shows. The smallest above it become one band. Default 7."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<MoneyFlowWords>",
+      "notes": "The words on the chart, such as Left over and Missing. Each one you leave out stays English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

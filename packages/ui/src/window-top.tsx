@@ -8,13 +8,13 @@ interface WindowTopProps {
   children: ReactNode
 }
 
-const sharedWindowTop = createContext(0)
+const SharedWindowTop = createContext(0)
 
 // How much higher than a plain window this one starts. Android measures every
 // place from the top of its own window, so a panel that opens from here has to
 // take this off the place of its button.
 export function useWindowTop(): number {
-  return useContext(sharedWindowTop)
+  return useContext(SharedWindowTop)
 }
 
 export function WindowTop({ coversBars, children }: WindowTopProps) {
@@ -24,9 +24,5 @@ export function WindowTop({ coversBars, children }: WindowTopProps) {
     windowTop = readStatusBarHeight()
   }
 
-  return (
-    <sharedWindowTop.Provider value={windowTop}>
-      {children}
-    </sharedWindowTop.Provider>
-  )
+  return <SharedWindowTop value={windowTop}>{children}</SharedWindowTop>
 }

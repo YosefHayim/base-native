@@ -11,6 +11,7 @@ import { Switch } from 'touchmade/switch'
 import { TextInput } from 'touchmade/text'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 import type { Feeling } from 'touchmade/vibration'
+import { wait } from '@/stories/wait'
 
 interface FeltAppProps {
   vibrate: (feeling: Feeling) => void
@@ -40,9 +41,7 @@ function FeltApp({ vibrate }: FeltAppProps) {
 
 // The phone skips what comes within 40 ms, also from the story before.
 async function waitForAStillPhone() {
-  await new Promise(function wait(resolve) {
-    setTimeout(resolve, 60)
-  })
+  await wait(60)
 }
 
 function refuseCode() {

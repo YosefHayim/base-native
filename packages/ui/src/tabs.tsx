@@ -77,7 +77,7 @@ interface TabsState {
   rememberDisabledTab: (tab: string, isDisabled: boolean) => void
 }
 
-const sharedTabs = createContext<TabsState | null>(null)
+const SharedTabs = createContext<TabsState | null>(null)
 
 export function Tabs({
   children,
@@ -182,7 +182,7 @@ export function Tabs({
   }
 
   return (
-    <sharedTabs.Provider
+    <SharedTabs
       value={{
         tabsId,
         selectedTab,
@@ -204,7 +204,7 @@ export function Tabs({
       >
         {parts.map(showPart)}
       </Entrance>
-    </sharedTabs.Provider>
+    </SharedTabs>
   )
 }
 
@@ -222,7 +222,7 @@ interface TabsListState {
   isMarkerReady: boolean
 }
 
-const sharedTabsList = createContext<TabsListState | null>(null)
+const SharedTabsList = createContext<TabsListState | null>(null)
 
 export function TabsList({
   children,
@@ -324,9 +324,7 @@ export function TabsList({
   )
 
   return (
-    <sharedTabsList.Provider
-      value={{ variant, pageSide, marker, isMarkerReady }}
-    >
+    <SharedTabsList value={{ variant, pageSide, marker, isMarkerReady }}>
       {isInColumn && tabList}
 
       {isInColumn == false && (
@@ -338,7 +336,7 @@ export function TabsList({
           {tabList}
         </TabsLane>
       )}
-    </sharedTabsList.Provider>
+    </SharedTabsList>
   )
 }
 
@@ -526,7 +524,7 @@ export function isTriggerSelected(
 }
 
 function useTabs(): TabsState {
-  const tabs = useContext(sharedTabs)
+  const tabs = useContext(SharedTabs)
 
   if (tabs == null) {
     throw new Error('Put TabsList, TabsTrigger and TabsContent inside Tabs.')
@@ -536,7 +534,7 @@ function useTabs(): TabsState {
 }
 
 function useTabsList(): TabsListState {
-  const tabsList = useContext(sharedTabsList)
+  const tabsList = useContext(SharedTabsList)
 
   if (tabsList == null) {
     throw new Error('Put TabsTrigger inside TabsList.')

@@ -1,24 +1,16 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
+import { catalogueEntries } from '../src/docs/catalogue.ts'
 import { siteUrl } from '../src/docs/docs-urls.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 // WhatsApp leaves out a picture that is larger.
 const LARGEST_PICTURE_BYTES = 300_000
 
-const catalogueFile = readFileSync(
-  new URL('../src/docs/catalogue.ts', import.meta.url),
-  'utf8',
-)
-
-// Every address of the catalogue stands once in its type: | '/components/tabs'
-const componentNames = catalogueFile
-  .split("  | '/components/")
-  .slice(1)
-  .map(function readName(afterStart) {
-    return afterStart.split("'")[0]
-  })
+const componentNames = catalogueEntries.map(function readName({ href }) {
+  return href.replace('/components/', '')
+})
 
 const pages = [
   { path: '/index', address: '/', picture: 'site' },

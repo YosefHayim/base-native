@@ -38,13 +38,13 @@ const NARROWEST_COLUMN = 72
 // Two measures of the same words can differ by a part of a point.
 const SAME_WIDTH = 0.5
 
-const sharedColumns = createContext<SharedColumns>({
+const SharedColumnsContext = createContext<SharedColumns>({
   columns: [],
   tableWidth: 0,
   growTo: function ignoreCell() {},
 })
 
-const cellPlace = createContext<CellPlace | null>(null)
+const CellPlaceContext = createContext<CellPlace | null>(null)
 
 export function widenColumn(
   columns: readonly TableColumn[],
@@ -135,9 +135,9 @@ export function TableColumns({ tableWidth, children }: TableColumnsProps) {
   }
 
   return (
-    <sharedColumns.Provider value={{ columns, tableWidth, growTo }}>
+    <SharedColumnsContext value={{ columns, tableWidth, growTo }}>
       {children}
-    </sharedColumns.Provider>
+    </SharedColumnsContext>
   )
 }
 
@@ -152,16 +152,14 @@ export function placeCells(cells: ReactNode): ReactNode {
 
   return Children.map(shownCells, function placeCell(cell, place) {
     return (
-      <cellPlace.Provider value={{ cellCount, place }}>
-        {cell}
-      </cellPlace.Provider>
+      <CellPlaceContext value={{ cellCount, place }}>{cell}</CellPlaceContext>
     )
   })
 }
 
 export function useTableColumn(style: StyleProp<ViewStyle>) {
-  const { columns, tableWidth, growTo } = useContext(sharedColumns)
-  const place = useContext(cellPlace)
+  const { columns, tableWidth, growTo } = useContext(SharedColumnsContext)
+  const place = useContext(CellPlaceContext)
 
   if (place == null) {
     return { columnLook: null, measureCell: undefined }

@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 
 import copy from '@/copy/sign-in-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const meta = {
   title: 'Sign in screen',
@@ -158,7 +159,7 @@ export const Waiting: Story = {
   args: {
     defaultEmail: copy.email,
     onSignIn: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

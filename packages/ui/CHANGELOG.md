@@ -33,6 +33,19 @@ If you keep a complete `WordsOfControls` object, these groups you already have n
 
 These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more.
 
+### New names, and parts that did nothing
+
+Only for components you update. After you add one under its new name, delete the file with the old name. The profile header also has a new layout, described in the next table.
+
+| In 3.0.0                                                                                           | In 4.0.0                                                                |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `CardHeader` from `card-header`                                                                    | `ProfileHeader` from `profile-header`. `CardHeader` from `card` stays   |
+| `BadgeGroup` from `badge-group`                                                                    | `BadgeLink` from `badge-link`                                           |
+| `AlertDialogPortal`, `ContextMenuPortal`, `DropdownMenuPortal`, `MenubarPortal`, `SheetPortal`     | Remove them and keep what is inside. It looks and works the same        |
+| Sidebar `layout="sectionDividers"` or `layout="sectionSubheadings"`                                | Remove it, both looked like `layout="simple"`, which is the default     |
+| `showOnHover` on `SidebarMenuAction`                                                               | `inRow`, because it always decided the place and never waited for hover |
+| The files `back-order.ts`, `change-line.tsx` and `use-still-rows.ts`, copied with other components | `back-button-stack.ts`, `moved-notice.tsx` and `use-moved-row-guard.ts` |
+
 ### What breaks in the components with a new layout
 
 Nothing here concerns you if you don't use the component, or if you keep the file you already copied.
@@ -43,10 +56,10 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 |                       | `onPress` on `BreadcrumbLink`                                            | `onCrumbPress`                                                                         |
 |                       | `BreadcrumbSeparator`, `BreadcrumbEllipsis`, `variant`, `divider`        | Remove them, `Breadcrumb` draws it all                                                 |
 | Separator             | `ContentDivider`                                                         | `JumpSeparator`, or `Marker` for plain words                                           |
-| Card header           | `badgeLabel`                                                             | `states`, with `value` or `defaultValue`                                               |
+| Profile header        | `badgeLabel`                                                             | `states`, with `value` or `defaultValue`                                               |
 |                       | `primaryLabel`, `onPrimaryPress`                                         | `nextLabel` on a state, and `onValueChange`                                            |
 |                       | `secondaryLabel`, `onSecondaryPress`, `menuActions`, `onMenuActionPress` | `actions`, each with its own `onPress`                                                 |
-|                       | `overflowLabel`                                                          | The word `cardHeader.moreActions`                                                      |
+|                       | `overflowLabel`                                                          | The word `profileHeader.moreActions`                                                   |
 |                       | `picture`                                                                | An `Avatar` beside it                                                                  |
 | Section header        | `actions`                                                                | `action`, one with `label`, `icon` and `onPress`                                       |
 |                       | `search`                                                                 | `searchHint`, `searchText`, `onSearchTextChange`                                       |
@@ -142,6 +155,13 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - For movement: glow border, tilt card, rotating words
 - For learning and sport: flashcards, interval timer
 - Whole screens: notifications, privacy choices, two-factor sign in
+
+### A whole app from your picks
+
+- Pick components, screens and a design on [the Design page](https://touchmade.dev/design), or press Random. The page writes all of it into one short code
+- `npx touchmade create my-app --kit <code>` makes a new Expo app with them, and it starts right away
+- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it
+- Every screen reads its content from one file in `kit/data`. To connect your server, change only those files
 
 ### New in the components you know
 

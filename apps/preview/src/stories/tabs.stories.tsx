@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
 import { SwipedMailboxes, TabsSample } from '@/pages/tabs-preview'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Tabs',
@@ -59,7 +60,7 @@ function scrollSideways(words: HTMLElement, pages: number) {
 async function swipeToTheNews({ canvas, userEvent }: PlayStep) {
   await canvas.findByText('Radio: Your week in music')
 
-  await waitTwoFrames()
+  await waitForFirstLayout()
   scrollSideways(canvas.getByText('Dentist: Thursday at 9:20'), 1)
 
   await waitFor(async function selectsTheNews() {
@@ -74,12 +75,6 @@ async function swipeToTheNews({ canvas, userEvent }: PlayStep) {
     'aria-selected',
     'true',
   )
-}
-
-// The pages are placed right after their first measuring.
-async function waitTwoFrames() {
-  await new Promise(requestAnimationFrame)
-  await new Promise(requestAnimationFrame)
 }
 
 function showRightToLeft() {
@@ -100,7 +95,7 @@ async function swipeToTheLeftPage({ canvas }: PlayStep) {
     news.getBoundingClientRect().left,
   )
 
-  await waitTwoFrames()
+  await waitForFirstLayout()
   scrollSideways(inbox, 1)
 
   await waitFor(async function selectsTheNews() {

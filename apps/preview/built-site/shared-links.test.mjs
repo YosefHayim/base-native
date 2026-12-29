@@ -179,10 +179,13 @@ function describeSharedLinks() {
 
     for (const device of ['Tablet', 'Web', 'Tablet']) {
       await findDockButton(page, device).click()
-      await page.waitForTimeout(400)
+      await expect
+        .poll(function readBar() {
+          return readAddress(page)
+        })
+        .toBe(`/components/card?device=${device.toLowerCase()}`)
     }
 
-    expect(readAddress(page)).toBe('/components/card?device=tablet')
     expect(await page.evaluate(countHistory)).toBe(steps)
 
     await findDockButton(page, 'Phone').click()

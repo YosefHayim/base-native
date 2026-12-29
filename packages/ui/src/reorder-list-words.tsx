@@ -33,8 +33,9 @@ export const englishReorderListWords = {
   moveUp: 'Move up',
   moveDown: 'Move down',
   keyboardHint:
-    'Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
-  touchHint: 'Hold and drag, or use the actions to move it',
+    'Press it, then press its new place. With keys, Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
+  touchHint:
+    'Press it, then press its new place. Or hold and drag, or use the actions',
   describeMove({ step, label, position, count }: ReorderMove) {
     switch (step) {
       case 'resting':

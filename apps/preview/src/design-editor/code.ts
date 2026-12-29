@@ -1,3 +1,8 @@
+import {
+  HAPTICS_IMPORTS,
+  VIBRATE_FUNCTION,
+} from 'touchmade/kit-command/design-file.mjs'
+
 import { readDirection, readLanguageChoices } from './languages'
 import {
   type DesignSettings,
@@ -43,7 +48,7 @@ export function writeDesignCode(settings: DesignSettings) {
   }
 
   if (settings.vibration == 'on') {
-    imports.push(FEELING_IMPORT, HAPTICS_IMPORT)
+    imports.push(...HAPTICS_IMPORTS)
     blocks.push(VIBRATE_FUNCTION)
     providerWords.push('vibrate={vibrate}')
   }
@@ -103,18 +108,3 @@ const PROVIDER_IMPORT =
 const DIRECTION_IMPORT =
   "import { DirectionProvider } from 'touchmade/direction'"
 const LANGUAGE_IMPORT = "import { createLanguage } from 'touchmade/language'"
-const FEELING_IMPORT = "import type { Feeling } from 'touchmade/vibration'"
-const HAPTICS_IMPORT = "import * as Haptics from 'expo-haptics'"
-
-const VIBRATE_FUNCTION = `function vibrate(feeling: Feeling) {
-  switch (feeling) {
-    case 'tick':
-      return Haptics.selectionAsync()
-
-    case 'success':
-      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-
-    case 'warning':
-      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
-  }
-}`

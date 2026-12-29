@@ -5,6 +5,7 @@ import { expect, fn, waitFor, within } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import { BrowserDevice } from '@/devices/browser-device'
+import { wait } from '@/stories/wait'
 import { MessagesWalk } from '@/walks/messages-walk'
 
 const meta = {
@@ -264,9 +265,7 @@ async function pullBackFromTheRight(step: PlayStep) {
   await step.userEvent.pointer([
     { keys: '[MouseLeft>]', target: chat, coords: readSpot(8) },
   ])
-  await new Promise(function measurePhone(finish) {
-    setTimeout(finish, 50)
-  })
+  await wait(50)
   await step.userEvent.pointer([
     { target: chat, coords: readSpot(30) },
     { target: chat, coords: readSpot(260) },

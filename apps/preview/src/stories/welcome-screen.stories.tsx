@@ -7,6 +7,7 @@ import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/welcome-screen.json'
 import { welcomePages } from '@/docs/welcome-pictures-example'
+import { wait, waitForFrame } from '@/stories/wait'
 
 const PHONE_WIDTH = 390
 
@@ -133,7 +134,7 @@ async function waitForTheSlide(title: HTMLElement) {
   let isStill = false
 
   while (hasMoved == false || isStill == false) {
-    await waitForNextFrame()
+    await waitForFrame()
 
     const place = title.getBoundingClientRect().left
 
@@ -143,16 +144,8 @@ async function waitForTheSlide(title: HTMLElement) {
   }
 }
 
-function waitForNextFrame() {
-  return new Promise(function afterThisFrame(finish) {
-    requestAnimationFrame(finish)
-  })
-}
-
 async function waitForNextLayout() {
-  await new Promise(function wait(finish) {
-    setTimeout(finish, 200)
-  })
+  await wait(200)
 }
 
 async function seeNothingToTurn({ canvas }: PlayStep) {

@@ -34,6 +34,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from 'touchmade/popover'
+import { wait } from '@/stories/wait'
 
 const WORDS = {
   open: 'Open',
@@ -211,9 +212,7 @@ async function expectOpenAfterEnter(step: PlayStep, name: string) {
 
 // Longer than any window takes to close.
 function waitForClosing() {
-  return new Promise(function wait(resolve) {
-    setTimeout(resolve, 400)
-  })
+  return wait(400)
 }
 
 function focusedElement() {

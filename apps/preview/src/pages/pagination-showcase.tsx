@@ -24,14 +24,10 @@ export function PaginationShowcase() {
 
   const viewport = useWindowDimensions()
   let pagerLook = looks.pager
-  let previousLabel = copy.previous
-  let nextLabel = copy.next
 
   // Narrow screens show arrows only, which sit less far in than the words.
   if (viewport.width < 480) {
     pagerLook = looks.pagerNarrow
-    previousLabel = ''
-    nextLabel = ''
   }
 
   return (
@@ -44,10 +40,10 @@ export function PaginationShowcase() {
         <PaginationNumbered
           currentLabel={currentPage}
           framed={false}
-          nextLabel={nextLabel}
+          nextLabel={copy.next}
           onPageChange={setCurrentPage}
           pageLabels={copy.showcasePages}
-          previousLabel={previousLabel}
+          previousLabel={copy.previous}
           showBreak={false}
         />
       </View>

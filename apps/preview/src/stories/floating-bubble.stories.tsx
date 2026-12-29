@@ -5,6 +5,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import copy from '@/copy/floating-bubble.json'
 import { FloatingBubblePreview } from '@/pages/floating-bubble-preview'
 import { FloatingBubbleShowcase } from '@/pages/floating-bubble-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const words = copy.showcase
 
@@ -38,11 +39,7 @@ function readCenter(element: HTMLElement) {
 async function waitForBubble(canvas: PlayStep['canvas']) {
   const bubble = await canvas.findByRole('button', { name: startsWithItsName })
 
-  await new Promise(function waitForPaint(goOn) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(goOn)
-    })
-  })
+  await waitForTwoFrames()
 
   return bubble
 }

@@ -55,8 +55,11 @@ describe('the menus of the header', function describeMenus() {
   test('every group shows a component of its own', function showsOwn() {
     for (const group of componentGroups) {
       const preview = groupPreviews[group.id]
+      const groupHrefs = group.components.map(function readHref({ href }) {
+        return href
+      })
 
-      expect(group.hrefs).toContain(preview?.href)
+      expect(groupHrefs).toContain(preview?.href)
     }
   })
 })

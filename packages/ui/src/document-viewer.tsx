@@ -221,14 +221,14 @@ export function DocumentViewer({
   const placedZoom = useRef(zoom)
   const contentWidth = Math.max(layout.width + LEAST_SIDE_ROOM * 2, desk.width)
   const deskMiddle = { across: desk.width / 2, down: desk.height / 2 }
-  let drawnTop = windowTop
+  let DrawnTop = windowTop
 
   if (isOpened == false) {
-    drawnTop = readPageTop(layout, shownPage)
+    DrawnTop = readPageTop(layout, shownPage)
   }
 
   const drawnRange = pickPagesToDraw(layout, {
-    offset: drawnTop,
+    offset: DrawnTop,
     height: desk.height,
   })
   const drawnPages = layout.pages.slice(drawnRange.first - 1, drawnRange.last)

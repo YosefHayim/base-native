@@ -12,6 +12,7 @@ import {
 import copy from '@/copy/comment-thread.json'
 import { CommentThreadPreview } from '@/pages/comment-thread-preview'
 import { CommentThreadShowcase } from '@/pages/comment-thread-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Comment thread',
@@ -259,12 +260,6 @@ function showTwoOwnAnswers() {
       user={noa}
     />
   )
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function waitForIt(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function stayOnUndoThenPressTooLate({ canvas, userEvent }: PlayStep) {

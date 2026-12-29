@@ -5,6 +5,7 @@ import { Calendar } from 'touchmade/calendar'
 import { DirectionProvider } from 'touchmade/direction'
 
 import { CalendarPair } from '@/pages/calendar-pair'
+import { waitForFrame } from '@/stories/wait'
 
 const changeDay = fn()
 const changeMonth = fn()
@@ -294,7 +295,7 @@ async function pressTwiceQuickly({ canvas, canvasElement }: PlayStep) {
   await expect(day).toBeInTheDocument()
 
   title.click()
-  await new Promise(requestAnimationFrame)
+  await waitForFrame()
   title.click()
 
   await waitFor(async function returnToTheSameDays() {

@@ -2,7 +2,7 @@ import { type ReactNode, useContext } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 
 export type Direction = 'ltr' | 'rtl'
 
@@ -30,16 +30,16 @@ export function DirectionProvider({
   const { flex } = StyleSheet.flatten(style) ?? {}
 
   return (
-    <sharedDirection.Provider value={direction}>
+    <SharedDirection value={direction}>
       <Entrance preset={entrance} style={flex != null && { flex }}>
         <View dir={direction} style={style}>
           {children}
         </View>
       </Entrance>
-    </sharedDirection.Provider>
+    </SharedDirection>
   )
 }
 
 export function useDirection(): Direction {
-  return useContext(sharedDirection)
+  return useContext(SharedDirection)
 }

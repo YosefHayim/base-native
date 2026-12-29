@@ -9,6 +9,7 @@ import { PriceTug } from 'touchmade/price-tug'
 import copy from '@/copy/price-tug.json'
 import { PriceTugPreview } from '@/pages/price-tug-preview'
 import { PriceTugShowcase } from '@/pages/price-tug-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Price tug',
@@ -21,17 +22,8 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 async function pullFarRight({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const rope = canvas.getByRole('slider')
   const frame = rope.getBoundingClientRect()

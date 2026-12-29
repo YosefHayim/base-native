@@ -35,12 +35,12 @@ interface RowPlace {
   isLast: boolean
 }
 
-const sharedSettings = createContext<TableSettings>({
+const SharedSettings = createContext<TableSettings>({
   size: 'md',
   variant: 'default',
 })
-const sharedPart = createContext<TablePart>('body')
-const sharedRowPlace = createContext<RowPlace | null>(null)
+const SharedPart = createContext<TablePart>('body')
+const SharedRowPlace = createContext<RowPlace | null>(null)
 
 interface TableProps {
   children: ReactNode
@@ -65,12 +65,12 @@ export function Table({
   })
 
   return (
-    <sharedSettings.Provider value={{ size, variant }}>
+    <SharedSettings value={{ size, variant }}>
       <Entrance preset={entrance} style={[looks.table, style]}>
         <TableScroller>{rows}</TableScroller>
         {captions}
       </Entrance>
-    </sharedSettings.Provider>
+    </SharedSettings>
   )
 }
 
@@ -109,11 +109,11 @@ export function TableHeader({ children, style }: TablePartProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <sharedPart.Provider value="header">
+    <SharedPart value="header">
       <View role="rowgroup" style={[looks.header, style]}>
         {children}
       </View>
-    </sharedPart.Provider>
+    </SharedPart>
   )
 }
 
@@ -121,22 +121,22 @@ export function TableBody({ children, style }: TablePartProps) {
   const rows = Children.toArray(children)
 
   return (
-    <sharedPart.Provider value="body">
+    <SharedPart value="body">
       <View role="rowgroup" style={style}>
         {rows.map(function placeRow(row, index) {
           const isLast = index == rows.length - 1
 
           return (
-            <sharedRowPlace.Provider
+            <SharedRowPlace
               key={readRowKey(row, index)}
               value={{ index, isLast }}
             >
               {row}
-            </sharedRowPlace.Provider>
+            </SharedRowPlace>
           )
         })}
       </View>
-    </sharedPart.Provider>
+    </SharedPart>
   )
 }
 
@@ -144,12 +144,12 @@ export function TableFooter({ children, style }: TablePartProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <sharedPart.Provider value="footer">
+    <SharedPart value="footer">
       <View role="rowgroup" style={[looks.footer, style]}>
         {children}
         <View style={looks.closingLine} />
       </View>
-    </sharedPart.Provider>
+    </SharedPart>
   )
 }
 
@@ -169,9 +169,9 @@ export function TableRow({
   last,
 }: TableRowProps) {
   const looks = useLooks(describeLooks)
-  const { variant } = useContext(sharedSettings)
-  const part = useContext(sharedPart)
-  const place = useContext(sharedRowPlace)
+  const { variant } = useContext(SharedSettings)
+  const part = useContext(SharedPart)
+  const place = useContext(SharedRowPlace)
   const rowLooks = pickRowLooks(
     {
       look: variant,
@@ -243,7 +243,7 @@ export function TableHead({ children, style }: TableCellProps) {
 
 export function TableCell({ children, style }: TableCellProps) {
   const looks = useLooks(describeLooks)
-  const part = useContext(sharedPart)
+  const part = useContext(SharedPart)
 
   return (
     <CellFrame role="cell" style={style}>
@@ -261,7 +261,7 @@ interface CellFrameProps extends TableCellProps {
 
 function CellFrame({ role, children, style }: CellFrameProps) {
   const looks = useLooks(describeLooks)
-  const { size } = useContext(sharedSettings)
+  const { size } = useContext(SharedSettings)
   const { columnLook, measureCell } = useTableColumn(style)
   const { width } = StyleSheet.flatten(style) ?? {}
 
@@ -289,7 +289,7 @@ interface TableCaptionProps {
 
 export function TableCaption({ children, style }: TableCaptionProps) {
   const looks = useLooks(describeLooks)
-  const { size } = useContext(sharedSettings)
+  const { size } = useContext(SharedSettings)
 
   return (
     <Text
