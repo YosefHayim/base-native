@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { englishWords } from './card-header'
+import { englishWords } from './profile-header'
 import {
   findNextState,
   findStatePlace,
   readStepFill,
   readTrackEnd,
-} from './card-header-states'
+} from './profile-header-states'
 
 const states = [
   { id: 'new', label: 'New', nextLabel: 'Start baking' },
@@ -17,7 +17,7 @@ const states = [
 
 const sizes = { stepWidth: 10, gap: 3 }
 
-describe('card header', function describeCardHeader() {
+describe('profile header', function describeProfileHeader() {
   it('leads to the next state of the list', function nextState() {
     expect(findNextState(states, 0)?.id).toBe('baking')
   })

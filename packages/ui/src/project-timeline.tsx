@@ -22,7 +22,6 @@ import { Announcement } from './announcement'
 import { Button } from './button'
 import { readWeekdayNumber } from './calendar-days'
 import { useIsRightToLeft } from './calendar-page-stack'
-import { type ChangeAction, ChangeLine } from './change-line'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -36,6 +35,7 @@ import { pickWeekStart } from './event-calendar-week'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
+import { MovedNotice, type MovedNoticeAction } from './moved-notice'
 import {
   BAR_HEIGHT,
   type BarPlace,
@@ -523,7 +523,7 @@ export function ProjectTimeline({
     }
 
     const pushedCount = listPushedTasks(allTasks, task.id).length
-    const undo: ChangeAction = { label: allLabels.undo, onPress: takeBack }
+    const undo: MovedNoticeAction = { label: allLabels.undo, onPress: takeBack }
 
     if (pushedCount == 0) {
       const words = writeSpanWithDays(task, writer, allLabels)
@@ -531,7 +531,7 @@ export function ProjectTimeline({
       return { task, words, actions: [undo] }
     }
 
-    const moveToo: ChangeAction = {
+    const moveToo: MovedNoticeAction = {
       label: allLabels.moveFollowers,
       onPress: moveTheOthers,
     }
@@ -709,7 +709,7 @@ export function ProjectTimeline({
         </View>
 
         {change != null && (
-          <ChangeLine
+          <MovedNotice
             actions={change.actions}
             key={change.task.id}
             title={change.task.title}

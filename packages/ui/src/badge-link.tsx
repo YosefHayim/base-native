@@ -14,7 +14,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 
-interface BadgeGroupProps {
+interface BadgeLinkProps {
   badge: string
   label: string
   onPress?: () => void
@@ -45,7 +45,7 @@ function BadgeChevron() {
   )
 }
 
-function BadgeGroupBody({ badge, label }: BadgeGroupProps) {
+function BadgeLinkBody({ badge, label }: BadgeLinkProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -61,13 +61,13 @@ function BadgeGroupBody({ badge, label }: BadgeGroupProps) {
   )
 }
 
-export function BadgeGroup({
+export function BadgeLink({
   badge,
   label,
   onPress,
   style,
   entrance,
-}: BadgeGroupProps) {
+}: BadgeLinkProps) {
   const looks = useLooks(describeLooks)
   const press = onPress ?? null
   const hasPress = press != null
@@ -88,7 +88,7 @@ export function BadgeGroup({
           onPress={press}
           style={pickRowLook}
         >
-          <BadgeGroupBody badge={badge} label={label} />
+          <BadgeLinkBody badge={badge} label={label} />
         </Pressable>
       </Entrance>
     )
@@ -97,7 +97,7 @@ export function BadgeGroup({
   return (
     <Entrance preset={entrance} style={style}>
       <View style={looks.row}>
-        <BadgeGroupBody badge={badge} label={label} />
+        <BadgeLinkBody badge={badge} label={label} />
       </View>
     </Entrance>
   )

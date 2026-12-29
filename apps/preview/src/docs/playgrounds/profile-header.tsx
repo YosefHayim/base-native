@@ -1,18 +1,18 @@
-import { CardHeader } from 'touchmade/card-header'
+import { ProfileHeader } from 'touchmade/profile-header'
 
-import copy from '@/copy/card-header.json'
+import copy from '@/copy/profile-header.json'
 
 import {
   changesSetting,
   createPlayground,
 } from '../playground-section/playground'
 
-export const cardHeaderPlayground = createPlayground({
-  control: CardHeader,
+export const profileHeaderPlayground = createPlayground({
+  control: ProfileHeader,
   apiRows: copy.api,
-  importsByPath: { 'touchmade/card-header': { CardHeader } },
+  importsByPath: { 'touchmade/profile-header': { ProfileHeader } },
   start: (
-    <CardHeader
+    <ProfileHeader
       actions={[
         { id: 'message', label: copy.message, icon: 'chat' },
         { id: 'print', label: copy.print, icon: 'print' },
@@ -34,6 +34,9 @@ export const cardHeaderPlayground = createPlayground({
   kinds: {
     value: { type: 'choice', choices: ['new', 'baking', 'ready', 'collected'] },
   },
-  dataTypes: { actions: 'CardHeaderAction[]', states: 'CardHeaderState[]' },
+  dataTypes: {
+    actions: 'ProfileHeaderAction[]',
+    states: 'ProfileHeaderState[]',
+  },
   isWide: true,
 })

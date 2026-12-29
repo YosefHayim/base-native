@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { BadgeGroup } from 'touchmade/badge-group'
+import { BadgeLink } from 'touchmade/badge-link'
 import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
 
-import copy from '@/copy/badge-group.json'
+import copy from '@/copy/badge-link.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 interface Notice {
@@ -16,7 +16,7 @@ function showNotice(notice: Notice) {
   return <NoticeRow key={notice.headline} notice={notice} />
 }
 
-export function BadgeGroupShowcase() {
+export function BadgeLinkShowcase() {
   return (
     <ShowcaseSheet>
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
@@ -36,7 +36,7 @@ function NoticeRow({ notice }: { notice: Notice }) {
 
   return (
     <View>
-      <BadgeGroup
+      <BadgeLink
         badge={pickBadgeWord(isRead)}
         entrance="none"
         label={notice.headline}

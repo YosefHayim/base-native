@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { CardHeader, type CardHeaderAction } from 'touchmade/card-header'
 import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
+import {
+  ProfileHeader,
+  type ProfileHeaderAction,
+} from 'touchmade/profile-header'
 import { Text } from 'touchmade/text'
 
-import copy from '@/copy/card-header.json'
+import copy from '@/copy/profile-header.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
-export function CardHeaderShowcase() {
+export function ProfileHeaderShowcase() {
   const [orderState, setOrderState] = useState('new')
   const [note, setNote] = useState(copy.quietNote)
 
@@ -29,7 +32,7 @@ export function CardHeaderShowcase() {
     setNote(copy.cancelNote)
   }
 
-  const actions: CardHeaderAction[] = [
+  const actions: ProfileHeaderAction[] = [
     {
       id: 'message',
       label: copy.message,
@@ -48,7 +51,7 @@ export function CardHeaderShowcase() {
 
   return (
     <ShowcaseSheet>
-      <CardHeader
+      <ProfileHeader
         actions={actions}
         description={copy.orderNote}
         detail={copy.orderPickup}

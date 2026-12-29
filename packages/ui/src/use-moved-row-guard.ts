@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react'
 // When a row goes away, the next one slides under a finger that was meant for
 // the old one. Until everybody has seen that, no button in the rows works.
 // The row names are the ids in their order, in one text.
-export function useStillRows(rowNames: string) {
+export function useMovedRowGuard(rowNames: string) {
   const namesBefore = useRef(rowNames)
   const quietUntil = useRef(0)
   const isPressed = useRef(false)

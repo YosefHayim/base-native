@@ -282,7 +282,7 @@ const writtenGroups = [
       { href: '/components/filter-bar', name: 'Filter bar' },
       { href: '/components/avatar', name: 'Avatar' },
       { href: '/components/badge', name: 'Badge' },
-      { href: '/components/badge-group', name: 'Badge group' },
+      { href: '/components/badge-link', name: 'Badge link' },
       { href: '/components/tag', name: 'Tag' },
       { href: '/components/dot', name: 'Dot' },
       { href: '/components/marker', name: 'Marker' },
@@ -334,7 +334,7 @@ const writtenGroups = [
     line: 'Holding a screen together',
     components: [
       { href: '/components/card', name: 'Card' },
-      { href: '/components/card-header', name: 'Card header' },
+      { href: '/components/profile-header', name: 'Profile header' },
       { href: '/components/item', name: 'Item' },
       { href: '/components/swipe-action', name: 'Swipe actions' },
       { href: '/components/accordion', name: 'Accordion' },

@@ -18,7 +18,7 @@ import { AttachmentSample } from './samples/attachment-sample'
 import { AudioPlayerSample } from './samples/audio-player-sample'
 import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
-import { BadgeGroupSample } from './samples/badge-group-sample'
+import { BadgeLinkSample } from './samples/badge-link-sample'
 import { BadgeSample } from './samples/badge-sample'
 import { BarsWithLineSample } from './samples/bars-with-line-sample'
 import { BillSplitterSample } from './samples/bill-splitter-sample'
@@ -36,7 +36,6 @@ import { CallScreenSample } from './samples/call-screen-sample'
 import { CameraCaptureSample } from './samples/camera-capture-sample'
 import { CandleTimerSample } from './samples/candle-timer-sample'
 import { CandlestickChartSample } from './samples/candlestick-chart-sample'
-import { CardHeaderSample } from './samples/card-header-sample'
 import { CardSample } from './samples/card-sample'
 import { CardWalletSample } from './samples/card-wallet-sample'
 import { CarouselSample } from './samples/carousel-sample'
@@ -226,6 +225,7 @@ import { PriceTugSample } from './samples/price-tug-sample'
 import { PrivacyChoicesScreenSample } from './samples/privacy-choices-screen-sample'
 import { ProblemScreenSample } from './samples/problem-screen-sample'
 import { ProductOptionsSample } from './samples/product-options-sample'
+import { ProfileHeaderSample } from './samples/profile-header-sample'
 import { ProfileScreenSample } from './samples/profile-screen-sample'
 import { ProgressSample } from './samples/progress-sample'
 import { ProgressStepsSample } from './samples/progress-steps-sample'
@@ -355,7 +355,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/avatar': AvatarSample,
   '/components/background-pattern': BackgroundPatternSample,
   '/components/badge': BadgeSample,
-  '/components/badge-group': BadgeGroupSample,
+  '/components/badge-link': BadgeLinkSample,
   '/components/brand-icon': BrandIconSample,
   '/components/breadcrumb': BreadcrumbSample,
   '/components/text-link': TextLinkSample,
@@ -364,7 +364,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/button-group': ButtonGroupSample,
   '/components/calendar': CalendarSample,
   '/components/card': CardSample,
-  '/components/card-header': CardHeaderSample,
+  '/components/profile-header': ProfileHeaderSample,
   '/components/carousel': CarouselSample,
   '/components/deep-carousel': DeepCarouselSample,
   '/components/chart': ChartSample,

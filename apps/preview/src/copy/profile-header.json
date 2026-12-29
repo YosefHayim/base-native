@@ -1,9 +1,9 @@
 {
-  "title": "Card header",
+  "title": "Profile header",
   "description": "The top of a card that moves through steps, such as an order or an article. Its state stands first, one button takes it to the next step, and a press on the state opens all of them.",
-  "installCommand": "npx touchmade add card-header",
-  "manualImport": "import { CardHeader } from 'touchmade/card-header'",
-  "codeSample": "import { useState } from 'react'\nimport { Card } from 'touchmade/card'\nimport { CardHeader } from 'touchmade/card-header'\n\nconst orderStates = [\n  { id: 'new', label: 'New', nextLabel: 'Start baking' },\n  { id: 'baking', label: 'Baking', nextLabel: 'Mark as ready' },\n  { id: 'ready', label: 'Ready' },\n]\n\nexport function OrderCard() {\n  const [orderState, setOrderState] = useState('new')\n\n  return (\n    <Card>\n      <CardHeader\n        description=\"2 country loaves, 1 dark rye\"\n        detail=\"Pickup 14:20\"\n        onValueChange={setOrderState}\n        states={orderStates}\n        title=\"Maya Stein\"\n        value={orderState}\n      />\n    </Card>\n  )\n}",
+  "installCommand": "npx touchmade add profile-header",
+  "manualImport": "import { ProfileHeader } from 'touchmade/profile-header'",
+  "codeSample": "import { useState } from 'react'\nimport { Card } from 'touchmade/card'\nimport { ProfileHeader } from 'touchmade/profile-header'\n\nconst orderStates = [\n  { id: 'new', label: 'New', nextLabel: 'Start baking' },\n  { id: 'baking', label: 'Baking', nextLabel: 'Mark as ready' },\n  { id: 'ready', label: 'Ready' },\n]\n\nexport function OrderCard() {\n  const [orderState, setOrderState] = useState('new')\n\n  return (\n    <Card>\n      <ProfileHeader\n        description=\"2 country loaves, 1 dark rye\"\n        detail=\"Pickup 14:20\"\n        onValueChange={setOrderState}\n        states={orderStates}\n        title=\"Maya Stein\"\n        value={orderState}\n      />\n    </Card>\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -22,7 +22,7 @@
     },
     {
       "name": "states",
-      "kind": "readonly CardHeaderState[]",
+      "kind": "readonly ProfileHeaderState[]",
       "notes": "Every step in its order: id, label, and if you like a description. nextLabel is on the button that leads to the next one."
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "name": "actions",
-      "kind": "readonly CardHeaderAction[]",
+      "kind": "readonly ProfileHeaderAction[]",
       "notes": "Everything else, below the states: id, label, and if you like icon, variant and onPress. Without states they open from three dots."
     },
     {
