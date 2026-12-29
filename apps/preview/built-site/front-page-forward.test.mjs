@@ -409,6 +409,9 @@ describe('a part in the middle of the front page', function describeForwardPart(
         .getByRole('button', { name: 'Try Order tracking screen' })
         .focus()
       await page.keyboard.press('Enter')
+      await page
+        .getByRole('dialog', { name: 'Order tracking screen' })
+        .waitFor()
       await page.locator('#root [inert] #rows-scene').waitFor()
       await waitForWholePart(page)
 

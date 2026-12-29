@@ -130,20 +130,37 @@ export function MovingRow({
     motionRef.current?.glideTo(slot)
   }
 
+  // Asked from the page itself. A part can have the focus before React is awake
+  // and hears of it.
+  function findPartIndex(target: EventTarget) {
+    return parts.findIndex(function isTarget(_part, partIndex) {
+      return (
+        target instanceof Element &&
+        writeSlotId({ side, partIndex }) == target.id
+      )
+    })
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (happenedInside(event) == false) {
+      return
+    }
+
+    const focusedIndex = findPartIndex(event.target)
+
+    if (focusedIndex < 0) {
       return
     }
 
     switch (event.key) {
       case 'ArrowRight':
         event.preventDefault()
-        goToPart(reachableIndex + 1)
+        goToPart(focusedIndex + 1)
         return
 
       case 'ArrowLeft':
         event.preventDefault()
-        goToPart(reachableIndex - 1)
+        goToPart(focusedIndex - 1)
         return
 
       case 'Home':
@@ -159,7 +176,7 @@ export function MovingRow({
       case 'Enter':
       case ' ':
         event.preventDefault()
-        openPart(reachableIndex)
+        openPart(focusedIndex)
     }
   }
 
@@ -179,9 +196,7 @@ export function MovingRow({
       return
     }
 
-    const focusedIndex = parts.findIndex(function isFocused(_part, partIndex) {
-      return writeSlotId({ side, partIndex }) == event.target.id
-    })
+    const focusedIndex = findPartIndex(event.target)
 
     if (focusedIndex >= 0) {
       setReachableIndex(focusedIndex)
