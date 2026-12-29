@@ -221,6 +221,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/permission-preview',
       '/components/notification-stack',
       '/components/wave-progress',
+      '/components/flying-progress',
       '/components/shape-loader',
       '/components/loading-cover',
     ],

@@ -85,6 +85,7 @@ export type CatalogueHref =
   | '/components/parallax-header'
   | '/components/moving-background'
   | '/components/wave-progress'
+  | '/components/flying-progress'
   | '/components/shape-loader'
   | '/components/split-button'
   | '/components/keyboard-form'
@@ -471,6 +472,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Parallax header', '/components/parallax-header'),
   createLiveCard('Moving background', '/components/moving-background'),
   createLiveCard('Wave progress', '/components/wave-progress'),
+  createLiveCard('Flying progress', '/components/flying-progress'),
   createLiveCard('Shape loader', '/components/shape-loader'),
   createLiveCard('Split button', '/components/split-button'),
   createLiveCard('Keyboard form', '/components/keyboard-form'),

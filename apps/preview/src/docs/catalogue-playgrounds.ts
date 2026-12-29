@@ -112,6 +112,7 @@ import { floatingToolbarPlayground } from './playgrounds/floating-toolbar'
 import { flockPlayground } from './playgrounds/flock'
 import { floorPlanPlayground } from './playgrounds/floor-plan'
 import { flyingCommentsPlayground } from './playgrounds/flying-comments'
+import { flyingProgressPlayground } from './playgrounds/flying-progress'
 import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
@@ -453,6 +454,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/parallax-header': parallaxHeaderPlayground,
   '/components/moving-background': movingBackgroundPlayground,
   '/components/wave-progress': waveProgressPlayground,
+  '/components/flying-progress': flyingProgressPlayground,
   '/components/shape-loader': shapeLoaderPlayground,
   '/components/split-button': splitButtonPlayground,
   '/components/keyboard-form': keyboardFormPlayground,
