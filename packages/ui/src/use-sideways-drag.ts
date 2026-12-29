@@ -1,17 +1,20 @@
 import { useRef } from 'react'
-import type { GestureResponderEvent } from 'react-native'
+import { type GestureResponderEvent, Platform } from 'react-native'
 
 import { keepFinger } from './keep-finger'
 
 interface SidewaysDrag {
   // It can be pulled up or down as well, so the page never gets the finger.
   alsoGoesUpOrDown?: boolean
+  // A mouse or two fingers also move it up or down, but one finger scrolls.
+  hearsEveryMove?: boolean
   canStart: () => boolean
   onStart: (event: GestureResponderEvent) => void
   onMove: (event: GestureResponderEvent) => void
+  // Also the end of a press that never moved.
   onEnd: (event: GestureResponderEvent) => void
-  // The page took the finger to scroll.
-  onLose: () => void
+  // The finger moved up or down to scroll the page, so nothing may change.
+  onLose?: () => void
 }
 
 interface FingerPoint {
@@ -20,6 +23,7 @@ interface FingerPoint {
 }
 
 const SIDEWAYS_START = 4
+const LONGEST_PRESS_MOVE = 10
 
 // For a wide picture that a finger pulls sideways, while a finger that moves up
 // or down on it still scrolls the page. Android decides that when the finger
@@ -27,6 +31,7 @@ const SIDEWAYS_START = 4
 // finger moves sideways, the frame around the picture takes it over and keeps it.
 export function useSidewaysDrag({
   alsoGoesUpOrDown = false,
+  hearsEveryMove = false,
   canStart,
   onStart,
   onMove,
@@ -46,8 +51,14 @@ export function useSidewaysDrag({
     return alsoGoesUpOrDown
   }
 
+  // Selected text or a wheel would end the press of a mouse, so in a browser
+  // only the frame may ask.
   function mayGiveFingerAway() {
-    return alsoGoesUpOrDown == false || isWithFrame.current
+    if (isWithFrame.current) {
+      return true
+    }
+
+    return alsoGoesUpOrDown == false && Platform.OS != 'web'
   }
 
   function takeSidewaysFinger(event: GestureResponderEvent) {
@@ -68,6 +79,30 @@ export function useSidewaysDrag({
     return true
   }
 
+  function moveOnPicture(event: GestureResponderEvent) {
+    if (alsoGoesUpOrDown || hearsEveryMove) {
+      onMove(event)
+    }
+  }
+
+  function endOnPicture(event: GestureResponderEvent) {
+    if (alsoGoesUpOrDown || hearsEveryMove) {
+      endDrag(event)
+      return
+    }
+
+    const startY = start.current?.pageY ?? 0
+    const movedDown = Math.abs(event.nativeEvent.pageY - startY)
+
+    // The page may be at its end and leave the finger here. That is no press.
+    if (movedDown > LONGEST_PRESS_MOVE) {
+      loseDrag()
+      return
+    }
+
+    endDrag(event)
+  }
+
   function endDrag(event: GestureResponderEvent) {
     start.current = null
     onEnd(event)
@@ -75,7 +110,7 @@ export function useSidewaysDrag({
 
   function loseDrag() {
     start.current = null
-    onLose()
+    onLose?.()
   }
 
   function leavePicture() {
@@ -86,8 +121,8 @@ export function useSidewaysDrag({
 
   const pictureTouches = {
     onResponderGrant: startOnPicture,
-    onResponderMove: onMove,
-    onResponderRelease: endDrag,
+    onResponderMove: moveOnPicture,
+    onResponderRelease: endOnPicture,
     onResponderTerminate: leavePicture,
     onResponderTerminationRequest: mayGiveFingerAway,
     onStartShouldSetResponder: canStart,
