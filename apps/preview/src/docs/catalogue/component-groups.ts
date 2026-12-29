@@ -4,7 +4,7 @@ const writtenGroups = [
   {
     id: 'screens',
     title: 'Screens',
-    line: 'Whole app screens, ready to use',
+    line: 'Full screens like sign up, inbox and checkout',
     // Account, first days, everyday, talking, buying, how it went.
     components: [
       { href: '/components/sign-in-screen', name: 'Sign in' },
@@ -48,7 +48,7 @@ const writtenGroups = [
   {
     id: 'actions',
     title: 'Actions',
-    line: 'Everything a person presses',
+    line: 'Buttons, toggles and floating menus',
     components: [
       { href: '/components/button', name: 'Button' },
       { href: '/components/button-group', name: 'Button group' },
@@ -79,7 +79,7 @@ const writtenGroups = [
   {
     id: 'forms',
     title: 'Forms',
-    line: 'Typing, choosing and picking',
+    line: 'Text fields, pickers and sliders',
     components: [
       { href: '/components/text-field', name: 'Text field' },
       { href: '/components/textarea', name: 'Textarea' },
@@ -155,7 +155,7 @@ const writtenGroups = [
   {
     id: 'navigation',
     title: 'Navigation',
-    line: 'Moving between screens and steps',
+    line: 'Tabs, menus, links and steps',
     components: [
       { href: '/components/tabs', name: 'Tabs' },
       { href: '/components/tab-bar', name: 'Tab bar' },
@@ -180,7 +180,7 @@ const writtenGroups = [
   {
     id: 'overlays',
     title: 'Overlays',
-    line: 'Anything that opens on top',
+    line: 'Dialogs, sheets, menus and tooltips',
     components: [
       { href: '/components/dialog', name: 'Dialog' },
       { href: '/components/alert-dialog', name: 'Alert dialog' },
@@ -202,7 +202,7 @@ const writtenGroups = [
   {
     id: 'feedback',
     title: 'Feedback',
-    line: 'What happened and what is running',
+    line: 'Toasts, alerts, progress and loading',
     components: [
       { href: '/components/toast', name: 'Toast' },
       { href: '/components/alert', name: 'Alert' },
@@ -226,7 +226,7 @@ const writtenGroups = [
   {
     id: 'play',
     title: 'Play',
-    line: 'Moments people remember',
+    line: 'Tickets, stamps, timers and gift cards',
     components: [
       { href: '/components/card-wallet', name: 'Card wallet' },
       { href: '/components/tear-ticket', name: 'Tear ticket' },
@@ -261,7 +261,7 @@ const writtenGroups = [
   {
     id: 'motion',
     title: 'Motion',
-    line: 'Movement that says something',
+    line: 'Animated text, numbers and cards',
     components: [
       { href: '/components/entrance', name: 'Entrance' },
       { href: '/components/number-ticker', name: 'Number ticker' },
@@ -350,7 +350,7 @@ const writtenGroups = [
   {
     id: 'layout',
     title: 'Layout',
-    line: 'Holding a screen together',
+    line: 'Cards, headers, carousels and dividers',
     components: [
       { href: '/components/card', name: 'Card' },
       { href: '/components/profile-header', name: 'Profile header' },
@@ -382,7 +382,7 @@ const writtenGroups = [
   {
     id: 'chat',
     title: 'Chat',
-    line: 'Conversations with people and agents',
+    line: 'Messages, chat inputs and AI replies',
     components: [
       { href: '/components/chat-input', name: 'Chat input' },
       { href: '/components/message', name: 'Message' },
@@ -422,7 +422,7 @@ const writtenGroups = [
   {
     id: 'icons-and-media',
     title: 'Icons and media',
-    line: 'Marks, flags, pictures and video',
+    line: 'Icons, flags, images and video',
     components: [
       { href: '/components/icon', name: 'Icon' },
       { href: '/components/featured-icon', name: 'Featured icon' },

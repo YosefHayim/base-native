@@ -7,6 +7,7 @@ import { docsColors } from '@/docs/theme/docs-colors'
 import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { CopyCommand } from '@/home/copy-command'
 
+import { AgentStream } from './agent-stream'
 import { type DesignChoices, DesignControl } from './design-control'
 import { MovingRow } from './moving-row'
 import { NameStream } from './name-stream'
@@ -72,6 +73,8 @@ export function RowsScene({
             </div>
           </div>
         </div>
+
+        <AgentStream />
 
         <MovingRow
           awaited={awaited}

@@ -19,18 +19,18 @@ This copies the button into your project, and from then on it is your own code. 
 
 | Group | Components | For |
 | --- | --: | --- |
-| Screens | 36 | Whole app screens, ready to use |
-| Actions | 21 | Everything a person presses |
-| Forms | 69 | Typing, choosing and picking |
-| Navigation | 18 | Moving between screens and steps |
-| Overlays | 15 | Anything that opens on top |
-| Feedback | 17 | What happened and what is running |
-| Play | 28 | Moments people remember |
-| Motion | 11 | Movement that says something |
+| Screens | 36 | Full screens like sign up, inbox and checkout |
+| Actions | 21 | Buttons, toggles and floating menus |
+| Forms | 69 | Text fields, pickers and sliders |
+| Navigation | 18 | Tabs, menus, links and steps |
+| Overlays | 15 | Dialogs, sheets, menus and tooltips |
+| Feedback | 17 | Toasts, alerts, progress and loading |
+| Play | 28 | Tickets, stamps, timers and gift cards |
+| Motion | 11 | Animated text, numbers and cards |
 | Data | 64 | Lists, numbers and charts |
-| Layout | 25 | Holding a screen together |
-| Chat | 33 | Conversations with people and agents |
-| Icons and media | 22 | Marks, flags, pictures and video |
+| Layout | 25 | Cards, headers, carousels and dividers |
+| Chat | 33 | Messages, chat inputs and AI replies |
+| Icons and media | 22 | Icons, flags, images and video |
 
 Next to the usual parts there is a [ticket](https://touchmade.dev/components/tear-ticket) that tears, a [tape measure](https://touchmade.dev/components/tape-measure) you pull, a [receipt](https://touchmade.dev/components/receipt-printer) that prints and a [globe](https://touchmade.dev/components/dot-globe) you can turn. There are also 40 moving [illustrations](https://touchmade.dev/components/illustrations) for screens that have nothing to show yet.
 

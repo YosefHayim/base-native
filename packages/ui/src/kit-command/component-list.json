@@ -2145,7 +2145,7 @@
     "name": "message",
     "title": "Message",
     "group": "Chat",
-    "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an assistant write to each other.",
+    "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an AI assistant write to each other.",
     "page": "https://touchmade.dev/components/message"
   },
   {
@@ -2173,7 +2173,7 @@
     "name": "trace",
     "title": "Trace",
     "group": "Chat",
-    "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an assistant did.",
+    "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an AI assistant did.",
     "page": "https://touchmade.dev/components/trace"
   },
   {
@@ -2278,7 +2278,7 @@
     "name": "memory-shelf",
     "title": "Memory shelf",
     "group": "Chat",
-    "description": "What an assistant remembers, as notes you can correct, pause or throw away.",
+    "description": "What an AI assistant remembers, as notes you can correct, pause or throw away.",
     "page": "https://touchmade.dev/components/memory-shelf"
   },
   {

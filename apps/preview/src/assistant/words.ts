@@ -7,7 +7,7 @@ type MissingReply = Exclude<AssistantReply['kind'], 'answer'>
 export const words = {
   open: 'Ask the AI',
   title: 'AI assistant',
-  close: 'Close the assistant',
+  close: 'Close the AI assistant',
   greeting:
     'Hi, I’m an AI, not a person. Tell me what you are building, and I show you the components for it. For prices and licenses I show you the right page.',
   suggestions: 'Questions to start with',
@@ -15,7 +15,7 @@ export const words = {
   placeholder: 'What are you building?',
   send: 'Ask',
   stop: 'Stop',
-  isWriting: 'The assistant is looking',
+  isWriting: 'The AI assistant is looking',
   tooLong: 'Please ask in 500 letters or fewer',
   noteBefore:
     'AI makes mistakes. Your question goes to Anthropic, and we don’t save it.',
