@@ -1,0 +1,107 @@
+{
+  "title": "Tide chart",
+  "description": "A day at the sea. Slide the buoy through the hours and the water rises and falls with your own tide times.",
+  "showcaseTitle": "Saint-Malo",
+  "showcaseDate": "Sunday, 16 May 2027",
+  "showcaseLabel": "Tide in Saint-Malo",
+  "showcasePlan": "Walk to the island of Grand Bé around low tide, and be back before the water is.",
+  "showcaseNow": "Back to 07:20",
+  "readingsTitle": "Where the heights come from",
+  "readingsNote": "readings is a tide table or a gauge. The chart draws a line through them and nothing beyond them.",
+  "tableName": "Only high and low tide",
+  "tableApi": "readings={[{ minute: 205, height: 1.9 }, …]}",
+  "tableLabel": "Tide in Saint-Malo at low water",
+  "gapName": "A gauge that was off for five hours",
+  "gapApi": "longestGap={120}",
+  "gapLabel": "Water at the gauge in Cascais",
+  "unitTitle": "Your units and your words",
+  "unitNote": "formatHeight, formatTime and labels write everything. The staff at the side picks round marks, below zero as well.",
+  "hebrewName": "Ashdod, from right to left",
+  "hebrewApi": "labels={hebrewWords}\nformatHeight={writeHebrewMeters}",
+  "unitName": "Seattle, in feet",
+  "unitApi": "formatHeight={writeFeet}\nformatTime={writeTwelveHourTime}",
+  "unitLabel": "Tide in Seattle",
+  "emptyTitle": "Little to show",
+  "emptyNote": "Without sunrise and sunset the sky stays day. Without readings there is no water.",
+  "emptyName": "No readings",
+  "emptyApi": "readings={[]} size=\"sm\"",
+  "emptyLabel": "Tide without readings",
+  "stillName": "One morning",
+  "stillApi": "size=\"sm\"",
+  "stillLabel": "Tide of one morning",
+  "installCommand": "npx touchmade add tide-chart",
+  "manualImport": "import { TideChart } from 'touchmade/tide-chart'",
+  "codeSample": "import { useState } from 'react'\nimport { TideChart } from 'touchmade/tide-chart'\n\nconst readings = [\n  { minute: -190, height: 11.2 },\n  { minute: 205, height: 1.9 },\n  { minute: 560, height: 11.6 },\n  { minute: 945, height: 2.2 },\n  { minute: 1290, height: 11.9 },\n  { minute: 1680, height: 1.7 },\n]\n\nexport function SaintMaloTide() {\n  const [minute, setMinute] = useState(440)\n\n  return (\n    <TideChart\n      label=\"Tide in Saint-Malo\"\n      onValueChange={setMinute}\n      readings={readings}\n      sunrise={387}\n      sunset={1302}\n      value={minute}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "readings",
+      "kind": "readonly TideReading[]",
+      "notes": "How high the water stands and when: a minute after midnight and a height, from a tide table or a gauge. The last tide of yesterday, with a minute below 0, and the first of tomorrow, above 1439, carry the line over midnight. A reading may say turn: 'high' or 'low'. Without it, the chart finds the turns between other readings. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The minute of the day the buoy stands at, 0 to 1439, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The minute at the start, when the control decides. Default 720, noon."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(minute: number) => void",
+      "notes": "Runs while a person slides through the day by finger, mouse, key or screen reader, or presses a tide."
+    },
+    {
+      "name": "sunrise",
+      "kind": "number",
+      "notes": "When the sun comes up, in minutes after midnight. With sunset it gives the sky its light. Without both, the sky stays day."
+    },
+    {
+      "name": "sunset",
+      "kind": "number",
+      "notes": "When the sun goes down, in minutes after midnight."
+    },
+    {
+      "name": "longestGap",
+      "kind": "number",
+      "notes": "How many minutes may lie between two readings that are joined by a line. A longer gap stays open and says so. Default 420, seven hours, which fits two high tides a day. With one high tide a day, use 780."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "How many minutes a drag or an arrow key moves by. Default 10. Page Up and Page Down move by an hour."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How high the sea is. Default md."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls it. Default Tide of the day."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<TideChartWords>",
+      "notes": "Your own words for high tide, low tide, rising, falling and a time without a reading. Default in English."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minute: number) => string",
+      "notes": "Writes a minute of the day as a time. By default 24 hours, such as 18:25."
+    },
+    {
+      "name": "formatHeight",
+      "kind": "(height: number) => string",
+      "notes": "Writes a height. By default meters with one decimal in the language of the app, such as 1.9 m."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

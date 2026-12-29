@@ -1,0 +1,96 @@
+{
+  "title": "Punch card",
+  "description": "A loyalty card with real holes. Each punch cuts out a paper dot that falls away, and the card says how many are left.",
+  "showcaseTitle": "Welcome back, Tomás",
+  "showcaseLine": "Press the card at the counter for every coffee.",
+  "showcaseCard": "Café Lapa",
+  "showcaseReward": "Free coffee",
+  "showcaseNew": "Start a new card",
+  "whoTitle": "Who punches",
+  "whoNote": "A press punches the next hole. A card with a value and no onValueChange belongs to your app, and nobody can press it.",
+  "scanName": "Punched by the till",
+  "scanApi": "value={punches}",
+  "scanCard": "Padaria Rosa",
+  "scanReward": "Free loaf",
+  "scanBuy": "Buy three loaves",
+  "scanAgain": "Start again",
+  "fullName": "Full",
+  "fullApi": "total={8} value={8}",
+  "fullCard": "Studio Marvila yoga",
+  "fullReward": "Free class",
+  "shapeTitle": "The punch",
+  "shapeNote": "hole is a circle, a heart or a star. The holes share themselves out in even rows.",
+  "heartName": "Five hearts",
+  "heartApi": "hole=\"heart\" total={5}",
+  "heartCard": "Flowers from Ana",
+  "heartReward": "Free bunch",
+  "starName": "Twenty stars",
+  "starApi": "hole=\"star\" total={20}",
+  "starCard": "Reading summer",
+  "starReward": "A book of your choice",
+  "wordsTitle": "Words and pauses",
+  "wordsNote": "labels replaces the words. disabled keeps the card as it is.",
+  "hebrewName": "From right to left",
+  "hebrewApi": "labels={hebrewWords} total={7}",
+  "hebrewCard": "קפה לוינסקי",
+  "hebrewReward": "קפה במתנה",
+  "pausedName": "Closed for the day",
+  "pausedApi": "disabled",
+  "pausedCard": "Car wash on Rua do Ouro, open again on Monday",
+  "pausedReward": "Free wash with wax and a dry of the inside",
+  "installCommand": "npx touchmade add punch-card",
+  "manualImport": "import { PunchCard } from 'touchmade/punch-card'",
+  "codeSample": "import { useState } from 'react'\nimport { PunchCard } from 'touchmade/punch-card'\n\nexport function CoffeeCard() {\n  const [punches, setPunches] = useState(6)\n\n  return (\n    <PunchCard\n      onValueChange={setPunches}\n      reward=\"Free coffee\"\n      title=\"Café Lapa\"\n      total={10}\n      value={punches}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Whose card it is, at the top. Required."
+    },
+    {
+      "name": "reward",
+      "kind": "string",
+      "notes": "What a full card is worth, at the bottom. Required."
+    },
+    {
+      "name": "total",
+      "kind": "number",
+      "notes": "How many holes the card has. The last one carries a gift. Default 10."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "How many holes are punched, when your app holds the count. Without onValueChange a press does nothing. When it grows by more than one, the dots fall one after the other."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "How many are punched at the start, when the card holds the count. Default 0."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number) => void",
+      "notes": "Runs with the new count after a press. A full card can't be punched again."
+    },
+    {
+      "name": "hole",
+      "kind": "circle | heart | star",
+      "notes": "The shape of the punch. Default circle."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the card as it is. Off by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<PunchCardWords>",
+      "notes": "Your own words for how many are left, a full card and what a screen reader says. Default in English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

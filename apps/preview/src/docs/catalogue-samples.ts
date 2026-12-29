@@ -234,6 +234,7 @@ import { ProgressStepsSample } from './samples/progress-steps-sample'
 import { ProjectTimelineSample } from './samples/project-timeline-sample'
 import { PromptSuggestionsSample } from './samples/prompt-suggestions-sample'
 import { PullToRefreshSample } from './samples/pull-to-refresh-sample'
+import { PunchCardSample } from './samples/punch-card-sample'
 import { QrCodeSample } from './samples/qr-code-sample'
 import { QuestionnaireSample } from './samples/questionnaire-sample'
 import { QuestionsScreenSample } from './samples/questions-screen-sample'
@@ -316,6 +317,7 @@ import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
 import { ThumbMenuSample } from './samples/thumb-menu-sample'
+import { TideChartSample } from './samples/tide-chart-sample'
 import { TiltCardSample } from './samples/tilt-card-sample'
 import { TimePickerSample } from './samples/time-picker-sample'
 import { TimeSlotsSample } from './samples/time-slots-sample'
@@ -564,6 +566,8 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/peek': PeekSample,
   '/components/savings-jar': SavingsJarSample,
   '/components/sun-path': SunPathSample,
+  '/components/tide-chart': TideChartSample,
+  '/components/punch-card': PunchCardSample,
   '/components/departure-board': DepartureBoardSample,
   '/components/approval-card': ApprovalCardSample,
   '/components/thinking-trail': ThinkingTrailSample,
