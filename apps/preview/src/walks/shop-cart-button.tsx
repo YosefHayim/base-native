@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   Animated,
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
@@ -65,9 +66,7 @@ const LARGEST = 1.28
 function useAnswerToMore(count: number) {
   const isMotionReduced = useReducedMotion()
   const countBefore = useRef(count)
-  const [size] = useState(function createSize() {
-    return new Animated.Value(1)
-  })
+  const size = useAnimatedValue(1)
 
   useEffect(
     function answer() {

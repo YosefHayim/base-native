@@ -15,6 +15,7 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -266,9 +267,7 @@ function WheelColumnLane({
   const design = useDesign()
   const timeScale = useTimeScale()
   const choiceHeight = design.controlHeight
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(-restingIndex * choiceHeight)
-  })
+  const shift = useAnimatedValue(-restingIndex * choiceHeight)
   const [shownIndex, setShownIndex] = useState(restingIndex)
   const feltIndex = useRef(restingIndex)
   const laneHost = useRef<ViewInstance>(null)

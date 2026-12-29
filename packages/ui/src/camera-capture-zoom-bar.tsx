@@ -7,6 +7,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { CameraZoomStep } from './camera-capture-zoom'
@@ -47,9 +48,7 @@ export function CameraZoomBar({
   const drag = useRef<ZoomDrag | null>(null)
   const [isHeld, setIsHeld] = useState(false)
   const timeScale = useTimeScale()
-  const [thumbShift] = useState(function createShift() {
-    return new Animated.Value(readThumbShift(place, isRightToLeft))
-  })
+  const thumbShift = useAnimatedValue(readThumbShift(place, isRightToLeft))
 
   const lastPlace = steps.length - 1
   const nearestPlace = Math.round(place)

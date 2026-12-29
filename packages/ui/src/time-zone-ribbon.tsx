@@ -9,6 +9,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -148,9 +149,7 @@ export function TimeZoneRibbon({
   const value = passedValue ?? heldValue
   const latestValue = useRef(value)
   const drag = useRef<RibbonDrag | null>(null)
-  const [minutesAtLine] = useState(function createMinutesAtLine() {
-    return new Animated.Value(value)
-  })
+  const minutesAtLine = useAnimatedValue(value)
 
   const dayWidth = Math.max(width, SHORTEST_DAY)
   const slide = minutesAtLine.interpolate({

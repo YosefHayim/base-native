@@ -9,6 +9,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -93,9 +94,7 @@ export function AudioPlayerWave({
   const [isFocused, setIsFocused] = useState(false)
   const hold = useRef<FingerHold | null>(null)
   const latestScrub = useRef<Scrub | null>(null)
-  const [closing] = useState(function createClosing() {
-    return new Animated.Value(0)
-  })
+  const closing = useAnimatedValue(0)
   // After the finger is gone the wave closes again around this place.
   const [opened, setOpened] = useState({ headPlace: 0, zoom: 1 })
 

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import { LIQUID_FEEL } from './liquid-body'
 import { canUseNativeDriver } from './native-driver'
 import { useTimeScale } from './use-reduced-motion'
@@ -34,12 +34,8 @@ export function ButtonCountDrop({
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const { from, to } = readDropWay(way)
-  const [front] = useState(function createFront() {
-    return new Animated.Value(from)
-  })
-  const [back] = useState(function createBack() {
-    return new Animated.Value(from)
-  })
+  const front = useAnimatedValue(from)
+  const back = useAnimatedValue(from)
 
   useEffect(
     function run() {

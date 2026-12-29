@@ -8,6 +8,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -144,9 +145,7 @@ export function ConfirmSlider({
     canBeAsked: isSlide && isLocked == false,
   })
 
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(readRestingProgress(isAtEnd))
-  })
+  const progress = useAnimatedValue(readRestingProgress(isAtEnd))
 
   const colors = pickColors(variant, design)
   const restingWidth = pickRestingWidth(gesture, design)

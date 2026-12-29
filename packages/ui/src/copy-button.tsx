@@ -5,6 +5,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -146,9 +147,7 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [checkProgress] = useState(function createCheckProgress() {
-    return new Animated.Value(HIDDEN)
-  })
+  const checkProgress = useAnimatedValue(HIDDEN)
 
   useEffect(
     function swapGlyphs() {

@@ -10,6 +10,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -287,9 +288,7 @@ function LikeButton({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [isFocused, setIsFocused] = useState(false)
-  const [fill] = useState(function createFill() {
-    return new Animated.Value(Number(isFilled))
-  })
+  const fill = useAnimatedValue(Number(isFilled))
 
   useEffect(
     function fillOrEmpty() {

@@ -9,6 +9,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -122,9 +123,7 @@ export function TapeMeasure({
   const [motion, setMotion] = useState<TapeMotion>('still')
   const [width, setWidth] = useState(320)
 
-  const [tape] = useState(function createTape() {
-    return new Animated.Value(held)
-  })
+  const tape = useAnimatedValue(held)
 
   const reported = useRef(held)
   const shownStep = useRef(step)

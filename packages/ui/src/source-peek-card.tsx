@@ -15,6 +15,7 @@ import {
   Pressable,
   type PressableInstance,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -153,9 +154,7 @@ export function SourcePeekCard({
   const timeScale = useTimeScale()
   const [pagesHeight, setPagesHeight] = useState(0)
 
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
 
   const isMeasured = pagesHeight > 0
   const cardHeight = pagesHeight + EDGE_WIDTH * 2
@@ -313,9 +312,7 @@ function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
   const timeScale = useTimeScale()
   const [shownPage, setShownPage] = useState(0)
 
-  const [turning] = useState(function createTurning() {
-    return new Animated.Value(0)
-  })
+  const turning = useAnimatedValue(0)
 
   function showPage(page: number) {
     setShownPage(page)

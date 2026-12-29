@@ -16,6 +16,7 @@ import {
   type ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -145,9 +146,7 @@ export function VideoFeed<Clip extends FeedClip>({
   const isPlaying = playing ?? storedPlaying
   const lastIndex = clips.length - 1
 
-  const [scroll] = useState(function createScroll() {
-    return new Animated.Value(shownIndex * size.height)
-  })
+  const scroll = useAnimatedValue(shownIndex * size.height)
 
   // The clip was changed by the app, or the feed got another height.
   useEffect(

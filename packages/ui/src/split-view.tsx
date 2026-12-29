@@ -17,6 +17,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -368,9 +369,7 @@ function useDetailSlide({ isOpen, isStacked, viewWidth }: DetailSlide) {
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const goal = Number(isOpen)
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(goal)
-  })
+  const progress = useAnimatedValue(goal)
 
   useEffect(
     function slideToGoal() {

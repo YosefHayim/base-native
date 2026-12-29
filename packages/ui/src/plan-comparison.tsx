@@ -15,6 +15,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -375,9 +376,7 @@ export function PlanComparison({
 function FoldingRow({ children, open, height }: FoldingRowProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [openShare] = useState(function createOpenShare() {
-    return new Animated.Value(Number(open))
-  })
+  const openShare = useAnimatedValue(Number(open))
 
   useEffect(
     function foldOrUnfold() {
@@ -416,9 +415,7 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
     shift = -shift
   }
 
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(shift)
-  })
+  const place = useAnimatedValue(shift)
 
   useEffect(
     function glideToPlan() {

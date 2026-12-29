@@ -18,6 +18,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -282,15 +283,9 @@ function StoryStage({
   const toldSlides = useRef(new Set<string>())
 
   const place = stories.indexOf(shownStory)
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(place)
-  })
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(Number(isThereAtOnce))
-  })
-  const [wordsOpacity] = useState(function createWordsOpacity() {
-    return new Animated.Value(1)
-  })
+  const position = useAnimatedValue(place)
+  const presence = useAnimatedValue(Number(isThereAtOnce))
+  const wordsOpacity = useAnimatedValue(1)
   const [pull] = useState(function createPull() {
     return new Animated.ValueXY({ x: 0, y: 0 })
   })
@@ -317,9 +312,7 @@ function StoryStage({
     onEnd: goLater,
   })
 
-  const [wholeLine] = useState(function createWholeLine() {
-    return new Animated.Value(1)
-  })
+  const wholeLine = useAnimatedValue(1)
 
   const tellSeen = useEffectEvent(function tellSeen(seenId: string) {
     if (toldSlides.current.has(seenId)) {

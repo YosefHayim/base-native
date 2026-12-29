@@ -11,6 +11,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
@@ -95,9 +96,7 @@ export function ExpandingCardPage({
   const [scrolledAway, setScrolledAway] = useState(0)
 
   // 0 is the card in its place, 1 the open page.
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
   const [pull] = useState(function createPull() {
     return new Animated.ValueXY({ x: 0, y: 0 })
   })

@@ -9,6 +9,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -117,13 +118,9 @@ export function IndexBar({
     return readFirstLetter(groups)
   }
 
-  function createListOpacity() {
-    return new Animated.Value(1)
-  }
-
   const fadeScale = useFadeScale()
   const [heldLetter, setHeldLetter] = useState(createHeldLetter)
-  const [listOpacity] = useState(createListOpacity)
+  const listOpacity = useAnimatedValue(1)
   const [railPan, setRailPan] = useState<ReturnType<
     typeof PanResponder.create
   > | null>(null)

@@ -10,6 +10,7 @@ import {
   type PressableInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -128,10 +129,6 @@ export function SwipeAction({
   const wasSwipedRef = useRef(false)
   const lastPressedOpenRef = useRef<SwipeRest>('shut')
 
-  function createOffset() {
-    return new Animated.Value(0)
-  }
-
   function createHeldRest(): SwipeRest {
     const passedDefault = defaultRest ?? null
     const isMissingDefault = passedDefault == null
@@ -143,10 +140,8 @@ export function SwipeAction({
     return passedDefault
   }
 
-  const [offset] = useState(createOffset)
-  const [leadingInset] = useState(function createLeadingInset() {
-    return new Animated.Value(0)
-  })
+  const offset = useAnimatedValue(0)
+  const leadingInset = useAnimatedValue(0)
   const [trackShift] = useState(function createTrackShift() {
     return Animated.add(offset, leadingInset)
   })

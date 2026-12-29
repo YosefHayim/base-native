@@ -19,6 +19,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -615,9 +616,9 @@ function ToastPlate({
   const timeScale = useTimeScale()
   const edge = useContext(sharedEdge)
 
-  const [opacity] = useState(createHiddenAmount)
-  const [presence] = useState(createHiddenAmount)
-  const [room] = useState(createFullAmount)
+  const opacity = useAnimatedValue(0)
+  const presence = useAnimatedValue(0)
+  const room = useAnimatedValue(1)
   const [plateHeight, setPlateHeight] = useState(0)
   // A toast that changes starts a new round, so it takes its room again.
   const [foldingRound, setFoldingRound] = useState<number | null>(null)
@@ -1349,14 +1350,6 @@ function describeLooks(design: Design) {
 }
 
 type Looks = ReturnType<typeof describeLooks>
-
-function createHiddenAmount() {
-  return new Animated.Value(0)
-}
-
-function createFullAmount() {
-  return new Animated.Value(1)
-}
 
 // Built pages are drawn before anyone called for a toast.
 const noToasts: readonly ShownToast[] = []

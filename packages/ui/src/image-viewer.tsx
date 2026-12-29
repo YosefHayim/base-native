@@ -18,6 +18,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -411,15 +412,9 @@ export function ImageViewer({
   const lastPlaceRef = useRef(shownPlace)
   const changePlaceRef = useRef<PlaceChanger>(ignorePlace)
   const applyZoomRef = useRef<ZoomApplier>(ignoreZoom)
-  const [acrossMotion] = useState(function createAcrossMotion() {
-    return new Animated.Value(0)
-  })
-  const [downMotion] = useState(function createDownMotion() {
-    return new Animated.Value(0)
-  })
-  const [zoomMotion] = useState(function createZoomMotion() {
-    return new Animated.Value(MIN_ZOOM)
-  })
+  const acrossMotion = useAnimatedValue(0)
+  const downMotion = useAnimatedValue(0)
+  const zoomMotion = useAnimatedValue(MIN_ZOOM)
   const isOpenRef = useRef(shownOpen)
 
   const changePlace = useCallback(

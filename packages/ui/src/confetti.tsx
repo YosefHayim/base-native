@@ -14,6 +14,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -202,9 +203,7 @@ export function Confetti({
 function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function playShower() {

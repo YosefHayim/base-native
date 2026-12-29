@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet } from 'react-native'
+import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { useDesign } from './design-provider'
 import { IdentityPiece, Unmirrored } from './identity-check-piece'
@@ -165,9 +165,7 @@ interface TurningCardProps {
 function TurningCard({ frame }: TurningCardProps) {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
   const [hasTurned, setHasTurned] = useState(false)
 
   useEffect(

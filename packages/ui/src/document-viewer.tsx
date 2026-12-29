@@ -18,6 +18,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -160,8 +161,8 @@ export function DocumentViewer({
   const stretchFocus = useRef<DeskPoint>({ across: 0, down: 0 })
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [progress] = useState(createStart)
-  const [scale] = useState(createWholeScale)
+  const progress = useAnimatedValue(0)
+  const scale = useAnimatedValue(1)
   const [stand, setStand] = useState<Stand | null>(null)
   const [frameWidth, setFrameWidth] = useState(FIRST_DESK.width)
   const [desk, setDesk] = useState<DeskSize>(FIRST_DESK)
@@ -856,14 +857,6 @@ export function DocumentViewer({
       )}
     </View>
   )
-}
-
-function createStart() {
-  return new Animated.Value(0)
-}
-
-function createWholeScale() {
-  return new Animated.Value(1)
 }
 
 function settle(scale: Animated.Value, settleScale: number) {

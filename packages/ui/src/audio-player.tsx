@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -525,9 +526,7 @@ function SkipButton({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(0)
-  })
+  const turn = useAnimatedValue(0)
 
   let turnedDegrees = '50deg'
 

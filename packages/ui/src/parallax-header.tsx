@@ -15,6 +15,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -64,9 +65,7 @@ const drawnPicture = createContext<ReactNode>(null)
 
 // For a page that scrolls by itself, such as a FlatList.
 export function useParallax(): Parallax {
-  const [scrolledDown] = useState(function createScrolledDown() {
-    return new Animated.Value(0)
-  })
+  const scrolledDown = useAnimatedValue(0)
 
   function onScroll({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) {
     scrolledDown.setValue(nativeEvent.contentOffset.y)
@@ -389,9 +388,7 @@ function PictureShade() {
 function usePull(isMotionReduced: boolean) {
   const scrollTop = useRef(0)
   const fingerStart = useRef({ pageX: 0, pageY: 0 })
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
 
   const canPull = Platform.OS != 'ios' && isMotionReduced == false
 

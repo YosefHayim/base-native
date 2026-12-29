@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
 import type { Design } from './design'
@@ -156,9 +162,7 @@ function MovedMark({ moved }: MovedMarkProps) {
 
 export function useGlidingPlace(top: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
   useEffect(
     function glideToPlace() {

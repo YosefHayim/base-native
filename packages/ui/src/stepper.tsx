@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -108,14 +109,10 @@ export function Stepper({
     return clampStepperAmount(defaultValue, min, max, step)
   }
 
-  function createAmountOpacity() {
-    return new Animated.Value(1)
-  }
-
   const [heldAmount, setHeldAmount] = useState(createHeldAmount)
   const [typedAmount, setTypedAmount] = useState<string | null>(null)
   const [isAmountFocused, setIsAmountFocused] = useState(false)
-  const [amountOpacity] = useState(createAmountOpacity)
+  const amountOpacity = useAnimatedValue(1)
   const fadeScale = useFadeScale()
 
   function readDraftAmount(): number | null {

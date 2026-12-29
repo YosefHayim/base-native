@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
+import {
+  Animated,
+  Platform,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+} from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
 
@@ -116,10 +122,6 @@ export async function writeClipboardSample(sample: string): Promise<boolean> {
   }
 }
 
-function createHiddenMark() {
-  return new Animated.Value(0)
-}
-
 function bumpCopyCount(count: number) {
   return count + 1
 }
@@ -177,7 +179,7 @@ export function CopyCodeButton({
   copiedLabel,
   onCopied,
 }: CopyCodeButtonProps) {
-  const [markProgress] = useState(createHiddenMark)
+  const markProgress = useAnimatedValue(0)
   const [markPhase, setMarkPhase] = useState<MarkPhase>('idle')
   const [copyCount, setCopyCount] = useState(0)
   const isShowingMark = markPhase == 'shown'

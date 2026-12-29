@@ -6,6 +6,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -112,9 +113,7 @@ export function ProfileScreen({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const [screenWidth, setScreenWidth] = useState(0)
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(0)
-  })
+  const scrolled = useAnimatedValue(0)
   const [handleScroll] = useState(function createScrollHandler() {
     return Animated.event(
       [{ nativeEvent: { contentOffset: { y: scrolled } } }],

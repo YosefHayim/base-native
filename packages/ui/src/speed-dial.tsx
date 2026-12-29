@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -142,12 +143,8 @@ export function SpeedDial({
   )
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const [reveal] = useState(function createReveal() {
-    return new Animated.Value(pickReveal(isOpen))
-  })
-  const [rise] = useState(function createRise() {
-    return new Animated.Value(pickRise(isOpen))
-  })
+  const reveal = useAnimatedValue(pickReveal(isOpen))
+  const rise = useAnimatedValue(pickRise(isOpen))
 
   useEffect(
     function playReveal() {

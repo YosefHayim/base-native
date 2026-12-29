@@ -6,6 +6,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -245,9 +246,7 @@ function NavBarTrailing({
 function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   const looks = useLooks(describeLooks)
   const fadeScale = useFadeScale()
-  const [wash] = useState(function createWash() {
-    return new Animated.Value(washResting)
-  })
+  const wash = useAnimatedValue(washResting)
 
   function handlePressIn() {
     fadeNavBarWash(wash, washPressed, fadeScale)

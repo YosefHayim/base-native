@@ -6,6 +6,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -253,9 +254,7 @@ function WaveEnd({ distance, travel, waveHeight, measures }: WaveEndProps) {
 }
 
 function useTravel(isMoving: boolean): Animated.Value {
-  const [travel] = useState(function createTravel() {
-    return new Animated.Value(0)
-  })
+  const travel = useAnimatedValue(0)
 
   useEffect(
     function keepTravelling() {

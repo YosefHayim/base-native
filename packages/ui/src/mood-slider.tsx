@@ -8,6 +8,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -318,9 +319,7 @@ export function MoodSlider({
 function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [movingPlace] = useState(function createPlace() {
-    return new Animated.Value(place)
-  })
+  const movingPlace = useAnimatedValue(place)
 
   useEffect(
     function moveRibbon() {
@@ -397,12 +396,8 @@ function useFaceMotion(chosenMood: number, isDragging: boolean) {
   const isMotionReduced = useReducedMotion()
   const [shownMood, setShownMood] = useState(chosenMood)
   const [slowMood, setSlowMood] = useState(chosenMood)
-  const [ball] = useState(function createBall() {
-    return new Animated.Value(chosenMood)
-  })
-  const [slowPoint] = useState(function createSlowPoint() {
-    return new Animated.Value(chosenMood)
-  })
+  const ball = useAnimatedValue(chosenMood)
+  const slowPoint = useAnimatedValue(chosenMood)
 
   useEffect(
     function drawEveryMove() {

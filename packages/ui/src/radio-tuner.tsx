@@ -9,6 +9,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -242,9 +243,7 @@ function Tuner({
   const [motion, setMotion] = useState<StripMotion>('still')
   const [width, setWidth] = useState(300)
 
-  const [strip] = useState(function createStrip() {
-    return new Animated.Value(position)
-  })
+  const strip = useAnimatedValue(position)
 
   const lastTold = useRef(heldPosition)
   const drag = useRef({

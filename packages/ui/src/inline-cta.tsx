@@ -12,6 +12,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -509,9 +510,7 @@ function useLeaving(onClose: (() => void) | undefined) {
   const [fullHeight, setFullHeight] = useState(0)
   const [isLeaving, setIsLeaving] = useState(false)
   const [hasLeft, setHasLeft] = useState(false)
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(1)
-  })
+  const presence = useAnimatedValue(1)
 
   const tellTheApp = useEffectEvent(function tellTheApp() {
     onClose?.()

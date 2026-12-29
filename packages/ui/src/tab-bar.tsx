@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -307,9 +308,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(readIndicatorShift(frame))
-  })
+  const shift = useAnimatedValue(readIndicatorShift(frame))
   const hasPlaced = useRef(false)
 
   useEffect(

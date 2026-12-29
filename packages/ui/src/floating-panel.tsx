@@ -22,6 +22,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -874,9 +875,7 @@ const FADE_DISTANCE = 8
 function useClassicFade(isClassic: boolean, style: StyleProp<ViewStyle>) {
   const timeScale = useTimeScale()
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function fadeIn() {

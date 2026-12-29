@@ -9,6 +9,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -193,16 +194,10 @@ export function MiniPlayer({
   const wasOpen = useRef(isOpen)
 
   // 0 is the bar, 1 the grown player.
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const growth = useAnimatedValue(Number(isOpen))
   // 0 is the large cover, 1 the small one with the panel under it.
-  const [panelShare] = useState(function createPanelShare() {
-    return new Animated.Value(Number(isPanelOpen))
-  })
-  const [liveliness] = useState(function createLiveliness() {
-    return new Animated.Value(Number(playing))
-  })
+  const panelShare = useAnimatedValue(Number(isPanelOpen))
+  const liveliness = useAnimatedValue(Number(playing))
 
   if (isOpen && isGrown == false) {
     setIsGrown(true)

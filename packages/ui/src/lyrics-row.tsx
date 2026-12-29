@@ -1,10 +1,11 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect } from 'react'
 import {
   Animated,
   Easing,
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -54,12 +55,8 @@ export const LyricsRowView = memo(function LyricsRowView({
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
-  const [glow] = useState(function createGlow() {
-    return new Animated.Value(light)
-  })
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(Number(isActive))
-  })
+  const glow = useAnimatedValue(light)
+  const growth = useAnimatedValue(Number(isActive))
 
   useEffect(
     function followLight() {

@@ -15,6 +15,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -374,9 +375,7 @@ function useGlide(goal: number, place: number): Animated.Value {
   const timeScale = useTimeScale()
   const shownPlace = useRef(place)
   const isGliding = useRef(false)
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(goal)
-  })
+  const position = useAnimatedValue(goal)
 
   useEffect(
     function goToGoal() {

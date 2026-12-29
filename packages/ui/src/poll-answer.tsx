@@ -5,6 +5,7 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { Avatar } from './avatar'
@@ -282,9 +283,7 @@ const MOST_FACES = 3
 
 function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
   const timeScale = useTimeScale()
-  const [moving] = useState(function createMoving() {
-    return new Animated.Value(amount)
-  })
+  const moving = useAnimatedValue(amount)
 
   useEffect(
     function moveToAmount() {

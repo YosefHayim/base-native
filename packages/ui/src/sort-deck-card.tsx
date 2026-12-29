@@ -6,6 +6,7 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -71,9 +72,7 @@ export function SortDeckCard({
     return new Animated.ValueXY(start)
   })
 
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
+  const sunk = useAnimatedValue(depth)
 
   // onGone is new on every picture and must not restart the flight. releases and
   // seenAs are there to send a card home after a drag that decided nothing.

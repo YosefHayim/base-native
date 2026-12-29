@@ -10,6 +10,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -84,9 +85,7 @@ export function WelcomeScreen({
   const firstOffset = readPageOffset(0)
   const offsetPerPage = readPageOffset(1) - firstOffset
 
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(firstOffset)
-  })
+  const scrolled = useAnimatedValue(firstOffset)
 
   const turned = Animated.divide(
     Animated.subtract(scrolled, firstOffset),

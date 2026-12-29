@@ -4,6 +4,7 @@ import {
   Easing,
   type EasingFunction,
   type StyleProp,
+  useAnimatedValue,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
@@ -85,9 +86,7 @@ export function Entrance({
   const isRightToLeft = useRightToLeft()
   const shownPreset = preset ?? motion.entrance ?? USUAL_ENTRANCE
   const [hasLanded, setHasLanded] = useState(shownPreset == 'none')
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   const movement = pickMovement(shownPreset, isMotionReduced)
   let { milliseconds } = movement

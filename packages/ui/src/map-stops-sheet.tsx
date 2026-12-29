@@ -6,6 +6,7 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { isScreenReaderClick } from './confirm-slider'
@@ -67,9 +68,7 @@ export function MapStopsSheet({
   // A short list needs less of the sheet. Until it is measured, it is long.
   const openShift = Math.max(mostListHeight - listHeight, 0)
 
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(pickRest())
-  })
+  const shift = useAnimatedValue(pickRest())
 
   function pickRest() {
     if (open) {

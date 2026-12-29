@@ -16,6 +16,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -338,8 +339,8 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const stepIndex = useStepIndex()
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const [opacity] = useState(createHiddenOpacity)
-  const [slide] = useState(createStepSlide)
+  const opacity = useAnimatedValue(0)
+  const slide = useAnimatedValue(STEP_SLIDE_DISTANCE)
   const isCurrentStep = stepIndex == shared.stepIndex
 
   useEffect(
@@ -939,14 +940,6 @@ function callPress(onPress: (() => void) | undefined) {
   }
 
   onPress()
-}
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function createStepSlide() {
-  return new Animated.Value(STEP_SLIDE_DISTANCE)
 }
 
 function playStepEntrance({

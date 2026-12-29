@@ -8,6 +8,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -127,12 +128,8 @@ export function PriceRange({
   const lowestTarget = readPriceShare(lowest, scale)
   const highestTarget = readPriceShare(highest, scale)
 
-  const [lowestShare] = useState(function createLowestShare() {
-    return new Animated.Value(lowestTarget)
-  })
-  const [highestShare] = useState(function createHighestShare() {
-    return new Animated.Value(highestTarget)
-  })
+  const lowestShare = useAnimatedValue(lowestTarget)
+  const highestShare = useAnimatedValue(highestTarget)
 
   useEffect(
     function settleHandles() {
@@ -443,9 +440,7 @@ function RangeHandle({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
-  const [size] = useState(function createSize() {
-    return new Animated.Value(1)
-  })
+  const size = useAnimatedValue(1)
 
   useEffect(
     function growUnderFinger() {

@@ -4,6 +4,7 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -182,9 +183,7 @@ function LastPoint({ height, size }: LastPointProps) {
   const timeScale = useTimeScale()
   const [knownHeight, setKnownHeight] = useState(height)
   const [changeCount, setChangeCount] = useState(0)
-  const [ring] = useState(function createRing() {
-    return new Animated.Value(1)
-  })
+  const ring = useAnimatedValue(1)
 
   const point = useGlide({
     start: { height, strength: 0 },

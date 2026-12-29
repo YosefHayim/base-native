@@ -1,9 +1,10 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import {
-  Animated,
+  type Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -118,9 +119,7 @@ export function DeleteAccountScreen({
   const [isDeleted, setIsDeleted] = useState(false)
   const { isSending, problem, send } = useScreenSend(words.failed)
 
-  const [holdProgress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const holdProgress = useAnimatedValue(0)
 
   function deleteAccount() {
     send(async function askApp() {

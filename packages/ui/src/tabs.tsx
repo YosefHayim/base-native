@@ -21,6 +21,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -258,9 +259,7 @@ export function Tabs({
   })
   const selectedPage = Math.max(pageTabs.indexOf(selectedTab ?? ''), 0)
 
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(selectedPage)
-  })
+  const position = useAnimatedValue(selectedPage)
 
   if (swipeable == false) {
     const shared: TabsShared = {
@@ -770,7 +769,7 @@ export function TabsContent({
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
   const fadeScale = useFadeScale()
-  const [opacity] = useState(createHiddenOpacity)
+  const opacity = useAnimatedValue(0)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
 
   useEffect(
@@ -1471,10 +1470,6 @@ function placeIndicator(motion: IndicatorMotion) {
 
   motion.shift.setValue(nextShift)
   motion.span.setValue(nextSpan)
-}
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
 }
 
 function playPanelEntrance(opacity: Animated.Value, fadeScale: number) {

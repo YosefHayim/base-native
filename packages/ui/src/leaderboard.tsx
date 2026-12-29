@@ -3,6 +3,7 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -64,9 +65,7 @@ export function Leaderboard({
   const looks = useLooks(describeLooks)
   const words = useWords('leaderboard', englishWords, { you: ownLabel })
   const locale = useLocale()
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(0)
-  })
+  const scrolled = useAnimatedValue(0)
 
   const rankedPlayers = rankPlayers(players)
   let podiumCount = 0

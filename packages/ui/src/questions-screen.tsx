@@ -11,6 +11,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputInstance,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -603,9 +604,7 @@ function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [height] = useState(function createHeight() {
-    return new Animated.Value(fullHeight)
-  })
+  const height = useAnimatedValue(fullHeight)
 
   useEffect(
     function growToHeight() {

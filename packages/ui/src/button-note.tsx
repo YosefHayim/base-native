@@ -9,6 +9,7 @@ import {
   Animated,
   Easing,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
 } from 'react-native'
@@ -52,9 +53,7 @@ export function ButtonNote({
   const note = useRef<ViewInstance>(null)
   const [place, setPlace] = useState<ButtonNotePlace | null>(null)
   const [noteSize, setNoteSize] = useState({ width: 0, height: 0 })
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(0)
-  })
+  const arrival = useAnimatedValue(0)
   const [mostWidth, setMostWidth] = useState(MOST_WIDTH)
 
   useLayoutEffect(

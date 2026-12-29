@@ -16,6 +16,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -139,9 +140,7 @@ export function NotificationStack({
   const [pressCount, setPressCount] = useState(0)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [hasChanged, setHasChanged] = useState(false)
-  const [pileShift] = useState(function createPileShift() {
-    return new Animated.Value(0)
-  })
+  const pileShift = useAnimatedValue(0)
 
   const count = notifications.length
   const isPile = count > 1
@@ -157,9 +156,7 @@ export function NotificationStack({
     spokenCount = `${count} ${countLabel}`
   }
 
-  const [shownHeight] = useState(function createShownHeight() {
-    return new Animated.Value(height)
-  })
+  const shownHeight = useAnimatedValue(height)
 
   if (knownList != listKey) {
     setKnownList(listKey)
@@ -354,9 +351,7 @@ function StackCard({
   const isBehind = isPile && isOpen == false && index > 0
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const [cardShift] = useState(function createCardShift() {
-    return new Animated.Value(0)
-  })
+  const cardShift = useAnimatedValue(0)
 
   const [moves] = useState(function createMoves() {
     if (arrives) {

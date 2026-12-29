@@ -14,6 +14,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -452,9 +453,7 @@ export function LooseSticker({
 
 // The fold is drawn anew at every step, so its number has to reach React too.
 function useMovingNumber(start: number) {
-  const [moving] = useState(function createMovingNumber() {
-    return new Animated.Value(start)
-  })
+  const moving = useAnimatedValue(start)
   const [shown, setShown] = useState(start)
   const value = useRef(start)
 

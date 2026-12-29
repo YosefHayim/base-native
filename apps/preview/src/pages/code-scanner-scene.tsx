@@ -4,6 +4,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, {
@@ -129,9 +130,7 @@ export function CodeScannerScene({
 function SlidingTicket({ name }: TicketProps) {
   const isMotionReduced = useReducedMotion()
   const [height, setHeight] = useState(0)
-  const [way] = useState(function createWay() {
-    return new Animated.Value(1)
-  })
+  const way = useAnimatedValue(1)
   const isMeasured = height > 0
 
   function rememberHeight(event: LayoutChangeEvent) {

@@ -7,6 +7,7 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { Announcement } from './announcement'
@@ -328,9 +329,7 @@ interface FlightProps {
 function Flight({ framed, finder, slot, children, onLand }: FlightProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   const start = {
     ...framed.frame,

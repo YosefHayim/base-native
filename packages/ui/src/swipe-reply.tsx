@@ -7,6 +7,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -90,12 +91,8 @@ export function SwipeReply({
     return watchHeldClicks(place.current, wasPulled)
   }, [])
 
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
-  const [tick] = useState(function createTick() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
+  const tick = useAnimatedValue(0)
 
   let direction = 1
 

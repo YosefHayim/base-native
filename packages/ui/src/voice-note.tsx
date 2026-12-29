@@ -13,6 +13,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -184,10 +185,7 @@ export function VoiceNote({
   const [ownPlaying, setOwnPlaying] = useState(false)
   const [ownPosition, setOwnPosition] = useState(0)
   const [ownTrim, setOwnTrim] = useState({ start: 0, end: Infinity })
-  const [scatter] = useState(function createScatter() {
-    // Fallen, so the quiet recorder shows its words and no bars.
-    return new Animated.Value(Number(firstState != 'locked'))
-  })
+  const scatter = useAnimatedValue(Number(firstState != 'locked'))
 
   // Read by the handlers, so two events before the next drawing run once.
   const currentState = useRef(firstState)
@@ -714,9 +712,7 @@ function HoldButton({
   const isMotionReduced = useReducedMotion()
   const grab = useRef({ pageX: 0, pageY: 0, time: 0, wasLocked: false })
   const hasPointerPressed = useRef(false)
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
 
   useEffect(
     function takeFocus() {

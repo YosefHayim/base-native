@@ -4,6 +4,7 @@ import {
   type GestureResponderEvent,
   Platform,
   type PointerEvent,
+  useAnimatedValue,
 } from 'react-native'
 import { canUseNativeDriver } from './native-driver'
 
@@ -54,8 +55,8 @@ export function useSwipeAway({
   onSwipeAway,
   onTap,
 }: SwipeAwaySettings) {
-  const [across] = useState(createStillOffset)
-  const [down] = useState(createStillOffset)
+  const across = useAnimatedValue(0)
+  const down = useAnimatedValue(0)
   const [isTouched, setIsTouched] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [isSwiping, setIsSwiping] = useState(false)
@@ -302,10 +303,6 @@ export const swipePlateLook =
 
 // The words can still be selected with a mouse, as before.
 export const swipeWordsLook = IS_WEB && ({ userSelect: 'text' } as const)
-
-function createStillOffset() {
-  return new Animated.Value(0)
-}
 
 function refuseToLetGo() {
   return false

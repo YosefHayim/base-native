@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import {
   Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -57,9 +57,7 @@ export function keepAppBarCommands<Command>(
 function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   const looks = useLooks(describeLooks)
   const fadeScale = useFadeScale()
-  const [wash] = useState(function createWash() {
-    return new Animated.Value(washResting)
-  })
+  const wash = useAnimatedValue(washResting)
 
   function handlePressIn() {
     const isPressBlocked = command.disabled

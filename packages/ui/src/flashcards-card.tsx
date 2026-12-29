@@ -4,6 +4,7 @@ import {
   Easing,
   type GestureResponderEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -82,18 +83,10 @@ export function FlashcardsCard({
     latest: NO_TOUCH,
   })
 
-  const [across] = useState(function createAcross() {
-    return new Animated.Value(readSidePlace(arriving) * forward * width)
-  })
-  const [down] = useState(function createDown() {
-    return new Animated.Value(0)
-  })
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
-  const [shade] = useState(function createShade() {
-    return new Animated.Value(1)
-  })
+  const across = useAnimatedValue(readSidePlace(arriving) * forward * width)
+  const down = useAnimatedValue(0)
+  const sunk = useAnimatedValue(depth)
+  const shade = useAnimatedValue(1)
   const wasTurned = useRef(isTurned)
 
   // A card that stands on its edge has no shadow as wide as it is lying down.
