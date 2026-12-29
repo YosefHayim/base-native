@@ -78,9 +78,7 @@ interface MotionPlan {
 const STANDS_STILL: Moves = {}
 const SHEET_MIDDLE: Point = { x: SHEET_WIDTH / 2, y: SHEET_HEIGHT / 2 }
 
-const SharedStage = createContext<Stage | null>(null)
-
-export const StageProvider = SharedStage
+export const SharedStage = createContext<Stage | null>(null)
 
 export function Drawing({ children, clip }: DrawingProps) {
   // A paint address breaks on the colons that useId puts in.
