@@ -1,4 +1,9 @@
-import { type GestureResponderEvent, StyleSheet, View } from 'react-native'
+import {
+  type GestureResponderEvent,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -26,27 +31,43 @@ export function PlacesMapCredit({ tiles }: PlacesMapCreditProps) {
     }
   }
 
-  return (
+  const plate = (
     <View style={looks.plate}>
-      {creditHref == null && <Text style={looks.words}>{credit}</Text>}
-      {creditHref != null && (
-        <Text
-          accessibilityRole="link"
-          onPress={handlePress}
-          style={looks.words}
-          {...describeWebLink(creditHref)}
-        >
-          {credit}
-        </Text>
-      )}
+      <Text style={looks.words}>{credit}</Text>
     </View>
+  )
+
+  if (creditHref == null) {
+    return <View style={looks.end}>{plate}</View>
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={handlePress}
+      style={[looks.end, looks.touch]}
+      {...describeWebLink(creditHref)}
+    >
+      {plate}
+    </Pressable>
   )
 }
 
+const TOUCH_SIDE = 44
+
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    plate: {
+    end: {
       alignSelf: 'flex-end',
+    },
+    // The plate stays small in the corner, and a finger may land above it.
+    touch: {
+      minWidth: TOUCH_SIDE,
+      minHeight: TOUCH_SIDE,
+      alignItems: 'flex-end',
+      justifyContent: 'flex-end',
+    },
+    plate: {
       paddingHorizontal: 8,
       paddingVertical: 3,
       borderRadius: design.radiusMedium,

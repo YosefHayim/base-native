@@ -3,6 +3,17 @@ import type { MapSpot } from './places-map-camera'
 const KEY_REACH = 90
 const KEY_REACH_WITH_SHIFT = 270
 
+interface HeldKeys {
+  altKey: boolean
+  ctrlKey: boolean
+  metaKey: boolean
+}
+
+// Such as Command and plus, which makes the whole page larger.
+export function isBrowserShortcut({ altKey, ctrlKey, metaKey }: HeldKeys) {
+  return altKey || ctrlKey || metaKey
+}
+
 export function readZoomKey(key: string): number {
   switch (key) {
     // The same key as plus, without Shift.

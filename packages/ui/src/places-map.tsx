@@ -1,6 +1,8 @@
 import {
   type ComponentRef,
   type ReactNode,
+  useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -18,7 +20,6 @@ import {
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useLanguage, useLooks } from './design-provider'
-import { useKeepsPageSize } from './document-viewer-pinch'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
 import type { MapPoint } from './location-picker-points'
@@ -40,16 +41,18 @@ import {
   type PlacesGroup,
   projectPlaces,
 } from './places-map-groups'
-import { readKeyWay, readZoomKey } from './places-map-keys'
+import { PlacesMapHint, useShortHint } from './places-map-hint'
+import { isBrowserShortcut, readKeyWay, readZoomKey } from './places-map-keys'
 import { PlacesMapLayer } from './places-map-layer'
 import { PANEL_WIDTH, PlacesMapList, type ShowAll } from './places-map-list'
+import { usePageFinger } from './places-map-page'
 import type { MapTiles } from './places-map-tiles'
 import { englishPlacesMapWords, type PlacesMapWords } from './places-map-words'
 import { Text } from './text'
 import { usePlacesMapCamera } from './use-places-map-camera'
 import { usePlacesMapTouch } from './use-places-map-touch'
 import { useWords } from './use-words'
-import { neverScrolls } from './web-touches'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { MapPoint } from './location-picker-points'
 export type { MapPlace } from './places-map-groups'
@@ -77,6 +80,9 @@ interface PlacesMapProps {
   onFindMyPlace?: () => Promise<MapPoint | null>
   // More about the chosen place, under its title.
   renderPlace?: (place: MapPlace) => ReactNode
+  // On an iPhone, turn off scrollEnabled of the page around the map while it is
+  // true.
+  onLiftedChange?: (lifted: boolean) => void
   labels?: Partial<PlacesMapWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -95,6 +101,7 @@ export function PlacesMap({
   largestZoom = pickLargestZoom(tiles),
   onFindMyPlace,
   renderPlace,
+  onLiftedChange,
   labels,
   style,
   entrance,
@@ -122,6 +129,8 @@ export function PlacesMap({
     chosenId = value
   }
 
+  const shownId = useRef(chosenId)
+
   const projectedPlaces = useMemo(
     function project() {
       return projectPlaces(places)
@@ -146,7 +155,17 @@ export function PlacesMap({
     largestZoom,
     onSettle: handleSettle,
   })
-  const touch = usePlacesMapTouch({ ...view, mapRef, size, onTap: handleTap })
+  const fingerHint = useShortHint()
+  const isPageFinger = usePageFinger(mapRef)
+  const touch = usePlacesMapTouch({
+    ...view,
+    mapRef,
+    size,
+    isPageFinger,
+    onTap: handleTap,
+    onPageFinger: fingerHint.show,
+    onLiftedChange,
+  })
 
   const placesInView = findPlacesInView(projectedPlaces, view.camera, size)
   const viewTitle = describePlacesInView(placesInView.length)
@@ -154,7 +173,31 @@ export function PlacesMap({
     return place.id == chosenId
   })
 
-  useKeepsPageSize(mapRef)
+  function glideToPlace(place: MapPlace) {
+    const point = projectPoint(place)
+
+    // The card covers the lower part of the map.
+    if (isPlaceBeside(point, view.camera, size)) {
+      view.glideTo({ ...point, zoom: view.camera.zoom })
+    }
+  }
+
+  const bringIntoView = useEffectEvent(function bringIntoView() {
+    if (chosenPlace != null) {
+      glideToPlace(chosenPlace)
+    }
+  })
+
+  // The app can choose a place too, anywhere in the world.
+  useEffect(
+    function followChoice() {
+      if (chosenId != shownId.current) {
+        shownId.current = chosenId
+        bringIntoView()
+      }
+    },
+    [chosenId],
+  )
 
   // The wheel scrolls the page until the map was pressed once. A pinch on a
   // trackpad always means the map.
@@ -190,12 +233,22 @@ export function PlacesMap({
   function handleSettle(camera: MapCamera) {
     const nextPlaces = findPlacesInView(projectedPlaces, camera, size)
 
+    forgetProblem()
     setNews(describePlacesInView(nextPlaces.length))
     onViewChange?.({ ...findPoint(camera), zoom: camera.zoom })
   }
 
+  // The message has done its work once somebody goes on.
+  function forgetProblem() {
+    if (myPlace == 'missing') {
+      setMyPlace('unknown')
+    }
+  }
+
   function choose(place: MapPlace | null) {
     const nextId = place?.id ?? null
+
+    forgetProblem()
 
     if (nextId == chosenId) {
       return
@@ -209,13 +262,7 @@ export function PlacesMap({
     setList('closed')
     choose(place)
     setNews(place.title)
-
-    const point = projectPoint(place)
-
-    // The card covers the lower part of the map.
-    if (isPlaceBeside(point, view.camera, size)) {
-      view.glideTo({ ...point, zoom: view.camera.zoom })
-    }
+    glideToPlace(place)
   }
 
   function handleTap() {
@@ -224,6 +271,10 @@ export function PlacesMap({
   }
 
   function handleGroupPress(group: PlacesGroup) {
+    if (touch.wasJustDragged.current) {
+      return
+    }
+
     const [firstPlace] = group.places
 
     isInUse.current = true
@@ -259,13 +310,19 @@ export function PlacesMap({
     listButton.current?.focus()
   }
 
+  // The row that had the focus goes away with the list.
+  function handleListChoose(place: MapPlace) {
+    choosePlace(place)
+    listButton.current?.focus()
+  }
+
   function handleCardClose() {
     choose(null)
     listButton.current?.focus()
   }
 
   function handleShowAll() {
-    setList('closed')
+    handleListClose()
     view.glideTo(
       fitCamera(projectedPlaces, { size, largestZoom: closestStart }),
     )
@@ -277,11 +334,13 @@ export function PlacesMap({
 
   async function handleFindMyPlace() {
     setMyPlace('looking')
+    setNews('')
 
     const foundPlace = await askForMyPlace(onFindMyPlace)
 
     if (foundPlace == null) {
       setMyPlace('missing')
+      setNews(words.myPlaceFailed)
       return
     }
 
@@ -295,6 +354,11 @@ export function PlacesMap({
   // A map is never mirrored, so the arrows mean the same in every language.
   function handleKeyDown(event: KeyDownEvent) {
     const { key, shiftKey } = event.nativeEvent
+
+    if (isBrowserShortcut(event.nativeEvent)) {
+      return
+    }
+
     const steps = readZoomKey(key)
     const way = readKeyWay(key, shiftKey)
 
@@ -345,8 +409,8 @@ export function PlacesMap({
         onLayout={handleLayout}
         onPointerLeave={handlePointerLeave}
         ref={mapRef}
-        style={[looks.map, neverScrolls]}
-        {...touch}
+        style={[looks.map, scrollsUpAndDown]}
+        {...touch.answers}
       >
         <View
           accessibilityLabel={words.map}
@@ -371,6 +435,8 @@ export function PlacesMap({
           />
         )}
       </View>
+
+      {fingerHint.isShown && <PlacesMapHint words={words.useTwoFingers} />}
 
       <View pointerEvents="box-none" style={looks.top}>
         <View pointerEvents="box-none" style={looks.topStart}>
@@ -412,7 +478,7 @@ export function PlacesMap({
           <PlacesMapList
             chosenId={chosenId}
             closeLabel={words.close}
-            onChoose={choosePlace}
+            onChoose={handleListChoose}
             onClose={handleListClose}
             places={listedPlaces}
             showAll={showAll}
@@ -432,7 +498,7 @@ export function PlacesMap({
         )}
       </View>
 
-      <Announcement words={readNews(news, myPlace, words)} />
+      <Announcement words={news} />
     </Entrance>
   )
 }
@@ -453,18 +519,6 @@ function readPoint(myPlace: MyPlace): MapPoint | null {
   }
 
   return myPlace
-}
-
-function readNews(
-  news: string,
-  myPlace: MyPlace,
-  words: PlacesMapWords,
-): string {
-  if (myPlace == 'missing') {
-    return words.myPlaceFailed
-  }
-
-  return news
 }
 
 // The own ground knows no streets, so closer than this it would be empty.

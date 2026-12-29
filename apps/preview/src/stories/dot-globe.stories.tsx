@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import type { ComponentProps } from 'react'
-import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { type ComponentProps, Profiler } from 'react'
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
@@ -9,7 +9,7 @@ import { DotGlobe } from 'touchmade/dot-globe'
 import copy from '@/copy/dot-globe.json'
 import { DotGlobeShowcase } from '@/pages/dot-globe-showcase'
 
-import { wait } from '@/stories/wait'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const LISBON = { latitude: 38.72, longitude: -9.14 }
 const PACIFIC = { latitude: 20, longitude: -160 }
@@ -195,6 +195,101 @@ async function hasNoStopButton({ canvas }: PlayStep) {
 
 export const LessMotionStandsStill: Story = {
   play: hasNoStopButton,
+}
+
+const countDrawing = fn()
+
+function showCountedGlobe(args: GlobeProps) {
+  return (
+    <Profiler id="globe" onRender={countDrawing}>
+      <DotGlobe {...args} />
+    </Profiler>
+  )
+}
+
+async function expectNoDrawing() {
+  countDrawing.mockClear()
+
+  await waitForTwoFrames()
+  await waitForTwoFrames()
+  await waitForTwoFrames()
+
+  await expect(countDrawing).not.toHaveBeenCalled()
+}
+
+async function drawNothing() {
+  await waitFor(expectNoDrawing, { timeout: 5000 })
+}
+
+export const TurnedOnlyByHandItRests: Story = {
+  args: { turnsAlone: false },
+  render: showCountedGlobe,
+  play: drawNothing,
+}
+
+export const OpenPlaceStandsStill: Story = {
+  args: { defaultValue: 'lisbon' },
+  render: showCountedGlobe,
+  play: drawNothing,
+}
+
+async function stopAndRest(step: PlayStep) {
+  await stopGlobe(step)
+  await drawNothing()
+}
+
+export const StoppedGlobeRests: Story = {
+  render: showCountedGlobe,
+  play: stopAndRest,
+}
+
+async function chooseTwice({ canvas, userEvent }: PlayStep) {
+  const globe = canvas.getByRole('application')
+  const listButton = canvas.getByRole('button', { name: '9 places' })
+
+  async function chooseLisbon() {
+    await userEvent.click(listButton)
+    await userEvent.click(
+      within(canvas.getByRole('group', { name: '9 places' })).getByText(
+        'Lisbon',
+      ),
+    )
+  }
+
+  await chooseLisbon()
+  await expect(listButton).toHaveFocus()
+  await dragSideways(globe, 90)
+  await chooseLisbon()
+  await waitForTwoFrames()
+
+  // Beside the place, this press would close its card.
+  pressMiddle(globe)
+  await expect(await canvas.findByText('The roastery')).toBeVisible()
+}
+
+export const SamePlaceTurnsBackToTheFront: Story = {
+  play: chooseTwice,
+}
+
+async function goBackInBrowser(step: PlayStep) {
+  step.canvas.getByRole('application').focus()
+  await step.userEvent.keyboard('{Alt>}{ArrowLeft}{ArrowLeft}{ArrowLeft}{/Alt}')
+  await openLisbon(step)
+}
+
+export const BrowserKeepsItsOwnKeys: Story = {
+  play: goBackInBrowser,
+}
+
+async function tellTheApp({ canvas, args }: PlayStep) {
+  await dragSideways(canvas.getByRole('application'), 60)
+  await expect(args.onLiftedChange).toHaveBeenNthCalledWith(1, true)
+  await expect(args.onLiftedChange).toHaveBeenLastCalledWith(false)
+}
+
+export const DragTellsTheAppToHoldItsPage: Story = {
+  args: { onLiftedChange: fn() },
+  play: tellTheApp,
 }
 
 export const OverThePacific: Story = {

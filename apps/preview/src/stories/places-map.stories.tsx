@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import type { ComponentProps } from 'react'
+import { type ComponentProps, useState } from 'react'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
@@ -340,6 +342,162 @@ async function moveManyPlaces(step: PlayStep) {
 export const FiveHundredPlaces: Story = {
   args: { places: createManyPlaces(500) },
   play: moveManyPlaces,
+}
+
+async function dragFromPin({ canvas, args }: PlayStep) {
+  const pin = await canvas.findByRole('button', { name: 'Farol Velho' })
+
+  await dragMap(pin, 60, 20)
+  // A browser sends a click after every drag.
+  fireEvent.click(pin)
+  await expect(args.onViewChange).toHaveBeenCalled()
+  await expect(args.onValueChange).not.toHaveBeenCalled()
+
+  await wait(REST_MILLISECONDS)
+  fireEvent.click(canvas.getByRole('button', { name: 'Farol Velho' }))
+  await expect(args.onValueChange).toHaveBeenCalledWith('farol')
+}
+
+export const DragFromAPinOpensNothing: Story = {
+  args: {
+    places: copy.lighthouses.slice(0, 1),
+    defaultView: { latitude: 38, longitude: -9, zoom: 4 },
+  },
+  play: dragFromPin,
+}
+
+function AppThatChooses(args: MapProps) {
+  const [value, setValue] = useState<string | null>(null)
+
+  function handlePress() {
+    setValue('lau')
+  }
+
+  return (
+    <View>
+      <Button label="Show Fiji" onPress={handlePress} />
+      {showStillMap({ ...args, value })}
+    </View>
+  )
+}
+
+async function chooseFromTheApp({ canvas, userEvent }: PlayStep) {
+  await canvas.findByRole('button', { name: 'Costa Prata' })
+  await expect(
+    canvas.queryByRole('button', { name: 'Reef Lantern' }),
+  ).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Show Fiji' }))
+  await expect(
+    await canvas.findByRole('button', { name: 'Reef Lantern' }),
+  ).toBeVisible()
+}
+
+export const PlaceChosenByTheAppComesIntoView: Story = {
+  args: { defaultView: { latitude: 40, longitude: -8, zoom: 6 } },
+  render: AppThatChooses,
+  play: chooseFromTheApp,
+}
+
+async function goOnAfterFailure({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Go to my place' }),
+  )
+  await canvas.findAllByText('Your place could not be found')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }))
+  await expect(canvas.queryByText('Your place could not be found')).toBeNull()
+}
+
+export const MissingPlaceIsForgottenOnTheNextMove: Story = {
+  args: { onFindMyPlace: askForLocation },
+  play: goOnAfterFailure,
+}
+
+async function tellTheApp(step: PlayStep) {
+  await step.canvas.findByRole('button', { name: '26 places in view' })
+  await dragMap(findMap(step), 40, 40)
+  await expect(step.args.onLiftedChange).toHaveBeenNthCalledWith(1, true)
+  await expect(step.args.onLiftedChange).toHaveBeenLastCalledWith(false)
+}
+
+export const DragTellsTheAppToHoldItsPage: Story = {
+  args: { onLiftedChange: fn() },
+  play: tellTheApp,
+}
+
+const looks = StyleSheet.create({
+  shortPage: {
+    height: 300,
+  },
+})
+
+function showOnScrollingPage(args: MapProps) {
+  return <ScrollView style={looks.shortPage}>{showStillMap(args)}</ScrollView>
+}
+
+async function scrollWithOneFinger(step: PlayStep) {
+  const { canvas, args } = step
+
+  await canvas.findByRole('button', { name: '26 places in view' })
+
+  const surface = findMap(step)
+  const { clientX, clientY } = readMiddle(surface)
+
+  await pinchMap(surface, [
+    [{ clientX, clientY }],
+    [{ clientX, clientY: clientY - 40 }],
+    [{ clientX, clientY: clientY - 80 }],
+  ])
+
+  await expect(
+    await canvas.findByText('Use two fingers to move the map'),
+  ).toBeVisible()
+  await expect(args.onViewChange).not.toHaveBeenCalled()
+  await expect(args.onLiftedChange).not.toHaveBeenCalled()
+}
+
+export const OneFingerScrollsThePage: Story = {
+  args: { onLiftedChange: fn() },
+  render: showOnScrollingPage,
+  play: scrollWithOneFinger,
+}
+
+async function pressBrowserKeys({ canvas, userEvent, args }: PlayStep) {
+  await canvas.findByRole('button', { name: '26 places in view' })
+  canvas.getByRole('application').focus()
+  await userEvent.keyboard('{Control>}+{/Control}{Meta>}-{/Meta}')
+  await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}')
+  await expect(args.onViewChange).not.toHaveBeenCalled()
+}
+
+export const BrowserKeepsItsOwnKeys: Story = {
+  play: pressBrowserKeys,
+}
+
+async function chooseFromTheList({ canvas, userEvent }: PlayStep) {
+  const listButton = await canvas.findByRole('button', {
+    name: '26 places in view',
+  })
+
+  await userEvent.click(listButton)
+  await userEvent.click(canvas.getByText('Farol Velho'))
+  await expect(listButton).toHaveFocus()
+}
+
+export const ClosedListGivesTheFocusBack: Story = {
+  play: chooseFromTheList,
+}
+
+async function measureCredit({ canvas }: PlayStep) {
+  const link = await canvas.findByRole('link', { name: copy.credit })
+
+  await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+}
+
+export const CreditIsEasyToPress: Story = {
+  args: { tiles: exampleTiles },
+  play: measureCredit,
 }
 
 export const Showcase: Story = {

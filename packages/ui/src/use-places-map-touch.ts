@@ -8,6 +8,7 @@ import {
   type MapSpot,
 } from './places-map-camera'
 import { readFingerOnScreen } from './reorder-list-page'
+import { type LiftedAnswer, useLiftedChange } from './use-lifted-change'
 
 interface MapTouch {
   mapRef: RefObject<ComponentRef<typeof View> | null>
@@ -19,6 +20,10 @@ interface MapTouch {
   zoomBy: (steps: number, spot?: MapSpot) => void
   readZoomed: (from: MapCamera, steps: number, spot: MapSpot) => MapCamera
   onTap: () => void
+  // Whether the finger scrolls the page around the map instead.
+  isPageFinger: RefObject<boolean>
+  onPageFinger: () => void
+  onLiftedChange: LiftedAnswer
 }
 
 // The point between the fingers on the page, and how far they are apart. One
@@ -65,12 +70,27 @@ export function usePlacesMapTouch({
   zoomBy,
   readZoomed,
   onTap,
+  isPageFinger,
+  onPageFinger,
+  onLiftedChange,
 }: MapTouch) {
   const corner = useRef({ left: 0, top: 0 })
   const landing = useRef<MapSpot>({ right: 0, down: 0 })
   const drag = useRef<Drag | null>(null)
   const swing = useRef<Swing | null>(null)
   const lastTap = useRef<Swing | null>(null)
+  const wasJustDragged = useRef(false)
+  const changeLifted = useLiftedChange(onLiftedChange)
+
+  // A browser presses a pin after a drag that began on it, right after the
+  // finger is up.
+  function ignoreNextPress() {
+    wasJustDragged.current = true
+
+    setTimeout(function allowPresses() {
+      wasJustDragged.current = false
+    }, 0)
+  }
 
   function readFingers(event: GestureResponderEvent): Fingers {
     const { touches, pageX, pageY } = event.nativeEvent
@@ -133,6 +153,10 @@ export function usePlacesMapTouch({
     }
     swing.current = null
 
+    if (isPageFinger.current == false) {
+      changeLifted(true)
+    }
+
     // Tells Android that the page around the map may not take the finger.
     return true
   }
@@ -160,6 +184,12 @@ export function usePlacesMapTouch({
     }
 
     start.hasMoved = true
+
+    if (isPageFinger.current) {
+      onPageFinger()
+      return
+    }
+
     swing.current = readSwing(swing.current, fingers, event.timeStamp)
     let { camera } = start
 
@@ -182,6 +212,7 @@ export function usePlacesMapTouch({
     const lastSwing = swing.current
 
     drag.current = null
+    changeLifted(false)
 
     if (start == null) {
       return
@@ -192,6 +223,8 @@ export function usePlacesMapTouch({
       countTap(start.from, event.timeStamp)
       return
     }
+
+    ignoreNextPress()
 
     const isThrown =
       lastSwing != null &&
@@ -231,6 +264,7 @@ export function usePlacesMapTouch({
 
   function stopDrag() {
     drag.current = null
+    changeLifted(false)
     settle()
   }
 
@@ -239,14 +273,17 @@ export function usePlacesMapTouch({
   }
 
   return {
-    onStartShouldSetResponderCapture: rememberLanding,
-    onStartShouldSetResponder: takesFinger,
-    onMoveShouldSetResponderCapture: isDrag,
-    onResponderGrant: startDrag,
-    onResponderMove: followDrag,
-    onResponderRelease: letGo,
-    onResponderTerminate: stopDrag,
-    onResponderTerminationRequest: keepFinger,
+    wasJustDragged,
+    answers: {
+      onStartShouldSetResponderCapture: rememberLanding,
+      onStartShouldSetResponder: takesFinger,
+      onMoveShouldSetResponderCapture: isDrag,
+      onResponderGrant: startDrag,
+      onResponderMove: followDrag,
+      onResponderRelease: letGo,
+      onResponderTerminate: stopDrag,
+      onResponderTerminationRequest: keepFinger,
+    },
   }
 }
 

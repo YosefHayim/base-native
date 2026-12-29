@@ -14,6 +14,7 @@ export interface PlacesMapWords extends Pick<SharedWords, 'close'> {
   showAllPlaces: string
   showMore: string
   myPlaceFailed: string
+  useTwoFingers: string
   map: string
   zoomIn: string
   zoomOut: string
@@ -43,6 +44,8 @@ export const englishPlacesMapWords = {
   showMore: 'Show more',
   // Such as when the phone may not tell where it is.
   myPlaceFailed: 'Your place could not be found',
+  // In a browser on a phone, where one finger scrolls the page.
+  useTwoFingers: 'Use two fingers to move the map',
   // Only heard, with a screen reader.
   map: 'Map, move it with the arrow keys, zoom with plus and minus',
   zoomIn: 'Zoom in',

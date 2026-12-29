@@ -45,6 +45,9 @@ interface DotGlobeProps {
   turnsAlone?: boolean
   // More about the chosen place, under its title.
   renderPlace?: (place: MapPlace) => ReactNode
+  // On an iPhone, turn off scrollEnabled of the page around the globe while it
+  // is true.
+  onLiftedChange?: (lifted: boolean) => void
   labels?: Partial<DotGlobeWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -62,6 +65,7 @@ export function DotGlobe({
   defaultCenter = EUROPE_AND_AFRICA,
   turnsAlone = true,
   renderPlace,
+  onLiftedChange,
   labels,
   style,
   entrance,
@@ -73,6 +77,7 @@ export function DotGlobe({
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [isListOpen, setIsListOpen] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [choiceCount, setChoiceCount] = useState(0)
 
   const listButton = useRef<ComponentRef<typeof View>>(null)
 
@@ -90,13 +95,13 @@ export function DotGlobe({
 
   const shownCount = places.length.toLocaleString(locale)
   const listTitle = words.allPlaces(places.length, shownCount)
-  const movesAlone = turnsAlone || arcs.length > 0
-  const canPause = movesAlone && isMotionReduced == false
+  const canPause = turnsAlone && isMotionReduced == false
 
   function choose(place: MapPlace | null) {
     const nextId = place?.id ?? null
 
     setIsListOpen(false)
+    setChoiceCount(choiceCount + 1)
 
     if (nextId == chosenId) {
       return
@@ -115,6 +120,12 @@ export function DotGlobe({
     listButton.current?.focus()
   }
 
+  // The row that had the focus goes away with the list.
+  function handleListChoose(place: MapPlace) {
+    choose(place)
+    listButton.current?.focus()
+  }
+
   function handleCardClose() {
     choose(null)
     listButton.current?.focus()
@@ -128,9 +139,11 @@ export function DotGlobe({
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <DotGlobeStage
         arcs={arcs}
+        choiceCount={choiceCount}
         chosenPlace={chosenPlace}
         isPaused={isPaused}
         label={words.globe}
+        onLiftedChange={onLiftedChange}
         onPress={choose}
         places={places}
         startTurn={defaultCenter}
@@ -166,7 +179,7 @@ export function DotGlobe({
           <PlacesMapList
             chosenId={chosenId}
             closeLabel={words.close}
-            onChoose={choose}
+            onChoose={handleListChoose}
             onClose={handleListClose}
             places={places}
             showMoreLabel={words.showMore}

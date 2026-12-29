@@ -408,7 +408,7 @@
     },
     "npx touchmade add document-viewer": {
       "files": 70,
-      "kilobytes": 330,
+      "kilobytes": 331,
       "needsSvg": true
     },
     "npx touchmade add dot": {
@@ -417,8 +417,8 @@
       "needsSvg": true
     },
     "npx touchmade add dot-globe": {
-      "files": 33,
-      "kilobytes": 139,
+      "files": 35,
+      "kilobytes": 143,
       "needsSvg": true
     },
     "npx touchmade add double-tap-like": {
@@ -1082,8 +1082,8 @@
       "needsSvg": true
     },
     "npx touchmade add places-map": {
-      "files": 47,
-      "kilobytes": 197,
+      "files": 48,
+      "kilobytes": 194,
       "needsSvg": true
     },
     "npx touchmade add plan-comparison": {

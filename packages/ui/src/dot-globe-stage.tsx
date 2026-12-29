@@ -21,6 +21,8 @@ import {
   readKeyTurn,
 } from './dot-globe-sphere'
 import type { MapPlace } from './places-map-groups'
+import { isBrowserShortcut } from './places-map-keys'
+import { type LiftedAnswer, useLiftedChange } from './use-lifted-change'
 import { useReducedMotion } from './use-reduced-motion'
 import { type FrameTime, useVisibleFrames } from './use-visible-frames'
 import { scrollsUpAndDown } from './web-touches'
@@ -34,8 +36,11 @@ interface DotGlobeStageProps {
   turnsAlone: boolean
   // Nothing moves then, except under a finger or to a chosen place.
   isPaused: boolean
+  // Goes up with every choice, also when it is the same place again.
+  choiceCount: number
   label: string
   onPress: (place: MapPlace | null) => void
+  onLiftedChange: LiftedAnswer
 }
 
 interface Drag {
@@ -43,6 +48,8 @@ interface Drag {
   pageY: number
   at: number
   hasMoved: boolean
+  // Up and down is how the page around the globe scrolls.
+  isSideways: boolean
 }
 
 // Speeds are in degrees a second.
@@ -71,8 +78,10 @@ export function DotGlobeStage({
   startTurn,
   turnsAlone,
   isPaused,
+  choiceCount,
   label,
   onPress,
+  onLiftedChange,
 }: DotGlobeStageProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -80,7 +89,13 @@ export function DotGlobeStage({
   const [travelShare, setTravelShare] = useState(0)
   const [size, setSize] = useState({ width: 1, height: 1 })
   const [goal, setGoal] = useState(chosenPlace)
-  const [lastChosenPlace, setLastChosenPlace] = useState(chosenPlace)
+  const [lastChoice, setLastChoice] = useState({
+    id: chosenPlace?.id,
+    count: choiceCount,
+  })
+  // After a throw or a stop it goes on for a moment.
+  const [isRolling, setIsRolling] = useState(false)
+  const changeLifted = useLiftedChange(onLiftedChange)
 
   const area = useRef<ComponentRef<typeof View>>(null)
   const drag = useRef<Drag | null>(null)
@@ -89,19 +104,29 @@ export function DotGlobeStage({
   const radius = (Math.min(size.width, size.height) / 2) * BALL_SHARE
   const degreesInPoint = 180 / Math.PI / radius
 
-  // A newly chosen place turns to the front, wherever it was chosen.
-  if (chosenPlace?.id != lastChosenPlace?.id) {
-    setLastChosenPlace(chosenPlace)
+  const isNewChoice =
+    chosenPlace?.id != lastChoice.id || choiceCount != lastChoice.count
+
+  // A chosen place turns to the front, wherever it was chosen.
+  if (isNewChoice) {
+    setLastChoice({ id: chosenPlace?.id, count: choiceCount })
     setGoal(chosenPlace)
   }
 
-  const isMotionWanted = isMotionReduced == false || goal != null
+  const isTurningAlone =
+    turnsAlone &&
+    isPaused == false &&
+    isMotionReduced == false &&
+    chosenPlace == null
+  const isMotionWanted =
+    isTurningAlone || goal != null || (isRolling && isMotionReduced == false)
 
+  // While nothing moves, nothing is drawn either.
   useVisibleFrames(
     area,
     isMotionWanted,
     function moveGlobe({ step }: FrameTime) {
-      if (isMotionReduced == false && isPaused == false) {
+      if (isTurningAlone) {
         setTravelShare((travelShare + step / TRAVEL_SECONDS) % 1)
       }
 
@@ -129,6 +154,7 @@ export function DotGlobeStage({
     const way = findWay(nextTurn, place)
 
     speed.current = STILL
+    setIsRolling(false)
     setTurn(nextTurn)
 
     if (Math.hypot(way.east, way.north) < ARRIVED_DEGREES) {
@@ -140,7 +166,7 @@ export function DotGlobeStage({
   function turnAlone(step: number) {
     let ownSpeed = STILL
 
-    if (turnsAlone && isPaused == false && chosenPlace == null) {
+    if (isTurningAlone) {
       ownSpeed = OWN_SPEED
     }
 
@@ -155,9 +181,11 @@ export function DotGlobeStage({
     const { east: eastSpeed, north: northSpeed } = speed.current
 
     if (Math.hypot(eastSpeed, northSpeed) < STANDS_STILL) {
+      setIsRolling(false)
       return
     }
 
+    setIsRolling(true)
     setTurn(
       pushTurn(turn, {
         east: eastSpeed * step,
@@ -179,7 +207,13 @@ export function DotGlobeStage({
   function startDrag(event: GestureResponderEvent) {
     const { pageX, pageY } = event.nativeEvent
 
-    drag.current = { pageX, pageY, at: event.timeStamp, hasMoved: false }
+    drag.current = {
+      pageX,
+      pageY,
+      at: event.timeStamp,
+      hasMoved: false,
+      isSideways: false,
+    }
     speed.current = STILL
   }
 
@@ -200,8 +234,18 @@ export function DotGlobeStage({
 
     const push = { east: -right * degreesInPoint, north: down * degreesInPoint }
     const seconds = Math.max(event.timeStamp - last.at, 1) / 1000
+    const startsSideways =
+      last.hasMoved == false && Math.abs(right) > Math.abs(down)
+    const isSideways = last.isSideways || startsSideways
 
-    drag.current = { pageX, pageY, at: event.timeStamp, hasMoved: true }
+    drag.current = {
+      pageX,
+      pageY,
+      at: event.timeStamp,
+      hasMoved: true,
+      isSideways,
+    }
+    changeLifted(isSideways)
     speed.current = {
       east: limitSpeed(push.east / seconds),
       north: limitSpeed(push.north / seconds),
@@ -222,6 +266,7 @@ export function DotGlobeStage({
     const last = drag.current
 
     drag.current = null
+    changeLifted(false)
 
     if (last == null) {
       return
@@ -235,7 +280,10 @@ export function DotGlobeStage({
     // A finger that rested before it let go doesn't throw the globe.
     if (event.timeStamp - last.at > REST_MILLISECONDS) {
       speed.current = STILL
+      return
     }
+
+    setIsRolling(true)
   }
 
   function pressSpot(event: GestureResponderEvent) {
@@ -254,13 +302,18 @@ export function DotGlobeStage({
   function stopDrag() {
     drag.current = null
     speed.current = STILL
+    changeLifted(false)
   }
 
   function letsPageScroll() {
-    return drag.current?.hasMoved != true
+    return drag.current?.isSideways != true
   }
 
   function handleKeyDown(event: KeyDownEvent) {
+    if (isBrowserShortcut(event.nativeEvent)) {
+      return
+    }
+
     const push = readKeyTurn(event.nativeEvent.key)
 
     if (push != null) {
@@ -272,7 +325,7 @@ export function DotGlobeStage({
   }
 
   function pickTravelShare(): number | null {
-    if (isMotionReduced) {
+    if (isMotionReduced || turnsAlone == false) {
       return null
     }
 
