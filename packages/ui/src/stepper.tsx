@@ -44,9 +44,7 @@ const englishWords = {
   amount: 'Amount',
 }
 
-const LEAST_AMOUNT = 0
 const MOST_AMOUNT = 10
-const AMOUNT_STEP = 1
 const DEFAULT_AMOUNT = 1
 const MINUS_MARK = '−'
 const PLUS_MARK = '+'
@@ -89,9 +87,9 @@ interface AmountStep {
 export function Stepper({
   value,
   defaultValue,
-  min = LEAST_AMOUNT,
+  min = 0,
   max = MOST_AMOUNT,
-  step = AMOUNT_STEP,
+  step = 1,
   disabled: isDisabled = false,
   onValueChange,
   numberEffect: passedNumberEffect,
@@ -104,9 +102,7 @@ export function Stepper({
   const words = useWords('stepper', englishWords, passedWords)
 
   function readStartingAmount() {
-    const isDefaultMissing = defaultValue == null
-
-    if (isDefaultMissing) {
+    if (defaultValue == null) {
       return clampStepperAmount(DEFAULT_AMOUNT, min, max, step)
     }
 
@@ -136,9 +132,8 @@ export function Stepper({
 
   function readBoundAmount(): number {
     const draftAmount = readDraftAmount()
-    const isDraftMissing = draftAmount == null
 
-    if (isDraftMissing) {
+    if (draftAmount == null) {
       return shownAmount
     }
 
@@ -147,9 +142,8 @@ export function Stepper({
 
   function readWorkingAmount(): number {
     const draftAmount = readDraftAmount()
-    const isDraftMissing = draftAmount == null
 
-    if (isDraftMissing) {
+    if (draftAmount == null) {
       return shownAmount
     }
 
@@ -158,22 +152,17 @@ export function Stepper({
 
   const boundAmount = readBoundAmount()
   const workingAmount = readWorkingAmount()
-  const isAtLeastAmount = boundAmount <= min
-  const isAtMostAmount = boundAmount >= max
-  const isMinusQuiet = isAtLeastAmount
-  const isPlusQuiet = isAtMostAmount
+  const isMinusQuiet = boundAmount <= min
+  const isPlusQuiet = boundAmount >= max
   const isDecreaseBlocked = isDisabled || isMinusQuiet
   const isIncreaseBlocked = isDisabled || isPlusQuiet
-  const isAmountEditable = isDisabled == false
 
   // A field can't move its digits, so the number is drawn on top of it until a
   // person types.
   const isNumberMoving = numberEffect != 'none' && isAmountFocused == false
 
   function changeAmount(nextAmount: number) {
-    const isSameAmount = nextAmount == shownAmount
-
-    if (isSameAmount) {
+    if (nextAmount == shownAmount) {
       return
     }
 
@@ -191,9 +180,7 @@ export function Stepper({
 
     setTypedAmount(null)
 
-    const isSameAmount = steppedAmount == shownAmount
-
-    if (isSameAmount) {
+    if (steppedAmount == shownAmount) {
       return false
     }
 
@@ -264,9 +251,7 @@ export function Stepper({
 
     setTypedAmount(null)
 
-    const isDraftMissing = draftAmount == null
-
-    if (isDraftMissing) {
+    if (draftAmount == null) {
       return
     }
 
@@ -276,15 +261,11 @@ export function Stepper({
   }
 
   function pickFrameLook() {
-    const isFrameDisabled = isDisabled
-
-    if (isFrameDisabled) {
+    if (isDisabled) {
       return [looks.frame, looks.disabled]
     }
 
-    const isFocused = isAmountFocused
-
-    if (isFocused) {
+    if (isAmountFocused) {
       return [looks.frame, looks.frameFocused]
     }
 
@@ -292,9 +273,7 @@ export function Stepper({
   }
 
   function pickAmountLook() {
-    const isFocused = isAmountFocused
-
-    if (isFocused) {
+    if (isAmountFocused) {
       return [amountFieldLook, looks.amountFocused]
     }
 
@@ -306,15 +285,11 @@ export function Stepper({
   }
 
   function pickMinusPlate({ pressed }: StepperFace) {
-    const isQuiet = isMinusQuiet
-
-    if (isQuiet) {
+    if (isMinusQuiet) {
       return [looks.markPlate, looks.markPlateAtLimit]
     }
 
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.markPlate, looks.markPlatePressed]
     }
 
@@ -322,15 +297,11 @@ export function Stepper({
   }
 
   function pickPlusPlate({ pressed }: StepperFace) {
-    const isQuiet = isPlusQuiet
-
-    if (isQuiet) {
+    if (isPlusQuiet) {
       return [looks.markPlate, looks.markPlateAtLimit]
     }
 
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.markPlate, looks.markPlatePressed]
     }
 
@@ -338,9 +309,7 @@ export function Stepper({
   }
 
   function pickMinusMark() {
-    const isQuiet = isMinusQuiet
-
-    if (isQuiet) {
+    if (isMinusQuiet) {
       return [looks.mark, looks.quietMark]
     }
 
@@ -348,9 +317,7 @@ export function Stepper({
   }
 
   function pickPlusMark() {
-    const isQuiet = isPlusQuiet
-
-    if (isQuiet) {
+    if (isPlusQuiet) {
       return [looks.mark, looks.quietMark]
     }
 
@@ -393,7 +360,7 @@ export function Stepper({
           <TextInput
             accessibilityLabel={words.amount}
             accessibilityState={{ disabled: isDisabled }}
-            editable={isAmountEditable}
+            editable={isDisabled == false}
             keyboardType={amountKeyboard}
             returnKeyType="done"
             style={pickAmountLook()}
@@ -557,60 +524,44 @@ export function clampStepperAmount(
     throw new Error('Stepper least and most amounts must be finite numbers.')
   }
 
-  const isRangeFlipped = leastAmount > mostAmount
-
-  if (isRangeFlipped) {
+  if (leastAmount > mostAmount) {
     throw new Error('Stepper least amount is above the most amount.')
   }
 
-  const isStepKnown = Number.isFinite(amountStep)
-
-  if (isStepKnown == false) {
+  if (Number.isFinite(amountStep) == false) {
     throw new Error('Stepper amount step is not a finite number.')
   }
 
-  const isStepNegative = amountStep < 0
-
-  if (isStepNegative) {
+  if (amountStep < 0) {
     throw new Error('Stepper amount step is below zero.')
   }
 
-  const isCandidateKnown = Number.isFinite(candidate)
-
-  if (isCandidateKnown == false) {
+  if (Number.isFinite(candidate) == false) {
     return leastAmount
   }
 
-  const isBelowLeast = candidate < leastAmount
-
-  if (isBelowLeast) {
+  if (candidate < leastAmount) {
     return leastAmount
   }
 
   // The highest number need not be on a step, so it never snaps away from itself.
-  const isAtOrAboveMost = candidate >= mostAmount
 
-  if (isAtOrAboveMost) {
+  if (candidate >= mostAmount) {
     return mostAmount
   }
 
-  const isStepFlat = amountStep == 0
-
-  if (isStepFlat) {
+  if (amountStep == 0) {
     return candidate
   }
 
   const stepsFromLeast = Math.round((candidate - leastAmount) / amountStep)
   const snappedAmount = leastAmount + stepsFromLeast * amountStep
-  const isSnappedAboveMost = snappedAmount > mostAmount
 
-  if (isSnappedAboveMost) {
+  if (snappedAmount > mostAmount) {
     return mostAmount
   }
 
-  const isSnappedBelowLeast = snappedAmount < leastAmount
-
-  if (isSnappedBelowLeast) {
+  if (snappedAmount < leastAmount) {
     return leastAmount
   }
 
@@ -620,16 +571,14 @@ export function clampStepperAmount(
 
 function readTypedStepperAmount(typedAmount: string): number | null {
   const trimmedAmount = typedAmount.trim()
-  const isEmpty = trimmedAmount == ''
 
-  if (isEmpty) {
+  if (trimmedAmount == '') {
     return null
   }
 
   const amount = Number(trimmedAmount)
-  const isKnown = Number.isFinite(amount)
 
-  if (isKnown == false) {
+  if (Number.isFinite(amount) == false) {
     return null
   }
 
@@ -662,9 +611,7 @@ function readAmountFieldLook(amountLabel: string, looks: Looks) {
 }
 
 function readAmountFieldWidth(amountLabel: string): number {
-  const isShort = amountLabel.length <= SHORTEST_AMOUNT_LENGTH
-
-  if (isShort) {
+  if (amountLabel.length <= SHORTEST_AMOUNT_LENGTH) {
     return AMOUNT_FIELD_MIN_WIDTH
   }
 

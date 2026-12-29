@@ -311,7 +311,6 @@ const EXAMPLE_TIME = 14 * 60 + 30
 const EMPTY_CLOCK_TIME = 9 * 60
 const HOUR_HAND_LENGTH = 2.5
 const MINUTE_HAND_LENGTH = 4
-const BORDER_WIDTH = 1
 
 const ADJUST_ACTIONS = [
   { name: 'activate' },
@@ -367,7 +366,7 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'center',
       height: design.controlHeight,
-      borderWidth: BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,

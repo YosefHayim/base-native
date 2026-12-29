@@ -564,7 +564,6 @@ export function WeekStrip({
 
   const captionDay = pickCaptionDay(weekStart, chosenDay)
   const monthName = new Intl.DateTimeFormat(locale, { month: 'long' })
-  const isDated = anchorDay != null
   let pages = PAGE_STEPS
 
   if (width == 0) {
@@ -578,7 +577,7 @@ export function WeekStrip({
   }
 
   return (
-    <View style={[looks.frame, !isDated && looks.unseen, style]}>
+    <View style={[looks.frame, anchorDay == null && looks.unseen, style]}>
       <View style={looks.header}>
         <Text
           accessibilityLiveRegion="polite"

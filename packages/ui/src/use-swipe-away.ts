@@ -369,9 +369,7 @@ function measureSpeed(axis: SwipeAxis, move: FingerMove): number {
 }
 
 export function isSwipedAway({ axis, distance, speed }: SwipeRelease): boolean {
-  const isFast = Math.abs(speed) >= FAST_PIXELS_PER_MILLISECOND
-
-  if (isFast) {
+  if (Math.abs(speed) >= FAST_PIXELS_PER_MILLISECOND) {
     return Math.sign(speed) == Math.sign(distance)
   }
 

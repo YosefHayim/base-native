@@ -110,11 +110,8 @@ function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
 
   function wrapChoice(child: ReactNode, index: number) {
     const place = pickPlace(index, childCount, isJoined)
-    const isElement = isValidElement(child)
 
-    const isNotElement = isElement == false
-
-    if (isNotElement) {
+    if (isValidElement(child) == false) {
       return child
     }
 
@@ -281,9 +278,7 @@ export function ToggleGroupItem({
   const choiceLook = readChoiceLook(joinedLook, style, looks)
 
   function handlePressedChange() {
-    const isPressBlocked = isChoiceDisabled
-
-    if (isPressBlocked) {
+    if (isChoiceDisabled) {
       return
     }
 
@@ -407,7 +402,7 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
     },
     joined: {
-      gap: JOINED_SPACING,
+      gap: 0,
     },
     draggable: {
       ...scrollsUpAndDown,
@@ -429,7 +424,7 @@ function describeLooks(design: Design) {
     },
     plain: {},
     square: {
-      borderRadius: JOINED_SPACING,
+      borderRadius: 0,
     },
     stretched: {
       alignSelf: 'stretch',
@@ -451,10 +446,10 @@ function describeLooks(design: Design) {
       borderBottomStartRadius: design.radiusMedium,
     },
     collapseStart: {
-      borderStartWidth: JOINED_SPACING,
+      borderStartWidth: 0,
     },
     collapseTop: {
-      borderTopWidth: JOINED_SPACING,
+      borderTopWidth: 0,
     },
   })
 
@@ -466,9 +461,7 @@ type Looks = ReturnType<typeof describeLooks>
 function readInitialSingleKey(
   defaultValue: string | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -484,9 +477,7 @@ function readInitialSingleKey(
 function readInitialMultipleKeys(
   defaultValue: readonly string[] | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -523,9 +514,7 @@ function pickNextSingleKeys(
   selectedKeys: readonly string[],
   pressedChoice: string,
 ): readonly string[] {
-  const isAlreadyPressed = selectedKeys.includes(pressedChoice)
-
-  if (isAlreadyPressed) {
+  if (selectedKeys.includes(pressedChoice)) {
     return []
   }
 
@@ -540,9 +529,7 @@ function pickNextMultipleKeys(
     return choice != pressedChoice
   }
 
-  const isAlreadyPressed = selectedKeys.includes(pressedChoice)
-
-  if (isAlreadyPressed) {
+  if (selectedKeys.includes(pressedChoice)) {
     return selectedKeys.filter(keepOtherChoice)
   }
 
@@ -573,9 +560,7 @@ function publishSingleKey(
   onValueChange: ((selected: string) => void) | undefined,
   nextKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -588,9 +573,7 @@ function publishMultipleKeys(
   onValueChange: ((selected: string[]) => void) | undefined,
   nextKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -628,9 +611,7 @@ function pickGroupDirection(
 }
 
 function pickGapLook(spacing: number, isJoined: boolean, looks: Looks) {
-  const isGapJoined = isJoined
-
-  if (isGapJoined) {
+  if (isJoined) {
     return looks.joined
   }
 
@@ -716,28 +697,21 @@ function pickPlace(
   childCount: number,
   isJoined: boolean,
 ): TogglePlace {
-  const isSeparate = isJoined == false
-
-  if (isSeparate) {
+  if (isJoined == false) {
     return 'separate'
   }
 
-  const isSolo = childCount == 1
-
-  if (isSolo) {
+  if (childCount == 1) {
     return 'solo'
   }
 
-  const isLeading = index == 0
-
-  if (isLeading) {
+  if (index == 0) {
     return 'leading'
   }
 
   const lastIndex = childCount - 1
-  const isTrailing = index == lastIndex
 
-  if (isTrailing) {
+  if (index == lastIndex) {
     return 'trailing'
   }
 
@@ -745,9 +719,7 @@ function pickPlace(
 }
 
 function readChildKey(child: ReactElement, index: number): string {
-  const isKeyMissing = child.key == null
-
-  if (isKeyMissing) {
+  if (child.key == null) {
     return `choice-${index}`
   }
 
@@ -758,9 +730,7 @@ function pickChoiceVariant(
   groupVariant: ToggleVariant,
   choiceVariant: ToggleVariant | undefined,
 ): ToggleVariant {
-  const isChoiceVariantMissing = choiceVariant == null
-
-  if (isChoiceVariantMissing) {
+  if (choiceVariant == null) {
     return groupVariant
   }
 
@@ -771,9 +741,7 @@ function pickChoiceSize(
   groupSize: ToggleSize,
   choiceSize: ToggleSize | undefined,
 ): ToggleSize {
-  const isChoiceSizeMissing = choiceSize == null
-
-  if (isChoiceSizeMissing) {
+  if (choiceSize == null) {
     return groupSize
   }
 
@@ -784,9 +752,7 @@ function readIsChoiceDisabled(
   isGroupDisabled: boolean,
   isChoiceDisabled: boolean,
 ): boolean {
-  const isBlockedByGroup = isGroupDisabled
-
-  if (isBlockedByGroup) {
+  if (isGroupDisabled) {
     return true
   }
 
@@ -797,9 +763,7 @@ function readCallerLook(
   callerStyle: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isCallerMissing = callerStyle == null
-
-  if (isCallerMissing) {
+  if (callerStyle == null) {
     return looks.plain
   }
 
@@ -811,15 +775,11 @@ function readChoiceLook(
   callerStyle: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isJoinedMissing = joinedLook == null
-
-  if (isJoinedMissing) {
+  if (joinedLook == null) {
     return readCallerLook(callerStyle, looks)
   }
 
-  const isCallerMissing = callerStyle == null
-
-  if (isCallerMissing) {
+  if (callerStyle == null) {
     return joinedLook
   }
 
@@ -829,9 +789,7 @@ function readChoiceLook(
 function useToggleGroupShare(): ToggleGroupShare {
   const share = useContext(SharedToggleGroup)
 
-  const isShareMissing = share == null
-
-  if (isShareMissing) {
+  if (share == null) {
     throw new Error('ToggleGroupItem must sit inside ToggleGroup')
   }
 

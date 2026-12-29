@@ -77,9 +77,8 @@ export const SharedToggleFillContext = createContext<SharedToggleFill | null>(
 
 function ToggleLabel({ children }: ToggleLabelProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.label}>{children}</Text>
   }
 
@@ -165,9 +164,7 @@ export function Toggle({
   }
 
   function handlePress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
+    if (disabled) {
       return
     }
 
@@ -179,9 +176,7 @@ export function Toggle({
       setStoredPressed(nextPressed)
     }
 
-    const isMissingChange = onPressedChange == null
-
-    if (isMissingChange) {
+    if (onPressedChange == null) {
       return
     }
 
@@ -239,8 +234,6 @@ export function Toggle({
   )
 }
 
-const OUTLINE_BORDER_WIDTH = 1
-
 // Browsers don't know a toggle button. There it is a button that is pressed.
 function pickToggleRole(): AccessibilityRole {
   if (Platform.OS == 'web') {
@@ -293,7 +286,7 @@ function describeLooks(design: Design) {
     },
     outlineOff: {
       backgroundColor: design.transparent,
-      borderWidth: OUTLINE_BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
     },
     fill: {
@@ -323,9 +316,7 @@ export function pickTogglePressed(
   pressed: boolean | null,
   fallbackPressed: boolean,
 ): boolean {
-  const isPressedMissing = pressed == null
-
-  if (isPressedMissing) {
+  if (pressed == null) {
     return fallbackPressed
   }
 
@@ -343,9 +334,7 @@ function pickTogglePlate(variant: ToggleVariant, looks: Looks): TogglePlate {
 }
 
 function readPressedFill(isPressed: boolean): number {
-  const isOn = isPressed
-
-  if (isOn) {
+  if (isPressed) {
     return 1
   }
 

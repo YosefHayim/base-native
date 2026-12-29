@@ -249,7 +249,7 @@ export function UndoButton({
         <Animated.View
           style={[
             looks.layer,
-            looks.hairline,
+            looks.borderLine,
             variant != 'outline' && { opacity: openness },
           ]}
         />
@@ -608,7 +608,7 @@ function describeLooks(design: Design) {
     hole: {
       backgroundColor: design.background,
     },
-    hairline: {
+    borderLine: {
       borderWidth: 1,
       borderColor: design.border,
     },

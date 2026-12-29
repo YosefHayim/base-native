@@ -45,10 +45,6 @@ export function Textarea({
   const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
   const isFieldDisabled = disabled
-  const isEditable = isFieldDisabled == false
-  const focusLook = pickFocusLook(isFocused, looks)
-  const invalidLook = pickInvalidLook(invalid, looks)
-  const disabledLook = pickDisabledLook(isFieldDisabled, looks)
 
   const withTyped = includeTyped({}, value)
   const withDefault = includeDefault(withTyped, defaultValue)
@@ -69,7 +65,7 @@ export function Textarea({
         accessibilityLabel={label}
         accessibilityState={{ disabled: isFieldDisabled }}
         aria-invalid={invalid}
-        editable={isEditable}
+        editable={isFieldDisabled == false}
         multiline={true}
         placeholderTextColor={design.mutedForeground}
         style={fieldLook}
@@ -80,7 +76,13 @@ export function Textarea({
     )
   }
 
-  const wholeLook = [looks.field, focusLook, invalidLook, disabledLook, style]
+  const wholeLook = [
+    looks.field,
+    isFocused && looks.focused,
+    invalid && looks.invalid,
+    isFieldDisabled && looks.disabled,
+    style,
+  ]
 
   if (Platform.OS == 'android') {
     const { frameLook, wordsLook } = splitFieldLook(wholeLook)
@@ -100,7 +102,6 @@ export function Textarea({
 }
 
 const textareaMinHeight = 64
-const textareaBorderWidth = 1
 const textareaLineHeight = 20
 
 function describeLooks(design: Design) {
@@ -111,7 +112,7 @@ function describeLooks(design: Design) {
     field: {
       width: '100%',
       minHeight: textareaMinHeight,
-      borderWidth: textareaBorderWidth,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
@@ -141,16 +142,12 @@ function describeLooks(design: Design) {
   return looks
 }
 
-type Looks = ReturnType<typeof describeLooks>
-
 // Leave a missing string off the field so TextInput stays uncontrolled.
 function includeTyped(
   writing: TextareaWriting,
   typed: string | undefined,
 ): TextareaWriting {
-  const isTypedMissing = typed == null
-
-  if (isTypedMissing) {
+  if (typed == null) {
     return writing
   }
 
@@ -164,9 +161,7 @@ function includeDefault(
   writing: TextareaWriting,
   defaultTyped: string | undefined,
 ): TextareaWriting {
-  const isDefaultMissing = defaultTyped == null
-
-  if (isDefaultMissing) {
+  if (defaultTyped == null) {
     return writing
   }
 
@@ -180,9 +175,7 @@ function includeChange(
   writing: TextareaWriting,
   onChangeText: ((typedText: string) => void) | undefined,
 ): TextareaWriting {
-  const isChangeMissing = onChangeText == null
-
-  if (isChangeMissing) {
+  if (onChangeText == null) {
     return writing
   }
 
@@ -196,9 +189,7 @@ function includePlaceholder(
   writing: TextareaWriting,
   placeholder: string | undefined,
 ): TextareaWriting {
-  const isPlaceholderMissing = placeholder == null
-
-  if (isPlaceholderMissing) {
+  if (placeholder == null) {
     return writing
   }
 
@@ -206,34 +197,6 @@ function includePlaceholder(
     ...writing,
     placeholder,
   }
-}
-
-function pickFocusLook(isFocused: boolean, looks: Looks) {
-  if (isFocused) {
-    return looks.focused
-  }
-
-  return null
-}
-
-function pickInvalidLook(isInvalid: boolean, looks: Looks) {
-  const isBorderInvalid = isInvalid
-
-  if (isBorderInvalid) {
-    return looks.invalid
-  }
-
-  return null
-}
-
-function pickDisabledLook(isDisabled: boolean, looks: Looks) {
-  const isFieldDisabled = isDisabled
-
-  if (isFieldDisabled) {
-    return looks.disabled
-  }
-
-  return null
 }
 
 prepareLooks(describeLooks)
