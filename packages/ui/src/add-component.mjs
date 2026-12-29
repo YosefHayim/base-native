@@ -182,6 +182,13 @@ function runMove() {
 
   printBrokenLines(broken)
   printLinesWorthALook(worthALook)
+
+  console.log(
+    '\nNow start your app and run its type check. They also find a path',
+  )
+  console.log(
+    'that this command can not read, such as one put together in code.',
+  )
 }
 
 function printBrokenLines(lines) {

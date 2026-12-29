@@ -582,6 +582,7 @@ const address = 'https://touchmade.dev/ui/button'
     expect(status).toBe(0)
     expect(stdout).not.toContain('not ready')
     expect(stdout).not.toContain('worth a look')
+    expect(stdout).toContain('start your app and run its type check')
     expect(runCommand('move').stdout).not.toContain('worth a look')
   })
 }
