@@ -5,21 +5,20 @@ import { expect, test } from 'vitest'
 
 import { kitFiles } from './kit-files.mjs'
 
-const pagesFolder = fileURLToPath(
-  new URL('../../../apps/preview/src/pages/', import.meta.url),
+const examplesFolder = fileURLToPath(
+  new URL('../../../apps/preview/src/examples/', import.meta.url),
 )
 
-function listPageFiles() {
-  const fileNames = readdirSync(pagesFolder).filter(
-    function isSource(fileName) {
-      const isTypeScript = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
+function listExampleFiles() {
+  const everyFileName = readdirSync(examplesFolder, { recursive: true })
+  const fileNames = everyFileName.filter(function isSource(fileName) {
+    const isTypeScript = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
 
-      return isTypeScript && fileName.includes('.test.') == false
-    },
-  )
+    return isTypeScript && fileName.includes('.test.') == false
+  })
 
   return fileNames.map(function toSourceFile(fileName) {
-    const source = readFileSync(`${pagesFolder}${fileName}`, 'utf8')
+    const source = readFileSync(`${examplesFolder}${fileName}`, 'utf8')
 
     return { fileName, source }
   })
@@ -60,8 +59,8 @@ test('every movement of the kit asks if there is a native driver', function asks
 // as '50%' is none, so the whole app closes. This looks at one file at a time:
 // a share in one file that another file moves is not seen.
 test('nothing moves by a share of its size outside JavaScript, which closes the app on a phone', function movesInPoints() {
-  const pageFiles = listPageFiles()
-  const sourceFiles = [...kitFiles, ...pageFiles]
+  const exampleFiles = listExampleFiles()
+  const sourceFiles = [...kitFiles, ...exampleFiles]
   const filesThatCloseTheApp = sourceFiles
     .filter(function closesTheApp({ source }) {
       return movesOutsideJavaScript(source) && movesByShares(source)
@@ -70,6 +69,6 @@ test('nothing moves by a share of its size outside JavaScript, which closes the 
       return fileName
     })
 
-  expect(pageFiles.length).toBeGreaterThan(300)
+  expect(exampleFiles.length).toBeGreaterThan(300)
   expect(filesThatCloseTheApp).toEqual([])
 })
