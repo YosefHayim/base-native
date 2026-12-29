@@ -207,6 +207,7 @@ import { orderTrackingScreenPlayground } from './playgrounds/order-tracking-scre
 import { pageHeaderPlayground } from './playgrounds/page-header'
 import { paginationPlayground } from './playgrounds/pagination'
 import { parallaxHeaderPlayground } from './playgrounds/parallax-header'
+import { passportStampsPlayground } from './playgrounds/passport-stamps'
 import { passwordFieldPlayground } from './playgrounds/password-field'
 import { paywallScreenPlayground } from './playgrounds/paywall-screen'
 import { peekPlayground } from './playgrounds/peek'
@@ -688,6 +689,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/tags-input': tagsInputPlayground,
   '/components/tape-measure': tapeMeasurePlayground,
   '/components/tear-ticket': tearTicketPlayground,
+  '/components/passport-stamps': passportStampsPlayground,
   '/components/text-editors': textEditorsPlayground,
   '/components/text-field': textFieldPlayground,
   '/components/textarea': textareaPlayground,

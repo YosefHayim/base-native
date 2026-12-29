@@ -2110,6 +2110,25 @@ export const language = createLanguage({
       goToNextPage: 'Go to next page',
       morePages: 'More pages',
     },
+    passportStamps: {
+      stampCount(count: number) {
+        if (count == 1) {
+          return '1 stamp'
+        }
+
+        return `${count} stamps`
+      },
+      pageOf(page: number, total: number) {
+        return `Page ${page} of ${total}`
+      },
+      noStamps: 'No stamps yet',
+      // Only heard, with a screen reader.
+      nextPage: 'Next page',
+      previousPage: 'Previous page',
+      newStamp(stamp: string) {
+        return `New stamp: ${stamp}`
+      },
+    },
     passwordField: {
       password: 'Password',
       weak: 'Weak',

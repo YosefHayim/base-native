@@ -209,6 +209,7 @@ import { OrderTrackingScreenSample } from './samples/order-tracking-screen-sampl
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
 import { ParallaxHeaderSample } from './samples/parallax-header-sample'
+import { PassportStampsSample } from './samples/passport-stamps-sample'
 import { PasswordFieldSample } from './samples/password-field-sample'
 import { PaywallScreenSample } from './samples/paywall-screen-sample'
 import { PeekSample } from './samples/peek-sample'
@@ -566,6 +567,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/live-pill': LivePillSample,
   '/components/card-wallet': CardWalletSample,
   '/components/tear-ticket': TearTicketSample,
+  '/components/passport-stamps': PassportStampsSample,
   '/components/scratch-card': ScratchCardSample,
   '/components/envelope': EnvelopeSample,
   '/components/habit-garden': HabitGardenSample,

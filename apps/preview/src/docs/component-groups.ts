@@ -230,6 +230,7 @@ const writtenGroups = [
       { href: '/components/card-wallet', name: 'Card wallet' },
       { href: '/components/tear-ticket', name: 'Tear ticket' },
       { href: '/components/punch-card', name: 'Punch card' },
+      { href: '/components/passport-stamps', name: 'Passport stamps' },
       { href: '/components/scratch-card', name: 'Scratch card' },
       { href: '/components/envelope', name: 'Envelope' },
       { href: '/components/habit-garden', name: 'Habit garden' },

@@ -567,7 +567,7 @@
       "needsSvg": true
     },
     "npx touchmade add folded-paper": {
-      "files": 30,
+      "files": 31,
       "kilobytes": 134,
       "needsSvg": true
     },
@@ -1039,6 +1039,11 @@
     "npx touchmade add parallax-header": {
       "files": 20,
       "kilobytes": 83,
+      "needsSvg": true
+    },
+    "npx touchmade add passport-stamps": {
+      "files": 68,
+      "kilobytes": 303,
       "needsSvg": true
     },
     "npx touchmade add password-field": {
