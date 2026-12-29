@@ -21,7 +21,6 @@ import {
   findAppRoot,
   isCodeFile,
   isFileWithThisName,
-  isInside,
   listCodeFiles,
   listCodeFilesIn,
   writeWithRealCapitals,
@@ -239,23 +238,6 @@ export function findSameNames({
     oldCopies: [...newPlaces.keys()].filter(isNeeded),
     filesOfTheApp: filesOfTheApp.filter(isNeeded),
   }
-}
-
-// Null when components/ui lies in the app, and the folder it leads to otherwise.
-export function findPlaceOutsideTheApp(folder) {
-  const destinationDirectory = join(folder, 'components', 'ui')
-
-  if (existsSync(destinationDirectory) == false) {
-    return null
-  }
-
-  const realPlace = realpathSync(destinationDirectory)
-
-  if (isInside(realpathSync(findAppRoot(folder)), realPlace)) {
-    return null
-  }
-
-  return realPlace
 }
 
 // Every components/ui of the app that has copies already. The one in this folder
