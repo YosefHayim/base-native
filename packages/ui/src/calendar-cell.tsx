@@ -7,6 +7,7 @@ import {
 } from 'react'
 import {
   type KeyDownEvent,
+  Platform,
   Pressable,
   type StyleProp,
   type View,
@@ -61,8 +62,7 @@ export function CalendarCell({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled, selected: isChosen }}
-      // A browser reads "selected" only for a tab or a row, not for a button.
+      accessibilityState={describeState(isDisabled, isChosen)}
       aria-pressed={isChosen}
       disabled={isDisabled}
       onKeyDown={keyboard?.onArrowKey}
@@ -74,6 +74,16 @@ export function CalendarCell({
       {children}
     </Pressable>
   )
+}
+
+// A browser allows "selected" only for a tab or a row. For a button it says
+// "pressed", which a phone doesn't know.
+function describeState(isDisabled: boolean, isChosen: boolean) {
+  if (Platform.OS == 'web') {
+    return { disabled: isDisabled }
+  }
+
+  return { disabled: isDisabled, selected: isChosen }
 }
 
 function pickTabIndex(

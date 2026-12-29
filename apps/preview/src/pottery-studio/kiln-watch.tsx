@@ -28,7 +28,7 @@ export function KilnWatch() {
         <CardDescription>{copy.kilnLine}</CardDescription>
       </CardHeader>
 
-      <Progress entrance="none" value={copy.kilnAmount} />
+      <Progress entrance="none" label={copy.kilnLine} value={copy.kilnAmount} />
 
       <Alert entrance="none">
         <AlertTitle>{copy.kilnWarningTitle}</AlertTitle>

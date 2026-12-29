@@ -569,7 +569,7 @@ async function restsAfterQuickPresses({ canvas }: PlayStep) {
     expect(readBackground(lastDay)).toBe(chosenColor)
   })
   await expect(readBackground(day)).toBe(NO_COLOR)
-  await expect(lastDay).toHaveAttribute('aria-selected', 'true')
+  await expect(lastDay).toHaveAttribute('aria-pressed', 'true')
 }
 
 // Thirty days in three seconds, as fast as a hand can press.
@@ -601,7 +601,7 @@ async function endsOnTheLastPress({ canvas, userEvent }: PlayStep) {
   const chosenDays = canvas
     .getAllByRole('button')
     .filter(function isChosen(day) {
-      return day.getAttribute('aria-selected') == 'true'
+      return day.getAttribute('aria-pressed') == 'true'
     })
 
   await expect(markedDays).toEqual([lastDay])
