@@ -430,7 +430,7 @@ function saysWhichFilesItKept() {
 
     expect(messages).toContain('Kept 1 file')
     expect(messages).toContain('design.ts')
-    expect(messages).toContain('npx touchmade add switch --replace')
+    expect(messages).toContain('npx touchmade add switch --overwrite')
   } finally {
     rmSync(root, { recursive: true })
   }
@@ -522,7 +522,7 @@ function copiesNothingWhenAnOptionIsUnknown() {
   runCliInANewApp(cliWords, function hasNoFiles(outcome, copiedFolder) {
     expect(outcome.status).toBe(2)
     expect(outcome.stderr).toContain('unknown option "--replcae"')
-    expect(outcome.stderr).toContain('[--replace]')
+    expect(outcome.stderr).toContain('[--overwrite]')
     expect(existsSync(copiedFolder)).toBe(false)
   })
 }
@@ -544,7 +544,7 @@ function replacesEveryNamedFileAndListsAKeptFileOnce() {
     })
 
     expect(messages).toContain('Kept 1 file')
-    expect(messages).toContain('npx touchmade add button switch --replace')
+    expect(messages).toContain('npx touchmade add button switch --overwrite')
     expect(readFileSync(designCopy, 'utf8')).toBe('// my own brand\n')
 
     execFileSync(process.execPath, [...addTwo, '--replace'], { cwd: root })

@@ -22,7 +22,7 @@ It moves the files of Touchmade into their folders, with every line you changed,
 npx touchmade@latest add button switch
 ```
 
-Files that differ from this version stay as they are, and the command lists them. Add `--replace` to take the new ones. That also replaces the lines you changed yourself, and your commit still has them.
+Files that differ from this version stay as they are, and the command lists them. Add `--diff` to see the lines, and `--overwrite` to take the new files. That also replaces the lines you changed yourself, and your commit still has them.
 
 Take the new files of all your components together. They share files such as `design.ts`, and a mix of old and new ones can fail the type check or stop on the screen: an old `toggle.tsx` looks for `useIsRightToLeft` in `moving-marker.tsx`, and it now lies in `use-right-to-left.ts`.
 
@@ -395,8 +395,16 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 
 - Pick components, screens and a design on [the Design page](https://touchmade.dev/design), or press Random. The page writes all of it into one short code
 - `npx touchmade create my-app --kit <code>` makes a new Expo app with them, and it starts right away
-- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it. A second kit joins the first one, and your app keeps its design. Add `--replace` to take the design of the new kit. Nothing replaces a design or data you changed
+- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it. A second kit joins the first one, and your app keeps its design. Add `--overwrite` to take the design of the new kit. Nothing replaces a design or data you changed
 - Every screen reads its content from one file in `kit/data`. To connect your server, change only those files
+
+### Commands you may know from shadcn/ui
+
+- `npx touchmade init` saves the folder of your components in `touchmade.json`. After that the commands work from any folder of your app, and `--path` chooses another place for the components
+- `add` has `--diff`, `--dry-run` and `--view`. They show what is different, which files would come and their code, and write nothing
+- `--overwrite` is the new name of `--replace`, which still works. `--all` brings every component
+- `search`, `view`, `docs` and `info` find a component, show its code, give you its page and say what your app has. With `--json`, `search`, `docs` and `info` answer for a script or an assistant
+- Every command takes `--cwd <folder>` and `--silent`
 
 ### New in the components you know
 

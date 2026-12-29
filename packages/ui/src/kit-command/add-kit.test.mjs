@@ -442,7 +442,7 @@ describe('a kit in an app you already have', function describeExisting() {
     const again = runTouchmade(['add', '--kit', roundCode], appFolder)
 
     expect(readFileSync(design, 'utf8')).toBe(formattedDesign)
-    expect(again.stdout).toContain(`add --kit ${roundCode} --replace`)
+    expect(again.stdout).toContain(`add --kit ${roundCode} --overwrite`)
 
     runTouchmade(['add', '--kit', roundCode, '--replace'], appFolder)
 

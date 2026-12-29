@@ -13,11 +13,13 @@ import { fileURLToPath } from 'node:url'
 import {
   copyEveryComponent,
   listComponentFiles,
+  listDestinations,
   pickComponentFile,
   readCopyState,
 } from '../component-files.mjs'
 import { findSameNames } from '../move-old-files.mjs'
 import { readNewNames } from '../renamed-components.mjs'
+import { findWriteProblem } from './components-place.mjs'
 import { readKitCode } from './kit-code.mjs'
 import {
   COMPONENTS_FOLDER,
@@ -78,6 +80,23 @@ export function addKitToApp({
 
   if (oldCopies.length > 0 && isBeside == false) {
     return { problem: null, oldCopies }
+  }
+
+  const kitDestinations = plan.files.map(function findDestination({ path }) {
+    return join(appFolder, ...path.split('/'))
+  })
+  const componentDestinations = listDestinations({
+    names: plan.componentNames,
+    sourceDirectory,
+    destinationDirectory,
+  })
+  const writeProblem = findWriteProblem(appFolder, [
+    ...kitDestinations,
+    ...componentDestinations,
+  ])
+
+  if (writeProblem != null) {
+    return { problem: writeProblem }
   }
 
   const { files, missingLines } = joinEarlierPicks({ plan, kit, appFolder })
