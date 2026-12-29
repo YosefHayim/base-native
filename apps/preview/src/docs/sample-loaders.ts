@@ -293,6 +293,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/wave-progress'() {
     return (await import('./samples/wave-progress-sample')).WaveProgressSample
   },
+  async '/components/flying-progress'() {
+    return (await import('./samples/flying-progress-sample'))
+      .FlyingProgressSample
+  },
   async '/components/shape-loader'() {
     return (await import('./samples/shape-loader-sample')).ShapeLoaderSample
   },
