@@ -308,7 +308,7 @@
     },
     "npx touchmade add conversation-screen": {
       "files": 104,
-      "kilobytes": 503,
+      "kilobytes": 504,
       "needsSvg": true
     },
     "npx touchmade add copy-button": {
@@ -902,8 +902,8 @@
       "needsSvg": false
     },
     "npx touchmade add message-scroller": {
-      "files": 27,
-      "kilobytes": 109,
+      "files": 31,
+      "kilobytes": 147,
       "needsSvg": true
     },
     "npx touchmade add metric": {
@@ -1652,8 +1652,8 @@
       "needsSvg": true
     },
     "npx touchmade add toggle": {
-      "files": 27,
-      "kilobytes": 123,
+      "files": 28,
+      "kilobytes": 124,
       "needsSvg": true
     },
     "npx touchmade add toggle-group": {
