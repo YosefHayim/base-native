@@ -12,10 +12,12 @@ import {
   changedMind,
   credit,
   damaged,
+  glaze,
   mug,
   print,
   reasons,
   returnDay,
+  somethingElse,
   vase,
 } from '@/examples/shop/return-items-order'
 import { ReturnItemsShowcase } from '@/examples/shop/return-items-showcase'
@@ -88,6 +90,7 @@ async function readWhatIsMissing({ canvas, userEvent, args }: PlayStep) {
 async function readWhyItStays({ canvas }: PlayStep) {
   await expect(canvas.getByText('The last day was Feb 28, 2027')).toBeVisible()
   await expect(canvas.getByText(copy.madeForYou)).toBeVisible()
+  await expect(canvas.getByText('Already returned')).toBeVisible()
   await expect(canvas.getAllByRole('checkbox')).toHaveLength(2)
 }
 
@@ -105,12 +108,21 @@ async function letGoByMistake({ canvas, userEvent }: PlayStep) {
 }
 
 async function keepAnswersAfterNoNetwork({ canvas, userEvent }: PlayStep) {
+  await userEvent.type(
+    canvas.getByRole('textbox', { name: 'What is wrong with it?' }),
+    'Wrong color',
+  )
   await userEvent.click(canvas.getByRole('button', SEND))
   await waitFor(async function hearThatItFailed() {
     await expect(canvas.getAllByText(/It was not sent/)[0]).toBeInTheDocument()
   })
   await expect(
-    canvas.getByRole('radio', { name: copy.reasons.changed, checked: true }),
+    canvas.getByRole('radio', { name: copy.reasons.other, checked: true }),
+  ).toBeVisible()
+  await expect(canvas.getByRole('spinbutton')).toHaveValue('2')
+  await expect(canvas.getByDisplayValue('Wrong color')).toBeVisible()
+  await expect(
+    canvas.getByRole('radio', { name: /^Store credit/, checked: true }),
   ).toBeVisible()
 }
 
@@ -162,7 +174,10 @@ export const PartOfAQuantity: Story = { play: returnTwoOfFour }
 
 export const MissingAnswers: Story = { play: readWhatIsMissing }
 
-export const ItemsThatStay: Story = { play: readWhyItStays }
+export const ItemsThatStay: Story = {
+  args: { items: [mug, bowl, vase, print, glaze] },
+  play: readWhyItStays,
+}
 
 export const SlipOfTheFinger: Story = {
   args: {
@@ -173,7 +188,12 @@ export const SlipOfTheFinger: Story = {
 
 export const NoNetwork: Story = {
   args: {
-    defaultValue: oneMug,
+    defaultValue: answerForOne({
+      itemId: mug.id,
+      quantity: 2,
+      reasonId: somethingElse.id,
+      refundId: credit.id,
+    }),
     onSend: fn(async function failOnTheWay() {
       throw new Error('No network')
     }),

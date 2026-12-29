@@ -117,6 +117,17 @@ describe('a request that the shop can take', function describeFit() {
     expect(lines).toMatchObject([{ quantity: 2 }])
   })
 
+  test('is one again when only one is left, and empty while there are more', function keepsOne() {
+    const request = {
+      lines: [writeLine({ itemId: 'socks', quantity: 0 })],
+      refundId: null,
+    }
+    const oneLeft = { ...shop, items: [{ ...socks, returned: 2 }] }
+
+    expect(fitRequest(request, shop).lines).toMatchObject([{ quantity: 0 }])
+    expect(fitRequest(request, oneLeft).lines).toMatchObject([{ quantity: 1 }])
+  })
+
   test('forgets a reason and a refund that the shop took away', function forgetsGone() {
     const request = {
       lines: [writeLine({ reasonId: 'too-late' })],

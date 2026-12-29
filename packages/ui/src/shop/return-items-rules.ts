@@ -115,7 +115,10 @@ export function fitRequest(
     })
 
     if (line != null && answer.kind == 'returnable') {
-      const quantity = keepBetween(Math.round(line.quantity), 0, answer.most)
+      // One piece has no field for its number, so an empty one can't stay empty.
+      const fewest = Number(answer.most == 1)
+      const wantedQuantity = Math.round(line.quantity)
+      const quantity = keepBetween(wantedQuantity, fewest, answer.most)
       const reason = findById(reasons, line.reasonId)
 
       fittingLines.push({ ...line, quantity, reasonId: reason?.id ?? null })
