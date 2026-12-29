@@ -201,25 +201,20 @@
     ]
   },
 
-  "booking": {
-    "title": "A booking app",
-    "titleEnd": "you can sell to salons and clinics",
-    "line": "We are still making it. It will include the client’s app, the owner’s app and the server. You pay once and use it for as many clients as you like.",
-    "firstPriceLine": "For the first {firstBuyers} buyers",
-    "laterPriceLine": "For everyone after that",
-    "join": "Join the waiting list",
-    "pricing": "Try its screens",
-    "clientApp": "The client’s app",
-    "ownerApp": "The owner’s app"
-  },
-
   "news": {
-    "title": "Get an email when you can buy Booking",
-    "line": "We are still making it. You get three emails: one to confirm your address, one when you are on the list, and one the day you can buy it.",
+    "title": "Join the newsletter for new components and templates",
+    "line": "You get an email when a new component is out and when we launch a free or paid app template. You can leave at any time.",
     "field": "Your email",
     "placeholder": "name@example.com",
-    "join": "Put me on the list",
+    "join": "Join the newsletter",
     "sending": "Sending",
+    "letter": {
+      "open": "Open an example",
+      "putBack": "Put it back",
+      "seal": "T",
+      "sender": "An example",
+      "title": "Touchmade newsletter"
+    },
     "answers": {
       "open": " ",
       "empty": "Type your email first.",

@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { legalFacts } from '../src/legal/facts.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
 // Of the 28 parts, only those that stand beside each other in this window live.
@@ -127,9 +126,8 @@ describe('the front page', function describeFrontPage() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
 
-  test('the booking section names both prices of the terms, leads to the pricing page and sends one email address', async function showsTheOffer() {
+  test('the newsletter shows an example and sends one email address', async function joinsTheNewsletter() {
     const page = await openFrontPage(laptop)
-    const booking = page.locator('#rows-booking')
     const news = page.locator('#rows-news')
 
     // Whoever leaves an address can read first what happens with it.
@@ -154,15 +152,14 @@ describe('the front page', function describeFrontPage() {
       },
     )
 
-    const offer = await booking.textContent()
-
-    expect(offer).toContain(legalFacts.firstPrice)
-    expect(offer).toContain(`For the first ${legalFacts.firstBuyers} buyers`)
-    expect(offer).toContain(legalFacts.laterPrice)
-    expect(await booking.locator('a[href="/pricing"]').count()).toBe(1)
+    await news.scrollIntoViewIfNeeded()
+    await news.getByRole('button', { name: 'Open an example' }).click()
+    expect(
+      await news.locator('a[href^="/components"]').count(),
+    ).toBeGreaterThan(0)
 
     await news.locator('input[type=email]').fill('ada@example.com')
-    await news.getByRole('button').last().click()
+    await news.getByRole('button', { name: 'Join the newsletter' }).click()
     await news.getByText('Check your inbox').waitFor()
 
     const [joinForm] = sentForms.filter(function isForm(form) {
@@ -171,7 +168,7 @@ describe('the front page', function describeFrontPage() {
 
     expect(joinForm).toEqual({
       email: 'ada@example.com',
-      appName: 'booking',
+      appName: 'newsletter',
       robotTrap: '',
     })
     await page.close()
@@ -443,11 +440,7 @@ describe('the front page', function describeFrontPage() {
   test('the phones further down are there when somebody scrolls to them', async function drawsInTime() {
     const page = await openFrontPage(laptop)
 
-    for (const placeId of [
-      'front-stage',
-      'rows-states',
-      'rows-booking-phones',
-    ]) {
+    for (const placeId of ['front-stage', 'rows-states']) {
       const place = page.locator(`#${placeId}`)
 
       await place.scrollIntoViewIfNeeded()

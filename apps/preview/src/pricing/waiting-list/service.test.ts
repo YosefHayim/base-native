@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { waitingList } from './service'
+import { type JoinForm, waitingList } from './service'
 
 // Stands in for our backend. Nothing leaves this computer.
 function answerWith(status: number) {
@@ -16,15 +16,19 @@ function answerWith(status: number) {
   return fakeBackend
 }
 
-const joinForm = { email: ' ada@example.com ', robotTrap: '' }
+const joinForm: JoinForm = {
+  listName: 'newsletter',
+  email: ' ada@example.com ',
+  robotTrap: '',
+}
 
-describe('the waiting list of the booking app', function describeList() {
+describe('the email lists', function describeList() {
   afterEach(function removeFakeBackend() {
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
   })
 
-  it('sends the address without spaces, the app and the robot trap', async function checkForm() {
+  it('sends the address without spaces, the list and the robot trap', async function checkForm() {
     const fakeBackend = answerWith(202)
 
     await waitingList.join({ ...joinForm, robotTrap: 'https://spam.example' })
@@ -33,7 +37,7 @@ describe('the waiting list of the booking app', function describeList() {
 
     expect(JSON.parse(String(message?.body))).toEqual({
       email: 'ada@example.com',
-      appName: 'booking',
+      appName: 'newsletter',
       robotTrap: 'https://spam.example',
     })
   })

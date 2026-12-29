@@ -47,6 +47,10 @@ export function WaitingListScreen() {
     focusSoon(`#${ANSWER_ID}`)
   }
 
+  function openNewsletter() {
+    router.push('/#rows-news')
+  }
+
   function openPricing() {
     router.push('/pricing')
   }
@@ -73,11 +77,19 @@ export function WaitingListScreen() {
           />
         )}
         {(listMoment == 'old-link' || listMoment == 'left') && (
-          <Button
-            entrance="none"
-            label={words.backToPricing}
-            onPress={openPricing}
-          />
+          <>
+            <Button
+              entrance="none"
+              label={words.toNewsletter}
+              onPress={openNewsletter}
+            />
+            <Button
+              entrance="none"
+              label={words.toPricing}
+              variant="outline"
+              onPress={openPricing}
+            />
+          </>
         )}
       </View>
     </View>

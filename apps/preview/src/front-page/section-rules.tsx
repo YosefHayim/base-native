@@ -59,34 +59,22 @@ const questions = [
   '@media (width < 860px){#rows-questions{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:88px}}',
 ]
 
-// The other ground again, for the one thing that isn't free.
-const booking = [
+// The other ground again, for the newsletter.
+const news = [
   '#rows-night{background:linear-gradient(var(--near),var(--far) 44%);border-top:1px solid var(--lip);overflow:clip}',
-  '#rows-booking{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:56px;max-width:1440px;margin:0 auto;padding:104px 48px 0;box-sizing:border-box}',
-  '#rows-booking-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}',
-  '#rows-booking-join{zoom:1.3}',
-  '#rows-booking-words{display:grid;justify-items:start;gap:22px}',
-  '#rows-booking-words p{max-width:440px}',
-  '#rows-booking dl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px;padding:14px 0 10px}',
-  '#rows-booking dl div{display:flex;flex-direction:column-reverse}',
-  `#rows-booking dd{margin:0;color:var(--tm-foreground);font:var(--site-title-weight) 92px/92px ${FONT};letter-spacing:-5px}`,
-  `#rows-booking dt{padding-top:8px;color:var(--tm-mutedForeground);font:15px/22px ${FONT}}`,
-  '#rows-booking [data-later] dd{color:var(--docs-faint);font-size:44px;line-height:52px;letter-spacing:-2px}',
-  '#rows-booking-phones{display:flex;gap:28px}',
-  '#rows-booking-phones figure:nth-child(2){margin-top:72px}',
-  '#rows-booking-phones figcaption{padding-top:14px;text-align:center}',
-
-  '#rows-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:24px 56px;align-items:start;max-width:1344px;margin:96px auto 0;padding:44px 0 72px;border-top:1px solid var(--docs-hairline)}',
-  '#rows-below #rows-news h3{color:var(--tm-foreground);font-size:28px;font-weight:600;line-height:34px;letter-spacing:-.8px}',
-  '#rows-news p{max-width:460px;padding-top:8px!important}',
+  '#rows-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:center;gap:72px;max-width:1440px;margin:0 auto;padding:112px 48px;box-sizing:border-box}',
+  '#rows-news-words{display:grid;gap:22px;max-width:680px}',
+  '#rows-news-words>p{max-width:480px}',
+  '#rows-news form{max-width:540px;padding-top:10px}',
   '#rows-news-field{display:flex;align-items:flex-end;gap:10px;zoom:1.12}',
   '#rows-news-answer{min-height:52px}',
+  '#rows-below #rows-news-answer{padding-top:10px}',
+  '#rows-below #rows-news-answer[data-problem=true]{color:var(--tm-destructiveInk)}',
+  '#rows-news-letter{display:grid;justify-items:center}',
   // Robots fill in every field they find. People never see this one.
   '#rows-news-trap{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}',
-  '#rows-below #rows-news-answer[data-problem=true]{color:var(--tm-destructiveInk)}',
-  '@media (width < 1440px){#rows-news{margin-inline:48px}}',
-  '@media (width < 1160px){#rows-booking{grid-template-columns:minmax(0,1fr);gap:56px}#rows-booking-phones{justify-content:center}}',
-  '@media (width < 860px){#rows-booking{padding:72px 20px 0}#rows-booking-phones{justify-content:flex-start;gap:20px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scrollbar-width:none}#rows-booking-phones figure{flex:none}#rows-booking-phones figure:nth-child(2){margin-top:0}#rows-news{grid-template-columns:minmax(0,1fr);margin:56px 20px 0;padding-bottom:44px}#rows-news-field{flex-direction:column;align-items:stretch}#rows-news-field>*{flex:none!important}}',
+  '@media (width < 1000px){#rows-news{grid-template-columns:minmax(0,1fr);gap:48px}#rows-news-letter{justify-items:start}}',
+  '@media (width < 860px){#rows-news{gap:32px;padding:72px 20px 56px}#rows-news-letter{justify-items:center}#rows-news-field{flex-direction:column;align-items:stretch}#rows-news-field>*{flex:none!important}}',
 ]
 
 const ending = [
@@ -101,7 +89,7 @@ const rules = [
   ...ownCode,
   ...readyScreens,
   ...questions,
-  ...booking,
+  ...news,
   ...ending,
 ].join('')
 
