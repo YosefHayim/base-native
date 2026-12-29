@@ -187,6 +187,7 @@ import { MoneyFieldSample } from './samples/money-field-sample'
 import { MoneyFlowSample } from './samples/money-flow-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
+import { MoonDialSample } from './samples/moon-dial-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
 import { MovingBackgroundSample } from './samples/moving-background-sample'
 import { MultiSelectSample } from './samples/multi-select-sample'
@@ -307,6 +308,7 @@ import { TagSample } from './samples/tag-sample'
 import { TagsInputSample } from './samples/tags-input-sample'
 import { TapeMeasureSample } from './samples/tape-measure-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
+import { TeleprompterSample } from './samples/teleprompter-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
 import { TextLinkSample } from './samples/text-link-sample'
@@ -343,6 +345,7 @@ import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WeeklyHoursSample } from './samples/weekly-hours-sample'
+import { WeighingScaleSample } from './samples/weighing-scale-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
 import { WhatsNewScreenSample } from './samples/whats-new-screen-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -545,6 +548,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/bill-splitter': BillSplitterSample,
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
   '/components/price-tug': PriceTugSample,
+  '/components/weighing-scale': WeighingScaleSample,
+  '/components/teleprompter': TeleprompterSample,
+  '/components/moon-dial': MoonDialSample,
   '/components/undo-button': UndoButtonSample,
   '/components/live-pill': LivePillSample,
   '/components/card-wallet': CardWalletSample,

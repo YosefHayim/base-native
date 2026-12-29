@@ -626,6 +626,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/price-tug'() {
     return (await import('./samples/price-tug-sample')).PriceTugSample
   },
+  async '/components/weighing-scale'() {
+    return (await import('./samples/weighing-scale-sample')).WeighingScaleSample
+  },
+  async '/components/teleprompter'() {
+    return (await import('./samples/teleprompter-sample')).TeleprompterSample
+  },
+  async '/components/moon-dial'() {
+    return (await import('./samples/moon-dial-sample')).MoonDialSample
+  },
   async '/components/undo-button'() {
     return (await import('./samples/undo-button-sample')).UndoButtonSample
   },
