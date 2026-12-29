@@ -47,6 +47,8 @@ const BLUE = 'rgb(37, 99, 235)'
 const WINE = 'rgb(159, 18, 57)'
 const PALE = 'rgb(250, 250, 250)'
 
+const SCRIPT_MILLISECONDS = 10_000
+
 async function openSetting({ canvas, userEvent }: PlayStep, title: string) {
   const settingTab = canvas.queryByRole('tab', { name: title })
 
@@ -182,7 +184,7 @@ function inControls(play: (step: PlayStep) => Promise<void>) {
 }
 
 async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
-  await expect(canvas.getByText(kitCopy.takeEmpty)).toBeVisible()
+  await expect(await canvas.findByText(kitCopy.takeEmpty)).toBeVisible()
 
   await userEvent.click(
     await canvas.findByRole('button', { name: kitCopy.sets.shop }),
@@ -191,7 +193,12 @@ async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
 
   const phone = within(canvas.getByRole('region', { name: kitCopy.phone }))
-  const cartRow = await phone.findByRole('button', { name: 'Cart' })
+  // The app on the phone is a script of its own, which has to arrive first.
+  const cartRow = await phone.findByRole(
+    'button',
+    { name: 'Cart' },
+    { timeout: SCRIPT_MILLISECONDS },
+  )
 
   await userEvent.click(cartRow)
   await expect(
