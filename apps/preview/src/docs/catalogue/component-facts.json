@@ -1047,7 +1047,7 @@
     },
     "npx touchmade add match-score": {
       "files": 39,
-      "kilobytes": 159,
+      "kilobytes": 161,
       "needsSvg": true,
       "sourceFile": "play/match-score.tsx"
     },
@@ -1719,7 +1719,7 @@
     },
     "npx touchmade add size-guide": {
       "files": 98,
-      "kilobytes": 410,
+      "kilobytes": 412,
       "needsSvg": true,
       "sourceFile": "shop/size-guide.tsx"
     },
@@ -2019,7 +2019,7 @@
     },
     "npx touchmade add tournament-bracket": {
       "files": 72,
-      "kilobytes": 285,
+      "kilobytes": 287,
       "needsSvg": true,
       "sourceFile": "play/tournament-bracket.tsx"
     },
