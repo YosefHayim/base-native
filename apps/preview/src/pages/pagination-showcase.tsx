@@ -81,7 +81,7 @@ const looks = StyleSheet.create({
     boxShadow: docsColors.sheetShadow,
   },
   pager: {
-    marginHorizontal: -21,
+    marginHorizontal: -13,
   },
   pagerNarrow: {
     marginHorizontal: -15,

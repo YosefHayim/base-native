@@ -1,9 +1,7 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
+  Children,
   createContext,
-  type ReactElement,
+  isValidElement,
   type ReactNode,
   useContext,
   useState,
@@ -11,7 +9,6 @@ import {
 import {
   Modal,
   Pressable,
-  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   type TextInputProps,
@@ -20,12 +17,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { type Design, drawFocusRing } from './design'
+import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
+import { SharedDirection, useIsRightToLeft } from './shared-direction'
 import { Text, TextInput } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 import { useWindowBackButton } from './use-back-button'
@@ -49,31 +47,8 @@ const englishWords = {
   toggleSidebar: 'Toggle sidebar',
 }
 
-type SidebarOpenness = 'expanded' | 'collapsed'
-
-type SidebarSide = 'left' | 'right'
-
-type SidebarVariant = 'sidebar' | 'floating' | 'inset'
-
-type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
-
-type SidebarLayout = 'simple' | 'dualTier' | 'slim'
-
-interface SidebarRailMark {
-  mark: string
-  name: string
-}
-
-type SidebarRailPress = (railName: string) => void
-
-type SidebarMenuButtonVariant = 'default' | 'outline'
-
-type SidebarMenuButtonSize = 'md' | 'sm' | 'lg'
-
-type SidebarMenuSubButtonSize = 'md' | 'sm'
-
 interface SidebarShared {
-  state: SidebarOpenness
+  state: 'expanded' | 'collapsed'
   open: boolean
   setOpen: (nextOpen: boolean) => void
   isMobile: boolean
@@ -82,32 +57,16 @@ interface SidebarShared {
   toggleSidebar: () => void
 }
 
-type SidebarWidthLook =
-  Looks['widthExpanded'] | Looks['widthOffcanvas'] | Looks['widthIcon']
+const SharedSidebar = createContext<SidebarShared | null>(null)
 
-type SidebarVariantLook = Looks['variantSidebar'] | Looks['variantFramed']
+export function useSidebar(): SidebarShared {
+  const sidebar = useContext(SharedSidebar)
 
-type SidebarSideLook = Looks['sideLeft'] | Looks['sideRight']
+  if (sidebar == null) {
+    throw new Error('Put Sidebar and its parts inside SidebarProvider.')
+  }
 
-type SidebarPhoneSideLook = Looks['phoneSideLeft'] | Looks['phoneSideRight']
-
-type MenuButtonVariantLook =
-  Looks['menuButtonDefault'] | Looks['menuButtonOutline']
-
-type MenuButtonSizeLook =
-  | Looks['menuButtonSizeDefault']
-  | Looks['menuButtonSizeSmall']
-  | Looks['menuButtonSizeLarge']
-
-type SubButtonSizeLook = Looks['subButtonMedium'] | Looks['subButtonSmall']
-
-type SubButtonLabelLook = Looks['subLabelMedium'] | Looks['subLabelSmall']
-
-type MenuActionPlace = Looks['menuActionInRow'] | Looks['menuActionEdge']
-
-interface SidebarPlainTextProps {
-  children: ReactNode
-  style: StyleProp<TextStyle>
+  return sidebar
 }
 
 interface SidebarProviderProps {
@@ -118,41 +77,64 @@ interface SidebarProviderProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SidebarPhoneProps {
-  children: ReactNode
-  side: SidebarSide
-  variant: SidebarVariant
-  style: StyleProp<ViewStyle>
+export function SidebarProvider({
+  children,
+  defaultOpen = true,
+  open,
+  onOpenChange,
+  style,
+}: SidebarProviderProps) {
+  const [openMobile, setOpenMobile] = useState(false)
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
+  const window = useWindowDimensions()
+  const looks = useLooks(describeLooks)
+
+  const isMobile = window.width < PHONE_WIDTH
+  let state: SidebarShared['state'] = 'collapsed'
+
+  if (isOpen) {
+    state = 'expanded'
+  }
+
+  function toggleSidebar() {
+    if (isMobile) {
+      setOpenMobile(openMobile == false)
+      return
+    }
+
+    changeOpen(isOpen == false)
+  }
+
+  return (
+    <SharedSidebar
+      value={{
+        state,
+        open: isOpen,
+        setOpen: changeOpen,
+        isMobile,
+        openMobile,
+        setOpenMobile,
+        toggleSidebar,
+      }}
+    >
+      <View style={[looks.provider, style]}>{children}</View>
+    </SharedSidebar>
+  )
 }
 
-interface SidebarColumnProps {
-  children: ReactNode
-  collapsible: SidebarCollapsible
-  side: SidebarSide
-  variant: SidebarVariant
-  style: StyleProp<ViewStyle>
-}
+type SidebarSide = 'left' | 'right'
+type SidebarVariant = 'sidebar' | 'floating' | 'inset'
+type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
+type SidebarLayout = 'simple' | 'dualTier' | 'slim'
+type SidebarRailPress = (railName: string) => void
 
-interface SidebarRailButtonProps {
-  isChosen: boolean
+interface SidebarRailMark {
   mark: string
   name: string
-  onRailPress?: SidebarRailPress | undefined
-}
-
-interface SidebarIconRailProps {
-  chosenRailName: string | null
-  marks: readonly SidebarRailMark[]
-  onRailPress?: SidebarRailPress | undefined
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarFrameProps {
-  children: ReactNode
-  collapsible: SidebarCollapsible
-  side: SidebarSide
-  style?: StyleProp<ViewStyle>
-  variant: SidebarVariant
 }
 
 interface SidebarProps {
@@ -168,18 +150,358 @@ interface SidebarProps {
   entrance?: EntrancePreset
 }
 
+const noRailMarks: readonly SidebarRailMark[] = []
+
+// The open page has an ink mark at the edge of the column. However deep it lies,
+// the mark stands on that one edge, so a glance down it is enough.
+export function Sidebar({
+  children,
+  side = 'left',
+  variant = 'sidebar',
+  collapsible = 'offcanvas',
+  layout = 'simple',
+  railMarks = noRailMarks,
+  selectedRailName = null,
+  onRailPress,
+  style,
+  entrance,
+}: SidebarProps) {
+  const looks = useLooks(describeLooks)
+  const { isMobile } = useSidebar()
+  const isSlim = layout == 'slim'
+  const isOverThePage = isMobile && collapsible != 'none'
+
+  return (
+    <Entrance
+      preset={entrance}
+      style={[looks.sidebar, isSlim && looks.slimSidebar, isSlim && style]}
+    >
+      {layout != 'simple' && (
+        <SignRail
+          marks={railMarks}
+          selectedName={selectedRailName}
+          onRailPress={onRailPress}
+        />
+      )}
+
+      {isSlim == false && isOverThePage && (
+        <PhoneColumn side={side} style={style} variant={variant}>
+          {children}
+        </PhoneColumn>
+      )}
+
+      {isSlim == false && isOverThePage == false && (
+        <PageColumn
+          collapsible={collapsible}
+          side={side}
+          style={style}
+          variant={variant}
+        >
+          {children}
+        </PageColumn>
+      )}
+    </Entrance>
+  )
+}
+
+interface PhoneColumnProps {
+  children: ReactNode
+  side: SidebarSide
+  variant: SidebarVariant
+  style: StyleProp<ViewStyle>
+}
+
+interface PageColumnProps extends PhoneColumnProps {
+  collapsible: SidebarCollapsible
+}
+
+// The column is as narrow as the signs in its rows.
+const SharedIsFolded = createContext(false)
+
+// Beside the page. Away from it, it stays mounted and keeps what was typed.
+function PageColumn({
+  children,
+  collapsible,
+  side,
+  variant,
+  style,
+}: PageColumnProps) {
+  const looks = useLooks(describeLooks)
+  const { open } = useSidebar()
+  const isFolded = open == false && collapsible == 'icon'
+  const isAway = open == false && collapsible == 'offcanvas'
+
+  return (
+    <View
+      style={[
+        looks.column,
+        side == 'left' && looks.columnAtStart,
+        side == 'right' && looks.columnAtEnd,
+        variant != 'sidebar' && looks.framedColumn,
+        isFolded && looks.foldedColumn,
+        isAway && looks.hiddenColumn,
+        style,
+        isAway && looks.hiddenColumn,
+      ]}
+    >
+      <SharedIsFolded value={isFolded}>
+        <MarkedColumn>{children}</MarkedColumn>
+      </SharedIsFolded>
+    </View>
+  )
+}
+
+// Over the page of a phone, with the rest of the page dark behind it.
+function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
+  const looks = useLooks(describeLooks)
+  const words = useWords('sidebar', englishWords)
+  const room = useModalRoom()
+  const { openMobile, setOpenMobile } = useSidebar()
+  // In a browser the window stands outside the page, which knows its direction.
+  const pageDirection = useContext(SharedDirection)
+
+  function closeColumn() {
+    setOpenMobile(false)
+  }
+
+  const goBack = useWindowBackButton(openMobile, closeColumn)
+
+  return (
+    <Modal
+      animationType="fade"
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
+      transparent
+      visible={openMobile}
+      onRequestClose={goBack}
+    >
+      <WindowTop coversBars={room.coversBars}>
+        <View
+          dir={pageDirection}
+          style={[looks.window, side == 'right' && looks.windowFromTheEnd]}
+        >
+          <View
+            accessibilityViewIsModal
+            style={[
+              looks.column,
+              looks.phoneColumn,
+              variant != 'sidebar' && looks.framedColumn,
+              style,
+              pickBarsLook(side, room),
+            ]}
+          >
+            <MarkedColumn>{children}</MarkedColumn>
+          </View>
+
+          <Pressable
+            accessibilityLabel={words.close}
+            accessibilityRole="button"
+            style={looks.scrim}
+            onPress={closeColumn}
+          />
+        </View>
+      </WindowTop>
+    </Modal>
+  )
+}
+
+function MarkedColumn({ children }: { children: ReactNode }) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <TravellingMarkRoom
+      markStyle={useTravellingRowLook()}
+      radius={0}
+      style={looks.markedColumn}
+    >
+      {children}
+    </TravellingMarkRoom>
+  )
+}
+
+// The mark travels in a lane that never turns around, so its ink needs a side.
+function useTravellingRowLook() {
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
+
+  if (isRightToLeft) {
+    return looks.travellingRowRightToLeft
+  }
+
+  return looks.travellingRow
+}
+
+interface SignRailProps {
+  marks: readonly SidebarRailMark[]
+  selectedName: string | null
+  onRailPress: SidebarRailPress | undefined
+}
+
+function SignRail({ marks, selectedName, onRailPress }: SignRailProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <TravellingMarkRoom
+      markStyle={useTravellingRowLook()}
+      radius={0}
+      style={looks.rail}
+    >
+      {marks.map(function showSign({ mark, name }) {
+        return (
+          <SidebarRow
+            key={name}
+            isCurrent={name == selectedName}
+            label={name}
+            look={looks.sign}
+            style={null}
+            onPress={function pressSign() {
+              onRailPress?.(name)
+            }}
+          >
+            <RowWords isCurrent={name == selectedName}>{mark}</RowWords>
+          </SidebarRow>
+        )
+      })}
+    </TravellingMarkRoom>
+  )
+}
+
+interface SidebarRowProps {
+  children: ReactNode
+  isCurrent: boolean
+  label: string | undefined
+  look: StyleProp<ViewStyle>
+  onPress: (() => void) | undefined
+  // From the app, so it comes after everything of the kit.
+  style: StyleProp<ViewStyle>
+}
+
+function SidebarRow({
+  children,
+  isCurrent,
+  label,
+  look,
+  onPress,
+  style,
+}: SidebarRowProps) {
+  const looks = useLooks(describeLooks)
+  const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
+
+  return (
+    <Pressable
+      ref={stopRef}
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
+      style={function pickRowLook({ pressed }) {
+        return [
+          looks.row,
+          look,
+          hasOwnMark && looks.currentRow,
+          pressed && looks.pressed,
+          style,
+        ]
+      }}
+      onPress={onPress}
+    >
+      {hasOwnMark && <View style={looks.rowMark} />}
+      {children}
+    </Pressable>
+  )
+}
+
+interface RowWordsProps {
+  children: ReactNode
+  isCurrent: boolean
+  look?: StyleProp<TextStyle>
+}
+
+function RowWords({ children, isCurrent, look }: RowWordsProps) {
+  const looks = useLooks(describeLooks)
+
+  if (typeof children != 'string' && typeof children != 'number') {
+    return children
+  }
+
+  return (
+    <Text
+      numberOfLines={1}
+      style={[looks.words, look, isCurrent && looks.currentWords]}
+    >
+      {children}
+    </Text>
+  )
+}
+
 interface SidebarTriggerProps {
   children?: ReactNode
   style?: StyleProp<ViewStyle>
 }
 
-interface SidebarRailProps {
+export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const words = useWords('sidebar', englishWords)
+  const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
+  let isShown = open
+
+  if (isMobile) {
+    isShown = openMobile
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={words.toggleSidebar}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isShown }}
+      aria-expanded={isShown}
+      style={function pickTriggerLook({ pressed }) {
+        return [
+          looks.trigger,
+          children == null && looks.signTrigger,
+          pressed && looks.pressed,
+          style,
+        ]
+      }}
+      onPress={toggleSidebar}
+    >
+      {children == null && <MenuMark />}
+      <RowWords isCurrent>{children}</RowWords>
+    </Pressable>
+  )
+}
+
+interface SidebarStyleProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SidebarInsetProps {
+// The edge of the column itself folds it. For a mouse and a finger, because the
+// trigger already is there for the keys and a screen reader.
+export function SidebarRail({ style }: SidebarStyleProps) {
+  const looks = useLooks(describeLooks)
+  const { toggleSidebar } = useSidebar()
+
+  return (
+    <Pressable
+      accessible={false}
+      aria-hidden
+      focusable={false}
+      style={[looks.edge, style]}
+      tabIndex={-1}
+      onPress={toggleSidebar}
+    />
+  )
+}
+
+interface SidebarPartProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+}
+
+export function SidebarInset({ children, style }: SidebarPartProps) {
+  const looks = useLooks(describeLooks)
+
+  return <View style={[looks.inset, style]}>{children}</View>
 }
 
 interface SidebarInputProps
@@ -194,525 +516,53 @@ interface SidebarInputProps
   style?: StyleProp<TextStyle>
 }
 
-interface SidebarHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarGroupLabelProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface SidebarGroupActionProps {
-  children: ReactNode
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarGroupContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuItemProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuButtonPressProps {
-  accessibilityLabel: string | null
-  children: ReactNode
-  isActive: boolean
-  labelStyle: StyleProp<TextStyle>
-  look: StyleProp<ViewStyle>
-  onPress: () => void
-  // From the app, so it comes after everything of the kit.
-  style: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuButtonProps {
-  children: ReactNode
-  variant?: SidebarMenuButtonVariant
-  size?: SidebarMenuButtonSize
-  active?: boolean
-  tooltip?: string
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuActionProps {
-  children: ReactNode
-  inRow?: boolean
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuBadgeProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuSkeletonIconProps {
-  showIcon: boolean
-}
-
-interface SidebarMenuSkeletonProps {
-  showIcon?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuSubProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuSubItemProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface SidebarMenuSubButtonProps {
-  children: ReactNode
-  size?: SidebarMenuSubButtonSize
-  active?: boolean
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-function SidebarPlainText({ children, style }: SidebarPlainTextProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={style}>{children}</Text>
-  }
-
-  const isNumberChild = typeof children == 'number'
-
-  if (isNumberChild) {
-    return <Text style={style}>{children}</Text>
-  }
-
-  const isMissingChild = children == null
-
-  if (isMissingChild) {
-    return null
-  }
-
-  return children
-}
-
-export function SidebarProvider({
-  children,
-  defaultOpen = true,
-  open,
-  onOpenChange,
-  style,
-}: SidebarProviderProps) {
-  const looks = useLooks(describeLooks)
-  const phoneBreakpoint = 768
-  const viewport = useWindowDimensions()
-  const isMobile = viewport.width < phoneBreakpoint
-
-  const { isOpen, changeOpen: setOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
-  const [openMobile, setStoredMobileOpen] = useState(false)
-  const openness = pickSidebarOpenness(isOpen)
-
-  function setOpenMobile(nextOpen: boolean) {
-    setStoredMobileOpen(nextOpen)
-  }
-
-  function toggleSidebar() {
-    const isPhone = isMobile
-
-    if (isPhone) {
-      const nextMobileOpen = openMobile == false
-
-      setOpenMobile(nextMobileOpen)
-      return
-    }
-
-    const nextOpen = isOpen == false
-
-    setOpen(nextOpen)
-  }
-
-  const sidebar: SidebarShared = {
-    state: openness,
-    open: isOpen,
-    setOpen,
-    isMobile,
-    openMobile,
-    setOpenMobile,
-    toggleSidebar,
-  }
-
-  return (
-    <SharedSidebar value={sidebar}>
-      <View style={[looks.provider, style]}>{children}</View>
-    </SharedSidebar>
-  )
-}
-
-function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const words = useWords('sidebar', englishWords)
-  const sidebar = useSidebar()
-  const sideLook = pickPhoneSideLook(side, looks)
-  const variantLook = pickSidebarVariantLook(variant, looks)
-  const room = useModalRoom()
-  const barsLook = pickBarsLook(side, room)
-
-  function handleClosePress() {
-    sidebar.setOpenMobile(false)
-  }
-
-  const goBack = useWindowBackButton(sidebar.openMobile, handleClosePress)
-
-  return (
-    <Modal
-      animationType="fade"
-      navigationBarTranslucent={room.coversBars}
-      onRequestClose={goBack}
-      statusBarTranslucent={room.coversBars}
-      transparent
-      visible={sidebar.openMobile}
-    >
-      <View style={[looks.phoneFrame, { bottom: room.keyboard }]}>
-        <Pressable
-          accessibilityLabel={words.close}
-          accessibilityRole="button"
-          onPress={handleClosePress}
-          style={looks.scrim}
-        />
-
-        <TravellingMarkRoom
-          markStyle={looks.menuButtonActive}
-          radius={design.radiusMedium}
-          style={[looks.phoneColumn, sideLook, variantLook, barsLook, style]}
-        >
-          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
-        </TravellingMarkRoom>
-      </View>
-    </Modal>
-  )
-}
-
-function SidebarColumn({
-  children,
-  collapsible,
-  side,
-  variant,
-  style,
-}: SidebarColumnProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const sidebar = useSidebar()
-  const widthLook = pickSidebarWidthLook(collapsible, sidebar.open, looks)
-  const variantLook = pickSidebarVariantLook(variant, looks)
-  const sideLook = pickSidebarSideLook(side, looks)
-
-  return (
-    <TravellingMarkRoom
-      markStyle={looks.menuButtonActive}
-      radius={design.radiusMedium}
-      style={[looks.column, widthLook, variantLook, sideLook, style]}
-    >
-      {children}
-    </TravellingMarkRoom>
-  )
-}
-
-function SidebarRailButton({
-  isChosen,
-  mark,
-  name,
-  onRailPress,
-}: SidebarRailButtonProps) {
-  const looks = useLooks(describeLooks)
-
-  function handleRailPress() {
-    const isMissingPress = onRailPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onRailPress(name)
-  }
-
-  const { stopRef, hasOwnMark } = useMarkStop(isChosen)
-  const markLook = pickRailMarkLook(hasOwnMark, looks)
-
-  return (
-    <Pressable
-      accessibilityLabel={name}
-      accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
-      onPress={handleRailPress}
-      ref={stopRef}
-      style={markLook}
-    >
-      <Text style={looks.railMarkLabel}>{mark}</Text>
-    </Pressable>
-  )
-}
-
-function SidebarIconRail({
-  chosenRailName,
-  marks,
-  onRailPress,
-  style,
-}: SidebarIconRailProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-
-  function showRailMark(railMark: SidebarRailMark) {
-    const isChosen = railMark.name == chosenRailName
-
-    return (
-      <SidebarRailButton
-        isChosen={isChosen}
-        key={railMark.name}
-        mark={railMark.mark}
-        name={railMark.name}
-        onRailPress={onRailPress}
-      />
-    )
-  }
-
-  return (
-    <TravellingMarkRoom
-      markStyle={looks.railMarkChosen}
-      radius={design.radiusMedium}
-      style={[looks.iconRail, style]}
-    >
-      {marks.map(showRailMark)}
-    </TravellingMarkRoom>
-  )
-}
-
-function SidebarFrame({
-  children,
-  collapsible,
-  side,
-  style,
-  variant,
-}: SidebarFrameProps) {
-  const sidebar = useSidebar()
-
-  const isPhone = sidebar.isMobile
-
-  if (isPhone) {
-    return (
-      <SidebarPhone side={side} style={style} variant={variant}>
-        {children}
-      </SidebarPhone>
-    )
-  }
-
-  return (
-    <SidebarColumn
-      collapsible={collapsible}
-      side={side}
-      style={style}
-      variant={variant}
-    >
-      {children}
-    </SidebarColumn>
-  )
-}
-
-export function Sidebar({
-  children,
-  side = 'left',
-  variant = 'sidebar',
-  collapsible = 'offcanvas',
-  layout = 'simple',
-  railMarks = noRailMarks,
-  selectedRailName = null,
-  onRailPress,
-  style,
-  entrance,
-}: SidebarProps): ReactElement {
-  const looks = useLooks(describeLooks)
-  const columnChildren = children ?? null
-
-  switch (layout) {
-    case 'slim':
-      return (
-        <Entrance preset={entrance}>
-          <SidebarIconRail
-            chosenRailName={selectedRailName}
-            marks={railMarks}
-            onRailPress={onRailPress}
-            style={style}
-          />
-        </Entrance>
-      )
-
-    case 'dualTier':
-      return (
-        <Entrance preset={entrance}>
-          <View style={looks.dualTier}>
-            <SidebarIconRail
-              chosenRailName={selectedRailName}
-              marks={railMarks}
-              onRailPress={onRailPress}
-            />
-
-            <SidebarFrame
-              collapsible={collapsible}
-              side={side}
-              style={style}
-              variant={variant}
-            >
-              {columnChildren}
-            </SidebarFrame>
-          </View>
-        </Entrance>
-      )
-
-    case 'simple':
-      return (
-        <Entrance preset={entrance}>
-          <SidebarFrame
-            collapsible={collapsible}
-            side={side}
-            style={style}
-            variant={variant}
-          >
-            {columnChildren}
-          </SidebarFrame>
-        </Entrance>
-      )
-  }
-}
-
-export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
-  const words = useWords('sidebar', englishWords)
-  const looks = useLooks(describeLooks)
-  const sidebar = useSidebar()
-
-  function handleTriggerPress() {
-    sidebar.toggleSidebar()
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={words.toggleSidebar}
-      accessibilityRole="button"
-      onPress={handleTriggerPress}
-      style={[looks.trigger, style]}
-    >
-      <MenuMark />
-      <SidebarPlainText style={looks.menuLabel}>{children}</SidebarPlainText>
-    </Pressable>
-  )
-}
-
-export function SidebarRail({ style }: SidebarRailProps) {
-  const words = useWords('sidebar', englishWords)
-  const looks = useLooks(describeLooks)
-  const sidebar = useSidebar()
-
-  function handleRailPress() {
-    sidebar.toggleSidebar()
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={words.toggleSidebar}
-      accessibilityRole="button"
-      onPress={handleRailPress}
-      style={[looks.rail, style]}
-    />
-  )
-}
-
-export function SidebarInset({ children, style }: SidebarInsetProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.inset, style]}>{children}</View>
-}
-
 export function SidebarInput({ style, ...writing }: SidebarInputProps) {
-  const looks = useLooks(describeLooks)
   const design = useDesign()
+  const looks = useLooks(describeLooks)
 
   return (
     <TextInput
-      focusedLook={looks.inputFocused}
+      {...writing}
+      focusedLook={looks.focusedInput}
       placeholderTextColor={design.mutedForeground}
       style={[looks.input, style]}
-      {...writing}
     />
   )
 }
 
-export function SidebarHeader({ children, style }: SidebarHeaderProps) {
+export function SidebarHeader({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={[looks.section, style]}>{children}</View>
+  return <View style={[looks.header, style]}>{children}</View>
 }
 
-export function SidebarFooter({ children, style }: SidebarFooterProps) {
+export function SidebarFooter({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={[looks.section, style]}>{children}</View>
+  return <View style={[looks.header, style]}>{children}</View>
 }
 
-export function SidebarSeparator({ style }: SidebarSeparatorProps) {
+export function SidebarSeparator({ style }: SidebarStyleProps) {
   const looks = useLooks(describeLooks)
 
-  return (
-    <View
-      accessibilityRole="none"
-      accessible={false}
-      style={[looks.separator, style]}
-    />
-  )
+  return <View accessibilityRole="none" style={[looks.separator, style]} />
 }
 
-export function SidebarContent({ children, style }: SidebarContentProps) {
+export function SidebarContent({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
 
   return <View style={[looks.content, style]}>{children}</View>
 }
 
-export function SidebarGroup({ children, style }: SidebarGroupProps) {
+export function SidebarGroup({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
 
   return <View style={[looks.group, style]}>{children}</View>
+}
+
+interface SidebarGroupLabelProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
 }
 
 export function SidebarGroupLabel({ children, style }: SidebarGroupLabelProps) {
@@ -721,142 +571,125 @@ export function SidebarGroupLabel({ children, style }: SidebarGroupLabelProps) {
   return <Text style={[looks.groupLabel, style]}>{children}</Text>
 }
 
+interface SidebarActionProps {
+  children: ReactNode
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
 export function SidebarGroupAction({
   children,
   onPress,
   style,
-}: SidebarGroupActionProps) {
+}: SidebarActionProps) {
   const looks = useLooks(describeLooks)
-
-  function handleActionPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
 
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={handleActionPress}
-      style={[looks.groupAction, style]}
-    >
-      <SidebarPlainText style={looks.menuLabel}>{children}</SidebarPlainText>
-    </Pressable>
-  )
-}
-
-export function SidebarGroupContent({
-  children,
-  style,
-}: SidebarGroupContentProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.groupContent, style]}>{children}</View>
-}
-
-export function SidebarMenu({ children, style }: SidebarMenuProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.menu, style]}>{children}</View>
-}
-
-export function SidebarMenuItem({ children, style }: SidebarMenuItemProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.menuRow, style]}>{children}</View>
-}
-
-function SidebarMenuButtonPress({
-  accessibilityLabel,
-  children,
-  isActive,
-  labelStyle,
-  look,
-  onPress,
-  style,
-}: SidebarMenuButtonPressProps) {
-  const looks = useLooks(describeLooks)
-  const { stopRef, hasOwnMark } = useMarkStop(isActive)
-  const isLabelMissing = accessibilityLabel == null
-  const activeLook = pickActiveLook(isActive, hasOwnMark, looks)
-
-  function pickPressLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [look, activeLook, style, looks.pressed]
-    }
-
-    return [look, activeLook, style]
-  }
-
-  if (isLabelMissing) {
-    return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ selected: isActive }}
-        onPress={onPress}
-        ref={stopRef}
-        style={pickPressLook}
-      >
-        <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
-      </Pressable>
-    )
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole="button"
-      accessibilityState={{ selected: isActive }}
+      hitSlop={SMALL_BUTTON_ROOM}
+      style={function pickActionLook({ pressed }) {
+        return [
+          looks.action,
+          looks.groupAction,
+          pressed && looks.pressed,
+          style,
+        ]
+      }}
       onPress={onPress}
-      ref={stopRef}
-      style={pickPressLook}
     >
-      <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
+      <RowWords isCurrent>{children}</RowWords>
     </Pressable>
   )
+}
+
+export function SidebarGroupContent({ children, style }: SidebarPartProps) {
+  return <View style={style}>{children}</View>
+}
+
+export function SidebarMenu({ children, style }: SidebarPartProps) {
+  return <View style={style}>{children}</View>
+}
+
+// How deep a row lies: 0 for a page, 1 for a page inside it.
+const SharedDepth = createContext(0)
+
+// Something small lies over the end of the row, and the words stop before it.
+const SharedHasRowEnd = createContext(false)
+
+export function SidebarMenuItem({ children, style }: SidebarPartProps) {
+  const looks = useLooks(describeLooks)
+  const hasRowEnd = Children.toArray(children).some(liesOverRowEnd)
+
+  return (
+    <SharedHasRowEnd value={hasRowEnd}>
+      <View style={[looks.item, style]}>{children}</View>
+    </SharedHasRowEnd>
+  )
+}
+
+function liesOverRowEnd(part: ReactNode): boolean {
+  if (isValidElement<SidebarMenuActionProps>(part) == false) {
+    return false
+  }
+
+  if (part.type == SidebarMenuBadge) {
+    return true
+  }
+
+  return part.type == SidebarMenuAction && part.props.inRow != true
+}
+
+interface SidebarMenuButtonProps {
+  children: ReactNode
+  variant?: 'default' | 'outline'
+  size?: 'md' | 'sm' | 'lg'
+  active?: boolean
+  tooltip?: string
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 export function SidebarMenuButton({
   children,
   variant = 'default',
   size = 'md',
-  active: isActive = false,
+  active = false,
   tooltip,
   onPress,
   style,
 }: SidebarMenuButtonProps) {
   const looks = useLooks(describeLooks)
-  const variantLook = pickMenuButtonVariantLook(variant, looks)
-  const sizeLook = pickMenuButtonSizeLook(size, looks)
-  const buttonLook = [looks.menuButton, variantLook, sizeLook]
-  const accessibilityLabel = tooltip ?? null
-
-  function handleButtonPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
+  const depth = useContext(SharedDepth)
+  const hasRowEnd = useContext(SharedHasRowEnd)
+  const isFolded = useContext(SharedIsFolded)
 
   return (
-    <SidebarMenuButtonPress
-      accessibilityLabel={accessibilityLabel}
-      isActive={isActive}
-      labelStyle={looks.menuLabel}
-      look={buttonLook}
-      onPress={handleButtonPress}
+    <SidebarRow
+      isCurrent={active}
+      label={tooltip}
+      look={[
+        looks.menuRow,
+        size == 'sm' && looks.smallRow,
+        size == 'lg' && looks.largeRow,
+        depth > 0 && { paddingStart: ROW_START + depth * DEPTH_STEP },
+        hasRowEnd && looks.rowWithEnd,
+        isFolded && looks.foldedRow,
+        variant == 'outline' && looks.outlineRow,
+      ]}
       style={style}
+      onPress={onPress}
     >
-      {children}
-    </SidebarMenuButtonPress>
+      <RowWords isCurrent={active} look={size == 'sm' && looks.smallWords}>
+        {children}
+      </RowWords>
+    </SidebarRow>
   )
+}
+
+interface SidebarMenuActionProps extends SidebarActionProps {
+  // In a place of its own instead of over the end of the row.
+  inRow?: boolean
 }
 
 export function SidebarMenuAction({
@@ -866,48 +699,42 @@ export function SidebarMenuAction({
   style,
 }: SidebarMenuActionProps) {
   const looks = useLooks(describeLooks)
-  const placeLook = pickMenuActionPlace(inRow, looks)
-
-  function handleActionPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
 
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={handleActionPress}
-      style={[placeLook, style]}
+      hitSlop={SMALL_BUTTON_ROOM}
+      style={function pickActionLook({ pressed }) {
+        return [
+          looks.action,
+          inRow && looks.actionInRow,
+          inRow == false && looks.rowEnd,
+          pressed && looks.pressed,
+          style,
+        ]
+      }}
+      onPress={onPress}
     >
-      <SidebarPlainText style={looks.menuLabel}>{children}</SidebarPlainText>
+      <RowWords isCurrent>{children}</RowWords>
     </Pressable>
   )
 }
 
-export function SidebarMenuBadge({ children, style }: SidebarMenuBadgeProps) {
+export function SidebarMenuBadge({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <View style={[looks.badge, style]}>
-      <SidebarPlainText style={looks.badgeLabel}>{children}</SidebarPlainText>
+    <View pointerEvents="none" style={[looks.badge, looks.rowEnd, style]}>
+      <RowWords isCurrent={false} look={looks.badgeWords}>
+        {children}
+      </RowWords>
     </View>
   )
 }
 
-function SidebarMenuSkeletonIcon({ showIcon }: SidebarMenuSkeletonIconProps) {
-  const looks = useLooks(describeLooks)
-  const isIconHidden = showIcon == false
-
-  if (isIconHidden) {
-    return null
-  }
-
-  return <View style={looks.skeletonSquare} />
+interface SidebarMenuSkeletonProps {
+  showIcon?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 export function SidebarMenuSkeleton({
@@ -917,549 +744,298 @@ export function SidebarMenuSkeleton({
   const looks = useLooks(describeLooks)
 
   return (
-    <View style={[looks.skeletonRow, style]}>
-      <SidebarMenuSkeletonIcon showIcon={showIcon} />
-      <View style={looks.skeletonBar} />
+    <View style={[looks.row, looks.menuRow, style]}>
+      {showIcon && <View style={looks.missingSign} />}
+      <View style={looks.missingWords} />
     </View>
   )
 }
 
-export function SidebarMenuSub({ children, style }: SidebarMenuSubProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.menuSub, style]}>{children}</View>
-}
-
-export function SidebarMenuSubItem({
-  children,
-  style,
-}: SidebarMenuSubItemProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.menuRow, style]}>{children}</View>
-}
-
-export function SidebarMenuSubButton({
-  children,
-  size = 'md',
-  active: isActive = false,
-  onPress,
-  style,
-}: SidebarMenuSubButtonProps) {
-  const looks = useLooks(describeLooks)
-  const sizeLook = pickSubButtonSizeLook(size, looks)
-  const labelLook = pickSubButtonLabelLook(size, looks)
-  const buttonLook = [looks.menuButton, sizeLook]
-
-  function handleSubButtonPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
+export function SidebarMenuSub({ children, style }: SidebarPartProps) {
+  const depth = useContext(SharedDepth)
 
   return (
-    <SidebarMenuButtonPress
-      accessibilityLabel={null}
-      isActive={isActive}
-      labelStyle={labelLook}
-      look={buttonLook}
-      onPress={handleSubButtonPress}
-      style={style}
-    >
-      {children}
-    </SidebarMenuButtonPress>
+    <SharedDepth value={depth + 1}>
+      <View style={style}>{children}</View>
+    </SharedDepth>
   )
 }
 
-const BORDER_WIDTH = 1
-const SIDEBAR_EXPANDED_WIDTH = 256
-const SIDEBAR_LAYER = 1
+export function SidebarMenuSubItem({ children, style }: SidebarPartProps) {
+  return <SidebarMenuItem style={style}>{children}</SidebarMenuItem>
+}
 
-const collapsedOffcanvasWidth = 0
-const sidebarIconWidth = 48
-const iconRailWidth = 64
-const sidebarRailWidth = 16
-const skeletonBarWidth = '70%'
+interface SidebarMenuSubButtonProps {
+  children: ReactNode
+  size?: 'md' | 'sm'
+  active?: boolean
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+export function SidebarMenuSubButton(button: SidebarMenuSubButtonProps) {
+  return <SidebarMenuButton {...button} />
+}
+
+const PHONE_WIDTH = 768
+const COLUMN_WIDTH = 256
+const FOLDED_WIDTH = 48
+const RAIL_WIDTH = 64
+const EDGE_WIDTH = 16
+const MARK_WIDTH = 3
+const ROW_START = 16
+const DEPTH_STEP = 16
+const SMALL_BUTTON = 24
+const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     provider: {
       flexDirection: 'row',
-      position: 'relative',
       alignItems: 'stretch',
-      width: '100%',
+    },
+    sidebar: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    slimSidebar: {
+      alignSelf: 'stretch',
     },
     column: {
-      flexGrow: 1,
-      flexDirection: 'column',
-      overflow: 'hidden',
+      width: COLUMN_WIDTH,
       backgroundColor: design.sidebar,
-    },
-    widthExpanded: {
-      width: SIDEBAR_EXPANDED_WIDTH,
-    },
-    widthOffcanvas: {
-      width: collapsedOffcanvasWidth,
-    },
-    widthIcon: {
-      width: sidebarIconWidth,
-    },
-    variantSidebar: {
-      backgroundColor: design.sidebar,
-    },
-    variantFramed: {
-      borderRadius: design.radiusMedium,
-      borderWidth: BORDER_WIDTH,
       borderColor: design.border,
     },
-    sideLeft: {
-      position: 'relative',
+    columnAtStart: {
+      borderEndWidth: 1,
     },
-    sideRight: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      end: 0,
-      zIndex: SIDEBAR_LAYER,
+    columnAtEnd: {
+      borderStartWidth: 1,
     },
-    phoneFrame: {
-      ...StyleSheet.absoluteFill,
+    // Its corners cut off the rows, which reach from edge to edge.
+    framedColumn: {
+      borderWidth: 1,
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+      overflow: 'hidden',
+    },
+    foldedColumn: {
+      width: FOLDED_WIDTH,
+    },
+    hiddenColumn: {
+      display: 'none',
+    },
+    window: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    windowFromTheEnd: {
+      flexDirection: 'row-reverse',
+    },
+    phoneColumn: {
+      maxWidth: '85%',
+      zIndex: 1,
+      boxShadow: design.sheetShadow,
     },
     scrim: {
       ...StyleSheet.absoluteFill,
       backgroundColor: design.scrim,
     },
-    phoneColumn: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      width: SIDEBAR_EXPANDED_WIDTH,
-      flexDirection: 'column',
-      overflow: 'hidden',
-      zIndex: SIDEBAR_LAYER,
+    markedColumn: {
+      flex: 1,
+    },
+    rail: {
+      width: RAIL_WIDTH,
+      paddingVertical: design.actionGap,
+      borderEndWidth: 1,
+      borderEndColor: design.border,
       backgroundColor: design.sidebar,
     },
-    phoneSideLeft: {
-      start: 0,
+    sign: {
+      justifyContent: 'center',
+      height: design.controlHeightLarge,
     },
-    phoneSideRight: {
-      end: 0,
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.actionGap,
+      // The column cuts off what stands out, so the ring of the keys is inside.
+      outlineOffset: -2,
+    },
+    menuRow: {
+      flex: 1,
+      minHeight: design.controlHeight,
+      paddingStart: ROW_START,
+      paddingEnd: design.dialogGap,
+    },
+    smallRow: {
+      minHeight: design.controlHeightSmall,
+    },
+    largeRow: {
+      minHeight: design.controlHeight + design.actionGap,
+    },
+    foldedRow: {
+      justifyContent: 'center',
+      paddingStart: MARK_WIDTH,
+      paddingEnd: MARK_WIDTH,
+    },
+    outlineRow: {
+      borderTopWidth: 1,
+      borderBottomWidth: 1,
+      borderColor: design.border,
+      backgroundColor: design.background,
+    },
+    rowWithEnd: {
+      paddingEnd: design.dialogGap + SMALL_BUTTON + design.actionGap,
+    },
+    currentRow: {
+      backgroundColor: design.secondary,
+    },
+    rowMark: {
+      position: 'absolute',
+      start: 0,
+      top: 0,
+      bottom: 0,
+      width: MARK_WIDTH,
+      backgroundColor: design.foreground,
+    },
+    travellingRow: {
+      backgroundColor: design.secondary,
+      borderLeftWidth: MARK_WIDTH,
+      borderLeftColor: design.foreground,
+    },
+    travellingRowRightToLeft: {
+      backgroundColor: design.secondary,
+      borderRightWidth: MARK_WIDTH,
+      borderRightColor: design.foreground,
     },
     pressed: {
       opacity: 0.6,
     },
+    words: {
+      flexShrink: 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
+      fontWeight: '500',
+    },
+    currentWords: {
+      color: design.foreground,
+    },
+    smallWords: {
+      fontSize: design.labelSize - 1,
+    },
     trigger: {
-      alignSelf: 'flex-start',
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
+      alignSelf: 'flex-start',
       gap: design.actionGap,
-      minWidth: design.controlHeight,
       minHeight: design.controlHeight,
     },
-    rail: {
+    signTrigger: {
+      justifyContent: 'center',
+      width: design.controlHeight,
+      borderRadius: design.radiusMedium,
+    },
+    edge: {
       position: 'absolute',
       top: 0,
       bottom: 0,
-      end: 0,
-      width: sidebarRailWidth,
-      zIndex: SIDEBAR_LAYER,
-      borderEndWidth: BORDER_WIDTH,
-      borderEndColor: design.border,
+      end: -EDGE_WIDTH / 2,
+      zIndex: 1,
+      width: EDGE_WIDTH,
     },
     inset: {
       flex: 1,
-      flexDirection: 'column',
+      minWidth: 0,
       backgroundColor: design.background,
     },
-    inputFocused: {
-      borderColor: design.focusRing,
-      boxShadow: drawFocusRing(design),
-    },
     input: {
-      height: design.controlHeightSmall,
+      height: design.controlHeight,
       paddingHorizontal: design.fieldPaddingHorizontal,
-      borderRadius: design.radiusMedium,
-      borderWidth: BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
+      borderRadius: design.radiusMedium,
       backgroundColor: design.background,
       color: design.foreground,
       fontSize: design.labelSize,
     },
-    section: {
-      flexDirection: 'column',
+    focusedInput: {
+      borderColor: design.focusRing,
+      boxShadow: `0 0 0 1px ${design.focusRing}`,
+    },
+    header: {
       gap: design.actionGap,
-      padding: design.actionGap,
+      paddingHorizontal: design.dialogGap,
+      paddingVertical: design.fieldPaddingHorizontal,
+    },
+    separator: {
+      height: 1,
+      backgroundColor: design.border,
     },
     content: {
       flex: 1,
-      flexDirection: 'column',
-      gap: design.actionGap,
-      padding: design.actionGap,
-    },
-    group: {
-      flexDirection: 'column',
-      gap: design.captionGap,
-      padding: design.actionGap,
-    },
-    groupLabel: {
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    groupAction: {
-      alignSelf: 'flex-start',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minWidth: design.controlHeightSmall,
-      minHeight: design.controlHeightSmall,
-    },
-    groupContent: {
-      flexDirection: 'column',
-    },
-    menu: {
-      flexDirection: 'column',
-      gap: design.captionGap,
-      width: '100%',
-    },
-    menuRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      width: '100%',
-    },
-    menuSub: {
-      flexDirection: 'column',
-      gap: design.captionGap,
-      marginStart: design.actionGap,
-      paddingStart: design.actionGap,
-      borderStartWidth: BORDER_WIDTH,
-      borderStartColor: design.border,
-    },
-    separator: {
-      height: BORDER_WIDTH,
-      width: '100%',
-      backgroundColor: design.border,
-    },
-    menuButton: {
-      flexGrow: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      borderRadius: design.radiusMedium,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      gap: design.actionGap,
-    },
-    menuButtonDefault: {
-      backgroundColor: design.transparent,
-    },
-    menuButtonOutline: {
-      backgroundColor: design.background,
-      borderWidth: BORDER_WIDTH,
-      borderColor: design.border,
-    },
-    menuButtonSizeDefault: {
-      minHeight: design.controlHeightSmall,
-    },
-    menuButtonSizeSmall: {
-      minHeight: design.controlHeightExtraSmall,
-    },
-    menuButtonSizeLarge: {
-      minHeight: design.controlHeightLarge,
-    },
-    menuButtonActive: {
-      backgroundColor: design.accent,
-    },
-    menuLabel: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    menuActionInRow: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      minWidth: design.controlHeightSmall,
-      minHeight: design.controlHeightSmall,
-    },
-    menuActionEdge: {
-      position: 'absolute',
-      top: 0,
-      end: 0,
-      alignItems: 'center',
-      justifyContent: 'center',
-      minWidth: design.controlHeightSmall,
-      minHeight: design.controlHeightSmall,
-    },
-    badge: {
-      minWidth: design.controlHeightExtraSmall,
-      minHeight: design.controlHeightExtraSmall,
-      paddingHorizontal: design.actionGap,
-      borderRadius: design.radiusMedium,
-      borderWidth: BORDER_WIDTH,
-      borderColor: design.border,
-      backgroundColor: design.background,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    badgeLabel: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    skeletonRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-      minHeight: design.controlHeightSmall,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-    },
-    skeletonBar: {
-      height: design.labelSize,
-      width: skeletonBarWidth,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.border,
-    },
-    skeletonSquare: {
-      width: design.controlHeightExtraSmall,
-      height: design.controlHeightExtraSmall,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.border,
-    },
-    subButtonMedium: {
-      minHeight: design.controlHeightSmall,
-    },
-    subButtonSmall: {
-      minHeight: design.controlHeightExtraSmall,
-    },
-    subLabelMedium: {
-      color: design.foreground,
-      fontSize: design.bodySize,
-    },
-    subLabelSmall: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
-    dualTier: {
-      flexGrow: 1,
-      flexDirection: 'row',
-      alignItems: 'stretch',
-    },
-    iconRail: {
-      width: iconRailWidth,
-      alignSelf: 'stretch',
-      flexDirection: 'column',
-      alignItems: 'center',
+      minHeight: 0,
       gap: design.actionGap,
       paddingVertical: design.actionGap,
-      backgroundColor: design.secondary,
     },
-    railMark: {
+    group: {
+      flexShrink: 1,
+    },
+    groupLabel: {
+      paddingHorizontal: design.dialogGap,
+      paddingVertical: design.captionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
+      lineHeight: design.labelSize + 5,
+    },
+    action: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: design.controlHeight,
-      height: design.controlHeight,
+      width: SMALL_BUTTON,
+      height: SMALL_BUTTON,
       borderRadius: design.radiusMedium,
-      backgroundColor: design.transparent,
     },
-    railMarkChosen: {
-      backgroundColor: design.background,
+    groupAction: {
+      position: 'absolute',
+      top: 2,
+      end: design.dialogGap,
     },
-    railMarkLabel: {
-      color: design.secondaryForeground,
-      fontSize: design.labelSize,
-      fontWeight: '600',
+    item: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    actionInRow: {
+      marginEnd: design.dialogGap,
+    },
+    rowEnd: {
+      position: 'absolute',
+      end: design.dialogGap,
+    },
+    badge: {
+      alignItems: 'flex-end',
+      justifyContent: 'center',
+      minWidth: SMALL_BUTTON,
+      height: SMALL_BUTTON,
+    },
+    badgeWords: {
+      fontVariant: ['tabular-nums'],
+    },
+    missingSign: {
+      width: 20,
+      height: 20,
+      borderRadius: 6,
+      backgroundColor: design.border,
+    },
+    missingWords: {
+      width: '70%',
+      height: 12,
+      borderRadius: 6,
+      backgroundColor: design.border,
     },
   })
 
   return looks
 }
-
-type Looks = ReturnType<typeof describeLooks>
-
-function pickSidebarOpenness(isOpen: boolean): SidebarOpenness {
-  const isExpanded = isOpen
-
-  if (isExpanded) {
-    return 'expanded'
-  }
-
-  return 'collapsed'
-}
-
-function pickWidthWhenOpen(
-  isOpen: boolean,
-  collapsedLook: SidebarWidthLook,
-  looks: Looks,
-): SidebarWidthLook {
-  const isExpanded = isOpen
-
-  if (isExpanded) {
-    return looks.widthExpanded
-  }
-
-  return collapsedLook
-}
-
-function pickSidebarWidthLook(
-  collapsible: SidebarCollapsible,
-  isOpen: boolean,
-  looks: Looks,
-): SidebarWidthLook {
-  switch (collapsible) {
-    case 'none':
-      return looks.widthExpanded
-
-    case 'offcanvas':
-      return pickWidthWhenOpen(isOpen, looks.widthOffcanvas, looks)
-
-    case 'icon':
-      return pickWidthWhenOpen(isOpen, looks.widthIcon, looks)
-  }
-}
-
-function pickSidebarVariantLook(
-  variant: SidebarVariant,
-  looks: Looks,
-): SidebarVariantLook {
-  switch (variant) {
-    case 'sidebar':
-      return looks.variantSidebar
-
-    case 'floating':
-      return looks.variantFramed
-
-    case 'inset':
-      return looks.variantFramed
-  }
-}
-
-function pickRailMarkLook(
-  isChosen: boolean,
-  looks: Looks,
-): StyleProp<ViewStyle> {
-  const isCurrent = isChosen
-
-  if (isCurrent) {
-    return [looks.railMark, looks.railMarkChosen]
-  }
-
-  return looks.railMark
-}
-
-function pickSidebarSideLook(side: SidebarSide, looks: Looks): SidebarSideLook {
-  switch (side) {
-    case 'left':
-      return looks.sideLeft
-
-    case 'right':
-      return looks.sideRight
-  }
-}
-
-function pickPhoneSideLook(
-  side: SidebarSide,
-  looks: Looks,
-): SidebarPhoneSideLook {
-  switch (side) {
-    case 'left':
-      return looks.phoneSideLeft
-
-    case 'right':
-      return looks.phoneSideRight
-  }
-}
-
-function pickMenuButtonVariantLook(
-  variant: SidebarMenuButtonVariant,
-  looks: Looks,
-): MenuButtonVariantLook {
-  switch (variant) {
-    case 'default':
-      return looks.menuButtonDefault
-
-    case 'outline':
-      return looks.menuButtonOutline
-  }
-}
-
-function pickMenuButtonSizeLook(
-  size: SidebarMenuButtonSize,
-  looks: Looks,
-): MenuButtonSizeLook {
-  switch (size) {
-    case 'md':
-      return looks.menuButtonSizeDefault
-
-    case 'sm':
-      return looks.menuButtonSizeSmall
-
-    case 'lg':
-      return looks.menuButtonSizeLarge
-  }
-}
-
-function pickActiveLook(isActive: boolean, hasOwnMark: boolean, looks: Looks) {
-  if (hasOwnMark) {
-    return looks.menuButtonActive
-  }
-
-  // The mark on its way here lies behind the button and must stay visible.
-  if (isActive) {
-    return looks.menuButtonDefault
-  }
-
-  return null
-}
-
-function pickSubButtonSizeLook(
-  size: SidebarMenuSubButtonSize,
-  looks: Looks,
-): SubButtonSizeLook {
-  switch (size) {
-    case 'md':
-      return looks.subButtonMedium
-
-    case 'sm':
-      return looks.subButtonSmall
-  }
-}
-
-function pickSubButtonLabelLook(
-  size: SidebarMenuSubButtonSize,
-  looks: Looks,
-): SubButtonLabelLook {
-  switch (size) {
-    case 'md':
-      return looks.subLabelMedium
-
-    case 'sm':
-      return looks.subLabelSmall
-  }
-}
-
-function pickMenuActionPlace(inRow: boolean, looks: Looks): MenuActionPlace {
-  if (inRow) {
-    return looks.menuActionInRow
-  }
-
-  return looks.menuActionEdge
-}
-
-export function useSidebar(): SidebarShared {
-  const sidebar = useContext(SharedSidebar)
-
-  const isMissingSidebar = sidebar == null
-
-  if (isMissingSidebar) {
-    throw new Error('useSidebar must sit inside SidebarProvider')
-  }
-
-  return sidebar
-}
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const SharedSidebar = createContext<SidebarShared | null>(null)
-const noRailMarks: readonly SidebarRailMark[] = []
 
 prepareLooks(describeLooks)

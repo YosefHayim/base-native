@@ -152,10 +152,40 @@ async function turnToTheNextPage({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(nextPage)
 
-  const borderWidth = window.getComputedStyle(secondPage).borderTopWidth
-  const isOutlined = borderWidth == '1px'
+  await expect(secondPage).toHaveAttribute('aria-current', 'page')
+}
 
-  await expect(isOutlined).toBe(true)
+function PagesReadToTheSixth() {
+  return (
+    <PaginationNumbered
+      currentLabel="6"
+      framed={false}
+      nextLabel={copy.next}
+      pageLabels={['1', '2', '3', '10']}
+      previousLabel={copy.previous}
+      showBreak={true}
+      onPageChange={function stayHere() {}}
+    />
+  )
+}
+
+// The line under the pages is ink as far as the person has come.
+async function inksThePagesBefore({ canvas }: PlayStep) {
+  function readLineColor(page: HTMLElement) {
+    const line = page.lastElementChild ?? page
+
+    return window.getComputedStyle(line).backgroundColor
+  }
+
+  const [fourth, fifth, sixth, last] = ['4', '5', '6', copy.pageTen].map(
+    function findPage(name) {
+      return readLineColor(canvas.getByRole('link', { name }))
+    },
+  )
+
+  await expect(fourth).toBe(sixth)
+  await expect(fifth).toBe(sixth)
+  await expect(last).not.toBe(sixth)
 }
 
 interface NumberedStoryProps {
@@ -456,6 +486,11 @@ export const Composed: Story = {}
 export const Turned: Story = {
   render: showTurnedPages,
   play: turnToTheNextPage,
+}
+
+export const InkRunsToTheCurrentPage: Story = {
+  render: PagesReadToTheSixth,
+  play: inksThePagesBefore,
 }
 
 export const PageDefault: Story = {
