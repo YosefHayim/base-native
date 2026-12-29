@@ -127,9 +127,8 @@ export function VideoSurface({
   useEffect(
     function syncSound() {
       const clip = readClip(clipRef)
-      const isMissing = clip == null
 
-      if (isMissing) {
+      if (clip == null) {
         return
       }
 
@@ -143,9 +142,8 @@ export function VideoSurface({
   useEffect(
     function syncPlayback() {
       const clip = readClip(clipRef)
-      const isMissing = clip == null
 
-      if (isMissing) {
+      if (clip == null) {
         return
       }
 
@@ -161,9 +159,7 @@ export function VideoSurface({
         try {
           await playingClip.play()
         } catch (error) {
-          const wasCancelled = isCancelled
-
-          if (wasCancelled || isStoppedBeforeStart(error)) {
+          if (isCancelled || isStoppedBeforeStart(error)) {
             return
           }
 
@@ -211,9 +207,8 @@ export function VideoSurface({
   useEffect(
     function syncSeek() {
       const clip = readClip(clipRef)
-      const isMissing = clip == null
 
-      if (isMissing) {
+      if (clip == null) {
         return
       }
 
@@ -237,16 +232,14 @@ export function VideoSurface({
       }
 
       const clip = readClip(clipRef)
-      const isMissing = clip == null
 
-      if (isMissing) {
+      if (clip == null) {
         return
       }
 
       const ask = clip.requestFullscreen
-      const isAskMissing = ask == null
 
-      if (isAskMissing) {
+      if (ask == null) {
         return
       }
 
@@ -268,9 +261,8 @@ export function VideoSurface({
 
   useEffect(function listenForKeys() {
     const clip = readClip(clipRef)
-    const isMissing = clip == null
 
-    if (isMissing) {
+    if (clip == null) {
       return
     }
 

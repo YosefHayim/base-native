@@ -208,9 +208,7 @@ export function WheelPicker({
     )
   }
 
-  const isClosed = isOpen == false
-
-  if (isClosed) {
+  if (isOpen == false) {
     return null
   }
 
@@ -365,17 +363,15 @@ function WheelColumnLane({
   useEffect(
     function followRestingIndex() {
       const laneLive = laneRef.current
-      const isFingerDown = laneLive.drag.isDragging
 
-      if (isFingerDown) {
+      if (laneLive.drag.isDragging) {
         return
       }
 
       const nextIndex = clampChoicePlace(restingIndex, choices.length)
       const nextTravel = nextIndex * choiceHeight
-      const isAlreadyThere = laneLive.drag.travel == nextTravel
 
-      if (isAlreadyThere) {
+      if (laneLive.drag.travel == nextTravel) {
         return
       }
 
@@ -460,9 +456,8 @@ function WheelColumnLane({
       stopWaitingForTurns(laneRef.current)
 
       const previousSnap = laneRef.current.drag.snap
-      const hasPreviousSnap = previousSnap != null
 
-      if (hasPreviousSnap) {
+      if (previousSnap != null) {
         previousSnap.stop()
       }
     }
@@ -501,9 +496,8 @@ function WheelColumnLane({
       </Animated.View>
     </>
   )
-  const isMissingLabel = laneLabel == null
 
-  if (isMissingLabel) {
+  if (laneLabel == null) {
     return (
       <View
         accessibilityRole="adjustable"
@@ -656,29 +650,22 @@ export function pickWheelRest(
   choiceCount: number,
   choiceHeight: number,
 ): number {
-  const hasNoChoices = choiceCount < 1
-
-  if (hasNoChoices) {
+  if (choiceCount < 1) {
     return 0
   }
 
-  const isHeightFlat = choiceHeight <= 0
-
-  if (isHeightFlat) {
+  if (choiceHeight <= 0) {
     return 0
   }
 
-  const isBeforeFirst = travel <= 0
-
-  if (isBeforeFirst) {
+  if (travel <= 0) {
     return 0
   }
 
   const lastPlace = pickLastPlace(choiceCount)
   const steps = Math.round(travel / choiceHeight)
-  const isPastLast = steps > lastPlace
 
-  if (isPastLast) {
+  if (steps > lastPlace) {
     return lastPlace
   }
 
@@ -686,9 +673,7 @@ export function pickWheelRest(
 }
 
 function pickLastPlace(choiceCount: number): number {
-  const hasNoChoices = choiceCount < 1
-
-  if (hasNoChoices) {
+  if (choiceCount < 1) {
     return 0
   }
 
@@ -737,9 +722,8 @@ function stopWaitingForTurns({ drag }: WheelLaneSession) {
 
 function rollLane(laneLive: WheelLaneSession, milliseconds: number) {
   const previousSnap = laneLive.drag.snap
-  const hasPreviousSnap = previousSnap != null
 
-  if (hasPreviousSnap) {
+  if (previousSnap != null) {
     previousSnap.stop()
   }
 
@@ -760,9 +744,7 @@ function pickInitialIds(
   columns: readonly WheelColumn[],
   defaultChosenIds: readonly string[] | null,
 ): readonly string[] {
-  const hasDefault = defaultChosenIds != null
-
-  if (hasDefault) {
+  if (defaultChosenIds != null) {
     return defaultChosenIds
   }
 
@@ -787,16 +769,13 @@ function pickChosenId(
   chosenIds: readonly string[] | null,
   place: number,
 ): string | null {
-  const isMissingIds = chosenIds == null
-
-  if (isMissingIds) {
+  if (chosenIds == null) {
     return null
   }
 
   const chosenId = chosenIds[place]
-  const isMissingId = chosenId == null
 
-  if (isMissingId) {
+  if (chosenId == null) {
     return null
   }
 
@@ -807,9 +786,7 @@ function pickChoicePlace(
   choices: readonly WheelChoice[],
   chosenId: string | null,
 ): number {
-  const isMissingId = chosenId == null
-
-  if (isMissingId) {
+  if (chosenId == null) {
     return 0
   }
 
@@ -818,9 +795,8 @@ function pickChoicePlace(
   ) {
     return choice.id == chosenId
   })
-  const isMissingChoice = foundPlace < 0
 
-  if (isMissingChoice) {
+  if (foundPlace < 0) {
     return 0
   }
 
@@ -829,9 +805,8 @@ function pickChoicePlace(
 
 function pickIndexAt(indexes: readonly number[], place: number): number {
   const restingPlace = indexes[place]
-  const isMissing = restingPlace == null
 
-  if (isMissing) {
+  if (restingPlace == null) {
     return 0
   }
 
@@ -868,9 +843,8 @@ function pickRestingChoice(
 ): WheelChoice {
   const restingPlace = clampChoicePlace(place, choices.length)
   const choice = choices[restingPlace]
-  const isMissing = choice == null
 
-  if (isMissing) {
+  if (choice == null) {
     throw new Error('Wheel column has no choice at the resting place.')
   }
 
@@ -882,9 +856,8 @@ function pickChoiceAt(
   place: number,
 ): WheelChoice | null {
   const choice = choices[place]
-  const isMissing = choice == null
 
-  if (isMissing) {
+  if (choice == null) {
     return null
   }
 
@@ -893,9 +866,8 @@ function pickChoiceAt(
 
 function pickLaneShare(choices: readonly WheelChoice[], looks: Looks) {
   const longestLabel = pickLongestLabel(choices)
-  const isShortLane = longestLabel.length <= SHORT_LABEL_LENGTH
 
-  if (isShortLane) {
+  if (longestLabel.length <= SHORT_LABEL_LENGTH) {
     return looks.laneShort
   }
 
@@ -907,9 +879,7 @@ function pickLongestLabel(choices: readonly WheelChoice[]): string {
     longestLabel: string,
     choice: WheelChoice,
   ) {
-    const isLonger = choice.label.length > longestLabel.length
-
-    if (isLonger) {
+    if (choice.label.length > longestLabel.length) {
       return choice.label
     }
 
@@ -918,9 +888,7 @@ function pickLongestLabel(choices: readonly WheelChoice[]): string {
 }
 
 function pickLaneLabel(choice: WheelChoice | null): string | null {
-  const isMissing = choice == null
-
-  if (isMissing) {
+  if (choice == null) {
     return null
   }
 
@@ -928,15 +896,11 @@ function pickLaneLabel(choice: WheelChoice | null): string | null {
 }
 
 function pickChoiceLook(distance: number, looks: Looks) {
-  const isResting = distance == 0
-
-  if (isResting) {
+  if (distance == 0) {
     return [looks.choiceLabel, looks.choiceResting]
   }
 
-  const isNear = distance == 1
-
-  if (isNear) {
+  if (distance == 1) {
     return [looks.choiceLabel, looks.choiceNear]
   }
 
@@ -944,9 +908,7 @@ function pickChoiceLook(distance: number, looks: Looks) {
 }
 
 function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 

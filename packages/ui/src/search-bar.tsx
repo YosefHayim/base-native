@@ -201,22 +201,6 @@ export function SearchBar({
     setCancelWidth(event.nativeEvent.layout.width)
   }
 
-  function pickFieldLook() {
-    if (focusedPart == 'field') {
-      return looks.fieldFocused
-    }
-
-    return null
-  }
-
-  function pickBarLook() {
-    if (disabled) {
-      return looks.disabled
-    }
-
-    return null
-  }
-
   function showField(fieldLook: StyleProp<TextStyle>) {
     return (
       <TextInput
@@ -242,7 +226,11 @@ export function SearchBar({
     )
   }
 
-  const wholeLook = [looks.field, pickSizeLook(size, looks), pickFieldLook()]
+  const wholeLook = [
+    looks.field,
+    pickSizeLook(size, looks),
+    focusedPart == 'field' && looks.fieldFocused,
+  ]
   let field = showField(wholeLook)
 
   if (Platform.OS == 'android') {
@@ -260,7 +248,10 @@ export function SearchBar({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.bar, pickBarLook(), style]}>
+    <Entrance
+      preset={entrance}
+      style={[looks.bar, disabled && looks.disabled, style]}
+    >
       <View style={looks.fieldSlot}>
         {field}
 

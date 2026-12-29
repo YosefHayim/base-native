@@ -117,11 +117,11 @@ export function ShowMore({
   }
 
   const shownHeight = openProgress.interpolate({
-    inputRange: [CLOSED, OPENED],
+    inputRange: [0, 1],
     outputRange: [shortHeight, Math.max(fullHeight, shortHeight)],
   })
   const fadeOpacity = openProgress.interpolate({
-    inputRange: [CLOSED, OPENED],
+    inputRange: [0, 1],
     outputRange: [1, 0],
   })
 
@@ -254,7 +254,7 @@ function ShowMoreButton({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const chevronTurn = openProgress.interpolate({
-    inputRange: [CLOSED, OPENED],
+    inputRange: [0, 1],
     outputRange: ['0deg', '180deg'],
   })
 
@@ -322,10 +322,10 @@ function pickButtonLabel(
 
 function readOpenProgress(isOpen: boolean): number {
   if (isOpen) {
-    return OPENED
+    return 1
   }
 
-  return CLOSED
+  return 0
 }
 
 function readLineHeight(design: Design): number {
@@ -344,8 +344,6 @@ function pickOverflow() {
 
 const NOT_MEASURED = 0
 const ROUNDING_MARGIN = 1
-const CLOSED = 0
-const OPENED = 1
 const SLIDE_MILLISECONDS = 260
 const LINE_SPACING = 1.5
 const TALLEST_FADE = 48

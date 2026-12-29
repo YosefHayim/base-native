@@ -55,9 +55,8 @@ function hasTimelineConnector(
   momentCount: number,
 ): boolean {
   const lastIndex = momentCount - 1
-  const isLastMoment = momentIndex == lastIndex
 
-  if (isLastMoment) {
+  if (momentIndex == lastIndex) {
     return false
   }
 
@@ -167,9 +166,7 @@ function describeLooks(design: Design) {
 type Looks = ReturnType<typeof describeLooks>
 
 function pickPointLook(status: TimelineStatus, looks: Looks) {
-  const isUpcoming = status == 'upcoming'
-
-  if (isUpcoming) {
+  if (status == 'upcoming') {
     return looks.pointUpcoming
   }
 
@@ -200,9 +197,8 @@ function pickWordsLook(isConnectorShown: boolean, looks: Looks) {
 function TimelinePoint({ status }: TimelinePointProps) {
   const looks = useLooks(describeLooks)
   const pointLook = pickPointLook(status, looks)
-  const isCurrent = status == 'current'
 
-  if (isCurrent) {
+  if (status == 'current') {
     return (
       <View style={[looks.pointSlot, looks.pointSlotCurrent]}>
         <View style={pointLook} />
@@ -222,15 +218,12 @@ function TimelineConnector({
   status,
 }: TimelineConnectorProps) {
   const looks = useLooks(describeLooks)
-  const isConnectorHidden = isConnectorShown == false
 
-  if (isConnectorHidden) {
+  if (isConnectorShown == false) {
     return null
   }
 
-  const isFilled = isTimelineConnectorFilled(status)
-
-  if (isFilled) {
+  if (isTimelineConnectorFilled(status)) {
     return <View style={[looks.connector, looks.connectorFilled]} />
   }
 
@@ -272,12 +265,10 @@ export function Timeline({ moments, style, entrance }: TimelineProps) {
   const momentCount = moments.length
 
   function showTimelineMoment(moment: TimelineMoment, momentIndex: number) {
-    const isConnectorShown = hasTimelineConnector(momentIndex, momentCount)
-
     return (
       <TimelineMomentFace
         key={moment.id}
-        isConnectorShown={isConnectorShown}
+        isConnectorShown={hasTimelineConnector(momentIndex, momentCount)}
         moment={moment}
       />
     )

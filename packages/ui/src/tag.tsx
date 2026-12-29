@@ -100,9 +100,8 @@ export function Tag({
 }: TagProps) {
   const looks = useLooks(describeLooks)
   const closePress = onRemove ?? null
-  const hasClose = closePress != null
 
-  if (hasClose) {
+  if (closePress != null) {
     return (
       <Entrance preset={entrance} style={style}>
         <View style={[looks.tag, looks.closableTag]}>

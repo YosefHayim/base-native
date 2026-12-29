@@ -78,7 +78,6 @@ const DRAG_SLOP = 8
 const SLIDE_MILLISECONDS = 200
 const FULL_STRETCH = '100%' as const
 const BORDER_WIDTH = 1
-const FACE_LAYER = 1
 
 export function pickSwipeRest(release: SwipeRelease): SwipeRest {
   const isLeadingSide = release.offset > 0
@@ -132,9 +131,8 @@ export function SwipeAction({
 
   function createOwnRest(): SwipeRest {
     const passedDefault = defaultRest ?? null
-    const isMissingDefault = passedDefault == null
 
-    if (isMissingDefault) {
+    if (passedDefault == null) {
       return 'shut'
     }
 
@@ -202,30 +200,25 @@ export function SwipeAction({
       gesture: PanResponderGestureState,
     ) {
       const pageAcross = event.nativeEvent.pageX
-      const isPageMissing = Number.isFinite(pageAcross) == false
 
-      if (isPageMissing) {
+      if (Number.isFinite(pageAcross) == false) {
         return false
       }
 
       const session = sessionRef.current
-      const isMissingSession = session == null
 
-      if (isMissingSession) {
+      if (session == null) {
         return false
       }
 
       const movedAcross = Math.abs(gesture.dx)
       const movedDown = Math.abs(gesture.dy)
-      const isMostlyDown = movedDown > movedAcross
 
-      if (isMostlyDown) {
+      if (movedDown > movedAcross) {
         return false
       }
 
-      const isPastSlop = movedAcross >= DRAG_SLOP
-
-      if (isPastSlop == false) {
+      if (movedAcross < DRAG_SLOP) {
         return false
       }
 
@@ -234,9 +227,8 @@ export function SwipeAction({
 
     function rememberSwipeGrant(event: GestureResponderEvent) {
       const session = sessionRef.current
-      const isMissingSession = session == null
 
-      if (isMissingSession) {
+      if (session == null) {
         return
       }
 
@@ -256,15 +248,12 @@ export function SwipeAction({
     function dragSwipeFace(event: GestureResponderEvent) {
       const grant = grantRef.current
       const session = sessionRef.current
-      const isMissingGrant = grant == null
 
-      if (isMissingGrant) {
+      if (grant == null) {
         return
       }
 
-      const isMissingSession = session == null
-
-      if (isMissingSession) {
+      if (session == null) {
         return
       }
 
@@ -282,9 +271,8 @@ export function SwipeAction({
 
     function releaseSwipeFace() {
       const session = sessionRef.current
-      const isMissingSession = session == null
 
-      if (isMissingSession) {
+      if (session == null) {
         return
       }
 
@@ -298,9 +286,7 @@ export function SwipeAction({
         openFraction: OPEN_FRACTION,
       })
 
-      const isControlledSession = session.isControlled
-
-      if (isControlledSession) {
+      if (session.isControlled) {
         sendSessionRest(session, nextRest)
         const heldTarget = pickRestOffset(
           session.shownRest,
@@ -372,9 +358,7 @@ export function SwipeAction({
 
   useLayoutEffect(
     function followRest() {
-      const isDragging = dragRef.current
-
-      if (isDragging) {
+      if (dragRef.current) {
         return
       }
 
@@ -391,9 +375,8 @@ export function SwipeAction({
       }
 
       const target = pickRestOffset(shownRest, leadingWidth, trailingWidth)
-      const isFirstPlace = hasPlacedRef.current == false
 
-      if (isFirstPlace) {
+      if (hasPlacedRef.current == false) {
         hasPlacedRef.current = true
         aimedOffsetRef.current = target
         liveOffsetRef.current = target
@@ -402,9 +385,7 @@ export function SwipeAction({
         return
       }
 
-      const isAlreadyAimed = aimedOffsetRef.current == target
-
-      if (isAlreadyAimed) {
+      if (aimedOffsetRef.current == target) {
         return
       }
 
@@ -436,9 +417,7 @@ export function SwipeAction({
   }
 
   function changeRest(session: SwipeSession, nextRest: SwipeRest) {
-    const isControlledSession = session.isControlled
-
-    if (isControlledSession) {
+    if (session.isControlled) {
       sendSessionRest(session, nextRest)
       return
     }
@@ -508,16 +487,14 @@ export function SwipeAction({
 
     function handlePressMenuButton() {
       const session = sessionRef.current
-      const isMissingSession = session == null
 
-      if (isMissingSession) {
+      if (session == null) {
         return
       }
 
       const pressMenu = session.sendPress
-      const hasPress = pressMenu != null
 
-      if (hasPress) {
+      if (pressMenu != null) {
         pressMenu(button.name)
       }
 
@@ -680,7 +657,7 @@ function describeLooks(design: Design) {
     face: {
       flexShrink: 0,
       overflow: 'hidden',
-      zIndex: FACE_LAYER,
+      zIndex: 1,
       backgroundColor: design.background,
     },
     // The mark of the keyboard stays inside the row.
@@ -717,17 +694,14 @@ function pickLeadingRest(
   leadingWidth: number,
   openFraction: number,
 ): SwipeRest {
-  const isWidthEmpty = leadingWidth <= 0
-
-  if (isWidthEmpty) {
+  if (leadingWidth <= 0) {
     return 'shut'
   }
 
   const threshold = leadingWidth * openFraction
   // Past the threshold stays open. Landing on it snaps shut.
-  const isPastThreshold = offset > threshold
 
-  if (isPastThreshold) {
+  if (offset > threshold) {
     return 'leading'
   }
 
@@ -739,18 +713,15 @@ function pickTrailingRest(
   trailingWidth: number,
   openFraction: number,
 ): SwipeRest {
-  const isWidthEmpty = trailingWidth <= 0
-
-  if (isWidthEmpty) {
+  if (trailingWidth <= 0) {
     return 'shut'
   }
 
   const threshold = trailingWidth * openFraction
   const distance = -offset
   // Past the threshold stays open. Landing on it snaps shut.
-  const isPastThreshold = distance > threshold
 
-  if (isPastThreshold) {
+  if (distance > threshold) {
     return 'trailing'
   }
 
@@ -773,9 +744,7 @@ function pickShownRest(
 function pickButtonVariant(
   variant: SwipeButtonVariant | undefined,
 ): SwipeButtonVariant {
-  const isMissingVariant = variant == null
-
-  if (isMissingVariant) {
+  if (variant == null) {
     return 'default'
   }
 
@@ -806,21 +775,15 @@ function isSwipeUnmeasured(
   hasLeadingButtons: boolean,
   hasTrailingButtons: boolean,
 ): boolean {
-  const isClipEmpty = clipWidth <= 0
-
-  if (isClipEmpty) {
+  if (clipWidth <= 0) {
     return true
   }
 
-  const isLeadingMissing = hasLeadingButtons && leadingWidth <= 0
-
-  if (isLeadingMissing) {
+  if (hasLeadingButtons && leadingWidth <= 0) {
     return true
   }
 
-  const isTrailingMissing = hasTrailingButtons && trailingWidth <= 0
-
-  if (isTrailingMissing) {
+  if (hasTrailingButtons && trailingWidth <= 0) {
     return true
   }
 
@@ -828,9 +791,7 @@ function isSwipeUnmeasured(
 }
 
 function pickFaceWidth(clipWidth: number, looks: Looks) {
-  const isClipEmpty = clipWidth <= 0
-
-  if (isClipEmpty) {
+  if (clipWidth <= 0) {
     return looks.face
   }
 
@@ -864,9 +825,7 @@ function pickButtonLabel(variant: SwipeButtonVariant, looks: Looks) {
 }
 
 function pickFaceVisibility(isFacePlaced: boolean, looks: Looks) {
-  const isHidden = isFacePlaced == false
-
-  if (isHidden) {
+  if (isFacePlaced == false) {
     return looks.hidden
   }
 
@@ -874,9 +833,7 @@ function pickFaceVisibility(isFacePlaced: boolean, looks: Looks) {
 }
 
 function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 
@@ -894,9 +851,8 @@ function pickSwipeDirection(isRightToLeft: boolean) {
 
 function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {
   const sendRest = session.sendRest
-  const isMissingSend = sendRest == null
 
-  if (isMissingSend) {
+  if (sendRest == null) {
     return
   }
 
