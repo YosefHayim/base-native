@@ -21,16 +21,7 @@ const ENDINGS_OF_CODE = [
   '.mdx',
 ]
 
-// Files that name others, but are never changed.
-const ENDINGS_OF_TEXT = [
-  '.json',
-  '.md',
-  '.yml',
-  '.yaml',
-  '.css',
-  '.html',
-  '.sh',
-]
+const LOCK_FILES = ['package-lock.json', 'npm-shrinkwrap.json']
 
 const FOLDERS_OF_TOOLS = [
   'node_modules',
@@ -69,8 +60,12 @@ export function isCodeFile(file) {
   return ENDINGS_OF_CODE.includes(extname(file))
 }
 
+// Settings can name a file too, such as the ones of Jest.
 function isReadable(file) {
-  return isCodeFile(file) || ENDINGS_OF_TEXT.includes(extname(file))
+  const isSettings =
+    extname(file) == '.json' && LOCK_FILES.includes(basename(file)) == false
+
+  return isCodeFile(file) || isSettings
 }
 
 // An app can be one of several packages in a repository. Without git, the folder
