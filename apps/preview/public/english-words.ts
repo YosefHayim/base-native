@@ -813,6 +813,19 @@ export const language = createLanguage({
       previousPage: 'Previous page',
       nextPage: 'Next page',
     },
+    datePicker: {
+      openCalendar: 'Open calendar',
+      placeholder: 'Pick a day',
+      timeLabel: 'Time',
+      startCaption: 'Start',
+      endCaption: 'End',
+      emptyDay: 'No day yet',
+      lastSevenDays: 'Last 7 days',
+      lastThirtyDays: 'Last 30 days',
+      // Only heard, with a screen reader: "Chosen preset, None".
+      presetCaption: 'Chosen preset',
+      noPreset: 'None',
+    },
     dayAgenda: {
       add: 'New event',
       // Only heard, with a screen reader.
