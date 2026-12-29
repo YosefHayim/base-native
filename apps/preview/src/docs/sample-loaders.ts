@@ -595,6 +595,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/sun-path'() {
     return (await import('./samples/sun-path-sample')).SunPathSample
   },
+  async '/components/tide-chart'() {
+    return (await import('./samples/tide-chart-sample')).TideChartSample
+  },
   async '/components/departure-board'() {
     return (await import('./samples/departure-board-sample'))
       .DepartureBoardSample

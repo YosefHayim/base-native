@@ -1387,8 +1387,8 @@
       "needsSvg": true
     },
     "npx touchmade add sun-path": {
-      "files": 27,
-      "kilobytes": 127,
+      "files": 29,
+      "kilobytes": 128,
       "needsSvg": true
     },
     "npx touchmade add swipe-action": {
@@ -1469,6 +1469,11 @@
     "npx touchmade add thumb-menu": {
       "files": 25,
       "kilobytes": 101,
+      "needsSvg": true
+    },
+    "npx touchmade add tide-chart": {
+      "files": 29,
+      "kilobytes": 122,
       "needsSvg": true
     },
     "npx touchmade add tilt-card": {

@@ -290,6 +290,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/peek',
       '/components/savings-jar',
       '/components/sun-path',
+      '/components/tide-chart',
       '/components/journey-line',
       '/components/reorder-list',
       '/components/streak-map',

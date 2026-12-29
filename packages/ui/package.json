@@ -226,6 +226,7 @@
     "./peek": "./src/peek.tsx",
     "./savings-jar": "./src/savings-jar.tsx",
     "./sun-path": "./src/sun-path.tsx",
+    "./tide-chart": "./src/tide-chart.tsx",
     "./departure-board": "./src/departure-board.tsx",
     "./approval-card": "./src/approval-card.tsx",
     "./thinking-trail": "./src/thinking-trail.tsx",

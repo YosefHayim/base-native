@@ -2815,6 +2815,23 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       actions: 'Actions',
     },
+    tideChart: {
+      highTide: 'High tide',
+      lowTide: 'Low tide',
+      rising: 'Rising',
+      falling: 'Falling',
+      steady: 'Steady',
+      risingUntil(time: string) {
+        return `Rising until ${time}`
+      },
+      fallingUntil(time: string) {
+        return `Falling until ${time}`
+      },
+      noHeight: 'No reading for this time',
+      noTides: 'No tide times for this day',
+      // Only heard, with a screen reader.
+      tideOfDay: 'Tide of the day',
+    },
     timePicker: {
       open: 'Choose a time',
       title: 'Time',

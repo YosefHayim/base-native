@@ -295,6 +295,7 @@ import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
 import { ThumbMenuSample } from './samples/thumb-menu-sample'
+import { TideChartSample } from './samples/tide-chart-sample'
 import { TiltCardSample } from './samples/tilt-card-sample'
 import { TimePickerSample } from './samples/time-picker-sample'
 import { TimeSlotsSample } from './samples/time-slots-sample'
@@ -514,6 +515,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/peek': PeekSample,
   '/components/savings-jar': SavingsJarSample,
   '/components/sun-path': SunPathSample,
+  '/components/tide-chart': TideChartSample,
   '/components/departure-board': DepartureBoardSample,
   '/components/approval-card': ApprovalCardSample,
   '/components/thinking-trail': ThinkingTrailSample,

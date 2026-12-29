@@ -293,6 +293,7 @@ import { textareaPlayground } from './playgrounds/textarea'
 import { themeTogglePlayground } from './playgrounds/theme-toggle'
 import { thinkingTrailPlayground } from './playgrounds/thinking-trail'
 import { thumbMenuPlayground } from './playgrounds/thumb-menu'
+import { tideChartPlayground } from './playgrounds/tide-chart'
 import { tiltCardPlayground } from './playgrounds/tilt-card'
 import { timePickerPlayground } from './playgrounds/time-picker'
 import { timeSlotsPlayground } from './playgrounds/time-slots'
@@ -620,6 +621,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/story-viewer': storyViewerPlayground,
   '/components/streak-map': streakMapPlayground,
   '/components/sun-path': sunPathPlayground,
+  '/components/tide-chart': tideChartPlayground,
   '/components/swipe-action': swipeActionPlayground,
   '/components/switch': switchPlayground,
   '/components/tab-bar': tabBarPlayground,
