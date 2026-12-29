@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // Turn the photo by `turn` degrees first. The other four are shares of the
 // turned photo: 0.25 is a quarter of its width or height.
 export interface ImageCrop {
@@ -347,10 +349,6 @@ function keepTurnShort(turn: number): number {
   const wholeTurns = Math.ceil((turn - 180) / 360)
 
   return turn - wholeTurns * 360
-}
-
-function keepBetween(amount: number, least: number, most: number): number {
-  return Math.min(Math.max(amount, least), most)
 }
 
 function roundShare(share: number): number {

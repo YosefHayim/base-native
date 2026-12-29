@@ -4,18 +4,17 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
-import { useDirection } from './direction'
 import {
   findNearestStation,
   findTunedStation,
@@ -35,6 +34,7 @@ import {
 } from './radio-tuner-window'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -234,7 +234,7 @@ function Tuner({
     betweenStations: betweenLabel,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const scale = { min, max, step }
@@ -243,9 +243,7 @@ function Tuner({
   const [motion, setMotion] = useState<StripMotion>('still')
   const [width, setWidth] = useState(300)
 
-  const [strip] = useState(function createStrip() {
-    return new Animated.Value(position)
-  })
+  const strip = useAnimatedValue(position)
 
   const lastTold = useRef(heldPosition)
   const drag = useRef({
@@ -729,17 +727,6 @@ function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
       }
     })
   })
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

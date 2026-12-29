@@ -1,4 +1,5 @@
 import { drawOnEveryPage } from './figure-on-pages'
+import { keepBetween } from './keep-between'
 import { placeKid } from './kid-stance'
 import {
   drawMagician,
@@ -8,7 +9,6 @@ import {
 } from './magician-figure'
 import { makePlayable } from './playable-scene'
 import {
-  clamp,
   drawOval,
   readShare,
   readTrack,
@@ -264,8 +264,8 @@ function drawShadows(
   moment: PlacedSceneMoment,
 ): SceneShape[] {
   const { x, towerX, ground, scale } = findTable(moment)
-  const magicianThere = clamp(readTrack(story.risen, seconds), 0, 1)
-  const towerThere = clamp(readTrack(story.cupGrown, seconds), 0, 1)
+  const magicianThere = keepBetween(readTrack(story.risen, seconds), 0, 1)
+  const towerThere = keepBetween(readTrack(story.cupGrown, seconds), 0, 1)
   const shadows = [
     { x, wide: 17 * magicianThere },
     { x: towerX, wide: 16 * towerThere },
@@ -351,7 +351,7 @@ function drawHatAlone(
 
   const { promise, button } = moment
   const putOn = readShare(seconds, 0, story.hatOut.start)
-  const share = Math.max(clamp(promise.spring, 0, 1.2), putOn)
+  const share = Math.max(keepBetween(promise.spring, 0, 1.2), putOn)
 
   if (share <= 0.05) {
     return []

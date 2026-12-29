@@ -1,6 +1,6 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   mix,
   mixPoints,
   moveAlongAngle,
@@ -185,10 +185,10 @@ export function poseSkeleton(press: SkeletonPress): SkeletonPose {
 
   return {
     edge,
-    sag: clamp(edgeSpeed * 0.024, 0, deepestSag),
+    sag: keepBetween(edgeSpeed * 0.024, 0, deepestSag),
     ropeEnd,
     ropeBow: readRopeBow(seconds, story),
-    tailAngle: clamp(-swing * 0.5 + handSpeed * 0.0001, -0.5, 0.5),
+    tailAngle: keepBetween(-swing * 0.5 + handSpeed * 0.0001, -0.5, 0.5),
     kid,
     open: readButtonOpening(seconds, story, startPeek),
     drop: readButtonDrop(seconds, story),
@@ -331,7 +331,7 @@ function readButtonOpening(
 ): number {
   return readTrack(
     [
-      [0, clamp(startPeek, 0, 1)],
+      [0, keepBetween(startPeek, 0, 1)],
       [0.09, 1, 'slow-down'],
       [0.26, 1],
       [0.44, 0, 'overshoot'],
@@ -410,11 +410,11 @@ function poseKid(moment: KidMoment): KidPose {
     look: readLook(seconds, story),
     eyesOpen: readEyes(seconds, story, isGettingDark),
     mouthOpen: readMouth(seconds, story, isGettingDark),
-    hairLift: clamp(handSpeed * 0.0012 * Number(isHanging), -1, 1),
+    hairLift: keepBetween(handSpeed * 0.0012 * Number(isHanging), -1, 1),
     isHandOpen: isGettingDark && readGreeting(seconds, story) > 0.5,
     handSize: readTrack(
       [
-        [0, clamp(startPeek * 2, 0, 1)],
+        [0, keepBetween(startPeek * 2, 0, 1)],
         [0.06, 1],
         [story.duck + 0.06, 1],
         [story.duck + 0.12, 0],
@@ -642,7 +642,7 @@ function fallHome(
   const jump = 13 * 4 * share * (1 - share)
 
   return {
-    x: mix(hanging.x, inButton.x, clamp(share * 1.15, 0, 1)),
+    x: mix(hanging.x, inButton.x, keepBetween(share * 1.15, 0, 1)),
     y: mix(hanging.y, inButton.y, smoothen(share)) - jump,
   }
 }
@@ -1043,8 +1043,8 @@ function placeFoot({
   kick,
 }: FootMoment) {
   const hip = findHip(pelvis, body, side)
-  const falling = clamp(speed / 1700, 0, 1)
-  const rising = clamp(-speed / 1700, 0, 1)
+  const falling = keepBetween(speed / 1700, 0, 1)
+  const rising = keepBetween(-speed / 1700, 0, 1)
 
   const spread =
     0.13 + falling * 0.62 - rising * 0.06 + tucked * 0.3 + kneesUp * 0.2
@@ -1056,7 +1056,7 @@ function placeFoot({
     body.lean * 0.7 + kick + side * spread,
     BONES.leg * 2 * body.scale * stretched,
   )
-  const standing = clamp((foot.y - (floorY - 14)) / 14, 0, 1)
+  const standing = keepBetween((foot.y - (floorY - 14)) / 14, 0, 1)
 
   return {
     x: mix(foot.x, pelvis.x + side * 8.5 * body.scale, standing),

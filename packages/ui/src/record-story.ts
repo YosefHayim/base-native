@@ -1,8 +1,8 @@
 import type { DiscJockey } from './disc-jockey'
+import { keepBetween } from './keep-between'
 import { type KidStance, readStance, type StanceStory } from './kid-stance'
 import { findDeck, type PageRecord, placeOnRecord } from './record-deck'
 import {
-  clamp,
   mix,
   mixPoints,
   readShare,
@@ -301,7 +301,7 @@ export function placeDiscJockey(
   const { middle, radius } = findDeck(screen)
   const { width, height, button } = screen
   const stance = readStance(story.stances, seconds)
-  const largeScale = clamp(Math.min(width, height) / 125, 2.4, 6.6)
+  const largeScale = keepBetween(Math.min(width, height) / 125, 2.4, 6.6)
   const ground = middle.y + radius * 0.93 + 16.5 * largeScale
   const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y)
   const standing = {
@@ -350,7 +350,7 @@ export function findHandOnRecord(
   }
 
   const { from, to, rotationInMiddle } = hold
-  const secondsOnRecord = clamp(seconds, from, to)
+  const secondsOnRecord = keepBetween(seconds, from, to)
   const turned = readTrack(story.rotation, secondsOnRecord) - rotationInMiddle
   const lifted = readTrack(story.flight, secondsOnRecord) * radius
   const place = placeOnRecord(

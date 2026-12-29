@@ -6,6 +6,7 @@ import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const PACK_DAYS = 14
 const FIRST_DATE = 4
@@ -39,7 +40,7 @@ export function PillPackShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseSchedule}</Text>
       </View>
 
@@ -122,12 +123,6 @@ const looks = StyleSheet.create({
   heading: {
     flexShrink: 1,
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

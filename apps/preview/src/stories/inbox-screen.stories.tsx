@@ -6,6 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { InboxScreen } from 'touchmade/inbox-screen'
 
 import { exampleConversations, InboxExample } from '@/docs/inbox-example'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Inbox screen',
@@ -81,22 +82,9 @@ async function pullToRead(step: PlayStep) {
 
 const OMER = 'Omer Katz, 1 unread message, Ten bowls, all the same blue, 08:47'
 
-// A row is told its width when the browser draws the page. No hand is faster,
-// but a test is, and then no way would be the whole way.
-async function waitUntilDrawn() {
-  await waitForFrame()
-  await waitForFrame()
-}
-
-async function waitForFrame() {
-  await new Promise(function wait(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
 // The whole way, as when somebody throws the row out.
 async function pullOut(step: PlayStep) {
-  await waitUntilDrawn()
+  await waitForFirstLayout()
 
   const row = step.canvas.getByRole('button', { name: OMER })
   const { left } = row.getBoundingClientRect()

@@ -6,6 +6,7 @@ import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { ThumbMenuShowcase } from '@/pages/thumb-menu-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Thumb menu',
@@ -121,12 +122,6 @@ async function changeWhileOpen({ canvas }: PlayStep) {
   await expect(canvas.getByText(`${copy.picked} 0`)).toBeVisible()
 }
 
-function waitMilliseconds(milliseconds: number) {
-  return new Promise(function afterWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
-}
-
 const HOLD_MILLISECONDS = 350
 
 async function dragOutOfTheCard({ canvas, userEvent }: PlayStep) {
@@ -135,7 +130,7 @@ async function dragOutOfTheCard({ canvas, userEvent }: PlayStep) {
   await userEvent.pointer({ keys: '[MouseLeft>]', target: card })
   await userEvent.pointer({ target: document.body })
   await userEvent.pointer({ keys: '[/MouseLeft]', target: document.body })
-  await waitMilliseconds(HOLD_MILLISECONDS + 100)
+  await wait(HOLD_MILLISECONDS + 100)
 
   await expect(screen.queryByRole('menuitem')).toBeNull()
 }
@@ -145,9 +140,9 @@ async function letGoWhileOpening({ canvas }: PlayStep) {
   const card = canvas.getByText(`${copy.picked} 0`)
 
   fireEvent.mouseDown(card, { button: 0 })
-  await waitMilliseconds(HOLD_MILLISECONDS)
+  await wait(HOLD_MILLISECONDS)
   fireEvent.pointerUp(card)
-  await waitMilliseconds(100)
+  await wait(100)
 
   await expect(screen.queryByRole('menuitem')).toBeNull()
 }
@@ -161,7 +156,7 @@ async function slideAndLetGo({ canvas }: PlayStep, wantsToPick: boolean) {
   const reply = await screen.findByRole('menuitem', { name: copy.reply })
 
   // Past the end of the spring that brings the actions out.
-  await waitMilliseconds(600)
+  await wait(600)
 
   const place = reply.getBoundingClientRect()
   const onReply = {
@@ -214,9 +209,9 @@ async function holdWhatIsOff({ canvas }: PlayStep) {
   const card = canvas.getByText(copy.off)
 
   fireEvent.mouseDown(card, { button: 0 })
-  await waitMilliseconds(HOLD_MILLISECONDS + 100)
+  await wait(HOLD_MILLISECONDS + 100)
   fireEvent.contextMenu(card, { clientX: 150, clientY: 250 })
-  await waitMilliseconds(100)
+  await wait(100)
 
   await expect(screen.queryByRole('menuitem')).toBeNull()
 }

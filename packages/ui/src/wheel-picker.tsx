@@ -15,6 +15,7 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -29,6 +30,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { keepBetween } from './keep-between'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import {
@@ -266,9 +268,7 @@ function WheelColumnLane({
   const design = useDesign()
   const timeScale = useTimeScale()
   const choiceHeight = design.controlHeight
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(-restingIndex * choiceHeight)
-  })
+  const shift = useAnimatedValue(-restingIndex * choiceHeight)
   const [shownIndex, setShownIndex] = useState(restingIndex)
   const feltIndex = useRef(restingIndex)
   const laneHost = useRef<ViewInstance>(null)
@@ -706,9 +706,8 @@ function pickLastPlace(choiceCount: number): number {
 
 function clampChoicePlace(place: number, choiceCount: number): number {
   const lastPlace = pickLastPlace(choiceCount)
-  const placeUpToLast = Math.min(place, lastPlace)
 
-  return Math.max(placeUpToLast, 0)
+  return keepBetween(place, 0, lastPlace)
 }
 
 function clampWheelTravel(
@@ -716,26 +715,9 @@ function clampWheelTravel(
   choiceCount: number,
   choiceHeight: number,
 ): number {
-  const hasNoChoices = choiceCount < 1
-
-  if (hasNoChoices) {
-    return 0
-  }
-
-  const isBeforeFirst = travel < 0
-
-  if (isBeforeFirst) {
-    return 0
-  }
-
   const lastTravel = pickLastPlace(choiceCount) * choiceHeight
-  const isPastLast = travel > lastTravel
 
-  if (isPastLast) {
-    return lastTravel
-  }
-
-  return travel
+  return keepBetween(travel, 0, lastTravel)
 }
 
 // Rolls on for as far as the speed carries, and lands on a choice. The choice

@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { type PassportStamp, PassportStamps } from 'touchmade/passport-stamps'
 
 import copy from '@/copy/passport-stamps.json'
 import { PassportStampsPreview } from '@/pages/passport-stamps-preview'
@@ -54,12 +58,91 @@ async function turnsToANewPage({ canvas, userEvent }: PlayStep) {
   ).toBeVisible()
 }
 
+const islandStamps: readonly PassportStamp[] = [
+  { id: 'corvo', place: 'Corvo', date: '1 May' },
+  { id: 'pico', place: 'Pico', date: '4 May' },
+  { id: 'faial', place: 'Faial', date: '9 May' },
+  { id: 'flores', place: 'Flores', date: '12 May' },
+]
+
+function ChangingBook() {
+  const [stamps, setStamps] = useState(islandStamps.slice(0, 2))
+
+  function addNextIsland() {
+    setStamps(function addOne(current) {
+      return [...current, ...islandStamps.slice(current.length).slice(0, 1)]
+    })
+  }
+
+  function takeFirstAway() {
+    setStamps(function dropFirst(current) {
+      return current.slice(1)
+    })
+  }
+
+  return (
+    <View>
+      <PassportStamps stamps={stamps} title="Azores" />
+      <Button label="Add an island" onPress={addNextIsland} />
+      <Button label="Take the first away" onPress={takeFirstAway} />
+    </View>
+  )
+}
+
+async function keepsTheOthersInTheirPlace({ canvas, userEvent }: PlayStep) {
+  const pico = canvas.getByRole('button', { name: 'Pico, 4 May' })
+  const placeBefore = pico.getBoundingClientRect()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Corvo, 1 May' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Add an island' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Corvo, 1 May' }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Take the first away' }),
+  )
+
+  const faial = canvas.getByRole('button', { name: 'Faial, 9 May' })
+
+  await waitFor(async function bothAreInFullInk() {
+    await expect(readWholeOpacity(faial)).toBe(1)
+    await expect(readWholeOpacity(pico)).toBe(1)
+  }, LANDING_TIME)
+
+  const placeAfter = pico.getBoundingClientRect()
+
+  await expect(placeAfter.left).toBeCloseTo(placeBefore.left, 0)
+  await expect(placeAfter.top).toBeCloseTo(placeBefore.top, 0)
+}
+
+// A stamp can be faint itself, or lie in a part that is faint.
+function readWholeOpacity(element: Element): number {
+  let opacity = 1
+  let part: Element | null = element
+
+  while (part != null) {
+    opacity *= Number(getComputedStyle(part).opacity)
+    part = part.parentElement
+  }
+
+  return opacity
+}
+
+const LANDING_TIME = { timeout: 4000 }
+
+function showChangingBook() {
+  return <ChangingBook />
+}
+
 function showPreview() {
   return <PassportStampsPreview />
 }
 
 export const ReadsAStampAndGetsANewOne: Story = {
   play: readsAStampAndGetsANewOne,
+}
+
+export const KeepsTheOthersInTheirPlace: Story = {
+  render: showChangingBook,
+  play: keepsTheOthersInTheirPlace,
 }
 
 export const TurnsToANewPage: Story = {

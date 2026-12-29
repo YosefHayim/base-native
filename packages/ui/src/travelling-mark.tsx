@@ -157,13 +157,13 @@ export function TravellingMarkRoom({
   )
 
   return (
-    <SharedMarkRoom.Provider value={room}>
+    <SharedMarkRoom value={room}>
       <View {...view}>
         {inFront == false && lane}
         {children}
         {inFront && lane}
       </View>
-    </SharedMarkRoom.Provider>
+    </SharedMarkRoom>
   )
 }
 

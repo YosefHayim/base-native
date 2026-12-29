@@ -1,5 +1,11 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { type ReactNode, useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 
 import { pickAvatarSize } from './avatar'
@@ -32,8 +38,8 @@ export function UnlockRing({
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [turning] = useState(makeRestingValue)
-  const [shaking] = useState(makeRestingValue)
+  const turning = useAnimatedValue(0)
+  const shaking = useAnimatedValue(0)
 
   const ringSide = pickAvatarSize('xl', design) + ROOM_AROUND_FACE
   const wholeSize = { width: ringSide, height: ringSide }
@@ -205,10 +211,6 @@ function RingPart({ color, partCount, partNumber, ringSide }: RingPartProps) {
       transform={`rotate(${startTurn} ${middle} ${middle})`}
     />
   )
-}
-
-function makeRestingValue() {
-  return new Animated.Value(0)
 }
 
 const LINE_WIDTH = 4

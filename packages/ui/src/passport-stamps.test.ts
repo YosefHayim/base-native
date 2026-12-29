@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  keepSeats,
+  listStampsOnPage,
+  type OpenBook,
+  receiveStamps,
+} from './passport-stamps-book'
+import {
   canStandInRing,
   countPages,
   describeStamp,
   findPageOfStamp,
   fitWords,
-  listNewStamps,
-  listStampsOnPage,
   measureWords,
   type PassportStamp,
   pickInk,
@@ -21,10 +25,30 @@ function makeStamps(count: number): PassportStamp[] {
   })
 }
 
+const openBook: OpenBook = {
+  seats: ['a', 'b'],
+  page: 0,
+  turning: null,
+  landings: [],
+  chosenId: null,
+}
+
+function changeStamps(book: OpenBook, stampIds: readonly string[]): OpenBook {
+  return receiveStamps({ book, stampIds, isMotionReduced: false })
+}
+
+function readId({ id }: PassportStamp): string {
+  return id
+}
+
+function readStamp({ stamp }: { stamp: PassportStamp }): PassportStamp {
+  return stamp
+}
+
 describe('the pages of a passport', () => {
   it('begin with one empty page', () => {
     expect(countPages(0)).toBe(1)
-    expect(listStampsOnPage([], 0)).toEqual([])
+    expect(listStampsOnPage([], [], 0)).toEqual([])
   })
 
   it('hold six stamps each, and the seventh opens a new page', () => {
@@ -36,9 +60,71 @@ describe('the pages of a passport', () => {
 
   it('show every stamp once and in order', () => {
     const stamps = makeStamps(8)
+    const seats = stamps.map(readId)
 
-    expect(listStampsOnPage(stamps, 0)).toEqual(stamps.slice(0, 6))
-    expect(listStampsOnPage(stamps, 1)).toEqual(stamps.slice(6))
+    expect(listStampsOnPage(seats, stamps, 0).map(readStamp)).toEqual(
+      stamps.slice(0, 6),
+    )
+    expect(listStampsOnPage(seats, stamps, 1).map(readStamp)).toEqual(
+      stamps.slice(6),
+    )
+  })
+})
+
+describe('a stamp that is taken away', () => {
+  it('leaves a gap, so the others stay where they are', () => {
+    expect(keepSeats(['a', 'b', 'c'], ['a', 'c'])).toEqual(['a', null, 'c'])
+    expect(keepSeats(['a', null, 'c'], ['a', 'c', 'd'])).toEqual([
+      'a',
+      null,
+      'c',
+      'd',
+    ])
+  })
+
+  it('makes room again when it was the last', () => {
+    expect(keepSeats(['a', 'b', 'c'], ['a'])).toEqual(['a'])
+  })
+
+  it('leaves nothing behind when another book is shown', () => {
+    expect(keepSeats(['a', 'b'], ['x', 'y', 'z'])).toEqual(['x', 'y', 'z'])
+  })
+
+  it('is no longer chosen, and a chosen one that stays still is', () => {
+    const book = { ...openBook, chosenId: 'a' }
+
+    expect(changeStamps(book, ['b']).chosenId).toBe(null)
+    expect(changeStamps(book, ['a']).chosenId).toBe('a')
+  })
+})
+
+describe('a stamp that is coming down', () => {
+  const landingOfB = { stampId: 'b', landsAfter: 0 }
+  const book = { ...openBook, landings: [landingOfB] }
+
+  it('goes on when the next one arrives', () => {
+    const { landings } = changeStamps(book, ['a', 'b', 'c'])
+
+    expect(landings).toContain(landingOfB)
+    expect(landings).toHaveLength(2)
+  })
+
+  it('goes on when another one is taken away', () => {
+    expect(changeStamps(book, ['b']).landings).toEqual([landingOfB])
+  })
+
+  it('stops when it is taken away itself', () => {
+    expect(changeStamps(book, ['a']).landings).toEqual([])
+  })
+
+  it('waits until a full page has turned', () => {
+    const fullBook = { ...openBook, seats: ['a', 'b', 'c', 'd', 'e', 'f'] }
+    const stampIds = [...fullBook.seats, 'g']
+    const { page, turning, landings } = changeStamps(fullBook, stampIds)
+
+    expect(page).toBe(1)
+    expect(turning).toEqual({ page: 0, goes: 'forward' })
+    expect(landings).toEqual([{ stampId: 'g', landsAfter: 560 }])
   })
 })
 
@@ -77,15 +163,6 @@ describe('a stamp on the page', () => {
 
     expect(pickShape(stamp)).toBe('triangle')
     expect(pickInk(stamp)).toBe('red')
-  })
-})
-
-describe('new stamps', () => {
-  it('are the ones that were not there before', () => {
-    const stamps = makeStamps(3)
-    const newStamps = listNewStamps(['visit-0', 'visit-1'], stamps)
-
-    expect(newStamps).toEqual([stamps[2]])
   })
 })
 

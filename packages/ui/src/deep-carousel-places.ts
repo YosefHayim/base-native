@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import { readSidewaysStep } from './panel-keys'
 
 export interface CarouselRoom {
@@ -90,7 +91,9 @@ export function placeCard(
 }
 
 export function keepInCards(cardNumber: number, cardCount: number): number {
-  return Math.max(0, Math.min(cardNumber, cardCount - 1))
+  const lastCard = Math.max(cardCount - 1, 0)
+
+  return keepBetween(cardNumber, 0, lastCard)
 }
 
 // At the first and the last card the finger feels that nothing follows.

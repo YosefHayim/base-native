@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type GradientShape = 'straight' | 'round'
 
 export interface GradientBead {
@@ -270,7 +272,7 @@ function writeDirection(gradient: Gradient): string {
 function keepPlace(place: number): number {
   const wholePercent = Math.round(place * 100) / 100
 
-  return Math.min(Math.max(wholePercent, 0), 1)
+  return keepBetween(wholePercent, 0, 1)
 }
 
 function createFreeId(beads: readonly GradientBead[]): string {

@@ -7,6 +7,7 @@ import {
   readGrowingFrame,
   type ShapeFrame,
 } from './growing-shape'
+import { keepBetween } from './keep-between'
 import { type MarkerStrength, moveSpring } from './moving-marker-shape'
 
 interface MorphPlace {
@@ -88,9 +89,10 @@ function alignAcross({
 }
 
 function keepInside(start: number, size: number, room: number): number {
-  const last = room - WINDOW_MARGIN - size
+  // A panel too large for the window keeps its start in sight.
+  const last = Math.max(room - WINDOW_MARGIN - size, WINDOW_MARGIN)
 
-  return Math.max(Math.min(start, last), WINDOW_MARGIN)
+  return keepBetween(start, WINDOW_MARGIN, last)
 }
 
 export function moveMorph({

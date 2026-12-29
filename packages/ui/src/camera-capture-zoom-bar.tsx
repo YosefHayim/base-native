@@ -4,19 +4,19 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { CameraZoomStep } from './camera-capture-zoom'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { scrollsUpAndDown } from './web-touches'
 
 interface CameraZoomBarProps {
@@ -44,13 +44,11 @@ export function CameraZoomBar({
   onPlaceChange,
 }: CameraZoomBarProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const drag = useRef<ZoomDrag | null>(null)
   const [isHeld, setIsHeld] = useState(false)
   const timeScale = useTimeScale()
-  const [thumbShift] = useState(function createShift() {
-    return new Animated.Value(readThumbShift(place, isRightToLeft))
-  })
+  const thumbShift = useAnimatedValue(readThumbShift(place, isRightToLeft))
 
   const lastPlace = steps.length - 1
   const nearestPlace = Math.round(place)
@@ -223,17 +221,6 @@ function readThumbShift(place: number, isRightToLeft: boolean): number {
 
 function giveUpTouch() {
   return Platform.OS != 'web'
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

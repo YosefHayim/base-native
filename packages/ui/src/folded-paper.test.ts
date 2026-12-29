@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import {
   createPaper,
   movePaper,
@@ -31,11 +31,9 @@ interface Conversation {
 }
 
 function play(paper: Paper, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    movePaper(paper, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    movePaper(paper, { state, level, ...frame })
+  })
 }
 
 function countLetters(picture: PaperPicture): number {

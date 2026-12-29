@@ -8,6 +8,7 @@ import type { SavedAnswer } from '@/offer/save-email'
 import { ShownOffer } from '@/offer/shown-offer'
 import { useOffer } from '@/offer/use-offer'
 import { offerWords } from '@/offer/words'
+import { wait } from '@/stories/wait'
 
 const words = offerWords.ltr
 const EMAIL = 'dana@northside.com'
@@ -122,12 +123,6 @@ async function waitForCursorInField({ canvas }: PlayStep) {
   })
 }
 
-function waitLongerThanArrival() {
-  return new Promise(function wait(finish) {
-    setTimeout(finish, LONGER_THAN_ARRIVAL)
-  })
-}
-
 export const Opened: Story = {
   play: openOffer,
 }
@@ -227,7 +222,7 @@ export const ComesOnSecondPageAfterSearch: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
     await userEvent.click(search)
-    await waitLongerThanArrival()
+    await wait(LONGER_THAN_ARRIVAL)
     await expect(canvas.queryByRole('dialog', { name: words.offer })).toBeNull()
 
     await userEvent.click(search)
@@ -243,7 +238,7 @@ export const StaysClosedOnNextVisit: Story = {
   async play({ canvas, userEvent }) {
     await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
     await canvas.findByRole('button', { name: words.open }, LONGEST_ARRIVAL)
-    await waitLongerThanArrival()
+    await wait(LONGER_THAN_ARRIVAL)
     await expect(canvas.queryByRole('dialog', { name: words.offer })).toBeNull()
   },
 }
@@ -277,7 +272,7 @@ export const WorksWithoutStorage: Story = {
     await canvas.findByRole('dialog', { name: words.offer }, LONGEST_ARRIVAL)
     await userEvent.click(canvas.getByRole('button', { name: words.close }))
     await canvas.findByRole('button', { name: words.open }, LONGEST_ARRIVAL)
-    await waitLongerThanArrival()
+    await wait(LONGER_THAN_ARRIVAL)
     await expect(canvas.queryByRole('dialog', { name: words.offer })).toBeNull()
   },
 }

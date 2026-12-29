@@ -1,11 +1,5 @@
-import {
-  clamp,
-  drawOval,
-  mix,
-  mixPoints,
-  round,
-  writePoint,
-} from './scene-motion'
+import { keepBetween } from './keep-between'
+import { drawOval, mix, mixPoints, round, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneColor, SceneScreen, SceneShape } from './theme-scene'
 
@@ -165,7 +159,7 @@ export function findInFigure(
 // One rule for all scenes: where there is a lot of page to move, the figures and
 // their lines are larger. 1 on a phone, 1.45 on a wide page.
 export function findDrawingSize({ width, height }: SceneScreen): number {
-  return clamp(Math.hypot(width, height) / 1000, 1, 1.45)
+  return keepBetween(Math.hypot(width, height) / 1000, 1, 1.45)
 }
 
 // For figures that are drawn about 66 high. On a phone they stand 86 high.

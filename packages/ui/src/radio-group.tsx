@@ -134,7 +134,7 @@ export function RadioGroup({
 
   return (
     <Entrance preset={entrance}>
-      <RadioGroupSelectionSlot.Provider value={selection}>
+      <RadioGroupSelectionSlot value={selection}>
         <TravellingMarkRoom
           accessibilityLabel={label}
           accessibilityRole="radiogroup"
@@ -148,7 +148,7 @@ export function RadioGroup({
         >
           {children}
         </TravellingMarkRoom>
-      </RadioGroupSelectionSlot.Provider>
+      </RadioGroupSelectionSlot>
     </Entrance>
   )
 }

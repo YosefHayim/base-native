@@ -5,6 +5,7 @@ import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function ToggleShowcase() {
   const [isBold, setIsBold] = useState(true)
@@ -12,7 +13,7 @@ export function ToggleShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <Text
         style={[looks.note, isBold && looks.bold, isItalic && looks.italic]}
@@ -43,12 +44,6 @@ export function ToggleShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   note: {
     color: design.foreground,
     fontSize: 17,

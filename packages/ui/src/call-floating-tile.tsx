@@ -4,6 +4,7 @@ import {
   type GestureResponderEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -67,9 +68,7 @@ export function CallFloatingTile({
   const touch = useRef({ firstX: 0, firstY: 0, startX: goalX, startY: goalY })
   const current = useRef(goal)
   const wasDragged = useRef(false)
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(0)
-  })
+  const opacity = useAnimatedValue(0)
   let direction: 'ltr' | 'rtl' = 'ltr'
 
   if (isRightToLeft) {

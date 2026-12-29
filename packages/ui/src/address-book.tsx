@@ -25,8 +25,8 @@ import { drawInsideRing } from './inside-ring'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import { Text } from './text'
 import { useAddressBookNow, useDefaultAddress } from './use-default-address'
+import { useMovedRowGuard } from './use-moved-row-guard'
 import { useRadioKeys } from './use-radio-keys'
-import { useStillRows } from './use-still-rows'
 import { useUndoRemoval } from './use-undo-removal'
 import { useWords } from './use-words'
 
@@ -136,7 +136,7 @@ export function AddressBook({
   const shownIds = shownAddresses.map(function readId(address) {
     return address.id
   })
-  const { areRowsStill, pressParts } = useStillRows(shownIds.join(' '))
+  const { areRowsStill, pressParts } = useMovedRowGuard(shownIds.join(' '))
   const readRadioParts = useRadioKeys({
     ids: usableIds,
     chosenId,

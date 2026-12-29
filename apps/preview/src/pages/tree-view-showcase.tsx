@@ -6,13 +6,14 @@ import { TreeView } from 'touchmade/tree-view'
 
 import copy from '@/copy/tree-view.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TreeViewShowcase() {
   const [showsGuides, setShowsGuides] = useState(true)
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.files}>
         <TreeView
@@ -39,12 +40,6 @@ export function TreeViewShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   // Pulls the chevrons, which sit inside their rows, onto the title's edge.
   files: {
     marginHorizontal: -12,

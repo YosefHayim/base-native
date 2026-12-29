@@ -11,7 +11,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CardInDepth, DeepCarouselCard } from './deep-carousel-card'
 import {
@@ -30,10 +29,10 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 import { useWeekSwipe } from './week-strip-swipe'
@@ -72,7 +71,7 @@ export function DeepCarousel({
   const words = useWords('deepCarousel', englishDeepCarouselWords, labels)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedNumber, setStoredNumber] = useState(defaultValue)
   const [frameWidth, setFrameWidth] = useState<number | null>(null)
   const [frontName, setFrontName] = useState('')

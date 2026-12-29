@@ -1,6 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
-
 import {
   type CardPlace,
   type CarouselRoom,
@@ -9,7 +8,7 @@ import {
 } from './deep-carousel-places'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useIsRightToLeft } from './shared-direction'
+import { useRightToLeft } from './use-right-to-left'
 
 interface CardShare {
   isInFront: boolean
@@ -76,7 +75,7 @@ export function CardInDepth({
   children,
 }: CardInDepthProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const distance = Math.abs(cardNumber - nearestNumber)
 
   // What nobody can see costs nothing.
@@ -156,9 +155,7 @@ export function CardInDepth({
         inert={isInFront == false}
         style={looks.content}
       >
-        <SharedCard.Provider value={{ isInFront, nameFrontCard }}>
-          {children}
-        </SharedCard.Provider>
+        <SharedCard value={{ isInFront, nameFrontCard }}>{children}</SharedCard>
       </View>
 
       <Animated.View

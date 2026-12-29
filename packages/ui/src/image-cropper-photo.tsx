@@ -6,6 +6,7 @@ import {
   type ImageLoadEvent,
   type ImageSourcePropType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -96,9 +97,7 @@ export function CropPhoto({
 export function useGlidingView({ target, shapes, isHeld }: ViewTarget) {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(1)
-  })
+  const progress = useAnimatedValue(1)
   const [glide, setGlide] = useState<Glide>({
     from: target,
     to: target,

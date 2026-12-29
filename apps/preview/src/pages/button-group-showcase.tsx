@@ -11,6 +11,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/button-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const SMALLEST_ZOOM = 50
 const LARGEST_ZOOM = 150
@@ -38,7 +39,7 @@ export function ButtonGroupShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.plan}>
         <View style={[looks.room, planSize]}>
@@ -128,12 +129,6 @@ function KitchenDrawing() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   plan: {
     height: 184,
     alignItems: 'center',

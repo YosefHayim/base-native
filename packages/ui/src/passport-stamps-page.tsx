@@ -11,6 +11,7 @@ import Svg, {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { mixColors } from './mix-colors'
+import type { SeatedStamp, StampLanding } from './passport-stamps-book'
 import {
   drawPaperRosette,
   drawPaperWaves,
@@ -23,16 +24,12 @@ import type { PassportStamp } from './passport-stamps-rules'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 
-export interface StampLanding {
-  stampId: string
-  // In milliseconds, so that the page has turned and stamps take turns.
-  landsAfter: number
-}
-
 interface PassportPageProps {
   title: string
   pageNumber: number
-  stamps: readonly PassportStamp[]
+  seatedStamps: readonly SeatedStamp[]
+  // A page whose stamps were all taken away is bare, but the book isn't empty.
+  isBookEmpty: boolean
   landings: readonly StampLanding[]
   chosenId: string | null
   emptyWords: string
@@ -45,7 +42,8 @@ interface PassportPageProps {
 export function PassportPage({
   title,
   pageNumber,
-  stamps,
+  seatedStamps,
+  isBookEmpty,
   landings,
   chosenId,
   emptyWords,
@@ -67,13 +65,13 @@ export function PassportPage({
         <Text style={looks.pageNumber}>{pageNumber}</Text>
       </View>
 
-      {stamps.length == 0 && (
+      {isBookEmpty && (
         <View style={looks.emptyPlace}>
           <Text style={looks.emptyWords}>{emptyWords}</Text>
         </View>
       )}
 
-      {stamps.map(function placeStamp(stamp, seat) {
+      {seatedStamps.map(function placeStamp({ stamp, seat }) {
         const ownLanding = landings.find(function isOfStamp(landing) {
           return landing.stampId == stamp.id
         })

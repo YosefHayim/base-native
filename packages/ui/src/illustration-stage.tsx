@@ -78,9 +78,7 @@ interface MotionPlan {
 const STANDS_STILL: Moves = {}
 const SHEET_MIDDLE: Point = { x: SHEET_WIDTH / 2, y: SHEET_HEIGHT / 2 }
 
-const sharedStage = createContext<Stage | null>(null)
-
-export const StageProvider = sharedStage.Provider
+export const SharedStage = createContext<Stage | null>(null)
 
 export function Drawing({ children, clip }: DrawingProps) {
   // A paint address breaks on the colons that useId puts in.
@@ -155,7 +153,7 @@ export function Moving({
 }
 
 function useStage(): Stage {
-  const stage = useContext(sharedStage)
+  const stage = useContext(SharedStage)
 
   if (stage == null) {
     throw new Error('a moving part needs an Illustration around it')

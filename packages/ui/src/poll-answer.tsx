@@ -5,10 +5,10 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { Avatar } from './avatar'
-import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -17,6 +17,7 @@ import { canUseNativeDriver } from './native-driver'
 import type { PollCount, PollOption, PollVoter } from './poll-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface PollAnswerProps {
   option: PollOption
@@ -63,7 +64,7 @@ export function PollAnswer({
 }: PollAnswerProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [rowWidth, setRowWidth] = useState(0)
 
   let shownShare = 0
@@ -282,9 +283,7 @@ const MOST_FACES = 3
 
 function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
   const timeScale = useTimeScale()
-  const [moving] = useState(function createMoving() {
-    return new Animated.Value(amount)
-  })
+  const moving = useAnimatedValue(amount)
 
   useEffect(
     function moveToAmount() {

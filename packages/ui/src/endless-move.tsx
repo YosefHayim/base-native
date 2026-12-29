@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, type LayoutChangeEvent } from 'react-native'
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  useAnimatedValue,
+} from 'react-native'
 
 import {
   completeStop,
@@ -28,9 +33,7 @@ export function EndlessMove({
 }: EndlessMoveProps) {
   const passedShare = useRef(0)
   const [width, setWidth] = useState<number | null>(null)
-  const [clock] = useState(function createClock() {
-    return new Animated.Value(0)
-  })
+  const clock = useAnimatedValue(0)
 
   const movesByItsWidth = stops.some(function namesItsWidth(stop) {
     return stop.translateXPercent != null

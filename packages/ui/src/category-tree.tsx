@@ -21,8 +21,8 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { Category } from './category-tree-rules'
@@ -83,7 +83,7 @@ export function CategoryTree({
   const rowViews = useRef(new Map<string, ViewInstance>())
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const words = useWords('categoryTree', englishWords, labels)
 
   const pickedIds = value ?? storedPickedIds

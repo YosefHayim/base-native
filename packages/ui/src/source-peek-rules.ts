@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface PeekPlace {
   left: number
   top: number
@@ -42,20 +44,24 @@ export function placeCard({
   const lastLeft = screen.width - SCREEN_MARGIN - width
   const lastTop = screen.height - SCREEN_MARGIN - cardHeight
 
+  // A screen too small for the card keeps the card's start in sight.
+  const farthestLeft = Math.max(lastLeft, SCREEN_MARGIN)
+  const farthestTop = Math.max(lastTop, SCREEN_MARGIN)
+
   const topBelow = chipBottom + GAP_TO_CHIP
   const topAbove = chip.top - GAP_TO_CHIP - cardHeight
 
   const hasRoomBelow = topBelow <= lastTop
   const hasMoreRoomBelow = screen.height - chipBottom >= chip.top
-  const left = keepBetween(chipMiddle - width / 2, SCREEN_MARGIN, lastLeft)
+  const left = keepBetween(chipMiddle - width / 2, SCREEN_MARGIN, farthestLeft)
 
   if (hasRoomBelow || hasMoreRoomBelow) {
-    const top = keepBetween(topBelow, SCREEN_MARGIN, lastTop)
+    const top = keepBetween(topBelow, SCREEN_MARGIN, farthestTop)
 
     return { left, top, width, height: cardHeight }
   }
 
-  const top = keepBetween(topAbove, SCREEN_MARGIN, lastTop)
+  const top = keepBetween(topAbove, SCREEN_MARGIN, farthestTop)
 
   return { left, top, width, height: cardHeight }
 }
@@ -83,11 +89,4 @@ export function splitQuote(
     marked: markedWords,
     after: quote.slice(end),
   }
-}
-
-// A screen too small for the card keeps the card's start in sight.
-function keepBetween(wanted: number, least: number, most: number): number {
-  const notTooFar = Math.min(wanted, most)
-
-  return Math.max(notTooFar, least)
 }

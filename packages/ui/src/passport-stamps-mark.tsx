@@ -66,7 +66,10 @@ export function StampMark({
 
   useEffect(
     function land() {
+      // Also when its landing was cut short, because somebody turned the page.
       if (landsAfter == null) {
+        way.setValue(GONE)
+
         return
       }
 

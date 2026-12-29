@@ -1,4 +1,5 @@
 import { writeDuration } from './duration-text'
+import { keepBetween } from './keep-between'
 
 export interface VoiceNoteTrim {
   start: number
@@ -26,10 +27,6 @@ export const CANCEL_DISTANCE = 96
 export const LOCK_DISTANCE = 68
 export const SHORTEST_HOLD_MILLISECONDS = 400
 export const SHORTEST_TRIM_SECONDS = 1
-
-export function keepBetween(amount: number, least: number, most: number) {
-  return Math.min(Math.max(amount, least), most)
-}
 
 // Sliding up wins over time: a quick flick up is a wish to lock.
 export function readHoldEnd({ move, heldMilliseconds }: HoldEnd): HoldOutcome {

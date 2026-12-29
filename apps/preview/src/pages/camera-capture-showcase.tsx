@@ -5,6 +5,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/camera-capture.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { CameraCaptureScene } from '@/pages/camera-capture-scene'
 import { readCloseness } from '@/pages/camera-capture-zoom'
 
@@ -39,7 +40,7 @@ export function CameraCaptureShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text accessibilityLiveRegion="polite" style={looks.line}>
           {describeMoment({ isFilming, pictureCount, filmCount })}
         </Text>
@@ -120,12 +121,6 @@ function pickSide(isTurned: boolean) {
 const looks = StyleSheet.create({
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

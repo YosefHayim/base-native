@@ -4,6 +4,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -36,9 +37,7 @@ export function Fold({ open: isOpen, children }: FoldProps) {
   const [fullSize, setFullSize] = useState<InsideSize>({ width: 0, height: 0 })
   // Open and still, it is an ordinary box that takes its size from its inside.
   const [isStill, setIsStill] = useState(isOpen)
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openness = useAnimatedValue(Number(isOpen))
 
   if (isStill && isOpen == false) {
     setIsStill(false)

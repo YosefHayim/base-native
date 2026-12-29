@@ -1,15 +1,34 @@
 import copy from '@/copy/email-code-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { EmailCodeScreenPage } from '@/pages/email-code-screen-page'
+import { emailCodeScreenPlayground } from '@/docs/playgrounds/email-code-screen'
+import { describeWords } from '@/docs/screen-words'
+import { EmailCodeScreenPreview } from '@/pages/email-code-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Email code screen',
+    copy.title,
     '/components/email-code-screen',
     copy.description,
   )
 }
 
-export default function EmailCodeScreenRoute() {
-  return <EmailCodeScreenPage />
+export default function EmailCodeScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={emailCodeScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('EmailCodeWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AccountPhone startsAt="email-code" />}
+      title={copy.title}
+    >
+      <EmailCodeScreenPreview />
+    </ComponentPage>
+  )
 }

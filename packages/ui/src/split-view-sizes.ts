@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface SplitLimits {
   viewWidth: number
   leastListWidth: number
@@ -35,7 +37,7 @@ export function readWidestList({ viewWidth, leastDetailWidth }: SplitLimits) {
 export function limitListWidth(listWidth: number, limits: SplitLimits) {
   const widest = Math.max(limits.leastListWidth, readWidestList(limits))
 
-  return Math.min(widest, Math.max(limits.leastListWidth, listWidth))
+  return keepBetween(listWidth, limits.leastListWidth, widest)
 }
 
 export function readDraggedWidth({

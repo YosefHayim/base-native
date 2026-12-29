@@ -5,9 +5,9 @@ import {
   type Curve,
   findDirection,
 } from './arrow-light'
+import { keepBetween } from './keep-between'
 import { type KidStance, readStance, type StanceStory } from './kid-stance'
 import {
-  clamp,
   followCurve,
   mix,
   readShare,
@@ -345,7 +345,7 @@ export function pickArcherStory(isGettingDark: boolean): ArcherStory {
 
 // He stands near us, in the lower corner that is farther from the button.
 export function findStand({ width, height, button }: SceneScreen) {
-  const scale = clamp(
+  const scale = keepBetween(
     Math.min(width, height) / SCREEN_FOR_SCALE_ONE,
     SMALLEST_SCALE,
     LARGEST_SCALE,
@@ -394,7 +394,7 @@ function findAim({ jump, letsGoAt }: ArcherStory, screen: SceneScreen): number {
   const shoulders = ground - (SHOULDER_HEIGHT + jumped) * scale
   const straight = Math.atan2(shoulders - button.y, button.x - x)
 
-  return clamp(straight + ARC, LOWEST_AIM, STEEPEST_AIM)
+  return keepBetween(straight + ARC, LOWEST_AIM, STEEPEST_AIM)
 }
 
 // The string swings after the shot.
@@ -483,7 +483,7 @@ export function placeFlyingArrow(
     swingsPerSecond: 11,
   })
   const goesIn = smoothen(readShare(seconds, home.end - 0.16, home.end - 0.02))
-  const scaleInTarget = clamp(scale * 0.45, 1, 1.45) * (1 - goesIn)
+  const scaleInTarget = keepBetween(scale * 0.45, 1, 1.45) * (1 - goesIn)
 
   return {
     tip: followCurve(curve, flown),

@@ -12,6 +12,7 @@ import {
 
 import copy from '@/copy/input-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const TAKEN_NAME = 'maple'
 
@@ -31,7 +32,7 @@ export function InputGroupShowcase() {
   if (isClaimed) {
     return (
       <ShowcaseSheet view="claimed">
-        <Text style={looks.title}>{copy.showcaseClaimed}</Text>
+        <ShowcaseTitle>{copy.showcaseClaimed}</ShowcaseTitle>
         <Text style={looks.line}>
           {copy.showcasePrefix}
           {shopName}
@@ -48,7 +49,7 @@ export function InputGroupShowcase() {
 
   return (
     <ShowcaseSheet view="form">
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <InputGroup entrance="none" invalid={isTaken}>
         <InputGroupAddon>
@@ -82,12 +83,6 @@ export function InputGroupShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: 13,

@@ -122,24 +122,6 @@ export function findPageOfStamp(stampIndex: number): number {
   return Math.floor(stampIndex / STAMPS_ON_A_PAGE)
 }
 
-export function listStampsOnPage(
-  stamps: readonly PassportStamp[],
-  page: number,
-): readonly PassportStamp[] {
-  const first = page * STAMPS_ON_A_PAGE
-
-  return stamps.slice(first, first + STAMPS_ON_A_PAGE)
-}
-
-export function listNewStamps(
-  seenIds: readonly string[],
-  stamps: readonly PassportStamp[],
-): readonly PassportStamp[] {
-  return stamps.filter(function isNew(stamp) {
-    return seenIds.includes(stamp.id) == false
-  })
-}
-
 // Everything that is on the stamp, also what was too long to print whole.
 export function describeStamp({ place, region, date }: PassportStamp): string {
   const facts = [place, region, date].filter(function isWritten(fact) {

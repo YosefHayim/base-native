@@ -8,6 +8,7 @@ import {
   isSlotInSight,
   readCenterInWindow,
 } from './chart-window'
+import { keepBetween } from './keep-between'
 import { type GlideChange, mixAmounts, mixNumbers } from './use-glide'
 
 export interface BarsMoment {
@@ -217,7 +218,7 @@ function readBarWidths({
 }
 
 function keepBarWidth(barWidth: number): number {
-  return Math.min(WIDEST_BAR, Math.max(THINNEST_BAR, barWidth))
+  return keepBetween(barWidth, THINNEST_BAR, WIDEST_BAR)
 }
 
 export function placeGroupedBars({

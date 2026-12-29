@@ -14,7 +14,6 @@ import {
   PLOT_PAD,
   SIDE_COLUMN_WIDTH,
   TickColumn,
-  useIsRightToLeft,
 } from './chart-axis'
 import { mixRangeScales, writeRangeTick } from './chart-range'
 import {
@@ -62,6 +61,7 @@ import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { ChartReading, ChartSeries } from './chart-scale'
@@ -133,7 +133,7 @@ export function GroupedBars({
 }: GroupedBarsProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [storedSpan, setStoredSpan] = useState(defaultSpan)
   const shownWords = useWords('groupedBars', englishWords, words)

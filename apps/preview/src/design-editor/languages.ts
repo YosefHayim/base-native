@@ -1,27 +1,17 @@
 import type { Direction } from 'touchmade/direction'
+import { french } from 'touchmade/kit/languages/french'
+import { german } from 'touchmade/kit/languages/german'
+import { hebrew } from 'touchmade/kit/languages/hebrew'
 import type { LanguageChoices } from 'touchmade/language'
 
 export type EditorLanguage = 'english' | 'german' | 'french' | 'hebrew'
 
-const german: LanguageChoices = {
-  locale: 'de-DE',
-  weekStartsOn: 'monday',
+// The words that every control shares also go into a new app. The page shows a
+// calendar too, and its words are an example of a group for one control.
+const germanWithCalendar: LanguageChoices = {
+  ...german,
   words: {
-    shared: {
-      back: 'Zurück',
-      cancel: 'Abbrechen',
-      clearSearch: 'Suche löschen',
-      close: 'Schließen',
-      copied: 'Kopiert',
-      copy: 'Kopieren',
-      done: 'Fertig',
-      loading: 'Wird geladen',
-      search: 'Suchen',
-      send: 'Senden',
-      today: 'Heute',
-      tryAgain: 'Erneut versuchen',
-      undo: 'Rückgängig',
-    },
+    ...german.words,
     calendar: {
       chooseMonth: 'Monat wählen',
       chooseYear: 'Jahr wählen',
@@ -39,25 +29,10 @@ const german: LanguageChoices = {
   },
 }
 
-const french: LanguageChoices = {
-  locale: 'fr-FR',
-  weekStartsOn: 'monday',
+const frenchWithCalendar: LanguageChoices = {
+  ...french,
   words: {
-    shared: {
-      back: 'Retour',
-      cancel: 'Annuler',
-      clearSearch: 'Effacer la recherche',
-      close: 'Fermer',
-      copied: 'Copié',
-      copy: 'Copier',
-      done: 'Terminé',
-      loading: 'Chargement',
-      search: 'Rechercher',
-      send: 'Envoyer',
-      today: "Aujourd'hui",
-      tryAgain: 'Réessayer',
-      undo: 'Annuler la dernière action',
-    },
+    ...french.words,
     calendar: {
       chooseMonth: 'Choisir un mois',
       chooseYear: 'Choisir une année',
@@ -75,25 +50,10 @@ const french: LanguageChoices = {
   },
 }
 
-const hebrew: LanguageChoices = {
-  locale: 'he-IL',
-  weekStartsOn: 'sunday',
+const hebrewWithCalendar: LanguageChoices = {
+  ...hebrew,
   words: {
-    shared: {
-      back: 'חזרה',
-      cancel: 'ביטול',
-      clearSearch: 'ניקוי החיפוש',
-      close: 'סגירה',
-      copied: 'הועתק',
-      copy: 'העתקה',
-      done: 'סיום',
-      loading: 'בטעינה',
-      search: 'חיפוש',
-      send: 'שליחה',
-      today: 'היום',
-      tryAgain: 'לנסות שוב',
-      undo: 'ביטול הפעולה',
-    },
+    ...hebrew.words,
     calendar: {
       chooseMonth: 'בחירת חודש',
       chooseYear: 'בחירת שנה',
@@ -120,13 +80,13 @@ export function readLanguageChoices(
       return null
 
     case 'german':
-      return german
+      return germanWithCalendar
 
     case 'french':
-      return french
+      return frenchWithCalendar
 
     case 'hebrew':
-      return hebrew
+      return hebrewWithCalendar
   }
 }
 

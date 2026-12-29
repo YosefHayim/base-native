@@ -1,15 +1,34 @@
 import copy from '@/copy/inbox-screen.json'
+import { ComponentPage } from '@/docs/component-page'
+import { MessagesPhone } from '@/docs/messages-phone'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { InboxScreenPage } from '@/pages/inbox-screen-page'
+import { inboxScreenPlayground } from '@/docs/playgrounds/inbox-screen'
+import { describeWords } from '@/docs/screen-words'
+import { InboxScreenPreview } from '@/pages/inbox-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Inbox screen',
+    copy.title,
     '/components/inbox-screen',
     copy.description,
   )
 }
 
-export default function InboxScreenRoute() {
-  return <InboxScreenPage />
+export default function InboxScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={inboxScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('InboxWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MessagesPhone hint={copy.hint} startsAt="inbox" />}
+      title={copy.title}
+    >
+      <InboxScreenPreview />
+    </ComponentPage>
+  )
 }

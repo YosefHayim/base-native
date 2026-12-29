@@ -25,7 +25,7 @@ import {
   splitSentence,
   writeSpokenSentence,
 } from './rotating-words-sentence'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -214,7 +214,7 @@ export function RotatingWords({
       ref={frame}
       style={[looks.frame, style]}
     >
-      <sharedDirection.Provider value={sentenceDirection}>
+      <SharedDirection value={sentenceDirection}>
         <View
           aria-hidden
           dir={sentenceDirection}
@@ -232,7 +232,7 @@ export function RotatingWords({
             words={words}
           />
         </View>
-      </sharedDirection.Provider>
+      </SharedDirection>
 
       <View style={looks.spokenFrame}>
         <Text style={[look.letters, looks.unseen]}>

@@ -14,13 +14,20 @@ import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
-import { PassportPage, type StampLanding } from './passport-stamps-page'
+import {
+  isEveryStampSeated,
+  listNewIds,
+  listStampsOnPage,
+  type OpenBook,
+  planTurn,
+  receiveStamps,
+  TURN_MILLISECONDS,
+  type TurningPage,
+} from './passport-stamps-book'
+import { PassportPage } from './passport-stamps-page'
 import {
   countPages,
   describeStamp,
-  findPageOfStamp,
-  listNewStamps,
-  listStampsOnPage,
   type PassportStamp,
 } from './passport-stamps-rules'
 import { Text } from './text'
@@ -79,24 +86,10 @@ interface PassportStampsProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface OpenBook {
-  seenIds: readonly string[]
-  page: number
-  // The page that is still turning away, or the one that is coming back.
-  turning: TurningPage | null
-  landings: readonly StampLanding[]
-  chosenId: string | null
+interface SpokenBook extends OpenBook {
   // Said to a screen reader.
   news: string
 }
-
-interface TurningPage {
-  page: number
-  goes: 'forward' | 'back'
-}
-
-const TURN_MILLISECONDS = 560
-const MILLISECONDS_BETWEEN_STAMPS = 650
 
 export function PassportStamps({
   title,
@@ -106,8 +99,8 @@ export function PassportStamps({
   labels,
   style,
 }: PassportStampsProps) {
-  const [book, setBook] = useState<OpenBook>({
-    seenIds: listIds(stamps),
+  const [book, setBook] = useState<SpokenBook>({
+    seats: listIds(stamps),
     page: countPages(stamps.length) - 1,
     turning: null,
     landings: [],
@@ -120,14 +113,16 @@ export function PassportStamps({
   const words = useWords('passportStamps', englishWords, labels)
   const jolt = useAnimatedValue(0)
 
-  const pageCount = countPages(stamps.length)
+  const { seats, page, turning, landings } = book
+  const pageCount = countPages(seats.length)
   const stampIds = listIds(stamps)
 
-  if (hasSameIds(book.seenIds, stampIds) == false) {
-    setBook(receiveStamps())
+  if (isEveryStampSeated(seats, stampIds) == false) {
+    const nextBook = receiveStamps({ book, stampIds, isMotionReduced })
+
+    setBook({ ...nextBook, news: describeNewStamp() })
   }
 
-  const { page, turning, landings } = book
   const chosenStamp = stamps.find(function isChosen(stamp) {
     return stamp.id == book.chosenId
   })
@@ -164,66 +159,24 @@ export function PassportStamps({
     })
   }, [])
 
-  // A new stamp opens the book at its page, and comes down there.
-  function receiveStamps(): OpenBook {
-    const newStamps = listNewStamps(book.seenIds, stamps)
-    const lastNewStamp = newStamps.at(-1)
-
-    if (lastNewStamp == null) {
-      return {
-        ...book,
-        seenIds: stampIds,
-        page: Math.min(book.page, pageCount - 1),
-        turning: null,
-        landings: [],
-        news: '',
-      }
-    }
-
-    const newPage = findPageOfStamp(stampIds.indexOf(lastNewStamp.id))
-    const turnsTo = planTurn(book.page, newPage)
-    let waitForPage = 0
-
-    if (turnsTo != null) {
-      waitForPage = TURN_MILLISECONDS
-    }
-
-    const newOnThisPage = newStamps.filter(function isOnNewPage(stamp) {
-      return findPageOfStamp(stampIds.indexOf(stamp.id)) == newPage
+  function describeNewStamp(): string {
+    const lastNewId = listNewIds(seats, stampIds).at(-1)
+    const newStamp = stamps.find(function isNewest(stamp) {
+      return stamp.id == lastNewId
     })
 
-    return {
-      seenIds: stampIds,
-      page: newPage,
-      turning: turnsTo,
-      landings: newOnThisPage.map(function waitForTurn(stamp, stampsBefore) {
-        return {
-          stampId: stamp.id,
-          landsAfter: waitForPage + stampsBefore * MILLISECONDS_BETWEEN_STAMPS,
-        }
-      }),
-      chosenId: null,
-      news: words.newStamp(describeStamp(lastNewStamp)),
-    }
-  }
-
-  function planTurn(from: number, to: number): TurningPage | null {
-    if (from == to || isMotionReduced) {
-      return null
+    if (newStamp == null) {
+      return ''
     }
 
-    if (to > from) {
-      return { page: from, goes: 'forward' }
-    }
-
-    return { page: to, goes: 'back' }
+    return words.newStamp(describeStamp(newStamp))
   }
 
   function openPage(nextPage: number) {
     setBook({
       ...book,
       page: nextPage,
-      turning: planTurn(page, nextPage),
+      turning: planTurn({ from: page, to: nextPage, isMotionReduced }),
       landings: [],
       chosenId: null,
       news: words.pageOf(nextPage + 1, pageCount),
@@ -256,13 +209,14 @@ export function PassportStamps({
         chosenId={book.chosenId}
         disabled={disabled}
         emptyWords={words.noStamps}
+        isBookEmpty={stamps.length == 0}
         key={pageToDraw}
         landings={landings}
         onLandingEnd={forgetLanding}
         onStampPress={chooseStamp}
         onTouchPaper={feelStamp}
         pageNumber={pageToDraw + 1}
-        stamps={listStampsOnPage(stamps, pageToDraw)}
+        seatedStamps={listStampsOnPage(seats, stamps, pageToDraw)}
         title={title}
       />
     )
@@ -460,19 +414,6 @@ function TurningSheet({ goes, onEnd, children }: TurningSheetProps) {
 function listIds(stamps: readonly PassportStamp[]): string[] {
   return stamps.map(function readId(stamp) {
     return stamp.id
-  })
-}
-
-function hasSameIds(
-  seenIds: readonly string[],
-  stampIds: readonly string[],
-): boolean {
-  if (seenIds.length != stampIds.length) {
-    return false
-  }
-
-  return seenIds.every(function isInSamePlace(id, index) {
-    return stampIds[index] == id
   })
 }
 

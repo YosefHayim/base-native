@@ -12,10 +12,10 @@ import {
   SIGN_IN_WATER,
   SUN_HOME,
 } from './cat-story'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
-  clamp,
   drawOval,
   mix,
   readShare,
@@ -189,7 +189,7 @@ function listSurface(seconds: number, moment: PlacedSceneMoment): Point[] {
     const x = mix(-BEYOND_THE_EDGE, width + BEYOND_THE_EDGE, step / steps)
     // One wide round hill, like the back of a wave. Rings run away from it.
     const awayFromSplash = Math.abs(x - splashX)
-    const sideways = clamp(awayFromSplash / (SWELL_WIDTH * scale), 0, 1)
+    const sideways = keepBetween(awayFromSplash / (SWELL_WIDTH * scale), 0, 1)
     const hill = ((1 + Math.cos(sideways * Math.PI)) / 2) ** 1.2
     const rings = Math.sin(awayFromSplash / (34 * scale) - seconds * 13)
     const wave = Math.sin(x / (61 * scale) - seconds * 9)
@@ -207,7 +207,7 @@ function listSurface(seconds: number, moment: PlacedSceneMoment): Point[] {
 
 // On a large screen the same water has larger waves.
 function findWaveScale({ width }: SceneScreen): number {
-  return clamp(width / 390, 1, 2)
+  return keepBetween(width / 390, 1, 2)
 }
 
 function drawDrops(seconds: number, moment: PlacedSceneMoment): SceneShape[] {

@@ -5,6 +5,7 @@ import { PaginationNumbered } from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Order {
   name: string
@@ -32,7 +33,7 @@ export function PaginationShowcase() {
 
   return (
     <View style={looks.sheet}>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.orders}>{shownOrders.map(showOrder)}</View>
 
@@ -78,12 +79,6 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   pager: {
     marginHorizontal: -21,

@@ -8,6 +8,7 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/morph-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const words = copy.showcase
 
@@ -87,7 +88,7 @@ export function MorphButtonShowcase() {
     <ShowcaseSheet>
       <View style={looks.heading}>
         <View style={looks.titles}>
-          <Text style={looks.title}>{words.title}</Text>
+          <ShowcaseTitle>{words.title}</ShowcaseTitle>
           <Text aria-live="polite" style={looks.quiet}>
             {`${words.line} · ${packedCount}/${things.length} ${words.packed}`}
           </Text>
@@ -204,12 +205,6 @@ const looks = StyleSheet.create({
   titles: {
     flex: 1,
     gap: 3,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   quiet: {
     color: design.mutedForeground,

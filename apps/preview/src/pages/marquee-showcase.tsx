@@ -5,6 +5,7 @@ import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function MarqueeShowcase() {
   const [openReviewId, setOpenReviewId] = useState('ines')
@@ -16,7 +17,7 @@ export function MarqueeShowcase() {
   return (
     <View style={looks.panel}>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcasePlace}</Text>
       </View>
 
@@ -72,12 +73,6 @@ const looks = StyleSheet.create({
   heading: {
     gap: 4,
     paddingHorizontal: 28,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,
