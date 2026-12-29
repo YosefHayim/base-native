@@ -18,6 +18,8 @@ interface TextRange {
   setStart: (text: PagePart, place: number) => void
   setEnd: (text: PagePart, place: number) => void
   getBoundingClientRect: () => PartBox
+  // One box for each line.
+  getClientRects: () => Iterable<PartBox>
 }
 
 declare const document: { createRange: () => TextRange }
@@ -30,6 +32,11 @@ export function noteCard(
   notes: LooseNotes,
 ) {
   const seenCard = findCommonBox(box, notes.seenBox)
+
+  if (isEmpty(seenCard)) {
+    return
+  }
+
   const fill = style['backgroundColor'] ?? 'transparent'
   const isSolid = fill.startsWith('rgb(') && brush.globalAlpha == 1
   const isClear = fill.startsWith('rgba(') && fill.endsWith(', 0)')
@@ -43,7 +50,7 @@ export function noteCard(
 
   const isSeen = isClear == false || border > 0
 
-  if (isSeen && isEmpty(seenCard) == false && isGround(box) == false) {
+  if (isSeen && isGround(box) == false) {
     notes.parts.push({
       box: seenCard,
       card: {
@@ -95,26 +102,70 @@ export function noteContent(
 
   for (const child of children) {
     if (child.nodeType == TEXT_NODE) {
-      noteLetters(child, notes)
+      noteText(child, notes)
     }
   }
 }
 
-function noteLetters(text: PagePart, notes: LooseNotes) {
+// A browser takes a while to find the place of a letter. So a long text is first
+// looked through in stretches, and only the seen ones are taken apart.
+function noteText(text: PagePart, notes: LooseNotes) {
   const range = document.createRange()
-  let place = 0
 
   // Some signs, such as emojis, take more than one place in a text.
-  for (const letter of text.textContent ?? '') {
+  const letters = [...(text.textContent ?? '')]
+  const stretchCount = Math.ceil(letters.length / STRETCH_LETTERS)
+  let place = 0
+
+  for (const order of Array(stretchCount).keys()) {
+    const start = order * STRETCH_LETTERS
+    const stretch = letters.slice(start, start + STRETCH_LETTERS)
+    const stretchEnd = place + stretch.join('').length
+
+    range.setStart(text, place)
+    range.setEnd(text, stretchEnd)
+
+    const stretchBox = range.getBoundingClientRect()
+    const isSeen = isEmpty(findCommonBox(stretchBox, notes.seenBox)) == false
+
+    if (isSeen && notes.parts.length < MOST_LOOSE_LETTERS) {
+      noteLetters({ text, letters: stretch, place }, notes)
+    } else if (isSeen) {
+      noteLines(range, notes)
+    }
+
+    place = stretchEnd
+  }
+}
+
+interface TextStretch {
+  text: PagePart
+  letters: readonly string[]
+  // Where it starts in the text.
+  place: number
+}
+
+function noteLetters(stretch: TextStretch, notes: LooseNotes) {
+  const range = document.createRange()
+  let { place } = stretch
+
+  for (const letter of stretch.letters) {
     const letterEnd = place + letter.length
 
     if (letter.trim() != '') {
-      range.setStart(text, place)
-      range.setEnd(text, letterEnd)
+      range.setStart(stretch.text, place)
+      range.setEnd(stretch.text, letterEnd)
       notePiece(range.getBoundingClientRect(), notes)
     }
 
     place = letterEnd
+  }
+}
+
+// On a very full page the rest falls line by line.
+function noteLines(range: TextRange, notes: LooseNotes) {
+  for (const line of range.getClientRects()) {
+    notePiece(line, notes)
   }
 }
 
@@ -165,6 +216,8 @@ declare const window: { innerWidth: number; innerHeight: number }
 
 const TEXT_NODE = 3
 const GROUND_SHARE = 0.85
+const STRETCH_LETTERS = 200
+const MOST_LOOSE_LETTERS = 3000
 
 const PARTS_IN_ONE_PIECE = [
   'svg',

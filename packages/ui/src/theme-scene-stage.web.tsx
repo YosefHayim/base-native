@@ -202,11 +202,7 @@ export function createTheatre(
     layer.setAttribute('aria-hidden', 'true')
     drawing.setAttribute('data-scene-drawing', '')
     Object.assign(copyLayer.style, WHOLE_LAYER_LOOK, { isolation: 'isolate' })
-    Object.assign(paintedCanvas.style, WHOLE_LAYER_LOOK, {
-      display: 'none',
-      width: '100%',
-      height: '100%',
-    })
+    Object.assign(paintedCanvas.style, WHOLE_LAYER_LOOK, { display: 'none' })
     Object.assign(drawing.style, WHOLE_LAYER_LOOK)
     layer.append(pageStyle, copyLayer, paintedCanvas, drawing, ropeHandle)
     connectRope(ropeHandle)
@@ -283,11 +279,13 @@ export function createTheatre(
   function paintPicture({ picture, screen }: SceneFrame) {
     const hasPaintedPieces = picture.squares != null || picture.tiles != null
 
-    if (
-      paintedCanvas == null ||
-      pagePainter == null ||
-      hasPaintedPieces == false
-    ) {
+    if (paintedCanvas == null || pagePainter == null) {
+      return
+    }
+
+    if (hasPaintedPieces == false) {
+      hidePainting()
+
       return
     }
 
@@ -298,11 +296,22 @@ export function createTheatre(
     // A new size also empties a canvas, so it's only set when it changed.
     if (paintedCanvas.width != width || paintedCanvas.height != height) {
       Object.assign(paintedCanvas, { width, height })
-      paintedCanvas.style['display'] = 'block'
     }
 
-    paintedCanvas.style['opacity'] = `${picture.tileStrength ?? 1}`
+    // In pixels, because a scroll bar makes the layer narrower than the window.
+    Object.assign(paintedCanvas.style, {
+      display: 'block',
+      width: `${screen.width}px`,
+      height: `${screen.height}px`,
+      opacity: `${picture.tileStrength ?? 1}`,
+    })
     pagePainter.drawPicture(paintedCanvas, picture, paintedPages)
+  }
+
+  function hidePainting() {
+    if (paintedCanvas != null) {
+      paintedCanvas.style['display'] = 'none'
+    }
   }
 
   function readPixels(theme: ThemeOfScene): PaintedPage | null {
@@ -570,6 +579,7 @@ export function createTheatre(
     document.documentElement.removeAttribute(PLAYING_MARK)
     lastPages?.newPage.cancel()
     lastPages?.oldPage.cancel()
+    hidePainting()
     letColorsFade()
 
     if (copyLayer != null) {

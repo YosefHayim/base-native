@@ -3,7 +3,12 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { createDesign } from './design'
 import { pixelsScene } from './pixels-scene'
-import type { ScenePlayer, ThemeOfScene } from './theme-scene-player'
+import type { PagePainter, PageTile } from './theme-scene'
+import type {
+  SceneFrame,
+  ScenePlayer,
+  ThemeOfScene,
+} from './theme-scene-player'
 import { createTheatre } from './theme-scene-stage.web'
 
 const NO_COPIES = { old: 0, new: 0 }
@@ -15,8 +20,10 @@ function openBrowser() {
   let finish = doNothing
   let changePage: () => Promise<void> = async function changeNothing() {}
 
-  function createElement() {
-    return {
+  const canvases: { style: Record<string, unknown> }[] = []
+
+  function createElement(name?: string) {
+    const element = {
       style: { setProperty() {} },
       children: [],
       innerHTML: '',
@@ -46,9 +53,20 @@ function openBrowser() {
         return page
       },
     }
+
+    if (name == 'canvas') {
+      canvases.push(element)
+    }
+
+    return element
   }
 
-  vi.stubGlobal('window', { innerWidth: 1280, innerHeight: 800 })
+  vi.stubGlobal('window', {
+    innerWidth: 1280,
+    innerHeight: 800,
+    scrollY: 0,
+    devicePixelRatio: 1,
+  })
   vi.stubGlobal('getComputedStyle', function readNothing() {
     return { height: '800px' }
   })
@@ -79,6 +97,10 @@ function openBrowser() {
 
   return {
     heldPages,
+
+    readPaintingLook() {
+      return canvases.at(-1)?.style
+    },
 
     async takePictures() {
       await changePage()
@@ -170,6 +192,77 @@ test('a page that cannot be painted still changes its theme', async function pla
   expect(await opening).toBe(true)
   expect(app.theme).toBe('dark')
   complaints.mockRestore()
+})
+
+const PAINTER: PagePainter = {
+  isSharp: false,
+  drawPicture: doNothing,
+
+  readPage() {
+    return {}
+  },
+}
+
+function makeFrame(tiles: PageTile[] | undefined): SceneFrame {
+  return {
+    screen: { width: 1280, height: 800, button: { x: 1200, y: 40 } },
+    picture: { pieces: [{ page: 'old' }], art: [], artTransform: null, tiles },
+    isGettingDark: true,
+    isPlaying: true,
+    ropeEnd: null,
+  }
+}
+
+async function openPaintedPages() {
+  const browser = openBrowser()
+  const { theatre } = openTheatre()
+
+  const opening = theatre.openPages({
+    newTheme: 'dark',
+    furtherCopies: NO_COPIES,
+    isOnlyShown: false,
+    pagePainter: PAINTER,
+  })
+
+  await vi.advanceTimersByTimeAsync(10)
+  await browser.takePictures()
+  await opening
+  theatre.show(makeFrame([]))
+
+  return { browser, theatre }
+}
+
+test('a painting is as large as the window, also below a scroll bar', async function fillsWindow() {
+  const { browser } = await openPaintedPages()
+
+  expect(browser.readPaintingLook()).toMatchObject({
+    display: 'block',
+    width: '1280px',
+    height: '800px',
+  })
+})
+
+test('a painting goes away once the scene turns back to its first moment', async function hidesOldPainting() {
+  const { browser, theatre } = await openPaintedPages()
+
+  theatre.show(makeFrame(undefined))
+
+  expect(browser.readPaintingLook()?.['display']).toBe('none')
+
+  theatre.show(makeFrame([]))
+
+  expect(browser.readPaintingLook()?.['display']).toBe('block')
+})
+
+test('no painting stays over the page while the mouse rests on the button', async function leavesNoPainting() {
+  const { browser, theatre } = await openPaintedPages()
+  const closing = theatre.closePages('light')
+
+  await browser.finish()
+  await closing
+  theatre.show({ ...makeFrame(undefined), isPlaying: false })
+
+  expect(browser.readPaintingLook()?.['display']).toBe('none')
 })
 
 test('a rope that rolled up before the pictures were taken leaves the old theme', async function rollsUpEarly() {

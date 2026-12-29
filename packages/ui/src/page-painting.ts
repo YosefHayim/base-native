@@ -484,7 +484,7 @@ function paintPicture(picture: PagePart, box: PartBox, brush: PageBrush) {
   )
 }
 
-function isOutsideWindow({ left, top, width, height }: PartBox) {
+export function isOutsideWindow({ left, top, width, height }: PartBox) {
   // Parts without a size can still have children that are seen.
   if (width == 0 || height == 0) {
     return false
