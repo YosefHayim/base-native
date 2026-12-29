@@ -114,12 +114,11 @@ interface ChairRow {
 function placeChairRow(item: FloorItem, { count, side }: ChairRow) {
   const [left, top] = item.center
   const chairs = Array.from({ length: count })
-  const isWide = item.width >= item.height
 
   return [...chairs.keys()].map(function placeChair(position): FloorPoint {
     const share = (position + 0.5) / count - 0.5
 
-    if (isWide) {
+    if (item.width >= item.height) {
       return [left + share * item.width, top + (side * item.height) / 2]
     }
 

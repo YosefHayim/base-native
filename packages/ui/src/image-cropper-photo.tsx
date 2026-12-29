@@ -106,9 +106,8 @@ export function useGlidingView({ target, shapes, isHeld }: ViewTarget) {
 
   const shownView = mixViews(glide, shapes)
   const { to } = glide
-  const hasNewTarget = isSameView(to, target) == false
 
-  if (hasNewTarget) {
+  if (isSameView(to, target) == false) {
     setGlide({ from: shownView, to: target, share: readFirstShare() })
   }
 

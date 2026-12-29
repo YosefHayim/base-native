@@ -46,9 +46,8 @@ export function Flag({
 }: FlagProps) {
   const looks = useLooks(describeLooks)
   const artwork = readFlagArtwork(code, shape)
-  const isMissing = artwork == null
 
-  if (isMissing) {
+  if (artwork == null) {
     return null
   }
 
@@ -135,9 +134,8 @@ function readFlagShortSide(size: FlagSize): number {
 
 export function readFlagBox(shape: FlagShape, size: FlagSize): FlagBox {
   const shortSide = readFlagShortSide(size)
-  const isRectangle = shape == 'rectangle'
 
-  if (isRectangle) {
+  if (shape == 'rectangle') {
     const rectangleWidthRatio = 1.5
     const rectangleWidth = shortSide * rectangleWidthRatio
 
@@ -150,9 +148,8 @@ export function readFlagBox(shape: FlagShape, size: FlagSize): FlagBox {
 // The circle comes as a full square. The component cuts it round.
 export function readFlagArtwork(code: string, shape: FlagShape): string | null {
   const drawing = flagDrawings[code]
-  const isMissing = drawing == null
 
-  if (isMissing) {
+  if (drawing == null) {
     return null
   }
 

@@ -92,7 +92,6 @@ export function Icon({
   const lineWidth = strokeWidth ?? definition.strokeWidth
   const isRightToLeft = useRightToLeft()
   const isTurned = isRightToLeft && definition.turnsInRightToLeft
-  const isWeb = Platform.OS == 'web'
   const drawing = (
     <G
       fill="none"
@@ -114,7 +113,7 @@ export function Icon({
     </G>
   )
 
-  if (isWeb) {
+  if (Platform.OS == 'web') {
     return (
       <Svg
         fill="none"

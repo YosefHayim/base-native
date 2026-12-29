@@ -109,9 +109,7 @@ export function FlipCard({
   )
 
   function handlePress() {
-    const isNowFlipped = isFlipped == false
-
-    changeFlipped(isNowFlipped)
+    changeFlipped(isFlipped == false)
   }
 
   return (

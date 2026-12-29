@@ -154,7 +154,6 @@ export function ItemFooter({ children, style }: ItemFooterProps) {
   return <View style={[looks.band, style]}>{children}</View>
 }
 
-const RULE_THICKNESS = 1
 // With less room than this, the actions wrap below instead of squeezing text.
 const TEXT_COMFORT_WIDTH = 120
 
@@ -164,7 +163,7 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
     },
     rule: {
-      height: RULE_THICKNESS,
+      height: 1,
       alignSelf: 'stretch',
       backgroundColor: design.border,
     },
@@ -178,7 +177,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.transparent,
     },
     rowOutline: {
-      borderWidth: RULE_THICKNESS,
+      borderWidth: 1,
       borderColor: design.border,
     },
     rowMuted: {
@@ -203,7 +202,7 @@ function describeLooks(design: Design) {
     mediaIcon: {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
-      borderWidth: RULE_THICKNESS,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       backgroundColor: design.secondary,

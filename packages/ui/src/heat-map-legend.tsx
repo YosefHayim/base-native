@@ -33,7 +33,6 @@ export function HeatMapLegend({
   const looks = useLooks(describeLooks)
   const legendValues = listLegendValues(scale)
   const width = legendValues.length * MARK_SIDE
-  const isPointing = value != null
 
   // The middle of the first mark is the lowest value, the middle of the last
   // one the highest.
@@ -68,7 +67,7 @@ export function HeatMapLegend({
           </Svg>
         </View>
 
-        {isPointing && <View style={[looks.pointer, pointer]} />}
+        {value != null && <View style={[looks.pointer, pointer]} />}
       </View>
 
       {legendValues.length > 1 && (

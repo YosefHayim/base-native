@@ -117,9 +117,7 @@ export function IndexBar({
   const seenLetter = useRef<string | null>(null)
 
   function readStartingLetter(): string | null {
-    const hasDefault = defaultValue != null
-
-    if (hasDefault) {
+    if (defaultValue != null) {
       return defaultValue
     }
 
@@ -149,9 +147,7 @@ export function IndexBar({
     function markLetterFromEvent(event: GestureResponderEvent) {
       const railSession = session.current
 
-      const isMissingSession = railSession == null
-
-      if (isMissingSession) {
+      if (railSession == null) {
         return
       }
 
@@ -162,9 +158,7 @@ export function IndexBar({
         railSession.railHeight,
       )
 
-      const isMissingLetter = letter == null
-
-      if (isMissingLetter) {
+      if (letter == null) {
         return
       }
 
@@ -221,20 +215,16 @@ export function IndexBar({
         return
       }
 
-      const isSameLetter = priorLetter == shownLetter
-
-      if (isSameLetter) {
+      if (priorLetter == shownLetter) {
         return
       }
-
-      const isNativeDriver = canUseNativeDriver()
 
       listOpacity.setValue(LIST_SHIFT_FADE)
 
       const fade = Animated.timing(listOpacity, {
         toValue: 1,
         duration: LIST_SHIFT_MILLISECONDS * fadeScale,
-        useNativeDriver: isNativeDriver,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       fade.start()
@@ -252,9 +242,8 @@ export function IndexBar({
     railHeightRef.current = nextHeight
 
     const railSession = session.current
-    const isMissingSession = railSession == null
 
-    if (isMissingSession) {
+    if (railSession == null) {
       return
     }
 
@@ -262,15 +251,12 @@ export function IndexBar({
   }
 
   function showGroup(group: IndexBarGroup, place: number) {
-    const isMarked = group.letter == shownLetter
-    const isLast = place == orderedGroups.length - 1
-
     return (
       <IndexGroupBlock
         key={`${group.letter}-${place}`}
         group={group}
-        isLast={isLast}
-        isMarked={isMarked}
+        isLast={place == orderedGroups.length - 1}
+        isMarked={group.letter == shownLetter}
       />
     )
   }
@@ -326,7 +312,7 @@ function IndexGroupBlock({ group, isLast, isMarked }: IndexGroupBlockProps) {
     )
   }
 
-  const groupLook = pickGroupLook(isLast, looks)
+  const groupLook = isLast == false && looks.groupDivider
   const headingLook = pickHeadingLook(isMarked, looks)
 
   return (
@@ -347,12 +333,10 @@ function IndexRail({
   const looks = useLooks(describeLooks)
 
   function showRailLetter(letter: string, place: number) {
-    const isMarked = letter == shownLetter
-
     return (
       <IndexRailLetter
         key={`${letter}-${place}`}
-        isMarked={isMarked}
+        isMarked={letter == shownLetter}
         letter={letter}
         onPressLetter={onPressLetter}
       />
@@ -518,15 +502,11 @@ export function placeLetterGroupFirst(
     return group.letter == letter
   })
 
-  const isMissing = chosenPlace < 0
-
-  if (isMissing) {
+  if (chosenPlace < 0) {
     return groups
   }
 
-  const isAlreadyFirst = chosenPlace == 0
-
-  if (isAlreadyFirst) {
+  if (chosenPlace == 0) {
     return groups
   }
 
@@ -538,9 +518,8 @@ export function placeLetterGroupFirst(
 
 function readFirstLetter(groups: readonly IndexBarGroup[]): string | null {
   const firstGroup = groups[0]
-  const isMissing = firstGroup == null
 
-  if (isMissing) {
+  if (firstGroup == null) {
     return null
   }
 
@@ -551,9 +530,7 @@ function readOrderedGroups(
   groups: readonly IndexBarGroup[],
   letter: string | null,
 ): readonly IndexBarGroup[] {
-  const isMissing = letter == null
-
-  if (isMissing) {
+  if (letter == null) {
     return groups
   }
 
@@ -573,15 +550,11 @@ function readLetterAtDown(
   down: number,
   railHeight: number,
 ): string | null {
-  const isEmpty = letters.length == 0
-
-  if (isEmpty) {
+  if (letters.length == 0) {
     return null
   }
 
-  const isFlat = railHeight <= 0
-
-  if (isFlat) {
+  if (railHeight <= 0) {
     return null
   }
 
@@ -590,9 +563,8 @@ function readLetterAtDown(
   const lastPlace = letters.length - 1
   const place = keepBetween(unclampedPlace, 0, lastPlace)
   const letter = letters[place]
-  const isMissing = letter == null
 
-  if (isMissing) {
+  if (letter == null) {
     return null
   }
 
@@ -603,21 +575,11 @@ function pickRootLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isMissing = style == null
-
-  if (isMissing) {
+  if (style == null) {
     return looks.root
   }
 
   return [looks.root, style]
-}
-
-function pickGroupLook(isLast: boolean, looks: Looks): StyleProp<ViewStyle> {
-  if (isLast) {
-    return undefined
-  }
-
-  return looks.groupDivider
 }
 
 function pickHeadingLook(
@@ -656,9 +618,7 @@ function pickLetterLabel(
 function readRailHandlers(
   pan: ReturnType<typeof PanResponder.create> | null,
 ): GestureResponderHandlers {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 

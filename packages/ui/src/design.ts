@@ -622,9 +622,7 @@ export function readDesignColor(
   color: ColorToken | string,
   design: Design,
 ): string {
-  const isToken = COLOR_TOKENS.includes(color as ColorToken)
-
-  if (isToken) {
+  if (COLOR_TOKENS.includes(color as ColorToken)) {
     return design[color as ColorToken]
   }
 

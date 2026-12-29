@@ -643,7 +643,6 @@ const CHECK_COMES_AT = 0.6
 const LEAVE_MILLISECONDS = 280
 
 const WIDEST_PROMPT = 640
-const LINE = 1
 const SIGN_SIDE = 24
 // With less room than this, the button takes a line of its own.
 const COMFORTABLE_COPY_WIDTH = 260
@@ -657,7 +656,7 @@ function describeLooks(design: Design) {
       maxWidth: WIDEST_PROMPT,
     },
     card: {
-      borderWidth: LINE,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',

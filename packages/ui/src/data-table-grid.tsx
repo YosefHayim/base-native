@@ -166,7 +166,6 @@ export function DataTableGrid({ style }: DataTableGridProps) {
 
     const fromLine = lines[active.row]
     const toLine = lines[nextActive.row]
-    const isOtherRow = nextActive.row != active.row
 
     focusWish.current = true
     setActive(nextActive)
@@ -174,7 +173,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
     if (
       isSpan &&
       isSelectable &&
-      isOtherRow &&
+      nextActive.row != active.row &&
       fromLine != null &&
       toLine != null
     ) {
