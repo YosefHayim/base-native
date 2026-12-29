@@ -5,6 +5,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-ring.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const GOAL_MINUTES = 480
 const DAY_MINUTES = 1440
@@ -45,7 +46,7 @@ export function DayRingShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseDays}</Text>
       </View>
 
@@ -73,12 +74,6 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     columnGap: 12,
     rowGap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

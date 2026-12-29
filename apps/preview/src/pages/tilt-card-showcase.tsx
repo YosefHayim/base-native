@@ -8,6 +8,7 @@ import { TiltCard, TiltLayer } from 'touchmade/tilt-card'
 
 import copy from '@/copy/tilt-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TiltCardShowcase() {
   const [isCodeShown, setIsCodeShown] = useState(false)
@@ -26,7 +27,7 @@ export function TiltCardShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{line}</Text>
       </View>
 
@@ -102,12 +103,6 @@ const CARD_HEIGHT = 196
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

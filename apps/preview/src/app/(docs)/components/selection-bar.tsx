@@ -1,15 +1,33 @@
 import copy from '@/copy/selection-bar.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SelectionBarPage } from '@/pages/selection-bar-page'
+import { selectionBarPlayground } from '@/docs/playgrounds/selection-bar'
+import { SelectionBarPreview } from '@/pages/selection-bar-preview'
+import { SelectionBarShowcase } from '@/pages/selection-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Selection bar',
+    copy.title,
     '/components/selection-bar',
     copy.description,
   )
 }
 
-export default function SelectionBarRoute() {
-  return <SelectionBarPage />
+export default function SelectionBarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={selectionBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SelectionBarShowcase />}
+      title={copy.title}
+    >
+      <SelectionBarPreview />
+    </ComponentPage>
+  )
 }

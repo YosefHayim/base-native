@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import {
   ColorPicker,
   ColorPickerField,
@@ -7,9 +7,9 @@ import {
   ColorPickerReadout,
   ColorPickerSwatches,
 } from 'touchmade/color-picker'
-import { design } from 'touchmade/design'
 
 import copy from '@/copy/color-picker.json'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const formatLabels = {
   hex: copy.hexFormat,
@@ -25,7 +25,7 @@ export function ColorPickerShowcase() {
         defaultValue={copy.showcaseStartingName}
         swatches={copy.showcaseSwatches}
       >
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <ColorPickerField />
         <ColorPickerSwatches caption={copy.showcaseCaption} />
         <ColorPickerHueSlider label={copy.hueLabel} />
@@ -40,11 +40,5 @@ const looks = StyleSheet.create({
   stage: {
     width: '100%',
     maxWidth: 320,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
 })

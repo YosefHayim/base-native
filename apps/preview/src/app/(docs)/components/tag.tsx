@@ -1,11 +1,29 @@
 import copy from '@/copy/tag.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { TagPage } from '@/pages/tag-page'
+import { tagPlayground } from '@/docs/playgrounds/tag'
+import { TagPreview } from '@/pages/tag-preview'
+import { TagShowcase } from '@/pages/tag-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Tag', '/components/tag', copy.description)
+  return writeControlMetadata(copy.title, '/components/tag', copy.description)
 }
 
-export default function TagRoute() {
-  return <TagPage />
+export default function TagPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tagPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TagShowcase />}
+      title={copy.title}
+    >
+      <TagPreview />
+    </ComponentPage>
+  )
 }

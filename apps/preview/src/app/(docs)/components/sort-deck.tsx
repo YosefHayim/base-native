@@ -1,15 +1,34 @@
 import copy from '@/copy/sort-deck.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SortDeckPage } from '@/pages/sort-deck-page'
+import { sortDeckPlayground } from '@/docs/playgrounds/sort-deck'
+import { SortDeckPreview } from '@/pages/sort-deck-preview'
+import { SortDeckShowcase } from '@/pages/sort-deck-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Sort deck',
+    copy.title,
     '/components/sort-deck',
     copy.description,
   )
 }
 
-export default function SortDeckRoute() {
-  return <SortDeckPage />
+export default function SortDeckPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={sortDeckPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SortDeckShowcase />}
+      title={copy.title}
+    >
+      <SortDeckPreview />
+    </ComponentPage>
+  )
 }

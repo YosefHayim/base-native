@@ -1,15 +1,33 @@
 import copy from '@/copy/stepper.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { StepperPage } from '@/pages/stepper-page'
+import { stepperPlayground } from '@/docs/playgrounds/stepper'
+import { StepperPreview } from '@/pages/stepper-preview'
+import { StepperShowcase } from '@/pages/stepper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Stepper',
+    copy.title,
     '/components/stepper',
     copy.description,
   )
 }
 
-export default function StepperRoute() {
-  return <StepperPage />
+export default function StepperPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={stepperPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<StepperShowcase />}
+      title={copy.title}
+    >
+      <StepperPreview />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/combobox.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ComboboxPage } from '@/pages/combobox-page'
+import { comboboxPlayground } from '@/docs/playgrounds/combobox'
+import { ComboboxPreview } from '@/pages/combobox-preview'
+import { ComboboxShowcase } from '@/pages/combobox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Combobox',
+    copy.title,
     '/components/combobox',
     copy.description,
   )
 }
 
-export default function ComboboxRoute() {
-  return <ComboboxPage />
+export default function ComboboxPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={comboboxPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ComboboxShowcase />}
+      title={copy.title}
+    >
+      <ComboboxPreview />
+    </ComponentPage>
+  )
 }

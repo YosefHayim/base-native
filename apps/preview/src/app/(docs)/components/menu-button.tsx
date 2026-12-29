@@ -1,15 +1,33 @@
 import copy from '@/copy/menu-button.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MenuButtonPage } from '@/pages/menu-button-page'
+import { menuButtonPlayground } from '@/docs/playgrounds/menu-button'
+import { MenuButtonPreview } from '@/pages/menu-button-preview'
+import { MenuButtonShowcase } from '@/pages/menu-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Menu button',
+    copy.title,
     '/components/menu-button',
     copy.description,
   )
 }
 
-export default function MenuButtonRoute() {
-  return <MenuButtonPage />
+export default function MenuButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={menuButtonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MenuButtonShowcase />}
+      title={copy.title}
+    >
+      <MenuButtonPreview />
+    </ComponentPage>
+  )
 }

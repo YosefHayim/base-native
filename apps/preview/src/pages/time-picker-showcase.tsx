@@ -4,12 +4,13 @@ import { TimePicker } from 'touchmade/time-picker'
 
 import copy from '@/copy/time-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TimePickerShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -28,12 +29,6 @@ export function TimePickerShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: 13,

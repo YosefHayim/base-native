@@ -8,6 +8,7 @@ import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/glow-border.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Step = 'asking' | 'looking' | 'answered'
 
@@ -40,7 +41,7 @@ export function GlowBorderShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -89,12 +90,6 @@ const LOOKING_MILLISECONDS = 4400
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,
