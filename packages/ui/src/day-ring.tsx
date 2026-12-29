@@ -2,6 +2,7 @@ import {
   type ComponentRef,
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -48,6 +49,7 @@ import {
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { DayRange } from './day-ring-time'
@@ -147,14 +149,17 @@ export function DayRing({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const design = useDesign()
-  const [ownValue, setOwnValue] = useState(defaultValue)
+  const [appRange, changeRange] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [heldGrip, setHeldGrip] = useState<DayRingGrip | null>(null)
   const drag = useRef<RingDrag | null>(null)
 
   const limits = { step, shortest, longest }
   const side = SIDES[size]
   const ringRef = useRef<ComponentRef<typeof View>>(null)
-  const appRange = value ?? ownValue
   const range = fitRange(appRange, limits)
   const words = useWords('dayRing', englishDayRingWords, passedWords)
   const length = readLength(range)
@@ -169,6 +174,8 @@ export function DayRing({
   const apartMinutes =
     (HANDLE_APART / (readBandRadius(side) * Math.PI * 2)) * DAY_MINUTES
   const shownEnds = spreadEnds(range, apartMinutes)
+
+  const changeToFittedRange = useEffectEvent(changeRange)
 
   // New limits in the middle of a drag move the ends, so the app hears of it.
   useEffect(
@@ -185,10 +192,9 @@ export function DayRing({
       }
 
       held.sent.push(range)
-      setOwnValue(range)
-      onValueChange?.(range)
+      changeToFittedRange(range)
     },
-    [appRange, range, onValueChange],
+    [appRange, range],
   )
 
   // A browser would scroll the page under a dragged end. Only a finger that
@@ -221,8 +227,7 @@ export function DayRing({
     }
 
     vibrate('tick')
-    setOwnValue(nextRange)
-    onValueChange?.(nextRange)
+    changeRange(nextRange)
   }
 
   function moveBy(grip: DayRingGrip, minutes: number) {

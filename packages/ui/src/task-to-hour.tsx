@@ -58,6 +58,7 @@ import {
   type TaskToHourWords,
 } from './task-to-hour-words'
 import { useBackButton } from './use-back-button'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -135,7 +136,7 @@ export function TaskToHour({
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 
-  const [ownTasks, setOwnTasks] = useState(defaultTasks)
+  const [givenTasks, keepTasks] = useOwnValue(tasks, defaultTasks)
   const [storedHand, setHand] = useState<Hand | null>(null)
   const [nextFocusedId, setFocusedId] = useState<string>()
   const [frameWidth, setFrameWidth] = useState(0)
@@ -148,7 +149,6 @@ export function TaskToHour({
   const agendaRef = useRef<ComponentRef<typeof View>>(null)
   const grab = useRef<Grab | null>(null)
 
-  const givenTasks = tasks ?? ownTasks
   const openTasks = listOpenTasks(givenTasks)
   const day = readDay(fromHour, toHour)
   const minuteHeight = agendaHourHeights[size] / 60
@@ -266,16 +266,16 @@ export function TaskToHour({
   function changeTask(task: HourTask, change: Partial<HourTask>) {
     const changedTask = { ...task, ...change }
 
-    setOwnTasks(function replaceTask(currentTasks) {
-      return currentTasks.map(function pickTask(currentTask) {
-        if (currentTask.id == task.id) {
-          return changedTask
-        }
+    const nextTasks = givenTasks.map(function replaceTask(givenTask) {
+      if (givenTask.id == task.id) {
+        return changedTask
+      }
 
-        return currentTask
-      })
+      return givenTask
     })
 
+    // The app hears of the one task, not of the whole list.
+    keepTasks(nextTasks)
     onTaskChange?.(changedTask)
   }
 
