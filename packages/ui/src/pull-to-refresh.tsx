@@ -116,9 +116,7 @@ export function PullToRefresh({
 
   useLayoutEffect(
     function placeFrozenTravel() {
-      const isLive = frozenPhase == null
-
-      if (isLive) {
+      if (frozenPhase == null) {
         return
       }
 
@@ -129,9 +127,8 @@ export function PullToRefresh({
 
   const stopTravel = useCallback(function stopTravel() {
     const running = motionRef.current
-    const hasRunning = running != null
 
-    if (hasRunning == false) {
+    if (running == null) {
       return
     }
 
@@ -146,9 +143,8 @@ export function PullToRefresh({
         stopTravel()
 
         const pendingHold = holdRef.current
-        const hasHold = pendingHold != null
 
-        if (hasHold) {
+        if (pendingHold != null) {
           clearTimeout(pendingHold)
           holdRef.current = null
         }
@@ -171,9 +167,7 @@ export function PullToRefresh({
     motionRef.current = motion
 
     motion.start(function finishMove(animationEnd: PullAnimationEnd) {
-      const isCurrent = motionRef.current == motion
-
-      if (isCurrent) {
+      if (motionRef.current == motion) {
         motionRef.current = null
       }
 
@@ -183,9 +177,7 @@ export function PullToRefresh({
         return
       }
 
-      const isGone = isGoneRef.current
-
-      if (isGone) {
+      if (isGoneRef.current) {
         return
       }
 
@@ -195,9 +187,7 @@ export function PullToRefresh({
 
   function publishPhase(nextPhase: PullStatus) {
     setLivePhase(function keepSamePhase(currentPhase: PullStatus) {
-      const isSame = currentPhase == nextPhase
-
-      if (isSame) {
+      if (currentPhase == nextPhase) {
         return currentPhase
       }
 
@@ -213,9 +203,8 @@ export function PullToRefresh({
     pullSession.latestDistance = 0
 
     const pendingHold = holdRef.current
-    const hasHold = pendingHold != null
 
-    if (hasHold) {
+    if (pendingHold != null) {
       clearTimeout(pendingHold)
       holdRef.current = null
     }
@@ -226,9 +215,7 @@ export function PullToRefresh({
   }
 
   function closeQuietly() {
-    const isGone = isGoneRef.current
-
-    if (isGone) {
+    if (isGoneRef.current) {
       return
     }
 
@@ -236,9 +223,7 @@ export function PullToRefresh({
   }
 
   function showDone() {
-    const isGone = isGoneRef.current
-
-    if (isGone) {
+    if (isGoneRef.current) {
       return
     }
 
@@ -249,9 +234,7 @@ export function PullToRefresh({
     publishPhase('done')
 
     const hold = setTimeout(function closeDone() {
-      const isStillGone = isGoneRef.current
-
-      if (isStillGone) {
+      if (isGoneRef.current) {
         return
       }
 
@@ -286,21 +269,16 @@ export function PullToRefresh({
     gesture: PanResponderGestureState,
   ) {
     const pullSession = session.current
-    const isFrozen = pullSession.isFrozen
 
-    if (isFrozen) {
+    if (pullSession.isFrozen) {
       return false
     }
 
-    const isRefreshing = pullSession.isRefreshing
-
-    if (isRefreshing) {
+    if (pullSession.isRefreshing) {
       return false
     }
 
-    const isFinished = pullSession.isFinished
-
-    if (isFinished) {
+    if (pullSession.isFinished) {
       return false
     }
 
@@ -317,9 +295,8 @@ export function PullToRefresh({
     gesture: PanResponderGestureState,
   ) {
     const pullSession = session.current
-    const isFrozen = pullSession.isFrozen
 
-    if (isFrozen) {
+    if (pullSession.isFrozen) {
       return
     }
 
@@ -359,9 +336,8 @@ export function PullToRefresh({
 
   function releasePull() {
     const pullSession = session.current
-    const isFrozen = pullSession.isFrozen
 
-    if (isFrozen) {
+    if (pullSession.isFrozen) {
       return
     }
 
@@ -378,9 +354,8 @@ export function PullToRefresh({
       isRefreshing: false,
       isFinished: false,
     })
-    const isReady = nextPhase == 'ready'
 
-    if (isReady) {
+    if (nextPhase == 'ready') {
       beginRefresh()
       return
     }
@@ -390,15 +365,12 @@ export function PullToRefresh({
 
   function cancelPull() {
     const pullSession = session.current
-    const isRefreshing = pullSession.isRefreshing
 
-    if (isRefreshing) {
+    if (pullSession.isRefreshing) {
       return
     }
 
-    const isFinished = pullSession.isFinished
-
-    if (isFinished) {
+    if (pullSession.isFinished) {
       return
     }
 
@@ -516,33 +488,23 @@ export function PullToRefresh({
 }
 
 export function pickPullPhase(gesture: PullGesture): PullStatus {
-  const isFinished = gesture.isFinished
-
-  if (isFinished) {
+  if (gesture.isFinished) {
     return 'done'
   }
 
-  const isRefreshing = gesture.isRefreshing
-
-  if (isRefreshing) {
+  if (gesture.isRefreshing) {
     return 'refreshing'
   }
 
-  const isFingerUp = gesture.isFingerDown == false
-
-  if (isFingerUp) {
+  if (gesture.isFingerDown == false) {
     return 'idle'
   }
 
-  const isReady = gesture.distance >= gesture.threshold
-
-  if (isReady) {
+  if (gesture.distance >= gesture.threshold) {
     return 'ready'
   }
 
-  const isPulling = gesture.distance > 0
-
-  if (isPulling) {
+  if (gesture.distance > 0) {
     return 'pulling'
   }
 
@@ -552,9 +514,8 @@ export function pickPullPhase(gesture: PullGesture): PullStatus {
 function PullCue({ phase, cues }: PullCueProps) {
   const looks = useLooks(describeLooks)
   const cue = readCue(phase, cues)
-  const isCueMissing = cue == null
 
-  if (isCueMissing) {
+  if (cue == null) {
     return <View style={looks.cue} />
   }
 
@@ -644,9 +605,7 @@ function describeLooks(design: Design) {
 type Looks = ReturnType<typeof describeLooks>
 
 function readFrozenPhase(phase: PullStatus | undefined): PullStatus | null {
-  const isMissing = phase == null
-
-  if (isMissing) {
+  if (phase == null) {
     return null
   }
 
@@ -656,9 +615,7 @@ function readFrozenPhase(phase: PullStatus | undefined): PullStatus | null {
 function readRefreshCall(
   onRefresh: RefreshCall | undefined,
 ): RefreshCall | null {
-  const isMissing = onRefresh == null
-
-  if (isMissing) {
+  if (onRefresh == null) {
     return null
   }
 
@@ -666,15 +623,11 @@ function readRefreshCall(
 }
 
 function isFrozenCueOpen(frozenPhase: PullStatus | null) {
-  const isLive = frozenPhase == null
-
-  if (isLive) {
+  if (frozenPhase == null) {
     return false
   }
 
-  const isIdle = frozenPhase == 'idle'
-
-  if (isIdle) {
+  if (frozenPhase == 'idle') {
     return false
   }
 
@@ -682,9 +635,7 @@ function isFrozenCueOpen(frozenPhase: PullStatus | null) {
 }
 
 function pickColumnLook(frozenPhase: PullStatus | null, looks: Looks) {
-  const showsCueInFlow = isFrozenCueOpen(frozenPhase)
-
-  if (showsCueInFlow) {
+  if (isFrozenCueOpen(frozenPhase)) {
     return looks.columnOpen
   }
 
@@ -695,9 +646,7 @@ function readShownPhase(
   frozenPhase: PullStatus | null,
   livePhase: PullStatus,
 ): PullStatus {
-  const isFrozen = frozenPhase != null
-
-  if (isFrozen) {
+  if (frozenPhase != null) {
     return frozenPhase
   }
 
@@ -765,9 +714,7 @@ function createPullSession(
 }
 
 function readDownward(down: number): number {
-  const isUpward = down < 0
-
-  if (isUpward) {
+  if (down < 0) {
     return 0
   }
 
@@ -781,9 +728,7 @@ function isPullingDown(across: number, down: number): boolean {
     return false
   }
 
-  const isLeft = across < 0
-
-  if (isLeft) {
+  if (across < 0) {
     const leftDistance = -across
 
     return down > leftDistance
@@ -794,17 +739,14 @@ function isPullingDown(across: number, down: number): boolean {
 
 // Past the ready distance, extra travel slows down and then stops.
 function resistPull(downward: number, readyDistance: number): number {
-  const isUnderReady = downward <= readyDistance
-
-  if (isUnderReady) {
+  if (downward <= readyDistance) {
     return downward
   }
 
   const extra = downward - readyDistance
   const resisted = readyDistance + extra * PULL_RESISTANCE
-  const isPastCap = resisted > PULL_CAP_DISTANCE
 
-  if (isPastCap) {
+  if (resisted > PULL_CAP_DISTANCE) {
     return PULL_CAP_DISTANCE
   }
 
@@ -812,17 +754,14 @@ function resistPull(downward: number, readyDistance: number): number {
 }
 
 function callRefresh(refresh: RefreshCall | null): Promise<void> {
-  const isMissing = refresh == null
-
-  if (isMissing) {
+  if (refresh == null) {
     return Promise.resolve()
   }
 
   try {
     const returned = refresh()
-    const isPending = isPromiseLike(returned)
 
-    if (isPending) {
+    if (isPromiseLike(returned)) {
       return returned
     }
 
@@ -835,9 +774,7 @@ function callRefresh(refresh: RefreshCall | null): Promise<void> {
 function isPromiseLike(
   returned: void | Promise<void>,
 ): returned is Promise<void> {
-  const isMissing = returned == null
-
-  if (isMissing) {
+  if (returned == null) {
     return false
   }
 
@@ -861,9 +798,7 @@ function refuseTakeover(
 function readPullHandlers(
   pan: ReturnType<typeof PanResponder.create> | null,
 ): GestureResponderHandlers {
-  const isPanMissing = pan == null
-
-  if (isPanMissing) {
+  if (pan == null) {
     return {}
   }
 

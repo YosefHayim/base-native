@@ -211,7 +211,6 @@ function MonthField({
   const looks = useLooks(describeLooks)
   const field = useRef<ViewInstance>(null)
   const hint = placeholder ?? pickHint(mode, words)
-  const isEmpty = shownWords == ''
   const spokenWords = shownWords || hint
 
   function toggle() {
@@ -243,7 +242,7 @@ function MonthField({
       >
         <Text
           numberOfLines={1}
-          style={[looks.fieldWords, isEmpty && looks.placeholder]}
+          style={[looks.fieldWords, shownWords == '' && looks.placeholder]}
         >
           {spokenWords}
         </Text>

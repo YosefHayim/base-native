@@ -99,9 +99,7 @@ export function MemoryShelf({
   }
 
   function toggleAllPaused() {
-    const isNowPaused = isAllPaused == false
-
-    changeAllPaused(isNowPaused)
+    changeAllPaused(isAllPaused == false)
   }
 
   function closeNote() {

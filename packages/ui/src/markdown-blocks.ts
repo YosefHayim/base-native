@@ -489,9 +489,8 @@ function readItemLines(lines: readonly SourceLine[]): FoundItem {
   }
 
   // The blank lines after the last item end the list.
-  const isListOver = isListOverAfter(lines.slice(itemLines.length))
 
-  if (isListOver) {
+  if (isListOverAfter(lines.slice(itemLines.length))) {
     return {
       lines: itemLines,
       lineCount: itemLines.length - blankCount,
