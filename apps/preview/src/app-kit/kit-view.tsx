@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
-import { Button } from 'touchmade/button'
-import { Icon } from 'touchmade/icon'
 import { kitScreens } from 'touchmade/kit-command/kit-list.mjs'
 
 import copy from '@/copy/app-kit.json'
 import { StickyBox } from '@/design-editor/sticky-box'
 
 import { EveryChoice } from './every-choice'
-import { type AppKit, writeCode } from './kit-address'
+import { type AppKit, writeCode, writeKitAddress } from './kit-address'
 import { KitCommands } from './kit-commands'
 import { KitPhone } from './kit-phone'
 import { KitSection } from './kit-section'
@@ -29,6 +27,13 @@ interface PhoneStart {
   count: number
 }
 
+interface WayBack {
+  kit: AppKit
+  lockedNames: readonly string[]
+  // The address of the kit that came after it.
+  leadsFrom: string
+}
+
 const NARROWEST_ROOM_BESIDE_PHONE = 620
 
 // Pick, look at it on the phone, and take it with you.
@@ -39,6 +44,7 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
     firstScreen: null,
     count: 0,
   })
+  const [wayBack, setWayBack] = useState<WayBack | null>(null)
   const [viewWidth, setViewWidth] = useState(0)
 
   const { picks } = kit
@@ -104,16 +110,42 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
       random: Math.random,
     })
 
+    rememberWayBack(mix)
     onKitChange(mix)
     startPhoneAgain(null)
   }
 
-  function handleRemoveAll() {
-    changePicks([])
+  function handleChooseSet(nextPicks: readonly string[]) {
+    rememberWayBack({ ...kit, picks: nextPicks })
+    changePicks(nextPicks)
+  }
+
+  function rememberWayBack(nextKit: AppKit) {
+    setWayBack({ kit, lockedNames, leadsFrom: writeAddressText(nextKit) })
+  }
+
+  // Any other change after it ends the way back, so Undo never loses that one.
+  const canUndo = wayBack?.leadsFrom == writeAddressText(kit)
+
+  function handleUndo() {
+    if (wayBack == null) {
+      return
+    }
+
+    onKitChange(wayBack.kit)
+    setLockedNames(wayBack.lockedNames)
+    setWayBack(null)
+    startPhoneAgain(null)
   }
 
   const start = (
-    <StartChoices onChooseSet={changePicks} onRandom={handleRandom} />
+    <StartChoices
+      canRemove={picks.length > 0}
+      canUndo={canUndo}
+      onChooseSet={handleChooseSet}
+      onRandom={handleRandom}
+      onUndo={handleUndo}
+    />
   )
 
   const phone = (
@@ -135,31 +167,21 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
           onToggleColorMixLock={handleToggleColorMixLock}
           onToggleLock={handleToggleLock}
         />
-        <Button
-          disabled={picks.length == 0}
-          entrance="none"
-          icon={<Icon name="delete" width={14} />}
-          label={copy.removeAll}
-          size="sm"
-          style={looks.removeAll}
-          variant="outline"
-          onPress={handleRemoveAll}
-        />
       </KitSection>
 
       <KitSection line={readTakeLine(picks.length)} title={copy.takeTitle}>
         {picks.length > 0 && <KitCommands code={writeCode(kit)} />}
       </KitSection>
-
-      <EveryChoice picks={picks} onToggle={handleToggle} />
     </>
   )
 
+  // The list of picks grows below the choices, so they never move.
   if (viewWidth >= NARROWEST_ROOM_BESIDE_PHONE) {
     return (
       <View style={looks.sideBySide} onLayout={handleLayout}>
         <View style={looks.column}>
           {start}
+          <EveryChoice isShort={false} picks={picks} onToggle={handleToggle} />
           {picked}
         </View>
         <StickyBox place="phone">{phone}</StickyBox>
@@ -172,6 +194,7 @@ export function KitView({ kit, onKitChange }: KitViewProps) {
       {viewWidth > 0 && (
         <>
           {start}
+          <EveryChoice isShort={true} picks={picks} onToggle={handleToggle} />
           <View style={looks.middle}>{phone}</View>
           {picked}
         </>
@@ -184,6 +207,10 @@ function leaveOut(names: readonly string[], leftOutName: string) {
   return names.filter(function isAnother(name) {
     return name != leftOutName
   })
+}
+
+function writeAddressText(kit: AppKit) {
+  return JSON.stringify(writeKitAddress(kit))
 }
 
 function readTakeLine(pickCount: number) {
@@ -216,8 +243,5 @@ const looks = StyleSheet.create({
   },
   middle: {
     alignItems: 'center',
-  },
-  removeAll: {
-    alignSelf: 'flex-start',
   },
 })
