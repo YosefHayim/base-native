@@ -357,8 +357,8 @@
       "needsSvg": false
     },
     "npx touchmade add day-ring": {
-      "files": 26,
-      "kilobytes": 117,
+      "files": 27,
+      "kilobytes": 118,
       "needsSvg": true
     },
     "npx touchmade add deep-carousel": {
@@ -697,8 +697,8 @@
       "needsSvg": true
     },
     "npx touchmade add image-cropper": {
-      "files": 33,
-      "kilobytes": 143,
+      "files": 34,
+      "kilobytes": 144,
       "needsSvg": true
     },
     "npx touchmade add image-picker": {
@@ -948,7 +948,7 @@
     },
     "npx touchmade add moon-dial": {
       "files": 32,
-      "kilobytes": 117,
+      "kilobytes": 118,
       "needsSvg": true
     },
     "npx touchmade add morph-button": {
@@ -1562,13 +1562,13 @@
       "needsSvg": true
     },
     "npx touchmade add tape-measure": {
-      "files": 28,
-      "kilobytes": 119,
+      "files": 29,
+      "kilobytes": 120,
       "needsSvg": true
     },
     "npx touchmade add task-to-hour": {
-      "files": 37,
-      "kilobytes": 181,
+      "files": 38,
+      "kilobytes": 182,
       "needsSvg": false
     },
     "npx touchmade add tear-ticket": {
