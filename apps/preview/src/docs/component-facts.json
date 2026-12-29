@@ -1382,8 +1382,8 @@
       "needsSvg": false
     },
     "npx touchmade add social-button": {
-      "files": 44,
-      "kilobytes": 214,
+      "files": 46,
+      "kilobytes": 211,
       "needsSvg": true
     },
     "npx touchmade add sort-deck": {
@@ -1637,8 +1637,8 @@
       "needsSvg": true
     },
     "npx touchmade add utility-buttons": {
-      "files": 18,
-      "kilobytes": 74,
+      "files": 24,
+      "kilobytes": 97,
       "needsSvg": true
     },
     "npx touchmade add video-feed": {

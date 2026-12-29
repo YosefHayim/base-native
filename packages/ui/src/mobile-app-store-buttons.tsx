@@ -1,26 +1,22 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
+
 import { BrandIcon } from './brand-icon'
-import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type MobileAppStore,
   type MobileAppStoreSize,
   readStoreBrand,
   readStoreButtonMetrics,
+  readStoreWords,
 } from './mobile-app-store-registry'
 import { Text } from './text'
-
-export type MobileAppStoreVariant = 'default' | 'outline'
 
 export {
   type MobileAppStore,
@@ -28,144 +24,102 @@ export {
   readStoreButtonMetrics,
 } from './mobile-app-store-registry'
 
+export type MobileAppStoreVariant = 'default' | 'outline'
+
 interface StorePalette {
   border: string
   ink: string
   plate: string
 }
 
-interface StoreFaceProps {
-  eyebrow: string
-  ink: string
-  size: MobileAppStoreSize
-  store: MobileAppStore
-  storeName: string
-}
-
-interface PressState {
-  pressed: boolean
-}
-
 interface MobileAppStoreButtonProps {
-  eyebrow: string
   store: MobileAppStore
-  storeName: string
+  // Without these it says in English what the store writes on its own badge.
+  eyebrow?: string
+  storeName?: string
   onPress?: () => void
+  variant?: MobileAppStoreVariant
+  size?: MobileAppStoreSize
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-  size?: MobileAppStoreSize
-  variant?: MobileAppStoreVariant
 }
 
-function StoreFace({ eyebrow, ink, size, store, storeName }: StoreFaceProps) {
-  const looks = useLooks(describeLooks)
-  const metrics = readStoreButtonMetrics(size)
-  const eyebrowLook = {
-    color: ink,
-    fontSize: metrics.eyebrowSize,
-    lineHeight: metrics.eyebrowLineHeight,
-  }
-  const storeNameLook = {
-    color: ink,
-    fontSize: metrics.storeNameSize,
-    lineHeight: metrics.storeNameLineHeight,
-  }
+interface StoreMarkProps {
+  store: MobileAppStore
+  ink: string
+  side: number
+}
 
-  return (
+// As close to the badge of the store as a drawn control can be. It keeps its
+// colors and corners in every design, because the stores don't let them change.
+export function MobileAppStoreButton({
+  store,
+  eyebrow = readStoreWords(store).eyebrow,
+  storeName = readStoreWords(store).storeName,
+  onPress,
+  variant = 'default',
+  size = 'md',
+  style,
+  entrance,
+}: MobileAppStoreButtonProps) {
+  const metrics = readStoreButtonMetrics(size)
+  const palette = readStoreButtonPalette(variant)
+  const name = `${eyebrow} ${storeName}`
+
+  const plateLook = [
+    looks.plate,
+    {
+      minHeight: metrics.height,
+      gap: metrics.gap,
+      paddingHorizontal: metrics.paddingHorizontal,
+      borderColor: palette.border,
+      borderRadius: metrics.corner,
+      backgroundColor: palette.plate,
+    },
+  ]
+
+  const face = (
     <>
-      <StoreMark ink={ink} side={metrics.markSide} store={store} />
+      <StoreMark ink={palette.ink} side={metrics.markSide} store={store} />
 
       <View style={looks.words}>
-        <Text numberOfLines={1} style={[looks.eyebrow, eyebrowLook]}>
+        <Text
+          style={{
+            color: palette.ink,
+            fontSize: metrics.eyebrowSize,
+            lineHeight: metrics.eyebrowLineHeight,
+          }}
+        >
           {eyebrow}
         </Text>
-
-        <Text numberOfLines={1} style={[looks.storeName, storeNameLook]}>
+        <Text
+          style={[
+            looks.storeName,
+            {
+              color: palette.ink,
+              fontSize: metrics.storeNameSize,
+              lineHeight: metrics.storeNameLineHeight,
+            },
+          ]}
+        >
           {storeName}
         </Text>
       </View>
     </>
   )
-}
 
-interface StoreMarkProps {
-  ink: string
-  side: number
-  store: MobileAppStore
-}
-
-function StoreMark({ ink, side, store }: StoreMarkProps) {
-  const brand = readStoreBrand(store)
-
-  // Apple's logo has no colors of its own. The other three keep theirs.
-  if (brand == 'apple') {
-    const appleLook = { marginHorizontal: -side * APPLE_EMPTY_SIDE_SHARE }
-
-    return (
-      <BrandIcon
-        color={ink}
-        height={side}
-        name={brand}
-        style={appleLook}
-        width={side}
-      />
-    )
-  }
-
-  return <BrandIcon height={side} name={brand} width={side} />
-}
-
-// The apple is narrower than its square. Without this it sits too far in.
-const APPLE_EMPTY_SIDE_SHARE = 0.08
-
-export function MobileAppStoreButton({
-  entrance,
-  eyebrow,
-  onPress,
-  size = 'md',
-  store,
-  storeName,
-  style,
-  variant = 'default',
-}: MobileAppStoreButtonProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const metrics = readStoreButtonMetrics(size)
-  const palette = readStoreButtonPalette(variant, design)
-  const spokenName = `${eyebrow} ${storeName}`
-  const plateLook = {
-    backgroundColor: palette.plate,
-    borderColor: palette.border,
-    gap: metrics.gap,
-    minHeight: metrics.height,
-    minWidth: metrics.minWidth,
-    paddingHorizontal: metrics.paddingHorizontal,
-  }
-  const face = (
-    <StoreFace
-      eyebrow={eyebrow}
-      ink={palette.ink}
-      size={size}
-      store={store}
-      storeName={storeName}
-    />
-  )
-
-  function pickPressedLook({ pressed }: PressState) {
-    if (pressed) {
-      return [looks.plate, plateLook, looks.pressed]
-    }
-
-    return [looks.plate, plateLook]
+  function pickPlateLook({ pressed }: PressableStateCallbackType) {
+    return [plateLook, pressed && looks.pressed]
   }
 
   if (onPress == null) {
     return (
-      <Entrance preset={entrance} style={style}>
+      <Entrance preset={entrance} style={[looks.place, style]}>
         <View
-          accessible
-          accessibilityLabel={spokenName}
-          style={[looks.plate, plateLook]}
+          accessibilityLabel={name}
+          accessibilityRole="image"
+          accessible={true}
+          style={plateLook}
         >
           {face}
         </View>
@@ -174,13 +128,13 @@ export function MobileAppStoreButton({
   }
 
   return (
-    <Entrance preset={entrance} style={style}>
+    <Entrance preset={entrance} style={[looks.place, style]}>
       <Pressable
-        accessibilityLabel={spokenName}
+        accessibilityLabel={name}
         accessibilityRole="link"
         hitSlop={readTouchMargin(metrics.height)}
-        style={pickPressedLook}
         onPress={onPress}
+        style={pickPlateLook}
       >
         {face}
       </Pressable>
@@ -188,64 +142,61 @@ export function MobileAppStoreButton({
   )
 }
 
-const COMFORTABLE_TOUCH_HEIGHT = 44
+function StoreMark({ store, ink, side }: StoreMarkProps) {
+  const brand = readStoreBrand(store)
 
-function readTouchMargin(buttonHeight: number): number {
-  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
-    return 0
+  // Apple's logo is black or white, and the others have colors of their own.
+  if (store == 'apple-app-store') {
+    return <BrandIcon color={ink} height={side} name={brand} width={side} />
   }
 
-  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
-}
-
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
-    plate: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderRadius: design.radiusMedium,
-      borderCurve: 'continuous',
-    },
-    pressed: {
-      opacity: 0.85,
-      transform: [{ scale: 0.98 }],
-    },
-    words: {
-      flexShrink: 1,
-    },
-    eyebrow: {
-      fontWeight: '500',
-    },
-    storeName: {
-      fontWeight: '600',
-      letterSpacing: -0.3,
-    },
-  })
-
-  return looks
+  return <BrandIcon height={side} name={brand} width={side} />
 }
 
 export function readStoreButtonPalette(
   variant: MobileAppStoreVariant,
-  design: Design,
 ): StorePalette {
   switch (variant) {
     case 'default':
-      return {
-        border: design.foreground,
-        ink: design.background,
-        plate: design.foreground,
-      }
+      return { border: BADGE_GRAY, ink: WHITE, plate: BLACK }
 
     case 'outline':
-      return {
-        border: design.foreground,
-        ink: design.foreground,
-        plate: design.background,
-      }
+      return { border: BLACK, ink: BLACK, plate: WHITE }
   }
 }
 
-prepareLooks(describeLooks)
+function readTouchMargin(height: number): number {
+  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - height
+
+  return Math.max(missingHeight / 2, 0)
+}
+
+const COMFORTABLE_TOUCH_HEIGHT = 44
+const BLACK = '#000000'
+const WHITE = '#ffffff'
+
+// The thin line around the black badges, which shows them on a black page.
+const BADGE_GRAY = '#a6a6a6'
+
+const looks = StyleSheet.create({
+  place: {
+    maxWidth: '100%',
+  },
+  plate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 2,
+    borderWidth: 1,
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  words: {
+    flexShrink: 1,
+    alignItems: 'flex-start',
+  },
+  storeName: {
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+})

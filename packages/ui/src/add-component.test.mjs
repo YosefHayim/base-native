@@ -301,11 +301,8 @@ const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'featured-icon',
   'file-upload',
   'header-navigation',
-  'mobile-app-store-buttons',
   'pagination',
   'sidebar',
-  'social-button',
-  'utility-buttons',
 ]
 
 const FILES_WITH_WORK_OF_OTHERS = [

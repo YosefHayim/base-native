@@ -145,6 +145,12 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - Rows of a `default` table have no lines between them. `variant="divided"` brings them back
 - A selected row has a mark at its start, so it looks different from a striped one
 - A `TableCaption` stays in place while a wide table scrolls
+- App store buttons are drawn new, close to the badges of the stores. They stay black or white with their own corners in every design, also in dark. `eyebrow` and `storeName` can be left out, and the button then says what the store writes on its badge. A name that is too long for its place goes on in a second line
+- Social buttons have a design of their own, with the same names and props. The logo has its own place at the start and the words begin beside it, so buttons under each other line up. In a wide button the words are no longer in the middle
+- A social button that is done shows the check in the place of the logo, and its words stay. Before, only the check was left without a `doneLabel`
+- The Google and Microsoft logos keep their own colors in every `variant` of a social button, as both companies ask. `variant="gray"` is now a gray plate with a black or white logo, no longer a gray logo
+- Utility buttons have a design of their own, with the same names and props. They are gray and turn black, with a line around them, under the pointer or the finger. `variant="secondary"` is a gray plate and has no border at rest
+- A `UtilityCloseButton` has a thin line, so it can also be found on a picture of its own color
 
 ### New components
 
