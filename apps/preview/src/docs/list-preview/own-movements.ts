@@ -22,6 +22,7 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { pushSlider: 0, key: 'ArrowLeft', times: 14 },
     { wait: 700 },
   ],
+  'flying-progress': [{ wait: 700 }, { press: 'Export film' }, { wait: 5200 }],
   'tape-measure': [
     { wait: 500 },
     { pushSlider: 0, key: 'ArrowRight', times: 12 },

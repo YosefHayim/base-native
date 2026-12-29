@@ -114,6 +114,7 @@ import { FloatingToolbarSample } from './samples/floating-toolbar-sample'
 import { FlockSample } from './samples/flock-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
 import { FlyingCommentsSample } from './samples/flying-comments-sample'
+import { FlyingProgressSample } from './samples/flying-progress-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
@@ -448,6 +449,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/parallax-header': ParallaxHeaderSample,
   '/components/moving-background': MovingBackgroundSample,
   '/components/wave-progress': WaveProgressSample,
+  '/components/flying-progress': FlyingProgressSample,
   '/components/shape-loader': ShapeLoaderSample,
   '/components/split-button': SplitButtonSample,
   '/components/keyboard-form': KeyboardFormSample,

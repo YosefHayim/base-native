@@ -594,6 +594,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M3.5 12c2.75-2.75 5.75-2.75 8.5 0s5.75 2.75 8.5 0')],
     movement: slide({ y: -3 }),
   },
+  'flying-progress': {
+    still: [line('M3 20.5h6M6 16.5C6 10.5 8 7 11 6')],
+    moving: [circle(16.75, 7.25, 4.25)],
+    movement: arriveFrom({ x: -8, y: 8 }),
+  },
   'shape-loader': {
     moving: [
       line('M12 2.75l5 8.25H7z'),
