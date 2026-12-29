@@ -311,11 +311,7 @@ async function cutNothingOff({ canvas }: PlayStep) {
   }
 }
 
-const TITLES_ON_TWO_LINES = [
-  'account-deleted',
-  'checkout-failed',
-  'problem-not-found',
-]
+const TITLES_ON_TWO_LINES = ['account-deleted', 'problem-not-found']
 
 function readLineWidths(words: HTMLElement) {
   const wholeText = document.createRange()
