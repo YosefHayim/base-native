@@ -9,7 +9,7 @@ export const words = {
   title: 'AI assistant',
   close: 'Close the assistant',
   greeting:
-    'Hi, I’m an AI, not a person. Tell me what you are building, and I show you the components for it. I also know the licenses and the plans.',
+    'Hi, I’m an AI, not a person. Tell me what you are building, and I show you the components for it. For prices and licenses I show you the right page.',
   suggestions: 'Questions to start with',
   field: 'Your question',
   placeholder: 'What are you building?',
