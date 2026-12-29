@@ -6,6 +6,7 @@ import { Dialog } from 'touchmade/dialog'
 
 import copy from '@/copy/dialog.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function DialogShowcase() {
   const [isAsking, setIsAsking] = useState(false)
@@ -31,7 +32,7 @@ export function DialogShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcase.menu}</Text>
+        <ShowcaseTitle>{copy.showcase.menu}</ShowcaseTitle>
         <MenuState isPublished={isPublished} />
       </View>
 
@@ -112,12 +113,6 @@ function MenuButton({ isPublished, onPublish, onUnpublish }: MenuButtonProps) {
 const looks = StyleSheet.create({
   words: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

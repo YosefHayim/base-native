@@ -1,4 +1,6 @@
 {
+  "title": "Text field",
+  "description": "A labeled field with a kind: text, email, password, number, telephone, or url. Invalid uses the destructive border. The ring shows while it is focused.",
   "showcaseTitle": "Invite a teammate",
   "showcaseNameLabel": "Name",
   "showcaseName": "Priya Raman",
@@ -9,5 +11,55 @@
   "showcaseEmailError": "Add the ending, like .com",
   "showcaseSend": "Send invite",
   "showcaseSent": "Invite sent to",
-  "showcaseUndo": "Undo invite"
+  "showcaseUndo": "Undo invite",
+  "installCommand": "npx touchmade add text-field",
+  "manualImport": "import { TextField } from 'touchmade/text-field'",
+  "codeSample": "import { TextField } from 'touchmade/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name shown with the field. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Text in the field. Required."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Hint shown while the field is empty. Required."
+    },
+    {
+      "name": "onChangeText",
+      "kind": "(typedText: string) => void",
+      "notes": "Runs with the typed text after each change. Required."
+    },
+    {
+      "name": "kind",
+      "kind": "text | email | password | number | telephone | url",
+      "notes": "Default text."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
 }

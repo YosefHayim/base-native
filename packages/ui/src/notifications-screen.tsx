@@ -37,7 +37,7 @@ import {
 import { LoadFailed, OrderPicture } from './order-screen-parts'
 import { ScreenButton } from './screen-button'
 import { type ScreenChoice, ScreenChoices } from './screen-choices'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenOfflineNote } from './screen-offline-note'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
@@ -90,8 +90,6 @@ type UndoableChange =
 interface NotificationSection extends NotificationGroup {
   data: AppNotification[]
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const NO_KINDS: readonly NotificationKind[] = []
 const UNDO_MILLISECONDS = 6000
 const ALL = 'all'

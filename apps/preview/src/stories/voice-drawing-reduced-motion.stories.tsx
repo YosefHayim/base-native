@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
 import { OneLine } from 'touchmade/one-line'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Voice drawing with reduced motion',
@@ -22,12 +23,6 @@ function readLine(canvasElement: HTMLElement): string {
   const line = canvasElement.querySelector('[role="button"] svg path')
 
   return line?.getAttribute('d') ?? ''
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function endWait(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function changeWithoutMoving({

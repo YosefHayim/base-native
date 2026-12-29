@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
+import { wait } from '@/stories/wait'
 
 const storyWidth = 240
 const storyThumb = 40
@@ -87,9 +88,7 @@ function PriceRange() {
 
 // The thumb is drawn anew once the track is measured.
 async function waitUntilMeasured() {
-  await new Promise(function waitForLayout(resolve) {
-    setTimeout(resolve, 100)
-  })
+  await wait(100)
 }
 
 async function moveTheLowestPrice({ canvas, userEvent }: PlayStep) {

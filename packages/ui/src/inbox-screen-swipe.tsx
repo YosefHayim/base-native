@@ -7,6 +7,7 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -68,9 +69,7 @@ export function InboxSwipe({
   const [isUncovered, setIsUncovered] = useState(false)
   const [isReadyToStart, setIsReadyToStart] = useState(false)
   const [isReadyToEnd, setIsReadyToEnd] = useState(false)
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
   const touch = useRef({
     firstX: 0,
     firstY: 0,

@@ -7,7 +7,8 @@ import { TearTicket } from 'touchmade/tear-ticket'
 import copy from '@/copy/tear-ticket.json'
 import { TearTicketPreview } from '@/pages/tear-ticket-preview'
 import { TearTicketShowcase } from '@/pages/tear-ticket-showcase'
-import { dragSlowly, waitMilliseconds } from '@/stories/drag'
+import { dragSlowly } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Tear ticket',
@@ -76,7 +77,7 @@ async function tearByHolding({ canvas, userEvent }: PlayStep) {
   await userEvent.pointer({ target: stub, keys: '[/MouseLeft]' })
 
   // It stays torn after the finger is gone.
-  await waitMilliseconds(600)
+  await wait(600)
   await expect(canvas.getByText(copy.coatStamp)).toBeVisible()
   await expect(canvas.queryByRole('button', { name: copy.coatTear })).toBeNull()
 }
@@ -91,7 +92,7 @@ async function waitHalfway({ canvas, userEvent }: PlayStep) {
     { target: stub, keys: '[MouseLeft>]', coords: start },
     { target: stub, coords: aLittleFurther },
   ])
-  await waitMilliseconds(1500)
+  await wait(1500)
   await expect(canvas.queryByText(copy.coatStamp)).toBeNull()
   await userEvent.pointer({
     target: stub,
@@ -171,11 +172,11 @@ async function askOnceForOneHold({ canvas, userEvent }: PlayStep) {
 
   // The finger is still down, and now it pulls as well.
   fireEvent.mouseMove(stub, { ...pulled, clientX: clientX + 60, clientY })
-  await waitMilliseconds(100)
+  await wait(100)
   fireEvent.mouseMove(stub, { ...pulled, clientY })
-  await waitMilliseconds(100)
+  await wait(100)
   fireEvent.mouseUp(stub, pulled)
-  await waitMilliseconds(100)
+  await wait(100)
   await expect(canvas.getByText('Asked at the door: 1')).toBeVisible()
 
   stub.focus()
@@ -213,9 +214,9 @@ async function lockDuringTheHold({ canvas, userEvent }: PlayStep) {
   const stub = canvas.getByRole('button', { name: 'Tear off row 4' })
 
   await userEvent.pointer({ target: stub, keys: '[MouseLeft>]' })
-  await waitMilliseconds(500)
+  await wait(500)
   canvas.getByRole('button', { name: 'Lock the ticket' }).click()
-  await waitMilliseconds(1200)
+  await wait(1200)
   await expect(canvas.queryByText('Used')).toBeNull()
   await userEvent.pointer({ target: stub, keys: '[/MouseLeft]' })
   await expect(stub).toBeInTheDocument()

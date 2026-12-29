@@ -1,15 +1,33 @@
 import copy from '@/copy/file-icon.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FileIconPage } from '@/pages/file-icon-page'
+import { fileIconPlayground } from '@/docs/playgrounds/file-icon'
+import { FileIconPreview } from '@/pages/file-icon-preview'
+import { FileIconShowcase } from '@/pages/file-icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'File icon',
+    copy.title,
     '/components/file-icon',
     copy.description,
   )
 }
 
-export default function FileIconRoute() {
-  return <FileIconPage />
+export default function FileIconPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={fileIconPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FileIconShowcase />}
+      title={copy.title}
+    >
+      <FileIconPreview />
+    </ComponentPage>
+  )
 }

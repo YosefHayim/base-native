@@ -5,6 +5,7 @@ import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { MasonryShowcase } from '@/pages/masonry-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Masonry',
@@ -71,9 +72,7 @@ async function showOnlyWhenArranged({ canvas }: PlayStep) {
 
   const firstSeenTop = lastNote.getBoundingClientRect().top
 
-  await new Promise(function waitForLateMovement(finish) {
-    setTimeout(finish, 400)
-  })
+  await wait(400)
   await expect(lastNote.getBoundingClientRect().top).toBe(firstSeenTop)
 }
 

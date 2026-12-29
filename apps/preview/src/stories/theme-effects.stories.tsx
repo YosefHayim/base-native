@@ -6,6 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
+import { wait } from '@/stories/wait'
 
 const longerThanOneRound = 4000
 const aFewFrames = 200
@@ -35,12 +36,6 @@ function RightToLeftShowcase() {
       <ThemeToggleShowcase />
     </DirectionProvider>
   )
-}
-
-async function wait(milliseconds: number) {
-  await new Promise(function endWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function findBox(canvas: PlayStep['canvas'], spread: string) {

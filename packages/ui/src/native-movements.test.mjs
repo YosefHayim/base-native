@@ -38,6 +38,19 @@ function movesOutsideJavaScript(source) {
   )
 }
 
+// The web has no native driver, and React Native Web warns about it.
+test('every movement of the kit asks if there is a native driver', function asksFirst() {
+  const filesThatDontAsk = listSourceFiles(kitFolder)
+    .filter(function takesItForGranted({ source }) {
+      return source.includes('useNativeDriver: true')
+    })
+    .map(function toFileName({ fileName }) {
+      return fileName
+    })
+
+  expect(filesThatDontAsk).toEqual([])
+})
+
 // React Native turns every end of a movement into a number there. A share such
 // as '50%' is none, so the whole app closes. This looks at one file at a time:
 // a share in one file that another file moves is not seen.

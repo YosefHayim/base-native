@@ -12,7 +12,7 @@ import { InviteScreen } from 'touchmade/invite-screen'
 import { NewPasswordScreen } from 'touchmade/new-password-screen'
 import { PrivacyChoicesScreen } from 'touchmade/privacy-choices-screen'
 import { QuestionsScreen } from 'touchmade/questions-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 import {

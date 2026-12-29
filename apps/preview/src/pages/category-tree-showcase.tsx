@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/category-tree.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function CategoryTreeShowcase() {
   const [pickedIds, setPickedIds] = useState<readonly string[]>(
@@ -15,7 +16,7 @@ export function CategoryTreeShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -46,12 +47,6 @@ function writeButton(pickedCount: number): string {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: 13,

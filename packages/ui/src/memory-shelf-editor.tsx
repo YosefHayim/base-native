@@ -1,10 +1,11 @@
-import { type ComponentRef, useEffect, useRef, useState } from 'react'
+import { type ComponentRef, useEffect, useRef } from 'react'
 import {
   Animated,
   Easing,
   type KeyDownEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from './design'
@@ -52,9 +53,7 @@ export function MemoryEditor({
   const looks = useLooks(describeEditorLooks)
   const timeScale = useTimeScale()
   const sheetRef = useRef<ComponentRef<typeof View>>(null)
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(0)
-  })
+  const lift = useAnimatedValue(0)
 
   useEffect(
     function liftOffShelf() {

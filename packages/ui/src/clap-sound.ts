@@ -1,5 +1,5 @@
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   drawOval,
   mix,
   moveAlongAngle,
@@ -208,7 +208,7 @@ export function drawSparks(clap: Clap): SceneShape[] {
     const place = moveAlongAngle(startsAt, angle, flown * size)
     const fallen = 90 * secondsSince ** 2 * size
     const left = 1 - secondsSince / DUST_SECONDS
-    const shownRadius = clamp(radius * left * 1.6, 0, radius) * size
+    const shownRadius = keepBetween(radius * left * 1.6, 0, radius) * size
 
     return {
       path: drawOval(

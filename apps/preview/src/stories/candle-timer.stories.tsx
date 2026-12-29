@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { CandleTimer } from 'touchmade/candle-timer'
+import { wait } from '@/stories/wait'
 
 interface TeaTimerProps {
   seconds: number
@@ -46,12 +47,6 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const patience = { timeout: 5000 }
 
-function waitMilliseconds(milliseconds: number) {
-  return new Promise(function waitForTimer(finish) {
-    setTimeout(finish, milliseconds)
-  })
-}
-
 async function blowOutAndLightAgain({ canvas, userEvent }: PlayStep) {
   const candle = canvas.getByRole('button')
 
@@ -68,7 +63,7 @@ async function blowOutAndLightAgain({ canvas, userEvent }: PlayStep) {
     'Tea. Less than a minute left. Light the candle',
   )
 
-  await waitMilliseconds(1500)
+  await wait(1500)
   await expect(canvas.getByText('0:58')).toBeVisible()
 
   await userEvent.click(candle)
@@ -99,7 +94,7 @@ async function burnDownOnce({ canvas, canvasElement, userEvent }: PlayStep) {
   ).toBeInTheDocument()
   await expect(canvas.getByRole('button')).toBeDisabled()
 
-  await waitMilliseconds(1200)
+  await wait(1200)
   await expect(canvas.getByText('Finished 1 times')).toBeVisible()
 }
 

@@ -6,6 +6,7 @@ import { WaveProgress } from 'touchmade/wave-progress'
 
 import copy from '@/copy/wave-progress.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const STEP_MILLISECONDS = 420
 const STEP_SHARE = 3
@@ -71,7 +72,7 @@ export function WaveProgressShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseFile}</Text>
       </View>
 
@@ -99,12 +100,6 @@ export function WaveProgressShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   sending: {
     gap: 12,

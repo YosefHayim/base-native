@@ -34,7 +34,7 @@ import {
 } from './inbox-screen-row'
 import { englishInboxScreenWords, type InboxWords } from './inbox-screen-words'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { SearchBar } from './search-bar'
 import { Skeleton } from './skeleton'
@@ -73,8 +73,6 @@ interface InboxScreenProps {
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const UNDO_MILLISECONDS = 6000
 
 export function InboxScreen({

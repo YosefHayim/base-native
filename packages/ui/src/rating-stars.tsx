@@ -1,14 +1,6 @@
 import { useState } from 'react'
-import {
-  I18nManager,
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { useDesign } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { RatingInput } from './rating-stars-input'
 import {
@@ -18,6 +10,7 @@ import {
   STAR_INDEXES,
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -67,7 +60,7 @@ export function RatingStars({
     starsGiven: describeValue,
   })
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedRating, setStoredRating] = useState(defaultValue)
 
   const rating = value ?? storedRating
@@ -126,16 +119,6 @@ const looks = StyleSheet.create({
 
 // Fingers need more room between the stars than eyes do.
 const INPUT_GAP_SHARE = 0.25
-
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
 
 const englishWords = {
   // Only heard, with a screen reader.

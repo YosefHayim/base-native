@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
 import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
 import { Button } from 'touchmade/button'
 import { CrossFade } from 'touchmade/cross-fade'
-import { design } from 'touchmade/design'
 
 import copy from '@/copy/alert.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function AlertShowcase() {
   const [isCardReplaced, setIsCardReplaced] = useState(false)
@@ -17,7 +16,7 @@ export function AlertShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <CrossFade name={String(isCardReplaced)}>
         <PaymentAlert isCardReplaced={isCardReplaced} />
@@ -70,12 +69,3 @@ function readButtonVariant(isCardReplaced: boolean) {
 
   return 'primary'
 }
-
-const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
-})

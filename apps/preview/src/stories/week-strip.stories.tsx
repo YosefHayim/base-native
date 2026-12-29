@@ -7,6 +7,7 @@ import { WeekStrip } from 'touchmade/week-strip'
 
 import copy from '@/copy/week-strip.json'
 import { WeekStripShowcase } from '@/pages/week-strip-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Week strip',
@@ -46,11 +47,6 @@ async function walkDaysWithArrows({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(copy.showcaseRest)).toBeVisible()
 }
 
-async function waitForWidth() {
-  await new Promise(requestAnimationFrame)
-  await new Promise(requestAnimationFrame)
-}
-
 // The finger goes along the points one after the other, across in pixels.
 async function pull(day: HTMLElement, points: readonly number[]) {
   const place = day.getBoundingClientRect()
@@ -76,7 +72,7 @@ async function press(day: HTMLElement) {
 }
 
 async function swipeToTheNextWeek({ canvas }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const day = canvas.getByRole('button', { name: /Thursday 11 March/ })
 
@@ -114,7 +110,7 @@ function showChangingApp() {
 }
 
 async function letTheAppInterrupt({ canvas }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const day = canvas.getByRole('button', { name: /Thursday 11 March/ })
 
@@ -126,7 +122,7 @@ async function letTheAppInterrupt({ canvas }: PlayStep) {
 
   await pull(newDay, [-180, -240])
   await fireEvent.mouseUp(newDay)
-  await waitForWidth()
+  await waitForFirstLayout()
 
   await expect(
     canvas.getByRole('button', { name: /Wednesday 5 May/ }),
@@ -142,7 +138,7 @@ function showRightToLeft() {
 }
 
 async function swipeRightToTheNextWeek({ canvas }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const day = canvas.getByRole('button', { name: /Thursday 11 March/ })
 
@@ -188,7 +184,7 @@ async function walkPastTheLastDay({ canvas, userEvent }: PlayStep) {
 
   lastDay.focus()
   await userEvent.keyboard('{ArrowRight}')
-  await waitForWidth()
+  await waitForFirstLayout()
 
   await expect(lastDay).toHaveFocus()
   await expect(lastDay).toHaveAttribute('aria-pressed', 'true')

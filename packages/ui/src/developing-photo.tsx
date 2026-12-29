@@ -15,6 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -113,9 +114,7 @@ export function DevelopingPhoto({
     return limitShare(progress ?? 0)
   })
 
-  const [development] = useState(function createDevelopment() {
-    return new Animated.Value(firstShare)
-  })
+  const development = useAnimatedValue(firstShare)
   const [percent, setPercent] = useState(readPercent(firstShare))
   const [hasFinished, setHasFinished] = useState(false)
   const [shakeCount, setShakeCount] = useState(0)
@@ -123,8 +122,8 @@ export function DevelopingPhoto({
   const shownPicture = useRef(pictureName)
 
   // The sheet follows the finger, its weight comes after it.
-  const [sway] = useState(createRest)
-  const [weight] = useState(createRest)
+  const sway = useAnimatedValue(0)
+  const weight = useAnimatedValue(0)
   const dragStart = useRef({ pageX: 0, pageY: 0 })
   const shakeTrack = useRef(startShakeTrack(0))
   const hasJustDragged = useRef(false)
@@ -510,10 +509,6 @@ const SHAKES_OF_ONE_PRESS = 2
 const PAPER = '#fbfaf6'
 const PAPER_INK = '#34322e'
 const CHEMISTRY_INK = '#1c2420'
-
-function createRest() {
-  return new Animated.Value(0)
-}
 
 // A source written inside the JSX is a new object each time, so its words count.
 function namePicture(

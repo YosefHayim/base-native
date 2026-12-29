@@ -93,20 +93,18 @@ export function FormField({
 
   if (isStyleMissing) {
     return (
-      <sharedFormField.Provider value={fieldShare}>
-        <sharedFormControl.Provider value={controlRef}>
-          {children}
-        </sharedFormControl.Provider>
-      </sharedFormField.Provider>
+      <SharedFormField value={fieldShare}>
+        <SharedFormControl value={controlRef}>{children}</SharedFormControl>
+      </SharedFormField>
     )
   }
 
   return (
-    <sharedFormField.Provider value={fieldShare}>
-      <sharedFormControl.Provider value={controlRef}>
+    <SharedFormField value={fieldShare}>
+      <SharedFormControl value={controlRef}>
         <View style={style}>{children}</View>
-      </sharedFormControl.Provider>
-    </sharedFormField.Provider>
+      </SharedFormControl>
+    </SharedFormField>
   )
 }
 
@@ -141,7 +139,7 @@ export function FormLabel({ children, style }: FormLabelProps) {
 }
 
 export function FormControl({ children, style }: FormControlProps) {
-  const controlRef = useContext(sharedFormControl)
+  const controlRef = useContext(SharedFormControl)
 
   return (
     <View ref={controlRef} style={style}>
@@ -198,7 +196,7 @@ export function FormMessage({ children, style }: FormMessageProps) {
 // A screen reader then says the message together with the field.
 function useTiedMessage(message: ReactNode): string {
   const messageId = useId()
-  const controlRef = useContext(sharedFormControl)
+  const controlRef = useContext(SharedFormControl)
   const isShown = message != null
 
   useEffect(
@@ -261,7 +259,7 @@ function describeLooks(design: Design) {
 }
 
 export function useFormField(): FormFieldShare {
-  const fieldShare = useContext(sharedFormField)
+  const fieldShare = useContext(SharedFormField)
 
   const isOutsideFormField = fieldShare == null
 
@@ -272,9 +270,9 @@ export function useFormField(): FormFieldShare {
   return fieldShare
 }
 
-const sharedFormField = createContext<FormFieldShare | null>(null)
+const SharedFormField = createContext<FormFieldShare | null>(null)
 // The box around the control, so a message finds the control it is about.
-const sharedFormControl = createContext<RefObject<ViewInstance | null> | null>(
+const SharedFormControl = createContext<RefObject<ViewInstance | null> | null>(
   null,
 )
 

@@ -1,15 +1,33 @@
 import copy from '@/copy/notice-bar.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { NoticeBarPage } from '@/pages/notice-bar-page'
+import { noticeBarPlayground } from '@/docs/playgrounds/notice-bar'
+import { NoticeBarPreview } from '@/pages/notice-bar-preview'
+import { NoticeBarShowcase } from '@/pages/notice-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Notice bar',
+    copy.title,
     '/components/notice-bar',
     copy.description,
   )
 }
 
-export default function NoticeBarRoute() {
-  return <NoticeBarPage />
+export default function NoticeBarPage() {
+  return (
+    <ComponentPage
+      showcase={<NoticeBarShowcase />}
+      description={copy.description}
+      playground={noticeBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      title={copy.title}
+    >
+      <NoticeBarPreview />
+    </ComponentPage>
+  )
 }

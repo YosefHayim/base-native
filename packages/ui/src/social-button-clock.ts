@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { createContext, useContext, useEffect } from 'react'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -20,9 +20,7 @@ export function useLoadingClock({
 }: LoadingClockPlan): Animated.Value {
   const isMotionReduced = useReducedMotion()
   const speed = useContext(socialButtonSpeed)
-  const [clock] = useState(function createClock() {
-    return new Animated.Value(0)
-  })
+  const clock = useAnimatedValue(0)
 
   useEffect(
     function runClock() {

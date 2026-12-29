@@ -6,6 +6,7 @@ import {
   type KeyDownEvent,
   type PointerEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -238,9 +239,7 @@ function SwellingStar({
   isUnderFinger,
 }: SwellingStarProps) {
   const isMotionReduced = useReducedMotion()
-  const [scale] = useState(function createScale() {
-    return new Animated.Value(1)
-  })
+  const scale = useAnimatedValue(1)
 
   useEffect(
     function swellUnderFinger() {

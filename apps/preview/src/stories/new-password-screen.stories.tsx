@@ -3,6 +3,7 @@ import { expect, fn } from 'storybook/test'
 import { NewPasswordScreen } from 'touchmade/new-password-screen'
 
 import copy from '@/copy/new-password-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const meta: Meta<typeof NewPasswordScreen> = {
   title: 'New password screen',
@@ -29,10 +30,6 @@ async function refuseTheOldOne({ password }: { password: string }) {
 
 async function loseConnection() {
   throw new Error('No connection')
-}
-
-async function waitForever() {
-  await new Promise(function neverFinish() {})
 }
 
 async function saveANewOne({ args, canvas, userEvent }: PlayStep) {

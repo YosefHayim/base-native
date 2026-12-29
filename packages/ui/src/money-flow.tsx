@@ -8,7 +8,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
 import { MISSING_AMOUNT } from './chart-amounts'
 import {
   ChartAmount,
@@ -36,9 +35,9 @@ import {
   WHOLE_THICKNESS,
   writeBandPath,
 } from './money-flow-bands'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { mixAmounts, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { FlowPart, FlowSide } from './money-flow-bands'
@@ -135,7 +134,7 @@ export function MoneyFlow({
   const design = useDesign()
   const words = useWords('moneyFlow', englishWords, ownWords)
   const locale = useLocale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [chosenKey, setChosenKey] = useState<string | null>(null)
 

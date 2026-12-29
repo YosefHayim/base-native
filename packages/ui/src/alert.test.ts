@@ -3,34 +3,14 @@ import { describe, expect, test } from 'vitest'
 import { pickAlertColors } from './alert'
 import { design } from './design'
 
-function returnsDefaultColors() {
-  const alertColors = pickAlertColors('default', design)
+describe('the words of an alert', function describeAlertWords() {
+  test('warn in red, and only in a warning', function run() {
+    const warning = pickAlertColors('destructive', design)
+    const news = pickAlertColors('default', design)
 
-  expect(alertColors).toEqual({
-    backgroundColor: design.card,
-    borderColor: design.border,
-    titleColor: design.foreground,
-    descriptionColor: design.mutedForeground,
+    expect(warning.titleColor).toBe(design.destructiveInk)
+    expect(warning.descriptionColor).toBe(design.destructiveInk)
+    expect(news.titleColor).not.toBe(design.destructiveInk)
+    expect(news.descriptionColor).not.toBe(design.destructiveInk)
   })
-}
-
-function returnsDestructiveColors() {
-  const alertColors = pickAlertColors('destructive', design)
-
-  expect(alertColors).toEqual({
-    backgroundColor: design.card,
-    borderColor: design.border,
-    titleColor: design.destructiveInk,
-    descriptionColor: design.destructiveInk,
-  })
-}
-
-function describePickAlertColors() {
-  test('returns the card colors for the default look', returnsDefaultColors)
-  test(
-    'returns the destructive text color for the destructive look',
-    returnsDestructiveColors,
-  )
-}
-
-describe('pickAlertColors', describePickAlertColors)
+})

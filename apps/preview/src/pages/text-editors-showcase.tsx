@@ -12,6 +12,7 @@ import {
 
 import copy from '@/copy/text-editors.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import { pickSamplePicture } from './text-editors-preview'
 
@@ -93,7 +94,7 @@ function NoteSheet({ children, view }: NoteSheetProps) {
 function Heading({ title, line }: HeadingProps) {
   return (
     <View style={looks.heading}>
-      <Text style={looks.title}>{title}</Text>
+      <ShowcaseTitle>{title}</ShowcaseTitle>
       <Text style={looks.line}>{line}</Text>
     </View>
   )
@@ -117,12 +118,6 @@ const looks = StyleSheet.create({
   },
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

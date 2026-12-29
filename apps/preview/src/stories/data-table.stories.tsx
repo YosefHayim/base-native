@@ -16,6 +16,7 @@ import type { ListFooterStatus } from 'touchmade/list-footer'
 import { INVOICE_COLUMNS, INVOICES } from '@/pages/data-table-invoices'
 import { DataTablePreview } from '@/pages/data-table-preview'
 import { DataTableShowcase } from '@/pages/data-table-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Data table',
@@ -240,9 +241,7 @@ async function scrollUpAndDown(scroller: Element) {
 
 // Longer than a table needs to follow the scrolling.
 async function waitForTheScreen() {
-  await new Promise(function waitABit(resolve) {
-    setTimeout(resolve, 60)
-  })
+  await wait(60)
 }
 
 async function asksOnceForMoreRows({ canvas, userEvent }: PlayStep) {
@@ -618,9 +617,7 @@ async function keepsTheNewestAnswer({ canvas, userEvent }: PlayStep) {
   await userEvent.click(within(table).getByRole('button', { name: 'Customer' }))
 
   // Far enough apart to see the first answer, if it came.
-  await new Promise(function waitLessThanAnAnswer(resolve) {
-    setTimeout(resolve, 300)
-  })
+  await wait(300)
 
   await userEvent.click(within(table).getByRole('button', { name: 'Amount' }))
 

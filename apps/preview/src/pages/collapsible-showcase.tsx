@@ -9,6 +9,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/collapsible.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function CollapsibleShowcase() {
   const [isOpen, setIsOpen] = useState(false)
@@ -16,7 +17,7 @@ export function CollapsibleShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <Collapsible entrance="none" onOpenChange={setIsOpen} open={isOpen}>
         <Charge amount={copy.showcaseFoodAmount} name={copy.showcaseFood} />
@@ -60,12 +61,6 @@ function pickTriggerLabel(isOpen: boolean) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   charges: {
     gap: 4,
   },

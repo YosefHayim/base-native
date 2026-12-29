@@ -4,6 +4,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import { FlashcardsShowcase } from '@/pages/flashcards-showcase'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Flashcards',
@@ -66,16 +67,8 @@ async function learnWithTheKeyboard(step: PlayStep) {
   await findCard(step, 'a conta. Show answer.')
 }
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 async function dragTopCard({ canvas }: PlayStep, distance: number) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const words = canvas.getAllByText('a conta')[0]
 
@@ -88,9 +81,9 @@ async function dragTopCard({ canvas }: PlayStep, distance: number) {
   const end = { ...start, clientX: start.clientX + distance }
 
   await fireEvent.mouseDown(words, { button: 0, ...start })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseMove(words, { buttons: 1, ...end })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseUp(words, end)
 }
 
@@ -99,9 +92,7 @@ async function throwOnlyWhenFar(step: PlayStep) {
   await findCard(step, 'a conta. Show answer.')
   await expect(step.canvas.getByText('0 of 5 known')).toBeVisible()
 
-  await new Promise(function afterSpringBack(resolve) {
-    setTimeout(resolve, 400)
-  })
+  await wait(400)
   await dragTopCard(step, 240)
 
   await waitFor(async function expectOneKnown() {

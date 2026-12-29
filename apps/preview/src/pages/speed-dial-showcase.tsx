@@ -5,6 +5,7 @@ import { SpeedDial, type SpeedDialButton } from 'touchmade/speed-dial'
 
 import copy from '@/copy/speed-dial.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function SpeedDialShowcase() {
   const [groceries, setGroceries] = useState([
@@ -57,7 +58,7 @@ export function SpeedDialShowcase() {
   return (
     <View style={looks.screen}>
       <View style={looks.list}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
         {groceries.map(function showGrocery(grocery) {
           return (
@@ -96,12 +97,6 @@ const looks = StyleSheet.create({
   list: {
     gap: 12,
     padding: 24,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   grocery: {
     color: design.foreground,

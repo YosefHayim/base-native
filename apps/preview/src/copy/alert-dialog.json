@@ -76,11 +76,6 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "AlertDialogPortal children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
       "name": "AlertDialogOverlay style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

@@ -7,6 +7,7 @@ import {
   type ImageSourcePropType,
   type ImageStyle,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -72,9 +73,7 @@ export function PictureLayer({
   const askedAt = useRef<number | null>(null)
   const hasArrived = useRef(false)
   const [fileSize, setFileSize] = useState(readSourceSize(source))
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(0)
-  })
+  const arrival = useAnimatedValue(0)
 
   useEffect(function rememberStart() {
     askedAt.current = Date.now()

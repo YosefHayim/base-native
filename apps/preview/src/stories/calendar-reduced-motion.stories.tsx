@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 import { Calendar } from 'touchmade/calendar'
+import { wait } from '@/stories/wait'
 
 const settingArrivesWithin = 100
 
@@ -25,9 +26,7 @@ function CalmCalendar() {
 }
 
 async function changeAtOnce({ canvas, canvasElement }: PlayStep) {
-  await new Promise(function waitForSetting(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
+  await wait(settingArrivesWithin)
 
   canvas.getByRole('button', { name: 'May 2027, Choose a month' }).click()
   await Promise.resolve()

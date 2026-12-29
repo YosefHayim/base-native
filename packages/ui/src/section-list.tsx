@@ -18,6 +18,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -146,9 +147,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   const [sectionIndex, setSectionIndex] = useState<number | null>(null)
   const [jumpedLetter, setJumpedLetter] = useState<string | null>(null)
   const scrollAfterJump = useRef<number | null>(null)
-  const [push] = useState(function createPush() {
-    return new Animated.Value(0)
-  })
+  const push = useAnimatedValue(0)
 
   // Someone with larger letters on the phone gets rows with room for them.
   const textScale = Math.max(fontScale, 1)

@@ -43,22 +43,22 @@ interface SharedToastWindow {
   removeToaster: (key: string) => void
 }
 
-const sharedToastWindow = createContext<SharedToastWindow | null>(null)
-const sharedDialogPlaces = createContext<DialogPlaces | null>(null)
-const sharedFloorHeight = createContext(0)
+const SharedToastWindowContext = createContext<SharedToastWindow | null>(null)
+const SharedDialogPlaces = createContext<DialogPlaces | null>(null)
+const SharedFloorHeight = createContext(0)
 
 // How much at the bottom of a sheet belongs to its footer and the phone.
 export function useToastFloorHeight(): number {
-  return useContext(sharedFloorHeight)
+  return useContext(SharedFloorHeight)
 }
 
 // The dialog that toasts must stay clear of, or null on a page.
 export function useDialogPlaces(): DialogPlaces | null {
-  return useContext(sharedDialogPlaces)
+  return useContext(SharedDialogPlaces)
 }
 
 export function useIsInsideDialogCard(): boolean {
-  return useContext(sharedToastWindow) != null
+  return useContext(SharedToastWindowContext) != null
 }
 
 // Draws the card of a dialog, and beside it a layer as large as the window for
@@ -107,17 +107,17 @@ export function ToastWindow({ card, children }: ToastWindowProps) {
 
   return (
     <>
-      <sharedToastWindow.Provider value={toastWindow}>
+      <SharedToastWindowContext value={toastWindow}>
         {children}
-      </sharedToastWindow.Provider>
+      </SharedToastWindowContext>
 
       <View
         pointerEvents="box-none"
         style={StyleSheet.absoluteFill}
         onLayout={measureWindow}
       >
-        <sharedToastWindow.Provider value={null}>
-          <sharedDialogPlaces.Provider
+        <SharedToastWindowContext value={null}>
+          <SharedDialogPlaces
             value={{
               ...card,
               keyboardTop,
@@ -129,8 +129,8 @@ export function ToastWindow({ card, children }: ToastWindowProps) {
             {toasters.map(function drawToaster({ key, toaster }) {
               return <Fragment key={key}>{toaster}</Fragment>
             })}
-          </sharedDialogPlaces.Provider>
-        </sharedToastWindow.Provider>
+          </SharedDialogPlaces>
+        </SharedToastWindowContext>
       </View>
     </>
   )
@@ -139,20 +139,18 @@ export function ToastWindow({ card, children }: ToastWindowProps) {
 // A sheet is as wide as a phone, so its toasts stay in it, above its footer.
 export function ToastFloor({ height, children }: ToastFloorProps) {
   return (
-    <sharedToastWindow.Provider value={null}>
-      <sharedDialogPlaces.Provider value={null}>
-        <sharedFloorHeight.Provider value={height}>
-          {children}
-        </sharedFloorHeight.Provider>
-      </sharedDialogPlaces.Provider>
-    </sharedToastWindow.Provider>
+    <SharedToastWindowContext value={null}>
+      <SharedDialogPlaces value={null}>
+        <SharedFloorHeight value={height}>{children}</SharedFloorHeight>
+      </SharedDialogPlaces>
+    </SharedToastWindowContext>
   )
 }
 
 // React Native has no portal, so the card hands its toaster to the window.
 export function MovedToaster({ children }: MovedToasterProps) {
   const key = useId()
-  const toastWindow = useContext(sharedToastWindow)
+  const toastWindow = useContext(SharedToastWindowContext)
 
   useEffect(
     function handOver() {

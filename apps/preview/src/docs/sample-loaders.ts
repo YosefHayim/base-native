@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 
 type LoadSample = () => Promise<ComponentType>
 
@@ -43,8 +43,8 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/badge'() {
     return (await import('./samples/badge-sample')).BadgeSample
   },
-  async '/components/badge-group'() {
-    return (await import('./samples/badge-group-sample')).BadgeGroupSample
+  async '/components/badge-link'() {
+    return (await import('./samples/badge-link-sample')).BadgeLinkSample
   },
   async '/components/brand-icon'() {
     return (await import('./samples/brand-icon-sample')).BrandIconSample
@@ -70,8 +70,8 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/card'() {
     return (await import('./samples/card-sample')).CardSample
   },
-  async '/components/card-header'() {
-    return (await import('./samples/card-header-sample')).CardHeaderSample
+  async '/components/profile-header'() {
+    return (await import('./samples/profile-header-sample')).ProfileHeaderSample
   },
   async '/components/carousel'() {
     return (await import('./samples/carousel-sample')).CarouselSample

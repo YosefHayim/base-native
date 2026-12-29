@@ -17,11 +17,7 @@ import {
 } from './bars-with-line-places'
 import { BarsWithLinePlot, type PlotDrawing } from './bars-with-line-plot'
 import { MISSING_AMOUNT } from './chart-amounts'
-import {
-  LABEL_LINE_HEIGHT,
-  SIDE_COLUMN_WIDTH,
-  useIsRightToLeft,
-} from './chart-axis'
+import { LABEL_LINE_HEIGHT, SIDE_COLUMN_WIDTH } from './chart-axis'
 import { ChartAmount, countMostLetters } from './chart-details'
 import type { FormatValue } from './chart-reading'
 import { type ChartSeries, listLabels } from './chart-scale'
@@ -33,6 +29,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 // "own" is for two different units: the line gets a field of its own above the
@@ -144,7 +141,7 @@ function BarsWithLineFrame({
 }: BarsWithLineFrameProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
 
   const labels = listLabels([bars])

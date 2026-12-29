@@ -1,11 +1,10 @@
-import { useContext } from 'react'
-import { I18nManager, Platform, StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
 import { type ColorToken, readDesignColor } from './design'
 import { useDesign } from './design-provider'
 import { type IconName, readIconDefinition } from './icon-registry'
 import type { IconShape } from './icon-shapes'
-import { sharedDirection } from './shared-direction'
+import { useRightToLeft } from './use-right-to-left'
 
 export type { IconGroup, IconName } from './icon-registry'
 export { listIconGroups, listIconNames } from './icon-registry'
@@ -91,7 +90,7 @@ export function Icon({
   const iconHeight = height ?? width ?? size
   const stroke = readDesignColor(color, design)
   const lineWidth = strokeWidth ?? definition.strokeWidth
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isTurned = isRightToLeft && definition.turnsInRightToLeft
   const isWeb = Platform.OS == 'web'
   const drawing = (
@@ -142,17 +141,6 @@ export function Icon({
       {drawing}
     </Svg>
   )
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const looks = StyleSheet.create({

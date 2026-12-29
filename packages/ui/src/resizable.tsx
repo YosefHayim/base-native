@@ -195,17 +195,17 @@ function showPlacement(placement: ChildPlacement): ReactNode {
   switch (placement.kind) {
     case 'panel':
       return (
-        <SharedPanelPlace.Provider
+        <SharedPanelPlace
           key={placement.childKey}
           value={{ panelIndex: placement.panelIndex }}
         >
           {placement.child}
-        </SharedPanelPlace.Provider>
+        </SharedPanelPlace>
       )
 
     case 'handle':
       return (
-        <SharedHandlePlace.Provider
+        <SharedHandlePlace
           key={placement.childKey}
           value={{
             leadingIndex: placement.leadingIndex,
@@ -213,7 +213,7 @@ function showPlacement(placement: ChildPlacement): ReactNode {
           }}
         >
           {placement.child}
-        </SharedHandlePlace.Provider>
+        </SharedHandlePlace>
       )
 
     case 'other':
@@ -320,11 +320,11 @@ export function ResizablePanelGroup({
 
   return (
     <Entrance preset={entrance} style={[looks.group, style]}>
-      <SharedResizable.Provider value={shared}>
+      <SharedResizable value={shared}>
         <View onLayout={rememberGroupLayout} style={[looks.fill, groupLook]}>
           {placements.map(showPlacement)}
         </View>
-      </SharedResizable.Provider>
+      </SharedResizable>
     </Entrance>
   )
 }

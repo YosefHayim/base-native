@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated } from 'react-native'
+import { Animated, useAnimatedValue } from 'react-native'
 
 import { glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
@@ -40,9 +40,7 @@ export function useFold({ isDone, heights }: FoldChange): Fold {
   const timeScale = useTimeScale()
   const [followedDone, setFollowedDone] = useState(isDone)
   const [isMoving, setIsMoving] = useState(false)
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(Number(isDone))
-  })
+  const progress = useAnimatedValue(Number(isDone))
 
   if (followedDone != isDone) {
     setFollowedDone(isDone)

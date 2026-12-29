@@ -1,9 +1,10 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import {
   Animated,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -50,9 +51,7 @@ export function Glass({
     isTransparencyReduced,
   })
 
-  const [tint] = useState(function createTint() {
-    return new Animated.Value(tintOpacity)
-  })
+  const tint = useAnimatedValue(tintOpacity)
 
   useEffect(
     function changeTint() {

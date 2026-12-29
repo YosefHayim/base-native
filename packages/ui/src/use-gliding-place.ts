@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -13,9 +13,7 @@ interface Glide {
 // A row that gets another place in a list moves there instead of jumping.
 export function useGlidingPlace(top: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
   useEffect(
     function glideToPlace() {

@@ -1,15 +1,33 @@
 import copy from '@/copy/input-otp.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { InputOTPPage } from '@/pages/input-otp-page'
+import { inputOtpPlayground } from '@/docs/playgrounds/input-otp'
+import { InputOTPPreview } from '@/pages/input-otp-preview'
+import { InputOTPShowcase } from '@/pages/input-otp-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Input OTP',
+    copy.title,
     '/components/input-otp',
     copy.description,
   )
 }
 
-export default function InputOTPRoute() {
-  return <InputOTPPage />
+export default function InputOTPPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={inputOtpPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<InputOTPShowcase />}
+      title={copy.title}
+    >
+      <InputOTPPreview />
+    </ComponentPage>
+  )
 }

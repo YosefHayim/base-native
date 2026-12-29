@@ -12,6 +12,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -412,9 +413,7 @@ function Blink({ count }: BlinkProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [darkness] = useState(function createDarkness() {
-    return new Animated.Value(0)
-  })
+  const darkness = useAnimatedValue(0)
 
   useEffect(
     function blinkOnce() {
@@ -472,9 +471,7 @@ function ModeRow({
   const [lineWidth, setLineWidth] = useState(0)
   const [middles, setMiddles] = useState<ReadonlyMap<string, number>>(new Map())
   const hasPlace = useRef(false)
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(0)
-  })
+  const shift = useAnimatedValue(0)
 
   const middle = middles.get(chosenId ?? '')
 

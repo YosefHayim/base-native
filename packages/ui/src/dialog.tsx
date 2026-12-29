@@ -12,6 +12,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -19,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { ToastWindow } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
@@ -139,11 +141,7 @@ export function Dialog({
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
-  function createFade() {
-    return new Animated.Value(0)
-  }
-
-  const [fade] = useState(createFade)
+  const fade = useAnimatedValue(0)
   const [isMounted, setIsMounted] = useState(false)
   const [cardLine, setCardLine] = useState(NOT_MEASURED)
   const [headingLine, setHeadingLine] = useState(NOT_MEASURED)
@@ -181,7 +179,7 @@ export function Dialog({
         Animated.timing(fade, {
           toValue: 1,
           duration: DIALOG_FADE_MILLISECONDS * fadeScale,
-          useNativeDriver: true,
+          useNativeDriver: canUseNativeDriver(),
         }).start()
         return
       }
@@ -195,7 +193,7 @@ export function Dialog({
       Animated.timing(fade, {
         toValue: 0,
         duration: DIALOG_FADE_MILLISECONDS * fadeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start(finishClose)
     },
     [isOpen, isMounted, fade, fadeScale],

@@ -136,7 +136,7 @@ export function Table({
 
   return (
     <Entrance preset={entrance} style={scrollLook}>
-      <sharedTable.Provider value={share}>
+      <SharedTable value={share}>
         <ScrollView
           contentContainerStyle={looks.scrollContent}
           horizontal
@@ -149,7 +149,7 @@ export function Table({
             </View>
           </TableColumns>
         </ScrollView>
-      </sharedTable.Provider>
+      </SharedTable>
     </Entrance>
   )
 }
@@ -169,7 +169,7 @@ export function TableHeader({ children, style }: TableHeaderProps) {
 }
 
 export function TableBody({ children, style }: TableBodyProps) {
-  const share = useContext(sharedTable)
+  const share = useContext(SharedTable)
   const linedChildren = readBodyChildren(children, share.look)
   const isStyleMissing = style == null
 
@@ -186,14 +186,12 @@ export function TableBody({ children, style }: TableBodyProps) {
 
 export function TableFooter({ children, style }: TableFooterProps) {
   const looks = useLooks(describeLooks)
-  const share = useContext(sharedTable)
+  const share = useContext(SharedTable)
   const footerShare = { ...share, isFooter: true }
 
   return (
     <View role="rowgroup" style={[looks.footer, style]}>
-      <sharedTable.Provider value={footerShare}>
-        {children}
-      </sharedTable.Provider>
+      <SharedTable value={footerShare}>{children}</SharedTable>
     </View>
   )
 }
@@ -206,7 +204,7 @@ export function TableRow({
   last: isLast = false,
 }: TableRowProps) {
   const looks = useLooks(describeLooks)
-  const share = useContext(sharedTable)
+  const share = useContext(SharedTable)
   const rowLooks = pickRowLooks(
     {
       look: share.look,
@@ -249,7 +247,7 @@ export function pickRowLooks(
 
 export function TableHead({ children, style }: TableHeadProps) {
   const looks = useLooks(describeLooks)
-  const share = useContext(sharedTable)
+  const share = useContext(SharedTable)
   const headLook = pickHeadLook(share.size, looks)
   const { columnLook, measureCell } = useTableColumn(style)
 
@@ -266,7 +264,7 @@ export function TableHead({ children, style }: TableHeadProps) {
 
 export function TableCell({ children, style }: TableCellProps) {
   const looks = useLooks(describeLooks)
-  const share = useContext(sharedTable)
+  const share = useContext(SharedTable)
   const cellLook = pickCellLook(share.size, looks)
   const labelLook = [looks.cellLabel, share.isFooter && looks.footerLabel]
   const { columnLook, measureCell } = useTableColumn(style)
@@ -516,6 +514,6 @@ const plainTable: TableShare = {
   look: 'default',
 }
 
-const sharedTable = createContext<TableShare>(plainTable)
+const SharedTable = createContext<TableShare>(plainTable)
 
 prepareLooks(describeLooks)

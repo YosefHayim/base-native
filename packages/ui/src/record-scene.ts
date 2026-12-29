@@ -1,5 +1,6 @@
 import { drawDiscJockey, HEADPHONES } from './disc-jockey'
 import { drawOnEveryPage } from './figure-on-pages'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import {
   drawDeckAround,
@@ -19,7 +20,6 @@ import {
   type RecordStory,
 } from './record-story'
 import {
-  clamp,
   drawLine,
   drawOval,
   moveAlongAngle,
@@ -200,7 +200,7 @@ function drawNotes(
       y: middle.y + (y - 0.42 * slowDown(share)) * radius,
     }
     const turn = Math.sin(share * 9 + order) * 12
-    const grown = size * clamp(share * 6, 0, 1)
+    const grown = size * keepBetween(share * 6, 0, 1)
 
     return drawNoteAt(place, { turn, grown, opacity: 1 - share ** 4 })
   })
@@ -237,7 +237,7 @@ function drawHeadphonesOnButton(
   const putOn = readShare(seconds, 0, 0.06)
   const takenAlong = readShare(seconds, 0.07, 0.16)
   const share =
-    Math.max(clamp(promise.spring, 0, 1.2), putOn) * (1 - takenAlong)
+    Math.max(keepBetween(promise.spring, 0, 1.2), putOn) * (1 - takenAlong)
 
   if (share <= 0.02 || seconds >= home.start) {
     return []
@@ -249,6 +249,6 @@ function drawHeadphonesOnButton(
   const transform = `translate(${writePoint(place)}) rotate(${round(beat * 4 * promise.calm)}) scale(${HEADPHONES_ON_BUTTON})`
 
   return HEADPHONES.map(function placeOnButton(shape) {
-    return { ...shape, transform, opacity: round(clamp(share, 0, 1)) }
+    return { ...shape, transform, opacity: round(keepBetween(share, 0, 1)) }
   })
 }

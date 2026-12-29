@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // A time is minutes after midnight, so 9:30 is 570.
 export interface AgendaTimes {
   from: number
@@ -250,8 +252,4 @@ export function readGutterWidth(hourLabels: readonly string[]): number {
   })
 
   return Math.max(...lengths) * 6.5 + 16
-}
-
-function keepBetween(minute: number, earliest: number, latest: number): number {
-  return Math.max(earliest, Math.min(latest, minute))
 }
