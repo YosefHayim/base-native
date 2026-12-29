@@ -29,6 +29,11 @@ test.each([
     "// don't\ntitle('Saveall')",
   ],
   [
+    'a second space in a text after an apostrophe between tags',
+    "<Text>Don't</Text>\nsay('a  b')",
+    "<Text>Don't</Text>\nsay('a b')",
+  ],
+  [
     'a space in a text between tags',
     '<Text>Save all</Text>',
     '<Text>Saveall</Text>',
