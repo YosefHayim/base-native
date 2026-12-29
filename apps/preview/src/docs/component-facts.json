@@ -432,8 +432,8 @@
       "needsSvg": true
     },
     "npx touchmade add event-calendar": {
-      "files": 90,
-      "kilobytes": 457,
+      "files": 102,
+      "kilobytes": 488,
       "needsSvg": true
     },
     "npx touchmade add expanding-card": {
@@ -508,7 +508,7 @@
     },
     "npx touchmade add floating-toolbar": {
       "files": 43,
-      "kilobytes": 183,
+      "kilobytes": 184,
       "needsSvg": true
     },
     "npx touchmade add flock": {
@@ -628,7 +628,7 @@
     },
     "npx touchmade add image-picker": {
       "files": 41,
-      "kilobytes": 158,
+      "kilobytes": 159,
       "needsSvg": true
     },
     "npx touchmade add image-viewer": {
@@ -848,7 +848,7 @@
     },
     "npx touchmade add model-selector": {
       "files": 90,
-      "kilobytes": 390,
+      "kilobytes": 391,
       "needsSvg": true
     },
     "npx touchmade add money-field": {
@@ -913,7 +913,7 @@
     },
     "npx touchmade add notifications-screen": {
       "files": 145,
-      "kilobytes": 650,
+      "kilobytes": 651,
       "needsSvg": true
     },
     "npx touchmade add number-field": {
@@ -1058,7 +1058,7 @@
     },
     "npx touchmade add product-options": {
       "files": 97,
-      "kilobytes": 435,
+      "kilobytes": 436,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
@@ -1077,8 +1077,8 @@
       "needsSvg": true
     },
     "npx touchmade add project-timeline": {
-      "files": 79,
-      "kilobytes": 393,
+      "files": 97,
+      "kilobytes": 449,
       "needsSvg": true
     },
     "npx touchmade add prompt-suggestions": {
@@ -1408,18 +1408,18 @@
     },
     "npx touchmade add tab-bar": {
       "files": 35,
-      "kilobytes": 141,
+      "kilobytes": 142,
       "needsSvg": true
     },
     "npx touchmade add table": {
-      "files": 19,
-      "kilobytes": 82,
-      "needsSvg": false
+      "files": 24,
+      "kilobytes": 99,
+      "needsSvg": true
     },
     "npx touchmade add tabs": {
-      "files": 35,
-      "kilobytes": 156,
-      "needsSvg": false
+      "files": 53,
+      "kilobytes": 212,
+      "needsSvg": true
     },
     "npx touchmade add tag": {
       "files": 19,
