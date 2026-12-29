@@ -22,6 +22,10 @@ export default defineConfig({
   test: {
     root: thisFolder,
     sequence: { sequencer: EvenPartsSequencer },
+    // Each file opens a browser of its own. More than two at once take the time
+    // from each other on GitHub's computers, and a test that watches a movement
+    // or a limit in seconds then fails without a fault.
+    maxWorkers: process.env.CI ? 2 : undefined,
     // A second try only on GitHub. Its summary names every test that needed one.
     retry: process.env.CI ? 1 : 0,
     // GitHub's computers are slower than ours.
