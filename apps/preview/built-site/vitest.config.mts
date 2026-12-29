@@ -1,6 +1,8 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
+import { EvenPartsSequencer } from './even-parts.mjs'
+
 const thisFolder = fileURLToPath(new URL('.', import.meta.url))
 const websiteFolder = fileURLToPath(new URL('../src', import.meta.url))
 
@@ -9,10 +11,17 @@ const websiteFolder = fileURLToPath(new URL('../src', import.meta.url))
 // release: pnpm --filter preview test:movement
 const MOVEMENT_TESTS = '*.movement.test.mjs'
 
+// These read what add-pictures-and-texts.mjs adds to the site.
+const PICTURE_AND_TEXT_TESTS = [
+  'answers.test.mjs',
+  'pictures-and-texts.test.mjs',
+]
+
 export default defineConfig({
   resolve: { alias: { '@': websiteFolder } },
   test: {
     root: thisFolder,
+    sequence: { sequencer: EvenPartsSequencer },
     // A second try only on GitHub. Its summary names every test that needed one.
     retry: process.env.CI ? 1 : 0,
     // GitHub's computers are slower than ours.
@@ -23,8 +32,12 @@ export default defineConfig({
         test: {
           name: 'rules',
           include: ['*.test.mjs'],
-          exclude: [MOVEMENT_TESTS],
+          exclude: [MOVEMENT_TESTS, ...PICTURE_AND_TEXT_TESTS],
         },
+      },
+      {
+        extends: true,
+        test: { name: 'pictures-and-texts', include: PICTURE_AND_TEXT_TESTS },
       },
       {
         extends: true,

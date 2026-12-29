@@ -176,8 +176,10 @@ function describeFirstMoment() {
       test.each(componentNames)(
         'nothing on the page of %s moves when it wakes up',
         async function staysInPlace(componentName) {
-          const before = await readSettledPlaces(size, componentName, false)
-          const after = await readSettledPlaces(size, componentName, true)
+          const [before, after] = await Promise.all([
+            readSettledPlaces(size, componentName, false),
+            readSettledPlaces(size, componentName, true),
+          ])
 
           expect(after.length).toBeGreaterThan(5)
           expect(listMovedParts(before, after)).toEqual([])

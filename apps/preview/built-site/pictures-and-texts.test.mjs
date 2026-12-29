@@ -3,7 +3,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { catalogueEntries } from '../src/docs/catalogue/catalogue.ts'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
+import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
+import { readPagesWithoutScripts } from './read-pages.mjs'
 
 // WhatsApp leaves out a picture that is larger.
 const LARGEST_PICTURE_BYTES = 300_000
@@ -31,13 +33,9 @@ const pages = [
 ]
 
 let site
-let page
 
 async function openSite() {
   site = await openBuiltSite()
-
-  const context = await site.browser.newContext({ javaScriptEnabled: false })
-  page = await context.newPage()
 }
 
 async function closeSite() {
@@ -54,9 +52,18 @@ function readShareTags() {
     'meta[property="og:title"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:card"]',
   )
 
-  return [...tags].map(function readTag(tag) {
-    return tag.content
-  })
+  return {
+    shareTags: [...tags].map(function readTag(tag) {
+      return tag.content
+    }),
+  }
+}
+
+// Runs in the browser.
+function readDescription() {
+  const description = document.querySelector('meta[name="description"]')
+
+  return { description: description.content }
 }
 
 function describePicturesAndTexts() {
@@ -72,18 +79,28 @@ function describePicturesAndTexts() {
   })
 
   test('every shared page shows its title, its full address and its own picture', async function showsAPicture() {
-    for (const shared of pages) {
-      await page.goto(`${site.address}${shared.path}`)
+    const builtPages = await readPagesWithoutScripts({
+      site,
+      paths: pages.map(function readPath({ path }) {
+        return path
+      }),
+      readPage: readShareTags,
+    })
 
-      const shareTags = await page.evaluate(readShareTags)
+    expect(builtPages).toHaveLength(pages.length)
 
-      expect(shareTags, shared.path).toEqual([
+    for (const { path, shareTags } of builtPages) {
+      const shared = pages.find(function isSamePage(page) {
+        return page.path == path
+      })
+
+      expect(shareTags, path).toEqual([
         expect.any(String),
         `${siteUrl}${shared.address}`,
         `${siteUrl}/pictures/${shared.picture}.jpg`,
         'summary_large_image',
       ])
-      expect(shareTags[0], shared.path).not.toBe('')
+      expect(shareTags[0], path).not.toBe('')
     }
   }, 120_000)
 
@@ -134,6 +151,29 @@ function describePicturesAndTexts() {
       expect(list, name).toContain(
         `- [${pageTitle}](${siteUrl}/components/${name}.md): `,
       )
+    }
+  })
+
+  test('the list for assistants leads to every other page too', async function leadsToEveryPage() {
+    const pagesForSearch = await listPagesForSearch()
+    const otherPaths = pagesForSearch
+      .map(function readPath({ address }) {
+        return address
+      })
+      .filter(function isOtherPage(path) {
+        return path != '/' && path.startsWith('/components') == false
+      })
+    const otherPages = await readPagesWithoutScripts({
+      site,
+      paths: otherPaths,
+      readPage: readDescription,
+    })
+    const list = readBuiltFile('/llms.txt')
+
+    expect(otherPages.length).toBeGreaterThan(0)
+
+    for (const { path, description } of otherPages) {
+      expect(list).toContain(`](${siteUrl}${path}): ${description}`)
     }
   })
 }
