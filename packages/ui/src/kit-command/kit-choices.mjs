@@ -489,4 +489,5 @@ export const kitChoices = [
   'paper-bird-scene',
   'falling-letters-scene',
   'account-switcher',
+  'signed-in-devices',
 ]

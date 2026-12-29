@@ -184,6 +184,7 @@ import { KanbanBoardCardPicture } from '@/docs/card-pictures/lists-and-tables/ka
 import { ListFooterCardPicture } from '@/docs/card-pictures/lists-and-tables/list-footer-card-picture'
 import { ReorderListCardPicture } from '@/docs/card-pictures/lists-and-tables/reorder-list-card-picture'
 import { SectionListCardPicture } from '@/docs/card-pictures/lists-and-tables/section-list-card-picture'
+import { SignedInDevicesCardPicture } from '@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture'
 import { SwipeActionCardPicture } from '@/docs/card-pictures/lists-and-tables/swipe-action-card-picture'
 import { TableCardPicture } from '@/docs/card-pictures/lists-and-tables/table-card-picture'
 import { TimelineCardPicture } from '@/docs/card-pictures/lists-and-tables/timeline-card-picture'
@@ -482,6 +483,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/candlestick-chart': CandlestickChartCardPicture,
   '/components/grouped-bars': GroupedBarsCardPicture,
   '/components/file-browser': FileBrowserCardPicture,
+  '/components/signed-in-devices': SignedInDevicesCardPicture,
   '/components/comment-thread': CommentThreadCardPicture,
   '/components/document-viewer': DocumentViewerCardPicture,
   '/components/chip-group': ChipGroupCardPicture,

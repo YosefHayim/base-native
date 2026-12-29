@@ -183,6 +183,7 @@ import { kanbanBoardPlayground } from '@/docs/playgrounds/lists-and-tables/kanba
 import { listFooterPlayground } from '@/docs/playgrounds/lists-and-tables/list-footer'
 import { reorderListPlayground } from '@/docs/playgrounds/lists-and-tables/reorder-list'
 import { sectionListPlayground } from '@/docs/playgrounds/lists-and-tables/section-list'
+import { signedInDevicesPlayground } from '@/docs/playgrounds/lists-and-tables/signed-in-devices'
 import { swipeActionPlayground } from '@/docs/playgrounds/lists-and-tables/swipe-action'
 import { tablePlayground } from '@/docs/playgrounds/lists-and-tables/table'
 import { timelinePlayground } from '@/docs/playgrounds/lists-and-tables/timeline'
@@ -506,6 +507,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/candlestick-chart': candlestickChartPlayground,
   '/components/grouped-bars': groupedBarsPlayground,
   '/components/file-browser': fileBrowserPlayground,
+  '/components/signed-in-devices': signedInDevicesPlayground,
   '/components/comment-thread': commentThreadPlayground,
   '/components/document-viewer': documentViewerPlayground,
   '/components/chip-group': chipGroupPlayground,

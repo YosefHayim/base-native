@@ -61,6 +61,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     inTitle: 'Sign-in and login screen',
     others: ['Login screen template'],
   },
+  '/components/signed-in-devices': {
+    inTitle: 'Signed-in devices',
+    others: ['Active sessions', 'Session manager'],
+  },
   '/components/sort-deck': {
     inTitle: 'Tinder-style swipe cards',
     others: ['Tinder swipe cards'],

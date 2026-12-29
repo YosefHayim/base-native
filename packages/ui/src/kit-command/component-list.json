@@ -1904,6 +1904,13 @@
     "page": "https://touchmade.dev/components/file-browser"
   },
   {
+    "name": "signed-in-devices",
+    "title": "Signed-in devices",
+    "group": "Data",
+    "description": "Every device that is signed in, with its place and when it was used last. Sign one out, or all others at once.",
+    "page": "https://touchmade.dev/components/signed-in-devices"
+  },
+  {
     "name": "stacked-meter",
     "title": "Stacked meter",
     "group": "Data",

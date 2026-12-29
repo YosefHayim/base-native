@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-68 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+69 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -388,6 +388,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - For getting around: account switcher, menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
 - For places: places map, dot globe
 - For movement: glow border, tilt card, rotating words
+- For safe accounts: signed-in devices
 - For learning and sport: flashcards, interval timer
 - Whole screens: notifications, privacy choices, two-factor sign in
 

@@ -1717,6 +1717,12 @@
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
     },
+    "npx touchmade add signed-in-devices": {
+      "files": 75,
+      "kilobytes": 297,
+      "needsSvg": true,
+      "sourceFile": "lists-and-tables/signed-in-devices.tsx"
+    },
     "npx touchmade add skeleton": {
       "files": 23,
       "kilobytes": 79,

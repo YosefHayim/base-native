@@ -337,6 +337,7 @@ const writtenGroups = [
       { href: '/components/candlestick-chart', name: 'Candlestick chart' },
       { href: '/components/grouped-bars', name: 'Grouped bars' },
       { href: '/components/file-browser', name: 'File browser' },
+      { href: '/components/signed-in-devices', name: 'Signed-in devices' },
       { href: '/components/stacked-meter', name: 'Stacked meter' },
       { href: '/components/gauge', name: 'Gauge' },
       { href: '/components/live-chart', name: 'Live chart' },

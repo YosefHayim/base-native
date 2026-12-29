@@ -386,6 +386,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     moving: readKitShapes('folder'),
     movement: growFrom({ x: 12, y: 19 }),
   },
+  'signed-in-devices': {
+    // A laptop, and a phone in front of it that is signed out.
+    still: [
+      box({ x: 4.5, y: 4, width: 15, height: 10.5, corner: 2.5 }),
+      line('M2.75 18h9.5'),
+    ],
+    moving: [box({ x: 14.25, y: 9.5, width: 7, height: 11.5, corner: 2 })],
+    movement: slide({ x: 2 }),
+    isInFront: true,
+  },
   'stacked-meter': {
     still: [
       box({ x: 2.75, y: 6, width: 18.5, height: 6, corner: 3 }),
