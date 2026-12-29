@@ -275,7 +275,14 @@ describe('looking before you add', function describeLooking() {
       env: { ...process.env, NO_COLOR: undefined, FORCE_COLOR: '1' },
     })
 
-    expect(inTerminal.stdout).toContain('\u001B[31m- ')
+    const changedLine = inTerminal.stdout
+      .split('\n')
+      .find(function isMyLine(line) {
+        return line.includes('my own button')
+      })
+
+    expect(changedLine).toContain('\u001B[31m- ')
+    expect(changedLine).toContain('\u001B[31m// my own button')
     expect(run(['add', 'button', '--diff']).stdout).not.toContain('\u001B[')
   })
 
