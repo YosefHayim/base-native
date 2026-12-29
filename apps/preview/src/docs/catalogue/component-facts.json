@@ -2042,8 +2042,13 @@
       "sourceFile": "screens/two-factor-screen.tsx"
     },
     "npx touchmade add typewriter": {
+<<<<<<< train-6
       "files": 20,
       "kilobytes": 75,
+=======
+      "files": 19,
+      "kilobytes": 76,
+>>>>>>> stories-in-folders
       "needsSvg": false,
       "sourceFile": "motion/typewriter.tsx"
     },

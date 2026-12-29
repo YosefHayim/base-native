@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { countShownLetters, isLastStep, moveOn } from './typewriter'
+import { countShownLetters, isLastStep, moveOn, typeFor } from './typewriter'
 
 const firstStep = { lineIndex: 0, letterCount: 0, isErasing: false }
 
@@ -46,6 +46,38 @@ describe('a typewriter', function describeTypewriter() {
       'line 0: 0',
       'line 0: 1',
     ])
+  })
+
+  test('shows every letter that is due when a slow phone comes late', function catchesUp() {
+    const plan = { letterCounts: [8, 6], isLooping: false }
+    const step = { lineIndex: 0, letterCount: 2, isErasing: false }
+
+    function countLettersAfter(passedMilliseconds: number) {
+      const nextStep = typeFor({
+        step,
+        plan,
+        lettersPerSecond: 10,
+        passedMilliseconds,
+      })
+
+      return nextStep.letterCount
+    }
+
+    expect(countLettersAfter(100)).toBe(3)
+    expect(countLettersAfter(350)).toBe(5)
+  })
+
+  test('stops at the last letter however late the phone comes', function stopsLate() {
+    const plan = { letterCounts: [2, 1], isLooping: false }
+
+    expect(
+      typeFor({
+        step: firstStep,
+        plan,
+        lettersPerSecond: 10,
+        passedMilliseconds: 60_000,
+      }),
+    ).toEqual({ lineIndex: 1, letterCount: 1, isErasing: false })
   })
 
   test('has nothing to type without lines', function hasNothing() {
