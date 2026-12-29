@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: nothing broken
-            change: 'true'
+          - name: an early key is lost
+            change: sed -i 's/if (isPressKey \&\& isOurButton/if (false \&\& isPressKey/' src/docs/window/early-presses.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
@@ -42,4 +42,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview build:site
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts visitor-changes-answer section-bar --retry=0
+        run: pnpm exec vitest run --config built-site/vitest.config.mts slow-phone --retry=0
