@@ -23,6 +23,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER, keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
@@ -403,8 +404,7 @@ export function ReorderList<Item extends ReorderListItem>({
 
     liftRow(id, 'finger')
 
-    // Tells Android that the page around the list may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function placeWaitingRow(waitingId: string, pressedPlaceId: string) {
@@ -805,7 +805,7 @@ export function ReorderList<Item extends ReorderListItem>({
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
         onMoveShouldSetResponderCapture={takeLiftedRow}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

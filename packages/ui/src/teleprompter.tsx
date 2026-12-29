@@ -21,6 +21,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { writeDuration } from './duration-text'
 import { Icon, type IconName } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import {
   countAllWords,
   countSecondsLeft,
@@ -257,8 +258,7 @@ export function Teleprompter({
     }
     setIsHeld(true)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function pullText(event: GestureResponderEvent) {

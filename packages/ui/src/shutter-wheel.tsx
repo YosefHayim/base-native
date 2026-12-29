@@ -27,6 +27,7 @@ import {
 } from './dial-turn'
 import { Icon, type IconName } from './icon'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import { keepsLeftOnLeft } from './keeps-left-on-left'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -224,8 +225,7 @@ export function ShutterWheel({
 
     setHeldTurn(turn)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // The values lie on the wheel and follow the finger, so pulling them to the

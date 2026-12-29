@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import { isScreenReaderClick } from './confirm-slider'
+import { KEEP_FINGER } from './keep-finger'
 import { StickerFigure } from './sticker-peel-figure'
 import {
   isPulledFree,
@@ -257,6 +258,8 @@ export function LooseSticker({
     gripTimer.current = setTimeout(grip, GRIP_MILLISECONDS)
 
     onGrab()
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

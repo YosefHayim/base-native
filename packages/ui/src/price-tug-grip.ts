@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GestureResponderEvent } from 'react-native'
-
+import { KEEP_FINGER } from './keep-finger'
 import { keepOnRope } from './price-tug-prices'
 import {
   readPlaceAtShare,
@@ -50,6 +50,8 @@ export function useKnotGrip({
       pulledDown: 0,
       hasMoved: false,
     })
+
+    return KEEP_FINGER
   }
 
   function pullKnot(event: GestureResponderEvent) {

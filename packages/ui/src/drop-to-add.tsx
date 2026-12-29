@@ -46,6 +46,7 @@ import {
   stepGap,
 } from './drop-to-add-rules'
 import { Icon } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import type { SharedWords } from './language'
 import { focusOn } from './menu-button-focus'
 import { canUseNativeDriver } from './native-driver'
@@ -433,8 +434,7 @@ export function DropToAdd<Item extends DropToAddItem>({
 
     drag.current = { pageX, pageY, hasMoved: false }
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function carryPlus(event: GestureResponderEvent) {

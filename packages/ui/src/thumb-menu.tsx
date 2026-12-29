@@ -41,6 +41,7 @@ import {
   readStyleLeft,
   watchHeldClicks,
 } from './thumb-menu-page'
+import { useHeldFinger } from './use-held-finger'
 import { useWords } from './use-words'
 
 export type { ThumbMenuAction }
@@ -404,6 +405,13 @@ export function ThumbMenu(props: ThumbMenuProps) {
     }
   }
 
+  const { contentTouches, frameTouches } = useHeldFinger({
+    isHeldOpen: function isOpenedByHold() {
+      return isHeldOpen.current
+    },
+    onLose: close,
+  })
+
   function readLeft(left: number, width: number) {
     return readStyleLeft({ left, width, screenWidth: screen.width })
   }
@@ -523,18 +531,12 @@ export function ThumbMenu(props: ThumbMenuProps) {
   }
 
   return (
-    <View style={style} {...watchers}>
+    <View style={style} {...watchers} {...frameTouches}>
       <View
         accessibilityActions={spokenActions}
         accessibilityLabel={label}
         onAccessibilityAction={runSpokenAction}
-        onMoveShouldSetResponderCapture={function takeOverFromChild() {
-          return isHeldOpen.current
-        }}
-        onResponderTerminate={close}
-        onResponderTerminationRequest={function giveTouchToScrolling() {
-          return isHeldOpen.current == false
-        }}
+        {...contentTouches}
         onStartShouldSetResponder={function takeTouch() {
           return disabled == false
         }}

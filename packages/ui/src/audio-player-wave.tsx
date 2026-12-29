@@ -27,6 +27,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import {
   type BarSizes,
   countBars,
@@ -153,6 +154,8 @@ export function AudioPlayerWave({
       lastPlace: locationX,
       isScrubbing: false,
     }
+
+    return KEEP_FINGER
   }
 
   function startScrubbing(place: number) {

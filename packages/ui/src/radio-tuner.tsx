@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   findNearestStation,
@@ -398,6 +399,8 @@ function Tuner({
       setPosition(stoppedAt)
     })
     setMotion('pulled')
+
+    return KEEP_FINGER
   }
 
   // Every small move counts on its own, so new lines under the finger change

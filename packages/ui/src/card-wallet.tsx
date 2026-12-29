@@ -23,6 +23,7 @@ import {
 import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useOwnValue } from './use-own-value'
@@ -370,7 +371,7 @@ function usePullDown({ pull, isMotionReduced, onPutBack }: PullDown) {
   function startPull() {
     setIsPulling(true)
 
-    return true
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

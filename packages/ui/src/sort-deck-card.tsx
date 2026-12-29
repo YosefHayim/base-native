@@ -28,6 +28,7 @@ import {
 } from './sort-deck-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useSidewaysDrag } from './use-sideways-drag'
 
 interface SortDeckCardProps {
   content: ReactNode
@@ -187,14 +188,15 @@ export function SortDeckCard({
     return isTop && disabled == false
   }
 
-  // Without an up side, a finger moving up or down is scrolling the page.
-  function mayScrollInstead() {
-    const { start, latest } = finger.current
-    const movedDown = Math.abs(latest.pageY - start.pageY)
-    const movedSideways = Math.abs(latest.pageX - start.pageX)
-
-    return sides.up == null && movedDown > movedSideways
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // Without an up side, a finger moving up or down is scrolling the page.
+    alsoGoesUp: sides.up != null,
+    canStart: canTake,
+    onStart: takeHold,
+    onMove: follow,
+    onEnd: letGo,
+    onLose: giveBack,
+  })
 
   let turnDirection = 1
 
@@ -303,6 +305,7 @@ export function SortDeckCard({
       importantForAccessibility={pickImportance(isTop == false)}
       pointerEvents={pickPointerEvents(isTop)}
       style={[looks.slot, layerStyle, depthStyle]}
+      {...frameTouches}
     >
       <Animated.View
         style={[
@@ -311,12 +314,7 @@ export function SortDeckCard({
           isTop && sides.up == null && SCROLL_LOOK,
           flightStyle,
         ]}
-        onResponderGrant={takeHold}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onResponderTerminate={giveBack}
-        onResponderTerminationRequest={mayScrollInstead}
-        onStartShouldSetResponder={canTake}
+        {...pictureTouches}
       >
         <View
           pointerEvents="none"

@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import {
   keepRatingInRange,
@@ -101,6 +102,8 @@ export function RatingInput({
     slide.current = { startX: locationX, startPageX: pageX, hasMoved: false }
     setHoveredRating(null)
     setSlidRating(readRatingAt(locationX))
+
+    return KEEP_FINGER
   }
 
   function readSlidRating(event: GestureResponderEvent) {

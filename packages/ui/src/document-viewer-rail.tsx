@@ -11,6 +11,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { DocumentViewerWords } from './document-viewer-words'
+import { KEEP_FINGER } from './keep-finger'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { neverScrolls } from './web-touches'
@@ -79,6 +80,8 @@ export function DocumentRail({
     })
     setIsHeld(true)
     onFlyingChange(true)
+
+    return KEEP_FINGER
   }
 
   function moveGrip(event: GestureResponderEvent) {

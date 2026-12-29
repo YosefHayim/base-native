@@ -24,6 +24,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
@@ -838,7 +839,7 @@ export function SortableGrid<Item extends SortableGridItem>({
         aria-label={label}
         onLayout={measureGrid}
         onMoveShouldSetResponderCapture={takeLiftedItem}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

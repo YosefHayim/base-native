@@ -13,6 +13,7 @@ import { Announcement } from './announcement'
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { Text } from './text'
 import { useAppInFront } from './use-app-in-front'
@@ -197,8 +198,7 @@ export function WaitingShutter({
     hold()
     setPullStart(event.nativeEvent.pageY)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

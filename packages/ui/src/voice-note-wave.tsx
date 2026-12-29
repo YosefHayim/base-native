@@ -13,6 +13,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import {
   countBars,
   pickBarSizes,
@@ -285,6 +286,8 @@ export function VoiceNoteWaveTrack({
 
     grab.current = { what, pageX, seconds: pointSeconds }
     moveTo(what, pointSeconds)
+
+    return KEEP_FINGER
   }
 
   function drag(event: GestureResponderEvent) {

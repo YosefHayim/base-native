@@ -21,6 +21,7 @@ import {
   useVibration,
 } from './design-provider'
 import { drawInsideRing } from './inside-ring'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -281,6 +282,8 @@ export function TapeMeasure({
       setPosition(stoppedAt)
     })
     setMotion('pulled')
+
+    return KEEP_FINGER
   }
 
   function pull(event: GestureResponderEvent) {

@@ -17,6 +17,7 @@ import {
   type Thread,
 } from './gradient-picker-beads'
 import { Icon } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import { neverScrolls } from './web-touches'
 
 export interface PulledBead {
@@ -173,6 +174,8 @@ export function Bead({
 
     start.current = { x: pageX, y: pageY }
     onChoose(bead.id)
+
+    return KEEP_FINGER
   }
 
   function carry(event: GestureResponderEvent) {

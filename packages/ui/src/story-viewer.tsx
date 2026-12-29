@@ -452,6 +452,10 @@ function StoryStage({
     cardRef.current?.measureInWindow(function rememberLeft(left) {
       cardLeft.current = left
     })
+
+    // Inside a page, a finger that moves down still scrolls it. On the whole
+    // screen there is no page, and the finger pulls the story away.
+    return stage == 'screen'
   }
 
   function followTouch(event: GestureResponderEvent) {

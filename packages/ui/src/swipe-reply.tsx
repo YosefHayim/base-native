@@ -20,6 +20,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Icon } from './icon'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import { CloseMark } from './marks'
 import { Fold } from './swipe-reply-fold'
@@ -186,6 +187,7 @@ export function SwipeReply({
   const pullTouches = {
     onStartShouldSetResponderCapture: rememberFirstTouch,
     onMoveShouldSetResponder: canTakeMove,
+    onResponderGrant: keepFinger,
     onResponderMove: followFinger,
     onResponderRelease: letGo,
     onResponderTerminate: goBack,

@@ -40,6 +40,7 @@ import {
   readPercent,
   startShakeTrack,
 } from './developing-photo-time'
+import { KEEP_FINGER } from './keep-finger'
 import type { SharedWords, SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -306,6 +307,8 @@ export function DevelopingPhoto({
     dragStart.current = { pageX, pageY }
     shakeTrack.current = startShakeTrack(pageX)
     hasJustDragged.current = true
+
+    return KEEP_FINGER
   }
 
   function shake(event: GestureResponderEvent) {

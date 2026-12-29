@@ -14,6 +14,7 @@ import {
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -312,6 +313,7 @@ export function ReceiptPrinter({
   const pullTouches = {
     onStartShouldSetResponderCapture: rememberStart,
     onMoveShouldSetResponder: isPullingDown,
+    onResponderGrant: keepFinger,
     onResponderMove: followPull,
     onResponderRelease: finishPull,
     onResponderTerminate: letGo,

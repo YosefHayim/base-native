@@ -31,6 +31,7 @@ import {
   readVisibleSide,
 } from './turning-medal-rules'
 import { useMovingPose } from './use-moving-pose'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -230,14 +231,17 @@ export function TurningMedal({
     setIsHeld(false)
   }
 
-  // Before it turns, a finger that moves down may still scroll the page.
-  function maySomebodyElseTakeTouch() {
-    return hand.current?.hasMoved != true
-  }
-
   function canTakeTouch() {
     return disabled == false
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: takeMedal,
+    onMove: turnWithHand,
+    onEnd: letGo,
+    onLose: loseTouch,
+  })
 
   function turnOver() {
     if (disabled == false) {
@@ -274,7 +278,10 @@ export function TurningMedal({
   const metalColor = metal ?? design.primary
 
   return (
-    <View style={[looks.outside, disabled && looks.off, style]}>
+    <View
+      style={[looks.outside, disabled && looks.off, style]}
+      {...frameTouches}
+    >
       <View
         accessibilityHint={words.turn}
         accessibilityLabel={describeSide(readSide(halfTurns))}
@@ -283,14 +290,9 @@ export function TurningMedal({
         accessible
         onAccessibilityTap={turnOver}
         onKeyDown={handleKeyDown}
-        onResponderGrant={takeMedal}
-        onResponderMove={turnWithHand}
-        onResponderRelease={letGo}
-        onResponderTerminate={loseTouch}
-        onResponderTerminationRequest={maySomebodyElseTakeTouch}
-        onStartShouldSetResponder={canTakeTouch}
         style={[looks.medal, { width: size, height: size }]}
         tabIndex={0}
+        {...pictureTouches}
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
       >
         <View style={looks.untouchable}>

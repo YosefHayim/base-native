@@ -32,6 +32,7 @@ import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -489,6 +490,14 @@ function SplitBars({
     press.current = null
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: takeTouch,
+    onStart: startPress,
+    onMove: slideOver,
+    onEnd: endPress,
+    onLose: losePress,
+  })
+
   function step(change: number) {
     const nextNumber = chosenNumber + change
 
@@ -571,29 +580,26 @@ function SplitBars({
   }
 
   return (
-    <View
-      accessibilityActions={BAR_ACTIONS}
-      accessibilityLabel={words.bars}
-      accessibilityRole="adjustable"
-      accessible={true}
-      aria-valuemax={splitCount}
-      aria-valuemin={WHOLE_RUN}
-      aria-valuenow={chosenNumber}
-      aria-valuetext={spokenWords}
-      onAccessibilityAction={handleAction}
-      onKeyDown={handleKeyDown}
-      onLayout={rememberWidth}
-      onResponderGrant={startPress}
-      onResponderMove={slideOver}
-      onResponderRelease={endPress}
-      onResponderTerminate={losePress}
-      onResponderTerminationRequest={giveTouchToScrolling}
-      onStartShouldSetResponder={takeTouch}
-      role="slider"
-      style={looks.bars}
-      tabIndex={0}
-    >
-      {run.splits.map(renderBar)}
+    <View {...frameTouches}>
+      <View
+        accessibilityActions={BAR_ACTIONS}
+        accessibilityLabel={words.bars}
+        accessibilityRole="adjustable"
+        accessible={true}
+        aria-valuemax={splitCount}
+        aria-valuemin={WHOLE_RUN}
+        aria-valuenow={chosenNumber}
+        aria-valuetext={spokenWords}
+        onAccessibilityAction={handleAction}
+        onKeyDown={handleKeyDown}
+        onLayout={rememberWidth}
+        role="slider"
+        style={looks.bars}
+        tabIndex={0}
+        {...pictureTouches}
+      >
+        {run.splits.map(renderBar)}
+      </View>
     </View>
   )
 }
@@ -726,10 +732,6 @@ function pickBarWords(number: number, splitCount: number): string {
 
 function takeTouch() {
   return true
-}
-
-function giveTouchToScrolling() {
-  return Platform.OS != 'web'
 }
 
 function useReplay(runSeconds: number) {

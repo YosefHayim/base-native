@@ -17,6 +17,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import { keepsLeftOnLeft } from './keeps-left-on-left'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
@@ -419,8 +420,7 @@ export function TossBin({
       startHold(topThing, event)
     }
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function pullBall(event: GestureResponderEvent) {
@@ -608,8 +608,7 @@ export function TossBin({
           function holdThing(event: GestureResponderEvent) {
             startHold(thing, event)
 
-            // On Android this stops the page from scrolling under the finger.
-            return true
+            return KEEP_FINGER
           }
 
           function moveThing(event: GestureResponderEvent) {

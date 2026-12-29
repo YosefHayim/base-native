@@ -24,6 +24,7 @@ import {
   roundSpan,
   type SpanPart,
 } from './grouped-bars-span'
+import { KEEP_FINGER } from './keep-finger'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
@@ -148,6 +149,8 @@ export function GroupedBarsStrip({
 
     drag.current = { span, part, startX: pageX }
     setIsDragged(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

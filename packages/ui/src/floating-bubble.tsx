@@ -43,6 +43,7 @@ import {
   readStretch,
 } from './floating-bubble-rules'
 import { FloatingBubbleTarget } from './floating-bubble-target'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import { pickPhoneDirection } from './moving-number'
 import { UnreadCount } from './unread-count'
@@ -469,6 +470,7 @@ function PlacedBubble({
 
       <View
         onMoveShouldSetResponderCapture={isDragged}
+        onResponderGrant={keepFinger}
         onResponderMove={followFinger}
         onResponderRelease={letGo}
         onResponderTerminate={comeBack}

@@ -15,6 +15,7 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { FROST_SIZE } from './frozen-card-ferns'
 import { Frost, ICE, RUB_WIDTH } from './frozen-card-frost'
 import { type FrostPose, moveFrost } from './frozen-card-rules'
+import { KEEP_FINGER } from './keep-finger'
 import { FallingFlakes, useFlakes } from './scratch-card-flakes'
 import {
   findScratchedCells,
@@ -204,8 +205,7 @@ export function FrozenCard({
     addToRubbed(`M${finger.x} ${finger.y}l0.1 0`)
     rubTo(finger)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function growRub(event: GestureResponderEvent) {

@@ -13,6 +13,7 @@ import {
 import type { CameraZoomStep } from './camera-capture-zoom'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
@@ -94,6 +95,8 @@ export function CameraZoomBar({
       hasMoved: false,
     }
     setIsHeld(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

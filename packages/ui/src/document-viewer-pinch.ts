@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useRef } from 'react'
 import type { GestureResponderEvent } from 'react-native'
 
 import type { DeskPoint } from './document-viewer-rules'
+import { KEEP_FINGER } from './keep-finger'
 import { readPageElement } from './reorder-list-page'
 
 // How far two fingers are apart, and the point between them.
@@ -37,6 +38,8 @@ export function usePinch(answers: PinchAnswers) {
   function rememberStart(event: GestureResponderEvent) {
     startFingers.current = readFingers(event)
     lastTap.current = null
+
+    return KEEP_FINGER
   }
 
   function stretch(event: GestureResponderEvent) {

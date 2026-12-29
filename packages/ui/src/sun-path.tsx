@@ -130,7 +130,7 @@ export function SunPath({
   const minute = keepInDay(currentMinute)
   const spokenTime = formatTime(minute)
 
-  const { isDragging, sliderSettings } = useMinuteSlider({
+  const { isDragging, sliderSettings, frameTouches } = useMinuteSlider({
     minute,
     step,
     width,
@@ -171,7 +171,7 @@ export function SunPath({
   } as const
 
   return (
-    <View style={[looks.root, style]}>
+    <View style={[looks.root, style]} {...frameTouches}>
       <View
         accessible
         onLayout={rememberWidth}

@@ -12,6 +12,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER } from './keep-finger'
 import type { SharedWords, SomeWords } from './language'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -124,8 +125,7 @@ export function SignaturePad({
     setStrokeInHand([firstPoint])
     onStrokeStart?.()
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function growStroke(event: GestureResponderEvent) {

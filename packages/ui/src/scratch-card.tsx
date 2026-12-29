@@ -24,6 +24,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { FallingFlakes, useFlakes } from './scratch-card-flakes'
@@ -236,8 +237,7 @@ function ScratchCover({
     addToScratches(`M${start.x} ${start.y}l0.1 0`)
     scratchTo(finger)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function growScratch(event: GestureResponderEvent) {

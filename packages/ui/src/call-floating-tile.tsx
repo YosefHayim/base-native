@@ -19,6 +19,7 @@ import {
 } from './call-rules'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { keepFinger } from './keep-finger'
 import { pickPhoneDirection } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -166,6 +167,7 @@ export function CallFloatingTile({
   const touches = {
     onStartShouldSetResponderCapture: rememberFirstTouch,
     onMoveShouldSetResponderCapture: isDragged,
+    onResponderGrant: keepFinger,
     onResponderMove: followFinger,
     onResponderRelease: letGo,
     onResponderTerminate: letGo,

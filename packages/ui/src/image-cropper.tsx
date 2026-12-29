@@ -51,6 +51,7 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
@@ -316,8 +317,7 @@ export function ImageCropper({
       stageY: pageY - locationY,
     })
 
-    // Tells Android that the list around the photo may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // A finger that lands or leaves starts a new measure from where the photo is.

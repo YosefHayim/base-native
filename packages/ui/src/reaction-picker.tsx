@@ -49,6 +49,7 @@ import {
   readStyleLeft,
   watchHeldClicks,
 } from './thumb-menu-page'
+import { useHeldFinger } from './use-held-finger'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -440,6 +441,13 @@ export function ReactionPicker({
     return readStyleLeft({ left, width, screenWidth: screen.width })
   }
 
+  const { contentTouches, frameTouches } = useHeldFinger({
+    isHeldOpen: function isOpenedByHold() {
+      return isHeldOpen.current
+    },
+    onLose: close,
+  })
+
   function showPicker({ message, row, isWholeChoice }: OpenPicker) {
     const isLeaving = flight != null
     const liftedPlace = {
@@ -532,18 +540,12 @@ export function ReactionPicker({
   }
 
   return (
-    <View style={[looks.outside, style]} {...watchers}>
+    <View style={[looks.outside, style]} {...watchers} {...frameTouches}>
       <View
         accessibilityActions={spokenActions}
         accessibilityLabel={label}
         onAccessibilityAction={runSpokenAction}
-        onMoveShouldSetResponderCapture={function takeOverFromChild() {
-          return isHeldOpen.current
-        }}
-        onResponderTerminate={close}
-        onResponderTerminationRequest={function giveTouchToScrolling() {
-          return isHeldOpen.current == false
-        }}
+        {...contentTouches}
         onStartShouldSetResponder={function takeTouch() {
           return disabled == false
         }}

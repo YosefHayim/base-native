@@ -27,6 +27,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FirstFrameRules } from './first-frame-rules'
 import { Icon, type IconName } from './icon'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import { SplitViewDivider } from './split-view-divider'
 import { giveFocusBack, readFocusedElement } from './split-view-focus'
@@ -454,6 +455,8 @@ function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
     event.preventDefault()
     start.current = event.nativeEvent.pageX
     latest.current = { share: 0, time: Date.now(), speed: 0 }
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

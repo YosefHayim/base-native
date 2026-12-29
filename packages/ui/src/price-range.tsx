@@ -18,6 +18,7 @@ import { ChartShape } from './chart-shape'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { PriceField } from './price-range-fields'
 import {
@@ -220,6 +221,8 @@ export function PriceRange({
 
     setHeldPart(part)
     follow(event)
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

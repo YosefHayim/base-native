@@ -22,6 +22,7 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepFinger } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import {
   describeMelt,
@@ -449,6 +450,7 @@ function usePull(isMotionReduced: boolean) {
   const pullHandlers = {
     onStartShouldSetResponderCapture: rememberFinger,
     onMoveShouldSetResponderCapture: claimPull,
+    onResponderGrant: keepFinger,
     onResponderMove: followFinger,
     onResponderRelease: letGo,
     onResponderTerminate: letGo,

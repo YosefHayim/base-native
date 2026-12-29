@@ -139,7 +139,7 @@ export function TideChart({
   const formatHeight = passedFormatHeight ?? writeMeters
   const statusWords = describeStatus()
 
-  const { isDragging, sliderSettings } = useMinuteSlider({
+  const { isDragging, sliderSettings, frameTouches } = useMinuteSlider({
     minute,
     step,
     width,
@@ -258,7 +258,7 @@ export function TideChart({
   }
 
   return (
-    <View style={[looks.root, style]}>
+    <View style={[looks.root, style]} {...frameTouches}>
       <View
         accessible
         onLayout={rememberWidth}

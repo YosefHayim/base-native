@@ -24,6 +24,7 @@ import {
   readValueAfterKey,
   readValueAtTurn,
 } from './dial-turn'
+import { KEEP_FINGER } from './keep-finger'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
@@ -160,6 +161,8 @@ export function Dial({
     }
 
     turnKnob(startTurn)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

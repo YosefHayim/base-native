@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { useModalRoom } from './modal-room'
 import { canUseNativeDriver } from './native-driver'
 import { StepTrayCard, type StepTrayCardProps } from './step-tray-card'
@@ -130,7 +131,7 @@ export function StepTrayWindow({
       downSpeed: 0,
     }
 
-    return true
+    return KEEP_FINGER
   }
 
   function pullTray(event: GestureResponderEvent) {

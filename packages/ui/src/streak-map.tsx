@@ -14,6 +14,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import {
@@ -428,7 +429,7 @@ export function StreakMap({
         onAccessibilityAction={handleScreenReaderAction}
         onKeyDown={handleKeyDown}
         onMoveShouldSetResponderCapture={isSlidAcross}
-        onResponderGrant={keepPageStill}
+        onResponderGrant={keepFinger}
         onResponderMove={readDayBelowFinger}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={forgetLastPress}
@@ -506,10 +507,6 @@ const webTouches: ViewStyle = Platform.select({
   web: { ...scrollsUpAndDown, userSelect: 'none' },
   default: {},
 })
-
-function keepPageStill() {
-  return true
-}
 
 function keepTouch() {
   return false

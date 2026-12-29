@@ -6,8 +6,8 @@ import {
   type PointerEvent,
   useAnimatedValue,
 } from 'react-native'
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
-
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ToastEdge = 'top' | 'bottom'
@@ -123,6 +123,8 @@ export function useSwipeAway({
     across.stopAnimation()
     down.stopAnimation()
     setIsSwiping(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

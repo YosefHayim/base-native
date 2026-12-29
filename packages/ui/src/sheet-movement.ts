@@ -8,7 +8,7 @@ import {
   useAnimatedValue,
   useWindowDimensions,
 } from 'react-native'
-
+import { KEEP_FINGER } from './keep-finger'
 import {
   CLOSED_SHARE,
   type DragTouch,
@@ -198,6 +198,8 @@ export function useSheetMovement({
     if (isKeyboardUp) {
       Keyboard.dismiss()
     }
+
+    return KEEP_FINGER
   }
 
   function dragSheet(event: GestureResponderEvent) {

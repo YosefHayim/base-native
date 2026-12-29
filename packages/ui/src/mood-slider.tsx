@@ -15,6 +15,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { keepBetween } from './keep-between'
+import { KEEP_FINGER } from './keep-finger'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
@@ -161,6 +162,8 @@ export function MoodSlider({
       isTap: true,
       isFollowing: false,
     }
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

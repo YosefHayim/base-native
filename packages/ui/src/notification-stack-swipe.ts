@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Animated, type GestureResponderEvent } from 'react-native'
-
+import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { isSwipedAway } from './use-swipe-away'
@@ -68,6 +68,8 @@ export function useCardSwipe({ shift, disabled, onSwipedAway }: SwipeSettings) {
   function startSwipe() {
     hasSwiped.current = true
     shift.stopAnimation()
+
+    return KEEP_FINGER
   }
 
   function followFinger({ nativeEvent }: GestureResponderEvent) {

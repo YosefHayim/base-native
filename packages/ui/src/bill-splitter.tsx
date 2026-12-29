@@ -48,6 +48,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
@@ -345,6 +346,8 @@ export function BillSplitter({
 
     function handleTouch(event: GestureResponderEvent) {
       takeBorder(borderIndex, event)
+
+      return KEEP_FINGER
     }
 
     function handleKeyDown(event: KeyDownEvent) {

@@ -18,6 +18,7 @@ import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { PlayButton } from './play-button'
 import { Text } from './text'
@@ -260,10 +261,13 @@ export function VideoTrimmer({
 
     if (part == 'playhead') {
       placePlayhead(seconds)
-      return
+
+      return KEEP_FINGER
     }
 
     placeHandle(part, seconds)
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

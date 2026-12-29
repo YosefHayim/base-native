@@ -23,6 +23,7 @@ import {
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -301,6 +302,8 @@ export function ConfirmSlider({
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
       dragStart.current = { pageX, progress: stoppedProgress }
     })
+
+    return KEEP_FINGER
   }
 
   function readProgress(event: GestureResponderEvent) {

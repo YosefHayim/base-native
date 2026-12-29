@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { keepInText, readPlaceAfterKey } from './teleprompter-pace'
 import { useRightToLeft } from './use-right-to-left'
 import { neverScrolls } from './web-touches'
@@ -72,8 +73,7 @@ export function PlaceLine({
     onHoldChange(true)
     moveToFinger(pageX)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

@@ -20,6 +20,7 @@ import {
   isSameTimes,
 } from './day-agenda-places'
 import { useVibration } from './design-provider'
+import { keepFinger } from './keep-finger'
 
 export interface EventHandle {
   id: string
@@ -406,9 +407,7 @@ export function useAgendaDrag({
 
       return true
     },
-    onResponderGrant: function stopNativeScrolling() {
-      return true
-    },
+    onResponderGrant: keepFinger,
     onResponderMove: follow,
     onResponderRelease: release,
     onResponderTerminate: letGo,

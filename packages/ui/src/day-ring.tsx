@@ -45,6 +45,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
@@ -291,7 +292,7 @@ export function DayRing({
     const grip = readGrip({ across, down })
 
     if (grip == null) {
-      return
+      return false
     }
 
     drag.current = {
@@ -305,6 +306,8 @@ export function DayRing({
     }
 
     setHeldGrip(grip)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

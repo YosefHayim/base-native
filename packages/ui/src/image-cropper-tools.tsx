@@ -16,6 +16,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
+import { KEEP_FINGER } from './keep-finger'
 import { Text } from './text'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -218,6 +219,8 @@ function AdjustBar({
 
     drag.current = { pageX, across: locationX, amount, hasMoved: false }
     onHeldChange(true)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

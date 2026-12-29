@@ -21,6 +21,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import { KEEP_FINGER } from './keep-finger'
 import { isSpringStill, moveSpring, type Spring } from './moving-marker-shape'
 import {
   readKeyTarget,
@@ -92,8 +93,7 @@ export function ThumbWheel({
     drag.current = { startPageY: event.nativeEvent.pageY, startValue: value }
     setHeldValue(value)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function roll(event: GestureResponderEvent) {

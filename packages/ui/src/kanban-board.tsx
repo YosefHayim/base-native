@@ -65,6 +65,7 @@ import {
   englishKanbanBoardWords,
   type KanbanBoardWords,
 } from './kanban-board-words'
+import { keepFinger } from './keep-finger'
 import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
@@ -934,7 +935,7 @@ export function KanbanBoard<Card extends KanbanCard>({
         aria-label={label}
         onLayout={measureFrame}
         onMoveShouldSetResponderCapture={takeLiftedCard}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

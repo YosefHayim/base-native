@@ -26,6 +26,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
+import { KEEP_FINGER } from './keep-finger'
 import type { SharedWords, SomeWords } from './language'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
@@ -473,7 +474,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     if (spread > 0) {
       beginFingerPinch(event, spread)
-      return
+
+      return KEEP_FINGER
     }
 
     if (sweep.current == null) {
@@ -481,6 +483,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
       beginSweep(touched?.index ?? 0)
     }
+
+    return KEEP_FINGER
   }
 
   function beginFingerPinch(event: GestureResponderEvent, spread: number) {

@@ -16,6 +16,7 @@ import {
   writeAmount,
 } from './image-picker-amounts'
 import { drawInsideRing } from './inside-ring'
+import { KEEP_FINGER } from './keep-finger'
 import { scrollsUpAndDown } from './web-touches'
 
 interface PhotoSlideAreaProps {
@@ -87,6 +88,8 @@ export function PhotoSlideArea({
     holdTimer.current = setTimeout(function showOriginal() {
       onOriginalShownChange(true)
     }, HOLD_MILLISECONDS)
+
+    return KEEP_FINGER
   }
 
   function followTouch(event: GestureResponderEvent) {
