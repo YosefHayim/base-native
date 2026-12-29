@@ -2,15 +2,16 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Envelope } from 'touchmade/envelope'
 
-import { newsMessages } from '@/docs/news/news'
+import { type NewsMessage, newsMessages } from '@/docs/news/news'
 import { HoverLink } from '@/docs/shell/hover-link'
 
 import words from './words.json'
 
 const { letter } = words.news
 
-// The kit's own envelope. The letter says what the bar at the top of the website
-// says, so it is never older than the news.
+// The kit's own envelope. The letter takes its news from the bar at the top of
+// the website. It is an example, so older news may stay, but never news of a day
+// that is still to come.
 export function NewsLetter() {
   return (
     <Envelope
@@ -21,7 +22,12 @@ export function NewsLetter() {
       <View style={looks.letter}>
         <Text style={looks.sender}>{letter.sender}</Text>
         <Text style={looks.title}>{letter.title}</Text>
-        {newsMessages.map(function showNews({ id, text, linkLabel, href }) {
+        {newsMessages.filter(hasStarted).map(function showNews({
+          id,
+          text,
+          linkLabel,
+          href,
+        }) {
           return (
             <View key={id} style={looks.news}>
               <Text style={looks.text}>{text}</Text>
@@ -38,6 +44,10 @@ export function NewsLetter() {
       </View>
     </Envelope>
   )
+}
+
+function hasStarted({ from }: NewsMessage) {
+  return new Date(from) <= new Date()
 }
 
 const looks = StyleSheet.create({

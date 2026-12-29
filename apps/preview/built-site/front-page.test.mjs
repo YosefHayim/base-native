@@ -174,6 +174,55 @@ describe('the front page', function describeFrontPage() {
     await page.close()
   }, 30_000)
 
+  test('an address that is not complete never leaves the newsletter form', async function keepsWrongAddress() {
+    const page = await openFrontPage(laptop)
+    const news = page.locator('#rows-news')
+    const sentForms = []
+
+    await page.route('https://api.touchmade.dev/**', function noteForm(route) {
+      if (route.request().method() == 'POST') {
+        sentForms.push(route.request().postDataJSON())
+      }
+
+      return route.abort()
+    })
+
+    await news.locator('input[type=email]').fill('ada@')
+    await news.getByRole('button', { name: 'Join the newsletter' }).click()
+    await news.getByText('That address isn’t complete').waitFor()
+
+    expect(sentForms).toEqual([])
+    await page.close()
+  }, 30_000)
+
+  test('whoever left a list gets back to the newsletter form with one press', async function leadsToTheForm() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await page.route('https://api.touchmade.dev/**', function answer(route) {
+      return route.fulfill({
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Headers': '*',
+        },
+      })
+    })
+    await page.goto(`${site.address}/waiting-list?code=example`)
+    await page.getByRole('button', { name: 'Take me off the list' }).click()
+    await page.getByRole('button', { name: 'Go to the newsletter' }).click()
+
+    const field = page.locator('#rows-news input[type=email]')
+
+    await expect
+      .poll(async function readPlace() {
+        const place = await field.boundingBox()
+
+        return place != null && place.y > 0 && place.y < laptop.height
+      })
+      .toBe(true)
+    await page.close()
+  }, 30_000)
+
   test('the first faces stand still while the page still brings the others', async function keepsFacesInPlace() {
     const page = await site.browser.newPage({ viewport: laptop })
 
