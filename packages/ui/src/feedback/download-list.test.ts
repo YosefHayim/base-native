@@ -66,6 +66,21 @@ describe('what a download offers', function describeActions() {
     expect(writeReason(download, words)).toBe('Waits for Wi-Fi')
   })
 
+  it('says why a download failed', function checkReasons() {
+    const failed: Download = { ...film, state: 'failed' }
+
+    expect(writeReason({ ...failed, failedBy: 'connection' }, words)).toBe(
+      'The connection was lost',
+    )
+    expect(writeReason({ ...failed, failedBy: 'no-space' }, words)).toBe(
+      'Not enough space on this phone',
+    )
+    expect(writeReason({ ...failed, failedBy: 'gone-online' }, words)).toBe(
+      'No longer available',
+    )
+    expect(writeReason(failed, words)).toBe('Not downloaded')
+  })
+
   it('brings back a file that is gone from the phone', function checkMissing() {
     const missing: Download = { ...film, state: 'missing' }
 

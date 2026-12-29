@@ -75,6 +75,19 @@ describe('a good moment to ask for a rating', function describeMoment() {
     expect(askCount).toBe(3)
   })
 
+  it('waits 122 days between two asks', function checkGap() {
+    const asked = rememberAsk(readyHistory, daysLater(3), '1.0.0')
+    const history = finishTasks(asked, 4)
+    const appVersion = '2.0.0'
+
+    expect(readRatingAnswer({ history, now: daysLater(124), appVersion })).toBe(
+      'asked-lately',
+    )
+    expect(readRatingAnswer({ history, now: daysLater(125), appVersion })).toBe(
+      'ask',
+    )
+  })
+
   it('asks once in a version, however old it gets', function checkVersion() {
     const asked = rememberAsk(readyHistory, daysLater(3), '1.0.0')
     const history = finishTasks(asked, 4)

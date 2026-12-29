@@ -23,9 +23,10 @@ const offlineFilm: Download = {
 
 interface ListStageProps {
   start: Download[]
+  freeBytes?: number
 }
 
-function ListStage({ start }: ListStageProps) {
+function ListStage({ start, freeBytes }: ListStageProps) {
   const [downloads, setDownloads] = useState(start)
   const [calls, setCalls] = useState<string[]>([])
 
@@ -51,6 +52,7 @@ function ListStage({ start }: ListStageProps) {
     <View>
       <DownloadList
         downloads={downloads}
+        freeBytes={freeBytes}
         onContinue={function goOn(downloadId) {
           remember(`continue ${downloadId}`)
           changeState(downloadId, 'waiting')
@@ -194,6 +196,13 @@ async function offerNothingWithoutAConnection({ canvas }: PlayStep) {
   ).toBeVisible()
 }
 
+async function sayWhatDoesNotFit({ canvas }: PlayStep) {
+  await expect(canvas.getByText('110 MB used')).toBeVisible()
+  await expect(canvas.getByText('488 MB to come')).toBeVisible()
+  await expect(canvas.getByText('300 MB free')).toBeVisible()
+  await expect(canvas.getByText('Make room for 188 MB more')).toBeVisible()
+}
+
 async function showLongListsInParts({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getAllByRole('listitem')).toHaveLength(30)
 
@@ -222,6 +231,11 @@ export const OnlyAFileThatIsHereOpens: Story = { play: openOnlyWhatIsHere }
 export const NoButtonWhereItWouldNotHelp: Story = {
   args: { start: [offlineFilm] },
   play: offerNothingWithoutAConnection,
+}
+
+export const TooLittleSpaceIsSaidBeforeThePhoneIsFull: Story = {
+  args: { freeBytes: 300_000_000 },
+  play: sayWhatDoesNotFit,
 }
 
 export const ALongListComesInParts: Story = {

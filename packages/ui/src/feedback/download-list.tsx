@@ -40,8 +40,8 @@ interface DownloadListProps {
   onRemove?: (downloadId: string) => void
   onOpen?: (downloadId: string) => void
   // Free space on the phone, read again as the files grow. Without it the list
-  // can't say what doesn't fit.
-  freeBytes?: number
+  // can't say what doesn't fit. Undefined while your app still asks the phone.
+  freeBytes?: number | undefined
   words?: SomeWords<DownloadListAllWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset

@@ -25,7 +25,9 @@ function RateStage({ layout = 'doors', storeFailsOnce }: RateStageProps) {
   const [messages, setMessages] = useState(0)
 
   async function openStore() {
-    setVisits(visits + 1)
+    setVisits(function addVisit(earlier) {
+      return earlier + 1
+    })
     await wait(200)
 
     if (storeFailsOnce == true && visits == 0) {
@@ -148,7 +150,9 @@ async function sayThatTheStoreFailed({ canvas, userEvent }: PlayStep) {
   ).toBeVisible()
 
   await userEvent.click(store)
-  await expect(canvas.queryByText('The store didn’t open.')).toBeNull()
+  await expect(
+    canvas.queryByText('The store didn’t open.', { exact: false }),
+  ).toBeNull()
 }
 
 async function finish(count: number, { canvas, userEvent }: PlayStep) {
