@@ -1,0 +1,188 @@
+{
+  "title": "Return items",
+  "description": "Pick what goes back, say why and choose the refund. It asks for a photo when a reason needs one, and says why an item has to stay.",
+  "locale": "en-US",
+  "titles": {
+    "mug": "Speckled mug",
+    "bowl": "Breakfast bowl",
+    "vase": "Bud vase",
+    "print": "Print with your name",
+    "glaze": "Glaze sample",
+    "long": "Handmade tableware, vases and candle holders from all of our small potteries along the Portuguese coast"
+  },
+  "mugLine": "Oat, 300 ml",
+  "bowlLine": "Clay red",
+  "vaseLine": "Smoke blue",
+  "madeForYou": "Made for you, so it can’t go back",
+  "reasons": {
+    "changed": "Changed my mind",
+    "size": "Wrong size",
+    "damaged": "Arrived damaged",
+    "other": "Something else"
+  },
+  "refunds": {
+    "card": "Visa ending in 4242",
+    "cardLine": "5 to 10 days after the shop has it",
+    "credit": "Store credit",
+    "creditLine": "10% extra, as soon as the shop has it",
+    "pickup": "Visa, and we pick it up"
+  },
+  "photoName": "photo.jpg",
+  "uploading": "Uploading",
+  "arrived": "Added",
+  "photoFailed": "Not added",
+  "showcaseTitle": "Order from March 2",
+  "showcaseLine": "An example. Nothing is sent, and photos are made up.",
+  "startAgain": "Start again",
+  "askTitle": "What it asks",
+  "askNote": "Your shop writes the reasons and says which ones need a photo or a few words. Only the questions that count for an item are shown.",
+  "pickName": "Items that can go back, and items that can’t",
+  "pickApi": "returnUntil, blockedReason",
+  "partName": "Two of four",
+  "partApi": "quantity: 4",
+  "noteName": "A reason in your own words",
+  "noteApi": "needsNote: true",
+  "photosName": "A photo that is on its way",
+  "photosApi": "photos={…}",
+  "moneyTitle": "The money",
+  "moneyNote": "Each refund shows what it gives back, with the extra and the fee. The shop has the last word, so it is called expected.",
+  "feeName": "A fee for the way back",
+  "feeApi": "fee: 495",
+  "oneName": "Only one way to refund",
+  "oneApi": "refunds={[card]}",
+  "swapName": "No refund to choose",
+  "swapApi": "refunds={[]}",
+  "otherTitle": "Another language, long words and nothing to return",
+  "otherNote": "Longer words get more lines, and amounts stay whole.",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "longName": "Very long words and large amounts",
+  "longApi": "price: 12500000",
+  "emptyName": "Nothing can go back",
+  "emptyApi": "items={[]}",
+  "hebrewTitles": {
+    "mug": "ספל מנוקד",
+    "vase": "אגרטל קטן"
+  },
+  "hebrewReasons": {
+    "changed": "התחרטתי",
+    "size": "מידה לא נכונה"
+  },
+  "hebrewRefunds": {
+    "card": "ויזה שמסתיימת ב־4242",
+    "credit": "זיכוי לחנות"
+  },
+  "hebrewWords": {
+    "pickItems": "מה מחזירים?",
+    "staysTitle": "אי אפשר להחזיר",
+    "empty": "אין בהזמנה הזאת מה להחזיר",
+    "lastDay": "היום הוא היום האחרון",
+    "returned": "כבר הוחזר",
+    "reason": "למה?",
+    "refund": "איך לקבל את הכסף בחזרה?",
+    "refundMissing": "צריך לבחור איך לקבל את הכסף",
+    "reasonMissing": "צריך לבחור סיבה",
+    "itemsTotal": "פריטים",
+    "bonus": "תוספת מהחנות",
+    "fee": "דמי החזרה",
+    "total": "החזר צפוי",
+    "sendRequest": "שליחת הבקשה",
+    "pickFirst": "קודם בוחרים פריט",
+    "failed": "הבקשה לא נשלחה",
+    "sent": "הבקשה נשלחה"
+  },
+  "hebrewUntil": "עד {day}",
+  "hebrewEnded": "היום האחרון היה {day}",
+  "hebrewHowMany": "כמה מתוך {most}?",
+  "hebrewMissing": "חסרות {count} תשובות",
+  "installCommand": "npx touchmade add return-items",
+  "manualImport": "import { ReturnItems } from 'touchmade/return-items'",
+  "codeSample": "import {\n  type RefundChoice,\n  type ReturnableItem,\n  ReturnItems,\n  type ReturnReason,\n  type ReturnRequest,\n} from 'touchmade/return-items'\n\nconst items: ReturnableItem[] = [\n  {\n    id: 'mug',\n    title: 'Speckled mug',\n    price: 2800,\n    quantity: 4,\n    returnUntil: new Date(2027, 3, 1),\n  },\n  {\n    id: 'print',\n    title: 'Print with your name',\n    price: 1800,\n    blockedReason: 'Made for you, so it can’t go back',\n  },\n]\n\nconst reasons: ReturnReason[] = [\n  { id: 'changed', label: 'Changed my mind' },\n  { id: 'other', label: 'Something else', needsNote: true },\n]\n\nconst refunds: RefundChoice[] = [\n  { id: 'card', title: 'Visa ending in 4242' },\n  { id: 'credit', title: 'Store credit', bonusPercent: 10 },\n]\n\nasync function sendRequest(request: ReturnRequest) {\n  // Send request.lines and request.refundId to your server. It checks the\n  // items, the days and the amount again.\n}\n\nexport function OrderReturn() {\n  return (\n    <ReturnItems\n      currency=\"USD\"\n      items={items}\n      reasons={reasons}\n      refunds={refunds}\n      onSend={sendRequest}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "items",
+      "kind": "ReturnableItem[]",
+      "notes": "id, title and price in cents for one, and if you like description, picture, quantity, returned, returnUntil and blockedReason. The last day counts in full. Required."
+    },
+    {
+      "name": "reasons",
+      "kind": "ReturnReason[]",
+      "notes": "id and label. needsPhoto asks for a photo, needsNote for a few words. Required."
+    },
+    {
+      "name": "refunds",
+      "kind": "RefundChoice[]",
+      "notes": "id and title, and if you like description, bonusPercent and fee in cents. A single one is chosen by itself, and an empty list asks nothing. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "onSend",
+      "kind": "(request: ReturnRequest) => Promise<void>",
+      "notes": "Runs once every answer is there. The form waits for it. When it fails, all answers stay and it can be sent again. After it worked the form stays closed, so give the next order another key. Required."
+    },
+    {
+      "name": "value",
+      "kind": "ReturnRequest",
+      "notes": "The answers, when your app keeps them: lines with itemId, quantity, reasonId and note, and refundId."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "ReturnRequest",
+      "notes": "The answers at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(request: ReturnRequest) => void",
+      "notes": "Runs with every answer."
+    },
+    {
+      "name": "photos",
+      "kind": "ReturnPhoto[]",
+      "notes": "The photos your app is sending or has sent: a file of the file upload, and the itemId it belongs to."
+    },
+    {
+      "name": "onAddPhoto",
+      "kind": "(itemId: string) => void",
+      "notes": "Opens the photos of the phone. Without it nobody is asked for a photo."
+    },
+    {
+      "name": "onRemovePhoto",
+      "kind": "(photoId: string) => void",
+      "notes": "Runs when a photo is taken off the list. Needed with onAddPhoto."
+    },
+    {
+      "name": "onRetryPhoto",
+      "kind": "(photoId: string) => void",
+      "notes": "Runs when a failed photo is tried again. Needed with onAddPhoto."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "Decides which items can still go back. The device decides by default. Your server has the last word."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ReturnItemsWords>",
+      "notes": "Other words for pickItems, reason, refund, total, sendRequest, sent and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}
