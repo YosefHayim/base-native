@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Button, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor, within } from 'storybook/test'
+import { expect, fireEvent, waitFor, within } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 import { ReorderList } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
@@ -145,24 +146,157 @@ async function moveWithPresses({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Picked up Beach, 3 of 3')).toBeInTheDocument()
 }
 
-// A finger that rests on a row and lets go has moved nothing. The next touch may
-// be the start of scrolling, so it must not place a row.
-async function heldRowFallsBack({ canvas, userEvent }: PlayStep) {
+// A slow hand that rests on a row and lets go has pressed it, not carried it.
+async function heldRowWaitsForItsPlace({ canvas, userEvent }: PlayStep) {
   await waitForHeights()
 
   const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
   const light = findHandle(flat, 'Morning light')
-  const lastRow = flat.getAllByRole('button').at(-1) as HTMLElement
 
   await userEvent.pointer({ keys: '[MouseLeft>]', target: light })
   await canvas.findByText('Picked up Morning light, 1 of 4')
   await userEvent.pointer({ keys: '[/MouseLeft]', target: light })
-  await canvas.findByText('Morning light is back at 1 of 4')
 
-  await userEvent.click(lastRow)
+  await userEvent.click(findHandle(flat, 'A balcony'))
   await expect(findHandle(flat, 'Morning light')).toHaveAccessibleName(
-    'Morning light, 1 of 4',
+    'Morning light, 4 of 4',
   )
+}
+
+function WholeRows() {
+  const [isCarrying, setIsCarrying] = useState(false)
+
+  return (
+    <View>
+      <ScrollView
+        contentContainerStyle={styles.pageEdge}
+        style={styles.smallPage}
+        testID="page"
+      >
+        <ReorderList
+          defaultItems={ROOMS}
+          label={LONG_LIST}
+          layout="row"
+          onLiftedChange={setIsCarrying}
+        />
+      </ScrollView>
+      <Text>{isCarrying && 'Page is locked'}</Text>
+    </View>
+  )
+}
+
+function showWholeRows() {
+  return <WholeRows />
+}
+
+function showWholeRowsRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <WholeRows />
+    </DirectionProvider>
+  )
+}
+
+async function moveWholeRowWithPresses({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  await userEvent.click(findHandle(canvas, 'Hall'))
+  await expect(canvas.getByText('Picked up Hall, 1 of 6')).toBeInTheDocument()
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+
+  // Its new place is further down than the page shows.
+  const page = canvas.getByTestId('page')
+  page.scrollTop = page.scrollHeight
+  await userEvent.click(findHandle(canvas, 'Attic'))
+  await expect(findHandle(canvas, 'Hall')).toHaveAccessibleName('Hall, 5 of 6')
+
+  // The same row again puts it back where it is.
+  await userEvent.click(findHandle(canvas, 'Hall'))
+  await userEvent.click(findHandle(canvas, 'Hall'))
+  await expect(canvas.getByText('Put down Hall, 5 of 6')).toBeInTheDocument()
+
+  await userEvent.click(findHandle(canvas, 'Cellar'))
+  await expect(canvas.getByText('Picked up Cellar, 6 of 6')).toBeInTheDocument()
+}
+
+interface FingerMove {
+  across: number
+  down: number
+}
+
+function swipe(row: HTMLElement, { across, down }: FingerMove) {
+  const { pageX, pageY } = readSpot(row, 0)
+  const finger = { identifier: 1, target: row }
+  const start = new Touch({ ...finger, pageX, pageY, clientX: 0, clientY: 0 })
+  const end = new Touch({
+    ...finger,
+    pageX: pageX + across,
+    pageY: pageY + down,
+    clientX: 0,
+    clientY: 0,
+  })
+
+  fireEvent.touchStart(row, { touches: [start], changedTouches: [start] })
+  fireEvent.touchMove(row, { touches: [end], changedTouches: [end] })
+  fireEvent.touchEnd(row, { touches: [], changedTouches: [end] })
+}
+
+async function swipeLeavesRowsAlone({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  swipe(findHandle(canvas, 'Hall'), { across: 0, down: -60 })
+  swipe(findHandle(canvas, 'Hall'), { across: 60, down: 0 })
+  await expect(canvas.queryByText('Picked up Hall, 1 of 6')).toBeNull()
+
+  await userEvent.click(findHandle(canvas, 'Hall'))
+
+  // The page takes the finger as soon as it scrolls.
+  const kitchen = findHandle(canvas, 'Kitchen')
+  const { pageX, pageY } = readSpot(kitchen, 0)
+  const finger = new Touch({ identifier: 1, target: kitchen, pageX, pageY })
+
+  fireEvent.touchStart(kitchen, { touches: [finger], changedTouches: [finger] })
+  fireEvent.touchCancel(kitchen, { touches: [], changedTouches: [finger] })
+  swipe(kitchen, { across: 0, down: -60 })
+  swipe(kitchen, { across: 60, down: 0 })
+  await expect(kitchen).toHaveAccessibleName('Kitchen, 2 of 6')
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+
+  // The row still waits for its place.
+  await userEvent.click(kitchen)
+  await expect(findHandle(canvas, 'Hall')).toHaveAccessibleName('Hall, 2 of 6')
+}
+
+async function pressThenUseTheKeys({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  const hall = findHandle(canvas, 'Hall')
+
+  await userEvent.click(hall)
+  await userEvent.keyboard('{ArrowDown}{Escape}')
+  await expect(hall).toHaveAccessibleName('Hall, 1 of 6')
+
+  await userEvent.click(hall)
+  findHandle(canvas, 'Study').focus()
+  await userEvent.keyboard(' ')
+  await expect(findHandle(canvas, 'Hall')).toHaveAccessibleName('Hall, 4 of 6')
+}
+
+// A screen reader presses with a click that no mouse and no finger made.
+async function moveWithAScreenReader({ canvas }: PlayStep) {
+  await waitForHeights()
+
+  const screenReaderPress = { pointerType: '', detail: 0, bubbles: true }
+
+  findHandle(canvas, 'Hall').dispatchEvent(
+    new PointerEvent('click', screenReaderPress),
+  )
+  await canvas.findByText('Picked up Hall, 1 of 6')
+
+  findHandle(canvas, 'Bath').dispatchEvent(
+    new PointerEvent('click', screenReaderPress),
+  )
+  await canvas.findByText('Put down Hall, 3 of 6')
 }
 
 // A row that comes back to its place has been carried, so it is put down there.
@@ -358,6 +492,9 @@ const styles = StyleSheet.create({
   smallPage: {
     height: 200,
   },
+  pageEdge: {
+    padding: 6,
+  },
 })
 
 export const CarriedRowRemoved: Story = {
@@ -396,7 +533,32 @@ export const CarriedThereAndBack: Story = {
 
 export const HeldRowLetGo: Story = {
   render: showExamples,
-  play: heldRowFallsBack,
+  play: heldRowWaitsForItsPlace,
+}
+
+export const WholeRowMovedWithPresses: Story = {
+  render: showWholeRows,
+  play: moveWholeRowWithPresses,
+}
+
+export const WholeRowRightToLeft: Story = {
+  render: showWholeRowsRightToLeft,
+  play: moveWholeRowWithPresses,
+}
+
+export const WholeRowSwipedOver: Story = {
+  render: showWholeRows,
+  play: swipeLeavesRowsAlone,
+}
+
+export const WholeRowPressedThenKeys: Story = {
+  render: showWholeRows,
+  play: pressThenUseTheKeys,
+}
+
+export const WholeRowWithAScreenReader: Story = {
+  render: showWholeRows,
+  play: moveWithAScreenReader,
 }
 
 export const WholeRow: Story = { render: showExamples, play: dragWholeRow }

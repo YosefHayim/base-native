@@ -768,7 +768,7 @@
     },
     "npx touchmade add map-stops": {
       "files": 37,
-      "kilobytes": 173,
+      "kilobytes": 175,
       "needsSvg": true
     },
     "npx touchmade add markdown": {
@@ -958,7 +958,7 @@
     },
     "npx touchmade add pagination": {
       "files": 34,
-      "kilobytes": 163,
+      "kilobytes": 164,
       "needsSvg": true
     },
     "npx touchmade add parallax-header": {
@@ -1138,7 +1138,7 @@
     },
     "npx touchmade add reorder-list": {
       "files": 31,
-      "kilobytes": 142,
+      "kilobytes": 144,
       "needsSvg": true
     },
     "npx touchmade add reply-actions": {
