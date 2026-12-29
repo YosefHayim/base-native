@@ -79,6 +79,11 @@ function describeLateParts() {
     parts.addAll({ list: OtherPart })
 
     expect(parts.find('list')).toBe(OtherPart)
+    // React reads this, so the place is drawn at once.
+    expect(parts.loadUntilThere('list')).toMatchObject({
+      status: 'fulfilled',
+      value: OtherPart,
+    })
     expect(loadPart).not.toHaveBeenCalled()
   })
 }

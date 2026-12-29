@@ -3,8 +3,9 @@ const { dirname } = require('node:path')
 // The libraries bring everything they have, also what no page of the website
 // uses, and every visitor would load it. metro.config.js puts an empty file in
 // the place of these. Metro remembers an answer for the whole folder of the file
-// that asks, so each entry names that folder. The build draws every page, so it
-// stops when a page does need one of them.
+// that asks, so each entry names that folder. The build stops when a page needs
+// one of them for its first drawing. What only comes after a press is seen by the
+// tests of the built site.
 const LEFT_OUT_PARTS = {
   // Tabs and stacks of an app, with their headers. The website draws its own frame.
   '/expo-router/build': [

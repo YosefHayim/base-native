@@ -48,15 +48,8 @@ export function useWholePage(wasBuiltAhead: boolean) {
 
   loadPageParts()
 
-  if (pageFacts.find('facts') == null) {
-    use(pageFacts.load('facts'))
-  }
-
-  if (pageBars.find('bar') == null) {
-    use(pageBars.load('bar'))
-  }
-
-  if (pageSections.find('sections') == null) {
-    use(pageSections.load('sections'))
-  }
+  // Each of them every time, see usePartOnceThere.
+  use(pageFacts.load('facts'))
+  use(pageBars.load('bar'))
+  use(pageSections.load('sections'))
 }

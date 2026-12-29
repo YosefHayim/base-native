@@ -147,12 +147,9 @@ function usePartOnceThere<Name extends string, Props extends object>(
   parts: LateParts<Name, Props>,
   name: Name,
 ): { Part: ComponentType<Props> } {
-  const KnownPart = parts.find(name)
-
-  if (KnownPart != null) {
-    return { Part: KnownPart }
-  }
-
+  // Asked every time, also when the part is there already. A place that waited
+  // with use() and then goes on without it leaves React waiting, and later
+  // changes of the page are never drawn.
   const ArrivedPart = use(parts.loadUntilThere(name))
 
   return { Part: ArrivedPart }
