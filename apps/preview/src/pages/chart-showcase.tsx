@@ -62,7 +62,7 @@ export function ChartShowcase() {
         <TabsList style={looks.types}>
           {SHOWN_TYPES.map(function showType({ name }) {
             return (
-              <TabsTrigger key={name} style={looks.type} value={name}>
+              <TabsTrigger key={name} value={name}>
                 {name}
               </TabsTrigger>
             )
@@ -91,13 +91,8 @@ const looks = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: design.labelSize,
   },
-  // Two rows of three, so every type fits on a small phone.
+  // On a small phone the types that don't fit scroll sideways.
   types: {
     width: '100%',
-    height: 'auto',
-    flexWrap: 'wrap',
-  },
-  type: {
-    width: '33.33%',
   },
 })

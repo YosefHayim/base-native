@@ -2,13 +2,8 @@ import { StyleSheet, View } from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import {
-  OUTLINE_WIDTH,
-  readTabCorner,
-  type TabsListVariant,
-  TRAY_EDGE,
-  UNDERLINE_WIDTH,
-} from './tabs-marker'
+import { type TabsListVariant, UNDERLINE_WIDTH } from './tabs-marker'
+import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 
 interface StillMarkerProps {
   variant: TabsListVariant
@@ -104,7 +99,6 @@ function describeLooks(design: Design) {
       borderBottomStartRadius: tabCorner,
     },
     outline: {
-      backgroundColor: design.transparent,
       borderColor: design.foreground,
       borderTopWidth: OUTLINE_WIDTH,
       borderStartWidth: OUTLINE_WIDTH,

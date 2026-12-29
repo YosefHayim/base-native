@@ -28,13 +28,12 @@ import type { MarkerFrame } from './moving-marker-shape'
 import { canUseNativeDriver } from './native-driver'
 import { TabsLane } from './tabs-lane'
 import {
-  readTabCorner,
   SwipedTabsMarker,
   type TabsListVariant,
   TabsMarker,
-  TRAY_EDGE,
   UNDERLINE_WIDTH,
 } from './tabs-marker'
+import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
 import type { PageSide, TabListSize } from './tabs-opening'
 import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
@@ -280,6 +279,17 @@ export function TabsList({
       {variant == 'line' && (
         <View
           style={[looks.baseLine, isInColumn && looks.baseLineBesidePage]}
+        />
+      )}
+
+      {variant == 'border' && isMarkerReady == false && (
+        <View
+          style={[
+            looks.baseLine,
+            looks.stillOutline,
+            isInColumn && looks.baseLineBesidePage,
+            isInColumn && looks.stillOutlineBesidePage,
+          ]}
         />
       )}
 
@@ -651,10 +661,11 @@ function describeLooks(design: Design) {
 
   const looks = StyleSheet.create({
     tabs: {
-      gap: design.dialogGap,
+      gap: design.actionGap,
       minWidth: 0,
     },
     tabsBesidePage: {
+      columnGap: design.dialogGap,
       flexDirection: 'row',
       alignItems: 'flex-start',
     },
@@ -716,6 +727,14 @@ function describeLooks(design: Design) {
       top: 0,
       height: 'auto',
       width: UNDERLINE_WIDTH,
+    },
+    stillOutline: {
+      height: OUTLINE_WIDTH,
+      backgroundColor: design.foreground,
+    },
+    stillOutlineBesidePage: {
+      height: 'auto',
+      width: OUTLINE_WIDTH,
     },
     trigger: {
       flexGrow: 1,

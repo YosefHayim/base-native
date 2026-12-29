@@ -1,52 +1,46 @@
 import { describe, expect, test } from 'vitest'
 
-import { drawLineOverTab, drawOpenTab, placeMarker } from './tabs-opening'
+import {
+  pickOutline,
+  pickRoundCorners,
+  placeInList,
+  readFeet,
+} from './tabs-opening'
 
-const row = { width: 300, height: 36 }
 const column = { width: 120, height: 200 }
 
-const openTab = {
-  start: 100,
-  end: 180,
-  top: 4,
-  base: 36,
-  corner: 6,
-  list: row,
-  pageSide: 'below',
-} as const
-
 describe('the open tab', function describeOpenTab() {
-  test('stands with both feet on the edge where the page starts', function standsOnPage() {
-    const path = drawOpenTab(openTab)
+  test('has a foot on both sides', function hasTwoFeet() {
+    const feet = readFeet({ start: 100, end: 180, corner: 6, listLength: 300 })
 
-    expect(path.startsWith('M94 36 ')).toBe(true)
-    expect(path.endsWith('186 36Z')).toBe(true)
+    expect(feet).toEqual({ before: 6, after: 6 })
   })
 
   test('at the end of the list its foot never leaves the list', function staysInside() {
-    const lastTab = { ...openTab, start: 216, end: 296 }
-    const path = drawOpenTab(lastTab)
+    const feet = readFeet({ start: 216, end: 296, corner: 6, listLength: 300 })
 
-    expect(path.endsWith('300 36Z')).toBe(true)
+    expect(feet).toEqual({ before: 6, after: 4 })
   })
 
-  test('in a column it opens to the right, and to the left when reading starts at the right', function opensToThePage() {
-    const tabInColumn = { ...openTab, base: 120, list: column }
-    const toTheRight = drawOpenTab({ ...tabInColumn, pageSide: 'right' })
-    const toTheLeft = drawOpenTab({ ...tabInColumn, pageSide: 'left' })
+  test('pulled past the start of the list it has no foot there', function hasNoFoot() {
+    const feet = readFeet({ start: -3, end: 77, corner: 6, listLength: 300 })
 
-    expect(toTheRight.startsWith('M120 94 ')).toBe(true)
-    expect(toTheLeft.startsWith('M0 94 ')).toBe(true)
+    expect(feet.before).toBe(0)
   })
-})
 
-describe('the line over the open tab', function describeLine() {
-  test('runs along the whole list without a gap', function runsAlong() {
-    const path = drawLineOverTab(openTab)
+  test('has no line towards its page, whichever side that is', function opensToThePage() {
+    expect(pickOutline('below', 1.5).tab).not.toHaveProperty(
+      'borderBottomWidth',
+    )
+    expect(pickOutline('right', 1.5).tab).not.toHaveProperty('borderRightWidth')
+    expect(pickOutline('left', 1.5).tab).not.toHaveProperty('borderLeftWidth')
+  })
 
-    expect(path.startsWith('M0 36 L94 36 ')).toBe(true)
-    expect(path.endsWith(' L300 36')).toBe(true)
-    expect(path.split('M')).toHaveLength(2)
+  test('is round only away from its page', function isRoundAway() {
+    expect(pickRoundCorners('left', 6).tab).toEqual({
+      borderTopRightRadius: 6,
+      borderBottomRightRadius: 6,
+    })
   })
 })
 
@@ -54,7 +48,7 @@ describe('the marker beside the page', function describeMarker() {
   const underline = { start: 40, length: 36, depth: 118, thickness: 2 }
 
   test('stands on the right, and on the left when reading starts at the right', function changesSide() {
-    expect(placeMarker(underline, column, 'right').left).toBe(118)
-    expect(placeMarker(underline, column, 'left').left).toBe(0)
+    expect(placeInList(underline, column, 'right').left).toBe(118)
+    expect(placeInList(underline, column, 'left').left).toBe(0)
   })
 })

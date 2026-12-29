@@ -1,3 +1,5 @@
+import type { ViewStyle } from 'react-native'
+
 // Where the page is, seen from the list of tabs.
 export type PageSide = 'below' | 'right' | 'left'
 
@@ -7,22 +9,26 @@ export interface TabListSize {
 }
 
 // Measured along the list, and from its far edge towards the page.
-interface MarkerPlace {
+interface ListPlace {
   start: number
   length: number
   depth: number
   thickness: number
 }
 
-interface TabOpening {
+interface OpenTabRoom {
   start: number
   end: number
-  // The far edge of the tab, and the edge that opens to the page.
-  top: number
-  base: number
   corner: number
-  list: TabListSize
-  pageSide: PageSide
+  listLength: number
+}
+
+// The open tab, and the two feet that curve from its sides to the edge where
+// the page starts.
+interface OpenTabParts {
+  tab: ViewStyle
+  footBefore: ViewStyle
+  footAfter: ViewStyle
 }
 
 export function readListLength(list: TabListSize, pageSide: PageSide): number {
@@ -41,8 +47,8 @@ export function readListDepth(list: TabListSize, pageSide: PageSide): number {
   return list.width
 }
 
-export function placeMarker(
-  { start, length, depth, thickness }: MarkerPlace,
+export function placeInList(
+  { start, length, depth, thickness }: ListPlace,
   list: TabListSize,
   pageSide: PageSide,
 ) {
@@ -62,69 +68,76 @@ export function placeMarker(
   }
 }
 
-// The open tab as an SVG path. Its foot curves outwards into the page, so the
-// tab and the page are one sheet.
-export function drawOpenTab(opening: TabOpening): string {
-  return `M${readFootStart(opening)} ${drawAroundTab(opening)}Z`
-}
-
-// One line along the whole list that climbs over the open tab.
-export function drawLineOverTab(opening: TabOpening): string {
-  const { base, list, pageSide } = opening
-  const lineStart = writePoint(opening, 0, base)
-  const lineEnd = writePoint(opening, readListLength(list, pageSide), base)
-  const footStart = readFootStart(opening)
-
-  return `M${lineStart} L${footStart} ${drawAroundTab(opening)} L${lineEnd}`
-}
-
-function readFootStart(opening: TabOpening): string {
-  const { before } = readFeet(opening)
-
-  return writePoint(opening, opening.start - before, opening.base)
-}
-
 // The first and the last tab have less room beside them for their feet.
-function readFeet({ start, end, corner, list, pageSide }: TabOpening) {
-  const roomAfter = readListLength(list, pageSide) - end
-
+export function readFeet({ start, end, corner, listLength }: OpenTabRoom) {
   return {
     before: Math.max(Math.min(corner, start), 0),
-    after: Math.max(Math.min(corner, roomAfter), 0),
+    after: Math.max(Math.min(corner, listLength - end), 0),
   }
 }
 
-function drawAroundTab(opening: TabOpening): string {
-  const { start, end, top, base, corner } = opening
-  const { before, after } = readFeet(opening)
+export function pickRoundCorners(
+  pageSide: PageSide,
+  corner: number,
+): OpenTabParts {
+  switch (pageSide) {
+    case 'below':
+      return {
+        tab: { borderTopLeftRadius: corner, borderTopRightRadius: corner },
+        footBefore: { borderBottomRightRadius: corner },
+        footAfter: { borderBottomLeftRadius: corner },
+      }
 
-  function at(along: number, depth: number) {
-    return writePoint(opening, along, depth)
+    case 'right':
+      return {
+        tab: { borderTopLeftRadius: corner, borderBottomLeftRadius: corner },
+        footBefore: { borderBottomRightRadius: corner },
+        footAfter: { borderTopRightRadius: corner },
+      }
+
+    case 'left':
+      return {
+        tab: { borderTopRightRadius: corner, borderBottomRightRadius: corner },
+        footBefore: { borderBottomLeftRadius: corner },
+        footAfter: { borderTopLeftRadius: corner },
+      }
   }
-
-  return [
-    `Q${at(start, base)} ${at(start, base - before)}`,
-    `L${at(start, top + corner)}`,
-    `Q${at(start, top)} ${at(start + corner, top)}`,
-    `L${at(end - corner, top)}`,
-    `Q${at(end, top)} ${at(end, top + corner)}`,
-    `L${at(end, base - after)}`,
-    `Q${at(end, base)} ${at(end + after, base)}`,
-  ].join(' ')
 }
 
-function writePoint(
-  { list, pageSide }: TabOpening,
-  along: number,
-  depth: number,
-): string {
-  if (pageSide == 'below') {
-    return `${along} ${depth}`
-  }
+// The sides that together make one line over the open tab.
+export function pickOutline(pageSide: PageSide, width: number): OpenTabParts {
+  switch (pageSide) {
+    case 'below':
+      return {
+        tab: {
+          borderTopWidth: width,
+          borderLeftWidth: width,
+          borderRightWidth: width,
+        },
+        footBefore: { borderBottomWidth: width, borderRightWidth: width },
+        footAfter: { borderBottomWidth: width, borderLeftWidth: width },
+      }
 
-  if (pageSide == 'right') {
-    return `${depth} ${along}`
-  }
+    case 'right':
+      return {
+        tab: {
+          borderLeftWidth: width,
+          borderTopWidth: width,
+          borderBottomWidth: width,
+        },
+        footBefore: { borderRightWidth: width, borderBottomWidth: width },
+        footAfter: { borderRightWidth: width, borderTopWidth: width },
+      }
 
-  return `${list.width - depth} ${along}`
+    case 'left':
+      return {
+        tab: {
+          borderRightWidth: width,
+          borderTopWidth: width,
+          borderBottomWidth: width,
+        },
+        footBefore: { borderLeftWidth: width, borderBottomWidth: width },
+        footAfter: { borderLeftWidth: width, borderTopWidth: width },
+      }
+  }
 }

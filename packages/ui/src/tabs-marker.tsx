@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type Animated, StyleSheet, View } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
+
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { prepareLooks, useLooks } from './design-provider'
 import { useMarkerPose } from './moving-marker'
 import {
   type MarkerFrame,
@@ -12,11 +12,10 @@ import {
   readRestingGoal,
 } from './moving-marker-shape'
 import { readCenterBetweenPages } from './tabs-marker-place'
+import { LineOverTab, OpenTab, TRAY_EDGE } from './tabs-open-tab'
 import {
-  drawLineOverTab,
-  drawOpenTab,
   type PageSide,
-  placeMarker,
+  placeInList,
   readListDepth,
   type TabListSize,
 } from './tabs-opening'
@@ -43,10 +42,6 @@ interface SwipedTabsMarkerProps extends TabsMarkerLook {
   selectedPage: number
 }
 
-// The tray stays this wide around the open tab.
-export const TRAY_EDGE = 4
-
-export const OUTLINE_WIDTH = 1.5
 export const UNDERLINE_WIDTH = 2
 
 export function TabsMarker({
@@ -57,7 +52,6 @@ export function TabsMarker({
   onMove,
 }: TabsMarkerProps) {
   const looks = useLooks(describeLooks)
-  const design = useDesign()
   const strength = useMarkerStrength()
   const pose = useMarkerPose(goal)
   const center = (pose.left.at + pose.right.at) / 2
@@ -71,84 +65,54 @@ export function TabsMarker({
     [center],
   )
 
-  if (variant == 'minimal') {
-    return null
-  }
+  const box = readMarkerBox({
+    pose,
+    thickness: pickThickness(variant, listDepth),
+    strength,
+  })
+  const place = { start: box.left, length: box.width, thickness: box.height }
 
-  if (variant == 'default' || variant == 'border') {
-    const thickness = listDepth - TRAY_EDGE
-    const box = readMarkerBox({ pose, thickness, strength })
-    const opening = {
-      start: box.left,
-      end: box.left + box.width,
-      top: listDepth - box.height,
-      base: listDepth,
-      corner: readTabCorner(design),
-      list,
-      pageSide,
-    }
+  switch (variant) {
+    case 'minimal':
+      return null
 
-    if (variant == 'default') {
+    case 'default':
+      return <OpenTab {...place} list={list} pageSide={pageSide} />
+
+    case 'border':
+      return <LineOverTab {...place} list={list} pageSide={pageSide} />
+
+    case 'line':
+    case 'underline':
       return (
-        <Svg height={list.height} width={list.width}>
-          <Path d={drawOpenTab(opening)} fill={design.background} />
-        </Svg>
-      )
-    }
-
-    // A line is drawn half on each side of its path, and none may be cut off.
-    const lineBase = listDepth - OUTLINE_WIDTH / 2
-
-    return (
-      <Svg height={list.height} width={list.width}>
-        <Path
-          d={drawLineOverTab({ ...opening, base: lineBase })}
-          fill="none"
-          stroke={design.foreground}
-          strokeWidth={OUTLINE_WIDTH}
+        <View
+          style={[
+            looks.underline,
+            placeInList(
+              { ...place, depth: listDepth - box.height },
+              list,
+              pageSide,
+            ),
+          ]}
         />
-      </Svg>
-    )
+      )
+
+    case 'gray':
+    case 'brand':
+      return (
+        <View
+          style={[
+            looks.plate,
+            variant == 'brand' && looks.brandPlate,
+            placeInList(
+              { ...place, depth: (listDepth - box.height) / 2 },
+              list,
+              pageSide,
+            ),
+          ]}
+        />
+      )
   }
-
-  if (variant == 'line' || variant == 'underline') {
-    const box = readMarkerBox({ pose, thickness: UNDERLINE_WIDTH, strength })
-    const place = placeMarker(
-      {
-        start: box.left,
-        length: box.width,
-        depth: listDepth - UNDERLINE_WIDTH,
-        thickness: UNDERLINE_WIDTH,
-      },
-      list,
-      pageSide,
-    )
-
-    return <View style={[looks.marker, looks.inkMarker, place]} />
-  }
-
-  const box = readMarkerBox({ pose, thickness: listDepth, strength })
-  const place = placeMarker(
-    {
-      start: box.left,
-      length: box.width,
-      depth: (listDepth - box.height) / 2,
-      thickness: box.height,
-    },
-    list,
-    pageSide,
-  )
-
-  return (
-    <View
-      style={[
-        looks.marker,
-        looks.plate,
-        variant == 'brand' && looks.brandPlate,
-        place,
-      ]}
-    />
-  )
 }
 
 // While a finger swipes the pages, the marker is on its way between two tabs.
@@ -186,20 +150,31 @@ export function SwipedTabsMarker({
   return <TabsMarker {...marker} goal={readHeldGoal({ center, frames })} />
 }
 
-// The edge around the open tab stays even, also around its corners.
-export function readTabCorner(design: Design): number {
-  return Math.max(design.radiusLarge - TRAY_EDGE, 0)
+function pickThickness(variant: TabsListVariant, listDepth: number): number {
+  switch (variant) {
+    case 'default':
+    case 'border':
+      return listDepth - TRAY_EDGE
+
+    case 'line':
+    case 'underline':
+      return UNDERLINE_WIDTH
+
+    case 'gray':
+    case 'brand':
+    case 'minimal':
+      return listDepth
+  }
 }
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    marker: {
+    underline: {
       position: 'absolute',
-    },
-    inkMarker: {
       backgroundColor: design.foreground,
     },
     plate: {
+      position: 'absolute',
       backgroundColor: design.secondary,
       borderRadius: design.radiusMedium,
     },

@@ -389,14 +389,14 @@ export function describeLooks(design: Design) {
     cell: {
       flex: 1,
       minWidth: 72,
-      minHeight: design.controlHeightLarge + design.actionGap,
+      minHeight: design.controlHeight + design.actionGap,
       justifyContent: 'center',
       alignItems: 'flex-start',
       paddingHorizontal: design.actionGap,
       paddingVertical: design.actionGap,
     },
     smallCell: {
-      minHeight: design.controlHeight,
+      minHeight: design.controlHeightSmall,
       paddingHorizontal: design.captionGap,
       paddingVertical: design.captionGap,
     },
