@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -28,27 +28,26 @@ export function FeaturedIcon({
   const looks = useLooks(describeLooks)
 
   return (
-    <Entrance preset={entrance}>
-      <View
-        style={[
-          looks.plate,
-          size == 'sm' && looks.small,
-          size == 'md' && looks.medium,
-          size == 'lg' && looks.large,
-          size == 'xl' && looks.extraLarge,
-          variant == 'light' && looks.light,
-          variant == 'dark' && looks.dark,
-          variant == 'outline' && looks.outline,
-          style,
-        ]}
-      >
-        {children}
-      </View>
+    <Entrance
+      preset={entrance}
+      style={[
+        looks.plate,
+        size == 'sm' && looks.small,
+        size == 'md' && looks.medium,
+        size == 'lg' && looks.large,
+        size == 'xl' && looks.extraLarge,
+        variant == 'light' && looks.light,
+        variant == 'dark' && looks.dark,
+        variant == 'outline' && looks.outline,
+        style,
+      ]}
+    >
+      {children}
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
+export function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       flexShrink: 0,
@@ -79,7 +78,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.secondary,
     },
     dark: {
-      backgroundColor: design.primary,
+      backgroundColor: design.foreground,
     },
     outline: {
       borderWidth: 1,

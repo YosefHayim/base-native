@@ -99,7 +99,7 @@ function Arrow() {
 
 const FINGER_ROOM = { top: 6, bottom: 6 }
 
-function describeLooks(design: Design) {
+export function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flexDirection: 'row',
@@ -118,7 +118,7 @@ function describeLooks(design: Design) {
     kind: {
       justifyContent: 'center',
       paddingHorizontal: design.actionGap,
-      backgroundColor: design.chosenControl,
+      backgroundColor: design.primary,
     },
     kindWords: {
       color: design.primaryForeground,
