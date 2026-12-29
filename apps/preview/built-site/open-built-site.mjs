@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
 export const builtFolder = fileURLToPath(new URL('../dist', import.meta.url))
@@ -26,7 +27,7 @@ function nameBuiltFile(path) {
   return `${path}.html`
 }
 
-async function sendBuiltFile({ siteFolder, request, response }) {
+async function sendBuiltFile({ siteFolder, isPacked, request, response }) {
   const path = new URL(request.url, 'http://localhost').pathname
   const fileName = nameBuiltFile(path)
   const fileEnding = fileName.split('.').at(-1)
@@ -35,6 +36,14 @@ async function sendBuiltFile({ siteFolder, request, response }) {
     const file = await readFile(`${siteFolder}${fileName}`)
 
     response.setHeader('Content-Type', contentTypes[fileEnding] ?? '')
+
+    if (isPacked && contentTypes[fileEnding] != null) {
+      response.setHeader('Content-Encoding', 'gzip')
+      response.end(gzipSync(file))
+
+      return
+    }
+
     response.end(file)
   } catch {
     const lostPage = await readFile(`${siteFolder}/404.html`).catch(
@@ -48,10 +57,14 @@ async function sendBuiltFile({ siteFolder, request, response }) {
   }
 }
 
-// The site as a visitor gets it, in a browser on this computer.
-export async function openBuiltSite(siteFolder = builtFolder) {
+// The site as a visitor gets it, in a browser on this computer. The live site
+// packs its files, which only matters to whoever measures time.
+export async function openBuiltSite(
+  siteFolder = builtFolder,
+  { isPacked = false } = {},
+) {
   const server = createServer(function answer(request, response) {
-    return sendBuiltFile({ siteFolder, request, response })
+    return sendBuiltFile({ siteFolder, isPacked, request, response })
   })
 
   await new Promise(function waitUntilOpen(resolve) {
