@@ -119,13 +119,19 @@ export function usePlacesMapCamera({
   }
 
   function moveTo(camera: MapCamera) {
-    liveCamera.current = limitCamera(camera, drawing.current.limits)
+    const { camera: shownCamera, limits: latestLimits } = drawing.current
+
+    liveCamera.current = limitCamera(camera, latestLimits)
 
     if (isBeyondDrawing()) {
       setMovedCamera(liveCamera.current)
       return
     }
 
+    // From the first move on, new places no longer change what the map shows.
+    setMovedCamera(function keepWhatIsShown(latestMovedCamera) {
+      return latestMovedCamera ?? shownCamera
+    })
     showLive()
   }
 

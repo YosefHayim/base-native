@@ -399,6 +399,96 @@ export const PlaceChosenByTheAppComesIntoView: Story = {
   play: chooseFromTheApp,
 }
 
+const onePlace = copy.lighthouses.slice(0, 1)
+const farPlaces = copy.lighthouses.filter(function isFar({ id }) {
+  return id == 'lau' || id == 'misaki'
+})
+
+function AppThatLoadsPlaces(args: MapProps) {
+  const [loadedPlaces, setLoadedPlaces] = useState(args.places)
+
+  function handlePress() {
+    setLoadedPlaces([...args.places, ...farPlaces])
+  }
+
+  return (
+    <View>
+      <Button label="Load places" onPress={handlePress} />
+      {showStillMap({ ...args, places: loadedPlaces })}
+    </View>
+  )
+}
+
+async function loadWhileDragging(step: PlayStep) {
+  const { canvas, args } = step
+  const pin = await canvas.findByRole('button', { name: 'Farol Velho' })
+  const surface = findMap(step)
+  const { clientX, clientY } = readMiddle(surface)
+  const pinAtStart = readMiddle(pin)
+
+  function readWayOfPin() {
+    return (
+      readMiddle(canvas.getByRole('button', { name: 'Farol Velho' })).clientX -
+      pinAtStart.clientX
+    )
+  }
+
+  fireEvent.mouseDown(surface, { buttons: 1, clientX, clientY })
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.mouseMove(surface, { buttons: 1, clientX: clientX + 50, clientY })
+  await expect(readWayOfPin()).toBeCloseTo(50, 0)
+
+  fireEvent.click(canvas.getByRole('button', { name: 'Load places' }))
+  await expect(readWayOfPin()).toBeCloseTo(50, 0)
+
+  await wait(REST_MILLISECONDS)
+  fireEvent.mouseUp(surface, { clientX: clientX + 50, clientY })
+  await expect(readWayOfPin()).toBeCloseTo(50, 0)
+  await expect(args.onViewChange).toHaveBeenCalledTimes(1)
+}
+
+export const NewPlacesLeaveADragAlone: Story = {
+  args: { places: onePlace },
+  render: AppThatLoadsPlaces,
+  play: loadWhileDragging,
+}
+
+async function loadUnderRestingFinger(step: PlayStep) {
+  const { canvas } = step
+
+  await canvas.findByRole('button', { name: 'Farol Velho' })
+
+  const surface = findMap(step)
+  const { clientX, clientY } = readMiddle(surface)
+
+  fireEvent.mouseDown(surface, { buttons: 1, clientX, clientY })
+  fireEvent.click(canvas.getByRole('button', { name: 'Load places' }))
+  await canvas.findByRole('button', { name: '3 places in view' })
+
+  const pinAfterLoading = readMiddle(
+    canvas.getByRole('button', { name: 'Farol Velho' }),
+  )
+
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.mouseMove(surface, { buttons: 1, clientX: clientX + 20, clientY })
+
+  const pinAfterMoving = readMiddle(
+    canvas.getByRole('button', { name: 'Farol Velho' }),
+  )
+
+  await expect(pinAfterMoving.clientX - pinAfterLoading.clientX).toBeCloseTo(
+    20,
+    0,
+  )
+  fireEvent.mouseUp(surface, { clientX: clientX + 20, clientY })
+}
+
+export const RestingFingerGoesOnFromTheNewPlaces: Story = {
+  args: { places: onePlace },
+  render: AppThatLoadsPlaces,
+  play: loadUnderRestingFinger,
+}
+
 async function goOnAfterFailure({ canvas, userEvent }: PlayStep) {
   await userEvent.click(
     await canvas.findByRole('button', { name: 'Go to my place' }),
