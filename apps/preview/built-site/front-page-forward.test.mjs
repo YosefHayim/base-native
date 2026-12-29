@@ -411,11 +411,25 @@ describe('a part in the middle of the front page', function describeForwardPart(
       expect(pageTheme).toBe(theme)
 
       say('step 2')
+      const look = () => page.evaluate(() => {
+        const button = document.querySelector('[aria-label="Try Order tracking screen"]')
+        return JSON.stringify({ focused: document.activeElement?.ariaLabel ?? document.activeElement?.tagName, buttons: document.querySelectorAll('[aria-label="Try Order tracking screen"]').length,
+          awake: Object.keys(button).some((key) => key.startsWith('__react')), holdsFocus: document.hasFocus(),
+          stage: document.querySelector('#forward')?.dataset.open, question: document.querySelector('.consent-card')?.getBoundingClientRect().y,
+          rows: document.querySelector('#rows-scene')?.closest('[inert]')?.className, now: performance.now() })
+      })
+      say(await look())
+      for (const wait of [100, 1000, 3000, 6000]) {
+        setTimeout(async () => say(`later ${await look()}`), wait)
+      }
       await page
         .getByRole('button', { name: 'Try Order tracking screen' })
         .focus()
+      say('has focus')
       await page.keyboard.press('Enter')
+      say('pressed')
       await page.locator('#root [inert] #rows-scene').waitFor()
+      say('locked')
       await waitForWholePart(page)
 
       say('step 3')
