@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   readInnerWidth,
+  readNameScale,
   readPortion,
   readRingRadius,
   writeRingDash,
@@ -33,6 +34,24 @@ describe('a ring', function describeRing() {
 
     expect(readRingRadius(5, space)).toBe(0)
     expect(readInnerWidth(space)).toBe(0)
+  })
+})
+
+describe('large phone text', function describeLargeText() {
+  const space = { side: 300, stroke: 10, pitch: 20, ringCount: 3 }
+
+  test('gives every name a row as high as its words', function growsTheRows() {
+    expect(readNameScale(1.5, space)).toBe(1.5)
+  })
+
+  test('stops growing while the middle still has room for its words', function keepsTheMiddle() {
+    const pitch = space.pitch * readNameScale(3, space)
+
+    expect(readInnerWidth({ ...space, pitch })).toBeGreaterThanOrEqual(130)
+  })
+
+  test('that is smaller than usual leaves the rows as they are', function keepsTheRows() {
+    expect(readNameScale(0.8, space)).toBe(1)
   })
 })
 

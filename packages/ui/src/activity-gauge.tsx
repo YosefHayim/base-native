@@ -3,6 +3,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -11,6 +12,7 @@ import Svg, { Circle } from 'react-native-svg'
 import {
   type ActivityGaugeRing,
   readInnerWidth,
+  readNameScale,
   readPortion,
   readRingRadius,
   writeAmount,
@@ -52,9 +54,18 @@ export function ActivityGauge({
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const { usualSide, stroke, pitch, nameSize } = GAUGE_SIZES[size]
+  const { fontScale } = useWindowDimensions()
+  const { usualSide, stroke, usualPitch, nameSize } = GAUGE_SIZES[size]
   const [side, setSide] = useState(usualSide)
-  const space = { side, stroke, pitch, ringCount: rings.length }
+  const usualSpace = {
+    side,
+    stroke,
+    pitch: usualPitch,
+    ringCount: rings.length,
+  }
+  const nameScale = readNameScale(fontScale, usualSpace)
+  const pitch = usualPitch * nameScale
+  const space = { ...usualSpace, pitch }
   const wordsWidth = readInnerWidth(space) * WORDS_SHARE_OF_INNER_WIDTH
   const spaceAboveRings = (pitch - stroke) / 2
 
@@ -66,19 +77,16 @@ export function ActivityGauge({
   return (
     <Entrance preset={entrance} style={[looks.place, style]}>
       <View
-        style={[looks.widthLine, { width: usualSide }]}
-        onLayout={fitIntoPlace}
-      />
-
-      <View
         accessible={true}
         aria-label={writeSpokenGauge({ title, description, rings })}
         role="img"
-        style={[
-          looks.gauge,
-          { minWidth: side, minHeight: spaceAboveRings + side },
-        ]}
+        style={[looks.gauge, { minHeight: spaceAboveRings + side }]}
       >
+        <View
+          style={[looks.widthLine, { width: usualSide }]}
+          onLayout={fitIntoPlace}
+        />
+
         <View
           style={[
             looks.drawing,
@@ -96,7 +104,7 @@ export function ActivityGauge({
                   fontSize: fitValueSize({
                     words: title,
                     fontSize: readTitleSize(size, design),
-                    width: wordsWidth,
+                    width: wordsWidth / Math.max(fontScale, 1),
                   }),
                 },
               ]}
@@ -112,18 +120,20 @@ export function ActivityGauge({
             return (
               <View key={ring.label} style={[looks.name, { height: pitch }]}>
                 <Text
+                  maxFontSizeMultiplier={nameScale}
                   numberOfLines={1}
                   style={[
                     looks.label,
-                    { fontSize: nameSize, lineHeight: pitch },
+                    { fontSize: nameSize, lineHeight: usualPitch },
                   ]}
                 >
                   {ring.label}
                 </Text>
                 <Text
+                  maxFontSizeMultiplier={nameScale}
                   style={[
                     looks.amount,
-                    { fontSize: nameSize, lineHeight: pitch },
+                    { fontSize: nameSize, lineHeight: usualPitch },
                   ]}
                 >
                   {writeAmount(ring)}
@@ -156,8 +166,11 @@ function Rings({ rings, side, stroke, pitch }: RingsProps) {
   })
 
   return (
-    <View aria-hidden={true} style={isRightToLeft && looks.mirrored}>
-      <Svg height={side} width={side}>
+    <View
+      aria-hidden={true}
+      style={[looks.rings, isRightToLeft && looks.mirrored]}
+    >
+      <Svg height="100%" viewBox={`0 0 ${side} ${side}`} width="100%">
         {rings.map(function drawRing({ label }, place) {
           const portion = shownPortions[place] ?? 0
           const radius = readRingRadius(place, {
@@ -225,10 +238,10 @@ function RingLine({ color, portion, radius, side, stroke }: RingLineProps) {
 }
 
 const GAUGE_SIZES = {
-  xs: { usualSide: 220, stroke: 8, pitch: 16, nameSize: 12 },
-  sm: { usualSide: 260, stroke: 9, pitch: 18, nameSize: 13 },
-  md: { usualSide: 300, stroke: 10, pitch: 20, nameSize: 14 },
-  lg: { usualSide: 340, stroke: 12, pitch: 22, nameSize: 14 },
+  xs: { usualSide: 220, stroke: 8, usualPitch: 16, nameSize: 12 },
+  sm: { usualSide: 260, stroke: 9, usualPitch: 18, nameSize: 13 },
+  md: { usualSide: 300, stroke: 10, usualPitch: 20, nameSize: 14 },
+  lg: { usualSide: 340, stroke: 12, usualPitch: 22, nameSize: 14 },
 }
 
 const NAME_GAP = 6
@@ -256,11 +269,17 @@ function describeLooks(design: Design) {
       alignSelf: 'flex-start',
       maxWidth: '100%',
     },
+    // It fits a narrow place before that place has been measured.
     drawing: {
       position: 'absolute',
       end: 0,
+      maxWidth: '100%',
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    rings: {
+      width: '100%',
+      height: '100%',
     },
     mirrored: {
       transform: [{ scaleX: -1 }],

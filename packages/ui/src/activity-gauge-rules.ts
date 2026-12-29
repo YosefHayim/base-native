@@ -44,6 +44,26 @@ export function readInnerWidth(space: GaugeSpace): number {
   return Math.max(2 * lastRadius - space.stroke, 0)
 }
 
+// How far the rings may move apart for large phone text, as a share of the side.
+const LARGEST_WAY_TO_THE_LAST_RING = 0.25
+
+// Names grow with the text of the phone, and their rings move apart with them.
+// They stop when the middle would have no room left for its own words.
+export function readNameScale(textScale: number, space: GaugeSpace): number {
+  const wayToTheLastRing = (space.ringCount - 1) * space.pitch
+  const largestWay = space.side * LARGEST_WAY_TO_THE_LAST_RING
+
+  if (textScale <= 1 || wayToTheLastRing >= largestWay) {
+    return 1
+  }
+
+  if (wayToTheLastRing == 0) {
+    return textScale
+  }
+
+  return Math.min(textScale, largestWay / wayToTheLastRing)
+}
+
 // One dash as long as this part of the ring, and a gap that no second one fits.
 export function writeRingDash(radius: number, portion: number): string {
   const wayAround = 2 * Math.PI * radius
