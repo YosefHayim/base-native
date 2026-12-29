@@ -80,7 +80,7 @@ describe('the address of a kit', function describeAddress() {
   })
 
   test('knows a component by its old name', function knowOldName() {
-    const { kit } = readKitAddress({ picks: 'button.badge-link' })
+    const { kit } = readKitAddress({ picks: 'button.badge-group' })
 
     expect(kit.picks).toEqual(['button', 'badge-link'])
   })
