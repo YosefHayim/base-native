@@ -4,6 +4,7 @@ import { accordionPlayground } from './playgrounds/accordion'
 import { actionSheetPlayground } from './playgrounds/action-sheet'
 import { activityFeedPlayground } from './playgrounds/activity-feed'
 import { activityGaugePlayground } from './playgrounds/activity-gauge'
+import { addressBookPlayground } from './playgrounds/address-book'
 import { addressSearchPlayground } from './playgrounds/address-search'
 import { alertPlayground } from './playgrounds/alert'
 import { alertDialogPlayground } from './playgrounds/alert-dialog'
@@ -24,8 +25,10 @@ import { brandIconPlayground } from './playgrounds/brand-icon'
 import { breadcrumbPlayground } from './playgrounds/breadcrumb'
 import { breathPacerPlayground } from './playgrounds/breath-pacer'
 import { bubblePlayground } from './playgrounds/bubble'
+import { bubbleChoicePlayground } from './playgrounds/bubble-choice'
 import { buttonPlayground } from './playgrounds/button'
 import { buttonGroupPlayground } from './playgrounds/button-group'
+import { buyBarPlayground } from './playgrounds/buy-bar'
 import { calendarPlayground } from './playgrounds/calendar'
 import { callScreenPlayground } from './playgrounds/call-screen'
 import { cameraCapturePlayground } from './playgrounds/camera-capture'
@@ -37,6 +40,7 @@ import { cardWalletPlayground } from './playgrounds/card-wallet'
 import { carouselPlayground } from './playgrounds/carousel'
 import { cartScreenPlayground } from './playgrounds/cart-screen'
 import { cascadePickerPlayground } from './playgrounds/cascade-picker'
+import { categoryTreePlayground } from './playgrounds/category-tree'
 import { chartPlayground } from './playgrounds/chart'
 import { chatInputPlayground } from './playgrounds/chat-input'
 import { checkEmailScreenPlayground } from './playgrounds/check-email-screen'
@@ -51,6 +55,7 @@ import { colorPickerPlayground } from './playgrounds/color-picker'
 import { comboboxPlayground } from './playgrounds/combobox'
 import { commandPlayground } from './playgrounds/command'
 import { commentThreadPlayground } from './playgrounds/comment-thread'
+import { compareChangesPlayground } from './playgrounds/compare-changes'
 import { compassFieldPlayground } from './playgrounds/compass-field'
 import { confidenceTextPlayground } from './playgrounds/confidence-text'
 import { confirmSliderPlayground } from './playgrounds/confirm-slider'
@@ -59,12 +64,14 @@ import { conversationScreenPlayground } from './playgrounds/conversation-screen'
 import { copyButtonPlayground } from './playgrounds/copy-button'
 import { countdownPlayground } from './playgrounds/countdown'
 import { couponFieldPlayground } from './playgrounds/coupon-field'
+import { couponWalletPlayground } from './playgrounds/coupon-wallet'
 import { creditCardPlayground } from './playgrounds/credit-card'
 import { dashboardScreenPlayground } from './playgrounds/dashboard-screen'
 import { dataTablePlayground } from './playgrounds/data-table'
 import { datePickerPlayground } from './playgrounds/date-picker'
 import { dayAgendaPlayground } from './playgrounds/day-agenda'
 import { dayRingPlayground } from './playgrounds/day-ring'
+import { deepCarouselPlayground } from './playgrounds/deep-carousel'
 import { deleteAccountScreenPlayground } from './playgrounds/delete-account-screen'
 import { departureBoardPlayground } from './playgrounds/departure-board'
 import { detailListPlayground } from './playgrounds/detail-list'
@@ -103,11 +110,13 @@ import { floatingButtonPlayground } from './playgrounds/floating-button'
 import { floatingToolbarPlayground } from './playgrounds/floating-toolbar'
 import { flockPlayground } from './playgrounds/flock'
 import { floorPlanPlayground } from './playgrounds/floor-plan'
+import { flyingCommentsPlayground } from './playgrounds/flying-comments'
 import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
 import { funnelChartPlayground } from './playgrounds/funnel-chart'
 import { gaugePlayground } from './playgrounds/gauge'
+import { giftCardPlayground } from './playgrounds/gift-card'
 import { glassPlayground } from './playgrounds/glass'
 import { glowBorderPlayground } from './playgrounds/glow-border'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
@@ -289,6 +298,7 @@ import { tapeMeasurePlayground } from './playgrounds/tape-measure'
 import { tearTicketPlayground } from './playgrounds/tear-ticket'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
+import { textLinkPlayground } from './playgrounds/text-link'
 import { textareaPlayground } from './playgrounds/textarea'
 import { themeTogglePlayground } from './playgrounds/theme-toggle'
 import { thinkingTrailPlayground } from './playgrounds/thinking-trail'
@@ -319,6 +329,7 @@ import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
+import { weeklyHoursPlayground } from './playgrounds/weekly-hours'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
 import { whatsNewScreenPlayground } from './playgrounds/whats-new-screen'
 import { wheelPickerPlayground } from './playgrounds/wheel-picker'
@@ -346,6 +357,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/body-map': bodyMapPlayground,
   '/components/brand-icon': brandIconPlayground,
   '/components/breadcrumb': breadcrumbPlayground,
+  '/components/text-link': textLinkPlayground,
   '/components/breath-pacer': breathPacerPlayground,
   '/components/bubble': bubblePlayground,
   '/components/button': buttonPlayground,
@@ -356,7 +368,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/card-header': cardHeaderPlayground,
   '/components/card-wallet': cardWalletPlayground,
   '/components/carousel': carouselPlayground,
+  '/components/deep-carousel': deepCarouselPlayground,
   '/components/cascade-picker': cascadePickerPlayground,
+  '/components/category-tree': categoryTreePlayground,
   '/components/chart': chartPlayground,
   '/components/chat-input': chatInputPlayground,
   '/components/checkbox': checkboxPlayground,
@@ -410,6 +424,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/audio-player': audioPlayerPlayground,
   '/components/lyrics': lyricsPlayground,
   '/components/video-feed': videoFeedPlayground,
+  '/components/flying-comments': flyingCommentsPlayground,
   '/components/double-tap-like': doubleTapLikePlayground,
   '/components/photo-grid': photoGridPlayground,
   '/components/code-scanner': codeScannerPlayground,
@@ -441,11 +456,16 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/highlight-text': highlightTextPlayground,
   '/components/loading-cover': loadingCoverPlayground,
   '/components/detail-list': detailListPlayground,
+  '/components/compare-changes': compareChangesPlayground,
   '/components/event-calendar': eventCalendarPlayground,
   '/components/project-timeline': projectTimelinePlayground,
   '/components/address-search': addressSearchPlayground,
   '/components/coupon-field': couponFieldPlayground,
   '/components/saved-cards': savedCardsPlayground,
+  '/components/buy-bar': buyBarPlayground,
+  '/components/address-book': addressBookPlayground,
+  '/components/coupon-wallet': couponWalletPlayground,
+  '/components/gift-card': giftCardPlayground,
   '/components/order-summary': orderSummaryPlayground,
   '/components/heat-map': heatMapPlayground,
   '/components/candlestick-chart': candlestickChartPlayground,
@@ -454,11 +474,13 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/comment-thread': commentThreadPlayground,
   '/components/document-viewer': documentViewerPlayground,
   '/components/chip-group': chipGroupPlayground,
+  '/components/bubble-choice': bubbleChoicePlayground,
   '/components/stacked-meter': stackedMeterPlayground,
   '/components/picture': picturePlayground,
   '/components/sortable-grid': sortableGridPlayground,
   '/components/video-trimmer': videoTrimmerPlayground,
   '/components/time-slots': timeSlotsPlayground,
+  '/components/weekly-hours': weeklyHoursPlayground,
   '/components/month-picker': monthPickerPlayground,
   '/components/language-picker': languagePickerPlayground,
   '/components/floating-toolbar': floatingToolbarPlayground,

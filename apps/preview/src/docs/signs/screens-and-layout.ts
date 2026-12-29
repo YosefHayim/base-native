@@ -498,6 +498,12 @@ const navigationSigns: Record<string, ListSign> = {
     moving: [line('M13.75 9.5l3 3-3 3')],
     movement: slide({ x: 1.5 }),
   },
+  'text-link': {
+    // A line of text with underlined words in it, and the way out.
+    still: [line('M2.75 18.75h10'), line('M2.75 13.5h4.5l2.25-6 2.25 6')],
+    moving: [line('M15 11l5.5-5.5M16 5.5h4.5V10')],
+    movement: slide({ x: 1.5, y: -1.5 }),
+  },
   pagination: {
     still: [
       box({ x: 7.75, y: 7.5, width: 8.5, height: 9, corner: 2.5 }),

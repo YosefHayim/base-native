@@ -70,6 +70,7 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     others: ['Calendar heatmap'],
   },
   '/components/tape-measure': { inTitle: 'Tape measure, ruler picker' },
+  '/components/weekly-hours': { inTitle: 'Weekly opening hours' },
   '/components/welcome-screen': { inTitle: 'Welcome, onboarding screen' },
 } satisfies Partial<Record<CatalogueHref, SearchedNames>>
 

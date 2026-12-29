@@ -44,8 +44,10 @@ const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'paywall-payment-line.tsx',
   'project-timeline-words.ts',
   'time-slots-rules.ts',
+  'valid-days.ts',
   'video-feed-clip.tsx',
   'video-feed-rules.ts',
+  'weekly-hours-words.ts',
 ]
 
 const FORMATS_WITHOUT_A_LANGUAGE = [
