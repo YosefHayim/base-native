@@ -2,6 +2,7 @@ import type { ScreenBox } from './day-agenda-drag'
 import {
   type AgendaEvent,
   type AgendaTimes,
+  changeTimes,
   placeEvents,
   snapToStep,
 } from './day-agenda-places'
@@ -27,6 +28,16 @@ interface PlannedTime {
   // The wanted beginning, before it snaps to a step.
   minute: number
   minutes: number
+  step: number
+  day: AgendaTimes
+}
+
+interface PlannedTask {
+  from: number
+  minutes: number
+}
+
+interface PlannedDay {
   step: number
   day: AgendaTimes
 }
@@ -99,6 +110,25 @@ export function pickBeginning({
   const beginning = snapToStep(minute, step)
 
   return Math.max(day.from, Math.min(latest, beginning))
+}
+
+// A task that already has an hour moves like any event: it keeps an hour between
+// two steps, or one past the end of the day, until it really moves.
+export function moveBeginning(
+  { from, minutes }: PlannedTask,
+  movedMinutes: number,
+  { step, day }: PlannedDay,
+): number {
+  const times = { from, to: from + minutes }
+  const moved = changeTimes(times, {
+    grip: 'all',
+    minutes: movedMinutes,
+    step,
+    shortest: step,
+    day,
+  })
+
+  return moved.from
 }
 
 // The first hour with enough free time. On a full day it is the first hour,

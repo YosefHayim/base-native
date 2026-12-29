@@ -9,6 +9,7 @@ import {
 import {
   Animated,
   type LayoutChangeEvent,
+  Platform,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -46,6 +47,7 @@ import {
   type HourTask,
   listDayEvents,
   listOpenTasks,
+  moveBeginning,
   pickBeginning,
   pickDropZone,
   readLandingBox,
@@ -55,6 +57,7 @@ import {
   englishTaskToHourWords,
   type TaskToHourWords,
 } from './task-to-hour-words'
+import { useBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -74,6 +77,9 @@ interface TaskToHourProps {
   formatTime?: (minute: number) => string
   labels?: Partial<TaskToHourWords>
   disabled?: boolean
+  // An iPhone scrolls the page around the control along with the finger. Only
+  // the app can stop that page.
+  onLiftedChange?: (lifted: boolean) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -88,13 +94,25 @@ interface Grab {
   box: ScreenBox
   finger: FingerPoint
   held: FingerPoint
-  startY: number
+  // The minute under the upper edge of the slip when it was lifted.
+  startMinute: number
+  // The highest and the lowest place on the screen the finger has been.
+  highestY: number
+  lowestY: number
+  zone: DropZone
   isFolded: boolean
 }
 
 const NO_TASKS: readonly HourTask[] = []
 const BESIDE_FROM_WIDTH = 520
 const NO_BOX: ScreenBox = { left: 0, top: 0, width: 0, height: 0 }
+
+// The flight is measured from the left. A phone that reads from right to left
+// swaps left and right. A browser does not, and refuses this style.
+const MEASURED_FROM_LEFT = Platform.select<ViewStyle>({
+  web: {},
+  default: { direction: 'ltr' },
+})
 
 export function TaskToHour({
   tasks,
@@ -109,6 +127,7 @@ export function TaskToHour({
   formatTime = writeTime,
   labels,
   disabled = false,
+  onLiftedChange,
   style,
 }: TaskToHourProps) {
   const looks = useLooks(describeLooks)
@@ -130,6 +149,7 @@ export function TaskToHour({
   const grab = useRef<Grab | null>(null)
 
   const givenTasks = tasks ?? ownTasks
+  const openTasks = listOpenTasks(givenTasks)
   const day = readDay(fromHour, toHour)
   const minuteHeight = agendaHourHeights[size] / 60
   const isBeside = frameWidth >= BESIDE_FROM_WIDTH
@@ -154,7 +174,8 @@ export function TaskToHour({
     totalHeight: (day.to - day.from) * minuteHeight + agendaFirstLineTop * 2,
   })
 
-  // Every task counts as an event here, so one hook carries both kinds.
+  // Every open task counts as an event here, so one hook carries both kinds. One
+  // that gets an hour from the app meanwhile is taken out of the hand.
   const {
     gridRef: trayRef,
     gridTouches: trayTouches,
@@ -162,7 +183,7 @@ export function TaskToHour({
     handleWebClick,
     letGo,
   } = useAgendaDrag({
-    events: givenTasks.map(function describeInList(task): AgendaEvent {
+    events: openTasks.map(function describeInList(task): AgendaEvent {
       return { id: task.id, title: task.title, from: 0, to: task.minutes }
     }),
     minuteHeight,
@@ -298,11 +319,17 @@ export function TaskToHour({
       y: readFingerOnScreen(frameRef.current, pageY),
     }
 
-    switch (phase) {
-      case 'lifted':
-        startCarrying(task, finger, box ?? NO_BOX)
-        return
+    if (phase == 'lifted') {
+      startCarrying(task, finger, box ?? NO_BOX)
+      return
+    }
 
+    // The carrying is over already, for example by the back button.
+    if (grab.current == null) {
+      return
+    }
+
+    switch (phase) {
       case 'moved':
         carryTo(task, finger)
         return
@@ -314,9 +341,27 @@ export function TaskToHour({
         return
 
       case 'stopped':
-        grab.current = null
-        setHand({ id, way: 'landing', from: task.from ?? null })
+        flyBack(task)
     }
+  }
+
+  function flyBack(task: HourTask) {
+    grab.current = null
+    setHand({ id: task.id, way: 'landing', from: task.from ?? null })
+  }
+
+  function cancelChoice() {
+    setFocusedId(hand?.id)
+    setHand(null)
+  }
+
+  function goBack() {
+    if (isCarried && heldTask != null) {
+      flyBack(heldTask)
+      return
+    }
+
+    cancelChoice()
   }
 
   function startCarrying(task: HourTask, finger: FingerPoint, box: ScreenBox) {
@@ -326,7 +371,10 @@ export function TaskToHour({
       box,
       finger,
       held,
-      startY: finger.y,
+      startMinute: readMinute(box.top - readBox(agendaRef.current).top),
+      highestY: finger.y,
+      lowestY: finger.y,
+      zone: 'nowhere',
       isFolded: false,
     }
 
@@ -340,10 +388,13 @@ export function TaskToHour({
       return
     }
 
-    grab.current.finger = finger
-    follow(readInFrame(finger))
-
     const { zone, from } = readLanding(task, finger)
+
+    grab.current.finger = finger
+    grab.current.highestY = Math.min(grab.current.highestY, finger.y)
+    grab.current.lowestY = Math.max(grab.current.lowestY, finger.y)
+    grab.current.zone = zone
+    follow(readInFrame(finger))
 
     if (task.from != null) {
       foldOverList(zone)
@@ -377,9 +428,16 @@ export function TaskToHour({
 
     const slipTop = finger.y - grab.current.held.y
     const minute = readMinute(slipTop - readBox(agendaRef.current).top)
-    const from = pickBeginning({ minute, minutes: task.minutes, step, day })
+    const { minutes } = task
 
-    return { zone, from }
+    if (task.from == null) {
+      return { zone, from: pickBeginning({ minute, minutes, step, day }) }
+    }
+
+    const planned = { from: task.from, minutes }
+    const movedMinutes = minute - grab.current.startMinute
+
+    return { zone, from: moveBeginning(planned, movedMinutes, { step, day }) }
   }
 
   function readMinute(top: number) {
@@ -484,15 +542,21 @@ export function TaskToHour({
       return
     }
 
-    const { finger, startY } = grab.current
+    const { finger, highestY, lowestY, zone } = grab.current
     const agendaTop = readBox(agendaRef.current).top
     const scrolledBefore = readScroll()
 
-    scrollNearEdge({
-      top: finger.y - agendaTop,
-      height: 0,
-      movedDown: finger.y - startY,
-    })
+    // Over the tray, a day that scrolls in itself rests.
+    if (dayHeight != null && zone != 'day') {
+      return
+    }
+
+    // Each edge scrolls only for a finger that came towards it. The first call
+    // is for the upper edge, the second for the lower one.
+    const fingerPlace = { top: finger.y - agendaTop, height: 0 }
+
+    scrollNearEdge({ ...fingerPlace, movedDown: finger.y - lowestY })
+    scrollNearEdge({ ...fingerPlace, movedDown: finger.y - highestY })
 
     const hasScrolled =
       readBox(agendaRef.current).top != agendaTop ||
@@ -518,10 +582,34 @@ export function TaskToHour({
 
       return function stopScrolling() {
         cancelAnimationFrame(frame)
+        grab.current = null
       }
     },
     [isCarried],
   )
+
+  const tellApp = useEffectEvent(function tellApp(lifted: boolean) {
+    onLiftedChange?.(lifted)
+  })
+
+  // Also tells the end when the control leaves the screen, or the page around
+  // it would stay locked.
+  useEffect(
+    function tellAboutLift() {
+      if (isCarried == false) {
+        return
+      }
+
+      tellApp(true)
+
+      return function tellAboutEnd() {
+        tellApp(false)
+      }
+    },
+    [isCarried],
+  )
+
+  useBackButton(isCarried || hand?.way == 'chosen', goBack)
 
   // Without dragging: a press takes the task, the next one picks its hour.
   function pressTask(id: string) {
@@ -614,11 +702,6 @@ export function TaskToHour({
     }
   }
 
-  function cancelChoice() {
-    setFocusedId(hand?.id)
-    setHand(null)
-  }
-
   function landChoice(task: HourTask, from: number | null) {
     layAt(readInFrame(readStartBox(task)))
     vibrate('tick')
@@ -643,6 +726,11 @@ export function TaskToHour({
     })
 
     return oldPlace ?? NO_BOX
+  }
+
+  // Something has the focus now, so a later move by the app never takes it away.
+  function forgetNextFocus() {
+    setFocusedId(undefined)
   }
 
   function rememberFrameWidth(event: LayoutChangeEvent) {
@@ -699,6 +787,7 @@ export function TaskToHour({
 
   return (
     <View
+      onFocus={forgetNextFocus}
       onLayout={rememberFrameWidth}
       ref={frameRef}
       style={[
@@ -722,7 +811,7 @@ export function TaskToHour({
         onGapPress={returnToList}
         onPress={pressTask}
         onWebClick={handleWebClick}
-        openCount={listOpenTasks(givenTasks).length}
+        openCount={openTasks.length}
         tasks={listedTasks}
         trayRef={trayRef}
         trayTouches={trayTouches}
@@ -748,21 +837,33 @@ export function TaskToHour({
       </View>
 
       {isFlying && heldTask != null && (
-        <Animated.View
-          pointerEvents="none"
-          style={[looks.flying, isCarried && looks.lifted, flightStyle]}
-        >
-          <SlipFace
-            isHour={hand.from != null}
-            task={heldTask}
-            words={writeFlyingWords(heldTask)}
-          />
-        </Animated.View>
+        <View pointerEvents="none" style={[looks.sky, MEASURED_FROM_LEFT]}>
+          <Animated.View
+            style={[looks.flying, isCarried && looks.lifted, flightStyle]}
+          >
+            <View style={[looks.face, pickReadingLook(isRightToLeft)]}>
+              <SlipFace
+                isHour={hand.from != null}
+                task={heldTask}
+                words={writeFlyingWords(heldTask)}
+              />
+            </View>
+          </Animated.View>
+        </View>
       )}
 
       <Announcement words={news} />
     </View>
   )
+}
+
+// The words on the slip still read in the direction of the app.
+function pickReadingLook(isRightToLeft: boolean): ViewStyle | null {
+  if (isRightToLeft && Platform.OS != 'web') {
+    return { direction: 'rtl' }
+  }
+
+  return null
 }
 
 // A drop is told by the carrying, so the hook has nothing left to change.
@@ -832,9 +933,15 @@ function describeLooks(design: Design) {
       flexShrink: 1,
       minWidth: 0,
     },
+    sky: {
+      ...StyleSheet.absoluteFill,
+      zIndex: 10,
+    },
+    face: {
+      flex: 1,
+    },
     flying: {
       position: 'absolute',
-      zIndex: 10,
       borderRadius: Math.min(design.radiusMedium, 8),
     },
     lifted: {

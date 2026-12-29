@@ -112,6 +112,11 @@
       "notes": "Keeps every task where it is. Off by default."
     },
     {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a task is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the control to false while it is true. Android and the web need nothing."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

@@ -1507,8 +1507,8 @@
       "needsSvg": true
     },
     "npx touchmade add task-to-hour": {
-      "files": 35,
-      "kilobytes": 174,
+      "files": 37,
+      "kilobytes": 181,
       "needsSvg": false
     },
     "npx touchmade add tear-ticket": {

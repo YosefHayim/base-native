@@ -319,6 +319,8 @@ export function useAgendaDrag({
   function release(event: GestureResponderEvent) {
     const held = hold.current
 
+    forgetDragSoon()
+
     if (held == null) {
       return
     }
@@ -345,6 +347,14 @@ export function useAgendaDrag({
     if (Platform.OS != 'web') {
       onPress(held.id)
     }
+  }
+
+  // A browser sends the click of a drag right after the release, or not at all.
+  // Any later click is a press.
+  function forgetDragSoon() {
+    setTimeout(function forgetDrag() {
+      wasDragged.current = false
+    }, 0)
   }
 
   function handleWebClick(id: string) {

@@ -5,6 +5,7 @@ import {
   type HourTask,
   listDayEvents,
   listOpenTasks,
+  moveBeginning,
   pickBeginning,
   pickDropZone,
 } from './task-to-hour-rules'
@@ -41,6 +42,24 @@ describe('giving a task its hour', function describeHour() {
       540,
     )
     expect(event).toMatchObject({ from: 540, to: 720 })
+  })
+})
+
+describe('moving a task that has an hour', function describeMoving() {
+  const plannedDay = { step: 15, day }
+
+  it('keeps an odd hour until it really moves', function check() {
+    const odd = { from: 547, minutes: 30 }
+
+    expect(moveBeginning(odd, 0, plannedDay)).toBe(547)
+    expect(moveBeginning(odd, 20, plannedDay)).toBe(570)
+  })
+
+  it('may stay past the end of the day', function check() {
+    const late = { from: 660, minutes: 120 }
+
+    expect(moveBeginning(late, 0, plannedDay)).toBe(660)
+    expect(moveBeginning(late, -30, plannedDay)).toBe(630)
   })
 })
 

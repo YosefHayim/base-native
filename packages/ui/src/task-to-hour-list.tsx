@@ -5,7 +5,7 @@ import {
   useEffectEvent,
   useRef,
 } from 'react'
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { useAgendaDrag } from './day-agenda-drag'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -14,6 +14,7 @@ import { slipSize, TaskSlip } from './task-to-hour-slip'
 import type { TaskToHourWords } from './task-to-hour-words'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 type ListDrag = ReturnType<typeof useAgendaDrag>
 
@@ -66,6 +67,7 @@ export function TaskList({
 }: TaskListProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const isRightToLeft = useRightToLeft()
   const rowRef = useRef<ComponentRef<typeof ScrollView>>(null)
 
   const gapPlace = tasks.findIndex(function isGap(task) {
@@ -73,9 +75,12 @@ export function TaskList({
   })
 
   const showPlace = useEffectEvent(function showPlace(place: number) {
-    const left = place * (slipSize.width + SLIP_GAP)
+    const beforeIt = place * (slipSize.width + SLIP_GAP)
 
-    rowRef.current?.scrollTo({ x: left, animated: isMotionReduced == false })
+    rowRef.current?.scrollTo({
+      x: beforeIt * readScrollSide(isRightToLeft),
+      animated: isMotionReduced == false,
+    })
   })
 
   const isGapNew =
@@ -209,6 +214,15 @@ function pickRef<Part>(isWanted: boolean, ref: RefObject<Part>) {
   }
 
   return undefined
+}
+
+// A browser counts below zero where reading starts on the right.
+function readScrollSide(isRightToLeft: boolean): number {
+  if (isRightToLeft && Platform.OS == 'web') {
+    return -1
+  }
+
+  return 1
 }
 
 function pickHintLines(isBeside: boolean) {
