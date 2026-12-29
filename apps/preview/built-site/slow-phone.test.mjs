@@ -86,6 +86,13 @@ function isPageAwake() {
   })
 }
 
+// Runs in the page. The Space key scrolls whatever can be scrolled.
+function readScrollPlaces() {
+  return [...document.querySelectorAll('*')].map(function readPlace(element) {
+    return element.scrollTop
+  })
+}
+
 async function measureJumps(path, viewport) {
   const { page, letScriptsCome } = await openWithoutScripts(path, viewport)
 
@@ -144,6 +151,24 @@ function describeSlowPhone() {
       .toBe('true')
     await page.close()
   }, 30000)
+
+  test.each(['Enter', 'Space'])(
+    'the %s key on a button before the page is ready works as soon as it is',
+    async function keepsKey(keyName) {
+      const { page, letScriptsCome } = await openWithoutScripts('/')
+
+      await page.getByRole('button', { name: 'Try Switch' }).focus()
+
+      const placeBefore = await page.evaluate(readScrollPlaces)
+
+      await page.keyboard.press(keyName)
+      expect(await page.evaluate(readScrollPlaces)).toEqual(placeBefore)
+      letScriptsCome()
+      await page.getByRole('dialog', { name: 'Switch' }).waitFor()
+      await page.close()
+    },
+    30000,
+  )
 
   test('somebody who presses twice because nothing happens gets it once', async function countsOnce() {
     const { page, letScriptsCome } =
