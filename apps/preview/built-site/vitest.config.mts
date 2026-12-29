@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 const thisFolder = fileURLToPath(new URL('.', import.meta.url))
+const websiteFolder = fileURLToPath(new URL('../src', import.meta.url))
 
 // They look at single pictures of a movement. GitHub's computers have no graphics
 // card and leave most pictures out, so these run on a real computer, before each
@@ -9,6 +10,7 @@ const thisFolder = fileURLToPath(new URL('.', import.meta.url))
 const MOVEMENT_TESTS = '*.movement.test.mjs'
 
 export default defineConfig({
+  resolve: { alias: { '@': websiteFolder } },
   test: {
     root: thisFolder,
     // A second try only on GitHub. Its summary names every test that needed one.
