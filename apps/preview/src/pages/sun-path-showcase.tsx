@@ -7,6 +7,7 @@ import { Text } from 'touchmade/text'
 
 import copy from '@/copy/sun-path.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { useMyPlace } from '@/place/my-place'
 import type { RememberedPlace } from '@/place/remembered-place'
 import { readSunDay, type SunDay, writeClock } from '@/place/sun-times'
@@ -46,7 +47,7 @@ function DayAtPlace({ place }: DayAtPlaceProps) {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{day.title}</Text>
+        <ShowcaseTitle>{day.title}</ShowcaseTitle>
         <Text style={looks.line}>{day.date}</Text>
       </View>
 
@@ -155,12 +156,6 @@ function writeDuration(minutes: number): string {
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Notice {
   headline: string
@@ -19,7 +20,7 @@ function showNotice(notice: Notice) {
 export function BadgeGroupShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
       {copy.showcaseNotices.map(showNotice)}
     </ShowcaseSheet>
   )
@@ -58,12 +59,6 @@ function pickBadgeWord(isRead: boolean) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   detail: {
     paddingTop: 8,
     color: design.mutedForeground,

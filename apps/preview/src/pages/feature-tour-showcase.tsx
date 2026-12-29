@@ -7,6 +7,7 @@ import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Invoice {
   client: string
@@ -70,7 +71,7 @@ export function FeatureTourShowcase() {
 
       <View style={looks.screen}>
         <View style={looks.top}>
-          <Text style={looks.title}>{copy.showcase.title}</Text>
+          <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
           <View collapsable={false} ref={createButton}>
             <Button
               entrance="none"
@@ -185,12 +186,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   totals: {
     flexDirection: 'row',

@@ -6,6 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/funnel-chart.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const devices = copy.showcaseDevices
 
@@ -26,7 +27,7 @@ export function FunnelChartShowcase() {
     <ShowcaseSheet>
       <View style={looks.heading}>
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcaseLine}</Text>
         </View>
 
@@ -68,12 +69,6 @@ const looks = StyleSheet.create({
   },
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

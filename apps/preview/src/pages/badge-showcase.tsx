@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Order {
   name: string
@@ -44,7 +45,7 @@ function showOrder(order: Order) {
 export function BadgeShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
       {copy.showcaseOrders.map(showOrder)}
     </ShowcaseSheet>
   )
@@ -89,12 +90,6 @@ function OrderRow({ order }: { order: Order }) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   order: {
     gap: 6,
   },

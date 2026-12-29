@@ -13,6 +13,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/combobox.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function ComboboxShowcase() {
   const [reviewer, setReviewer] = useState<string | null>(copy.showcaseReviewer)
@@ -30,7 +31,7 @@ export function ComboboxShowcase() {
   return (
     <ShowcaseSheet>
       <View>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseChange}</Text>
       </View>
 
@@ -74,12 +75,6 @@ function readAskLabel(isAsked: boolean, reviewer: string | null) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: 13,
