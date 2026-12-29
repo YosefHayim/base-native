@@ -7,17 +7,16 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useDirection } from 'touchmade/direction'
+import { Icon } from 'touchmade/icon'
 
 import { isPageBusy } from '@/offer/busy-page'
 
-import { CoinJar } from './jar/coin-jar'
 import { LatteHeart } from './latte/latte-heart'
-import { FreeReceipt } from './receipt/free-receipt'
-import type { SupportLook } from './support-look'
+import { supportWords } from './words'
 
 interface SupportInvitationProps {
-  look: SupportLook
-  copiedNames: readonly string[]
+  copiedCount: number
   supportPage: string
   // The invitation has left the window.
   onGone: () => void
@@ -26,16 +25,14 @@ interface SupportInvitationProps {
 // Lies over a corner of the page and never takes the focus: whoever copies a
 // component goes on working.
 export function SupportInvitation({
-  look,
-  copiedNames,
+  copiedCount,
   supportPage,
   onGone,
 }: SupportInvitationProps) {
+  const words = supportWords[useDirection()]
   const [isLeaving, setIsLeaving] = useState(false)
   const [focusedBefore] = useState(readFocusedElement)
   const place = useRef<HTMLDivElement>(null)
-
-  const parts = { copiedNames, supportPage, onLeave: leave }
 
   // Whoever closes it with the keyboard goes back to where they were.
   function leave() {
@@ -75,14 +72,36 @@ export function SupportInvitation({
     <div
       className="support-place"
       data-leaving={isLeaving}
-      data-look={look}
       inert={isLeaving}
       ref={place}
       onAnimationEnd={followAnimation}
     >
-      {look == 'receipt' && <FreeReceipt {...parts} />}
-      {look == 'latte' && <LatteHeart {...parts} />}
-      {look == 'jar' && <CoinJar {...parts} />}
+      <section aria-label={words.invitation} className="support-card">
+        <LatteHeart />
+
+        <button
+          aria-label={words.close}
+          className="support-close"
+          type="button"
+          onClick={leave}
+        >
+          <Icon color="currentColor" height={18} name="close" width={18} />
+        </button>
+
+        <h2>{words.title.replace('{count}', `${copiedCount}`)}</h2>
+        <p>{words.line}</p>
+
+        <a
+          className="support-button"
+          href={supportPage}
+          rel="noreferrer"
+          target="_blank"
+          onClick={leave}
+        >
+          <Icon color="currentColor" height={18} name="coffee" width={18} />
+          {words.support}
+        </a>
+      </section>
     </div>
   )
 }

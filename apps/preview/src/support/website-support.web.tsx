@@ -2,7 +2,6 @@ import { useIsInDevice } from '@/docs/device-page'
 import { useIsInPreviewRoom } from '@/docs/list-preview/preview-room'
 
 import { ArrivingSupport } from './arriving-support'
-import { SUPPORT_LOOK } from './support-look'
 import { useSupportPage } from './support-page'
 
 export function WebsiteSupport() {
@@ -17,5 +16,5 @@ export function WebsiteSupport() {
     return null
   }
 
-  return <ArrivingSupport look={SUPPORT_LOOK} supportPage={supportPage} />
+  return <ArrivingSupport supportPage={supportPage} />
 }

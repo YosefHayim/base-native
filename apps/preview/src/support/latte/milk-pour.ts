@@ -17,7 +17,7 @@ interface RingPlan {
   startsAt: number
 }
 
-// Each new ring starts in the middle and pushes the older ones to the edge.
+// Each new ring starts under the stream and pushes the older ones to the edge.
 const ringPlans: readonly RingPlan[] = [
   { color: 'milk', radius: 53, startsAt: 0.14 },
   { color: 'coffee', radius: 43, startsAt: 0.25 },
@@ -38,16 +38,27 @@ const OUTLINE_POINTS = 72
 
 const POUR_PLACE: Point = { x: 0, y: 14 }
 const TOP_OF_HEART: Point = { x: 0, y: -44 }
-const TIP_OF_HEART: Point = { x: 0, y: 58 }
+const TIP_OF_HEART: Point = { x: 0, y: 48 }
+// A heart reaches further down than up, so it moves up to stand in the middle.
+const HEART_MOVES_UP = 4
+// So its shoulders stay clear of the wall of the cup.
+const HEART_SIZE = 0.92
+// The top becomes a heart first, and the tip last, just like the pull.
+const PULL_REACHES_TIP_AT = 0.45
 const OUTSIDE: Point = { x: 190, y: -170 }
 
 export function readMilkRings(pour: number): readonly MilkRing[] {
-  const pulled = easeInAndOut(readPart(pour, PULL_STARTS_AT, PULL_ENDS_AT))
+  const pull = readPart(pour, PULL_STARTS_AT, PULL_ENDS_AT)
+  const stream = { x: readSwing(pour), y: POUR_PLACE.y }
 
   return ringPlans.map(function drawRing({ color, radius, startsAt }) {
     const growth = easeOut(readPart(pour, startsAt, startsAt + RING_GROWTH))
+    const middle = moveBetween(stream, { x: 0, y: 0 }, growth)
 
-    return { color, outline: writeOutline(radius * growth, pulled) }
+    return {
+      color,
+      outline: writeOutline({ middle, radius: radius * growth, pull }),
+    }
   })
 }
 
@@ -61,10 +72,7 @@ export function readPourPoint(pour: number): Point {
   }
 
   if (pour < SWING_ENDS_AT) {
-    const swung = readPart(pour, PITCHER_ARRIVES_AT, SWING_ENDS_AT)
-    const aside = Math.sin(swung * SWINGS * Math.PI * 2) * SWING_REACH
-
-    return { x: POUR_PLACE.x + aside, y: POUR_PLACE.y }
+    return { x: readSwing(pour), y: POUR_PLACE.y }
   }
 
   if (pour < PULL_STARTS_AT) {
@@ -84,6 +92,13 @@ export function readPourPoint(pour: number): Point {
   return moveBetween(TIP_OF_HEART, OUTSIDE, left * left)
 }
 
+// How far aside the hand swings the pitcher. It ends where it started.
+function readSwing(pour: number): number {
+  const swung = readPart(pour, PITCHER_ARRIVES_AT, SWING_ENDS_AT)
+
+  return Math.sin(swung * SWINGS * Math.PI * 2) * SWING_REACH
+}
+
 // The pitcher is only seen near the cup: from 0, not there, to 1.
 export function readPitcherPresence(pour: number): number {
   const arrived = readPart(pour, 0, 0.05)
@@ -100,27 +115,47 @@ export function readStreamWidth(pour: number): number {
   return opened * (1 - closed)
 }
 
+interface Ring {
+  middle: Point
+  radius: number
+  // From 0, a circle, to 1, a heart.
+  pull: number
+}
+
 // A circle that is pulled into a heart. Both are walked around from the top, so
 // each point of one knows its place in the other.
-function writeOutline(radius: number, pulled: number): string {
+function writeOutline({ middle, radius, pull }: Ring): string {
   const points = Array.from(
     { length: OUTLINE_POINTS },
     function placePoint(_emptyPoint, pointNumber) {
       const angle = (pointNumber / OUTLINE_POINTS) * Math.PI * 2
-      const point = moveBetween(findOnCircle(angle), findOnHeart(angle), pulled)
+      const onCircle = findOnCircle(angle)
+      const pulled = readPullAt(onCircle, pull)
+      const point = moveBetween(onCircle, findOnHeart(angle), pulled)
+      const x = middle.x + point.x * radius
+      const y = middle.y + point.y * radius - HEART_MOVES_UP * pulled
 
-      return `${(point.x * radius).toFixed(2)} ${(point.y * radius).toFixed(2)}`
+      return `${x.toFixed(2)} ${y.toFixed(2)}`
     },
   )
 
   return `M${points.join('L')}Z`
 }
 
+// How far the pull has changed one point of a circle, from 0 to 1.
+function readPullAt(onCircle: Point, pull: number): number {
+  const depth = (onCircle.y + 1) / 2
+  const reachedAt = depth * PULL_REACHES_TIP_AT
+  const changed = readPart(pull, reachedAt, reachedAt + 1 - PULL_REACHES_TIP_AT)
+
+  return easeInAndOut(changed)
+}
+
 function findOnCircle(angle: number): Point {
   return { x: Math.sin(angle), y: -Math.cos(angle) }
 }
 
-// The well-known curve of a heart, made as large as the circle around it.
+// The well-known curve of a heart, nearly as large as the circle around it.
 function findOnHeart(angle: number): Point {
   const across = 16 * Math.sin(angle) ** 3
   const up =
@@ -129,7 +164,7 @@ function findOnHeart(angle: number): Point {
     2 * Math.cos(3 * angle) -
     Math.cos(4 * angle)
 
-  return { x: across / 16, y: -up / 16 }
+  return { x: (across / 16) * HEART_SIZE, y: (-up / 16) * HEART_SIZE }
 }
 
 function moveBetween(from: Point, to: Point, share: number): Point {

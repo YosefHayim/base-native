@@ -1,16 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { useLayoutEffect, useState } from 'react'
+import { Pressable, StyleSheet, Text } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 
-import { docsColors } from '@/docs/docs-colors'
-import { readThemeMode, storeThemeMode } from '@/docs/theme-document'
 import { ArrivingSupport } from '@/support/arriving-support'
 import { copiedComponents } from '@/support/copied-components'
 import { SupportInvitation } from '@/support/invitation'
-import type { SupportLook } from '@/support/support-look'
 import { supportWords } from '@/support/words'
 
 import {
@@ -26,17 +23,17 @@ const words = supportWords.ltr
 type TextDirection = 'ltr' | 'rtl'
 
 interface SupportStoryProps {
-  look: SupportLook
   direction: TextDirection
+  theme: 'light' | 'dark'
 }
 
 const meta = {
   title: 'Support',
   component: InvitationAtOnce,
-  args: { look: 'receipt', direction: 'ltr' },
+  args: { direction: 'ltr', theme: 'light' },
   argTypes: {
-    look: { control: 'select', options: ['receipt', 'latte', 'jar'] },
     direction: { control: 'select', options: ['ltr', 'rtl'] },
+    theme: { control: 'select', options: ['light', 'dark'] },
   },
   beforeEach: forgetSupport,
 } satisfies Meta<typeof InvitationAtOnce>
@@ -46,8 +43,28 @@ export default meta
 type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function InvitationAtOnce({ look, direction }: SupportStoryProps) {
+function InvitationAtOnce({ direction, theme }: SupportStoryProps) {
   const [isOpen, setIsOpen] = useState(true)
+
+  useLayoutEffect(
+    function showTheme() {
+      const page = document.documentElement
+      const themeBefore = page.getAttribute('data-theme')
+
+      page.setAttribute('data-theme', theme)
+
+      return function showThemeBefore() {
+        if (themeBefore == null) {
+          page.removeAttribute('data-theme')
+
+          return
+        }
+
+        page.setAttribute('data-theme', themeBefore)
+      }
+    },
+    [theme],
+  )
 
   function openAgain() {
     setIsOpen(true)
@@ -66,8 +83,7 @@ function InvitationAtOnce({ look, direction }: SupportStoryProps) {
         <div aria-live="polite" className="support">
           {isOpen && (
             <SupportInvitation
-              copiedNames={['button', 'calendar', 'sheet']}
-              look={look}
+              copiedCount={3}
               supportPage={MADE_UP_PAGE}
               onGone={takeAway}
             />
@@ -78,92 +94,9 @@ function InvitationAtOnce({ look, direction }: SupportStoryProps) {
   )
 }
 
-export const Receipt: Story = {}
-
-export const Latte: Story = {
-  args: { look: 'latte' },
-}
-
-export const Jar: Story = {
-  args: { look: 'jar' },
-}
-
-const threeLooks: readonly { look: SupportLook; name: string }[] = [
-  { look: 'receipt', name: '1. The receipt' },
-  { look: 'latte', name: '2. The latte' },
-  { look: 'jar', name: '3. The jar' },
-]
-
-// All three beside each other, to choose one of them.
-function CompareLooks() {
-  const [direction, setDirection] = useState<TextDirection>('ltr')
-  const [timesPlayed, setTimesPlayed] = useState(1)
-
-  function playAllAgain() {
-    setTimesPlayed(timesPlayed + 1)
-  }
-
-  function switchTheme() {
-    if (readThemeMode() == 'dark') {
-      storeThemeMode('light')
-
-      return
-    }
-
-    storeThemeMode('dark')
-  }
-
-  function switchDirection() {
-    if (direction == 'ltr') {
-      setDirection('rtl')
-
-      return
-    }
-
-    setDirection('ltr')
-  }
-
-  return (
-    <View style={looks.compare}>
-      <View style={looks.buttons}>
-        <CompareButton label="Play all three again" onPress={playAllAgain} />
-        <CompareButton label="Light or dark" onPress={switchTheme} />
-        <CompareButton label="English or Hebrew" onPress={switchDirection} />
-      </View>
-      <View style={looks.stands}>
-        {threeLooks.map(function showLook({ look, name }) {
-          return (
-            <View key={look} style={looks.stand}>
-              <Text style={looks.name}>{name}</Text>
-              <InvitationAtOnce
-                direction={direction}
-                key={timesPlayed}
-                look={look}
-              />
-            </View>
-          )
-        })}
-      </View>
-    </View>
-  )
-}
-
-interface CompareButtonProps {
-  label: string
-  onPress: () => void
-}
-
-function CompareButton({ label, onPress }: CompareButtonProps) {
-  return (
-    <Pressable role="button" style={looks.button} onPress={onPress}>
-      <Text style={looks.words}>{label}</Text>
-    </Pressable>
-  )
-}
-
-export const AllThree: Story = {
-  render: CompareLooks,
-}
+// Hebrew and the dark theme are controls of the story. A phone of 390 is a
+// narrow window, and less motion is a setting of the device.
+export const Latte: Story = {}
 
 function findSupportLink(canvas: PlayStep['canvas']) {
   return canvas.queryByRole('link', { name: words.support })
@@ -186,72 +119,11 @@ export const ClosesWithItsButton: Story = {
 }
 
 export const ClosesWithEscape: Story = {
-  args: { look: 'latte' },
   async play({ canvas, userEvent }) {
     await canvas.findByRole('link', { name: words.support })
     await userEvent.keyboard('{Escape}')
     await waitUntilGone(canvas)
   },
-}
-
-export const CoinInTheJarOpensThePage: Story = {
-  args: { look: 'jar' },
-  async play({ canvas, canvasElement }) {
-    const openPage = spyOn(window, 'open').mockReturnValue(null)
-
-    // The browser only follows a pointer that is really there.
-    spyOn(Element.prototype, 'setPointerCapture').mockImplementation(
-      function followMadeUpPointer() {},
-    )
-
-    const coin = await waitFor(function findWaitingCoin() {
-      const waitingCoin = canvasElement.querySelector('.jar-coin-to-take')
-
-      if (waitingCoin == null) {
-        throw new Error('The coin is still rolling')
-      }
-
-      return waitingCoin
-    }, LONGEST_ARRIVAL)
-
-    // Dropped beside the jar it goes back to the shelf.
-    await dropCoin(coin, -10)
-    await expect(coin).toBeInTheDocument()
-    await expect(openPage).not.toHaveBeenCalled()
-
-    // The browser took the finger away over the jar, so nobody let go.
-    await takeCoinOverJar(coin)
-    await fireEvent.pointerCancel(coin)
-    await expect(coin).toBeInTheDocument()
-    await expect(openPage).not.toHaveBeenCalled()
-
-    // Safari only opens a page while somebody presses or lets go, so not after
-    // the coin has landed.
-    await dropCoin(coin, -130)
-    expect(openPage).toHaveBeenCalledWith(
-      MADE_UP_PAGE,
-      '_blank',
-      'noopener,noreferrer',
-    )
-    await waitUntilGone(canvas)
-  },
-}
-
-async function takeCoinOverJar(coin: Element) {
-  const { left, top } = coin.getBoundingClientRect()
-
-  await fireEvent.pointerDown(coin, { clientX: left, clientY: top })
-  await fireEvent.pointerMove(coin, { clientX: left - 130, clientY: top - 60 })
-}
-
-async function dropCoin(coin: Element, movedRight: number) {
-  const { left, top } = coin.getBoundingClientRect()
-  const start = { clientX: left, clientY: top }
-  const end = { clientX: left + movedRight, clientY: top - 60 }
-
-  await fireEvent.pointerDown(coin, start)
-  await fireEvent.pointerMove(coin, end)
-  await fireEvent.pointerUp(coin, end)
 }
 
 interface WebsiteStoryProps {
@@ -285,7 +157,7 @@ function WebsiteWithCopies({ hasCookieQuestion }: WebsiteStoryProps) {
           </Pressable>
         </div>
       )}
-      <ArrivingSupport look="receipt" supportPage={MADE_UP_PAGE} />
+      <ArrivingSupport supportPage={MADE_UP_PAGE} />
     </>
   )
 }
@@ -317,47 +189,8 @@ export const ComesAfterCopyingAndTheCookieAnswer: Story = {
 }
 
 const looks = StyleSheet.create({
-  compare: {
-    gap: 20,
-  },
-  buttons: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  button: {
-    height: 44,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 12,
-    backgroundColor: docsColors.surface,
-  },
   words: {
     color: design.foreground,
     fontSize: 14,
-  },
-  stands: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 20,
-  },
-  // A part that is moved holds what is fixed to the window, so each invitation
-  // stands in the corner of its own box.
-  stand: {
-    width: 400,
-    height: 600,
-    overflow: 'hidden',
-    padding: 20,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 24,
-    backgroundColor: docsColors.stage,
-    transform: 'translateZ(0px)',
-  },
-  name: {
-    color: design.foreground,
-    fontSize: 17,
-    fontWeight: '600',
   },
 })

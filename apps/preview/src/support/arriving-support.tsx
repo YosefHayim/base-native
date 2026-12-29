@@ -4,31 +4,29 @@ import { isConsentOpen, isPageBusy } from '@/offer/busy-page'
 
 import { copiedComponents } from './copied-components'
 import type { SupportInvitation } from './invitation'
-import type { SupportLook } from './support-look'
 import { takeSupportMoment } from './support-moment'
 import { isMomentToAsk } from './support-rules'
 
 interface ArrivingSupportProps {
-  look: SupportLook
   supportPage: string
 }
 
 interface ShownInvitation {
   Invitation: typeof SupportInvitation
-  copiedNames: readonly string[]
+  copiedCount: number
 }
 
 const ONE_SECOND = 1000
 
 // The invitation on the website: it looks once a second whether its moment is
 // here. Its drawing is a script of its own, and nobody loads it before that.
-export function ArrivingSupport({ look, supportPage }: ArrivingSupportProps) {
+export function ArrivingSupport({ supportPage }: ArrivingSupportProps) {
   const [shown, setShown] = useState<ShownInvitation | null>(null)
 
   const lookForMoment = useEffectEvent(async function lookForMoment() {
-    const copiedNames = copiedComponents.list()
+    const copiedCount = copiedComponents.list().length
     const isMoment = isMomentToAsk({
-      copiedCount: copiedNames.length,
+      copiedCount,
       isConsentOpen: isConsentOpen(),
       isPageBusy: isPageBusy(),
     })
@@ -42,7 +40,7 @@ export function ArrivingSupport({ look, supportPage }: ArrivingSupportProps) {
     try {
       const invitationFile = await import('./invitation')
 
-      setShown({ Invitation: invitationFile.SupportInvitation, copiedNames })
+      setShown({ Invitation: invitationFile.SupportInvitation, copiedCount })
     } catch (error) {
       console.warn('The invitation to support could not be loaded.', error)
     }
@@ -67,8 +65,7 @@ export function ArrivingSupport({ look, supportPage }: ArrivingSupportProps) {
     <div aria-live="polite" className="support">
       {shown != null && (
         <shown.Invitation
-          copiedNames={shown.copiedNames}
-          look={look}
+          copiedCount={shown.copiedCount}
           supportPage={supportPage}
           onGone={takeAway}
         />

@@ -60,7 +60,7 @@ function ComponentPage() {
         sample="npx touchmade add button"
       />
       <ArrivingOffer pathname="/components/button" saveEmail={saveEmail} />
-      <ArrivingSupport look="receipt" supportPage={MADE_UP_PAGE} />
+      <ArrivingSupport supportPage={MADE_UP_PAGE} />
     </>
   )
 }
