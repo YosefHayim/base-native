@@ -14,6 +14,7 @@ import {
   narrowestWindowWithList,
   narrowestWindowWithRow,
   narrowestWindowWithTopLinks,
+  narrowestWindowWithWideBar,
 } from '@/docs/window/window-widths'
 import en from '@/en.json'
 import { ComponentSearch } from './component-search'
@@ -314,6 +315,8 @@ const looks = StyleSheet.create({
 
 const barLooks: WindowLook[] = [
   { below: narrowestWindowWithRow, look: { gap: 20, paddingInline: 16 } },
+  // The smallest phones have only just room for the logo between the signs.
+  { below: narrowestWindowWithWideBar, look: { gap: 4, paddingInline: 8 } },
 ]
 
 const linksLooks: WindowLook[] = [
