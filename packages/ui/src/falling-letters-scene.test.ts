@@ -5,7 +5,6 @@ import {
   ALL_PARTS_ARE_HOME_AT,
   dropPart,
   liftPart,
-  NEW_THEME_RISES_AT,
   planFall,
 } from './falling-parts'
 import {
@@ -89,13 +88,6 @@ function listFallingTiles(tiles: readonly PageTile[]): PageTile[] {
   })
 }
 
-function findMiddle({ box, move }: PageTile) {
-  return movePoint(move, {
-    x: box.left + box.width / 2,
-    y: box.top + box.height / 2,
-  })
-}
-
 describe.each(SCREENS)(
   'a page that falls down in %o',
   function describeFall(screen) {
@@ -121,12 +113,13 @@ describe.each(SCREENS)(
     })
 
     test('the letters pile up on the floor, and none falls out of the screen', function pilesUp() {
-      const tiles = listFallingTiles(showTiles(screen, NEW_THEME_RISES_AT))
-      const letters = tiles.filter(function isLetter({ box }) {
-        return box.width == 8
+      const letters = planFall(PAGE, screen).filter(function isLetter({
+        part,
+      }) {
+        return part.box.width == 8
       })
-      const heights = letters.map(function readHeight(letter) {
-        return findMiddle(letter).y
+      const heights = letters.map(function readHeight({ restingPlace }) {
+        return restingPlace.y
       })
 
       expect(letters).toHaveLength(LETTERS.length)
@@ -135,11 +128,9 @@ describe.each(SCREENS)(
       // A pile, not one line on the floor.
       expect(Math.min(...heights)).toBeLessThan(screen.height - LETTER_SIZE * 2)
 
-      for (const letter of letters) {
-        const { x } = findMiddle(letter)
-
-        expect(x).toBeGreaterThanOrEqual(0)
-        expect(x).toBeLessThanOrEqual(screen.width)
+      for (const { restingPlace } of letters) {
+        expect(restingPlace.x).toBeGreaterThanOrEqual(0)
+        expect(restingPlace.x).toBeLessThanOrEqual(screen.width)
       }
     })
 

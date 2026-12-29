@@ -63,6 +63,22 @@ describe.each(SCREENS)(
       expect(lastBottom).toBeGreaterThan(screen.height * 0.8)
     })
 
+    test('the first row turns first, and the last row long after it', function startsAtTop() {
+      const { flapHeight } = measureBoard(screen)
+      const firstMoments = FRAMES.map(function readFrame(frame) {
+        return showFrame(screen, frame).tiles
+      }).filter(function hasFlaps(tiles) {
+        return tiles.length > 0
+      })
+      const [firstFlaps = []] = firstMoments
+
+      expect(firstFlaps.length).toBeGreaterThan(0)
+
+      for (const flap of firstFlaps) {
+        expect(findTop(flap)).toBeLessThan(flapHeight * 2)
+      }
+    })
+
     test('every flap ends with its own piece of the new page', function endsInPlace() {
       const { columns, rows } = measureBoard(screen)
       const endedFlaps = new Set<string>()
