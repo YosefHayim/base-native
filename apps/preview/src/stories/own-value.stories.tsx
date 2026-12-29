@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { DayRing } from 'touchmade/day-ring'
+import { design } from 'touchmade/design'
 import { ImageCropper } from 'touchmade/image-cropper'
 import { RadioTuner } from 'touchmade/radio-tuner'
 import { TapeMeasure } from 'touchmade/tape-measure'
@@ -258,7 +259,7 @@ const looks = StyleSheet.create({
     width: 340,
   },
   photo: {
-    backgroundColor: '#87878c',
+    backgroundColor: design.mutedForeground,
     height: '100%',
     width: '100%',
   },
