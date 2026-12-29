@@ -1,0 +1,53 @@
+name: Measure ready time
+
+on:
+  push:
+    branches: ['725-measure*']
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: Measure ${{ matrix.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: ['main', '725-ready-on-a-slow-phone']
+    env:
+      EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.ref }}
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: scripts-to-measure
+
+      - uses: pnpm/action-setup@v6.1.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - working-directory: apps/preview
+        run: pnpm exec playwright install --only-shell chromium
+
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: .metro-cache
+          key: none
+          restore-keys: metro-
+
+      - run: pnpm --filter preview exec sh -c 'pnpm facts && expo export -p web && node -e "import(\"./built-site/shorten-script-lists.mjs\").then((m) => m.shortenScriptLists())"'
+
+      - name: Measure
+        run: |
+          cp scripts-to-measure/apps/preview/built-site/measure-ready-time.mjs scripts-to-measure/apps/preview/built-site/open-built-site.mjs apps/preview/built-site/
+          pnpm --filter preview exec node built-site/measure-ready-time.mjs
