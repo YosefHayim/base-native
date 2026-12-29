@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
 import {
   Sidebar,
@@ -12,9 +12,11 @@ import {
   SidebarInput,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
+  SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarSeparator,
@@ -291,6 +293,87 @@ async function findAPage({ canvas, userEvent }: PlayStep) {
   await expect(
     canvas.queryByRole('button', { name: copy.firstPage }),
   ).not.toBeInTheDocument()
+}
+
+const longName = 'Customers and companies of the lower valley'
+const unreadCount = '12'
+
+function PagesAtTwoDepths() {
+  const [openPage, setOpenPage] = useState(copy.firstPage)
+
+  return (
+    <SidebarProvider style={looks.frame}>
+      <Sidebar entrance="none">
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                active={openPage == copy.firstPage}
+                onPress={function openFirstPage() {
+                  setOpenPage(copy.firstPage)
+                }}
+              >
+                {copy.firstPage}
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <SidebarMenuSub>
+              <SidebarMenuSubItem>
+                <SidebarMenuSubButton
+                  active={openPage == copy.nestedPage}
+                  onPress={function openNestedPage() {
+                    setOpenPage(copy.nestedPage)
+                  }}
+                >
+                  {copy.nestedPage}
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            </SidebarMenuSub>
+
+            <SidebarMenuItem>
+              <SidebarMenuButton>{longName}</SidebarMenuButton>
+              <SidebarMenuBadge>{unreadCount}</SidebarMenuBadge>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  )
+}
+
+async function marksEveryDepthOnOneEdge({ canvas, userEvent }: PlayStep) {
+  function readMark(name: string) {
+    const row = canvas.getByRole('button', { name })
+
+    return row.firstElementChild?.getBoundingClientRect()
+  }
+
+  const firstMark = readMark(copy.firstPage)
+
+  await expect(firstMark?.width).toBe(3)
+  await userEvent.click(canvas.getByRole('button', { name: copy.nestedPage }))
+
+  await waitFor(function expectNestedMark() {
+    expect(readMark(copy.nestedPage)?.width).toBe(3)
+  })
+  await expect(readMark(copy.nestedPage)?.left).toBe(firstMark?.left)
+}
+
+async function endsBeforeTheBadge({ canvas }: PlayStep) {
+  const name = canvas.getByText(longName).getBoundingClientRect()
+  const badge = canvas.getByText(unreadCount).getBoundingClientRect()
+
+  await expect(name.right).toBeLessThanOrEqual(badge.left)
+}
+
+export const EveryDepthHasItsMarkOnOneEdge: Story = {
+  render: PagesAtTwoDepths,
+  play: marksEveryDepthOnOneEdge,
+}
+
+export const ALongNameEndsBeforeItsBadge: Story = {
+  render: PagesAtTwoDepths,
+  play: endsBeforeTheBadge,
 }
 
 export const TheAppHearsTheSearch: Story = {
