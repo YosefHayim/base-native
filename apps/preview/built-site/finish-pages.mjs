@@ -1,5 +1,6 @@
 import { copyFile, readFile, writeFile } from 'node:fs/promises'
 
+import { RENAMED_COMPONENTS } from '../../../packages/ui/src/renamed-components.mjs'
 import { siteUrl } from '../src/docs/docs-urls.ts'
 import { listBuiltPages, NOINDEX_TAG } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
@@ -8,12 +9,9 @@ import { saveSitemap } from './sitemap.mjs'
 // GitHub Pages can't send a redirect, so each old address is a page that moves
 // on at once. The script also keeps the settings of a link somebody sent.
 const MOVED_ADDRESSES = [
-  { file: 'components/sonner', to: '/components/toast' },
-  { file: 'components/bottom-sheet', to: '/components/sheet' },
-  { file: 'components/drawer', to: '/components/sheet' },
-  { file: 'components/sortable-table', to: '/components/data-table' },
-  { file: 'components/card-header', to: '/components/profile-header' },
-  { file: 'components/badge-group', to: '/components/badge-link' },
+  ...RENAMED_COMPONENTS.map(function toMovedAddress({ oldName, newName }) {
+    return { file: `components/${oldName}`, to: `/components/${newName}` }
+  }),
   { file: 'theme', to: '/design' },
 ]
 

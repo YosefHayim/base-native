@@ -621,6 +621,19 @@ test.each([
   })
 })
 
+test.each([
+  { oldName: 'card-header', newName: 'profile-header' },
+  { oldName: 'badge-group', newName: 'badge-link' },
+])(
+  'the old name $oldName is answered with $newName first',
+  ({ oldName, newName }) => {
+    runCliInANewApp(['add', oldName], function namesTheNewOneFirst(outcome) {
+      expect(outcome.status).toBe(2)
+      expect(outcome.stderr).toContain(`Closest names: ${newName}`)
+    })
+  },
+)
+
 function suggestsNothingWhenNoNameIsAlike() {
   runCliInANewApp(['add', 'xyz'], function onlyLinksToAllNames(outcome) {
     expect(outcome.status).toBe(2)
