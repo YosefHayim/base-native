@@ -24,7 +24,7 @@ export function UpdateCases() {
   const { line, output } = cases[chosenCase]
 
   return (
-    <View style={looks.cases}>
+    <View id="update-cases" style={looks.cases} testID="guide-choices">
       <Segments
         chosen={chosenCase}
         hasLabels={true}

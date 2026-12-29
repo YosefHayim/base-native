@@ -86,7 +86,9 @@ function CopiedFolder() {
     <View style={looks.folder}>
       <View style={looks.folderName}>
         <Icon height={18} name="folder" width={18} />
-        <Text style={looks.fileName}>{copy.lands.folder}</Text>
+        <Text style={looks.fileName} testID="guide-file">
+          {copy.lands.folder}
+        </Text>
       </View>
       <View style={looks.columns}>
         <View style={looks.column}>
@@ -96,7 +98,9 @@ function CopiedFolder() {
         <View style={looks.column}>
           <Text style={looks.columnTitle}>{copy.lands.smallFiles}</Text>
           {helperFiles.map(showFile)}
-          <Text style={looks.otherFiles}>{otherFiles}</Text>
+          <Text style={looks.otherFiles} testID="guide-item">
+            {otherFiles}
+          </Text>
         </View>
       </View>
     </View>
@@ -107,7 +111,9 @@ function showFile(fileName: string) {
   return (
     <View key={fileName} style={looks.file}>
       <Icon color="mutedForeground" height={15} name="file-text" width={15} />
-      <Text style={looks.fileName}>{fileName}</Text>
+      <Text style={looks.fileName} testID="guide-item">
+        {fileName}
+      </Text>
     </View>
   )
 }

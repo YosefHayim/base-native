@@ -58,8 +58,8 @@
     ]
   },
   "page": {
-    "title": "From a component page",
-    "line": "Every component page has a Copy page button, and a menu that opens Claude, ChatGPT and others with the question filled in. To get a page as plain text, add `.md` to its address.",
+    "title": "Copy a page for your AI assistant",
+    "line": "Every guide and every component page has a Copy page button, and a menu that opens Claude, ChatGPT and others with the question filled in. To get a page as plain text, add `.md` to its address.",
     "link": "See all {count} components"
   }
 }
