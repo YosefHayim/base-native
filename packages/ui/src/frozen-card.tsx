@@ -114,11 +114,14 @@ export function FrozenCard({
 
   const isFrozenOver = pose.rub == 0 && isRubbing == false
 
+  if (isFrozenOver && rubbed != '') {
+    setRubbed('')
+  }
+
   useEffect(
-    function forgetTraces() {
+    function forgetRubbedCells() {
       if (isFrozenOver) {
         rubbedCells.current.clear()
-        setRubbed('')
       }
     },
     [isFrozenOver],

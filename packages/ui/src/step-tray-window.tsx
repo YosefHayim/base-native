@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -6,26 +6,24 @@ import {
   type LayoutChangeEvent,
   Modal,
   Platform,
+  type StyleProp,
   StyleSheet,
   useWindowDimensions,
   View,
   type ViewProps,
+  type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useModalRoom } from './modal-room'
 import { canUseNativeDriver } from './native-driver'
+import { StepTrayCard, type StepTrayCardProps } from './step-tray-card'
 import { isPulledAway, readTrayShift } from './step-tray-rules'
 import { useWindowBackButton } from './use-back-button'
 import { useKeyboardTop } from './use-keyboard-top'
 import { useTimeScale } from './use-reduced-motion'
 import { WindowBackdrop } from './window-backdrop'
 import { WindowTop } from './window-top'
-
-interface TrayRoom {
-  dragHandlers: ViewProps
-  highestContent: number
-}
 
 interface StepTrayWindowProps {
   isOpen: boolean
@@ -34,7 +32,8 @@ interface StepTrayWindowProps {
   onClose: () => void
   // The back button of an Android phone goes one step back first.
   onBack: () => void
-  children: (room: TrayRoom) => ReactNode
+  card: Omit<StepTrayCardProps, 'onClose'>
+  style: StyleProp<ViewStyle>
 }
 
 interface TrayDrag {
@@ -51,7 +50,8 @@ export function StepTrayWindow({
   bottomInset,
   onClose,
   onBack,
-  children,
+  card,
+  style,
 }: StepTrayWindowProps) {
   const looks = useLooks(describeLooks)
   const appWindow = useWindowDimensions()
@@ -237,13 +237,17 @@ export function StepTrayWindow({
           ]}
         >
           <WindowTop coversBars={room.coversBars}>
-            {children({
-              dragHandlers,
-              highestContent: Math.max(
-                roomAbove - AROUND_THE_CONTENT,
-                SMALLEST_CONTENT,
-              ),
-            })}
+            <View style={style}>
+              <StepTrayCard
+                {...card}
+                dragHandlers={dragHandlers}
+                highestContent={Math.max(
+                  roomAbove - AROUND_THE_CONTENT,
+                  SMALLEST_CONTENT,
+                )}
+                onClose={onClose}
+              />
+            </View>
           </WindowTop>
         </Animated.View>
       </View>

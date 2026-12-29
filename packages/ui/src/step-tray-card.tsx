@@ -33,7 +33,7 @@ export interface StepTrayStep {
   waiting?: boolean
 }
 
-interface StepTrayCardProps {
+export interface StepTrayCardProps {
   steps: readonly StepTrayStep[]
   stepIndex: number
   // To the reading side for a later step, to the other one for an earlier.

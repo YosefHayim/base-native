@@ -800,6 +800,7 @@ export const language = createLanguage({
       add: 'Add a row',
       moveUp: 'One place up',
       moveDown: 'One place down',
+      notAdded: 'Nothing added',
       describePlace({ position, count }) {
         return `Place ${position} of ${count}`
       },

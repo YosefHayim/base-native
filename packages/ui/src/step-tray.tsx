@@ -156,24 +156,13 @@ export function StepTray({
   return (
     <StepTrayWindow
       bottomInset={bottomInset}
+      card={cardProps}
       isOpen={isOpen}
       label={steps[stepIndex]?.title ?? ''}
       onBack={goBack}
       onClose={close}
-    >
-      {function renderCard({ dragHandlers, highestContent }) {
-        return (
-          <View style={style}>
-            <StepTrayCard
-              {...cardProps}
-              dragHandlers={dragHandlers}
-              highestContent={highestContent}
-              onClose={close}
-            />
-          </View>
-        )
-      }}
-    </StepTrayWindow>
+      style={style}
+    />
   )
 }
 

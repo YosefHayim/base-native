@@ -146,9 +146,7 @@ async function changeMind({ canvas, userEvent }: PlayStep) {
   await canvas.findByText('Place 3 of 4')
   await userEvent.keyboard('{Escape}')
 
-  await waitFor(function isCalledOff() {
-    expect(canvas.queryByText('Place 3 of 4')).toBeNull()
-  })
+  await canvas.findByText('Nothing added')
   await expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
 }
 

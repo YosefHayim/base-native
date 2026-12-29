@@ -124,7 +124,7 @@ const PAPER_HEIGHT = 160
 
 const looks = StyleSheet.create({
   place: { width: 300, padding: 20 },
-  paper: { height: PAPER_HEIGHT, padding: 20, backgroundColor: 'white' },
+  paper: { height: PAPER_HEIGHT, padding: 20 },
 })
 
 export const Showcase: Story = {}

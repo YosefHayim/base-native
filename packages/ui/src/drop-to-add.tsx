@@ -62,6 +62,7 @@ const englishWords = {
   add: 'Add a row',
   moveUp: 'One place up',
   moveDown: 'One place down',
+  notAdded: 'Nothing added',
   describePlace({ position, count }: DropToAddPlace) {
     return `Place ${position} of ${count}`
   },
@@ -263,6 +264,7 @@ export function DropToAdd<Item extends DropToAddItem>({
   function bringPlusBack() {
     drag.current = null
     setCarry(null)
+    setSpokenWords(words.notAdded)
     movePlus(0, 0).start()
   }
 
