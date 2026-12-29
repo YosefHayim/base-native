@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet } from 'react-native'
-import { expect, fireEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent } from 'storybook/test'
 import { Listener } from 'touchmade/listener'
 
 import copy from '@/copy/listener.json'
 import { ListenerPreview } from '@/pages/listener-preview'
 import { ListenerShowcase } from '@/pages/listener-showcase'
+import {
+  stopsWithTheKeyboard,
+  talkUntilTheFirstWords,
+} from '@/stories/talking-picture-steps'
 import { wait } from '@/stories/wait'
 
 const meta = {
@@ -31,37 +35,8 @@ function findEyes(canvasElement: HTMLElement): SVGGraphicsElement {
   return eyes
 }
 
-async function talkAboutTheExam({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(
-    canvas.getByRole('button', { name: copy.showcaseStart }),
-  )
-
-  await expect(
-    await canvas.findByText(copy.showcaseListening),
-  ).toBeInTheDocument()
-
-  await waitFor(
-    async function hearsTheFirstWords() {
-      await expect(canvas.getByText('I keep mixing')).toBeVisible()
-    },
-    { timeout: 4000 },
-  )
-}
-
-async function stopWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await userEvent.tab()
-  await userEvent.keyboard('{Enter}')
-
-  const stopButton = await canvas.findByRole('button', {
-    name: copy.showcaseStop,
-  })
-
-  await expect(stopButton).toHaveFocus()
-  await userEvent.keyboard('{Enter}')
-
-  await expect(
-    canvas.getByRole('button', { name: copy.showcaseStart }),
-  ).toBeVisible()
+async function talkAboutTheExam(step: PlayStep) {
+  await talkUntilTheFirstWords(step, copy, 'I keep mixing')
 }
 
 async function lookAcrossTheRoom({ canvas, canvasElement }: PlayStep) {
@@ -102,7 +77,7 @@ export const TalksAboutTheExam: Story = {
 }
 
 export const StoppedWithTheKeyboard: Story = {
-  play: stopWithTheKeyboard,
+  play: stopsWithTheKeyboard(copy),
 }
 
 export const LooksAcrossTheRoom: Story = {
