@@ -180,6 +180,42 @@ function describeWakingParts() {
     await page.close()
   }, 30_000)
 
+  test.each([
+    { size: 'a phone', viewport: phone, windowCount: 1 },
+    { size: 'a laptop', viewport: laptop, windowCount: 2 },
+  ])(
+    'on $size, only the phones that are seen load, and only the component',
+    async function loadsOnlyTheComponent({ viewport, windowCount }) {
+      const page = await site.browser.newPage({ viewport })
+      const pagesOnPhones = []
+
+      page.on('request', function notePage(request) {
+        const isOnPhone = request.frame() != page.mainFrame()
+
+        if (isOnPhone && request.isNavigationRequest()) {
+          pagesOnPhones.push(new URL(request.url()).pathname)
+        }
+      })
+      await page.goto(`${site.address}${PATH}`)
+
+      const windows = page.locator('#stage-object iframe')
+      const component = windows.first().contentFrame().getByRole('button')
+
+      await component.first().waitFor()
+      await expect
+        .poll(function countWindows() {
+          return windows.count()
+        })
+        .toBe(windowCount)
+      expect(pagesOnPhones).toEqual(Array(windowCount).fill('/on-device'))
+      expect(
+        await windows.first().contentFrame().locator('#docs-top-bar').count(),
+      ).toBe(0)
+      await page.close()
+    },
+    30_000,
+  )
+
   test('the search opens with the first press, also before its script is there', async function opensSearch() {
     const { page, letThemCome } = await openWithLateScripts({
       viewport: phone,

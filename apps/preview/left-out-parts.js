@@ -59,6 +59,9 @@ const SMALLER_PARTS = {
     '../react-navigation/bottom-tabs':
       '../react-navigation/bottom-tabs/utils/BottomTabBarHeightContext',
   },
+  '/react-native-safe-area-context/lib/module': {
+    './NativeSafeAreaProvider': require.resolve('./still-safe-area'),
+  },
 }
 
 function findEntry(parts, askingFile) {
