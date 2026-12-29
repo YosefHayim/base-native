@@ -305,8 +305,6 @@ const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'pagination',
   'sidebar',
   'social-button',
-  'table',
-  'tabs',
   'utility-buttons',
 ]
 

@@ -1,11 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import {
-  type Animated,
-  type StyleProp,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type Animated, StyleSheet, View } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useMarkerPose } from './moving-marker'
 import {
   type MarkerFrame,
@@ -15,20 +12,25 @@ import {
   readRestingGoal,
 } from './moving-marker-shape'
 import { readCenterBetweenPages } from './tabs-marker-place'
+import {
+  drawLineOverTab,
+  drawOpenTab,
+  type PageSide,
+  placeMarker,
+  readListDepth,
+  type TabListSize,
+} from './tabs-opening'
 import { useMarkerStrength } from './use-selection-motion'
 
-interface MarkerAcross {
-  // The side that does not move: from the top of a row, or the left of a column.
-  start: number
-  size: number
-}
+export type TabsListVariant =
+  'default' | 'line' | 'brand' | 'gray' | 'border' | 'minimal' | 'underline'
 
 interface TabsMarkerLook {
-  across: MarkerAcross
-  isInColumn: boolean
+  variant: TabsListVariant
+  list: TabListSize
+  pageSide: PageSide
   // Told on every picture where the middle is, so the words change under it.
   onMove: (center: number) => void
-  style: StyleProp<ViewStyle>
 }
 
 interface TabsMarkerProps extends TabsMarkerLook {
@@ -41,19 +43,25 @@ interface SwipedTabsMarkerProps extends TabsMarkerLook {
   selectedPage: number
 }
 
+// The tray stays this wide around the open tab.
+export const TRAY_EDGE = 4
+
+export const OUTLINE_WIDTH = 1.5
+export const UNDERLINE_WIDTH = 2
+
 export function TabsMarker({
-  across,
   goal,
-  isInColumn,
+  variant,
+  list,
+  pageSide,
   onMove,
-  style,
 }: TabsMarkerProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
   const strength = useMarkerStrength()
   const pose = useMarkerPose(goal)
   const center = (pose.left.at + pose.right.at) / 2
-  const box = readMarkerBox({ pose, thickness: across.size, strength })
-  const acrossStart = across.start + (across.size - box.height) / 2
-
+  const listDepth = readListDepth(list, pageSide)
   const tellCenter = useEffectEvent(onMove)
 
   useEffect(
@@ -63,32 +71,81 @@ export function TabsMarker({
     [center],
   )
 
-  if (isInColumn) {
+  if (variant == 'minimal') {
+    return null
+  }
+
+  if (variant == 'default' || variant == 'border') {
+    const thickness = listDepth - TRAY_EDGE
+    const box = readMarkerBox({ pose, thickness, strength })
+    const opening = {
+      start: box.left,
+      end: box.left + box.width,
+      top: listDepth - box.height,
+      base: listDepth,
+      corner: readTabCorner(design),
+      list,
+      pageSide,
+    }
+
+    if (variant == 'default') {
+      return (
+        <Svg height={list.height} width={list.width}>
+          <Path d={drawOpenTab(opening)} fill={design.background} />
+        </Svg>
+      )
+    }
+
+    // A line is drawn half on each side of its path, and none may be cut off.
+    const lineBase = listDepth - OUTLINE_WIDTH / 2
+
     return (
-      <View
-        style={[
-          style,
-          {
-            left: acrossStart,
-            top: box.left,
-            width: box.height,
-            height: box.width,
-          },
-        ]}
-      />
+      <Svg height={list.height} width={list.width}>
+        <Path
+          d={drawLineOverTab({ ...opening, base: lineBase })}
+          fill="none"
+          stroke={design.foreground}
+          strokeWidth={OUTLINE_WIDTH}
+        />
+      </Svg>
     )
   }
+
+  if (variant == 'line' || variant == 'underline') {
+    const box = readMarkerBox({ pose, thickness: UNDERLINE_WIDTH, strength })
+    const place = placeMarker(
+      {
+        start: box.left,
+        length: box.width,
+        depth: listDepth - UNDERLINE_WIDTH,
+        thickness: UNDERLINE_WIDTH,
+      },
+      list,
+      pageSide,
+    )
+
+    return <View style={[looks.marker, looks.inkMarker, place]} />
+  }
+
+  const box = readMarkerBox({ pose, thickness: listDepth, strength })
+  const place = placeMarker(
+    {
+      start: box.left,
+      length: box.width,
+      depth: (listDepth - box.height) / 2,
+      thickness: box.height,
+    },
+    list,
+    pageSide,
+  )
 
   return (
     <View
       style={[
-        style,
-        {
-          left: box.left,
-          top: acrossStart,
-          width: box.width,
-          height: box.height,
-        },
+        looks.marker,
+        looks.plate,
+        variant == 'brand' && looks.brandPlate,
+        place,
       ]}
     />
   )
@@ -128,3 +185,30 @@ export function SwipedTabsMarker({
 
   return <TabsMarker {...marker} goal={readHeldGoal({ center, frames })} />
 }
+
+// The edge around the open tab stays even, also around its corners.
+export function readTabCorner(design: Design): number {
+  return Math.max(design.radiusLarge - TRAY_EDGE, 0)
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    marker: {
+      position: 'absolute',
+    },
+    inkMarker: {
+      backgroundColor: design.foreground,
+    },
+    plate: {
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusMedium,
+    },
+    brandPlate: {
+      backgroundColor: design.primary,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
