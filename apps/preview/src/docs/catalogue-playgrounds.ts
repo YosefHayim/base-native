@@ -18,6 +18,7 @@ import { avatarPlayground } from './playgrounds/avatar'
 import { backgroundPatternPlayground } from './playgrounds/background-pattern'
 import { badgePlayground } from './playgrounds/badge'
 import { badgeGroupPlayground } from './playgrounds/badge-group'
+import { barsWithLinePlayground } from './playgrounds/bars-with-line'
 import { billSplitterPlayground } from './playgrounds/bill-splitter'
 import { bodyMapPlayground } from './playgrounds/body-map'
 import { brandIconPlayground } from './playgrounds/brand-icon'
@@ -110,6 +111,7 @@ import { funnelChartPlayground } from './playgrounds/funnel-chart'
 import { gaugePlayground } from './playgrounds/gauge'
 import { glassPlayground } from './playgrounds/glass'
 import { glowBorderPlayground } from './playgrounds/glow-border'
+import { goalBarPlayground } from './playgrounds/goal-bar'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
 import { groupedBarsPlayground } from './playgrounds/grouped-bars'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
@@ -317,6 +319,7 @@ import { videoPlayerPlayground } from './playgrounds/video-player'
 import { videoTrimmerPlayground } from './playgrounds/video-trimmer'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
+import { waterfallChartPlayground } from './playgrounds/waterfall-chart'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
@@ -476,6 +479,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/gauge': gaugePlayground,
   '/components/live-chart': liveChartPlayground,
   '/components/scatter-chart': scatterChartPlayground,
+  '/components/bars-with-line': barsWithLinePlayground,
+  '/components/waterfall-chart': waterfallChartPlayground,
+  '/components/goal-bar': goalBarPlayground,
   '/components/treemap': treemapPlayground,
   '/components/product-options': productOptionsPlayground,
   '/components/review-summary': reviewSummaryPlayground,

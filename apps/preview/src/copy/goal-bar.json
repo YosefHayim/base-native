@@ -1,0 +1,81 @@
+{
+  "title": "Goal bar",
+  "description": "How far it is to a goal, in one row or several. All goals meet in one line, whatever their units are.",
+  "money": "€{amount}",
+  "showcaseTitle": "Goals for this quarter",
+  "showcaseSubtitle": "Compared with the same day last quarter",
+  "showcaseLabel": "Goals for this quarter",
+  "moneyGoal": "Sales",
+  "showcaseGoals": [
+    { "name": "Sales", "amount": 42600, "goal": 50000, "earlier": 36800 },
+    { "name": "New customers", "amount": 318, "goal": 260, "earlier": 214 },
+    { "name": "Reviews", "amount": 47, "goal": 120, "earlier": 58 }
+  ],
+  "sampleLabel": "Steps today",
+  "sampleGoals": [
+    { "name": "Steps", "amount": 7400, "goal": 10000, "earlier": 6100 },
+    { "name": "Water", "amount": 6, "goal": 8, "earlier": 5 }
+  ],
+  "casesTitle": "One goal, losses and very large numbers",
+  "casesNote": "The bar is always as long as its share of the goal. A bar that is far over the goal is cut, and its number says how far.",
+  "oneName": "One goal",
+  "oneApi": "words={{ left: 'Still to raise' }}",
+  "oneLabel": "New roof for the school",
+  "oneLeft": "Still to raise",
+  "oneGoals": [{ "name": "New roof", "amount": 18250, "goal": 25000 }],
+  "farName": "Far over the goal",
+  "farLine": "The first bar is cut, so the others can still be compared.",
+  "farLabel": "Launch week",
+  "farGoals": [
+    { "name": "Downloads", "amount": 18400, "goal": 2000 },
+    { "name": "Accounts", "amount": 960, "goal": 1200 },
+    { "name": "Paid plans", "amount": 31, "goal": 80 }
+  ],
+  "lossName": "Below zero",
+  "lossLine": "A loss goes the other way from the zero line.",
+  "lossLabel": "Profit of each shop",
+  "lossGoals": [
+    { "name": "Harbour", "amount": 5400, "goal": 6000, "earlier": 4100 },
+    { "name": "Station", "amount": -1500, "goal": 4000, "earlier": -900 },
+    { "name": "Airport", "amount": 0, "goal": 8000 }
+  ],
+  "noGoalName": "No goal yet",
+  "noGoalLine": "The amount is shown, and nothing is compared.",
+  "noGoalLabel": "Newsletter readers",
+  "noGoalGoals": [{ "name": "Newsletter readers", "amount": 412, "goal": 0 }],
+  "installCommand": "npx touchmade add goal-bar",
+  "manualImport": "import { GoalBar } from 'touchmade/goal-bar'",
+  "codeSample": "import { GoalBar } from 'touchmade/goal-bar'\n\nconst quarterGoals = [\n  { name: 'Sales', amount: 42600, goal: 50000, earlier: 36800 },\n  { name: 'New customers', amount: 318, goal: 260, earlier: 214 },\n]\n\nexport function QuarterGoals() {\n  return <GoalBar goals={quarterGoals} label=\"Goals for this quarter\" />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the chart. Required."
+    },
+    {
+      "name": "goals",
+      "kind": "readonly Goal[]",
+      "notes": "One row each, with a name, an amount, a goal and the earlier amount if you have it. Required."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number, goalName: string) => string",
+      "notes": "Writes an amount. It gets the name of the row too, for rows with different units. Default is the plain number."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "Color of the bars. Default is your main color."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<GoalBarWords>",
+      "notes": "Other words, such as left and over for a budget."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

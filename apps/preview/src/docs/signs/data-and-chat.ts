@@ -357,6 +357,32 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: shimmer,
   },
+  'bars-with-line': {
+    still: [
+      line('M3 20.5h18'),
+      line('M5 20.5v-5h3v5M10.5 20.5v-7h3v7M16 20.5v-4h3v4'),
+    ],
+    moving: [line('M4 10l5.5-4 5 2.5L20 3.5')],
+    movement: draw,
+  },
+  'waterfall-chart': {
+    still: [line('M3 20.5h18')],
+    moving: [
+      box({ x: 3.5, y: 13, width: 4, height: 7.5, corner: 1 }),
+      box({ x: 7.5, y: 4, width: 4, height: 9, corner: 1 }),
+      box({ x: 11.5, y: 4, width: 4, height: 6, corner: 1 }),
+      box({ x: 15.5, y: 10, width: 4, height: 10.5, corner: 1 }),
+    ],
+    movement: wave,
+  },
+  'goal-bar': {
+    still: [
+      line('M18 6v12'),
+      box({ x: 3, y: 8.5, width: 18, height: 7, corner: 2 }),
+    ],
+    moving: [line('M6.5 12h7')],
+    movement: draw,
+  },
   treemap: {
     still: [box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 })],
     moving: [

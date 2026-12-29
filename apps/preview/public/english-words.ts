@@ -123,6 +123,11 @@ export const language = createLanguage({
       mute: 'Mute',
       unmute: 'Unmute',
     },
+    barsWithLine: {
+      empty: 'No numbers yet',
+      // Only heard, with a screen reader.
+      noNumber: 'no number',
+    },
     billSplitter: {
       total: 'Total',
       even: 'Even',
@@ -1060,6 +1065,15 @@ export const language = createLanguage({
       ofStepBefore: 'of the step before',
       leftBeforeThis: 'left before this',
       biggestDrop: 'Biggest drop',
+    },
+    goalBar: {
+      now: 'Now',
+      goal: 'Goal',
+      left: 'To go',
+      over: 'Over the goal',
+      earlier: 'Earlier',
+      noGoal: 'No goal yet',
+      empty: 'No goals yet',
     },
     gradientPicker: {
       canAdd: 'Press the thread to add',
@@ -3031,6 +3045,14 @@ export const language = createLanguage({
       positionInNote: 'Place in the note',
       trimStart: 'Start of the note',
       trimEnd: 'End of the note',
+    },
+    waterfallChart: {
+      end: 'End',
+      change: 'Change',
+      sinceStart: 'Since the start',
+      // Only heard, with a screen reader.
+      balance: 'balance',
+      empty: 'No changes yet',
     },
     waveProgress: {
       // Only heard, with a screen reader.
