@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { writeDevicePageAddress } from '@/docs/window/device-page'
+import {
+  DEVICE_WINDOW_NAME,
+  writeDevicePageAddress,
+} from '@/docs/window/device-page'
 import { AppGround } from './app-ground'
 import type { DevicePieceProps, DeviceWindowProps } from './device-window'
 import { createShownControl } from './first-control'
@@ -36,6 +39,7 @@ export function DeviceWindow({
   showcase,
   playground,
   stageState,
+  isSeen,
 }: DeviceWindowProps) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [moment, setMoment] = useState<ScreenMoment>('picture')
@@ -45,14 +49,22 @@ export function DeviceWindow({
     setMoment('alive')
   }
 
-  // The page itself comes first. The windows of its devices load after it.
-  useEffect(function waitForThePage() {
-    const task = whenIdle(function openWindow() {
-      setIsPageIdle(true)
-    })
+  // The page itself comes first. The windows of its devices load after it, and
+  // one that nobody sees doesn't load before it is chosen.
+  useEffect(
+    function waitForThePage() {
+      if (isSeen == false) {
+        return
+      }
 
-    return task.cancel
-  }, [])
+      const task = whenIdle(function openWindow() {
+        setIsPageIdle(true)
+      })
+
+      return task.cancel
+    },
+    [isSeen],
+  )
 
   useEffect(function keepDeviceInStep() {
     function changeFromDevice(settingId: string, nextValue: unknown) {
@@ -113,6 +125,7 @@ export function DeviceWindow({
       {isPageIdle && (
         <iframe
           ref={frame}
+          name={DEVICE_WINDOW_NAME}
           src={writeDevicePageAddress()}
           style={{ ...frameLooks, opacity: Number(moment != 'picture') }}
           title={title}

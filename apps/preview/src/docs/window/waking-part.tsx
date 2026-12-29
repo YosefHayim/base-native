@@ -1,4 +1,13 @@
-import { type ComponentType, Suspense, use, useState } from 'react'
+import {
+  type ComponentType,
+  memo,
+  type ReactNode,
+  Suspense,
+  use,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import { Platform } from 'react-native'
 
 import type { LateParts } from './late-parts'
@@ -15,41 +24,129 @@ interface WakingPartProps<Name extends string, Props extends object> {
 // What the build drew of it can be read, and its links work, until the script
 // is there. React wakes each of these parts by itself, after the page around it.
 export function WakingPart<Name extends string, Props extends object>({
-  parts,
-  name,
-  placeId,
   partProps,
+  ...part
 }: WakingPartProps<Name, Props>) {
-  return (
-    <Suspense fallback={<LastPicture placeId={placeId} />}>
-      <AwakePart name={name} partProps={partProps} parts={parts} />
-    </Suspense>
-  )
+  const [propsStore] = useState(function createOnce() {
+    return createPropsStore(partProps)
+  })
+
+  useLayoutEffect(function passOn() {
+    propsStore.write(partProps)
+  })
+
+  return <SleepingPart {...part} propsStore={propsStore} />
 }
 
-type AwakePartProps<Name extends string, Props extends object> = Omit<
-  WakingPartProps<Name, Props>,
-  'placeId'
->
+interface SleepingPartProps<Name extends string, Props extends object>
+  extends Omit<WakingPartProps<Name, Props>, 'partProps'> {
+  propsStore: PropsStore<Props>
+}
+
+// React takes away what the build drew when anything about this changes before
+// the script is there. So it never does: new props wait in their store.
+const SleepingPart = memo(function SleepingPart<
+  Name extends string,
+  Props extends object,
+>({ placeId, ...part }: SleepingPartProps<Name, Props>) {
+  return (
+    <Suspense fallback={<LastPicture placeId={placeId} />}>
+      <AwakePart {...part} />
+    </Suspense>
+  )
+}) as <Name extends string, Props extends object>(
+  props: SleepingPartProps<Name, Props>,
+) => ReactNode
 
 function AwakePart<Name extends string, Props extends object>({
   parts,
   name,
-  partProps,
-}: AwakePartProps<Name, Props>) {
-  const Part: ComponentType<Props> =
-    parts.find(name) ?? use(parts.loadUntilThere(name))
+  propsStore,
+}: Omit<SleepingPartProps<Name, Props>, 'placeId'>) {
+  const { Part } = usePartOnceThere(parts, name)
+  // It wakes up as the build drew it, and changes right after.
+  const partProps = useSyncExternalStore(
+    propsStore.follow,
+    propsStore.read,
+    propsStore.readFirst,
+  )
 
   return <Part {...partProps} />
+}
+
+type PropsStore<Props extends object> = ReturnType<
+  typeof createPropsStore<Props>
+>
+
+function createPropsStore<Props extends object>(firstProps: Props) {
+  const listeners = new Set<() => void>()
+  let lastProps = firstProps
+
+  return {
+    write(nextProps: Props) {
+      if (isSame(lastProps, nextProps)) {
+        return
+      }
+
+      lastProps = nextProps
+
+      for (const noticeChange of listeners) {
+        noticeChange()
+      }
+    },
+
+    read() {
+      return lastProps
+    },
+
+    readFirst() {
+      return firstProps
+    },
+
+    follow(noticeChange: () => void) {
+      listeners.add(noticeChange)
+
+      return function stopFollowing() {
+        listeners.delete(noticeChange)
+      }
+    },
+  }
+}
+
+function isSame<Props extends object>(lastProps: Props, nextProps: Props) {
+  const lastEntries = Object.entries(lastProps)
+  const nextValues = new Map(Object.entries(nextProps))
+
+  return (
+    lastEntries.length == nextValues.size &&
+    lastEntries.every(function isSameValue([name, value]) {
+      return Object.is(nextValues.get(name), value)
+    })
+  )
+}
+
+function usePartOnceThere<Name extends string, Props extends object>(
+  parts: LateParts<Name, Props>,
+  name: Name,
+): { Part: ComponentType<Props> } {
+  const KnownPart = parts.find(name)
+
+  if (KnownPart != null) {
+    return { Part: KnownPart }
+  }
+
+  const ArrivedPart = use(parts.loadUntilThere(name))
+
+  return { Part: ArrivedPart }
 }
 
 interface LastPictureProps {
   placeId: string
 }
 
-// When the page around it changes before the script is there, React takes away
-// what the build drew. A copy of it stands there until then, so nothing goes
-// away under the eyes of a visitor.
+// When another page is opened before the script is there, React takes away what
+// the build drew. A copy of it stands there until then, so nothing goes away
+// under the eyes of a visitor.
 function LastPicture({ placeId }: LastPictureProps) {
   const [builtPicture] = useState(function copyBuiltPart() {
     if (typeof document == 'undefined') {
@@ -67,7 +164,10 @@ function LastPicture({ placeId }: LastPictureProps) {
     <div
       // biome-ignore lint/security/noDangerouslySetInnerHtml: our own page, as the build wrote it.
       dangerouslySetInnerHTML={{ __html: builtPicture }}
-      style={{ display: 'contents' }}
+      style={withoutBox}
     />
   )
 }
+
+// The copy stands where the part stood, as if nothing were around it.
+const withoutBox = { display: 'contents' } as const

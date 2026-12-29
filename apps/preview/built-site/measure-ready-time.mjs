@@ -75,6 +75,7 @@ async function measureOnce(site, path) {
     viewport: phone,
     isMobile: true,
     hasTouch: true,
+    ignoreHTTPSErrors: true,
   })
   const page = await context.newPage()
   const session = await context.newCDPSession(page)
@@ -131,7 +132,7 @@ function pickMiddle(numbers) {
 }
 
 const siteFolder = process.argv[2] ?? builtFolder
-const site = await openBuiltSite(siteFolder, { isPacked: true })
+const site = await openBuiltSite(siteFolder, { isLikeLive: true })
 
 for (const path of kindsOfPages) {
   const runs = []

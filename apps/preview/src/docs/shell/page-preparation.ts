@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router'
 import { type RouteNode, useRouteNode } from 'expo-router/build/Route'
-import { createContext, useContext, useRef } from 'react'
+import { createContext, useCallback, useContext, useRef } from 'react'
 
 declare global {
   interface Navigator {
@@ -22,18 +22,23 @@ export const REST_TIME = 65
 export function usePreparePage(): PreparePage {
   const layoutNode = useRouteNode()
 
-  return function preparePage(href) {
-    const pageNode = layoutNode?.children.find(function leadsThere(child) {
-      return isPageOf(child, href)
-    })
+  // Always the same one. A new one would wake every part of the page that still
+  // waits for its script.
+  return useCallback(
+    function preparePage(href) {
+      const pageNode = layoutNode?.children.find(function leadsThere(child) {
+        return isPageOf(child, href)
+      })
 
-    if (pageNode == null || navigator.connection?.saveData == true) {
-      return
-    }
+      if (pageNode == null || navigator.connection?.saveData == true) {
+        return
+      }
 
-    // A page that is lost here is asked for again when it is opened.
-    Promise.resolve(pageNode.loadRoute()).catch(function waitUntilOpened() {})
-  }
+      // A page that is lost here is asked for again when it is opened.
+      Promise.resolve(pageNode.loadRoute()).catch(function waitUntilOpened() {})
+    },
+    [layoutNode],
+  )
 }
 
 // The names that Expo gives to the files of the pages.

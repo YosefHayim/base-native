@@ -9,7 +9,7 @@ import { ListPreview } from '@/docs/list-preview/list-preview'
 import { NewsBar } from '@/docs/news/news-bar'
 import { PageTurnLayer, usePageTurn } from '@/docs/page-turn/use-page-turn'
 import { docsColors } from '@/docs/theme/docs-colors'
-import { useIsInDevice } from '@/docs/window/device-page'
+import { DEVICE_PAGE, useIsInDevice } from '@/docs/window/device-page'
 import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
@@ -32,6 +32,7 @@ interface DocsShellProps {
 }
 
 export function DocsShell({ children }: DocsShellProps) {
+  const pathname = usePathname()
   const isInDevice = useIsInDevice()
   const isInPreviewRoom = useIsInPreviewRoom()
 
@@ -40,7 +41,7 @@ export function DocsShell({ children }: DocsShellProps) {
   }
 
   // On the phone or the tablet of the stage there is only the component.
-  if (isInDevice) {
+  if (isInDevice || pathname == DEVICE_PAGE) {
     return children
   }
 
