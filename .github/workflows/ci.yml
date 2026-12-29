@@ -35,8 +35,9 @@ jobs:
 
           while read -r changed_file; do
             case "$changed_file" in
-              # A test of the kit reads this text.
+              # Tests of the kit and of a new app read these texts.
               apps/preview/src/copy/checkout-screen.json) only_texts=false ;;
+              apps/preview/src/copy/getting-started.json) only_texts=false ;;
               apps/preview/src/copy/*) ;;
               *) only_texts=false ;;
             esac
@@ -296,7 +297,13 @@ jobs:
         working-directory: apps/preview
         env:
           NEW_APP: ${{ runner.temp }}/browser-app
-        run: pnpm exec vitest run --config new-app/vitest.config.mts
+        run: pnpm exec vitest run --config new-app/vitest.config.mts new-app.test
+
+      - name: The commands and code of "Getting started" make an app that runs
+        working-directory: apps/preview
+        run: |
+          export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
+          pnpm exec vitest run --config new-app/vitest.config.mts guide.test
 
   # The one check that a pull request needs. A job that was skipped or stopped
   # counts as failed. Only the jobs of the kit may be skipped, for texts alone.

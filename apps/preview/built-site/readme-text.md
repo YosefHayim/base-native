@@ -10,10 +10,11 @@ Touchmade is a library of {components} components for React Native and Expo, and
 </a></p>
 
 ```bash
+npx touchmade@latest init
 npx touchmade@latest add button
 ```
 
-This copies the button into your project, and from then on it is your own code. You can [try every component](https://touchmade.dev/components) in the browser first.
+The first command finds the folder of your code. The second one copies the button there, and from then on it is your own code. You can [try every component](https://touchmade.dev/components) in the browser first.
 
 ## What is in it
 
@@ -38,11 +39,12 @@ All of them follow one design. You choose the color, the corners and the spacing
 
 ### In an app you already have
 
-Go into the folder that holds your code, which is `src` in a new Expo app. You can name several components in one command.
+Run these next to the `package.json` of your app. `init` finds the folder of your code, which is `src` in a new Expo app, and saves it. You can name several components in one command.
 
 ```bash
-npx touchmade@latest add button card
 npx expo install react-native-svg
+npx touchmade@latest init
+npx touchmade@latest add button card
 ```
 
 Then use them like any other file of yours. The design belongs around the whole app.

@@ -16,7 +16,7 @@
     "title": "Bring the three screens",
     "line": "I'm starting from a new Expo app, after `npm run reset-project`, which clears the example out. If you don't have one yet, make it first and come back.",
     "link": "Make a new app",
-    "commands": "cd src\nnpx touchmade add sign-up-screen\nnpx touchmade add email-code-screen\nnpx touchmade add success-screen"
+    "commands": "npx touchmade init\nnpx touchmade add sign-up-screen\nnpx touchmade add email-code-screen\nnpx touchmade add success-screen"
   },
   "server": {
     "title": "Pretend there's a server",

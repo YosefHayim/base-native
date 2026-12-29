@@ -11,14 +11,14 @@
   "needsLine": "Touchmade works in apps made with Expo 58 or Expo 59. 66 of the 359 components need nothing else. The others draw icons or charts with `react-native-svg`, so install that now and you won't have to think about it again.",
   "needsCommand": "npx expo install react-native-svg",
   "addTitle": "Copy a button into it",
-  "addLine": "Run this in the folder that holds your code. In a new Expo app that's `src`, so go in there first with `cd src`. No `src` folder? Then run it next to your `package.json`.",
-  "addCommand": "npx touchmade add button",
-  "firstTime": "The first time, npx asks if it may download touchmade. After that it prints every file it writes, {files} of them for the button. That sounds like a lot, but the next component uses the same ones and only brings what's missing. You can also name several at once, like `npx touchmade add button card`.",
+  "addLine": "Run both next to the `package.json` of your app. The first one finds the folder of your code and saves it in `touchmade.json`. The second one copies the button there. If your app has no `src` folder, leave `src/` out of every path on this page.",
+  "addCommand": "npx touchmade init\nnpx touchmade add button",
+  "firstTime": "The first time, npx asks if it may download touchmade. After that the two commands print every file they write, {files} together. That sounds like a lot, but the next component uses the same ones and only brings what's missing. You can also name several at once, like `npx touchmade add button card`.",
   "filesLine": "These are the ones you'll open:",
-  "files": "components/ui/buttons/button.tsx\ncomponents/ui/design/design.ts\ncomponents/ui/design/design-provider.tsx",
+  "files": "src/components/ui/buttons/button.tsx\nsrc/components/ui/design/design.ts\nsrc/components/ui/design/design-provider.tsx",
   "useTitle": "Put it on a screen",
   "useLine": "Import it like any other file of yours.",
-  "useCode": "import { StyleSheet, View } from 'react-native'\nimport { Button } from '@/components/ui/buttons/button'\n\nexport default function Home() {\n  function saveOrder() {\n    console.log('saved')\n  }\n\n  return (\n    <View style={looks.page}>\n      <Button label=\"Save changes\" onPress={saveOrder} />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: { flex: 1, alignItems: 'center', justifyContent: 'center' },\n})",
+  "useCode": "import { StyleSheet, View } from 'react-native'\nimport { Button } from '@/components/ui/buttons/button'\nimport { useDesign } from '@/components/ui/design/design-provider'\n\nexport default function Home() {\n  const { background } = useDesign()\n\n  function saveOrder() {\n    console.log('saved')\n  }\n\n  return (\n    <View style={[looks.page, { backgroundColor: background }]}>\n      <Button label=\"Save changes\" onPress={saveOrder} />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: { flex: 1, alignItems: 'center', justifyContent: 'center' },\n})",
   "useFile": "src/app/index.tsx",
   "useLabel": "Save changes",
   "useCaption": "This is what you get, press it",
@@ -31,12 +31,12 @@
   "ownTitle": "Give it your color",
   "ownLine": "Wrap the app once and every component follows, in light and dark, on iPhone, Android and the web. This goes into the file around all your screens. If you want to change one button only, open its file.",
   "ownFile": "src/app/_layout.tsx",
-  "ownCode": "import { Stack } from 'expo-router'\nimport { createDesign } from '@/components/ui/design/design'\nimport { DesignProvider } from '@/components/ui/design/design-provider'\n\nconst design = createDesign({\n  brand: '#2563eb',\n  corners: 'round',\n  density: 'roomy',\n})\n\nexport default function RootLayout() {\n  return (\n    <DesignProvider design={design} colorMode=\"system\">\n      <Stack />\n    </DesignProvider>\n  )\n}",
+  "ownCode": "import { Stack } from 'expo-router'\nimport { createDesign } from '@/components/ui/design/design'\nimport { DesignProvider } from '@/components/ui/design/design-provider'\n\nconst design = createDesign({\n  brand: '#2563eb',\n  corners: 'round',\n  density: 'roomy',\n})\n\nexport default function RootLayout() {\n  return (\n    <DesignProvider design={design} colorMode=\"system\">\n      <Stack screenOptions={{ headerShown: false }} />\n    </DesignProvider>\n  )\n}",
   "ownSwitch": "Save by itself",
   "ownLink": "Pick your own on the design page and copy its code",
   "monorepoTitle": "In a monorepo",
   "monorepoLines": [
-    "Go into the folder of the app, not the root, and run the same command there. The files land in the folder you're standing in, so the root would get a `components` folder nobody imports.",
+    "Go into the folder of the app, not the root, and run the same commands there. In the root, they would make a `components` folder nobody imports.",
     "If two apps share a package for their components, stand in that package instead. Both ways work with npm and with pnpm workspaces."
   ],
   "languagesTitle": "When your app isn't in English",
@@ -62,8 +62,8 @@
     {
       "id": "wrong-folder",
       "message": "Unable to resolve \"@/components/ui/buttons/button\" from \"src/app/index.tsx\"",
-      "meaning": "The files are one folder too high. In a new Expo app `@/` means `src`, and the command ran next to it. Delete the `components` folder it made there and run it again inside `src`.",
-      "command": "cd src\nnpx touchmade add button"
+      "meaning": "The files are one folder too high. In a new Expo app `@/` means `src`, and the button was added without `npx touchmade init` before it. Delete the `components` folder it made next to `src` and run both.",
+      "command": "npx touchmade init\nnpx touchmade add button"
     },
     {
       "id": "unknown-name",
@@ -74,7 +74,7 @@
     {
       "id": "kept-files",
       "message": "Kept 1 file that is different from this version:",
-      "meaning": "This isn't an error. You changed that file, or it came from an older version, so the command left it alone. In a new Expo app it can also be Expo's own `collapsible.tsx`, which lives in the same folder under the same name.",
+      "meaning": "This isn't an error. The file is different because you changed it or because it comes from an older version, so the command didn't touch it.",
       "command": ""
     }
   ],
