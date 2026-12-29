@@ -53,7 +53,7 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     others: ['Drag and drop list'],
   },
   '/components/repeat-picker': {
-    inTitle: 'Repeat and recurrence picker',
+    inTitle: 'Repeat or recurrence picker',
     others: ['Recurring event picker', 'RRULE picker'],
   },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
