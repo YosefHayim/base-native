@@ -1,0 +1,55 @@
+name: Break rules on purpose
+
+on:
+  push:
+    branches: ['725-breaks']
+
+permissions:
+  contents: read
+
+jobs:
+  break:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: nothing broken
+            change: 'true'
+          - name: the window is measured again
+            change: "sed -i '/still-safe-area/d; /safe-area-context\\/lib\\/module/,/},/d' left-out-parts.js"
+          - name: new props go straight to a sleeping part
+            change: "sed -i 's/  propsStore.readFirst,/  propsStore.read,/; s/<SleepingPart {...part} propsStore={propsStore} \\/>/<Suspense fallback={null}><AwakePart {...part} propsStore={createPropsStore({...partProps})} \\/><\\/Suspense>/' src/docs/window/waking-part.tsx"
+          - name: no copy while a page changes
+            change: "sed -i \"s/Platform.OS != 'web' ||/Platform.OS == 'web' ||/\" src/docs/window/waking-part.tsx"
+          - name: hidden phones load too
+            change: "sed -i 's/isSeen={isRoomKnown \\&\\& places\\[kind\\].isShown}/isSeen={true}/' src/docs/component-page/stage/phones.tsx"
+          - name: a lost part is never asked for again
+            change: "sed -i \"s/'online', 'pointerdown', 'keydown'/'never'/\" src/docs/window/late-parts.ts"
+    env:
+      EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - working-directory: apps/preview
+        run: pnpm exec playwright install --only-shell chromium
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: .metro-cache
+          key: none
+          restore-keys: metro-
+      - name: Break it
+        working-directory: apps/preview
+        run: |
+          ${{ matrix.change }}
+          git diff --stat -- .
+      - run: pnpm --filter preview exec sh -c 'pnpm facts && expo export -p web --clear && node -e "import(\"./built-site/shorten-script-lists.mjs\").then((m) => m.shortenScriptLists())"'
+      - working-directory: apps/preview
+        run: pnpm exec vitest run --config built-site/vitest.config.mts waking-parts early-scroll --retry=0
