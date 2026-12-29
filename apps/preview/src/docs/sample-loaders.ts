@@ -73,6 +73,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/carousel'() {
     return (await import('./samples/carousel-sample')).CarouselSample
   },
+  async '/components/deep-carousel'() {
+    return (await import('./samples/deep-carousel-sample')).DeepCarouselSample
+  },
   async '/components/chart'() {
     return (await import('./samples/chart-sample')).ChartSample
   },
@@ -205,6 +208,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/video-feed'() {
     return (await import('./samples/video-feed-sample')).VideoFeedSample
   },
+  async '/components/flying-comments'() {
+    return (await import('./samples/flying-comments-sample'))
+      .FlyingCommentsSample
+  },
   async '/components/double-tap-like'() {
     return (await import('./samples/double-tap-like-sample'))
       .DoubleTapLikeSample
@@ -303,6 +310,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/detail-list'() {
     return (await import('./samples/detail-list-sample')).DetailListSample
   },
+  async '/components/compare-changes'() {
+    return (await import('./samples/compare-changes-sample'))
+      .CompareChangesSample
+  },
   async '/components/event-calendar'() {
     return (await import('./samples/event-calendar-sample')).EventCalendarSample
   },
@@ -344,6 +355,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/chip-group'() {
     return (await import('./samples/chip-group-sample')).ChipGroupSample
+  },
+  async '/components/bubble-choice'() {
+    return (await import('./samples/bubble-choice-sample')).BubbleChoiceSample
   },
   async '/components/stacked-meter'() {
     return (await import('./samples/stacked-meter-sample')).StackedMeterSample

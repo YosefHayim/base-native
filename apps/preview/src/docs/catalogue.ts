@@ -20,6 +20,7 @@ export type CatalogueHref =
   | '/components/calendar'
   | '/components/card'
   | '/components/carousel'
+  | '/components/deep-carousel'
   | '/components/chart'
   | '/components/chat-input'
   | '/components/checkbox'
@@ -60,6 +61,7 @@ export type CatalogueHref =
   | '/components/audio-player'
   | '/components/lyrics'
   | '/components/video-feed'
+  | '/components/flying-comments'
   | '/components/double-tap-like'
   | '/components/photo-grid'
   | '/components/code-scanner'
@@ -91,6 +93,7 @@ export type CatalogueHref =
   | '/components/highlight-text'
   | '/components/loading-cover'
   | '/components/detail-list'
+  | '/components/compare-changes'
   | '/components/event-calendar'
   | '/components/project-timeline'
   | '/components/address-search'
@@ -104,6 +107,7 @@ export type CatalogueHref =
   | '/components/comment-thread'
   | '/components/document-viewer'
   | '/components/chip-group'
+  | '/components/bubble-choice'
   | '/components/stacked-meter'
   | '/components/picture'
   | '/components/sortable-grid'
@@ -384,6 +388,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Calendar', '/components/calendar'),
   createLiveCard('Card', '/components/card'),
   createLiveCard('Carousel', '/components/carousel'),
+  createLiveCard('Deep carousel', '/components/deep-carousel'),
   createLiveCard('Chart', '/components/chart'),
   createLiveCard('Chat input', '/components/chat-input'),
   createLiveCard('Checkbox', '/components/checkbox'),
@@ -429,6 +434,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Audio player', '/components/audio-player'),
   createLiveCard('Lyrics', '/components/lyrics'),
   createLiveCard('Video feed', '/components/video-feed'),
+  createLiveCard('Flying comments', '/components/flying-comments'),
   createLiveCard('Double tap like', '/components/double-tap-like'),
   createLiveCard('Photo grid', '/components/photo-grid'),
   createLiveCard('Code scanner', '/components/code-scanner'),
@@ -460,6 +466,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Highlight text', '/components/highlight-text'),
   createLiveCard('Loading cover', '/components/loading-cover'),
   createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Compare changes', '/components/compare-changes'),
   createLiveCard('Event calendar', '/components/event-calendar'),
   createLiveCard('Project timeline', '/components/project-timeline'),
   createLiveCard('Address search', '/components/address-search'),
@@ -473,6 +480,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Comment thread', '/components/comment-thread'),
   createLiveCard('Document viewer', '/components/document-viewer'),
   createLiveCard('Chip group', '/components/chip-group'),
+  createLiveCard('Bubble choice', '/components/bubble-choice'),
   createLiveCard('Stacked meter', '/components/stacked-meter'),
   createLiveCard('Image', '/components/picture'),
   createLiveCard('Sortable grid', '/components/sortable-grid'),

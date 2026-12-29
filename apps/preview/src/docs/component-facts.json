@@ -121,6 +121,11 @@
       "kilobytes": 74,
       "needsSvg": false
     },
+    "npx touchmade add bubble-choice": {
+      "files": 34,
+      "kilobytes": 130,
+      "needsSvg": true
+    },
     "npx touchmade add button": {
       "files": 51,
       "kilobytes": 224,
@@ -256,6 +261,11 @@
       "kilobytes": 539,
       "needsSvg": true
     },
+    "npx touchmade add compare-changes": {
+      "files": 29,
+      "kilobytes": 115,
+      "needsSvg": true
+    },
     "npx touchmade add compass-field": {
       "files": 24,
       "kilobytes": 102,
@@ -329,6 +339,11 @@
     "npx touchmade add day-ring": {
       "files": 25,
       "kilobytes": 117,
+      "needsSvg": true
+    },
+    "npx touchmade add deep-carousel": {
+      "files": 34,
+      "kilobytes": 122,
       "needsSvg": true
     },
     "npx touchmade add delete-account-screen": {
@@ -519,6 +534,11 @@
     "npx touchmade add floor-plan": {
       "files": 22,
       "kilobytes": 109,
+      "needsSvg": true
+    },
+    "npx touchmade add flying-comments": {
+      "files": 62,
+      "kilobytes": 266,
       "needsSvg": true
     },
     "npx touchmade add folded-paper": {
