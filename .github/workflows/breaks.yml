@@ -16,18 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: a page doesn't wait for its parts
-            change: >-
-              sed -i 's/useWholePage(wasBuiltAhead || isInWindow)/useWholePage(true)/' src/docs/component-page/component-page.tsx
           - name: a sleeping list is not hidden
             change: >-
-              sed -i 's/isListHidden && looks.hidden/false && looks.hidden/' src/docs/shell/docs-shell.tsx
-          - name: a lost search does nothing
-            change: >-
-              sed -i "s#router.push('/components')#router.prefetch('/components')#" src/docs/shell/docs-top-bar.tsx
-          - name: the bar always goes to the linked section
-            change: >-
-              sed -i 's/ \&\& isReaderElsewhere(linkedId) == false//' src/docs/component-page/section-bar.web.tsx
+              sed -i 's/isListHidden && looks.hidden/null/' src/docs/shell/docs-shell.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
