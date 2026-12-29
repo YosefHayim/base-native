@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks, useLanguage, useLooks } from './design-provider'
@@ -89,9 +95,7 @@ export function PlacesMapPin({
 // A group that opens lets its pins fade in, instead of changing in one blink.
 function useArrival() {
   const timeScale = useTimeScale()
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(ARRIVAL_START)
-  })
+  const arrival = useAnimatedValue(ARRIVAL_START)
 
   useEffect(
     function arrive() {

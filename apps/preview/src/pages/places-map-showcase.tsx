@@ -7,6 +7,7 @@ import { Text } from 'touchmade/text'
 
 import copy from '@/copy/places-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const EUROPE = { latitude: 53, longitude: 2, zoom: 2.9 }
 
@@ -31,7 +32,7 @@ export function PlacesMapShowcase() {
     return (
       <ShowcaseSheet view="asked">
         <View style={looks.words}>
-          <Text style={looks.title}>{askedPlace.title}</Text>
+          <ShowcaseTitle>{askedPlace.title}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcaseAsked}</Text>
         </View>
         <Button
@@ -47,7 +48,7 @@ export function PlacesMapShowcase() {
   return (
     <ShowcaseSheet view="map">
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -65,12 +66,6 @@ export function PlacesMapShowcase() {
 const looks = StyleSheet.create({
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

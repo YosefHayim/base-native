@@ -5,12 +5,13 @@ import { Text } from 'touchmade/text'
 
 import copy from '@/copy/dot-globe.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function DotGlobeShowcase() {
   return (
     <ShowcaseSheet view="globe">
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -27,12 +28,6 @@ export function DotGlobeShowcase() {
 const looks = StyleSheet.create({
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

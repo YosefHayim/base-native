@@ -282,7 +282,7 @@
       "needsSvg": true
     },
     "npx touchmade add compass-field": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 101,
       "needsSvg": true
     },
@@ -416,6 +416,11 @@
       "kilobytes": 71,
       "needsSvg": true
     },
+    "npx touchmade add dot-globe": {
+      "files": 37,
+      "kilobytes": 142,
+      "needsSvg": true
+    },
     "npx touchmade add double-tap-like": {
       "files": 30,
       "kilobytes": 109,
@@ -427,7 +432,7 @@
       "needsSvg": true
     },
     "npx touchmade add eclipse": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 106,
       "needsSvg": true
     },
@@ -547,7 +552,7 @@
       "needsSvg": true
     },
     "npx touchmade add flock": {
-      "files": 27,
+      "files": 28,
       "kilobytes": 109,
       "needsSvg": true
     },
@@ -562,8 +567,8 @@
       "needsSvg": true
     },
     "npx touchmade add folded-paper": {
-      "files": 32,
-      "kilobytes": 133,
+      "files": 33,
+      "kilobytes": 134,
       "needsSvg": true
     },
     "npx touchmade add forgot-password-screen": {
@@ -792,7 +797,7 @@
       "needsSvg": true
     },
     "npx touchmade add listener": {
-      "files": 27,
+      "files": 28,
       "kilobytes": 113,
       "needsSvg": true
     },
@@ -872,8 +877,8 @@
       "needsSvg": true
     },
     "npx touchmade add mercury": {
-      "files": 28,
-      "kilobytes": 124,
+      "files": 29,
+      "kilobytes": 125,
       "needsSvg": true
     },
     "npx touchmade add message": {
@@ -997,8 +1002,8 @@
       "needsSvg": true
     },
     "npx touchmade add one-line": {
-      "files": 28,
-      "kilobytes": 114,
+      "files": 29,
+      "kilobytes": 115,
       "needsSvg": true
     },
     "npx touchmade add order-summary": {
@@ -1053,7 +1058,7 @@
     },
     "npx touchmade add photo-grid": {
       "files": 69,
-      "kilobytes": 302,
+      "kilobytes": 303,
       "needsSvg": true
     },
     "npx touchmade add photo-pile": {
@@ -1074,6 +1079,11 @@
     "npx touchmade add pill-pack": {
       "files": 28,
       "kilobytes": 131,
+      "needsSvg": true
+    },
+    "npx touchmade add places-map": {
+      "files": 50,
+      "kilobytes": 194,
       "needsSvg": true
     },
     "npx touchmade add plan-comparison": {
@@ -1237,7 +1247,7 @@
       "needsSvg": true
     },
     "npx touchmade add sand-plate": {
-      "files": 28,
+      "files": 29,
       "kilobytes": 109,
       "needsSvg": true
     },
@@ -1393,7 +1403,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 78,
-      "kilobytes": 342,
+      "kilobytes": 343,
       "needsSvg": true
     },
     "npx touchmade add source-peek": {

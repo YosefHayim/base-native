@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import { findLandSpans } from './land-spans'
 import type { MapPoint } from './location-picker-points'
 
@@ -210,7 +211,7 @@ export function readKeyTurn(key: string): GlobePush | null {
 }
 
 function limitTilt(latitude: number): number {
-  return Math.max(-LARGEST_TILT, Math.min(latitude, LARGEST_TILT))
+  return keepBetween(latitude, -LARGEST_TILT, LARGEST_TILT)
 }
 
 function keepOnGlobe(longitude: number): number {

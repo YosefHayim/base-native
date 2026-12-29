@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import type { MapPoint } from './location-picker-points'
 
 // The whole world is one square, from 0 to 1 in both directions. This is Web
@@ -45,7 +46,7 @@ const MIDDLE_OF_THE_LAND = 0.4
 const SAME_ZOOM = 0.001
 
 export function projectPoint({ latitude, longitude }: MapPoint): WorldPoint {
-  const shownLatitude = limit(latitude, -NORTHERNMOST, NORTHERNMOST)
+  const shownLatitude = keepBetween(latitude, -NORTHERNMOST, NORTHERNMOST)
   const sine = Math.sin((shownLatitude * Math.PI) / 180)
 
   return {
@@ -87,7 +88,8 @@ export function limitCamera(
   { size, largestZoom }: CameraLimits,
 ): MapCamera {
   const leastZoom = findLeastZoom(size)
-  const shownZoom = limit(zoom, leastZoom, Math.max(leastZoom, largestZoom))
+  const mostZoom = Math.max(leastZoom, largestZoom)
+  const shownZoom = keepBetween(zoom, leastZoom, mostZoom)
   const halfHeight = size.height / 2 / measureWorld(shownZoom)
 
   // A close map stays inside the world, and on a tall map the whole world stays
@@ -95,7 +97,7 @@ export function limitCamera(
   const northernmost = Math.min(halfHeight, 1 - halfHeight)
   const southernmost = Math.max(halfHeight, 1 - halfHeight)
 
-  return { x, y: limit(y, northernmost, southernmost), zoom: shownZoom }
+  return { x, y: keepBetween(y, northernmost, southernmost), zoom: shownZoom }
 }
 
 export function isSameView(first: MapCamera, second: MapCamera): boolean {
@@ -214,8 +216,4 @@ function findShortestWidth(points: readonly WorldPoint[]) {
   }
 
   return { west, width: 1 - widestGap }
-}
-
-function limit(amount: number, least: number, most: number): number {
-  return Math.max(least, Math.min(amount, most))
 }

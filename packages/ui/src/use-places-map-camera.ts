@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import {
   dragCamera,
@@ -52,9 +52,7 @@ export function usePlacesMapCamera({
       pinStretch: new Animated.Value(1),
     }
   })
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   const limits = { size, largestZoom }
   const drawnCamera = limitCamera(movedCamera ?? home, limits)

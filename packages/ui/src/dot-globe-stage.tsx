@@ -6,7 +6,6 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { BALL_SHARE, DotGlobePicture } from './dot-globe-picture'
@@ -20,6 +19,7 @@ import {
   pushTurn,
   readKeyTurn,
 } from './dot-globe-sphere'
+import { keepBetween } from './keep-between'
 import type { MapPlace } from './places-map-groups'
 import { isBrowserShortcut } from './places-map-keys'
 import { type LiftedAnswer, useLiftedChange } from './use-lifted-change'
@@ -363,7 +363,7 @@ export function DotGlobeStage({
 }
 
 function limitSpeed(degreesInSecond: number): number {
-  return Math.max(-FASTEST_THROW, Math.min(degreesInSecond, FASTEST_THROW))
+  return keepBetween(degreesInSecond, -FASTEST_THROW, FASTEST_THROW)
 }
 
 function describeLooks(design: Design) {
