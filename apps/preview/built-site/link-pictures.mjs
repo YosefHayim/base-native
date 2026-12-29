@@ -13,11 +13,16 @@ async function savePicture(page, pictureName) {
 
   await picture.waitFor()
   await page.waitForTimeout(SETTLE_MILLISECONDS)
+  await page.waitForFunction(hasAllLetters)
 
   await picture.screenshot({
     path: `${builtFolder}/pictures/${pictureName}.jpg`,
     quality: 90,
   })
+}
+
+function hasAllLetters() {
+  return document.fonts.status == 'loaded'
 }
 
 function showComponent(componentName) {

@@ -17,6 +17,7 @@ import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { builtScreens } from '@/pricing/booking-app/built-screens'
 import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
+import { firstFontFile } from '@/site-font/style-sheet'
 import { PROJECT_KEY_NAME } from '@/statistics/project-key'
 import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
@@ -53,6 +54,13 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
+        <link
+          as="font"
+          crossOrigin="anonymous"
+          href={firstFontFile}
+          rel="preload"
+          type="font/woff2"
+        />
         <script>{applyStoredThemeEarly}</script>
         <script>{showNewsEarly}</script>
       </head>

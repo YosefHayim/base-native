@@ -31,9 +31,7 @@
   pointer-events: none;
   container: consent / size;
   color: var(--tm-foreground);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  font-family: var(--site-font);
   font-size: 13px;
   line-height: 20px;
 }
