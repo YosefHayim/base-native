@@ -7,13 +7,14 @@ import { Segments } from '@/docs/component-page/segments'
 import { GuideText } from '@/docs/guide/guide-text'
 import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 
-type UpdateCase = 'missing' | 'changed' | 'replace'
+type UpdateCase = 'missing' | 'changed' | 'difference' | 'replace'
 
 const { cases, chooseLabel } = copy.update
 
 const caseSegments = [
   { name: 'missing', label: cases.missing.label },
   { name: 'changed', label: cases.changed.label },
+  { name: 'difference', label: cases.difference.label },
   { name: 'replace', label: cases.replace.label },
 ] as const
 
@@ -36,9 +37,34 @@ export function UpdateCases() {
         <Text selectable style={looks.output}>
           {output}
         </Text>
+        {chosenCase == 'difference' && <ChangedLines />}
       </View>
       <GuideText lines={[line]} />
     </View>
+  )
+}
+
+// The colors of the terminal: a changed line is red or green, and the words that
+// changed in it are stronger.
+function ChangedLines() {
+  const { removedLine, addedLine, restOfOutput } = cases.difference
+
+  return (
+    <>
+      <Text selectable style={[looks.output, looks.removedLine]}>
+        {removedLine.start}
+        <Text style={looks.removedWord}>{removedLine.changedWord}</Text>
+        {removedLine.end}
+      </Text>
+      <Text selectable style={[looks.output, looks.addedLine]}>
+        {addedLine.start}
+        <Text style={looks.addedWord}>{addedLine.changedWord}</Text>
+        {addedLine.end}
+      </Text>
+      <Text selectable style={looks.output}>
+        {restOfOutput}
+      </Text>
+    </>
   )
 }
 
@@ -62,5 +88,24 @@ const looks = StyleSheet.create({
     fontFamily: pickCodeFont(),
     fontSize: 13,
     lineHeight: 23,
+  },
+  // From one edge of the terminal to the other.
+  removedLine: {
+    marginHorizontal: -20,
+    paddingHorizontal: 20,
+    backgroundColor: docsColors.removedLine,
+  },
+  addedLine: {
+    marginHorizontal: -20,
+    paddingHorizontal: 20,
+    backgroundColor: docsColors.addedLine,
+  },
+  removedWord: {
+    fontWeight: '600',
+    backgroundColor: docsColors.removedWord,
+  },
+  addedWord: {
+    fontWeight: '600',
+    backgroundColor: docsColors.addedWord,
   },
 })
