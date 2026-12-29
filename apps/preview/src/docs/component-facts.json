@@ -33,7 +33,7 @@
     },
     "npx touchmade add alert-dialog": {
       "files": 29,
-      "kilobytes": 114,
+      "kilobytes": 113,
       "needsSvg": false
     },
     "npx touchmade add app-bar": {
@@ -828,7 +828,7 @@
     },
     "npx touchmade add metric": {
       "files": 68,
-      "kilobytes": 285,
+      "kilobytes": 284,
       "needsSvg": true
     },
     "npx touchmade add mini-player": {
@@ -1283,7 +1283,7 @@
     },
     "npx touchmade add sidebar": {
       "files": 39,
-      "kilobytes": 172,
+      "kilobytes": 171,
       "needsSvg": true
     },
     "npx touchmade add sign-in-screen": {

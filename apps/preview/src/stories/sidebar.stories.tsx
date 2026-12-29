@@ -144,7 +144,7 @@ function SlimStory() {
 function SectionDividersStory() {
   return (
     <SidebarProvider style={looks.frame}>
-      <Sidebar layout="sectionDividers">
+      <Sidebar>
         <SidebarHeader>
           <Text style={looks.header}>{copy.header}</Text>
         </SidebarHeader>
@@ -188,7 +188,7 @@ function SectionSubheadingsStory() {
 
   return (
     <SidebarProvider style={looks.frame}>
-      <Sidebar layout="sectionSubheadings">
+      <Sidebar>
         <SidebarHeader>
           <Text style={looks.header}>{copy.header}</Text>
         </SidebarHeader>
