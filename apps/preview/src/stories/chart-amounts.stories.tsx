@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { BarsWithLine } from 'touchmade/bars-with-line'
 import { GoalBar } from 'touchmade/goal-bar'
@@ -40,10 +40,17 @@ function writeDollars(amount: number) {
   return amount.toLocaleString('en', { style: 'currency', currency: 'USD' })
 }
 
-// As narrow as the smallest phone.
+const looks = StyleSheet.create({
+  // As narrow as the smallest phone.
+  phone: {
+    width: 320,
+    gap: 40,
+  },
+})
+
 function LongAmountsStory() {
   return (
-    <View style={{ width: 320, gap: 40 }} testID="phone">
+    <View style={looks.phone} testID="phone">
       <WaterfallChart
         entrance="none"
         formatValue={writeDollars}
@@ -109,7 +116,7 @@ function LongAmountsStory() {
 
 function MissingNumbersStory() {
   return (
-    <View style={{ width: 320, gap: 40 }}>
+    <View style={looks.phone}>
       <WaterfallChart
         entrance="none"
         label="Balance"
