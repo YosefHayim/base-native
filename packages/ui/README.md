@@ -122,6 +122,8 @@ npx touchmade@latest create my-app --kit 1-b4532a-011a1rc4cwcc-67
 
 ### With an AI assistant
 
+`npx skills add touchmade/touchmade` teaches Claude Code, Cursor, Codex and others to build with Touchmade.
+
 Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of all components as plain text. There are [prompts that were tried](https://touchmade.dev/with-ai) too.
 
 ## What it needs
