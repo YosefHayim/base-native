@@ -4,9 +4,9 @@ import { expect, spyOn, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { Toaster, toast } from 'touchmade/toast'
 
-import { waitMilliseconds } from '@/stories/drag'
 import { holdMovements } from '@/stories/held-movements'
 import { isToastInButton } from '@/stories/toast-in-button'
+import { wait } from '@/stories/wait'
 
 const SETTING_ARRIVES_WITHIN = 100
 const FIRST_MESSAGE = 'Rota saved'
@@ -63,7 +63,7 @@ function readFrame(words: HTMLElement) {
 }
 
 async function arriveWithoutFlying({ canvas, userEvent }: PlayStep) {
-  await waitMilliseconds(SETTING_ARRIVES_WITHIN)
+  await wait(SETTING_ARRIVES_WITHIN)
 
   const saveButton = canvas.getByRole('button', { name: 'Save' })
   const { endMovements } = holdMovements()
@@ -72,7 +72,7 @@ async function arriveWithoutFlying({ canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByText(FIRST_MESSAGE)).toBeInTheDocument()
 
   // A drop would show up in the button now, and stay there while it is held.
-  await waitMilliseconds(SETTING_ARRIVES_WITHIN)
+  await wait(SETTING_ARRIVES_WITHIN)
   await expect(isToastInButton(saveButton)).toBe(false)
 
   await endMovements()
@@ -83,7 +83,7 @@ async function arriveWithoutFlying({ canvas, userEvent }: PlayStep) {
 export const ArrivesInItsPlace: Story = { play: arriveWithoutFlying }
 
 async function standOneBelowTheOther({ canvas, userEvent }: PlayStep) {
-  await waitMilliseconds(SETTING_ARRIVES_WITHIN)
+  await wait(SETTING_ARRIVES_WITHIN)
   await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
   await userEvent.click(canvas.getByRole('button', { name: 'Send' }))
 

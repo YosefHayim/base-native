@@ -1,15 +1,33 @@
 import copy from '@/copy/nav-bar.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { NavBarPage } from '@/pages/nav-bar-page'
+import { navBarPlayground } from '@/docs/playgrounds/nav-bar'
+import { NavBarPreview } from '@/pages/nav-bar-preview'
+import { NavBarShowcase } from '@/pages/nav-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Nav bar',
+    copy.title,
     '/components/nav-bar',
     copy.description,
   )
 }
 
-export default function NavBarRoute() {
-  return <NavBarPage />
+export default function NavBarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={navBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<NavBarShowcase />}
+      title={copy.title}
+    >
+      <NavBarPreview />
+    </ComponentPage>
+  )
 }

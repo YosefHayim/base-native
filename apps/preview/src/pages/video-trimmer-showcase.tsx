@@ -6,6 +6,7 @@ import { VideoTrimmer } from 'touchmade/video-trimmer'
 
 import copy from '@/copy/video-trimmer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import {
   BEST_PART,
@@ -47,7 +48,7 @@ export function VideoTrimmerShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text accessibilityLiveRegion="polite" style={looks.line}>
           {writeLine()}
         </Text>
@@ -84,12 +85,6 @@ const FIRST_POSITION = 10.75
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

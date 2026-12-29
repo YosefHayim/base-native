@@ -14,6 +14,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -140,9 +141,7 @@ export function Peek({
   const shouldHideAtOnce = useRef(false)
   const keyRevealTime = useRef<number | null>(null)
 
-  const [sharpness] = useState(function createSharpness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const sharpness = useAnimatedValue(Number(isOpen))
 
   useEffect(
     function sharpenOrBlurWords() {

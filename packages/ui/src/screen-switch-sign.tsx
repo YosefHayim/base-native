@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -16,9 +16,7 @@ export function ScreenSwitchSign({ isOn }: ScreenSwitchSignProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
-  const [onProgress] = useState(function createOnProgress() {
-    return new Animated.Value(Number(isOn))
-  })
+  const onProgress = useAnimatedValue(Number(isOn))
 
   useEffect(
     function slideThumb() {

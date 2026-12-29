@@ -6,6 +6,7 @@ import { UtilityButton } from 'touchmade/utility-buttons'
 
 import copy from '@/copy/utility-buttons.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function UtilityButtonsShowcase() {
   const [isShut, setIsShut] = useState(false)
@@ -47,7 +48,7 @@ export function UtilityButtonsShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.row}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <UtilityButton
           action="dismiss"
           entrance="none"
@@ -81,12 +82,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 16,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   password: {
     color: design.foreground,

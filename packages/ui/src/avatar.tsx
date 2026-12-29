@@ -185,7 +185,7 @@ export function Avatar({
 
   // The drawing lies at the bottom, so a photo or letters cover it.
   return (
-    <SharedAvatarSize.Provider value={size}>
+    <SharedAvatarSize value={size}>
       <Entrance
         preset={chosenEntrance ?? 'none'}
         style={[looks.avatar, chosenSize]}
@@ -216,7 +216,7 @@ export function Avatar({
           )}
         </View>
       </Entrance>
-    </SharedAvatarSize.Provider>
+    </SharedAvatarSize>
   )
 }
 

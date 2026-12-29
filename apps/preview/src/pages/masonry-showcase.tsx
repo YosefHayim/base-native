@@ -7,6 +7,7 @@ import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Work = (typeof copy.works)[number]
 
@@ -98,7 +99,7 @@ export function MasonryShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text aria-live="polite" style={looks.line}>
           {chosenTitle}
         </Text>
@@ -231,12 +232,6 @@ export function Bunch({ work }: { work: Work }) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

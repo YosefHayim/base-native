@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, PropsWithChildren } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
@@ -33,6 +33,15 @@ const VISITS: Visit[] = [
   },
   { zone: 'UTC', moment: '2028-01-31T09:14:00Z', language: 'he-IL' },
 ]
+
+// Only the examples of a page are drawn here, not the page around them.
+vi.mock('./component-page', function replacePage() {
+  return {
+    ComponentPage: function ComponentPage({ children }: PropsWithChildren) {
+      return children
+    },
+  }
+})
 
 const LOADING_MILLISECONDS = 120_000
 const LIMITED_PICKER = 'a date picker with a last day'
@@ -95,14 +104,14 @@ async function drawAllPages(visit: Visit): Promise<DrawnPages> {
 
   for (const href of hrefs) {
     const slug = href.replace('/components/', '')
-    const { default: Preview }: { default: ComponentType } = await import(
-      `../app/preview/${slug}.tsx`
+    const { default: PageExamples }: { default: ComponentType } = await import(
+      `../app/(docs)/components/${slug}.tsx`
     )
     const Sample = samples[href]
 
     const page = renderToStaticMarkup(
       <DirectionProvider direction="ltr">
-        <Preview />
+        <PageExamples />
         <Sample />
         {playgrounds[href]?.start}
       </DirectionProvider>,

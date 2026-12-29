@@ -1,15 +1,34 @@
 import copy from '@/copy/body-map.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { BodyMapPage } from '@/pages/body-map-page'
+import { bodyMapPlayground } from '@/docs/playgrounds/body-map'
+import { BodyMapPreview } from '@/pages/body-map-preview'
+import { BodyMapShowcase } from '@/pages/body-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Body map',
+    copy.title,
     '/components/body-map',
     copy.description,
   )
 }
 
-export default function BodyMapRoute() {
-  return <BodyMapPage />
+export default function BodyMapPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={bodyMapPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BodyMapShowcase />}
+      title={copy.title}
+    >
+      <BodyMapPreview />
+    </ComponentPage>
+  )
 }

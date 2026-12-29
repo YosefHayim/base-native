@@ -1,4 +1,6 @@
 {
+  "title": "Button",
+  "description": "Something you press to do an action, in six looks and eight sizes.",
   "showcaseDeleting": "Deleting the album",
   "showcaseDeleted": "Album deleted",
   "statusTitle": "While it works",
@@ -49,7 +51,45 @@
   "newMessageLabel": "New message",
   "iconLabelName": "Icon and label",
   "iconLabelApi": "icon={…}",
+  "installCommand": "npx touchmade add button",
+  "manualImport": "import { Button } from 'touchmade/button'",
+  "codeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
   "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Words on the button. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when the button is pressed."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | destructive | outline | secondary | ghost | link",
+      "notes": "Default primary."
+    },
+    {
+      "name": "size",
+      "kind": "xs | sm | md | lg | icon | icon-xs | icon-sm | icon-lg",
+      "notes": "Default md. Icon sizes are square."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when the button mounts."
+    },
     {
       "name": "icon",
       "kind": "ReactNode",

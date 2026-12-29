@@ -1,6 +1,6 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   followCurve,
   mix,
   mixPoints,
@@ -68,7 +68,7 @@ export function findBearSize(screen: SceneScreen): number {
 export function listCutPoints(screen: SceneScreen): CutCurve {
   const { width, height, button } = screen
   const roomForBear = BEAR_HEIGHT * findBearSize(screen)
-  const startY = clamp(button.y + 38, roomForBear + 8, height * 0.45)
+  const startY = keepBetween(button.y + 38, roomForBear + 8, height * 0.45)
   const swing = mix(0.85, 0.3, readShare(width, 500, 1200))
 
   return {
@@ -226,7 +226,7 @@ function findGlideHome(moment: SceneMoment): GlideHome {
     bend: { x: button.x - width * 0.12, y: height * 0.78 },
     to: {
       x: button.x - 46 * size,
-      y: clamp(button.y + 66, highestY, lowestY),
+      y: keepBetween(button.y + 66, highestY, lowestY),
     },
   }
 }
@@ -329,7 +329,7 @@ function peekOut({ button, promise }: SceneMoment): Point & { size: number } {
 function hop({ from, to, highest, share, size, largestSize }: Hop) {
   const { x, y } = mixPoints(from, to, share)
   const roomAbove = (from.y + to.y) / 2 - BEAR_HEIGHT * largestSize
-  const height = clamp(roomAbove, 14, highest)
+  const height = keepBetween(roomAbove, 14, highest)
   const footY = y - 4 * height * share * (1 - share)
 
   return { x, y: footY, size: Math.min(size, footY / BEAR_HEIGHT) }
@@ -340,5 +340,5 @@ function findFacing(now: Point, next: Point): number {
   const across = next.x - now.x
   const travelled = Math.hypot(across, next.y - now.y) || 1
 
-  return clamp((-across / travelled) * 5, -1, 1)
+  return keepBetween((-across / travelled) * 5, -1, 1)
 }

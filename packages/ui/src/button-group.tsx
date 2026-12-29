@@ -10,7 +10,7 @@ import { Button, type ButtonSize, readButtonHeight } from './button'
 import {
   type ButtonJoint,
   readJoinedLook,
-  sharedButtonJoint,
+  SharedButtonJoint,
 } from './button-joint'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -100,9 +100,7 @@ export function ButtonGroup({
 
     return (
       <View key={childKey} style={[looks.cell, ruleLook]}>
-        <sharedButtonJoint.Provider value={joint}>
-          {child}
-        </sharedButtonJoint.Provider>
+        <SharedButtonJoint value={joint}>{child}</SharedButtonJoint>
       </View>
     )
   })
@@ -170,7 +168,7 @@ function pickOwnRule(
 export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const joint = useContext(sharedButtonJoint)
+  const joint = useContext(SharedButtonJoint)
   const joinedLook = pickJoinedText(joint, looks, design)
 
   return (

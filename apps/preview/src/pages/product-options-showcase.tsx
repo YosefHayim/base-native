@@ -10,6 +10,7 @@ import {
 
 import copy from '@/copy/product-options.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import { apronOptions, apronVariants } from './product-options-shop'
 
@@ -36,7 +37,7 @@ export function ProductOptionsShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.note}>{copy.showcaseNote}</Text>
       </View>
 
@@ -71,12 +72,6 @@ function rememberWhoAsked() {}
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   note: {
     color: design.mutedForeground,

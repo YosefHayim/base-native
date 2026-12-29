@@ -1,7 +1,7 @@
 import { usePathname } from 'expo-router'
 import { useContext, useEffect } from 'react'
 
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 import { loadedSamples } from './loaded-samples'
 import { PageArrivalContext } from './page-arrival'
 

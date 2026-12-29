@@ -19,6 +19,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -335,7 +336,7 @@ function PlacedToaster({
           ]}
           onLayout={measureToasts}
         >
-          <sharedEdge.Provider value={edge}>
+          <SharedEdge value={edge}>
             {ownToasts.map(function showToastCard(shownToast, order) {
               const place = places[order] ?? null
               const { id } = shownToast
@@ -370,7 +371,7 @@ function PlacedToaster({
                 />
               )
             })}
-          </sharedEdge.Provider>
+          </SharedEdge>
         </View>
       </Entrance>
     )
@@ -387,7 +388,7 @@ function PlacedToaster({
         style={[looks.toasts, alignLook, isWaitingForSize && looks.unseen]}
         onLayout={measureToasts}
       >
-        <sharedEdge.Provider value={edge}>
+        <SharedEdge value={edge}>
           {ownToasts.map(function showToastCard(shownToast) {
             return (
               <ToastCard
@@ -400,7 +401,7 @@ function PlacedToaster({
               />
             )
           })}
-        </sharedEdge.Provider>
+        </SharedEdge>
       </View>
     </Entrance>
   )
@@ -574,7 +575,7 @@ export function ToastViewport({
         style,
       ]}
     >
-      <sharedEdge.Provider value={edge}>{children}</sharedEdge.Provider>
+      <SharedEdge value={edge}>{children}</SharedEdge>
     </View>
   )
 }
@@ -613,11 +614,11 @@ function ToastPlate({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const edge = useContext(sharedEdge)
+  const edge = useContext(SharedEdge)
 
-  const [opacity] = useState(createHiddenAmount)
-  const [presence] = useState(createHiddenAmount)
-  const [room] = useState(createFullAmount)
+  const opacity = useAnimatedValue(0)
+  const presence = useAnimatedValue(0)
+  const room = useAnimatedValue(1)
   const [plateHeight, setPlateHeight] = useState(0)
   // A toast that changes starts a new round, so it takes its room again.
   const [foldingRound, setFoldingRound] = useState<number | null>(null)
@@ -941,7 +942,7 @@ function ToastPlate({
   }
 
   return (
-    <sharedToast.Provider
+    <SharedToastContext
       value={{ variant, dismiss: pickDismiss(), flightMoves }}
     >
       <Animated.View
@@ -993,7 +994,7 @@ function ToastPlate({
           )}
         </Animated.View>
       </Animated.View>
-    </sharedToast.Provider>
+    </SharedToastContext>
   )
 }
 
@@ -1350,14 +1351,6 @@ function describeLooks(design: Design) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function createHiddenAmount() {
-  return new Animated.Value(0)
-}
-
-function createFullAmount() {
-  return new Animated.Value(1)
-}
-
 // Built pages are drawn before anyone called for a toast.
 const noToasts: readonly ShownToast[] = []
 
@@ -1524,7 +1517,7 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
 }
 
 function useToastPart(): SharedToast {
-  const sharedPart = useContext(sharedToast)
+  const sharedPart = useContext(SharedToastContext)
 
   if (sharedPart == null) {
     throw new Error('Toast parts must sit inside Toast')
@@ -1533,7 +1526,7 @@ function useToastPart(): SharedToast {
   return sharedPart
 }
 
-const sharedToast = createContext<SharedToast | null>(null)
-const sharedEdge = createContext<ToastEdge>('bottom')
+const SharedToastContext = createContext<SharedToast | null>(null)
+const SharedEdge = createContext<ToastEdge>('bottom')
 
 prepareLooks(describeLooks)

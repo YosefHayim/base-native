@@ -6,6 +6,7 @@ import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function MobileAppStoreButtonsShowcase() {
   const [chosenStore, setChosenStore] = useState('')
@@ -23,11 +24,11 @@ export function MobileAppStoreButtonsShowcase() {
   }
 
   if (chosenStore != '') {
+    const openingTitle = `${copy.showcaseOpening} ${chosenStore}`
+
     return (
       <ShowcaseSheet>
-        <Text
-          style={looks.title}
-        >{`${copy.showcaseOpening} ${chosenStore}`}</Text>
+        <ShowcaseTitle>{openingTitle}</ShowcaseTitle>
         <Button
           entrance="none"
           label={copy.showcaseBack}
@@ -41,7 +42,7 @@ export function MobileAppStoreButtonsShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -68,12 +69,6 @@ export function MobileAppStoreButtonsShowcase() {
 const looks = StyleSheet.create({
   words: {
     gap: 6,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

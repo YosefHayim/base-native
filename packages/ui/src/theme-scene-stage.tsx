@@ -6,7 +6,7 @@ import {
   useRef,
 } from 'react'
 import type { ViewInstance } from 'react-native'
-import { sharedScenePages } from './theme-scene-pages'
+import { SharedScenePages } from './theme-scene-pages'
 import type {
   ScenePlayer,
   SceneStage,
@@ -33,7 +33,7 @@ export interface SceneTheatre extends SceneStage {
 export function useSceneTheatre(
   settings: SceneStageSettings,
 ): SceneTheatre | null {
-  const pages = useContext(sharedScenePages)
+  const pages = useContext(SharedScenePages)
   const latestSettings = useRef(settings)
 
   useLayoutEffect(function rememberSettings() {

@@ -18,10 +18,10 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -58,6 +58,7 @@ import {
   englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
@@ -160,8 +161,8 @@ export function DocumentViewer({
   const stretchFocus = useRef<DeskPoint>({ across: 0, down: 0 })
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [progress] = useState(createStart)
-  const [scale] = useState(createWholeScale)
+  const progress = useAnimatedValue(0)
+  const scale = useAnimatedValue(1)
   const [stand, setStand] = useState<Stand | null>(null)
   const [frameWidth, setFrameWidth] = useState(FIRST_DESK.width)
   const [desk, setDesk] = useState<DeskSize>(FIRST_DESK)
@@ -858,14 +859,6 @@ export function DocumentViewer({
   )
 }
 
-function createStart() {
-  return new Animated.Value(0)
-}
-
-function createWholeScale() {
-  return new Animated.Value(1)
-}
-
 function settle(scale: Animated.Value, settleScale: number) {
   Animated.timing(scale, {
     toValue: 1,
@@ -876,7 +869,7 @@ function settle(scale: Animated.Value, settleScale: number) {
 }
 
 function readFitWidth(deskWidth: number): number {
-  return Math.min(Math.max(deskWidth - LEAST_SIDE_ROOM * 2, 1), WIDEST_PAGE)
+  return keepBetween(deskWidth - LEAST_SIDE_ROOM * 2, 1, WIDEST_PAGE)
 }
 
 function readPageTop(

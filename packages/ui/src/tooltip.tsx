@@ -75,11 +75,7 @@ export function TooltipProvider({
   delayDuration = 0,
   children,
 }: TooltipProviderProps) {
-  return (
-    <sharedDelay.Provider value={delayDuration}>
-      {children}
-    </sharedDelay.Provider>
-  )
+  return <SharedDelay value={delayDuration}>{children}</SharedDelay>
 }
 
 export function Tooltip({
@@ -100,11 +96,11 @@ export function Tooltip({
 
   return (
     <Entrance preset={entrance} style={looks.root}>
-      <sharedTooltip.Provider
+      <SharedTooltip
         value={{ bubbleStyle: style, isOpen, changeOpen, triggerRef }}
       >
         {children}
-      </sharedTooltip.Provider>
+      </SharedTooltip>
     </Entrance>
   )
 }
@@ -115,7 +111,7 @@ export function TooltipTrigger({
   style,
 }: TooltipTriggerProps) {
   const looks = useLooks(describeLooks)
-  const delay = useContext(sharedDelay)
+  const delay = useContext(SharedDelay)
   const { isOpen, changeOpen, triggerRef } = useTooltip()
   const [isWaiting, setIsWaiting] = useState(false)
 
@@ -237,7 +233,7 @@ function describeLooks(design: Design) {
 }
 
 function useTooltip(): TooltipShared {
-  const tooltip = useContext(sharedTooltip)
+  const tooltip = useContext(SharedTooltip)
 
   if (tooltip == null) {
     throw new Error('Tooltip parts must sit inside Tooltip')
@@ -246,9 +242,9 @@ function useTooltip(): TooltipShared {
   return tooltip
 }
 
-const sharedDelay = createContext(0)
+const SharedDelay = createContext(0)
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedTooltip = createContext<TooltipShared | null>(null)
+const SharedTooltip = createContext<TooltipShared | null>(null)
 
 prepareLooks(describeLooks)

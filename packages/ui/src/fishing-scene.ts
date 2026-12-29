@@ -6,10 +6,10 @@ import {
   pickFishingStory,
   poseFisher,
 } from './fishing-story'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
-  clamp,
   drawOval,
   mix,
   mixPoints,
@@ -182,10 +182,10 @@ function readLift(
   isGettingDark: boolean,
 ): number {
   if (isGettingDark) {
-    return Math.exp(-distance / clamp(width * 0.24, 90, 260))
+    return Math.exp(-distance / keepBetween(width * 0.24, 90, 260))
   }
 
-  const reach = clamp(width * 0.34, 120, 380)
+  const reach = keepBetween(width * 0.34, 120, 380)
   const softDistance = Math.hypot(distance, SOFT_TOP) - SOFT_TOP
 
   return Math.exp(-softDistance / reach)

@@ -6,6 +6,7 @@ import { FloatingButton } from 'touchmade/floating-button'
 
 import copy from '@/copy/floating-button.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Answer = 'open' | 'coming' | 'away'
 
@@ -27,7 +28,7 @@ export function FloatingButtonShowcase() {
   return (
     <View style={looks.screen}>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseWhen}</Text>
         <Text style={looks.line}>{copy.showcaseBring}</Text>
       </View>
@@ -100,12 +101,6 @@ const looks = StyleSheet.create({
   words: {
     gap: 6,
     padding: 24,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -9,6 +9,8 @@ import { readKeySlot } from './chart-frame'
 
 interface ReaderRequest {
   slotCount: number
+  // Where reading begins. The last place without it, which is the latest day.
+  startSlot?: number
   isRightToLeft: boolean
   // The whole chart in one sentence.
   label: string
@@ -18,6 +20,7 @@ interface ReaderRequest {
 // Reading one place after the other with the keyboard or a screen reader.
 export function useChartReader({
   slotCount,
+  startSlot = slotCount - 1,
   isRightToLeft,
   label,
   writeSlot,
@@ -31,7 +34,7 @@ export function useChartReader({
     slot = Math.min(slot, lastSlot)
   }
 
-  const spokenSlot = slot ?? lastSlot
+  const spokenSlot = slot ?? startSlot
   const spokenReading = writeSlot(spokenSlot)
 
   function startReading() {

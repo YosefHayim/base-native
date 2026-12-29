@@ -9,6 +9,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import copy from '@/copy/audio-player.json'
 import { AudioPlayerPreview } from '@/pages/audio-player-preview'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 // An hour of talk, without its sound.
 function TalkPlayer() {
@@ -61,9 +62,7 @@ async function waitForTheSound(step: PlayStep) {
   const pause = canvas.getByRole('button', { name: 'Pause' })
 
   await expect(pause).toHaveAttribute('aria-busy', 'true')
-  await new Promise(function listen(resolve) {
-    setTimeout(resolve, 1200)
-  })
+  await wait(1200)
   await expect(findWave(step)).toHaveAttribute('aria-valuenow', '10')
 }
 
@@ -379,16 +378,6 @@ async function pullAwayForFinerSteps(step: PlayStep) {
 
   await userEvent.pointer({ keys: '[/MouseLeft]', target: wave })
   await expect(heardSeek).toHaveBeenCalledTimes(1)
-}
-
-function waitForTwoFrames() {
-  return new Promise<void>(function resolveLater(resolve) {
-    requestAnimationFrame(function waitOnce() {
-      requestAnimationFrame(function finish() {
-        resolve()
-      })
-    })
-  })
 }
 
 function forgetCalls() {

@@ -1,15 +1,9 @@
 import type { LyingKid } from './clapping-kid'
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { type MoonLook, type MoonPlace, placeOnMoon } from './moon-bed'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
-import {
-  clamp,
-  mix,
-  mixPoints,
-  readTrack,
-  shake,
-  type Track,
-} from './scene-motion'
+import { mix, mixPoints, readTrack, shake, type Track } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneScreen } from './theme-scene'
 
@@ -188,12 +182,20 @@ function findPlaceOnPage({ button, width, height }: SceneScreen): MoonPlace {
   let y = belowButton
 
   if (hasRoomBelow == false) {
-    y = clamp(aboveButton, ROOM.above * scale, height - ROOM.below * scale)
+    y = keepBetween(
+      aboveButton,
+      ROOM.above * scale,
+      height - ROOM.below * scale,
+    )
   }
 
   return {
     middle: {
-      x: clamp(besideButton, ROOM.beside * scale, width - ROOM.beside * scale),
+      x: keepBetween(
+        besideButton,
+        ROOM.beside * scale,
+        width - ROOM.beside * scale,
+      ),
       y,
     },
     scale,

@@ -11,6 +11,7 @@ import {
 
 import copy from '@/copy/signature-pad.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function SignaturePadShowcase() {
   const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])
@@ -40,7 +41,7 @@ export function SignaturePadShowcase() {
     return (
       <ShowcaseSheet>
         <View style={looks.heading}>
-          <Text style={looks.title}>{copy.showcase.deliveredTitle}</Text>
+          <ShowcaseTitle>{copy.showcase.deliveredTitle}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcase.deliveredDetail}</Text>
         </View>
 
@@ -65,7 +66,7 @@ export function SignaturePadShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+        <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcase.detail}</Text>
       </View>
 
@@ -102,12 +103,6 @@ export function SignaturePadShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

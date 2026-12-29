@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import type { CatalogueHref } from '../catalogue'
+import type { CatalogueHref } from '../component-groups'
 import { ActionSheetSample } from '../samples/action-sheet-sample'
 import { AudioPlayerSample } from '../samples/audio-player-sample'
 import { ConfirmSliderSample } from '../samples/confirm-slider-sample'

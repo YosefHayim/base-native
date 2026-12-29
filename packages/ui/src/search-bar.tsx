@@ -12,6 +12,7 @@ import {
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -134,9 +135,7 @@ export function SearchBar({
   const [focusedPart, setFocusedPart] = useState<SearchBarPart | null>(null)
   const [isCancelMounted, setIsCancelMounted] = useState(false)
   const [cancelWidth, setCancelWidth] = useState(0)
-  const [cancelShare] = useState(function createHiddenShare() {
-    return new Animated.Value(0)
-  })
+  const cancelShare = useAnimatedValue(0)
 
   // The clear and cancel buttons count too: on the web a press on them takes the
   // focus away from the field.

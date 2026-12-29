@@ -5,7 +5,7 @@ import { expect, spyOn } from 'storybook/test'
 import copy from '@/copy/chart.json'
 import { ChartShowcase } from '@/pages/chart-showcase'
 import { FormAndThanks } from '@/pages/cross-fade-preview'
-
+import { wait } from '@/stories/wait'
 import { holdMovements } from './held-movements'
 
 const settingArrivesWithin = 100
@@ -23,15 +23,9 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-async function waitForSetting() {
-  await new Promise(function waitForAnswer(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
-}
-
 export const ContentChangesAtOnce: Story = {
   async play({ canvas, userEvent }) {
-    await waitForSetting()
+    await wait(settingArrivesWithin)
     holdMovements()
 
     const send = canvas.getByRole('button', { name: 'Send' })
@@ -51,7 +45,7 @@ function ChartStory() {
 export const ChartChangesAtOnce: Story = {
   render: ChartStory,
   async play({ canvas, userEvent }) {
-    await waitForSetting()
+    await wait(settingArrivesWithin)
     holdMovements()
 
     const chart = canvas.getByRole('slider')

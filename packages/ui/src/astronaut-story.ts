@@ -1,7 +1,7 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import {
-  clamp,
   followCurve,
   mix,
   mixPoints,
@@ -393,7 +393,7 @@ const FLIES_AWAY = 420
 function findStartDistance(screen: SceneScreen, sun: Point): number {
   const size = findDrawingSize(screen)
 
-  return clamp(sun.x - 96 * size, 56 * size, 128 * size)
+  return keepBetween(sun.x - 96 * size, 56 * size, 128 * size)
 }
 
 function readOut(

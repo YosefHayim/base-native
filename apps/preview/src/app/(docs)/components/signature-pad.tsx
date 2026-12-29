@@ -1,15 +1,33 @@
 import copy from '@/copy/signature-pad.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SignaturePadPage } from '@/pages/signature-pad-page'
+import { signaturePadPlayground } from '@/docs/playgrounds/signature-pad'
+import { SignaturePadPreview } from '@/pages/signature-pad-preview'
+import { SignaturePadShowcase } from '@/pages/signature-pad-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Signature pad',
+    copy.title,
     '/components/signature-pad',
     copy.description,
   )
 }
 
-export default function SignaturePadRoute() {
-  return <SignaturePadPage />
+export default function SignaturePadPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={signaturePadPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SignaturePadShowcase />}
+      title={copy.title}
+    >
+      <SignaturePadPreview />
+    </ComponentPage>
+  )
 }

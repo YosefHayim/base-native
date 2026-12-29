@@ -1,15 +1,33 @@
 import copy from '@/copy/undo-button.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { UndoButtonPage } from '@/pages/undo-button-page'
+import { undoButtonPlayground } from '@/docs/playgrounds/undo-button'
+import { UndoButtonPreview } from '@/pages/undo-button-preview'
+import { UndoButtonShowcase } from '@/pages/undo-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Undo button',
+    copy.title,
     '/components/undo-button',
     copy.description,
   )
 }
 
-export default function UndoButtonRoute() {
-  return <UndoButtonPage />
+export default function UndoButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={undoButtonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<UndoButtonShowcase />}
+      title={copy.title}
+    >
+      <UndoButtonPreview />
+    </ComponentPage>
+  )
 }

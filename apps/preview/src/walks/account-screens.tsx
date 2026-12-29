@@ -11,7 +11,7 @@ import { Icon } from 'touchmade/icon'
 import { LegalScreen } from 'touchmade/legal-screen'
 import { NotificationWeek } from 'touchmade/notification-week'
 import type { QuestionAnswers } from 'touchmade/questions-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 
 import legal from '@/copy/legal-screen.json'

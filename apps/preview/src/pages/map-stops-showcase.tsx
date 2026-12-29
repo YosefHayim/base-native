@@ -6,6 +6,7 @@ import { Text } from 'touchmade/text'
 
 import copy from '@/copy/map-stops.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { createWalk, startFromYou } from '@/pages/map-stops-around-you'
 import {
   createTownAround,
@@ -27,7 +28,7 @@ export function MapStopsShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{trip.title}</Text>
+        <ShowcaseTitle>{trip.title}</ShowcaseTitle>
         <Text style={looks.line}>{trip.line}</Text>
       </View>
 
@@ -74,12 +75,6 @@ function planTrip(stops: MapStop[], place: RememberedPlace | null) {
 const looks = StyleSheet.create({
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -764,6 +764,14 @@ export function PaginationNumbered({
     pageLabels,
     hasHiddenPages: showsBreak,
   }
+  let previousWords = previousLabel
+  let nextWords = nextLabel
+
+  // No words fit beside the page numbers on a phone; the arrows stay.
+  if (isNarrow) {
+    previousWords = ''
+    nextWords = ''
+  }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -781,7 +789,7 @@ export function PaginationNumbered({
     >
       <PaginationItem>
         <PaginationPrevious onPress={handlePreviousPress}>
-          {previousLabel}
+          {previousWords}
         </PaginationPrevious>
       </PaginationItem>
 
@@ -793,7 +801,7 @@ export function PaginationNumbered({
       />
 
       <PaginationItem>
-        <PaginationNext onPress={handleNextPress}>{nextLabel}</PaginationNext>
+        <PaginationNext onPress={handleNextPress}>{nextWords}</PaginationNext>
       </PaginationItem>
     </PaginationShell>
   )

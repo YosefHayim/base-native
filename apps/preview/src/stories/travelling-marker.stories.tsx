@@ -6,7 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { Slider } from 'touchmade/slider'
 import { Switch } from 'touchmade/switch'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
-
+import { wait } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
 const PERIODS = { day: 'Day', week: 'Week', month: 'Month' }
@@ -95,14 +95,8 @@ function findParent(node: Element): Element {
   return node.parentElement
 }
 
-function waitUntilMeasured() {
-  return new Promise(function waitForLayout(resolve) {
-    setTimeout(resolve, measuredWithin)
-  })
-}
-
 async function pressAQuarterFromTheRight({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const thumb = canvas.getByRole('slider')
   const track = findParent(thumb)
@@ -143,7 +137,7 @@ async function findThumbAtTheLeft({ canvas }: PlayStep) {
 }
 
 async function dropOnMonth({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const day = canvas.getByText(PERIODS.day)
   const month = canvas.getByText(PERIODS.month)
@@ -173,7 +167,7 @@ function ClassicControls() {
 
 // The thumb is under the finger at once, and no fill travels between choices.
 async function changeAsBefore({ canvas, canvasElement, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const track = findParent(canvas.getByRole('slider'))
   const { right, width } = track.getBoundingClientRect()
@@ -192,7 +186,7 @@ async function changeAsBefore({ canvas, canvasElement, userEvent }: PlayStep) {
 
   canvas.getByText(PERIODS.week).click()
   await expect(choosePeriod).toHaveBeenLastCalledWith(PERIODS.week)
-  await waitUntilMeasured()
+  await wait(measuredWithin)
   await expect(canvasElement.querySelector('[aria-hidden=true]')).toBeNull()
 }
 
@@ -222,7 +216,7 @@ function VolumeAndSwitch() {
 }
 
 async function dragSwitch({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const track = canvas.getByRole('switch')
   const { left, right } = track.getBoundingClientRect()
@@ -240,7 +234,7 @@ async function dragSwitch({ canvas, userEvent }: PlayStep) {
 }
 
 async function dragSlider({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const track = findParent(canvas.getByRole('slider'))
   const { left, width } = track.getBoundingClientRect()
@@ -280,10 +274,10 @@ function PeriodThatTurns() {
 async function turnAroundWithChoice(step: PlayStep) {
   const { canvas, canvasElement, userEvent } = step
 
-  await waitUntilMeasured()
+  await wait(measuredWithin)
   await userEvent.click(canvas.getByText(PERIODS.week))
   await userEvent.click(canvas.getByText('Turn around'))
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const day = canvas.getByText(PERIODS.day)
   const week = canvas.getByRole('button', { name: PERIODS.week })

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 
 import { LIQUID_FEEL } from './liquid-body'
 import { canUseNativeDriver } from './native-driver'
@@ -25,9 +25,7 @@ interface ToggleSpreadProps {
 // round plate that grows, which a phone moves without JavaScript.
 export function ToggleSpread({ isOn, color, place }: ToggleSpreadProps) {
   const timeScale = useTimeScale()
-  const [spread] = useState(function createSpread() {
-    return new Animated.Value(Number(isOn))
-  })
+  const spread = useAnimatedValue(Number(isOn))
 
   useEffect(
     function spreadOrRunBack() {

@@ -119,7 +119,7 @@ function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
 
 function ChartLegendName({ name, seriesIndex }: ChartLegendNameProps) {
   const looks = useLooks(describeLooks)
-  const config = useContext(sharedChart)
+  const config = useContext(SharedChart)
 
   return (
     <View style={looks.nameGroup}>
@@ -161,11 +161,11 @@ export function ChartContainer({
 
   return (
     <Entrance preset={entrance} style={columnStyle}>
-      <sharedChart.Provider value={config}>
+      <SharedChart value={config}>
         <View accessibilityLabel={seriesLabels} style={looks.column}>
           {children}
         </View>
-      </sharedChart.Provider>
+      </SharedChart>
     </Entrance>
   )
 }
@@ -274,7 +274,7 @@ function ChartBox({
   entrance,
 }: ChartBoxProps) {
   const looks = useLooks(describeLooks)
-  const config = useContext(sharedChart)
+  const config = useContext(SharedChart)
   const callerLook = StyleSheet.flatten(style)
 
   const coloredSeries = series.map(function addConfigColor(oneSeries) {
@@ -451,6 +451,6 @@ export function ChartStyle(): null {
   return null
 }
 
-const sharedChart = createContext<ChartConfig | null>(null)
+const SharedChart = createContext<ChartConfig | null>(null)
 
 prepareLooks(describeLooks)

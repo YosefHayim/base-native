@@ -3,3 +3,10 @@ packages:
   - packages/*
 
 minimumReleaseAge: 1440
+
+# Packages that others bring in, in a version without known security problems.
+# Remove a line when its parent asks for the safe version itself.
+overrides:
+  "@expo/fingerprint>minimatch": ^11.0.8
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ^14.0.6
+  "react-native-svg>css-select": ^7.0.0

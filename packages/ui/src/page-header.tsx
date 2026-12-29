@@ -12,6 +12,7 @@ import {
   type NativeSyntheticEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -61,16 +62,14 @@ function ignorePress() {}
 const noCrumbs: readonly Crumb[] = []
 
 // The header draws its top. Your own list says where it stands: first.
-const drawnTop = createContext<ReactNode>(null)
+const DrawnTop = createContext<ReactNode>(null)
 
 export function PageHeaderTop() {
-  return useContext(drawnTop)
+  return useContext(DrawnTop)
 }
 
 export function usePageHeaderScroll(): PageHeaderScroll {
-  const [scrolledDown] = useState(function createScrolledDown() {
-    return new Animated.Value(0)
-  })
+  const scrolledDown = useAnimatedValue(0)
 
   function onScroll({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) {
     scrolledDown.setValue(nativeEvent.contentOffset.y)
@@ -159,9 +158,9 @@ export function PageHeader({
   function showPage() {
     if (scroll != null) {
       return (
-        <drawnTop.Provider value={top}>
+        <DrawnTop value={top}>
           <View style={looks.page}>{children}</View>
-        </drawnTop.Provider>
+        </DrawnTop>
       )
     }
 

@@ -5,6 +5,7 @@ import {
   findStandingHeight,
   placeFigure,
 } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
   cutAlongHem,
   drawFolds,
@@ -21,7 +22,6 @@ import {
 import { makePlayable } from './playable-scene'
 import { changeSign, drawRoundButton } from './scene-button'
 import {
-  clamp,
   mix,
   mixPoints,
   readShare,
@@ -382,7 +382,7 @@ function drawPinch(
     return []
   }
 
-  const length = clamp(height / 640, 1, 1.4) * mix(0.3, 1, strength)
+  const length = keepBetween(height / 640, 1, 1.4) * mix(0.3, 1, strength)
 
   const lines = PINCH_ENDS.map(function drawLineFromHands({ x, y }) {
     const start = { x: hands.x + x * 0.05, y: hands.y + y * 0.05 }

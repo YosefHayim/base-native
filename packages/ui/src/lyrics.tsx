@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -11,6 +18,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -115,9 +123,7 @@ export function Lyrics({
   const [height, setHeight] = useState(0)
   const [isFollowing, setIsFollowing] = useState(true)
   const [isBelow, setIsBelow] = useState(false)
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(0)
-  })
+  const glide = useAnimatedValue(0)
 
   // The empty room above the first row is half as high as the window, so a row
   // stands in the middle when everything above its own middle is scrolled away.
@@ -178,14 +184,17 @@ export function Lyrics({
     [glide],
   )
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another line or following again moves the words
+  const glideToActiveLine = useEffectEvent(function glideToActiveLine() {
+    bringToMiddle(true)
+  })
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: activeId is not read here, another line moves the words
   useEffect(
     function followTheSong() {
       if (isFollowing) {
-        bringToMiddle(true)
+        glideToActiveLine()
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeId, isFollowing],
   )
 
@@ -195,10 +204,14 @@ export function Lyrics({
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another height counts
+  const placeInNewHeight = useEffectEvent(placeAfterLayout)
+
   useEffect(
-    placeAfterLayout,
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    function placeAfterHeightChange() {
+      if (height > 0) {
+        placeInNewHeight()
+      }
+    },
     [height],
   )
 

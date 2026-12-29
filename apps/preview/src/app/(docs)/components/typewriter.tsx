@@ -1,15 +1,33 @@
 import copy from '@/copy/typewriter.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { TypewriterPage } from '@/pages/typewriter-page'
+import { typewriterPlayground } from '@/docs/playgrounds/typewriter'
+import { TypewriterPreview } from '@/pages/typewriter-preview'
+import { TypewriterShowcase } from '@/pages/typewriter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Typewriter',
+    copy.title,
     '/components/typewriter',
     copy.description,
   )
 }
 
-export default function TypewriterRoute() {
-  return <TypewriterPage />
+export default function TypewriterPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={typewriterPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TypewriterShowcase />}
+      title={copy.title}
+    >
+      <TypewriterPreview />
+    </ComponentPage>
+  )
 }

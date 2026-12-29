@@ -4,7 +4,8 @@ import {
   type Figure,
   placeFigure,
 } from './figure-parts'
-import { clamp, followCurve, mix, writePoint } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { followCurve, mix, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneShape } from './theme-scene'
 
@@ -133,7 +134,11 @@ function drawLimb({ from, bend, to, startWidth, endWidth }: LimbCurve) {
 
 // A line grows with the cat, but on a phone it's 1.5 wide like any other.
 function place(shapes: readonly SceneShape[], figure: Figure): SceneShape[] {
-  const lineSize = clamp(figure.size, THINNEST_LINE_SIZE, CAT_SIZE_ON_PHONE)
+  const lineSize = keepBetween(
+    figure.size,
+    THINNEST_LINE_SIZE,
+    CAT_SIZE_ON_PHONE,
+  )
   const strokeWidth = LINE / lineSize
 
   return placeFigure(shapes, figure).map(function keepLineThin(shape) {

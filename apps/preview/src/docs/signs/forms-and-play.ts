@@ -313,6 +313,27 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ x: -3 }),
   },
+  'category-tree': {
+    // A parent, and two picked categories one step further in.
+    still: [
+      line('M10 5.25h11.25'),
+      box({ x: 2.75, y: 3, width: 4.5, height: 4.5, corner: 1.25 }),
+      line('M14.5 12h6.75M14.5 18.75h6.75'),
+    ],
+    moving: [line('M7.5 12l1.5 1.5L12 10.5M7.5 18.75l1.5 1.5 3-3')],
+    movement: draw,
+  },
+  'weekly-hours': {
+    // Three days, and when they are open.
+    still: [line('M2.75 6h18.5M2.75 12h18.5M2.75 18h18.5')],
+    moving: [
+      box({ x: 6.5, y: 4.25, width: 7, height: 3.5, corner: 1.75 }),
+      box({ x: 9.5, y: 10.25, width: 9, height: 3.5, corner: 1.75 }),
+      box({ x: 6.5, y: 16.25, width: 5, height: 3.5, corner: 1.75 }),
+    ],
+    movement: slide({ x: 2 }),
+    isInFront: true,
+  },
   'emoji-picker': {
     moving: readKitShapes('smile'),
     movement: turn(15),
@@ -410,6 +431,46 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: slide({ x: -1, y: 2 }),
     isInFront: true,
+  },
+  'buy-bar': {
+    still: [
+      line('M4.5 3.5h15M4.5 8h9'),
+      box({ x: 2.75, y: 13, width: 18.5, height: 7.5, corner: 2.5 }),
+    ],
+    moving: [line('M12 14.75v4M10 16.75h4')],
+    movement: growFrom({ x: 12, y: 16.75 }),
+  },
+  'address-book': {
+    still: [
+      box({ x: 4.5, y: 3, width: 15.5, height: 18, corner: 2.5 }),
+      line('M2.75 8h3.5M2.75 12h3.5M2.75 16h3.5'),
+    ],
+    moving: [
+      line(
+        'M12.5 16.5c2.5-2.600 3.500-4.200 3.500-5.900a3.500 3.500 0 0 0-7 0c0 1.700 1 3.300 3.500 5.900z',
+      ),
+    ],
+    movement: arriveFrom({ y: -3 }),
+  },
+  'coupon-wallet': {
+    still: [
+      line('M2.75 11h18.500v7.500a2 2 0 0 1-2 2H4.750a2 2 0 0 1-2-2z'),
+      line('M16 15.500h1.500'),
+    ],
+    moving: [line('M5.500 11V5.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11M10 7h4')],
+    movement: slide({ y: -2 }),
+  },
+  'gift-card': {
+    still: [
+      box({ x: 2.75, y: 5, width: 18.5, height: 14, corner: 2.5 }),
+      line('M8.500 5v14M2.750 11h18.500'),
+    ],
+    moving: [
+      line(
+        'M8.500 11C6 11 4.500 10 4.500 8.500s2.500-1.500 4 2.500c1.500-4 4-4 4-2.500S11 11 8.500 11',
+      ),
+    ],
+    movement: growFrom({ x: 8.5, y: 11 }),
   },
   'chip-group': {
     moving: [

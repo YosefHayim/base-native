@@ -13,7 +13,17 @@ const OLD_ADDRESSES = [
   '/components/bottom-sheet',
   '/components/drawer',
   '/components/sortable-table',
+  '/components/card-header',
+  '/components/badge-group',
   '/theme',
+]
+
+const WINDOW_ADDRESSES = [
+  '/preview-room',
+  '/link-picture',
+  '/waiting-list',
+  '/+not-found',
+  '/404',
 ]
 
 const WELCOME_CRAWLERS = [
@@ -153,14 +163,7 @@ function isCopy(address) {
 }
 
 function isWindowInsideTheSite(address) {
-  return (
-    address.startsWith('/preview/') ||
-    address == '/preview-room' ||
-    address == '/link-picture' ||
-    address == '/waiting-list' ||
-    address == '/+not-found' ||
-    address == '/404'
-  )
+  return WINDOW_ADDRESSES.includes(address)
 }
 
 function describeSearchEngines() {
@@ -258,12 +261,38 @@ function describeSearchEngines() {
     }
   })
 
+  test('whoever reads a page without scripts sees its email addresses', function showsEmails() {
+    for (const { address, html } of searchPages) {
+      const [, afterStart] = html.split('<!--email_off-->')
+      const [untouchedPart] = afterStart.split('<!--/email_off-->')
+
+      expect(untouchedPart, address).toContain('<body')
+      expect(untouchedPart, address).toContain('</body>')
+    }
+  })
+
+  test('the overview for assistants leads to every page', function leadsToEveryPage() {
+    const overview = readBuiltFile('llms.txt')
+
+    const otherPages = searchPages.filter(function isOtherPage({ address }) {
+      const path = address.replace(siteUrl, '')
+
+      return path != '/' && path.startsWith('/components') == false
+    })
+
+    expect(otherPages.length).toBeGreaterThan(0)
+
+    for (const { address, description } of otherPages) {
+      expect(overview).toContain(`](${address}): ${description}`)
+    }
+  })
+
   test('the windows inside the site stay out of search', function hidesWindows() {
     const windows = builtPages.filter(function isWindow({ address }) {
       return isWindowInsideTheSite(address)
     })
 
-    expect(windows.length).toBeGreaterThan(300)
+    expect(windows).toHaveLength(WINDOW_ADDRESSES.length)
 
     for (const { address, fileName } of windows) {
       expect(readBuiltFile(fileName), address).toContain(NOINDEX_START)

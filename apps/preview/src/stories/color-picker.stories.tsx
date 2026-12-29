@@ -18,6 +18,7 @@ import {
   LampColor,
   MarkerColor,
 } from '@/pages/color-picker-uses'
+import { waitForFirstLayout } from '@/stories/wait'
 
 function showAccent() {
   return <ColorPickerShowcase />
@@ -93,16 +94,6 @@ async function chooseAnotherCalendarColor({ canvas, userEvent }: PlayStep) {
 
   await expect(pine).toHaveAttribute('aria-selected', 'true')
   await expect(plum).toHaveAttribute('aria-selected', 'false')
-}
-
-// The slider draws its thumb anew once it knows how long its track is.
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 async function makeTheMarkerStronger({ canvas, userEvent }: PlayStep) {

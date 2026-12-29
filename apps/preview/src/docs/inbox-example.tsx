@@ -4,7 +4,7 @@ import {
   InboxScreen,
   type InboxWords,
 } from 'touchmade/inbox-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 
 import copy from '@/copy/inbox-screen.json'
 

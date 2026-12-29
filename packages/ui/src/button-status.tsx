@@ -1,5 +1,11 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { canUseNativeDriver } from './native-driver'
@@ -120,9 +126,7 @@ export function ButtonStatusFace({
 }: ButtonStatusFaceProps) {
   const timeScale = useTimeScale()
   const isIdle = status == 'idle'
-  const [swap] = useState(function createSwap() {
-    return new Animated.Value(readSwapEnd(isIdle))
-  })
+  const swap = useAnimatedValue(readSwapEnd(isIdle))
 
   // The mark keeps its last drawing while the label comes back.
   const [lastStatus, setLastStatus] = useState<ActiveStatus>('loading')
@@ -198,12 +202,8 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isLoading = status == 'loading'
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(0)
-  })
-  const [answer] = useState(function createAnswer() {
-    return new Animated.Value(0)
-  })
+  const turn = useAnimatedValue(0)
+  const answer = useAnimatedValue(0)
   const [answerShare, setAnswerShare] = useState(0)
 
   useEffect(

@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-agenda.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const LUNCH: AgendaEvent = {
   id: 'lunch',
@@ -82,7 +83,7 @@ export function DayAgendaShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>
           {`${clients.length} ${copy.showcaseClients} · ${writeBookedHours(clients)} ${copy.showcaseBooked}`}
         </Text>
@@ -146,12 +147,6 @@ function writeBookedHours(clients: readonly AgendaEvent[]) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

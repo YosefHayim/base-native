@@ -10,6 +10,7 @@ import copy from '@/copy/coupon-field.json'
 import { CouponFieldPreview } from '@/pages/coupon-field-preview'
 import { checkPotteryCode } from '@/pages/coupon-field-shop'
 import { CouponFieldShowcase } from '@/pages/coupon-field-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Coupon field',
@@ -128,12 +129,6 @@ async function listenOnAnIphone({ canvas, userEvent }: PlayStep) {
 }
 
 const SPOKEN_AGAIN_TIME = 1200
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
-}
 
 function FieldWithAProblem() {
   const [typedCode, setTypedCode] = useState('')

@@ -90,7 +90,7 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     moving: [line('M8.75 12.25l2.25 2.25 4.25-4.5')],
     movement: draw,
   },
-  'badge-group': {
+  'badge-link': {
     still: [
       box({ x: 2.75, y: 7.5, width: 9, height: 9, corner: 2.5 }),
       line('M14 12h2.5'),
@@ -236,6 +236,31 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: wave,
   },
+  'money-flow': {
+    still: [line('M3.5 4v5.5M3.5 14.5V20M20.5 8v8')],
+    moving: [
+      line('M3.5 4c8.5 0 8.5 4 17 4M3.5 9.5c8.5 0 8.5 2.5 17 2.5'),
+      line('M3.5 14.5c8.5 0 8.5-2.5 17-2.5M3.5 20c8.5 0 8.5-4 17-4'),
+    ],
+    movement: draw,
+  },
+  'hundred-squares': {
+    still: [
+      box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 }),
+      line('M9.25 3.5v17M14.75 3.5v17M3.5 9.25h17M3.5 14.75h17'),
+    ],
+    moving: [dot(6.4, 6.4), dot(12, 6.4), dot(17.6, 6.4), dot(6.4, 12)],
+    movement: wave,
+  },
+  'ranked-list': {
+    still: [line('M3.5 4v16')],
+    moving: [
+      box({ x: 6.5, y: 4, width: 14.5, height: 4, corner: 1.75 }),
+      box({ x: 6.5, y: 10, width: 9.5, height: 4, corner: 1.75 }),
+      box({ x: 6.5, y: 16, width: 5, height: 4, corner: 1.75 }),
+    ],
+    movement: wave,
+  },
   'plan-comparison': {
     still: [
       box({ x: 3, y: 4, width: 8, height: 16, corner: 2.5 }),
@@ -356,6 +381,32 @@ export const dataAndChatSigns: Record<string, ListSign> = {
       dot(19, 9.75),
     ],
     movement: shimmer,
+  },
+  'bars-with-line': {
+    still: [
+      line('M3 20.5h18'),
+      line('M5 20.5v-5h3v5M10.5 20.5v-7h3v7M16 20.5v-4h3v4'),
+    ],
+    moving: [line('M4 10l5.5-4 5 2.5L20 3.5')],
+    movement: draw,
+  },
+  'waterfall-chart': {
+    still: [line('M3 20.5h18')],
+    moving: [
+      box({ x: 3.5, y: 13, width: 4, height: 7.5, corner: 1 }),
+      box({ x: 7.5, y: 4, width: 4, height: 9, corner: 1 }),
+      box({ x: 11.5, y: 4, width: 4, height: 6, corner: 1 }),
+      box({ x: 15.5, y: 10, width: 4, height: 10.5, corner: 1 }),
+    ],
+    movement: wave,
+  },
+  'goal-bar': {
+    still: [
+      line('M18 6v12'),
+      box({ x: 3, y: 8.5, width: 18, height: 7, corner: 2 }),
+    ],
+    moving: [line('M6.5 12h7')],
+    movement: draw,
   },
   treemap: {
     still: [box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 })],
@@ -704,5 +755,33 @@ export const dataAndChatSigns: Record<string, ListSign> = {
       ),
     ],
     movement: turn(45),
+  },
+  // The one that was picked grows between the others.
+  'bubble-choice': {
+    still: [circle(5.5, 7, 2.5), circle(6.5, 17.5, 3.25), circle(19, 18.75, 2)],
+    moving: [circle(14.5, 9, 5.5)],
+    movement: growFrom({ x: 14.5, y: 9 }, 0.6),
+  },
+  'compare-changes': {
+    still: [line('M12 3.5v17'), line('M4 12h4.5')],
+    moving: [line('M15.500 12h4.500M17.750 9.750v4.500')],
+    movement: growFrom({ x: 17.75, y: 12 }, 0.4),
+  },
+  'deep-carousel': {
+    still: [
+      line(
+        'M6.500 7H4.500A1.500 1.500 0 0 0 3 8.500v7A1.500 1.500 0 0 0 4.500 17h2',
+      ),
+      line(
+        'M17.500 7h2A1.500 1.500 0 0 1 21 8.500v7a1.500 1.500 0 0 1-1.500 1.500h-2',
+      ),
+    ],
+    moving: [box({ x: 6.5, y: 4, width: 11, height: 16, corner: 2.5 })],
+    movement: growFrom({ x: 12, y: 12 }, 0.8),
+  },
+  'flying-comments': {
+    still: [line('M3 5.500h8M3 19h11')],
+    moving: [box({ x: 8, y: 9, width: 13, height: 6.5, corner: 3.25 })],
+    movement: arriveFrom({ x: 6 }),
   },
 }

@@ -7,6 +7,7 @@ import { SelectionBar, type SelectionBarAction } from 'touchmade/selection-bar'
 
 import copy from '@/copy/selection-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Message = (typeof copy.messages)[number]
 
@@ -129,7 +130,7 @@ export function SelectionBarShowcase() {
     <ShowcaseSheet>
       <View style={looks.heading}>
         <View style={looks.titles}>
-          <Text style={looks.title}>{copy.inbox}</Text>
+          <ShowcaseTitle>{copy.inbox}</ShowcaseTitle>
           <Text aria-live="polite" style={looks.quiet}>
             {quietLine}
           </Text>
@@ -224,12 +225,6 @@ const looks = StyleSheet.create({
   titles: {
     flex: 1,
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   quiet: {
     color: design.mutedForeground,

@@ -4,6 +4,7 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -65,9 +66,7 @@ export function UnreadCount({
     mark,
     count: countNow,
   })
-  const [scale] = useState(function createScale() {
-    return new Animated.Value(readScale(isVisible))
-  })
+  const scale = useAnimatedValue(readScale(isVisible))
 
   const hasNewMark = shownMark.mark != mark || shownMark.count != countNow
 
@@ -145,9 +144,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
     count,
     countBefore: null,
   })
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(1)
-  })
+  const progress = useAnimatedValue(1)
 
   if (change.count != count) {
     setChange({ count, countBefore: change.count })

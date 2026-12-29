@@ -3,6 +3,7 @@ import {
   Animated,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -21,9 +22,7 @@ export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
   // How it was when it last stood still, or null after a movement was cut off.
   const [restingOpen, setRestingOpen] = useState<boolean | null>(isOpen)
   const [contentHeight, setContentHeight] = useState(0)
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openness = useAnimatedValue(Number(isOpen))
 
   const isMoving = restingOpen != isOpen
 

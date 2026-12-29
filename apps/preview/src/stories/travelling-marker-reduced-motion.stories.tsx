@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from 'touchmade/dropdown-menu'
 import { Switch } from 'touchmade/switch'
+import { wait, waitForFrame } from '@/stories/wait'
 
 const settingArrivesWithin = 100
 
@@ -45,29 +46,19 @@ function readThumbLeft(track: Element): number {
   return thumb.getBoundingClientRect().left
 }
 
-function waitForPicture() {
-  return new Promise(function waitForFrame(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
 async function jumpToOn({ canvas }: PlayStep) {
-  await new Promise(function waitForSetting(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
+  await wait(settingArrivesWithin)
 
   const track = canvas.getByRole('switch')
   const leftWhenOff = readThumbLeft(track)
 
   track.click()
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
 
   const firstLeft = readThumbLeft(track)
 
-  await new Promise(function waitForEndOfMovement(resolve) {
-    setTimeout(resolve, 600)
-  })
+  await wait(600)
 
   await expect(firstLeft).toBeGreaterThan(leftWhenOff)
   await expect(readThumbLeft(track)).toBe(firstLeft)
@@ -85,16 +76,14 @@ function CalmMenu() {
 }
 
 async function closeAtOnce({ canvas }: PlayStep) {
-  await new Promise(function waitForSetting(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
+  await wait(settingArrivesWithin)
 
   canvas.getByRole('button', { name: MENU_WORDS.open }).click()
 
   const choice = await screen.findByRole('menuitem')
 
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
   choice.click()
 
   await waitFor(function expectClosed() {

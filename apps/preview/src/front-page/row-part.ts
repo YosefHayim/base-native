@@ -1,4 +1,4 @@
-import type { CatalogueHref } from '@/docs/catalogue'
+import type { CatalogueHref } from '@/docs/component-groups'
 
 import type { RowPartName } from './row-part-loaders'
 

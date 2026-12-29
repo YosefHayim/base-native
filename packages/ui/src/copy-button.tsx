@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -16,6 +16,7 @@ import { type CopyForApp, copyText } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useSharedWords } from './use-words'
@@ -146,16 +147,14 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [checkProgress] = useState(function createCheckProgress() {
-    return new Animated.Value(HIDDEN)
-  })
+  const checkProgress = useAnimatedValue(HIDDEN)
 
   useEffect(
     function swapGlyphs() {
       const swap = Animated.timing(checkProgress, {
         toValue: readCheckProgress(isCopied),
         duration: SWAP_MILLISECONDS * timeScale,
-        useNativeDriver: Platform.OS != 'web',
+        useNativeDriver: canUseNativeDriver(),
       })
 
       swap.start()

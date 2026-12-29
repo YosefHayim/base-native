@@ -8,10 +8,8 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
-import { useIsRightToLeft } from './chart-axis'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { createGlide } from './leaderboard-row'
 import {
   PODIUM_PLACES,
   type RankedPlayer,
@@ -20,7 +18,9 @@ import {
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { createGlide } from './use-gliding-place'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface LeaderboardPodiumProps {
   players: readonly RankedPlayer[]
@@ -195,7 +195,7 @@ function PodiumPerson({
 function usePodiumStand({ index, placeWidth, arrives }: PodiumPlace) {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const lastIndex = useRef(index)
   const [stand] = useState(function createStand() {
     const stillAway = Number(arrives)

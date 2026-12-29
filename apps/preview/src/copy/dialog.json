@@ -1,4 +1,6 @@
 {
+  "title": "Dialog",
+  "description": "A small window over the page for one short question or message. Use it when the person should answer before going on. They can close it, or press outside it.",
   "open": "Open the note",
   "close": "Close",
   "cardTitle": "Share this note",
@@ -19,6 +21,59 @@
     "question": "Publish the spring menu?",
     "message": "Guests will see the 14 new dishes from Saturday, 3 April 2027."
   },
+  "installCommand": "npx touchmade add dialog",
+  "manualImport": "import { Dialog } from 'touchmade/dialog'",
   "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport { Dialog } from 'touchmade/dialog'\n\nexport function DialogSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function handleOpenPress() {\n    setIsOpen(true)\n  }\n\n  function handleDonePress() {\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button label=\"Publish\" onPress={handleOpenPress} />\n\n      <Dialog\n        open={isOpen}\n        title=\"Publish the menu?\"\n        description=\"Guests will see the new dishes.\"\n        closeLabel=\"Close\"\n        onOpenChange={setIsOpen}\n      >\n        <Button label=\"Publish\" onPress={handleDonePress} />\n      </Dialog>\n    </>\n  )\n}",
-  "description": "A small window over the page for one short question or message. Use it when the person should answer before going on. They can close it, or press outside it."
+  "api": [
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the dialog is showing. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Main heading text. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "Text under the title. Required."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "Words on the close button. Required."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(nextIsOpen: boolean) => void",
+      "notes": "Runs with false when someone closes the dialog. Required."
+    },
+    {
+      "name": "showCloseButton",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "layout",
+      "kind": "stacked | horizontal",
+      "notes": "Default stacked."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the panel."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
 }

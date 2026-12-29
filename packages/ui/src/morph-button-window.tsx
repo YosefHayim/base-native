@@ -40,11 +40,11 @@ import {
   readMorphPicture,
   readTitlePicture,
 } from './morph-button-shape'
-import { useIsRightToLeft } from './moving-marker'
 import { pickPhoneDirection } from './moving-number'
 import { useWindowBackButton } from './use-back-button'
 import { useKeyboardTop } from './use-keyboard-top'
 import { useMovingPose } from './use-moving-pose'
+import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength } from './use-selection-motion'
 import { useWindowTop, WindowTop } from './window-top'
 
@@ -92,7 +92,7 @@ export function MorphButtonWindow({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const strength = useMarkerStrength()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const appWindow = useWindowDimensions()
   const keyboardTop = useKeyboardTop()
   const goBack = useWindowBackButton(true, onClose)

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, Pressable, StyleSheet, useAnimatedValue } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -61,12 +61,8 @@ export function FanDisc(props: FanDiscProps) {
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
 
-  const [opened] = useState(function createOpened() {
-    return new Animated.Value(Number(isMotionReduced))
-  })
-  const [forward] = useState(function createForward() {
-    return new Animated.Value(0)
-  })
+  const opened = useAnimatedValue(Number(isMotionReduced))
+  const forward = useAnimatedValue(0)
 
   useEffect(
     function fanOut() {

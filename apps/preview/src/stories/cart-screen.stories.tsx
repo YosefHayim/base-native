@@ -4,6 +4,7 @@ import { CartScreen, type CouponAnswer } from 'touchmade/cart-screen'
 
 import shop from '@/copy/buying-flow.json'
 import { exampleShop } from '@/docs/shop-example'
+import { wait, waitForever } from '@/stories/wait'
 
 const meta = {
   title: 'Cart screen',
@@ -167,9 +168,7 @@ async function keepCouponOffline({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(
     canvas.getByRole('button', { name: 'One more: Speckled bowl' }),
   )
-  await new Promise(function waitForAnyQuestion(resolve) {
-    setTimeout(resolve, 500)
-  })
+  await wait(500)
 
   await expect(canvas.getByText('Not checked yet')).toBeVisible()
   await expect(args.onCheckCoupon).not.toHaveBeenCalled()
@@ -320,7 +319,7 @@ export const CouponWithoutConnection: Story = {
 export const CheckingOut: Story = {
   args: {
     onCheckout: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: checkOutWithoutSoldOutAndSaved,

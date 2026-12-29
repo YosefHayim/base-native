@@ -1,15 +1,34 @@
 import copy from '@/copy/help-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { HelpScreenPage } from '@/pages/help-screen-page'
+import { helpScreenPlayground } from '@/docs/playgrounds/help-screen'
+import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
+import { HelpScreenPreview } from '@/pages/help-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Help screen',
+    copy.title,
     '/components/help-screen',
     copy.description,
   )
 }
 
-export default function HelpScreenRoute() {
-  return <HelpScreenPage />
+export default function HelpScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={helpScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('HelpWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SettingsPhone startsAt="help" />}
+      title={copy.title}
+    >
+      <HelpScreenPreview />
+    </ComponentPage>
+  )
 }

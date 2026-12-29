@@ -7,6 +7,7 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/password-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export const accountRules: PasswordRule[] = [
   {
@@ -58,7 +59,7 @@ export function PasswordFieldShowcase() {
     return (
       <ShowcaseSheet>
         <View style={looks.heading}>
-          <Text style={looks.title}>{copy.welcome}</Text>
+          <ShowcaseTitle>{copy.welcome}</ShowcaseTitle>
           <Text style={looks.line}>{copy.welcomeLine}</Text>
         </View>
         <Button label={copy.again} variant="outline" onPress={startOver} />
@@ -69,7 +70,7 @@ export function PasswordFieldShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -104,12 +105,6 @@ export function PasswordFieldShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

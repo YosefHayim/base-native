@@ -233,11 +233,11 @@ export function Carousel({
 
   return (
     <Entrance preset={entrance}>
-      <SharedCarousel.Provider value={share}>
-        <SharedCarouselScroller.Provider value={scrollerRef}>
+      <SharedCarousel value={share}>
+        <SharedCarouselScroller value={scrollerRef}>
           <View style={[looks.root, style]}>{children}</View>
-        </SharedCarouselScroller.Provider>
-      </SharedCarousel.Provider>
+        </SharedCarouselScroller>
+      </SharedCarousel>
     </Entrance>
   )
 }

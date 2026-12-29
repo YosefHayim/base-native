@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 interface SearchRoom {
   rowWidth: number
   rowHeight: number
@@ -82,10 +84,10 @@ export function mix(from: number, to: number, share: number): number {
 
 // What stands in the field waits until the field is there.
 export function fadeLate(share: number): number {
-  return Math.min(Math.max((share - 0.75) * 4, 0), 1)
+  return keepBetween((share - 0.75) * 4, 0, 1)
 }
 
 // Gone long before the movement ends, so words never cross each other.
 export function fadeEarly(share: number): number {
-  return Math.min(Math.max(1 - share * 2.5, 0), 1)
+  return keepBetween(1 - share * 2.5, 0, 1)
 }

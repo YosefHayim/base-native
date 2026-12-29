@@ -1,15 +1,34 @@
 import copy from '@/copy/cart-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { CartScreenPage } from '@/pages/cart-screen-page'
+import { cartScreenPlayground } from '@/docs/playgrounds/cart-screen'
+import { describeWords } from '@/docs/screen-words'
+import { ShopPhone } from '@/docs/shop-phone'
+import { CartScreenPreview } from '@/pages/cart-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Cart screen',
+    copy.title,
     '/components/cart-screen',
     copy.description,
   )
 }
 
-export default function CartScreenRoute() {
-  return <CartScreenPage />
+export default function CartScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={cartScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('CartWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ShopPhone startsAt="cart" />}
+      title={copy.title}
+    >
+      <CartScreenPreview />
+    </ComponentPage>
+  )
 }

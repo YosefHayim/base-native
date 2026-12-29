@@ -9,6 +9,8 @@ const movedAddresses = [
   { from: '/components/bottom-sheet', to: '/components/sheet' },
   { from: '/components/drawer', to: '/components/sheet' },
   { from: '/components/sortable-table', to: '/components/data-table' },
+  { from: '/components/card-header', to: '/components/profile-header' },
+  { from: '/components/badge-group', to: '/components/badge-link' },
   { from: '/theme', to: '/design' },
 ]
 

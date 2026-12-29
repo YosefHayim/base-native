@@ -7,6 +7,7 @@ import { ImageCropper } from 'touchmade/image-cropper'
 import copy from '@/copy/image-cropper.json'
 import { RIDGE_PHOTO_RATIO, RidgePhoto } from '@/pages/image-cropper-photo'
 import { ImageCropperShowcase } from '@/pages/image-cropper-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Image cropper',
@@ -46,15 +47,6 @@ function CropWithNumbers() {
 
 function showNumbers() {
   return <CropWithNumbers />
-}
-
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 // The frame is 300 less its two edges wide, so 82 is a third of it.

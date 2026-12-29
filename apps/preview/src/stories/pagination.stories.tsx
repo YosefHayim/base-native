@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 import {
   Pagination,
   PaginationAdvanced,
@@ -89,6 +90,13 @@ function PaginationComposed() {
 const meta = {
   title: 'Pagination',
   component: PaginationComposed,
+  parameters: {
+    viewport: {
+      options: {
+        phone: { name: 'Phone', styles: { width: '390px', height: '844px' } },
+      },
+    },
+  },
 } satisfies Meta<typeof PaginationComposed>
 
 export default meta
@@ -348,6 +356,101 @@ async function nextOpensTheHiddenPage({ canvas, userEvent }: PlayStep) {
   await expect(fourthPage).toHaveAttribute('aria-selected', 'true')
 }
 
+interface PhonePagesProps {
+  currentLabel: string
+  previousLabel: string
+  nextLabel: string
+}
+
+function PhonePages({
+  currentLabel,
+  previousLabel,
+  nextLabel,
+}: PhonePagesProps) {
+  const [currentPage, setCurrentPage] = useState(currentLabel)
+
+  return (
+    <PaginationNumbered
+      currentLabel={currentPage}
+      framed={true}
+      nextLabel={nextLabel}
+      onPageChange={setCurrentPage}
+      pageLabels={numberedPageLabels}
+      previousLabel={previousLabel}
+      showBreak={true}
+    />
+  )
+}
+
+function PagesOnAPhone() {
+  return (
+    <View style={looks.phonePages} testID="phone">
+      <PhonePages
+        currentLabel={copy.pageOne}
+        nextLabel={copy.next}
+        previousLabel={copy.previous}
+      />
+      <PhonePages
+        currentLabel="5"
+        nextLabel={copy.next}
+        previousLabel={copy.previous}
+      />
+      <PhonePages
+        currentLabel={copy.pageTen}
+        nextLabel={copy.next}
+        previousLabel={copy.previous}
+      />
+      <PhonePages
+        currentLabel={copy.pageTwo}
+        nextLabel="Vers la page suivante"
+        previousLabel="Vers la page précédente"
+      />
+    </View>
+  )
+}
+
+function PagesOnAPhoneRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <PagesOnAPhone />
+    </DirectionProvider>
+  )
+}
+
+async function everyPageButtonFits({ canvas }: PlayStep) {
+  const phone = canvas.getByTestId('phone').getBoundingClientRect()
+  const usedLines = new Set<number>()
+
+  for (const pageButton of canvas.getAllByRole('link')) {
+    const { left, right, top } = pageButton.getBoundingClientRect()
+
+    await expect(left).toBeGreaterThanOrEqual(phone.left)
+    await expect(right).toBeLessThanOrEqual(phone.right)
+
+    usedLines.add(top)
+  }
+
+  // Each of the four paginations stands in one line of its own.
+  await expect(usedLines.size).toBe(4)
+
+  // Without its words, the arrow still says where it leads.
+  const nextButtons = canvas.getAllByRole('link', { name: 'Go to next page' })
+
+  await expect(nextButtons).toHaveLength(4)
+}
+
+export const FitsAPhone: Story = {
+  globals: { viewport: { value: 'phone' } },
+  render: PagesOnAPhone,
+  play: everyPageButtonFits,
+}
+
+export const FitsAPhoneRightToLeft: Story = {
+  globals: { viewport: { value: 'phone' } },
+  render: PagesOnAPhoneRightToLeft,
+  play: everyPageButtonFits,
+}
+
 export const Composed: Story = {}
 
 export const Turned: Story = {
@@ -412,5 +515,8 @@ export const Line: Story = {
 const looks = StyleSheet.create({
   frame: {
     width: design.dialogMaxWidth,
+  },
+  phonePages: {
+    gap: 16,
   },
 })
