@@ -5,6 +5,11 @@
   "columnNote": "MessageScrollerButton jumps to the latest line when that line is below the frame.",
   "columnName": "Default",
   "columnApi": "MessageScrollerButton",
+  "listTitle": "Thousands of messages",
+  "listNote": "MessageScrollerContent draws every message, which gets slow after a few hundred. MessageScrollerList takes the place of the viewport, the content and the items, and draws only the messages near the screen. It opens at the newest one, stays there while it is being written, and keeps your place while you read older ones.",
+  "listName": "5,000 messages",
+  "listApi": "MessageScrollerList",
+  "listLine": "Message",
   "lines": [
     "The first line stays at the top.",
     "A second line follows it.",
@@ -73,6 +78,46 @@
       "name": "MessageScrollerItem style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Optional. Extra layout for the item."
+    },
+    {
+      "name": "MessageScrollerList messages",
+      "kind": "{ id, mine }[]",
+      "notes": "Required. The oldest first, with anything else your messages hold. One that is mine comes into sight when it is added."
+    },
+    {
+      "name": "MessageScrollerList renderMessage",
+      "kind": "(message) => ReactNode",
+      "notes": "Required. Draws one message. A message that scrolls far away is forgotten, so keep what must stay in your data."
+    },
+    {
+      "name": "MessageScrollerList header",
+      "kind": "ReactNode",
+      "notes": "Optional. Over the oldest message, such as a button that loads more."
+    },
+    {
+      "name": "MessageScrollerList footer",
+      "kind": "ReactNode",
+      "notes": "Optional. Under the newest message, such as TypingDots."
+    },
+    {
+      "name": "MessageScrollerList onReachOldest",
+      "kind": "() => void",
+      "notes": "Optional. Called when the oldest message is near. Put older ones before it, and nothing jumps."
+    },
+    {
+      "name": "MessageScrollerList itemStyle",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout for every message."
+    },
+    {
+      "name": "MessageScrollerList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout around the list, such as space over and under it."
+    },
+    {
+      "name": "useMessageScroller scrollToMessage",
+      "kind": "(messageId: string) => void",
+      "notes": "Goes to one message of MessageScrollerList, however far away it is. scrollToStart and scrollToEnd work everywhere."
     },
     {
       "name": "MessageScrollerButton label",

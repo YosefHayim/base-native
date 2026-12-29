@@ -130,9 +130,15 @@ function isStatusWorthShowing(
   return message == newestOwnMessage
 }
 
+// All that the place of a message in the list depends on.
+export interface PlacedMessage {
+  id: string
+  mine?: boolean | undefined
+}
+
 interface MessagesChange {
-  earlier: readonly ConversationMessage[]
-  current: readonly ConversationMessage[]
+  earlier: readonly PlacedMessage[]
+  current: readonly PlacedMessage[]
   // Whether the newest message was in sight before the change.
   wasAtNewest: boolean
 }
@@ -286,7 +292,7 @@ export function listNewsIds(
 }
 
 export function countMessagesAfter(
-  messages: readonly ConversationMessage[],
+  messages: readonly PlacedMessage[],
   lastSeenId: string | undefined,
 ) {
   const lastSeenPosition = messages.findIndex(function isLastSeen(message) {
