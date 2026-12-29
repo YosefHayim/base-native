@@ -193,11 +193,47 @@ function describePageWeight() {
     await page.evaluate(function pressLink() {
       document.querySelector('a[href="/components/slider"]').click()
     })
-    await expect
-      .poll(function readTitle() {
-        return page.locator('#docs-scroller #stage-title').innerText()
-      })
-      .toBe('Slider')
+    const start = Date.now()
+    const notes = []
+    const say = (text) => notes.push(`NOTE ${Date.now() - start} ${text}`)
+
+    page.on('console', (message) => say(`console ${message.text().slice(0, 300)}`))
+    page.on('pageerror', (error) => say(`error ${error.message.slice(0, 300)}`))
+    page.on('framenavigated', (frame) => say(`frame ${frame.url().slice(-50)}`))
+
+    const within = (promise, name) =>
+      Promise.race([
+        promise.catch((error) => `${name} error ${error.message.slice(0, 200)}`),
+        new Promise((resolve) => setTimeout(() => resolve(`${name} HANGS`), 3000)),
+      ])
+
+    try {
+      await expect
+        .poll(function readTitle() {
+          say('asks')
+          const title = page.locator('#docs-scroller #stage-title').innerText()
+
+          title.then((text) => say(`reads ${text}`), (error) => say(`error ${error.message.slice(0, 300)}`))
+
+          return title
+        })
+        .toBe('Slider')
+    } finally {
+      say('end')
+      say(await within(page.evaluate(() => JSON.stringify({
+        path: location.pathname,
+        moment: document.getElementById('page-turn')?.dataset.moment,
+        layer: document.getElementById('page-turn')?.childElementCount,
+        titles: [...document.querySelectorAll('#stage-title')].map((title) =>
+          `${title.closest('#page-turn') ? 'picture' : 'page'} ${title.closest('#docs-scroller') ? 'scroller' : ''} ${title.innerText}`),
+        frames: document.querySelectorAll('iframe').length,
+        now: Math.round(performance.now()),
+      })), 'state'))
+      say(`count ${await within(page.locator('#docs-scroller #stage-title').count(), 'count')}`)
+      say(`text ${await within(page.locator('#docs-scroller #stage-title').first().innerText(), 'text')}`)
+      say(`frames ${page.frames().map((frame) => frame.url().slice(-40)).join(' ')}`)
+      console.log(notes.join('\n'))
+    }
     await page.evaluate(function stopAboveFirstCard() {
       const scroller = document.getElementById('docs-scroller')
       const cards = document.getElementById('similar-components')
