@@ -1,7 +1,6 @@
-import './support.css'
-
 import {
   type AnimationEvent as ReactAnimationEvent,
+  type FocusEvent as ReactFocusEvent,
   useEffect,
   useEffectEvent,
   useRef,
@@ -12,6 +11,7 @@ import { Icon } from 'touchmade/icon'
 
 import { isPageBusy } from '@/offer/busy-page'
 
+import { invitationStyles } from './invitation-styles'
 import { LatteHeart } from './latte/latte-heart'
 import { supportWords } from './words'
 
@@ -31,15 +31,26 @@ export function SupportInvitation({
 }: SupportInvitationProps) {
   const words = supportWords[useDirection()]
   const [isLeaving, setIsLeaving] = useState(false)
-  const [focusedBefore] = useState(readFocusedElement)
   const place = useRef<HTMLDivElement>(null)
+  const focusedBefore = useRef<EventTarget | null>(null)
+
+  function rememberPlaceBefore(event: ReactFocusEvent) {
+    const cameFrom = event.relatedTarget
+
+    // From one button of the invitation to the other.
+    if (place.current?.contains(cameFrom)) {
+      return
+    }
+
+    focusedBefore.current = cameFrom
+  }
 
   // Whoever closes it with the keyboard goes back to where they were.
   function leave() {
     const hasFocus = place.current?.contains(document.activeElement)
 
-    if (hasFocus && focusedBefore instanceof HTMLElement) {
-      focusedBefore.focus({ preventScroll: true })
+    if (hasFocus && focusedBefore.current instanceof HTMLElement) {
+      focusedBefore.current.focus({ preventScroll: true })
     }
 
     setIsLeaving(true)
@@ -76,7 +87,12 @@ export function SupportInvitation({
       ref={place}
       onAnimationEnd={followAnimation}
     >
-      <section aria-label={words.invitation} className="support-card">
+      <style>{invitationStyles}</style>
+      <section
+        aria-label={words.invitation}
+        className="support-card"
+        onFocus={rememberPlaceBefore}
+      >
         <LatteHeart />
 
         <button
@@ -104,8 +120,4 @@ export function SupportInvitation({
       </section>
     </div>
   )
-}
-
-function readFocusedElement() {
-  return document.activeElement
 }

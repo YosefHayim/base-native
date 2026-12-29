@@ -1,5 +1,7 @@
-/* The invitation to support the library: a card in the corner of the page. */
-
+// The invitation to support the library: a card in the corner of the page.
+// It is no .css file, because the website links every one of those on every
+// page. So these rules only come with the invitation itself.
+export const invitationStyles = `
 .support {
   --support-paper: #ffffff;
   --support-line: rgba(20, 22, 40, 0.1);
@@ -191,8 +193,9 @@
 .latte {
   position: absolute;
   inset-block-start: -132px;
-  inset-inline: 0;
-  margin-inline: auto;
+  /* Half of its 340 pixels, so it stands in the middle of a smaller card too. */
+  left: 50%;
+  margin-left: -170px;
   overflow: visible;
   pointer-events: none;
 }
@@ -326,3 +329,17 @@
     transform: scale(1.01);
   }
 }
+
+/* A phone that lies down: a smaller cup, so all of it can be seen. */
+@media (height < 460px) {
+  .support-card {
+    padding-top: 64px;
+  }
+
+  .latte {
+    inset-block-start: -76px;
+    transform: scale(0.6);
+    transform-origin: 50% 0;
+  }
+}
+`

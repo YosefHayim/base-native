@@ -15,13 +15,7 @@ async function importFromWebsite(path) {
 }
 
 const { componentDocsGroups } = await importFromWebsite('docs/docs-groups.ts')
-const { screenCount } = await importFromWebsite(
-  'pricing/booking-app/screens.ts',
-)
 
-const facts = writeAssistantFacts({
-  componentGroups: componentDocsGroups,
-  screenCount,
-})
+const facts = writeAssistantFacts(componentDocsGroups)
 
 writeFileSync(publicFile, JSON.stringify(facts))
