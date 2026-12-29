@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 import { HeaderNavigation } from 'touchmade/header-navigation'
 
@@ -185,6 +185,68 @@ export const TheLinkAndItsSmallerLinksAreOneSheet: Story = {
   play: joinsTheLinkAndItsSmallerLinks,
 }
 
+function HeaderInTheMiddle() {
+  return (
+    <View style={looks.middle} testID="place">
+      <HeaderNavigation {...harborHeader} entrance="none" layout="simple" />
+    </View>
+  )
+}
+
+// A page that scrolls under the header must not shine through it.
+async function coversThePageFromSideToSide({ canvas }: PlayStep) {
+  const place = canvas.getByTestId('place')
+  const header = place.firstElementChild?.firstElementChild
+
+  if (header == null) {
+    throw new Error('The header is missing.')
+  }
+
+  await expect(header.getBoundingClientRect().width).toBe(
+    place.getBoundingClientRect().width,
+  )
+  await expect(getComputedStyle(header).backgroundColor).not.toBe(
+    'rgba(0, 0, 0, 0)',
+  )
+}
+
+async function saysTheCurrentPageAndGivesTheFocusBack({
+  canvas,
+  userEvent,
+}: PlayStep) {
+  const menuButton = canvas.getByRole('button', { name: copy.menu })
+
+  await userEvent.click(menuButton)
+
+  const deskRow = await screen.findByRole('menuitem', { name: copy.desk })
+  const notesRow = screen.getByRole('menuitem', { name: copy.notes })
+
+  await expect(deskRow).toHaveAttribute('aria-current', 'page')
+  await expect(notesRow).not.toHaveAttribute('aria-current', 'page')
+
+  await userEvent.keyboard('{Escape}')
+  await waitFor(function expectFocusAfterEscape() {
+    expect(menuButton).toHaveFocus()
+  })
+
+  await userEvent.click(menuButton)
+  await userEvent.click(
+    await screen.findByRole('menuitem', { name: copy.notes }),
+  )
+  await waitFor(function expectFocusAfterAPick() {
+    expect(menuButton).toHaveFocus()
+  })
+}
+
+export const CoversThePageBelowIt: Story = {
+  render: HeaderInTheMiddle,
+  play: coversThePageFromSideToSide,
+}
+
+export const TheMenuKnowsThePlace: Story = {
+  play: saysTheCurrentPageAndGivesTheFocusBack,
+}
+
 export const PageOutsideTheMenu: Story = {
   render: HeaderOutsideTheMenu,
   play: markNoLink,
@@ -207,3 +269,10 @@ export const Simple: Story = {
 export const DualTier: Story = {
   render: DualTierHeader,
 }
+
+const looks = StyleSheet.create({
+  middle: {
+    width: 700,
+    alignItems: 'center',
+  },
+})

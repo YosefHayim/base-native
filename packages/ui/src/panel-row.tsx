@@ -34,6 +34,8 @@ interface PanelRowProps {
   disabled?: boolean
   isChosen?: boolean | 'mixed' | undefined
   isInset?: boolean
+  // Leads to the page that is open now.
+  isCurrentPage?: boolean
   // Opens more rows under itself.
   isExpanded?: boolean
   rowRef?: RefObject<ViewInstance | null>
@@ -53,6 +55,7 @@ export function PanelRow({
   disabled = false,
   isChosen,
   isInset = false,
+  isCurrentPage = false,
   isExpanded,
   rowRef,
   style,
@@ -93,7 +96,9 @@ export function PanelRow({
         disabled,
         expanded: isExpanded,
         ...describeChoice(role, isChosen),
+        ...describeCurrentPage(isCurrentPage),
       }}
+      aria-current={isCurrentPage && 'page'}
       aria-expanded={isExpanded}
       aria-haspopup={pickPopup(isExpanded)}
       disabled={disabled}
@@ -159,6 +164,15 @@ function describeChoice(
   }
 
   return { checked: isChosen }
+}
+
+// A browser hears it from aria-current. A phone knows only selected.
+function describeCurrentPage(isCurrentPage: boolean) {
+  if (isCurrentPage == false || Platform.OS == 'web') {
+    return {}
+  }
+
+  return { selected: true }
 }
 
 function pickPopup(isExpanded: boolean | undefined) {
