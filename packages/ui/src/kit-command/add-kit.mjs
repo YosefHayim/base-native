@@ -7,7 +7,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
@@ -16,6 +16,7 @@ import {
   pickComponentFile,
   readCopyState,
 } from '../component-files.mjs'
+import { findSameNames } from '../move-old-files.mjs'
 import { readNewNames } from '../renamed-components.mjs'
 import { readKitCode } from './kit-code.mjs'
 import {
@@ -30,8 +31,9 @@ import { joinPickedFile } from './picked-file.mjs'
 const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
 
 // Puts a kit into the app in this folder. Gives { problem } when nothing could
-// be written, or else what was written, what was kept and how to go on.
-export function addKitToApp({ code, appFolder, isReplacing }) {
+// be written, { oldCopies } when files of an older version are in the way, or
+// else what was written, what was kept and how to go on.
+export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
   const { kit, problem } = readKitForThisVersion(code)
 
   if (problem != null) {
@@ -53,6 +55,16 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
   const routesFolder = findRoutesFolder(appFolder, packages)
   const isKitTheApp = startsWithKit(appFolder, routesFolder)
   const plan = planKitFiles({ kit, routesFolder, isNewApp: isKitTheApp })
+  const { oldCopies, filesOfTheApp } = findSameNames({
+    names: plan.componentNames,
+    sourceDirectory,
+    destinationDirectory: join(appFolder, 'components', 'ui'),
+  })
+
+  if (oldCopies.length > 0 && isBeside == false) {
+    return { problem: null, oldCopies }
+  }
+
   const { files, missingLines } = joinEarlierPicks({ plan, kit, appFolder })
   const keptDesign = readKeptDesign({ plan, appFolder, isReplacing })
   const outcome = writeKit({
@@ -75,6 +87,8 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
   return {
     ...outcome,
     problem: null,
+    oldCopies: [],
+    filesOfTheApp,
     missingLines,
     keptDesign,
     designFile: join(appFolder, DESIGN_FILE),
@@ -225,7 +239,7 @@ function hasOtherFiles(appFolder, plan) {
         appFolder,
         'components',
         'ui',
-        basename(sourceFile),
+        relative(sourceDirectory, sourceFile),
       )
 
       plannedFiles.set(destination, readFileSync(sourceFile))

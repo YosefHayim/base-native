@@ -6,23 +6,23 @@
   "lands": {
     "title": "What lands in your project",
     "lines": [
-      "`npx touchmade add button` makes a folder `components/ui` where you're standing and puts {files} files in it. One is the button. The others are small things it leans on, like the text and the way it moves, and your next component uses the same ones.",
+      "`npx touchmade add button` makes a folder `components/ui` where you're standing and puts {files} files in it. One is the button. The others are small things it leans on, like the text and the way it moves, and your next component uses the same ones. They lie in folders by what they're for, so all buttons are together, and so are all charts.",
       "It's the TypeScript I wrote, nothing is compiled or squeezed. Read it, and commit it with the rest of your code."
     ],
     "folder": "components/ui",
     "yourFiles": "The ones you'll open",
     "smallFiles": "The ones they lean on",
     "mainFiles": [
-      "button.tsx",
-      "design.ts",
-      "design-provider.tsx",
-      "language.ts"
+      "buttons/button.tsx",
+      "design/design.ts",
+      "design/design-provider.tsx",
+      "design/language.ts"
     ],
     "helperFiles": [
-      "text.tsx",
-      "entrance.tsx",
-      "vibration.ts",
-      "use-reduced-motion.ts"
+      "design/text.tsx",
+      "motion/entrance.tsx",
+      "device/announcement.tsx",
+      "hooks/use-reduced-motion.ts"
     ],
     "moreFiles": "and {count} more"
   },
@@ -80,7 +80,8 @@
     },
     "after": [
       "Then look at `git diff`. If you had changed a line, you see it there in red, and you put it back or decide that you don't need it any more.",
-      "One thing to know: components share files. If you add a new screen next to files from an older version and keep the old ones, TypeScript can tell you that a setting like `placement` doesn't exist. Then a shared file is too old for the new screen. Run the command with `--replace` and it's gone."
+      "One thing to know: components share files. If you add a new screen next to files from an older version and keep the old ones, TypeScript can tell you that a setting like `placement` doesn't exist. Then a shared file is too old for the new screen. Run the command with `--replace` and it's gone.",
+      "Coming from version 3? There all files lay directly in `components/ui`. Run `npx touchmade@latest move` once, before you add anything. It puts them into their folders with every change you made, and corrects the imports in your app."
     ],
     "link": "See what changed in each version"
   },

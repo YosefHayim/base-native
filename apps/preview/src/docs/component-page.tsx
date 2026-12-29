@@ -12,7 +12,7 @@ import { CopyCodeButton } from './copy-code-button'
 import { useIsInDevice } from './device-page'
 import { docsColors } from './docs-colors'
 import { sourceFolderUrl } from './docs-urls'
-import { Facts } from './facts'
+import { Facts, findSourceFile } from './facts'
 import { InstallSection, type InstallStep } from './install-section'
 import { RoomPiece, useIsInPreviewRoom } from './list-preview/preview-room'
 import { PageEnd, SimilarComponents } from './page-end'
@@ -84,7 +84,7 @@ export function ComponentPage(props: ComponentPageProps) {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const linkedChoices = useLinkedChoices(playground)
-  const sourceFileName = reference.installCommand.split(' ').at(-1)
+  const sourceFile = findSourceFile(reference.installCommand)
 
   if (isInPreviewRoom) {
     const name = ownPathname.replace('/components/', '')
@@ -185,7 +185,7 @@ export function ComponentPage(props: ComponentPageProps) {
         <PageSectionBlock id="similar" title={en.similarTitle}>
           <SimilarComponents />
           <PageEnd
-            sourceAddress={`${sourceFolderUrl}/${sourceFileName}.tsx`}
+            sourceAddress={`${sourceFolderUrl}/${sourceFile}`}
             title={title}
           />
         </PageSectionBlock>

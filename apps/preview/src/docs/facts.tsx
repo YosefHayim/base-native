@@ -11,6 +11,8 @@ interface CopiedFiles {
   files: number
   kilobytes: number
   needsSvg: boolean
+  // In the folder of the kit, such as "buttons/button.tsx".
+  sourceFile: string
 }
 
 // Counted from the kit by built-site/component-facts.mjs, never typed in.
@@ -18,6 +20,10 @@ const factsByCommand: Readonly<Record<string, CopiedFiles>> =
   componentFacts.byInstallCommand
 
 export const kitVersion = componentFacts.kitVersion
+
+export function findSourceFile(installCommand: string) {
+  return factsByCommand[installCommand]?.sourceFile
+}
 
 interface FactsProps {
   installCommand: string

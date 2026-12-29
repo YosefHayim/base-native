@@ -1,9 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const kitFolder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 // These show only words and pictures, or a copy that takes no touch. Nobody can
 // open a list in them, so going back may close them at once.
@@ -17,16 +14,9 @@ const WINDOWS_WITHOUT_FIELDS = [
   'thumb-menu.tsx',
 ]
 
-const windows = readdirSync(kitFolder)
-  .filter(function isScreenFile(fileName) {
-    return fileName.endsWith('.tsx')
-  })
-  .map(function readScreenFile(fileName) {
-    return { fileName, source: readFileSync(`${kitFolder}${fileName}`, 'utf8') }
-  })
-  .filter(function opensAWindow({ source }) {
-    return source.includes('<Modal')
-  })
+const windows = kitFiles.filter(function opensAWindow({ source }) {
+  return source.includes('<Modal')
+})
 
 function listFilesWithout(words) {
   return windows

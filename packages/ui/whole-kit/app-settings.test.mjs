@@ -1,9 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const folder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 const WRITING_PARTS = ['Text', 'TextInput']
 
@@ -75,19 +72,6 @@ const FILES_THAT_ASK_THE_PHONE_FOR_ITS_LANGUAGE = [
   // Counts the hours of another time zone, which nobody reads in this form.
   'time-slots-rules.ts',
 ]
-
-const kitFiles = readdirSync(folder)
-  .filter(function isShipped(fileName) {
-    const isCode = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
-
-    return isCode && fileName.includes('.test.') == false
-  })
-  .map(function readFile(fileName) {
-    return {
-      fileName,
-      source: readFileSync(`${folder}${fileName}`, 'utf8'),
-    }
-  })
 
 function listImportedNames(importLines) {
   const names = importLines.slice(importLines.lastIndexOf('{') + 1)

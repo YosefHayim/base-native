@@ -1,9 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const folder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 // These two only shrink a little under a finger. Nothing travels.
 const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
@@ -30,6 +27,10 @@ const FILES_MOVED_BY_A_CONTROL = [
   'theme-scene-stage.web.tsx',
 ]
 
+function readFileName({ fileName }) {
+  return fileName
+}
+
 function isMoving(source) {
   if (source.includes('<EndlessMove')) {
     return true
@@ -51,44 +52,40 @@ function isMoving(source) {
   return scrollsByItself || (isAnimated && changesPlaceOrSize)
 }
 
-const movingControls = readdirSync(folder).filter(
-  function isMovingControl(fileName) {
-    if (fileName.endsWith('.tsx') == false) {
-      return false
-    }
+const movingControls = kitFiles.filter(function isMovingControl({
+  fileName,
+  source,
+}) {
+  if (fileName.endsWith('.tsx') == false) {
+    return false
+  }
 
-    if (
-      CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName) ||
-      FILES_MOVED_BY_A_CONTROL.includes(fileName)
-    ) {
-      return false
-    }
+  if (
+    CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName) ||
+    FILES_MOVED_BY_A_CONTROL.includes(fileName)
+  ) {
+    return false
+  }
 
-    if (CONTROLS_THAT_ONLY_JUMP.includes(fileName)) {
-      return false
-    }
+  if (CONTROLS_THAT_ONLY_JUMP.includes(fileName)) {
+    return false
+  }
 
-    const source = readFileSync(`${folder}${fileName}`, 'utf8')
-
-    return isMoving(source)
-  },
-)
+  return isMoving(source)
+})
 
 test('every control that moves asks whether the person wants less motion', function asksForLessMotion() {
-  const controlsThatNeverAsk = movingControls.filter(
-    function neverAsks(fileName) {
-      const source = readFileSync(`${folder}${fileName}`, 'utf8')
+  const controlsThatNeverAsk = movingControls.filter(function neverAsks({
+    source,
+  }) {
+    // The time scale is 0 for a person who wants less motion.
+    const asks =
+      source.includes('useReducedMotion()') || source.includes('useTimeScale()')
 
-      // The time scale is 0 for a person who wants less motion.
-      const asks =
-        source.includes('useReducedMotion()') ||
-        source.includes('useTimeScale()')
+    return asks == false
+  })
 
-      return asks == false
-    },
-  )
-
-  expect(movingControls).toContain('entrance.tsx')
-  expect(movingControls).toContain('spinner.tsx')
-  expect(controlsThatNeverAsk).toEqual([])
+  expect(movingControls.map(readFileName)).toContain('entrance.tsx')
+  expect(movingControls.map(readFileName)).toContain('spinner.tsx')
+  expect(controlsThatNeverAsk.map(readFileName)).toEqual([])
 })

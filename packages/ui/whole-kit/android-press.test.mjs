@@ -1,9 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const kitFolder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 // Biome ends an opening tag at the end of a line.
 function readOpeningTag(sourceAfterName) {
@@ -27,14 +24,15 @@ function letsPressesThroughText(source) {
 // Android ignores pointerEvents on a Text, so the words keep the press and the
 // button below them never hears of it. A View around the words lets it through.
 test('no words cover a button on Android', function letsPressesThrough() {
-  const filesWithCoveredButtons = readdirSync(kitFolder)
-    .filter(function isScreenFile(fileName) {
+  const filesWithCoveredButtons = kitFiles
+    .filter(function isScreenFile({ fileName }) {
       return fileName.endsWith('.tsx')
     })
-    .filter(function coversButton(fileName) {
-      return letsPressesThroughText(
-        readFileSync(`${kitFolder}${fileName}`, 'utf8'),
-      )
+    .filter(function coversButton({ source }) {
+      return letsPressesThroughText(source)
+    })
+    .map(function readFileName({ fileName }) {
+      return fileName
     })
 
   expect(filesWithCoveredButtons).toEqual([])
