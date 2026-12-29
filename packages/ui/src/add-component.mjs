@@ -116,6 +116,25 @@ function printKept(sameCommand, kept) {
   console.log(`To take the new ones: ${sameCommand} --replace`)
 }
 
+function printPersonal(files) {
+  if (files.length == 0) {
+    return
+  }
+
+  console.log('\nYour own data and design stay as they are:')
+  files.forEach(printFile)
+}
+
+function printMissingLines(pickedFile, lines) {
+  if (lines.length == 0) {
+    return
+  }
+
+  console.log(`\nYou changed ${pickedFile}, so it stays as it is.`)
+  console.log('To show the new picks, add these lines to it:')
+  console.log(lines.join('\n'))
+}
+
 function countFiles(files) {
   if (files.length == 1) {
     return '1 file that is'
@@ -226,12 +245,19 @@ function addKit({ code, names, options }) {
 
   added.written.forEach(printFile)
   printKept(`npx touchmade add --kit ${code}`, added.kept)
+  printPersonal(added.personal)
+  printMissingLines(added.pickedFile, added.missingLines)
   printPicksWithoutExample(added.picksWithoutExample)
 
   if (added.missingPackages.length > 0) {
     const packageNames = added.missingPackages.join(' ')
 
     console.log(`\nYour app still needs: npx expo install ${packageNames}`)
+  }
+
+  if (added.isKitTheApp) {
+    console.log('\nOpen your app to see it.')
+    return
   }
 
   if (added.hasRoutes) {

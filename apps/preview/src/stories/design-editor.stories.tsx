@@ -184,6 +184,11 @@ function inControls(play: (step: PlayStep) => Promise<void>) {
 }
 
 async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
+  await canvas.findByRole('button', { name: kitCopy.sets.shop })
+  // A first visitor already has the basics.
+  await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: kitCopy.removeAll }))
   await expect(await canvas.findByText(kitCopy.takeEmpty)).toBeVisible()
 
   await userEvent.click(
@@ -208,6 +213,50 @@ async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
 
 export const YourApp: Story = {
   play: takesPicksToTheCommand,
+}
+
+async function undoesAChangeOfManyPicks({ canvas, userEvent }: PlayStep) {
+  const cardChip = await canvas.findByRole('button', { name: 'Card' })
+  const undoButton = canvas.getByRole('button', { name: kitCopy.undo })
+
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'true')
+  await expect(undoButton).toBeDisabled()
+
+  await userEvent.click(canvas.getByRole('button', { name: kitCopy.removeAll }))
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'false')
+
+  await userEvent.click(undoButton)
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'true')
+  await expect(undoButton).toBeDisabled()
+}
+
+export const UndoesAChangeOfManyPicks: Story = {
+  play: undoesAChangeOfManyPicks,
+}
+
+async function picksOnANarrowScreen({ canvas, userEvent }: PlayStep) {
+  const chip = await canvas.findByRole('button', { name: 'Metric' })
+  const topBefore = chip.getBoundingClientRect().top
+
+  // Without a pointer, the page only moves if the layout does.
+  chip.focus({ preventScroll: true })
+  await userEvent.keyboard('{Enter}')
+
+  await expect(chip).toHaveAttribute('aria-pressed', 'true')
+  await expect(chip.getBoundingClientRect().top).toBe(topBefore)
+
+  canvas.getByRole('button', { name: 'Remove Card' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  await expect(canvas.queryByRole('button', { name: 'Remove Card' })).toBeNull()
+  await expect(
+    canvas.getByRole('button', { name: 'Remove Button' }),
+  ).toHaveFocus()
+}
+
+export const PicksOnANarrowScreen: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  play: picksOnANarrowScreen,
 }
 
 export const ChangesEveryControl: Story = {

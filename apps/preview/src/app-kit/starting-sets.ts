@@ -5,23 +5,26 @@ interface StartingSet {
   picks: readonly string[]
 }
 
+// The page opens with these.
+export const basicPicks: readonly string[] = [
+  'switch',
+  'text-field',
+  'card',
+  'button',
+  'welcome-screen',
+  'sign-in-screen',
+  'sign-up-screen',
+  'forgot-password-screen',
+  'email-code-screen',
+  'dashboard-screen',
+  'profile-screen',
+  'settings-screen',
+]
+
 export const startingSets: readonly StartingSet[] = [
   {
     title: copy.sets.basics,
-    picks: [
-      'switch',
-      'text-field',
-      'card',
-      'button',
-      'welcome-screen',
-      'sign-in-screen',
-      'sign-up-screen',
-      'forgot-password-screen',
-      'email-code-screen',
-      'dashboard-screen',
-      'profile-screen',
-      'settings-screen',
-    ],
+    picks: basicPicks,
   },
   {
     title: copy.sets.shop,

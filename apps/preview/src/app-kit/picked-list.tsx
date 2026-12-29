@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { type ComponentRef, useRef } from 'react'
+import { Platform, StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
@@ -26,9 +27,35 @@ export function PickedList({
   onRemove,
 }: PickedListProps) {
   const looks = useLooks(describeLooks)
+  const listRef = useRef<ComponentRef<typeof View>>(null)
+
+  // The button that was pressed goes away, so the keys move on to the next row.
+  // After the last one they go to the row before it.
+  function focusNeighbor(removedName: string) {
+    const list: unknown = listRef.current
+
+    if (Platform.OS != 'web' || list instanceof HTMLElement == false) {
+      return
+    }
+
+    const place = picks.indexOf(removedName)
+    const neighborName = picks[place + 1] ?? picks[place - 1]
+    let neighborRow = list.children[0]
+
+    if (neighborName != null) {
+      neighborRow = list.children[picks.indexOf(neighborName) + 1]
+    }
+
+    const buttons = neighborRow?.querySelectorAll('button, [role="button"]')
+    const lastButton = [...(buttons ?? [])].at(-1)
+
+    if (lastButton instanceof HTMLElement) {
+      lastButton.focus()
+    }
+  }
 
   return (
-    <View role="list" style={looks.list}>
+    <View ref={listRef} role="list" style={looks.list}>
       <View role="listitem" style={looks.row}>
         <Text style={looks.name}>{copy.colorMix}</Text>
         <LockButton
@@ -50,6 +77,7 @@ export function PickedList({
         }
 
         function handleRemove() {
+          focusNeighbor(name)
           onRemove(name)
         }
 
