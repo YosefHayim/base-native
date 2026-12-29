@@ -181,7 +181,7 @@ function FilterRow({ filter }: FilterRowProps) {
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isChosen }}
+      aria-checked={isChosen}
       style={looks.row}
       onPress={switchFilter}
     >

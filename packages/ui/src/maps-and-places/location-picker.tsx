@@ -271,7 +271,8 @@ export function LocationPicker({
           <Pressable
             accessibilityLabel={words.myPlace}
             accessibilityRole="button"
-            accessibilityState={{ busy: myPlace == 'looking', disabled }}
+            aria-busy={myPlace == 'looking'}
+            aria-disabled={disabled}
             disabled={disabled || myPlace == 'looking'}
             onPress={goToMyPlace}
             style={function pickStyle({ pressed }) {

@@ -190,7 +190,6 @@ function MessageRow({ message, isSelected, isRead, onPress }: MessageRowProps) {
     <Pressable
       accessibilityLabel={`${message.sender}, ${message.subject}, ${readState}`}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isSelected }}
       aria-checked={isSelected}
       onPress={handlePress}
       style={looks.row}

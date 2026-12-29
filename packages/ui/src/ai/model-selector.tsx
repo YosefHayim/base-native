@@ -164,7 +164,7 @@ export function ModelSelector({
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen, disabled }}
+        aria-disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup={pickDialogPopup()}
         disabled={disabled}

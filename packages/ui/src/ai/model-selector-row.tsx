@@ -36,7 +36,8 @@ export function ModelRow({
       {...pointerParts}
       {...radioParts}
       accessibilityLabel={describeModel(model, words)}
-      accessibilityState={{ checked: isChosen, disabled: isGone }}
+      aria-checked={isChosen}
+      aria-disabled={isGone}
       disabled={isGone}
       style={[
         looks.row,

@@ -145,12 +145,10 @@ export function ThumbWheel({
       accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        min: scale.min,
-        max: scale.max,
-        now: value,
-        text: spokenValue,
-      }}
+      aria-valuemin={scale.min}
+      aria-valuemax={scale.max}
+      aria-valuenow={value}
+      aria-valuetext={spokenValue}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

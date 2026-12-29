@@ -239,7 +239,6 @@ export function SourcePeek({
         <Pressable
           accessibilityLabel={spokenName}
           accessibilityRole="button"
-          accessibilityState={{ expanded: isOpen }}
           aria-expanded={isOpen}
           hitSlop={TOUCH_MARGIN}
           onHoverIn={startHover}

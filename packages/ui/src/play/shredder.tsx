@@ -411,7 +411,8 @@ export function Shredder({
         <Animated.View
           accessibilityLabel={`${words.shred}, ${label}`}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: stage == 'asking' }}
+          aria-disabled={disabled}
+          aria-expanded={stage == 'asking'}
           accessible={isShredded == false}
           aria-hidden={isShredded}
           onAccessibilityTap={pressPaper}

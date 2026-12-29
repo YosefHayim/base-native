@@ -425,7 +425,8 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
     <Pressable
       accessibilityLabel={spokenName}
       accessibilityRole="button"
-      accessibilityState={{ busy: state == 'sending', disabled: isSent }}
+      aria-busy={state == 'sending'}
+      aria-disabled={isSent}
       onPress={onPress}
       style={pickTileLook}
     >

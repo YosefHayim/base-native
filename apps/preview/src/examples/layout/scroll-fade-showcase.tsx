@@ -79,7 +79,6 @@ function Kind({ kind, isChosen, onChoose }: KindProps) {
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen }}
       aria-checked={isChosen}
       style={looks.kind}
       onPress={function choose() {

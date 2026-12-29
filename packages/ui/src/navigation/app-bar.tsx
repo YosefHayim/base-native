@@ -94,7 +94,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     <Pressable
       accessibilityLabel={command.label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: command.disabled }}
+      aria-disabled={command.disabled}
       disabled={command.disabled}
       onPress={handlePress}
       onPressIn={handlePressIn}

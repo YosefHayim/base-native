@@ -23,6 +23,7 @@ const openWindowsAtRun: number[] = []
 const BOOK_ADDRESS = '/book'
 const FIND_US_ADDRESS = '#find-us'
 const HALF_WAY = 300
+const SMALLEST_OPENING = 60
 const CLOSING_TIME = 1200
 const ANOTHER_LOOK = 150
 
@@ -689,13 +690,16 @@ export const TurnsAroundHalfWay: Story = {
       name: copy.menu,
     })
 
-    await wait(HALF_WAY)
+    await waitFor(async function isOnItsWay() {
+      await expect(readOpenedHeight(menu)).toBeGreaterThan(SMALLEST_OPENING)
+    })
     await userEvent.click(buttonInMenu)
 
     const heightAtTurn = readOpenedHeight(menu)
 
-    await wait(ANOTHER_LOOK)
-    await expect(readOpenedHeight(menu)).toBeLessThan(heightAtTurn)
+    await waitFor(async function goesBack() {
+      await expect(readOpenedHeight(menu)).toBeLessThan(heightAtTurn)
+    })
 
     // On its way back it opens again from there, and holds the focus again.
     await userEvent.click(pageButton)

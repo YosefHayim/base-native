@@ -178,7 +178,7 @@ function ValueRow({
           <Pressable
             {...readRadioParts(value.id)}
             accessibilityLabel={value.spokenLabel}
-            accessibilityState={{ checked: isChosen }}
+            aria-checked={isChosen}
             key={value.id}
             style={[looks.place, isSwatch && looks.swatchPlace]}
             onLayout={onLayout}

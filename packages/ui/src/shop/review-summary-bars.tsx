@@ -88,7 +88,8 @@ function StarBar({
       {...pointerParts}
       accessibilityLabel={spokenLabel}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen, disabled: isEmpty }}
+      aria-selected={isChosen}
+      aria-disabled={isEmpty}
       aria-pressed={isChosen}
       disabled={isEmpty}
       style={[

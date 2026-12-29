@@ -277,7 +277,7 @@ function ProgressStepControl({
     <Pressable
       accessibilityLabel={step.name}
       accessibilityRole="button"
-      accessibilityState={{ selected: status == 'current' }}
+      aria-selected={status == 'current'}
       onPress={handleStepPress}
       style={pickStepLook}
     >

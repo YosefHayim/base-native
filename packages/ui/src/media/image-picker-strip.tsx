@@ -118,7 +118,7 @@ function StripBand({
     <Pressable
       accessibilityLabel={`${toolLabel} ${writeAmount(bandAmount)}`}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-disabled={disabled}
       aria-checked={isChosen}
       disabled={disabled || isOpen == false}
       onPress={pickThis}

@@ -284,7 +284,7 @@ export function TimeSlotsDays({
             <Pressable
               accessibilityLabel={words.previousDays}
               accessibilityRole="button"
-              accessibilityState={{ disabled: canGoBack == false }}
+              aria-disabled={canGoBack == false}
               disabled={canGoBack == false}
               onPress={function goBack() {
                 showDays(-1)
@@ -296,7 +296,7 @@ export function TimeSlotsDays({
             <Pressable
               accessibilityLabel={words.nextDays}
               accessibilityRole="button"
-              accessibilityState={{ disabled: canGoOn == false }}
+              aria-disabled={canGoOn == false}
               disabled={canGoOn == false}
               onPress={function goOn() {
                 showDays(1)

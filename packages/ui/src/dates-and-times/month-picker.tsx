@@ -228,7 +228,8 @@ function MonthField({
       <Pressable
         accessibilityLabel={[label, spokenWords].filter(Boolean).join(', ')}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: isOpen }}
+        aria-disabled={disabled}
+        aria-expanded={isOpen}
         disabled={disabled}
         hitSlop={FIELD_TOUCH_MARGIN}
         onPress={toggle}

@@ -111,7 +111,7 @@ export function WeeklyHoursDay({
         <Pressable
           accessibilityLabel={`${dayName}, ${hoursWords.join(', ')}`}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: showsFields }}
+          aria-disabled={disabled}
           aria-expanded={showsFields}
           aria-hidden={isOpen == false}
           disabled={disabled || isOpen == false}

@@ -221,12 +221,10 @@ export function FilmLine({
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          min: 0,
-          max: 100,
-          now: Math.round(shownShare * 100),
-          text: writePlace(),
-        }}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(shownShare * 100)}
+        aria-valuetext={writePlace()}
         accessible={true}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

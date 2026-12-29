@@ -439,7 +439,7 @@ export function PlacesMap({
         <View pointerEvents="box-none" style={looks.topStart}>
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ expanded: list != 'closed' }}
+            aria-expanded={list != 'closed'}
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {

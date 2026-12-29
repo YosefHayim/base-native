@@ -240,7 +240,7 @@ function ComboboxMarkButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked }}
+      aria-disabled={isBlocked}
       disabled={isBlocked}
       style={looks.markButton}
       onPress={onPress}
@@ -881,10 +881,8 @@ export function ComboboxTrigger({
     <Pressable
       accessibilityLabel={nameWithChoice(label, shared.pickedLabel)}
       accessibilityRole="button"
-      accessibilityState={{
-        disabled: shared.isParentDisabled,
-        expanded: shared.isOpen,
-      }}
+      aria-disabled={shared.isParentDisabled}
+      aria-expanded={shared.isOpen}
       disabled={shared.isParentDisabled}
       style={[looks.field, shared.isParentDisabled && looks.disabled, style]}
       onPress={handleTriggerPressEvent}

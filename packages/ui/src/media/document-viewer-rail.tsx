@@ -155,12 +155,6 @@ export function DocumentRail({
         accessibilityActions={SPOKEN_STEPS}
         accessibilityLabel={words.page}
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          min: 1,
-          max: pageCount,
-          now: pageNumber,
-          text: words.formatPage(pageNumber, pageCount),
-        }}
         accessible={true}
         aria-valuemax={pageCount}
         aria-valuemin={1}

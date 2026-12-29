@@ -326,7 +326,6 @@ function FilterSwitch({ label, isOn, onPress }: FilterSwitchProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="switch"
-      accessibilityState={{ checked: isOn }}
       aria-checked={isOn}
       onPress={onPress}
       style={looks.filter}

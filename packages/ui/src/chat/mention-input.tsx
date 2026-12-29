@@ -275,7 +275,7 @@ export function MentionInput({
           <Pressable
             accessibilityLabel={words.send}
             accessibilityRole="button"
-            accessibilityState={{ disabled: canSend == false }}
+            aria-disabled={canSend == false}
             disabled={canSend == false}
             onPress={sendMessage}
             style={looks.touchArea}

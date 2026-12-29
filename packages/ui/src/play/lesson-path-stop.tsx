@@ -67,7 +67,7 @@ export function LessonPathStop({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isLocked || onPress == null }}
+        aria-disabled={isLocked || onPress == null}
         aria-current={state == 'current' && 'step'}
         disabled={isLocked || onPress == null}
         onPress={onPress}

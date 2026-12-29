@@ -271,13 +271,11 @@ export function MoonDial({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={words.moon}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: Math.round(DAYS_IN_MOON_MONTH),
-          now: Math.round(readDays(readMoonAngle(moment))),
-          text: `${dateWords}, ${words[phase]}, ${litWords}`,
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(DAYS_IN_MOON_MONTH)}
+        aria-valuenow={Math.round(readDays(readMoonAngle(moment)))}
+        aria-valuetext={`${dateWords}, ${words[phase]}, ${litWords}`}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

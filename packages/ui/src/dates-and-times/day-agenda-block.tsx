@@ -306,7 +306,7 @@ export function AgendaBlock({
         <View
           accessibilityLabel={`${words.end}, ${event.title}`}
           accessibilityRole="adjustable"
-          accessibilityValue={describeEnd(event.to, endWords)}
+          {...describeEnd(event.to, endWords)}
           accessible={Platform.OS == 'web'}
           importantForAccessibility="no"
           onKeyDown={handleGripKeyDown}
@@ -432,10 +432,15 @@ function pickHintId(isChangeable: boolean, hintId: string) {
 
 function describeEnd(minute: number, words: string) {
   if (Platform.OS == 'web') {
-    return { min: 0, max: 1440, now: minute, text: words }
+    return {
+      'aria-valuemin': 0,
+      'aria-valuemax': 1440,
+      'aria-valuenow': minute,
+      'aria-valuetext': words,
+    }
   }
 
-  return { text: words }
+  return { 'aria-valuetext': words }
 }
 
 export function readKeySteps(key: string): number {

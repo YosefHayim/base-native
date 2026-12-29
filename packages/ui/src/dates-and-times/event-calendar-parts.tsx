@@ -128,7 +128,7 @@ export function EventDayStrip({
           <Pressable
             accessibilityLabel={`${writer.longDay(day)}, ${words.events(eventCount)}`}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen }}
+            aria-selected={isChosen}
             key={day.getTime()}
             onPress={pressDay}
             style={[
