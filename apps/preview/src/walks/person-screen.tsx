@@ -146,7 +146,7 @@ export function PersonScreen({
     ),
   }
 
-  const SharedSection: ProfileSection = {
+  const sharedSection: ProfileSection = {
     id: 'shared',
     title: messagesWords.shared,
     children: (
@@ -247,10 +247,10 @@ export function PersonScreen({
     ),
   }
 
-  let sections = [talkSection, SharedSection, chatSection, troubleSection]
+  let sections = [talkSection, sharedSection, chatSection, troubleSection]
 
   if (isGroup) {
-    sections = [talkSection, membersSection, SharedSection, chatSection]
+    sections = [talkSection, membersSection, sharedSection, chatSection]
   }
 
   return (

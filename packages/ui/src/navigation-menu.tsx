@@ -190,7 +190,7 @@ export function NavigationMenu({
     })
   }
 
-  const SharedMenu: NavigationMenuShared = {
+  const sharedMenu: NavigationMenuShared = {
     addTrigger,
     changeSectionAt,
     close,
@@ -206,7 +206,7 @@ export function NavigationMenu({
 
   return (
     <Entrance preset={entrance}>
-      <SharedNavigationMenu value={SharedMenu}>
+      <SharedNavigationMenu value={sharedMenu}>
         <View style={[looks.root, style]}>
           {children}
           {viewport && <NavigationMenuViewport />}

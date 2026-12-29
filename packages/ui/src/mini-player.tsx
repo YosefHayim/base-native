@@ -1,17 +1,9 @@
-import {
-  type ReactNode,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   Animated,
-  BackHandler,
   type GestureResponderEvent,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -41,6 +33,7 @@ import {
   shouldBeOpen,
 } from './mini-player-shape'
 import { Text } from './text'
+import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -289,29 +282,7 @@ export function MiniPlayer({
     [isOpen],
   )
 
-  const closeFromBackButton = useEffectEvent(function closeFromBackButton() {
-    changeOpen(false)
-    return true
-  })
-
-  // The back button of an Android phone.
-  useEffect(
-    function closeWithBackButton() {
-      if (isOpen == false || Platform.OS != 'android') {
-        return
-      }
-
-      const listener = BackHandler.addEventListener(
-        'hardwareBackPress',
-        closeFromBackButton,
-      )
-
-      return function stopListening() {
-        listener.remove()
-      }
-    },
-    [isOpen],
-  )
+  useBackButton(isOpen, closePlayer)
 
   function openPlayer() {
     if (hasJustDragged.current == false) {
