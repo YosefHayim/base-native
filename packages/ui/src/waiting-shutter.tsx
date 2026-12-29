@@ -147,14 +147,14 @@ export function WaitingShutter({
         return
       }
 
-      if (secondsLeft == 0) {
-        openAfterWait()
-        return
-      }
-
+      // Without a wait there is no second to pass.
       const nextSecond = setTimeout(function passSecond() {
         setPassedSeconds(passedSeconds + 1)
-      }, 1000)
+
+        if (secondsLeft <= 1) {
+          openAfterWait()
+        }
+      }, Math.min(secondsLeft, 1) * 1000)
 
       return function stopCounting() {
         clearTimeout(nextSecond)

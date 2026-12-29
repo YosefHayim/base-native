@@ -149,7 +149,7 @@ const looks = StyleSheet.create({
   photoWords: {
     paddingHorizontal: 10,
     paddingVertical: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: design.scrim,
   },
   photoName: {
     color: design.viewerInk,

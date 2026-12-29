@@ -525,6 +525,8 @@ const CHOSEN_WITHIN_DEGREES = 8
 
 const PRESSED_SCALE = 0.93
 const PRESSED_SHADE = 0.18
+// The shade of a pressed button is the same in every design.
+const SHADE = '#000000'
 const ICON_SHARE = 0.15
 
 // The number fills this much of the button, and a digit is this wide.
@@ -661,7 +663,7 @@ function describeLooks(design: Design) {
       position: 'absolute',
       top: 0,
       left: 0,
-      backgroundColor: '#000000',
+      backgroundColor: SHADE,
     },
   })
 

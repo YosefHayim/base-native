@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/waiting-shutter.json'
@@ -13,7 +14,9 @@ export function LoopsFeed() {
             key={id}
             style={[looks.post, { backgroundColor: POST_COLORS[place] }]}
           >
-            <View style={looks.play} />
+            <Svg height={16} viewBox="0 0 13 16" width={13}>
+              <Path d="M0 0l13 8-13 8z" fill={design.viewerInk} />
+            </Svg>
             <View>
               <Text numberOfLines={2} style={looks.title}>
                 {title}
@@ -46,16 +49,6 @@ const looks = StyleSheet.create({
     borderWidth: 3,
     borderColor: design.card,
     borderRadius: 14,
-  },
-  play: {
-    width: 0,
-    height: 0,
-    borderTopWidth: 8,
-    borderBottomWidth: 8,
-    borderLeftWidth: 13,
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: design.viewerInk,
   },
   title: {
     color: design.viewerInk,

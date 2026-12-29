@@ -122,6 +122,7 @@ const SLAT_HEIGHT = 22
 // lighter or darker.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
+const BAR_EDGE = 'rgba(0, 0, 0, 0.3)'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -140,7 +141,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderTopWidth: 1,
-      borderColor: 'rgba(0, 0, 0, 0.3)',
+      borderColor: BAR_EDGE,
       backgroundColor: design.switchTrack,
     },
     grip: {
