@@ -1,11 +1,13 @@
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { findDarkSide, writeShadow } from './moon-dial-shadow'
 import {
   addDays,
   findPhaseDay,
+  type MoonPhase,
   readDateAfterKey,
   readLitShare,
+  readLitShareOfDay,
   readMoonAngle,
   readPhaseOfDay,
 } from './moon-dial-sky'
@@ -97,6 +99,57 @@ describe('the name of a day', function describeNames() {
     expect(readPhaseOfDay(openNoon(2026, 11, 24))).toBe('fullMoon')
     expect(readPhaseOfDay(openNoon(2026, 12, 1))).toBe('lastQuarter')
     expect(readPhaseOfDay(openNoon(2026, 12, 5))).toBe('waningCrescent')
+  })
+})
+
+// On most of these days the moon is full, new or half at another hour than nine
+// in the evening. The share has to fit the name of the day all the same.
+function readSharesOfNamedDays(phase: MoonPhase): number[] {
+  const eveningsOfTheYear = Array.from(
+    { length: 365 },
+    function openEvening(_, position) {
+      return new Date(2026, 0, position + 1, 21)
+    },
+  )
+
+  return eveningsOfTheYear
+    .filter(function hasPhase(evening) {
+      return readPhaseOfDay(evening) == phase
+    })
+    .map(function readPercent(evening) {
+      return Math.round(readLitShareOfDay(evening) * 100)
+    })
+}
+
+describe('how much of the moon is lit', function describeLitShare() {
+  afterEach(function goBackToTheOwnZone() {
+    vi.unstubAllEnvs()
+  })
+
+  test.each([
+    'UTC',
+    'Asia/Jerusalem',
+    'Pacific/Auckland',
+    'America/Los_Angeles',
+  ])('fits the name of the day for a reader in %s', function fitsTheName(zone) {
+    vi.stubEnv('TZ', zone)
+
+    expect(new Intl.DateTimeFormat().resolvedOptions().timeZone).toBe(zone)
+    expect(new Set(readSharesOfNamedDays('fullMoon'))).toEqual(new Set([100]))
+    expect(new Set(readSharesOfNamedDays('newMoon'))).toEqual(new Set([0]))
+    expect(new Set(readSharesOfNamedDays('firstQuarter'))).toEqual(
+      new Set([50]),
+    )
+    expect(new Set(readSharesOfNamedDays('lastQuarter'))).toEqual(new Set([50]))
+  })
+
+  test('is the share of its own hour on a day between', function readsTheHour() {
+    const evening = new Date(2026, 7, 21, 21)
+
+    expect(readPhaseOfDay(evening)).toBe('waxingGibbous')
+    expect(readLitShareOfDay(evening)).toBe(
+      readLitShare(readMoonAngle(evening.getTime())),
+    )
   })
 })
 

@@ -147,6 +147,24 @@ export function readPhaseOfDay(date: Date, isInBuiltPage = false): MoonPhase {
   return namePhaseBetween(angleAtStart)
 }
 
+// The moon is full, new or half for one moment only, and that moment names its
+// whole day. The share is then the one of that moment, or a full moon would be
+// 99 percent lit for readers whose clock is far from it.
+export function readLitShareOfDay(date: Date, isInBuiltPage = false): number {
+  const phaseOfDay = readPhaseOfDay(date, isInBuiltPage)
+  const shortPhase = SHORT_PHASES.find(function namesTheDay({ phase }) {
+    return phase == phaseOfDay
+  })
+
+  if (shortPhase != null) {
+    return readLitShare(shortPhase.angle)
+  }
+
+  const momentOfDate = readMoment(date, isInBuiltPage)
+
+  return readLitShare(readMoonAngle(momentOfDate))
+}
+
 function namePhaseBetween(moonAngle: number): MoonPhase {
   if (moonAngle < 90) {
     return 'waxingCrescent'

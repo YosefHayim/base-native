@@ -2,6 +2,7 @@ import {
   type ComponentRef,
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -53,6 +54,7 @@ import {
 import { useWheel } from './image-cropper-wheel'
 import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -156,7 +158,12 @@ export function ImageCropper({
     maxZoom: Math.max(maxZoom, 1),
   }
 
-  const [ownCrop, setOwnCrop] = useState(defaultValue)
+  const [knownCrop, changeCrop] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const changeToFittedCrop = useEffectEvent(changeCrop)
   const [heldView, setHeldView] = useState<CropView | null>(null)
   const [isToolHeld, setIsToolHeld] = useState(false)
   const recentMoves = useRecentMoves()
@@ -168,7 +175,6 @@ export function ImageCropper({
   const toldCrop = useRef<ImageCrop | undefined>(undefined)
 
   const isLocked = disabled || knownRatio == null
-  const knownCrop = value ?? ownCrop
   const restingView = readRestingView()
   const restingCrop = readCropOfView(restingView, shapes)
   const widestCrop = readCropOfView(createWidestView(shapes), shapes)
@@ -220,10 +226,9 @@ export function ImageCropper({
       }
 
       toldCrop.current = restingCrop
-      setOwnCrop(restingCrop)
-      onValueChange?.(restingCrop)
+      changeToFittedCrop(restingCrop)
     },
-    [knownRatio, isHeld, knownCrop, restingCrop, onValueChange],
+    [knownRatio, isHeld, knownCrop, restingCrop],
   )
 
   function changeView(nextView: CropView) {
@@ -240,8 +245,7 @@ export function ImageCropper({
     }
 
     toldCrop.current = nextCrop
-    setOwnCrop(nextCrop)
-    onValueChange?.(nextCrop)
+    changeCrop(nextCrop)
   }
 
   function movePhoto(acrossFrames: number, downFrames: number) {

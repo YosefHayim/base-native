@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -178,10 +178,14 @@ function NumberTuner({
 }: NumberTunerProps) {
   const { min = 0, max = 100, step = 1 } = tunerProps
   const vibrate = useVibration()
-  const [storedValue, setStoredValue] = useState(defaultValue ?? min)
-  const askedValue = value ?? storedValue
+  const [askedValue, changeValue] = useOwnValue(
+    value,
+    defaultValue ?? min,
+    onValueChange,
+  )
   const tunedValue = settleOnStep(askedValue, { min, max, step })
   const lastMoved = useRef(askedValue)
+  const changeToMovedValue = useEffectEvent(changeValue)
 
   // New limits can move the value. The app has to hear where to, once.
   useEffect(
@@ -192,10 +196,9 @@ function NumberTuner({
       }
 
       lastMoved.current = tunedValue
-      setStoredValue(tunedValue)
-      onValueChange?.(tunedValue)
+      changeToMovedValue(tunedValue)
     },
-    [askedValue, tunedValue, onValueChange],
+    [askedValue, tunedValue],
   )
 
   function tuneIn(position: number) {
@@ -204,8 +207,7 @@ function NumberTuner({
     }
 
     vibrate('tick')
-    setStoredValue(position)
-    onValueChange?.(position)
+    changeValue(position)
   }
 
   return (
