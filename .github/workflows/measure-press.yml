@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        busy: ['1']
+        busy: ['1', '2']
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -34,12 +34,37 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           name: website.tar.zst
-          run-id: 52521059436
+          run-id: 52525069747
           github-token: ${{ github.token }}
 
       - run: tar --zstd -xf website.tar.zst -C apps/preview
 
-      - working-directory: apps/preview
+      - name: Break a rule on purpose, and its test has to fail
+        working-directory: apps/preview
+        run: |
+          must_fail() {
+            if pnpm exec vitest run --config built-site/vitest.config.mts --project "$1" "$2" > out.txt 2>&1; then
+              echo "MISSED $3"
+            else
+              echo "CAUGHT $3"
+              sed 's/\x1b\[[0-9;]*m//g' out.txt | grep -a ' FAIL ' | head -4
+            fi
+          }
+
+          if [ "$BREAK" = "1" ]; then
+            cp dist/components/slider.html slider.html
+            sed -i 's/property="og:image"/property="og:nothing"/' dist/components/slider.html
+            must_fail rules search-engines 'a page without its shared picture'
+            cp slider.html dist/components/slider.html
+            sed -i 's#<title[^>]*>[^<]*</title>##' dist/components/slider.html
+            must_fail rules search-engines 'a page without a title'
+          else
+            node built-site/add-pictures-and-texts.mjs
+            mv dist/pictures/slider.jpg slider.jpg
+            must_fail pictures-and-texts pictures-and-texts 'a component without a picture'
+            mv slider.jpg dist/pictures/slider.jpg
+            rm dist/components/slider.md
+            must_fail pictures-and-texts pictures-and-texts 'a component without a text'
+          fi
         env:
-          BUSY: ${{ matrix.busy }}
-        run: pnpm exec vitest run --config built-site/vitest.config.mts --project rules slow-phone --reporter=verbose
+          BREAK: ${{ matrix.busy }}
