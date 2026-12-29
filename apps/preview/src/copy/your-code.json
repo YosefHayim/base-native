@@ -64,22 +64,22 @@
     "chooseLabel": "What the command does with a file",
     "cases": {
       "missing": {
-        "label": "New file",
+        "label": "New",
         "line": "A file you don't have yet is written, and you see its name.",
         "output": "src/components/ui/buttons/button-status.tsx"
       },
       "changed": {
-        "label": "Different file",
+        "label": "Different",
         "line": "It stays exactly as it is. The command can't know if you changed it or if it's just from an older version, it only sees that it's different, so it leaves that to you.",
         "output": "Kept 1 file that is different from this version:\nsrc/components/ui/buttons/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --overwrite\nTo see what is different: npx touchmade add button --diff"
       },
       "difference": {
-        "label": "With --diff",
+        "label": "--diff",
         "line": "It shows the lines and writes nothing. Yours have a minus, the new ones have a plus. So you see if it's your change or mine, before you decide.",
         "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {\n-       height: 56,\n+       height: design.controlHeight,\n        paddingHorizontal: design.buttonPaddingHorizontal,\n      },\n      sizeLarge: {\n\nNothing was written."
       },
       "replace": {
-        "label": "With --overwrite",
+        "label": "--overwrite",
         "line": "Now it takes the new version of every file this component uses, also the ones you changed. Your commit from before still has your lines.",
         "output": "$ npx touchmade@latest add button --overwrite\nsrc/components/ui/buttons/button.tsx"
       }
