@@ -392,6 +392,13 @@
     "page": "https://touchmade.dev/components/floating-bubble"
   },
   {
+    "name": "add-to-calendar",
+    "title": "Add to calendar",
+    "group": "Actions",
+    "description": "One button that puts an event in Apple Calendar, Google Calendar or Outlook. It writes the file and the links itself, and says added only when it knows that.",
+    "page": "https://touchmade.dev/components/add-to-calendar"
+  },
+  {
     "name": "buy-bar",
     "title": "Buy bar",
     "group": "Actions",

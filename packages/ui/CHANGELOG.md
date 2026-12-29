@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-68 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+69 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -385,6 +385,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - For shops: buy bar, address book, coupon wallet, gift card
 - For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments
 - For text: text link, compare changes
+- For events: add to calendar
 - For getting around: menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
 - For places: places map, dot globe
 - For movement: glow border, tilt card, rotating words

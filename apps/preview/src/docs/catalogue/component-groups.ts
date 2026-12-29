@@ -73,6 +73,7 @@ const writtenGroups = [
       { href: '/components/morph-button', name: 'Morph button' },
       { href: '/components/floating-toolbar', name: 'Floating toolbar' },
       { href: '/components/floating-bubble', name: 'Floating bubble' },
+      { href: '/components/add-to-calendar', name: 'Add to calendar' },
       { href: '/components/buy-bar', name: 'Buy bar' },
     ],
   },

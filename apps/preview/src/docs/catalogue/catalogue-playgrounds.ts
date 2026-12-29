@@ -94,6 +94,7 @@ import { selectPlayground } from '@/docs/playgrounds/choices/select'
 import { switchPlayground } from '@/docs/playgrounds/choices/switch'
 import { togglePlayground } from '@/docs/playgrounds/choices/toggle'
 import { toggleGroupPlayground } from '@/docs/playgrounds/choices/toggle-group'
+import { addToCalendarPlayground } from '@/docs/playgrounds/dates-and-times/add-to-calendar'
 import { calendarPlayground } from '@/docs/playgrounds/dates-and-times/calendar'
 import { candleTimerPlayground } from '@/docs/playgrounds/dates-and-times/candle-timer'
 import { countdownPlayground } from '@/docs/playgrounds/dates-and-times/countdown'
@@ -522,6 +523,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/floating-toolbar': floatingToolbarPlayground,
   '/components/morph-button': morphButtonPlayground,
   '/components/floating-bubble': floatingBubblePlayground,
+  '/components/add-to-calendar': addToCalendarPlayground,
   '/components/glow-border': glowBorderPlayground,
   '/components/tilt-card': tiltCardPlayground,
   '/components/rotating-words': rotatingWordsPlayground,

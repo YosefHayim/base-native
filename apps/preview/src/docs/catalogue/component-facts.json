@@ -25,6 +25,12 @@
       "needsSvg": true,
       "sourceFile": "charts/activity-gauge.tsx"
     },
+    "npx touchmade add add-to-calendar": {
+      "files": 88,
+      "kilobytes": 419,
+      "needsSvg": true,
+      "sourceFile": "dates-and-times/add-to-calendar.tsx"
+    },
     "npx touchmade add address-book": {
       "files": 76,
       "kilobytes": 298,

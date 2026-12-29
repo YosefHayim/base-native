@@ -94,6 +94,7 @@ import { SelectCardPicture } from '@/docs/card-pictures/choices/select-card-pict
 import { SwitchCardPicture } from '@/docs/card-pictures/choices/switch-card-picture'
 import { ToggleCardPicture } from '@/docs/card-pictures/choices/toggle-card-picture'
 import { ToggleGroupCardPicture } from '@/docs/card-pictures/choices/toggle-group-card-picture'
+import { AddToCalendarCardPicture } from '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
 import { CalendarCardPicture } from '@/docs/card-pictures/dates-and-times/calendar-card-picture'
 import { CandleTimerCardPicture } from '@/docs/card-pictures/dates-and-times/candle-timer-card-picture'
 import { CountdownCardPicture } from '@/docs/card-pictures/dates-and-times/countdown-card-picture'
@@ -498,6 +499,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/floating-toolbar': FloatingToolbarCardPicture,
   '/components/morph-button': MorphButtonCardPicture,
   '/components/floating-bubble': FloatingBubbleCardPicture,
+  '/components/add-to-calendar': AddToCalendarCardPicture,
   '/components/glow-border': GlowBorderCardPicture,
   '/components/tilt-card': TiltCardCardPicture,
   '/components/rotating-words': RotatingWordsCardPicture,

@@ -692,6 +692,13 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       await import('@/docs/card-pictures/buttons/floating-bubble-card-picture')
     ).FloatingBubbleCardPicture
   },
+  async '/components/add-to-calendar'() {
+    return (
+      await import(
+        '@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture'
+      )
+    ).AddToCalendarCardPicture
+  },
   async '/components/glow-border'() {
     return (
       await import('@/docs/card-pictures/motion/glow-border-card-picture')

@@ -1,0 +1,87 @@
+{
+  "title": "Add to calendar",
+  "description": "One button that puts an event in Apple Calendar, Google Calendar or Outlook. It writes the file and the links itself, and says added only when it knows that.",
+  "showcaseTitle": "Your table is booked",
+  "showcaseLine": "Nona, Monday, January 4, from 21:30 until after midnight",
+  "eventTitle": "Dinner at Nona",
+  "eventNotes": "A table for 4 by the window. Call if you are more than 15 minutes late.",
+  "eventPlace": "Rua da Rosa 12, Lisbon",
+  "holidayTitle": "Holiday in Lisbon",
+  "choiceTitle": "Which calendars",
+  "choiceNote": "The menu has the ones you name, in your order. A single calendar needs no menu, so its press goes there at once.",
+  "threeName": "The usual three",
+  "threeApi": "calendars={['apple', 'google', 'outlook']}",
+  "allName": "Outlook for work, and any other",
+  "allApi": "calendars={['google', 'outlook-work', 'other']}",
+  "oneName": "One calendar, no menu",
+  "oneApi": "calendars={['google']}",
+  "timeTitle": "Times and whole days",
+  "timeNote": "Times are saved as moments, so a guest in New York sees the right hour. An all-day event names its last day in to.",
+  "dayName": "Two whole days",
+  "dayApi": "allDay: true",
+  "wrongName": "An end before the start",
+  "wrongApi": "to: before from",
+  "lookTitle": "Size and variant",
+  "lookNote": "The same as in Button.",
+  "smallName": "Small and quiet",
+  "smallApi": "size=\"sm\" variant=\"ghost\"",
+  "primaryName": "Large and primary",
+  "primaryApi": "size=\"lg\" variant=\"primary\"",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add add-to-calendar",
+  "manualImport": "import { AddToCalendar } from 'touchmade/add-to-calendar'",
+  "codeSample": "import { Calendar, EntityTypes } from 'expo-calendar'\nimport {\n  AddToCalendar,\n  type EventForCalendar,\n} from 'touchmade/add-to-calendar'\n\nconst dinner = {\n  id: 'table-482@your-domain.com',\n  title: 'Dinner at Nona',\n  from: new Date('2027-01-04T21:30:00Z'),\n  to: new Date('2027-01-05T00:15:00Z'),\n  place: 'Rua da Rosa 12, Lisbon',\n}\n\n// Opens the calendar of the phone. Without it a phone offers Google and Outlook.\nasync function addToPhone(event: EventForCalendar) {\n  const { granted } = await Calendar.requestPermissions(true)\n\n  if (granted == false) {\n    return false\n  }\n\n  const [calendar] = await Calendar.getAll(EntityTypes.EVENT)\n  const answer = await calendar.addEventWithForm({\n    title: event.title,\n    startDate: event.from,\n    endDate: event.to,\n    location: event.place,\n  })\n\n  return answer.action == 'saved'\n}\n\nexport function BookedTable() {\n  return <AddToCalendar event={dinner} onAddToPhone={addToPhone} />\n}",
+  "api": [
+    {
+      "name": "event",
+      "kind": "EventForCalendar",
+      "notes": "id, title, from and to, and if you like allDay, description, place and url. An event of the Event calendar fits too. End the id with your own domain, because calendars use it to change an event instead of adding it twice. Required."
+    },
+    {
+      "name": "calendars",
+      "kind": "('apple' | 'google' | 'outlook' | 'outlook-work' | 'other')[]",
+      "notes": "Default apple, google and outlook. other is a file for any calendar. One that can't work on a device is left out there."
+    },
+    {
+      "name": "onAddToPhone",
+      "kind": "(event) => unknown | Promise<boolean | undefined>",
+      "notes": "Opens the calendar of the phone, for example with expo-calendar. Answer true only when the event was saved. A browser doesn't use it."
+    },
+    {
+      "name": "fileUrl",
+      "kind": "string",
+      "notes": "The file on your own server, sent as text/calendar. writeCalendarFile writes it. It is the surest way for an iPhone, in the browser and in an app without onAddToPhone."
+    },
+    {
+      "name": "variant",
+      "kind": "'primary' | 'secondary' | 'outline' | 'ghost'",
+      "notes": "Default outline. The look of the button."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "Default md. The size of the button."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. An event without a valid time is disabled by itself, and a press says why."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<AddToCalendarWords>",
+      "notes": "Other words for addToCalendar, added and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

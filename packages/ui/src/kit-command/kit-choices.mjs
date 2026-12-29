@@ -489,4 +489,5 @@ export const kitChoices = [
   'paper-bird-scene',
   'falling-letters-scene',
   'guest-picker',
+  'add-to-calendar',
 ]
