@@ -27,7 +27,8 @@ function writeScript(heightAroundPhones: number) {
   return `
 {
   const heightAroundPhones = ${heightAroundPhones}
-  const rules = []
+  const sheet = document.createElement('style')
+  let rules = []
   const phones = document.querySelector('[data-testid=waiting-phones]')
   const piece = document.querySelector('[data-testid=waiting-piece]')
 
@@ -46,8 +47,29 @@ function writeScript(heightAroundPhones: number) {
     rules.push('[data-testid=waiting-piece]{transform:scale(' + times + ')!important;margin-block:' + -emptyEdge + 'px!important}')
   }
 
+  document.head.append(sheet)
+
   if (phones != null) {
     fitPhones()
+
+    // The words beside the phones can take a line more or less once their
+    // letters have loaded.
+    const words = document.querySelector('#stage-heading-beside')
+    const wordsObserver = new ResizeObserver(fitPhonesAgain)
+    wordsObserver.observe(words)
+  }
+
+  function fitPhonesAgain(_changes, wordsObserver) {
+    if (phones.matches('[data-testid=waiting-phones]') == false) {
+      wordsObserver.disconnect()
+
+      return
+    }
+
+    rules = []
+    sheet.textContent = ''
+    fitPhones()
+    sheet.textContent = rules.join('')
   }
 
   function fitPhones() {
@@ -183,9 +205,7 @@ function writeScript(heightAroundPhones: number) {
     }
   }
 
-  const sheet = document.createElement('style')
   sheet.textContent = rules.join('')
-  document.head.append(sheet)
 }
 `
 }
