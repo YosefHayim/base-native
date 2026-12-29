@@ -55,12 +55,32 @@ async function keepWindowsOutOfSearch() {
   }
 }
 
+// Cloudflare delivers the pages and replaces every email address in them with
+// "[email protected]" until a script runs, also inside a code sample. Whoever
+// reads without scripts would copy that. Between these two comments it changes
+// nothing. They stand around the body, where React never looks.
+// https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/
+async function keepEmailsReadable() {
+  const builtPages = await listBuiltPages()
+
+  for (const { fileName } of builtPages) {
+    const html = await readFile(`${builtFolder}/${fileName}`, 'utf8')
+
+    const readableHtml = html
+      .replace('</head>', '</head><!--email_off-->')
+      .replace('</html>', '<!--/email_off--></html>')
+
+    await writeFile(`${builtFolder}/${fileName}`, readableHtml)
+  }
+}
+
 export async function finishPages() {
   for (const { file, to } of MOVED_ADDRESSES) {
     await writeFile(`${builtFolder}/${file}.html`, writeMovedPage(to))
   }
 
   await keepWindowsOutOfSearch()
+  await keepEmailsReadable()
 
   // Without this file GitHub Pages sends a visitor of /components on to
   // /components/, which isn't the main address of the page.
