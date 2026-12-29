@@ -24,6 +24,7 @@ import { BodyMapSample } from './samples/body-map-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
 import { BreadcrumbSample } from './samples/breadcrumb-sample'
 import { BreathPacerSample } from './samples/breath-pacer-sample'
+import { BubbleChoiceSample } from './samples/bubble-choice-sample'
 import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
 import { ButtonSample } from './samples/button-sample'
@@ -53,6 +54,7 @@ import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
 import { CommandSample } from './samples/command-sample'
 import { CommentThreadSample } from './samples/comment-thread-sample'
+import { CompareChangesSample } from './samples/compare-changes-sample'
 import { CompassFieldSample } from './samples/compass-field-sample'
 import { ConfettiSample } from './samples/confetti-sample'
 import { ConfidenceTextSample } from './samples/confidence-text-sample'
@@ -68,6 +70,7 @@ import { DataTableSample } from './samples/data-table-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
 import { DayRingSample } from './samples/day-ring-sample'
+import { DeepCarouselSample } from './samples/deep-carousel-sample'
 import { DeleteAccountScreenSample } from './samples/delete-account-screen-sample'
 import { DepartureBoardSample } from './samples/departure-board-sample'
 import { DetailListSample } from './samples/detail-list-sample'
@@ -106,6 +109,7 @@ import { FloatingButtonSample } from './samples/floating-button-sample'
 import { FloatingToolbarSample } from './samples/floating-toolbar-sample'
 import { FlockSample } from './samples/flock-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
+import { FlyingCommentsSample } from './samples/flying-comments-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
@@ -352,6 +356,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/card': CardSample,
   '/components/card-header': CardHeaderSample,
   '/components/carousel': CarouselSample,
+  '/components/deep-carousel': DeepCarouselSample,
   '/components/chart': ChartSample,
   '/components/chat-input': ChatInputSample,
   '/components/checkbox': CheckboxSample,
@@ -395,6 +400,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/audio-player': AudioPlayerSample,
   '/components/lyrics': LyricsSample,
   '/components/video-feed': VideoFeedSample,
+  '/components/flying-comments': FlyingCommentsSample,
   '/components/double-tap-like': DoubleTapLikeSample,
   '/components/photo-grid': PhotoGridSample,
   '/components/code-scanner': CodeScannerSample,
@@ -426,6 +432,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/highlight-text': HighlightTextSample,
   '/components/loading-cover': LoadingCoverSample,
   '/components/detail-list': DetailListSample,
+  '/components/compare-changes': CompareChangesSample,
   '/components/event-calendar': EventCalendarSample,
   '/components/project-timeline': ProjectTimelineSample,
   '/components/address-search': AddressSearchSample,
@@ -439,6 +446,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/comment-thread': CommentThreadSample,
   '/components/document-viewer': DocumentViewerSample,
   '/components/chip-group': ChipGroupSample,
+  '/components/bubble-choice': BubbleChoiceSample,
   '/components/stacked-meter': StackedMeterSample,
   '/components/picture': PictureSample,
   '/components/sortable-grid': SortableGridSample,

@@ -705,4 +705,32 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: turn(45),
   },
+  // The one that was picked grows between the others.
+  'bubble-choice': {
+    still: [circle(5.5, 7, 2.5), circle(6.5, 17.5, 3.25), circle(19, 18.75, 2)],
+    moving: [circle(14.5, 9, 5.5)],
+    movement: growFrom({ x: 14.5, y: 9 }, 0.6),
+  },
+  'compare-changes': {
+    still: [line('M12 3.5v17'), line('M4 12h4.5')],
+    moving: [line('M15.500 12h4.500M17.750 9.750v4.500')],
+    movement: growFrom({ x: 17.75, y: 12 }, 0.4),
+  },
+  'deep-carousel': {
+    still: [
+      line(
+        'M6.500 7H4.500A1.500 1.500 0 0 0 3 8.500v7A1.500 1.500 0 0 0 4.500 17h2',
+      ),
+      line(
+        'M17.500 7h2A1.500 1.500 0 0 1 21 8.500v7a1.500 1.500 0 0 1-1.500 1.500h-2',
+      ),
+    ],
+    moving: [box({ x: 6.5, y: 4, width: 11, height: 16, corner: 2.5 })],
+    movement: growFrom({ x: 12, y: 12 }, 0.8),
+  },
+  'flying-comments': {
+    still: [line('M3 5.500h8M3 19h11')],
+    moving: [box({ x: 8, y: 9, width: 13, height: 6.5, corner: 3.25 })],
+    movement: arriveFrom({ x: 6 }),
+  },
 }
