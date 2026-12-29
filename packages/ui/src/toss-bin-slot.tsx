@@ -20,7 +20,7 @@ interface TossBinSlotProps {
   disabled: boolean
   children: ReactNode
   onMeasure: (event: LayoutChangeEvent) => void
-  onHold: (event: GestureResponderEvent) => void
+  onHold: (event: GestureResponderEvent) => boolean
   onMove: (event: GestureResponderEvent) => void
   onLetGo: (event: GestureResponderEvent) => void
   onLose: () => void

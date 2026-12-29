@@ -418,6 +418,9 @@ export function TossBin({
     if (topThing != null) {
       startHold(topThing, event)
     }
+
+    // On Android this stops the page from scrolling under the finger.
+    return true
   }
 
   function pullBall(event: GestureResponderEvent) {
@@ -604,6 +607,9 @@ export function TossBin({
 
           function holdThing(event: GestureResponderEvent) {
             startHold(thing, event)
+
+            // On Android this stops the page from scrolling under the finger.
+            return true
           }
 
           function moveThing(event: GestureResponderEvent) {

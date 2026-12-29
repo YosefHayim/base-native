@@ -196,6 +196,9 @@ export function WaitingShutter({
   function startPull(event: GestureResponderEvent) {
     hold()
     setPullStart(event.nativeEvent.pageY)
+
+    // On Android this stops the page from scrolling under the finger.
+    return true
   }
 
   function followFinger(event: GestureResponderEvent) {
