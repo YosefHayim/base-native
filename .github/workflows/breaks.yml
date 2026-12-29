@@ -16,9 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: a sleeping list is not hidden
+          - name: nothing broken
+            change: 'true'
+          - name: a part wakes up only when idle
             change: >-
-              sed -i 's/isListHidden && looks.hidden/null/' src/docs/shell/docs-shell.tsx
+              sed -i 's/setIsScriptThere(true)/setIsScriptThere(false)/' src/docs/window/waking-part.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
@@ -43,4 +45,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview build:site
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts waking-parts --retry=0
+        run: pnpm exec vitest run --config built-site/vitest.config.mts marker first-moment waking-parts --retry=0
