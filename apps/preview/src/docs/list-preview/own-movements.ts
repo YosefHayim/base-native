@@ -166,6 +166,15 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { press: 'Save' },
     { wait: 1600 },
   ],
+  'passport-stamps': [
+    { wait: 700 },
+    { press: 'Lisbon, Portugal, 12 Jun 2026' },
+    { wait: 1200 },
+    { press: 'Torino, Italia, 22 Jun 2026' },
+    { wait: 1200 },
+    { press: 'Torino, Italia, 22 Jun 2026' },
+    { wait: 900 },
+  ],
   'tear-ticket': [
     { wait: 700 },
     {

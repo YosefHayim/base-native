@@ -194,6 +194,7 @@ export type CatalogueHref =
   | '/components/live-pill'
   | '/components/card-wallet'
   | '/components/tear-ticket'
+  | '/components/passport-stamps'
   | '/components/scratch-card'
   | '/components/envelope'
   | '/components/habit-garden'
@@ -580,6 +581,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Live pill', '/components/live-pill'),
   createLiveCard('Card wallet', '/components/card-wallet'),
   createLiveCard('Tear ticket', '/components/tear-ticket'),
+  createLiveCard('Passport stamps', '/components/passport-stamps'),
   createLiveCard('Scratch card', '/components/scratch-card'),
   createLiveCard('Envelope', '/components/envelope'),
   createLiveCard('Habit garden', '/components/habit-garden'),

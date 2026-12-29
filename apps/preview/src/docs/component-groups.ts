@@ -232,6 +232,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     hrefs: [
       '/components/card-wallet',
       '/components/tear-ticket',
+      '/components/passport-stamps',
       '/components/scratch-card',
       '/components/envelope',
       '/components/habit-garden',
