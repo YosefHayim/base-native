@@ -9,6 +9,7 @@ const goodMoment = {
   copiedCount: 3,
   isConsentOpen: false,
   isPageBusy: false,
+  windowHeight: 390,
 }
 
 describe('when somebody may be asked for support', () => {
@@ -26,6 +27,10 @@ describe('when somebody may be asked for support', () => {
 
   test('not while a menu, a dialog or a field is in use', () => {
     expect(isMomentToAsk({ ...goodMoment, isPageBusy: true })).toBe(false)
+  })
+
+  test('not in a window that is too low to show all of it', () => {
+    expect(isMomentToAsk({ ...goodMoment, windowHeight: 300 })).toBe(false)
   })
 })
 
