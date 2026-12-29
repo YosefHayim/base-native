@@ -5,7 +5,7 @@
   "showcaseMinutes": "Minutes",
   "showcaseRead": "Log 10 pages",
   "showcaseUndo": "Undo",
-  "description": "Concentric rings for a few goals that each have their own maximum. The center names the period, and each ring names its goal.",
+  "description": "A ring for each of a few goals, with its own maximum. Every ring starts beside its name, so nobody has to match colors.",
   "centerTitle": "248",
   "centerSubtitle": "Minutes moved",
   "walkLabel": "Walk",

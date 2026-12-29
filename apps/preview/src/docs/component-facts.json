@@ -17,8 +17,8 @@
       "needsSvg": true
     },
     "npx touchmade add activity-gauge": {
-      "files": 22,
-      "kilobytes": 104,
+      "files": 25,
+      "kilobytes": 111,
       "needsSvg": true
     },
     "npx touchmade add address-book": {
@@ -92,7 +92,7 @@
       "needsSvg": false
     },
     "npx touchmade add badge-link": {
-      "files": 18,
+      "files": 19,
       "kilobytes": 69,
       "needsSvg": true
     },

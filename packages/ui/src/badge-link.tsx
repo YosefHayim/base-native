@@ -1,6 +1,3 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
   Pressable,
   type StyleProp,
@@ -9,10 +6,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 
 interface BadgeLinkProps {
   badge: string
@@ -22,45 +21,7 @@ interface BadgeLinkProps {
   entrance?: EntrancePreset
 }
 
-interface PressState {
-  pressed: boolean
-}
-
-function BadgeChevron() {
-  const design = useDesign()
-  const chevronSide = 14
-  const chevronStrokeWidth = 1.5
-
-  return (
-    <Svg height={chevronSide} viewBox="0 0 14 14" width={chevronSide}>
-      <Path
-        d="M5 3 L9 7 L5 11"
-        fill="none"
-        stroke={design.mutedForeground}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={chevronStrokeWidth}
-      />
-    </Svg>
-  )
-}
-
-function BadgeLinkBody({ badge, label }: BadgeLinkProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <>
-      <View style={looks.badgePlate}>
-        <Text style={looks.badge}>{badge}</Text>
-      </View>
-      <Text numberOfLines={1} style={looks.label}>
-        {label}
-      </Text>
-      <BadgeChevron />
-    </>
-  )
-}
-
+// One label in two parts: the filled start says what kind, the rest says what.
 export function BadgeLink({
   badge,
   label,
@@ -69,74 +30,121 @@ export function BadgeLink({
   entrance,
 }: BadgeLinkProps) {
   const looks = useLooks(describeLooks)
-  const press = onPress ?? null
-  const hasPress = press != null
 
-  function pickRowLook({ pressed }: PressState) {
-    if (pressed) {
-      return [looks.row, looks.rowPressed]
-    }
-
-    return looks.row
-  }
-
-  if (hasPress) {
+  if (onPress == null) {
     return (
       <Entrance preset={entrance} style={style}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={press}
-          style={pickRowLook}
-        >
-          <BadgeLinkBody badge={badge} label={label} />
-        </Pressable>
+        <View style={looks.frame}>
+          <BadgeLinkWords badge={badge} label={label} />
+        </View>
       </Entrance>
     )
   }
 
   return (
     <Entrance preset={entrance} style={style}>
-      <View style={looks.row}>
-        <BadgeLinkBody badge={badge} label={label} />
-      </View>
+      <Pressable
+        accessibilityLabel={`${badge} ${label}`}
+        accessibilityRole="button"
+        hitSlop={FINGER_ROOM}
+        style={function pickFrameLook({ pressed }) {
+          return [looks.frame, pressed && looks.pressedFrame]
+        }}
+        onPress={onPress}
+      >
+        <BadgeLinkWords badge={badge} label={label} />
+        <Arrow />
+      </Pressable>
     </Entrance>
   )
 }
 
+function BadgeLinkWords({ badge, label }: { badge: string; label: string }) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <>
+      <View style={looks.kind}>
+        <Text style={looks.kindWords}>{badge}</Text>
+      </View>
+      <Text style={looks.label}>{label}</Text>
+    </>
+  )
+}
+
+// It points to where a press leads, so words without a press have none.
+function Arrow() {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const isRightToLeft = useRightToLeft()
+
+  return (
+    <View
+      aria-hidden={true}
+      style={[looks.arrow, isRightToLeft && looks.mirrored]}
+    >
+      <Svg height={16} viewBox="0 0 16 16" width={16}>
+        <Path
+          d="M3 8h10M9 4l4 4-4 4"
+          fill="none"
+          stroke={design.foreground}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+        />
+      </Svg>
+    </View>
+  )
+}
+
+const FINGER_ROOM = { top: 6, bottom: 6 }
+
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    row: {
+    frame: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'stretch',
       alignSelf: 'flex-start',
       maxWidth: '100%',
-      minHeight: 26,
-      gap: design.actionGap,
-      borderColor: design.border,
-      borderRadius: 13,
+      minHeight: design.controlHeightSmall,
       borderWidth: 1,
-      paddingStart: 2,
-      paddingEnd: design.captionGap,
+      borderColor: design.chosenControl,
+      borderRadius: design.radiusMedium,
+      overflow: 'hidden',
     },
-    rowPressed: {
-      backgroundColor: design.accent,
-    },
-    badgePlate: {
-      justifyContent: 'center',
-      minHeight: 20,
-      paddingHorizontal: design.actionGap,
-      borderRadius: 10,
+    pressedFrame: {
       backgroundColor: design.secondary,
     },
-    badge: {
-      color: design.secondaryForeground,
-      fontSize: 13,
+    kind: {
+      justifyContent: 'center',
+      paddingHorizontal: design.actionGap,
+      backgroundColor: design.chosenControl,
+    },
+    kindWords: {
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
       fontWeight: '600',
     },
+    // Long words take a second line.
     label: {
       flexShrink: 1,
+      alignSelf: 'center',
+      paddingHorizontal: design.actionGap,
+      paddingVertical: 4,
       color: design.foreground,
-      fontSize: 13,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
+      fontWeight: '500',
+    },
+    arrow: {
+      justifyContent: 'center',
+      paddingEnd: design.actionGap,
+    },
+    mirrored: {
+      paddingStart: design.actionGap,
+      paddingEnd: 0,
+      transform: [{ scaleX: -1 }],
     },
   })
 
