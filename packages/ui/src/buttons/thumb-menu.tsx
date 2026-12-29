@@ -551,7 +551,8 @@ export function ThumbMenu(props: ThumbMenuProps) {
       <Pressable
         accessibilityLabel={`${words.actions}, ${label}`}
         accessibilityRole="button"
-        accessibilityState={{ expanded: shownMenu != null, disabled }}
+        aria-expanded={shownMenu != null}
+        aria-disabled={disabled}
         disabled={disabled}
         onBlur={function hideButton() {
           setIsButtonFocused(false)

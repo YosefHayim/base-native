@@ -141,7 +141,7 @@ export function Field({
       <SharedFieldInvalid value={fieldInvalid}>
         <View
           accessibilityRole="group"
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           ref={fieldRef}
           style={fieldStyle}
         >

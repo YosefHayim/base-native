@@ -150,7 +150,7 @@ export function Switch({
         <Pressable
           accessibilityLabel={label}
           accessibilityRole="switch"
-          accessibilityState={{ checked: isOn, disabled: isDisabled }}
+          aria-disabled={isDisabled}
           aria-checked={isOn}
           aria-labelledby={writeLabelId(id)}
           disabled={isDisabled}

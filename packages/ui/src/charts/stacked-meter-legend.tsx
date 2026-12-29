@@ -51,7 +51,7 @@ export function MeterLegend({
           <Pressable
             accessibilityLabel={`${part.label}, ${amount}, ${percent}%`}
             accessibilityRole="button"
-            accessibilityState={{ selected: chosenId == part.id }}
+            aria-selected={chosenId == part.id}
             aria-pressed={chosenId == part.id}
             key={part.id}
             style={[

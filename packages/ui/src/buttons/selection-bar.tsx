@@ -338,7 +338,7 @@ function ActionTile({ action, onPress }: ActionTileProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={onPress}
       style={pickTileLook}

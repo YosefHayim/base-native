@@ -218,7 +218,6 @@ export function MapStopsSheet({
           accessibilityActions={[{ name: 'activate', label: handleLabel }]}
           accessibilityLabel={handleLabel}
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
           accessible={true}
           aria-expanded={open}
           onAccessibilityAction={toggle}

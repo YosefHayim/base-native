@@ -754,7 +754,8 @@ export function Button({
         accessibilityHint={pickHint(isLocked, disabledReason)}
         accessibilityLabel={readSpokenLabel()}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled, busy: isBusy || undefined }}
+        aria-disabled={isDisabled}
+        aria-busy={isBusy || undefined}
         {...describeDisabled(isDisabled, isLocked)}
         hitSlop={readTouchMargin(chosenSize.height)}
         onKeyDown={keepByEscape}

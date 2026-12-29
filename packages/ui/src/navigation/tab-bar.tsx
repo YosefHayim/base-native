@@ -248,7 +248,7 @@ function TabBarTabButton({
     <Pressable
       accessibilityLabel={unreadLabel}
       accessibilityRole="tab"
-      accessibilityState={{ selected: isActive }}
+      aria-selected={isActive}
       onLayout={handleTabLayout}
       onPress={handlePress}
       onPressIn={markerEvents?.onPressIn}

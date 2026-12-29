@@ -205,11 +205,7 @@ export function InputGroup({
     <Entrance preset={entrance} style={looks.fill}>
       <InputGroupSlot value={shared}>
         <InputGroupFieldHost value={keepField}>
-          <View
-            accessibilityState={{ disabled }}
-            role="group"
-            style={groupStyle}
-          >
+          <View aria-disabled={disabled} role="group" style={groupStyle}>
             {buckets.blockStart}
             {buckets.inlineStart}
             {buckets.field}
@@ -287,7 +283,7 @@ export function InputGroupButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked }}
+      aria-disabled={isBlocked}
       onPress={handlePress}
       style={[looks.button, sizeLook, face.plate, disabledLook, style]}
     >
@@ -337,7 +333,7 @@ export function InputGroupInput({
   return (
     <TextInput
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isEditable == false }}
+      aria-disabled={isEditable == false}
       editable={isEditable}
       placeholderTextColor={design.mutedForeground}
       ref={keepField}
@@ -385,7 +381,7 @@ export function InputGroupTextarea({
   return (
     <TextInput
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isEditable == false }}
+      aria-disabled={isEditable == false}
       editable={isEditable}
       multiline={true}
       placeholderTextColor={design.mutedForeground}

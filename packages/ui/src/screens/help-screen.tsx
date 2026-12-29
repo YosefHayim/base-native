@@ -318,7 +318,6 @@ function Question({
       <Pressable
         accessibilityLabel={spokenQuestion}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         style={pickRowLook}
         onPress={function pressRow() {

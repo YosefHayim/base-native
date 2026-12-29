@@ -39,7 +39,7 @@ export function OneChoice({
             key={id}
             accessibilityLabel={spokenLabel}
             accessibilityRole="radio"
-            accessibilityState={{ checked: isChosen, disabled }}
+            aria-disabled={disabled}
             aria-checked={isChosen}
             disabled={disabled}
             style={function pickRowLook({ pressed }) {
@@ -97,7 +97,7 @@ export function ManyChoices({
             key={id}
             accessibilityLabel={label}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: isChosen, disabled }}
+            aria-disabled={disabled}
             aria-checked={isChosen}
             disabled={disabled}
             style={function pickChipLook({ pressed }) {
@@ -172,7 +172,7 @@ export function ScaleChoice({
               key={step}
               accessibilityLabel={spokenLabel}
               accessibilityRole="radio"
-              accessibilityState={{ checked: isChosen, disabled }}
+              aria-disabled={disabled}
               aria-checked={isChosen}
               disabled={disabled}
               style={function pickStepLook({ pressed }) {

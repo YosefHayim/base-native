@@ -162,7 +162,7 @@ function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       style={function pickRoundLook({ pressed }) {
         return [

@@ -64,7 +64,7 @@ function FileRow({ file, isChosen, onChoose }: FileRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      aria-selected={isChosen}
       style={pickRowLook()}
       onPress={handlePress}
     >

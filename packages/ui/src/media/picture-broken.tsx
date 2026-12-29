@@ -36,7 +36,7 @@ export function BrokenPicture({
         accessibilityHint={words.broken}
         accessibilityLabel={spokenButton}
         accessibilityRole="button"
-        accessibilityState={{ busy: retrying }}
+        aria-busy={retrying}
         disabled={retrying}
         hitSlop={readTouchMargin(box)}
         onPress={onTryAgain}

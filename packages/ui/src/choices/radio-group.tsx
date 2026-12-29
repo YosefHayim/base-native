@@ -165,7 +165,7 @@ export function RadioGroupItem({
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: isSelected, disabled: isChoiceBlocked }}
+      aria-disabled={isChoiceBlocked}
       aria-checked={isSelected}
       disabled={isChoiceBlocked}
       style={[looks.choice, isChoiceBlocked && looks.blocked, style]}

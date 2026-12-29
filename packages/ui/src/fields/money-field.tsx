@@ -162,7 +162,7 @@ export function MoneyField({
         <TextInput
           ref={inputRef}
           accessibilityLabel={`${label}, ${currency}`}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           editable={disabled == false}
           keyboardType={pickKeyboard(allowNegative, decimals)}
           placeholder={placeholder ?? formatCents(0, signs, decimals)}

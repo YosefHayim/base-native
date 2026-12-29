@@ -520,7 +520,7 @@ function PullCue({ phase, cues }: PullCueProps) {
     <View
       accessibilityLabel={cue}
       accessibilityLiveRegion={readLiveRegion(isRefreshing)}
-      accessibilityState={{ busy: isRefreshing }}
+      aria-busy={isRefreshing}
       accessible={true}
       style={looks.cue}
     >

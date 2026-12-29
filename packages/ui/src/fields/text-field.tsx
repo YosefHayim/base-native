@@ -64,7 +64,7 @@ export function TextField({
       <TextInput
         accessibilityLabel={label}
         accessibilityLabelledBy={labelId}
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         aria-invalid={isInvalid}
         autoCapitalize={autoCapitalize}
         editable={isDisabled == false}

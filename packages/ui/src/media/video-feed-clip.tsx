@@ -329,7 +329,7 @@ function ActionButton({
     <Pressable
       accessibilityLabel={action.label}
       accessibilityRole="button"
-      accessibilityValue={{ text: action.count?.toLocaleString(locale) ?? '' }}
+      aria-valuetext={action.count?.toLocaleString(locale) ?? ''}
       aria-pressed={action.pressed}
       onLayout={measure}
       onPress={press}

@@ -223,7 +223,8 @@ function LanguageRow({
     <Pressable
       accessibilityLabel={spokenParts.join(', ')}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-checked={isChosen}
+      aria-disabled={disabled}
       disabled={disabled}
       onKeyDown={onKeyDown}
       onPress={function choose() {

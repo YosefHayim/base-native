@@ -446,7 +446,7 @@ function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
     <Pressable
       accessibilityLabel={spokenPlan}
       accessibilityRole="button"
-      accessibilityState={{ selected: chosen }}
+      aria-selected={chosen}
       aria-pressed={chosen}
       onPress={onPress}
       style={[looks.head, { width }]}

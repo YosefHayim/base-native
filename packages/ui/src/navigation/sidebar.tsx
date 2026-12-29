@@ -398,7 +398,7 @@ function SidebarRow({
       ref={stopRef}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickRowLook({ pressed }) {
         return [
@@ -459,7 +459,6 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
     <Pressable
       accessibilityLabel={words.toggleSidebar}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isShown }}
       aria-expanded={isShown}
       style={function pickTriggerLook({ pressed }) {
         return [

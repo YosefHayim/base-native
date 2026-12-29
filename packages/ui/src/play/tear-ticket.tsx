@@ -422,7 +422,7 @@ export function TearTicket({
             ]}
             accessibilityLabel={words.tearOffStub}
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             accessible={true}
             onAccessibilityAction={tearOff}
             onKeyDown={handleKeyDown}

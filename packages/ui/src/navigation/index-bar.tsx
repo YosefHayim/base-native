@@ -393,7 +393,7 @@ function IndexRailLetter({
     <Pressable
       accessibilityLabel={letter}
       accessibilityRole="button"
-      accessibilityState={{ selected: isMarked }}
+      aria-selected={isMarked}
       onPress={handleLetterPress}
       // Touches land on the rail so a drag can cross letters.
       pointerEvents="none"

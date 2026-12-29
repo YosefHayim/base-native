@@ -362,7 +362,7 @@ export function GradientPicker({
         <Pressable
           accessibilityLabel={words.add}
           accessibilityRole="button"
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           disabled={disabled}
           onPress={addUnderFinger}
           style={looks.plate}
@@ -466,7 +466,7 @@ function ColorChoice({
     <Pressable
       accessibilityLabel={color.label}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-disabled={disabled}
       aria-checked={isChosen}
       disabled={disabled}
       onPress={chooseThis}

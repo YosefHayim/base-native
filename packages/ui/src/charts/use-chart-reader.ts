@@ -77,7 +77,7 @@ export function useChartReader({
     readerProps: {
       accessibilityActions: READING_ACTIONS,
       accessibilityLabel: label,
-      accessibilityValue: describeSpokenPlace({
+      ...describeSpokenPlace({
         place: spokenSlot,
         placeCount: slotCount,
         words: spokenReading,
@@ -104,8 +104,13 @@ interface SpokenPlace {
 // A phone takes only whole numbers here, so it gets the words alone.
 export function describeSpokenPlace({ place, placeCount, words }: SpokenPlace) {
   if (Platform.OS == 'web') {
-    return { min: 1, max: placeCount, now: place + 1, text: words }
+    return {
+      'aria-valuemin': 1,
+      'aria-valuemax': placeCount,
+      'aria-valuenow': place + 1,
+      'aria-valuetext': words,
+    }
   }
 
-  return { text: words }
+  return { 'aria-valuetext': words }
 }

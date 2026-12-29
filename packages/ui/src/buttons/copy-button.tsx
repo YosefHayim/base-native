@@ -121,7 +121,7 @@ export function CopyButton({
       <Pressable
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         hitSlop={readTouchMargin(plateHeight)}
         onPress={handlePress}

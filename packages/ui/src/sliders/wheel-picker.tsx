@@ -501,11 +501,9 @@ function WheelColumnLane({
     return (
       <View
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          max: lastPlace,
-          min: 0,
-          now: shownIndex,
-        }}
+        aria-valuemax={lastPlace}
+        aria-valuemin={0}
+        aria-valuenow={shownIndex}
         onKeyDown={turnWithKeys}
         ref={laneHost}
         style={laneLook}
@@ -521,11 +519,9 @@ function WheelColumnLane({
     <View
       accessibilityLabel={laneLabel}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        max: lastPlace,
-        min: 0,
-        now: shownIndex,
-      }}
+      aria-valuemax={lastPlace}
+      aria-valuemin={0}
+      aria-valuenow={shownIndex}
       onKeyDown={turnWithKeys}
       ref={laneHost}
       style={laneLook}

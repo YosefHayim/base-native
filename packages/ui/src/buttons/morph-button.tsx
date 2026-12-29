@@ -170,7 +170,7 @@ export function MorphButton({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: isOpen }}
+        aria-disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup={pickPopup(isMenu)}
         disabled={disabled}

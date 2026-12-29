@@ -145,8 +145,7 @@ export function EntryView({
       <Pressable
         accessibilityLabel={`${entry.name}, ${allFacts}`}
         accessibilityRole={pickRole(canBeChosen)}
-        accessibilityState={{ checked: canBeChosen && chosen }}
-        aria-checked={readChecked(canBeChosen, chosen)}
+        aria-checked={canBeChosen && chosen}
         delayLongPress={320}
         onHoverIn={startTouch}
         onHoverOut={endTouch}
@@ -353,14 +352,6 @@ function pickRole(canBeChosen: boolean) {
   }
 
   return 'button'
-}
-
-function readChecked(canBeChosen: boolean, isChosen: boolean) {
-  if (canBeChosen) {
-    return isChosen
-  }
-
-  return undefined
 }
 
 const ROW_HEIGHT = 60

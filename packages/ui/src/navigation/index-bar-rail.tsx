@@ -153,7 +153,7 @@ export function IndexBarRail({
       accessibilityActions={STEP_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{ text: letter ?? '' }}
+      aria-valuetext={letter ?? ''}
       accessible={true}
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

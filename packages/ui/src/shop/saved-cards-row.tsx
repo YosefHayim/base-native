@@ -139,7 +139,7 @@ export function SavedCardsRow({
       <Pressable
         accessibilityLabel={`${cardName}, ${expiryWords}`}
         accessibilityRole="radio"
-        accessibilityState={{ checked: isChosen, disabled: isExpired }}
+        aria-disabled={isExpired}
         aria-checked={isChosen}
         disabled={isExpired}
         ref={keep}

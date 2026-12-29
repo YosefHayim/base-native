@@ -212,7 +212,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+      aria-disabled={isBlocked}
       aria-expanded={isOpen}
       disabled={isBlocked}
       style={pickPressedLook}

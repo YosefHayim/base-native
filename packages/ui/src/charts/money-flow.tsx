@@ -431,7 +431,7 @@ function FlowNames({
       <Pressable
         accessibilityLabel={spokenWords.join(', ')}
         accessibilityRole="button"
-        accessibilityState={{ selected: isChosen }}
+        aria-selected={isChosen}
         aria-pressed={isChosen}
         key={entry.key}
         onPress={chooseEntry}

@@ -174,7 +174,7 @@ export function SplitButton({
         <View collapsable={false} ref={buttonRef} style={looks.halves}>
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             disabled={disabled}
             hitSlop={{ top: touchMargin, bottom: touchMargin }}
             onPress={onPress}
@@ -195,7 +195,7 @@ export function SplitButton({
           <Pressable
             accessibilityLabel={words.moreOptions}
             accessibilityRole="button"
-            accessibilityState={{ disabled, expanded: isOpen }}
+            aria-disabled={disabled}
             aria-expanded={isOpen}
             aria-haspopup="menu"
             disabled={disabled}

@@ -243,7 +243,6 @@ export function CameraCapture({
           <Pressable
             accessibilityLabel={words.grid}
             accessibilityRole="switch"
-            accessibilityState={{ checked: isGridShown }}
             aria-checked={isGridShown}
             onPress={switchGrid}
             style={[looks.gridButton, isGridShown && looks.gridButtonOn]}
@@ -527,7 +526,7 @@ function ModeRow({
     return (
       <Pressable
         accessibilityRole="radio"
-        accessibilityState={{ checked: isChosen, disabled }}
+        aria-disabled={disabled}
         aria-checked={isChosen}
         disabled={disabled}
         key={possibleMode.id}

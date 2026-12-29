@@ -200,7 +200,7 @@ export function SeatButton({
     <Pressable
       accessibilityLabel={name}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isUnavailable, selected: isChosen }}
+      aria-selected={isChosen}
       aria-disabled={isUnavailable}
       aria-pressed={isChosen}
       onFocus={takeFocus}

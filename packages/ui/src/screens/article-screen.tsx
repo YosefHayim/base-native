@@ -330,7 +330,6 @@ function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       style={looks.sizeButton}
       onPress={onPress}
@@ -372,7 +371,6 @@ function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
             <Pressable
               accessibilityLabel={words[letterSize]}
               accessibilityRole="radio"
-              accessibilityState={{ checked: isChosen }}
               aria-checked={isChosen}
               key={letterSize}
               style={looks.size}

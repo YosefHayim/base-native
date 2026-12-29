@@ -128,22 +128,15 @@ function Status({
     time,
     delay,
   })
-  const spokenValue = {
-    min: 0,
-    max: route.servedCount,
-    now: route.passedCount,
-    text: sentence,
-  }
 
   return (
     <View
       accessibilityLabel={label}
-      accessibilityValue={spokenValue}
       accessible
       aria-label={label}
-      aria-valuemax={spokenValue.max}
-      aria-valuemin={spokenValue.min}
-      aria-valuenow={spokenValue.now}
+      aria-valuemax={route.servedCount}
+      aria-valuemin={0}
+      aria-valuenow={route.passedCount}
       aria-valuetext={sentence}
       role="progressbar"
       style={looks.status}

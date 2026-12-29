@@ -62,7 +62,7 @@ export function CalendarCell({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={describeState(isDisabled, isChosen)}
+      {...describeState(isDisabled, isChosen)}
       aria-pressed={isChosen}
       disabled={isDisabled}
       onKeyDown={keyboard?.onArrowKey}
@@ -80,10 +80,10 @@ export function CalendarCell({
 // "pressed", which a phone doesn't know.
 function describeState(isDisabled: boolean, isChosen: boolean) {
   if (Platform.OS == 'web') {
-    return { disabled: isDisabled }
+    return { 'aria-disabled': isDisabled }
   }
 
-  return { disabled: isDisabled, selected: isChosen }
+  return { 'aria-disabled': isDisabled, 'aria-selected': isChosen }
 }
 
 function pickTabIndex(

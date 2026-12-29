@@ -560,7 +560,8 @@ export function ReactionPicker({
       <Pressable
         accessibilityLabel={`${words.react}, ${label}`}
         accessibilityRole="button"
-        accessibilityState={{ expanded: picker != null, disabled }}
+        aria-expanded={picker != null}
+        aria-disabled={disabled}
         disabled={disabled}
         onBlur={hideButton}
         onFocus={showButton}
