@@ -133,6 +133,7 @@ export type CatalogueHref =
   | '/components/flashcards'
   | '/components/interval-timer'
   | '/components/frozen-card'
+  | '/components/shredder'
   | '/components/location-picker'
   | '/components/section-list'
   | '/components/pill-pack'
@@ -505,6 +506,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Flashcards', '/components/flashcards'),
   createLiveCard('Interval timer', '/components/interval-timer'),
   createLiveCard('Frozen card', '/components/frozen-card'),
+  createLiveCard('Shredder', '/components/shredder'),
   createLiveCard('Location picker', '/components/location-picker'),
   createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),

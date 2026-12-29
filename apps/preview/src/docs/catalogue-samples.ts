@@ -259,6 +259,7 @@ import { ShareSheetSample } from './samples/share-sheet-sample'
 import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
 import { ShowMoreSample } from './samples/show-more-sample'
+import { ShredderSample } from './samples/shredder-sample'
 import { SidebarSample } from './samples/sidebar-sample'
 import { SignInScreenSample } from './samples/sign-in-screen-sample'
 import { SignUpScreenSample } from './samples/sign-up-screen-sample'
@@ -467,6 +468,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/flashcards': FlashcardsSample,
   '/components/interval-timer': IntervalTimerSample,
   '/components/frozen-card': FrozenCardSample,
+  '/components/shredder': ShredderSample,
   '/components/location-picker': LocationPickerSample,
   '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,

@@ -222,6 +222,21 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2200 },
   ],
+  shredder: [
+    { wait: 700 },
+    {
+      pull: 'Shred, Offer letter',
+      through: [
+        { x: 0.5, y: 0.2 },
+        { x: 0.5, y: 0.35 },
+        { x: 0.5, y: 0.6 },
+        { x: 0.5, y: 0.9 },
+      ],
+    },
+    { wait: 3200 },
+    { press: 'Print it again' },
+    { wait: 900 },
+  ],
   'scratch-card': [
     { wait: 600 },
     {

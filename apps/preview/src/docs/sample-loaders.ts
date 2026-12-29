@@ -440,6 +440,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/frozen-card'() {
     return (await import('./samples/frozen-card-sample')).FrozenCardSample
   },
+  async '/components/shredder'() {
+    return (await import('./samples/shredder-sample')).ShredderSample
+  },
   async '/components/location-picker'() {
     return (await import('./samples/location-picker-sample'))
       .LocationPickerSample

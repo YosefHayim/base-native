@@ -257,6 +257,7 @@ import { shareSheetPlayground } from './playgrounds/share-sheet'
 import { sheetPlayground } from './playgrounds/sheet'
 import { shimmerTextPlayground } from './playgrounds/shimmer-text'
 import { showMorePlayground } from './playgrounds/show-more'
+import { shredderPlayground } from './playgrounds/shredder'
 import { sidebarPlayground } from './playgrounds/sidebar'
 import { signInScreenPlayground } from './playgrounds/sign-in-screen'
 import { signUpScreenPlayground } from './playgrounds/sign-up-screen'
@@ -486,6 +487,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/flashcards': flashcardsPlayground,
   '/components/interval-timer': intervalTimerPlayground,
   '/components/frozen-card': frozenCardPlayground,
+  '/components/shredder': shredderPlayground,
   '/components/location-picker': locationPickerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,

@@ -242,6 +242,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/flashcards',
       '/components/interval-timer',
       '/components/frozen-card',
+      '/components/shredder',
     ],
   },
   {
