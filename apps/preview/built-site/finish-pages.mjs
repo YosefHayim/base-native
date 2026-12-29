@@ -12,6 +12,8 @@ const MOVED_ADDRESSES = [
   { file: 'components/bottom-sheet', to: '/components/sheet' },
   { file: 'components/drawer', to: '/components/sheet' },
   { file: 'components/sortable-table', to: '/components/data-table' },
+  { file: 'components/card-header', to: '/components/profile-header' },
+  { file: 'components/badge-group', to: '/components/badge-link' },
   { file: 'theme', to: '/design' },
 ]
 

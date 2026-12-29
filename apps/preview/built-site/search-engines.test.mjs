@@ -13,6 +13,8 @@ const OLD_ADDRESSES = [
   '/components/bottom-sheet',
   '/components/drawer',
   '/components/sortable-table',
+  '/components/card-header',
+  '/components/badge-group',
   '/theme',
 ]
 
