@@ -1,11 +1,5 @@
-import { useEffect, useState } from 'react'
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { useState } from 'react'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
 import type { Design } from './design'
@@ -13,9 +7,8 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
 import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
-import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import { useReducedMotion } from './use-reduced-motion'
+import { useGlidingPlace } from './use-gliding-place'
 
 interface PlayerLineProps {
   player: RankedPlayer
@@ -32,12 +25,6 @@ interface LeaderboardRowProps extends PlayerLineProps {
 
 interface MovedMarkProps {
   moved: number
-}
-
-interface Glide {
-  place: Animated.Value
-  to: number
-  isMotionReduced: boolean
 }
 
 export function LeaderboardRow({ top, ...line }: LeaderboardRowProps) {
@@ -158,44 +145,6 @@ function MovedMark({ moved }: MovedMarkProps) {
       <Text style={[looks.movedCount, { color: ink }]}>{Math.abs(moved)}</Text>
     </View>
   )
-}
-
-export function useGlidingPlace(top: number): Animated.Value {
-  const isMotionReduced = useReducedMotion()
-  const place = useAnimatedValue(top)
-
-  useEffect(
-    function glideToPlace() {
-      const glide = createGlide({ place, to: top, isMotionReduced })
-
-      glide.start()
-
-      return function stopGlide() {
-        glide.stop()
-      }
-    },
-    [isMotionReduced, place, top],
-  )
-
-  return place
-}
-
-export function createGlide({ place, to, isMotionReduced }: Glide) {
-  if (isMotionReduced) {
-    return Animated.timing(place, {
-      toValue: to,
-      duration: 0,
-      useNativeDriver: canUseNativeDriver(),
-    })
-  }
-
-  return Animated.spring(place, {
-    toValue: to,
-    stiffness: 170,
-    damping: 24,
-    mass: 1,
-    useNativeDriver: canUseNativeDriver(),
-  })
 }
 
 function describeLooks(design: Design) {

@@ -82,7 +82,7 @@ export function TimelineBar({
 }: TimelineBarProps) {
   const looks = useLooks(describeLooks)
   const { labels, writer, isChangeable, isPressable } = tools
-  const { left, width } = useGlide(place, isHeld)
+  const { left, width } = useBarGlide(place, isHeld)
   const { isPointedAt, pointerParts } = usePointedAt()
   const progress = Math.max(0, Math.min(1, task.progress ?? 0))
   const isTouchable = isChangeable || isPressable
@@ -272,7 +272,7 @@ export function TimelineBar({
   )
 }
 
-function useGlide({ left, width }: BarPlace, isHeld: boolean) {
+function useBarGlide({ left, width }: BarPlace, isHeld: boolean) {
   const timeScale = useTimeScale()
   const leftValue = useAnimatedValue(left)
   const widthValue = useAnimatedValue(width)

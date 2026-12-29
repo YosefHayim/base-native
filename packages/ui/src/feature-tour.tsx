@@ -270,8 +270,8 @@ function TourStage({
 
   const cardLook = {
     width: cardSize.width,
-    left: useGlide(cardStart, measuredPlace),
-    top: useGlide(cardPlace.y, measuredPlace),
+    left: useTourGlide(cardStart, measuredPlace),
+    top: useTourGlide(cardPlace.y, measuredPlace),
   }
 
   return (
@@ -360,10 +360,10 @@ function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
   const top = target.y - SPOTLIGHT_ROOM
 
   const placeLook = {
-    left: useGlide(left, place),
-    top: useGlide(top, place),
-    width: useGlide(width, place),
-    height: useGlide(height, place),
+    left: useTourGlide(left, place),
+    top: useTourGlide(top, place),
+    width: useTourGlide(width, place),
+    height: useTourGlide(height, place),
   }
 
   return <Animated.View style={[looks.spotlight, placeLook]} />
@@ -371,7 +371,7 @@ function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
 
 // Travels when the step changes. When the page scrolls or gets another size it
 // is there at once.
-function useGlide(goal: number, place: number): Animated.Value {
+function useTourGlide(goal: number, place: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const shownPlace = useRef(place)

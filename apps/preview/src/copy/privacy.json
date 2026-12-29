@@ -1,14 +1,14 @@
 {
   "title": "Privacy",
   "description": "What this website counts, what it keeps in your browser, and who else sees your visit.",
-  "changed": "Last changed on 28 December 2026",
+  "changed": "Last changed on 29 December 2026",
   "responsible": {
     "title": "Who is responsible",
     "line": "Touchmade runs touchmade.dev and decides what happens with your data. Write to us about anything on this page."
   },
   "counting": {
-    "title": "Counting visits, only after your OK",
-    "line": "Before you press OK nothing is counted, and nothing is kept in your browser for it. A No changes nothing on the website.",
+    "title": "Counting visits with a note, only after your OK",
+    "line": "Before you press OK we keep no note in your browser, and PostHog, the company that counts with it, gets nothing. A No changes nothing on the website.",
     "points": [
       {
         "name": "Visits",
@@ -52,11 +52,11 @@
       },
       {
         "name": "How long",
-        "text": "The counts for about 1 year. Your OK ends after 6 months, and nothing is counted from then on. At your next visit the number is removed, and we ask again."
+        "text": "The counts for about 1 year. Your OK ends after 6 months, and PostHog gets nothing from then on. At your next visit the number is removed, and we ask again."
       },
       {
         "name": "Taking it back",
-        "text": "Press Cookie settings at the end of any page, then No. The counting stops and the number is removed at once. What was counted before stays until its year is over."
+        "text": "Press Cookie settings at the end of any page, then No. PostHog gets nothing more and the number is removed at once. What was counted before stays until its year is over."
       },
       {
         "name": "Deleting it",
@@ -64,7 +64,29 @@
       },
       {
         "name": "Browsers that say No",
-        "text": "If your browser asks websites not to track you, that is a No. You are not asked and not counted."
+        "text": "If your browser asks websites not to track you, that is a No. You are not asked, we keep no note, and PostHog gets nothing."
+      }
+    ]
+  },
+  "pageTotals": {
+    "title": "Counting opened pages, without a note",
+    "line": "Cloudflare also counts how often a page is opened. It needs no note in your browser for that, so it also counts after a No and in a browser that asks not to be tracked. It can’t tell us whether you were here before.",
+    "points": [
+      {
+        "name": "What is counted",
+        "text": "The address of the page and of the page you came from, both without the part behind the question mark. Your country, your browser, your device and its system, and how fast the page loaded and answered, with the part of the page that was slowest, the kind of press it answered, and how much memory it used."
+      },
+      {
+        "name": "Why",
+        "text": "To see which pages are read, from where people find us, and whether the website is fast."
+      },
+      {
+        "name": "Legal ground",
+        "text": "Our legitimate interest in knowing how the website is used, Article 6(1)(f) of the GDPR. You can object, see Your rights. Many browsers that block trackers block this count too."
+      },
+      {
+        "name": "Who gets it",
+        "text": "Cloudflare, which delivers our pages anyway and so sees your internet address with each of them. It decides how long it keeps the counts. We only see totals."
       }
     ]
   },

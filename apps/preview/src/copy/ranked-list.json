@@ -1,0 +1,142 @@
+{
+  "title": "Ranked list",
+  "description": "Rows sorted by amount, each with its bar. Equal amounts share a place, a loss reaches to the other side of zero, and rows glide when their order changes.",
+  "showcaseTitle": "Best sellers",
+  "showcaseLine": "Pottery shop in April 2027",
+  "showcaseLabel": "Sales by product",
+  "showcaseStart": "This week",
+  "showcaseWeeks": [
+    {
+      "name": "This week",
+      "rows": [
+        { "name": "Blue mug", "amount": 1840 },
+        { "name": "Large bowl", "amount": 1420 },
+        { "name": "Vase", "amount": 960 },
+        { "name": "Plate", "amount": 960 },
+        { "name": "Teapot", "amount": 610 },
+        { "name": "Egg cup", "amount": 145 },
+        { "name": "Spoon rest", "amount": 38 }
+      ]
+    },
+    {
+      "name": "Last week",
+      "rows": [
+        { "name": "Blue mug", "amount": 1130 },
+        { "name": "Large bowl", "amount": 1510 },
+        { "name": "Vase", "amount": 420 },
+        { "name": "Plate", "amount": 1275 },
+        { "name": "Teapot", "amount": 1390 },
+        { "name": "Egg cup", "amount": 210 },
+        { "name": "Spoon rest", "amount": 64 }
+      ]
+    }
+  ],
+  "sampleLabel": "Kilometres run",
+  "sampleRows": [
+    { "name": "Noa", "amount": 84 },
+    { "name": "Ben", "amount": 61 },
+    { "name": "Lea", "amount": 61 },
+    { "name": "Max", "amount": 27 }
+  ],
+  "zeroTitle": "Around zero",
+  "zeroNote": "Every bar starts at the same thin line, which is zero. Profits and losses have no share of a whole, so none is shown.",
+  "lossName": "Profits and losses",
+  "lossLine": "A loss reaches to the other side, on the same scale",
+  "lossLabel": "Result by shop",
+  "lossRows": [
+    { "name": "Harbour", "amount": 6200 },
+    { "name": "Station", "amount": 2450 },
+    { "name": "Airport", "amount": 0 },
+    { "name": "Old town", "amount": -1900 }
+  ],
+  "onlyLossName": "Losses alone",
+  "onlyLossLine": "The smallest loss is on top",
+  "onlyLossLabel": "Result by fair",
+  "onlyLossRows": [
+    { "name": "Spring fair", "amount": -320 },
+    { "name": "Night market", "amount": -1240 },
+    { "name": "Craft week", "amount": -780 }
+  ],
+  "amountTitle": "Many, few and none",
+  "amountNote": "The first rows are enough to compare. A button opens the rest.",
+  "manyName": "Many rows",
+  "manyApi": "mostRows={3}",
+  "manyLabel": "Visits by city",
+  "manyRows": [
+    { "name": "Lisbon", "amount": 18420 },
+    { "name": "Llanfairpwllgwyngyll by the sea", "amount": 12050 },
+    { "name": "Porto", "amount": 9310 },
+    { "name": "Braga", "amount": 4120 },
+    { "name": "Faro", "amount": 1980 },
+    { "name": "Tomar", "amount": 6 }
+  ],
+  "oneName": "One row",
+  "oneLine": "Its bar is full, because nothing is larger",
+  "oneLabel": "Orders by country",
+  "oneRows": [{ "name": "Portugal", "amount": 12 }],
+  "emptyName": "Nothing yet",
+  "emptyApi": "rows={[]}",
+  "emptyLabel": "Orders by country",
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "rightToLeftLabel": "רווח לפי סניף",
+  "rightToLeftRows": [
+    { "name": "חיפה", "amount": 5400 },
+    { "name": "תל אביב", "amount": 3150 },
+    { "name": "אילת", "amount": -900 }
+  ],
+  "rightToLeftWords": {
+    "behindNext": "פחות מהבא בתור",
+    "aheadOfNext": "יותר מהבא בתור"
+  },
+  "installCommand": "npx touchmade add ranked-list",
+  "manualImport": "import { RankedList } from 'touchmade/ranked-list'",
+  "codeSample": "import { RankedList } from 'touchmade/ranked-list'\n\nconst sales = [\n  { name: 'Blue mug', amount: 1840 },\n  { name: 'Vase', amount: 960 },\n  { name: 'Large bowl', amount: 1420 },\n]\n\nfunction writeDollars(amount: number) {\n  return `$${amount.toLocaleString('en')}`\n}\n\nexport function BestSellers() {\n  return (\n    <RankedList\n      formatValue={writeDollars}\n      label=\"Sales by product\"\n      rows={sales}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the list. Required."
+    },
+    {
+      "name": "rows",
+      "kind": "readonly RankedListRow[]",
+      "notes": "In any order, each with a name of its own, an amount and, if you like, a color. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Name of the row whose details are open, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "Name of the row that is open at the start. Default is the first place."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(rowName: string) => void",
+      "notes": "Runs with the name of the row somebody presses."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes an amount. Default is the plain number."
+    },
+    {
+      "name": "mostRows",
+      "kind": "number",
+      "notes": "How many rows are shown until somebody opens the rest. Default 5."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<RankedListWords>",
+      "notes": "The words around the list, such as Show fewer. Each one you leave out stays English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

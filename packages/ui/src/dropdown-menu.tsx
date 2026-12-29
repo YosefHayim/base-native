@@ -55,10 +55,6 @@ interface DropdownMenuProps {
   entrance?: EntrancePreset
 }
 
-interface DropdownMenuPortalProps {
-  children: ReactNode
-}
-
 interface DropdownMenuTriggerProps {
   children: ReactNode
   label?: string
@@ -168,10 +164,6 @@ export function DropdownMenuContent({
       </sharedCloseMenu.Provider>
     </FloatingPanel>
   )
-}
-
-export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
-  return children
 }
 
 function describeLooks(design: Design) {

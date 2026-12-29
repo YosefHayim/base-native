@@ -9,7 +9,6 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
-  ContextMenuPortal,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
@@ -71,47 +70,45 @@ function ContextMenuVariants() {
         <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
       </ContextMenuTrigger>
 
-      <ContextMenuPortal>
-        <ContextMenuContent>
-          <ContextMenuLabel>{copy.menuLabel}</ContextMenuLabel>
+      <ContextMenuContent>
+        <ContextMenuLabel>{copy.menuLabel}</ContextMenuLabel>
 
-          <ContextMenuGroup>
-            <ContextMenuItem>
-              {copy.firstAction}
+        <ContextMenuGroup>
+          <ContextMenuItem>
+            {copy.firstAction}
 
-              <ContextMenuShortcut>{copy.copyShortcut}</ContextMenuShortcut>
-            </ContextMenuItem>
+            <ContextMenuShortcut>{copy.copyShortcut}</ContextMenuShortcut>
+          </ContextMenuItem>
 
-            <ContextMenuItem variant="destructive">
-              {copy.deleteAction}
-            </ContextMenuItem>
-          </ContextMenuGroup>
+          <ContextMenuItem variant="destructive">
+            {copy.deleteAction}
+          </ContextMenuItem>
+        </ContextMenuGroup>
 
-          <ContextMenuSeparator />
+        <ContextMenuSeparator />
 
-          <ContextMenuCheckboxItem
-            checked={isShown}
-            onCheckedChange={handleCheckedChange}
-          >
-            {copy.checkboxLabel}
-          </ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem
+          checked={isShown}
+          onCheckedChange={handleCheckedChange}
+        >
+          {copy.checkboxLabel}
+        </ContextMenuCheckboxItem>
 
-          <ContextMenuRadioGroup
-            value={pickedChoice}
-            onValueChange={handleChoiceChange}
-          >
-            {MENU_CHOICES.map(showMenuChoice)}
-          </ContextMenuRadioGroup>
+        <ContextMenuRadioGroup
+          value={pickedChoice}
+          onValueChange={handleChoiceChange}
+        >
+          {MENU_CHOICES.map(showMenuChoice)}
+        </ContextMenuRadioGroup>
 
-          <ContextMenuSub>
-            <ContextMenuSubTrigger>{copy.moreAction}</ContextMenuSubTrigger>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>{copy.moreAction}</ContextMenuSubTrigger>
 
-            <ContextMenuSubContent>
-              <ContextMenuItem>{copy.shareAction}</ContextMenuItem>
-            </ContextMenuSubContent>
-          </ContextMenuSub>
-        </ContextMenuContent>
-      </ContextMenuPortal>
+          <ContextMenuSubContent>
+            <ContextMenuItem>{copy.shareAction}</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+      </ContextMenuContent>
     </ContextMenu>
   )
 }

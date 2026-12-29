@@ -10,7 +10,6 @@ import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { createGlide } from './leaderboard-row'
 import {
   PODIUM_PLACES,
   type RankedPlayer,
@@ -19,6 +18,7 @@ import {
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { createGlide } from './use-gliding-place'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 

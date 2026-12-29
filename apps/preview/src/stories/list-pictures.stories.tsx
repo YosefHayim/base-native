@@ -4,7 +4,6 @@ import { expect, screen, waitFor } from 'storybook/test'
 import {
   AlertDialog,
   AlertDialogContent,
-  AlertDialogPortal,
   AlertDialogTitle,
 } from 'touchmade/alert-dialog'
 import { Command, CommandList } from 'touchmade/command'
@@ -123,11 +122,9 @@ function SideBySide({ control }: SideBySideProps) {
         <>
           <AlertDialogSample />
           <AlertDialog defaultOpen>
-            <AlertDialogPortal>
-              <AlertDialogContent>
-                <AlertDialogTitle>{REAL_WORDS}</AlertDialogTitle>
-              </AlertDialogContent>
-            </AlertDialogPortal>
+            <AlertDialogContent>
+              <AlertDialogTitle>{REAL_WORDS}</AlertDialogTitle>
+            </AlertDialogContent>
           </AlertDialog>
         </>
       )}

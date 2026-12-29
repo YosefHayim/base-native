@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { catalogueEntries, pickLiveEntries } from '../catalogue'
+import { catalogueEntries } from '../catalogue'
 import { cataloguePlaygrounds } from '../catalogue-playgrounds'
 import { fitCard, measureCardWidth } from './card-size'
 import { standsInPhone } from './room-messages'
@@ -74,9 +74,7 @@ describe('the preview card fits what it shows', () => {
   })
 
   test('every whole screen stands in a phone', () => {
-    const screens = pickLiveEntries(catalogueEntries).filter(function isScreen({
-      href,
-    }) {
+    const screens = catalogueEntries.filter(function isScreen({ href }) {
       return cataloguePlaygrounds[href]?.isScreen == true
     })
 

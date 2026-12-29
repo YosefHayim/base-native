@@ -9,6 +9,8 @@ import {
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { RENAMED_COMPONENTS } from './renamed-components.mjs'
+
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
@@ -251,6 +253,24 @@ function measureLikeness(typedName, publishedName) {
 }
 
 function listClosestNames(typedName) {
+  const alikeNames = listAlikeNames(typedName)
+
+  const renamed = RENAMED_COMPONENTS.find(function isOldName({ oldName }) {
+    return oldName == typedName
+  })
+
+  if (renamed == null) {
+    return alikeNames.slice(0, 3)
+  }
+
+  const otherNames = alikeNames.filter(function isAnotherName(name) {
+    return name != renamed.newName
+  })
+
+  return [renamed.newName, ...otherNames].slice(0, 3)
+}
+
+function listAlikeNames(typedName) {
   return listPublishedNames()
     .map(function addLikeness(name) {
       return { name, likeness: measureLikeness(typedName, name) }
@@ -261,7 +281,6 @@ function listClosestNames(typedName) {
     .sort(function putClosestFirst(first, second) {
       return second.likeness - first.likeness
     })
-    .slice(0, 3)
     .map(function readName({ name }) {
       return name
     })

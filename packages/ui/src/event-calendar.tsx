@@ -10,7 +10,6 @@ import {
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { listMonthWeeks, readWeekdayNumber } from './calendar-days'
-import { ChangeLine } from './change-line'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -42,6 +41,7 @@ import {
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
+import { MovedNotice } from './moved-notice'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
@@ -540,7 +540,7 @@ export function EventCalendar({
         </EventCalendarPage>
 
         {changedEvent != null && (
-          <ChangeLine
+          <MovedNotice
             actions={[{ label: allLabels.undo, onPress: takeBack }]}
             key={changedEvent.id}
             title={changedEvent.title}
