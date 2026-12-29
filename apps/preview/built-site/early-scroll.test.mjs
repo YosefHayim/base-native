@@ -161,7 +161,7 @@ function describeEarlyScroll() {
       })
 
       const start = Date.now()
-      const say = (text) => console.log(`NOTE ${Date.now() - start} ${text}`)
+      const say = (text) => process._rawDebug(`NOTE ${Date.now() - start} ${text}`)
 
       page.on('console', (message) => say(`console ${message.text().slice(0, 500)}`))
       page.on('pageerror', (error) => say(`error ${error.message.slice(0, 500)}`))

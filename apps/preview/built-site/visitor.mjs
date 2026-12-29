@@ -1,3 +1,4 @@
+import { spyOn } from './spy.mjs'
 import { afterAll, afterEach, beforeAll, expect } from 'vitest'
 
 import { PROJECT_KEY } from '../src/statistics/settings.ts'
@@ -75,6 +76,7 @@ export async function startVisit({
   // While this picture is on its way, the page is still loading.
   const slowPicture = Promise.withResolvers()
 
+  await spyOn(page, 'visitor')
   page.on('pageerror', function noteFailure(error) {
     failures.push(error.message)
   })

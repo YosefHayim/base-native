@@ -42,4 +42,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview exec sh -c 'pnpm facts && expo export -p web && node -e "import(\"./built-site/shorten-script-lists.mjs\").then((m) => m.shortenScriptLists())"'
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts early-scroll --retry=0 -t 'on /components, a page'
+        run: pnpm exec vitest run --config built-site/vitest.config.mts early-scroll visitor-changes-answer front-page-forward --retry=0 -t 'on /components, a page|a No stops a count|beside a part at (1440 in light|390 in dark)'

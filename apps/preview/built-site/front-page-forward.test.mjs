@@ -1,3 +1,4 @@
+import { spyOn } from './spy.mjs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { PROJECT_KEY } from '../src/statistics/settings.ts'
@@ -50,6 +51,7 @@ async function bringForward(page, partName) {
 async function openAskingFrontPage({ viewport, theme }) {
   const page = await site.browser.newPage({ viewport })
 
+  await spyOn(page, 'front')
   await page.addInitScript(function rememberTheme(themeMode) {
     localStorage.setItem('touchmade-theme', themeMode)
   }, theme)
@@ -400,11 +402,15 @@ describe('a part in the middle of the front page', function describeForwardPart(
     'the question about counting visits can be answered beside a part at $viewport.width in $theme',
     async function keepsQuestion({ viewport, theme }) {
       const page = await openAskingFrontPage({ viewport, theme })
+      const say = (text) => process._rawDebug(`NOTE front ${Date.now() % 100000} ${text}`)
+      say('opened')
       const question = page.locator('.consent-card')
       const pageTheme = await page.locator('html').getAttribute('data-theme')
 
+      say('step 1')
       expect(pageTheme).toBe(theme)
 
+      say('step 2')
       await page
         .getByRole('button', { name: 'Try Order tracking screen' })
         .focus()
@@ -412,8 +418,10 @@ describe('a part in the middle of the front page', function describeForwardPart(
       await page.locator('#root [inert] #rows-scene').waitFor()
       await waitForWholePart(page)
 
+      say('step 3')
       const place = await question.boundingBox()
 
+      say('step 4')
       for (const covered of [
         '#forward-middle [data-body]',
         '#forward-words [role=button]',
@@ -423,22 +431,27 @@ describe('a part in the middle of the front page', function describeForwardPart(
       ]) {
         const { y, height } = await page.locator(covered).last().boundingBox()
 
+      say('step 5')
         expect(y + height, covered).toBeLessThanOrEqual(place.y)
       }
 
+      say('step 6')
       const partBefore = await page
         .locator('#forward-middle [data-body]')
         .boundingBox()
 
+      say('step 7')
       await question.getByRole('button').last().click()
       await question.waitFor({ state: 'detached' })
 
+      say('step 8')
       // The part takes the room that the question has left.
       await expect
         .poll(async function readPartHeight() {
           const part = page.locator('#forward-middle [data-body]')
           const { height } = await part.boundingBox()
 
+      say('step 9')
           return height
         })
         .toBeGreaterThan(partBefore.height)
