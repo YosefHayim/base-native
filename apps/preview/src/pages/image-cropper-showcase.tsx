@@ -41,7 +41,7 @@ export function ImageCropperShowcase() {
 
       <ImageCropper
         disabled={isSaved}
-        labels={{ photo: copy.showcasePhoto }}
+        words={{ photo: copy.showcasePhoto }}
         onValueChange={setCrop}
         photoRatio={RIDGE_PHOTO_RATIO}
         picture={<RidgePhoto />}

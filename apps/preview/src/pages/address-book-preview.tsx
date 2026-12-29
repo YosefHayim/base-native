@@ -43,7 +43,7 @@ export function AddressBookPreview() {
                 addresses={[hebrewHome, office]}
                 defaultValue={hebrewHome.id}
                 label={copy.hebrewLabel}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 onAddPress={exampleApp.opensAnotherScreen}
                 onEditPress={exampleApp.opensAnotherScreen}
                 onRemove={exampleApp.saysYes}

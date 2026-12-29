@@ -30,7 +30,7 @@
   "longName": "Very long words and a large amount",
   "longApi": "amount={123456789}",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={{…}}",
+  "hebrewApi": "words={{…}}",
   "hebrewTo": "מאיה",
   "hebrewFrom": "דן ורות",
   "hebrewMessage": "תקני את הקומקום הכחול שאת מסתכלת עליו כל פעם. מזל טוב!",
@@ -121,8 +121,8 @@
       "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
     },
     {
-      "name": "labels",
-      "kind": "Partial<GiftCardLabels>",
+      "name": "words",
+      "kind": "Partial<GiftCardWords>",
       "notes": "Other words for giftCard, open, scratchForCode, showCode, empty, forName, fromName, leftOf, until and ended."
     },
     {

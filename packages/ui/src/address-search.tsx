@@ -6,10 +6,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   AddressSearchBox,
-  type AddressSearchBoxLabels,
+  type AddressSearchBoxWords,
 } from './address-search-box'
 import { AddressSearchFields } from './address-search-fields'
 import {
@@ -24,6 +23,7 @@ import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -35,7 +35,7 @@ export type {
 } from './address-search-rules'
 export { listMissingParts } from './address-search-rules'
 
-export interface AddressSearchLabels extends AddressSearchBoxLabels {
+export interface AddressSearchFieldWords extends AddressSearchBoxWords {
   searchAgain: string
   optional: string
 }
@@ -47,7 +47,7 @@ declare module './language' {
   }
 }
 
-interface AddressSearchWords extends AddressSearchLabels {
+interface AddressSearchWords extends AddressSearchFieldWords {
   address: string
   startTyping: string
   street: string
@@ -99,7 +99,7 @@ interface AddressSearchProps {
   unitWords?: readonly string[]
   // Under the results. Some address services ask for their name there.
   attribution?: ReactNode
-  labels?: Partial<AddressSearchLabels>
+  words?: SomeWords<AddressSearchWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -116,24 +116,24 @@ export function AddressSearch({
   placeholder: ownPlaceholder,
   unitWords = ENGLISH_UNIT_WORDS,
   attribution,
-  labels: ownLabels,
+  words: ownWords,
   style,
   entrance,
 }: AddressSearchProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('addressSearch', englishWords, {
-    ...ownLabels,
-    address: ownLabel,
-    startTyping: ownPlaceholder,
+  const words = useWords('addressSearch', englishWords, {
+    ...ownWords,
+    address: ownLabel ?? ownWords?.address,
+    startTyping: ownPlaceholder ?? ownWords?.startTyping,
   })
-  const label = labels.address
-  const placeholder = labels.startTyping
+  const label = words.address
+  const placeholder = words.startTyping
   const translatedFields: readonly AddressField[] = [
-    { part: 'street', label: labels.street },
-    { part: 'extra', label: labels.apartment, optional: true },
-    { part: 'city', label: labels.city },
-    { part: 'region', label: labels.state, width: 'half' },
-    { part: 'postalCode', label: labels.zipCode, width: 'half' },
+    { part: 'street', label: words.street },
+    { part: 'extra', label: words.apartment, optional: true },
+    { part: 'city', label: words.city },
+    { part: 'region', label: words.state, width: 'half' },
+    { part: 'postalCode', label: words.zipCode, width: 'half' },
   ]
   const fields = ownFields ?? translatedFields
 
@@ -188,7 +188,7 @@ export function AddressSearch({
           <AddressSearchBox
             attribution={attribution}
             label={label}
-            labels={labels}
+            words={words}
             placeholder={placeholder}
             startWords={startWords}
             unitWords={unitWords}
@@ -210,7 +210,7 @@ export function AddressSearch({
           <Text style={looks.title}>{label}</Text>
           <Button
             entrance="none"
-            label={labels.searchAgain}
+            label={words.searchAgain}
             size="sm"
             style={looks.searchAgain}
             variant="ghost"
@@ -222,7 +222,7 @@ export function AddressSearch({
           address={address}
           errors={errors}
           fields={fields}
-          optionalLabel={labels.optional}
+          optionalLabel={words.optional}
           startPart={startPart}
           onAddressChange={changeAddress}
         />

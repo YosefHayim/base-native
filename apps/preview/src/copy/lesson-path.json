@@ -91,14 +91,9 @@
       "notes": "Runs with the pressed step. Done steps and the next one can be pressed."
     },
     {
-      "name": "startLabel",
-      "kind": "string",
-      "notes": "The word on the next step. Default Start."
-    },
-    {
-      "name": "describeStep",
-      "kind": "(step: LessonStep, state: LessonStepState) => string",
-      "notes": "What a screen reader says for a step. The state is done, current or locked."
+      "name": "words",
+      "kind": "Partial<LessonPathWords>",
+      "notes": "Replace only the words you want: start, doneStep, nextStep and lockedStep. The others stay English."
     },
     {
       "name": "style",

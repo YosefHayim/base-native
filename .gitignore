@@ -7,4 +7,7 @@ expo-env.d.ts
 ios
 android
 
+# Written by `pnpm --filter preview facts`, before every build of the website.
+apps/preview/public/assistant-facts.json
+
 .worktrees

@@ -39,9 +39,8 @@ export function PriceTugPreview() {
             defaultValue={1750}
             label={copy.sellerName}
             step={25}
-            theirLabel={copy.sellerTheirs}
+            words={{ theirAsk: copy.sellerTheirs, yourOffer: copy.sellerYours }}
             theirPrice={1500}
-            yourLabel={copy.sellerYours}
             yourPrice={1850}
           />
         </SampleCase>
@@ -52,9 +51,8 @@ export function PriceTugPreview() {
             formatPrice={writeRate}
             label={copy.formatName}
             step={0.5}
-            theirLabel={copy.formatTheirs}
+            words={{ theirAsk: copy.formatTheirs, yourOffer: copy.formatYours }}
             theirPrice={6}
-            yourLabel={copy.formatYours}
             yourPrice={2.5}
           />
         </SampleCase>

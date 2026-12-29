@@ -91,7 +91,7 @@ export function KeyPlate({ label, keyText, words, onCopy }: KeyPlateProps) {
           </View>
           {canCopyText(onCopy) && (
             <CopyButton
-              copiedLabel={words.copied}
+              words={{ copied: words.copied }}
               entrance="none"
               label={words.copy}
               size="lg"

@@ -21,6 +21,7 @@ import { useTappedHearts } from './double-tap-like-touches'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -42,8 +43,7 @@ interface DoubleTapLikeProps {
   size?: DoubleTapLikeSize
   color?: string
   disabled?: boolean
-  likeLabel?: string
-  unlikeLabel?: string
+  words?: SomeWords<DoubleTapLikeWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -86,15 +86,11 @@ export function DoubleTapLike({
   size = 'md',
   color = HEART_RED,
   disabled = false,
-  likeLabel,
-  unlikeLabel,
+  words: ownWords,
   style,
   entrance,
 }: DoubleTapLikeProps) {
-  const words = useWords('doubleTapLike', englishWords, {
-    like: likeLabel,
-    unlike: unlikeLabel,
-  })
+  const words = useWords('doubleTapLike', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const [storedLiked, setStoredLiked] = useState(defaultLiked)

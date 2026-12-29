@@ -38,10 +38,10 @@ export function TypingDotsPreview() {
         <SampleCase api={copy.ownWordsApi} name={copy.ownWordsName} span="half">
           <TypingDots
             avatars={false}
-            describe={describeCourier}
             layout="line"
             people={ONE_WRITER}
             style={looks.hugging}
+            words={{ oneIsWriting: describeCourier }}
           />
         </SampleCase>
       </SampleGroup>

@@ -40,7 +40,11 @@ import {
   searchEmoji,
   takesSkinTone,
 } from './emoji-picker-grid'
-import { englishEmojiPickerWords } from './emoji-picker-words'
+import {
+  type EmojiPickerWords,
+  englishEmojiPickerWords,
+} from './emoji-picker-words'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -55,11 +59,7 @@ interface EmojiPickerProps {
   recent?: string[]
   skinTone?: EmojiSkinTone
   onSkinToneChange?: (skinTone: EmojiSkinTone) => void
-  groupLabels?: Partial<Record<SectionId, string>>
-  searchLabel?: string
-  emptyLabel?: string
-  skinToneLabel?: string
-  skinToneLabels?: Partial<Record<EmojiSkinTone, string>>
+  words?: SomeWords<EmojiPickerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -78,7 +78,7 @@ interface SectionMark {
 interface ToneChoicesProps {
   emoji: string
   chosenTone: EmojiSkinTone
-  labels: Record<EmojiSkinTone, string>
+  words: Record<EmojiSkinTone, string>
   onPress: (tone: EmojiSkinTone) => void
 }
 
@@ -115,11 +115,7 @@ export function EmojiPicker({
   recent,
   skinTone,
   onSkinToneChange,
-  groupLabels,
-  searchLabel,
-  emptyLabel,
-  skinToneLabel,
-  skinToneLabels,
+  words: ownWords,
   style,
 }: EmojiPickerProps) {
   const design = useDesign()
@@ -144,26 +140,7 @@ export function EmojiPicker({
 
   const tone = skinTone || ownTone
   const recentEmoji = recent || shownOwnRecent
-  const words = useWords('emojiPicker', englishEmojiPickerWords, {
-    searchEmoji: searchLabel,
-    noEmojiFound: emptyLabel,
-    skinTone: skinToneLabel,
-    recent: groupLabels?.recent,
-    smileys: groupLabels?.smileys,
-    people: groupLabels?.people,
-    animals: groupLabels?.animals,
-    food: groupLabels?.food,
-    activities: groupLabels?.activities,
-    travel: groupLabels?.travel,
-    objects: groupLabels?.objects,
-    symbols: groupLabels?.symbols,
-    defaultTone: skinToneLabels?.none,
-    lightTone: skinToneLabels?.light,
-    mediumLightTone: skinToneLabels?.mediumLight,
-    mediumTone: skinToneLabels?.medium,
-    mediumDarkTone: skinToneLabels?.mediumDark,
-    darkTone: skinToneLabels?.dark,
-  })
+  const words = useWords('emojiPicker', englishEmojiPickerWords, ownWords)
   const toneNames: Record<EmojiSkinTone, string> = {
     none: words.defaultTone,
     light: words.lightTone,
@@ -572,7 +549,7 @@ export function EmojiPicker({
           <ToneChoices
             chosenTone={tone}
             emoji={pickToneExample(toneTarget)}
-            labels={toneNames}
+            words={toneNames}
             onPress={chooseTone}
           />
         )}
@@ -668,7 +645,7 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
   )
 }
 
-function ToneChoices({ emoji, chosenTone, labels, onPress }: ToneChoicesProps) {
+function ToneChoices({ emoji, chosenTone, words, onPress }: ToneChoicesProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -676,7 +653,7 @@ function ToneChoices({ emoji, chosenTone, labels, onPress }: ToneChoicesProps) {
       {SKIN_TONES.map(function renderTone(tone) {
         return (
           <Pressable
-            accessibilityLabel={labels[tone]}
+            accessibilityLabel={words[tone]}
             aria-checked={tone == chosenTone}
             key={tone}
             onPress={function chooseThisTone() {

@@ -28,7 +28,7 @@ export const cardRules = [
   // The phone: black glass, a dark edge and a thin line of light metal.
   '.preview-layer[data-in-phone=true]{background:radial-gradient(90% 60% at 50% 18%,var(--docs-surface),var(--docs-fill)),var(--tm-background)}',
   '[data-in-phone=true]>.preview-glass{background:var(--tm-background);box-shadow:0 0 0 6px #050506,0 0 0 7px #3b3a38,0 0 0 8.5px #c9c5bd,0 18px 26px -8px rgba(10,12,20,.4)}',
-  '.preview-phone{position:absolute;color:var(--tm-foreground);font-family:system-ui,sans-serif}',
+  '.preview-phone{position:absolute;color:var(--tm-foreground);font-family:var(--site-font)}',
   '.preview-camera{fill:#000}',
 
   // With less motion the card only fades, and it changes places at once.

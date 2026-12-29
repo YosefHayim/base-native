@@ -27,7 +27,7 @@
   "wordsTitle": "Other words",
   "wordsNote": "Every word can be replaced, also the ones only a screen reader says.",
   "wordsName": "Spanish",
-  "wordsApi": "placeholder=\"Firme aquí\"\nundoLabel=\"Deshacer\"\nclearLabel=\"Borrar\"",
+  "wordsApi": "placeholder=\"Firme aquí\"\nwords={{ undo: 'Deshacer', clear: 'Borrar' }}",
   "spanish": {
     "label": "Firma",
     "placeholder": "Firme aquí",
@@ -86,24 +86,9 @@
       "notes": "Default Sign here. Stands on the line until the first stroke."
     },
     {
-      "name": "undoLabel",
-      "kind": "string",
-      "notes": "Default Undo. Takes back the last stroke."
-    },
-    {
-      "name": "clearLabel",
-      "kind": "string",
-      "notes": "Default Clear. Takes away every stroke."
-    },
-    {
-      "name": "signedLabel",
-      "kind": "string",
-      "notes": "Default signed. Only a screen reader says it."
-    },
-    {
-      "name": "unsignedLabel",
-      "kind": "string",
-      "notes": "Default not signed. Only a screen reader says it."
+      "name": "words",
+      "kind": "Partial<SignaturePadWords>",
+      "notes": "Replace only the words you want: undo, clear, signed and notSigned. The others stay English."
     },
     {
       "name": "style",

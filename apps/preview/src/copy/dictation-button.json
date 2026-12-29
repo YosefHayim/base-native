@@ -81,14 +81,9 @@
       "notes": "What a screen reader says before it listens. Default Dictate."
     },
     {
-      "name": "stopLabel",
-      "kind": "string",
-      "notes": "The same while it listens. Default Stop dictating."
-    },
-    {
-      "name": "listeningLabel",
-      "kind": "string",
-      "notes": "Said aloud when it starts. Default Listening."
+      "name": "words",
+      "kind": "Partial<DictationWords>",
+      "notes": "Replace only the words you want: stopDictating and listening. The others stay English."
     },
     {
       "name": "hidesWhileTyping",

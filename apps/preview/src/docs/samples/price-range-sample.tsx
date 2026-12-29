@@ -13,9 +13,11 @@ export function PriceRangeSample() {
         counts={copy.sampleCounts}
         defaultValue={prices}
         entrance="none"
-        highestLabel={copy.highestLabel}
+        words={{
+          highestPrice: copy.highestLabel,
+          lowestPrice: copy.lowestLabel,
+        }}
         label={copy.sampleLabel}
-        lowestLabel={copy.lowestLabel}
         max={140}
         min={0}
         step={10}

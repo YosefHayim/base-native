@@ -45,4 +45,7 @@ export async function showWithoutPhones() {
     expect(document.getElementById('stage-pictures')?.children).toHaveLength(0)
     expect(document.getElementById('stage-phones')).toBeNull()
   })
+
+  // The settings are loaded only when somebody opens them.
+  await bar.findByRole('complementary', { name: en.playgroundSettings })
 }

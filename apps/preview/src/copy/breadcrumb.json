@@ -88,6 +88,11 @@
       "notes": "Called with the page someone wants to go back to."
     },
     {
+      "name": "words",
+      "kind": "Partial<BreadcrumbWords>",
+      "notes": "Replace only the words you want: breadcrumb and earlierPages. The others stay English."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside."

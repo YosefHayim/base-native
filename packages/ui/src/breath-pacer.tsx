@@ -23,6 +23,7 @@ import {
 } from './breath-pacer-rhythm'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -68,9 +69,7 @@ interface BreathPacerProps {
   pressable?: boolean
   quiet?: boolean
   size?: BreathPacerSize
-  phaseLabels?: Partial<Record<BreathPhase, string>>
-  startLabel?: string
-  pauseLabel?: string
+  words?: SomeWords<BreathPacerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -91,9 +90,7 @@ export function BreathPacer({
   pressable: isPressable = true,
   quiet: isQuiet = false,
   size = 'md',
-  phaseLabels,
-  startLabel,
-  pauseLabel,
+  words: ownWords,
   style,
 }: BreathPacerProps) {
   const looks = useLooks(describeLooks)
@@ -102,11 +99,7 @@ export function BreathPacer({
   const [isPressed, setIsPressed] = useState(false)
 
   const isRunning = running ?? isStartedByPress
-  const words = useWords('breathPacer', englishWords, {
-    ...phaseLabels,
-    start: startLabel,
-    pause: pauseLabel,
-  })
+  const words = useWords('breathPacer', englishWords, ownWords)
   const labels: Record<BreathPhase, string> = {
     in: words.in,
     holdFull: words.holdFull,

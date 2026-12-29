@@ -3,6 +3,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { MovingNumber } from './moving-number'
 import {
@@ -45,8 +46,7 @@ interface RatingBadgeProps {
   value: number
   size?: RatingSize
   variant?: RatingBadgeVariant
-  // The rating in words, read aloud.
-  describeValue?: (rating: string) => string
+  words?: SomeWords<RatingBadgeWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -70,16 +70,14 @@ export function RatingBadge({
   value,
   size = 'md',
   variant = 'dark',
-  describeValue,
+  words: ownWords,
   style,
   entrance,
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const locale = useLocale()
-  const words = useWords('ratingBadge', englishWords, {
-    ratingOfFive: describeValue,
-  })
+  const words = useWords('ratingBadge', englishWords, ownWords)
   const rating = keepRatingInRange(value)
   const shownEntrance = entrance ?? design.motion.entrance
   const litRating = useGlide({

@@ -90,14 +90,9 @@
       "notes": "Taps do nothing. Off by default."
     },
     {
-      "name": "likeLabel",
-      "kind": "string",
-      "notes": "The name of the button and of the screen reader's action. Default Like."
-    },
-    {
-      "name": "unlikeLabel",
-      "kind": "string",
-      "notes": "The same once it is liked. Default Unlike."
+      "name": "words",
+      "kind": "Partial<DoubleTapLikeWords>",
+      "notes": "Replace only the words you want: like and unlike. The others stay English."
     },
     {
       "name": "style",

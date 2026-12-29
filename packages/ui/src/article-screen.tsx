@@ -203,7 +203,7 @@ export function ArticleScreen({
         areSizesOpen && (
           <LetterSizes
             chosen={letterSize}
-            labels={letterSizes}
+            words={letterSizes}
             onChoose={changeLetterSize}
           />
         )
@@ -346,12 +346,12 @@ function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
 
 interface LetterSizesProps {
   chosen: ArticleLetterSize
-  labels: Record<ArticleLetterSize, string>
+  words: Record<ArticleLetterSize, string>
   onChoose: (letterSize: ArticleLetterSize) => void
 }
 
 // Each letter stands there in the size it gives, so nobody has to try them all.
-function LetterSizes({ chosen, labels, onChoose }: LetterSizesProps) {
+function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
   const looks = useLooks(describeLooks)
 
   const sizeLooks = {
@@ -369,7 +369,7 @@ function LetterSizes({ chosen, labels, onChoose }: LetterSizesProps) {
 
           return (
             <Pressable
-              accessibilityLabel={labels[letterSize]}
+              accessibilityLabel={words[letterSize]}
               accessibilityRole="radio"
               accessibilityState={{ checked: isChosen }}
               aria-checked={isChosen}

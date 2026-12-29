@@ -181,39 +181,9 @@
       "notes": "Whether the bar with the day, the two size buttons and Choose shows. On by default."
     },
     {
-      "name": "chooseLabel",
-      "kind": "string",
-      "notes": "The button that starts choosing. Default Choose."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "The same button while choosing. Default Done."
-    },
-    {
-      "name": "chooseDayLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the ring beside a day, before the day. Default Choose all of."
-    },
-    {
-      "name": "largerLabel",
-      "kind": "string",
-      "notes": "The name of the plus button. Default Larger photos."
-    },
-    {
-      "name": "smallerLabel",
-      "kind": "string",
-      "notes": "The name of the minus button. Default Smaller photos."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Shown when there are no photos. Default No photos yet."
-    },
-    {
-      "name": "formatCount",
-      "kind": "(count: number) => string",
-      "notes": "The words in the bar while choosing. Default 3 chosen."
+      "name": "words",
+      "kind": "Partial<PhotoGridWords>",
+      "notes": "Replace only the words you want: choose, done, chooseDay, largerPhotos, smallerPhotos, noPhotos and chosenCount. The others stay English."
     },
     {
       "name": "style",

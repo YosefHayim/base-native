@@ -159,7 +159,7 @@ function speaksTheLanguage() {
     <DesignProvider language={german}>
       <Calendar
         defaultMonth={new Date(2024, 2, 1)}
-        labels={{ nextMonth: 'Weiter' }}
+        words={{ nextMonth: 'Weiter' }}
       />
     </DesignProvider>,
   )

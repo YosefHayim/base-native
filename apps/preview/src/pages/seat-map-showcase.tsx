@@ -99,7 +99,7 @@ export function SeatMapShowcase() {
         formatPrice={formatEuros}
         onValueChange={setSeatIds}
         rows={rows}
-        stageLabel={copy.showcaseScreen}
+        words={{ stage: copy.showcaseScreen }}
         together={2}
         value={seatIds}
       />

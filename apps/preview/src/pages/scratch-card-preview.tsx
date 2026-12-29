@@ -21,7 +21,10 @@ export function ScratchCardPreview() {
           name={copy.secondaryName}
           span="half"
         >
-          <ScratchCard label={copy.scratchLabel} revealLabel={copy.revealLabel}>
+          <ScratchCard
+            label={copy.scratchLabel}
+            words={{ reveal: copy.revealLabel }}
+          >
             <UnderCover big={copy.secondaryBig} small={copy.secondarySmall} />
           </ScratchCard>
         </SampleCase>
@@ -29,7 +32,7 @@ export function ScratchCardPreview() {
         <SampleCase api={copy.primaryApi} name={copy.primaryName} span="half">
           <ScratchCard
             label={copy.scratchLabel}
-            revealLabel={copy.revealLabel}
+            words={{ reveal: copy.revealLabel }}
             variant="primary"
           >
             <UnderCover big={copy.primaryBig} small={copy.primarySmall} />
@@ -43,7 +46,7 @@ export function ScratchCardPreview() {
             defaultScratch={FIRST_STROKE}
             label={copy.startedLabel}
             revealAt={0.35}
-            revealLabel={copy.revealLabel}
+            words={{ reveal: copy.revealLabel }}
           >
             <UnderCover big={copy.startedBig} small={copy.startedSmall} />
           </ScratchCard>
@@ -73,7 +76,7 @@ function CardPin() {
       label={copy.pinLabel}
       onReveal={showPin}
       revealed={isPinShown}
-      revealLabel={copy.pinRevealLabel}
+      words={{ reveal: copy.pinRevealLabel }}
       variant="primary"
     >
       <View style={looks.pin}>

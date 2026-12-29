@@ -25,7 +25,7 @@
   "longName": "Very long words and large amounts",
   "longApi": "savings: { amount: 12500000 }",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={{…}}",
+  "hebrewApi": "words={{…}}",
   "hebrewLabel": "הקופונים שלך",
   "hebrewKitchen": "כל מה שצריך למטבח",
   "hebrewDelivery": "משלוח חינם",
@@ -99,8 +99,8 @@
       "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
     },
     {
-      "name": "labels",
-      "kind": "Partial<CouponWalletLabels>",
+      "name": "words",
+      "kind": "Partial<CouponWalletWords>",
       "notes": "Other words for notNow, empty, use, inUse, used, noEnd, endsToday, until, ended, startsOn, spendMore, replaces, nowInUse and putBack."
     },
     {

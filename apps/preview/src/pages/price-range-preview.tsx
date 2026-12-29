@@ -20,9 +20,11 @@ export function PriceRangePreview() {
             counts={copy.laptopCounts}
             defaultValue={laptopPrices}
             formatValue={writePrice}
-            highestLabel={copy.highestLabel}
+            words={{
+              highestPrice: copy.highestLabel,
+              lowestPrice: copy.lowestLabel,
+            }}
             label={copy.countLabel}
-            lowestLabel={copy.lowestLabel}
             max={3000}
             min={300}
             step={10}
@@ -34,9 +36,11 @@ export function PriceRangePreview() {
             counts={copy.rentCounts}
             defaultValue={rents}
             formatValue={writePrice}
-            highestLabel={copy.highestLabel}
+            words={{
+              highestPrice: copy.highestLabel,
+              lowestPrice: copy.lowestLabel,
+            }}
             label={copy.openLabel}
-            lowestLabel={copy.lowestLabel}
             max={2400}
             min={400}
             openEnded
@@ -51,9 +55,11 @@ export function PriceRangePreview() {
             counts={copy.fewCounts}
             defaultValue={ticketPrices}
             formatValue={writePrice}
-            highestLabel={copy.highestLabel}
+            words={{
+              highestPrice: copy.highestLabel,
+              lowestPrice: copy.lowestLabel,
+            }}
             label={copy.fewLabel}
-            lowestLabel={copy.lowestLabel}
             max={150}
             min={0}
             step={25}
@@ -66,9 +72,11 @@ export function PriceRangePreview() {
             defaultValue={deliveryPrices}
             disabled
             formatValue={writePrice}
-            highestLabel={copy.highestLabel}
+            words={{
+              highestPrice: copy.highestLabel,
+              lowestPrice: copy.lowestLabel,
+            }}
             label={copy.disabledLabel}
-            lowestLabel={copy.lowestLabel}
             max={10}
             min={0}
           />

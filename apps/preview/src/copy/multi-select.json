@@ -112,8 +112,8 @@
       "notes": "Default false. Gives the field a red edge."
     },
     {
-      "name": "labels",
-      "kind": "Partial<MultiSelectLabels>",
+      "name": "words",
+      "kind": "Partial<MultiSelectWords>",
       "notes": "Other words for search, selectAll, clearAll, nothingFound, chosenCount and remove."
     },
     {

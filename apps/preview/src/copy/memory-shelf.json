@@ -140,60 +140,9 @@
       "notes": "The heading over the shelves. None by default."
     },
     {
-      "name": "pauseAllLabel",
-      "kind": "string",
-      "notes": "Default Pause all."
-    },
-    {
-      "name": "resumeAllLabel",
-      "kind": "string",
-      "notes": "Default Use again."
-    },
-    {
-      "name": "wordsLabel",
-      "kind": "string",
-      "notes": "The name of the text field. Default What is remembered."
-    },
-    { "name": "saveLabel", "kind": "string", "notes": "Default Save." },
-    { "name": "closeLabel", "kind": "string", "notes": "Default Close." },
-    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
-    { "name": "resumeLabel", "kind": "string", "notes": "Default Use again." },
-    { "name": "removeLabel", "kind": "string", "notes": "Default Throw away." },
-    {
-      "name": "removedLabel",
-      "kind": "string",
-      "notes": "Said before the words of a thrown note. Default Thrown away."
-    },
-    { "name": "undoLabel", "kind": "string", "notes": "Default Undo." },
-    {
-      "name": "pausedLabel",
-      "kind": "string",
-      "notes": "Shown on the back of a paused note. Default Paused."
-    },
-    {
-      "name": "newLabel",
-      "kind": "string",
-      "notes": "The mark on a new note. Default New."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Default Nothing is remembered yet."
-    },
-    {
-      "name": "unsavedLabel",
-      "kind": "string",
-      "notes": "Marks a note with words typed and not saved. Default Not saved."
-    },
-    {
-      "name": "changedLabel",
-      "kind": "string",
-      "notes": "Said before the app's new words, when it rewords a note being corrected. Default Changed to."
-    },
-    {
-      "name": "discardLabel",
-      "kind": "string",
-      "notes": "Drops unsaved words whose note the app took away. Default Discard."
+      "name": "words",
+      "kind": "Partial<MemoryShelfWords>",
+      "notes": "Replace only the words you want: pauseAll, resumeAll, rememberedField, save, close, pause, resume, remove, removed, undo, paused, newMemory, nothingRemembered, unsaved, changedTo and discard. The others stay English."
     },
     {
       "name": "style",

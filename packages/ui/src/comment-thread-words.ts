@@ -3,12 +3,12 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    commentThread: CommentThreadLabels
+    commentThread: CommentThreadWords
   }
 }
 
 // Every word the thread brings itself.
-export interface CommentThreadLabels
+export interface CommentThreadWords
   extends Pick<SharedWords, 'cancel' | 'send' | 'tryAgain' | 'undo'> {
   reply: string
   firstComment: string

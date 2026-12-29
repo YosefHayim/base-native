@@ -69,7 +69,7 @@ export function CouponWalletPreview() {
                 currency="ILS"
                 defaultValue={[kitchen.id]}
                 label={copy.hebrewLabel}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 locale="he-IL"
               />
             </DirectionProvider>

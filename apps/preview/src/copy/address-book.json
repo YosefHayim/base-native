@@ -46,7 +46,7 @@
   "emptyName": "No addresses yet",
   "emptyApi": "addresses={[]}\nonAddPress={…}",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={{…}}",
+  "hebrewApi": "words={{…}}",
   "hebrewLabel": "לאן לשלוח",
   "hebrewHome": {
     "name": "בית",
@@ -125,8 +125,8 @@
       "notes": "The words above the addresses. Default Send to."
     },
     {
-      "name": "labels",
-      "kind": "Partial<AddressBookLabels>",
+      "name": "words",
+      "kind": "Partial<AddressBookWords>",
       "notes": "Other words for add, defaultAddress, edit, makeDefault, remove, undo, empty, notRemoved, removed, nextDefault and moreFor."
     },
     {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, within } from 'storybook/test'
+import { expect, fn, within } from 'storybook/test'
 import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
@@ -17,6 +17,8 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 type Canvas = PlayStep['canvas']
+
+const handleTimeIsUp = fn()
 
 function findPoll(canvas: Canvas, question: string) {
   return within(canvas.getByLabelText(question))
@@ -80,12 +82,15 @@ async function voteStaysForGood({ canvas, userEvent }: PlayStep) {
 }
 
 async function closesByItself({ canvas }: PlayStep) {
+  handleTimeIsUp.mockClear()
+
   const closedWord = await canvas.findByText('Closed', {}, { timeout: 4000 })
 
   await expect(closedWord).toBeVisible()
   await expect(
     canvas.getByRole('radio', { name: 'Lisbon, 63 percent, 5 votes' }),
   ).toHaveAttribute('aria-disabled', 'true')
+  await expect(handleTimeIsUp).toHaveBeenCalledOnce()
 }
 
 function showExamples() {
@@ -96,6 +101,7 @@ function showLastSecond() {
   return (
     <Poll
       label={copy.sampleQuestion}
+      onFinish={handleTimeIsUp}
       options={copy.sampleOptions}
       secondsLeft={1}
     />

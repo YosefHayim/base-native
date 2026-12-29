@@ -12,7 +12,7 @@
   "unitTitle": "Miles",
   "unitNote": "Any length can be one part.",
   "milesName": "In miles",
-  "milesApi": "metersPerSplit={1609.344}\nlabels={{ unit: 'mi', split: nameMile }}",
+  "milesApi": "metersPerSplit={1609.344}\nwords={{ unit: 'mi', split: nameMile }}",
   "milesUnit": "mi",
   "mile": "Mile",
   "miles": "Miles",
@@ -83,8 +83,8 @@
       "notes": "Writes the time for one part. Default 5:12."
     },
     {
-      "name": "labels",
-      "kind": "Partial<RunSplitsLabels>",
+      "name": "words",
+      "kind": "Partial<RunSplitsWords>",
       "notes": "All words: unit, whole, split, faster, slower, even, bars and replay. English and kilometres by default."
     },
     {

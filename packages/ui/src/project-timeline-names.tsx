@@ -3,7 +3,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { HEAD_HEIGHT } from './project-timeline-grid'
 import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
-import type { ProjectTimelineLabels } from './project-timeline-words'
+import type { ProjectTimelineWords } from './project-timeline-words'
 import { Text } from './text'
 
 export const GROUP_HEIGHT = 36
@@ -17,7 +17,7 @@ interface TimelineNamesProps {
   rowsHeight: number
   taskHeight: number
   isNarrow: boolean
-  labels: ProjectTimelineLabels
+  words: ProjectTimelineWords
   // Where a held task would land. It stands beside its name.
   heldTaskId: string | undefined
   heldWords: string
@@ -32,7 +32,7 @@ export function TimelineNames({
   rowsHeight,
   taskHeight,
   isNarrow,
-  labels,
+  words,
   heldTaskId,
   heldWords,
   readDaysTooEarly,
@@ -84,7 +84,7 @@ export function TimelineNames({
             height={taskHeight}
             isNarrow={isNarrow}
             key={row.task.id}
-            labels={labels}
+            words={words}
             onPress={onPress}
             task={row.task}
             top={top}
@@ -102,7 +102,7 @@ interface TaskNameProps {
   isNarrow: boolean
   daysTooEarly: number
   heldWords: string
-  labels: ProjectTimelineLabels
+  words: ProjectTimelineWords
   onPress: (day: Date) => void
 }
 
@@ -114,14 +114,14 @@ function TaskName({
   isNarrow,
   daysTooEarly,
   heldWords,
-  labels,
+  words,
   onPress,
 }: TaskNameProps) {
   const looks = useLooks(describeLooks)
   let detail = task.person ?? ''
 
   if (daysTooEarly > 0) {
-    detail = labels.tooEarly(daysTooEarly)
+    detail = words.tooEarly(daysTooEarly)
   }
 
   if (heldWords != '') {
@@ -134,7 +134,7 @@ function TaskName({
 
   return (
     <Pressable
-      accessibilityLabel={labels.showTask(task.title)}
+      accessibilityLabel={words.showTask(task.title)}
       accessibilityRole="button"
       hitSlop={{ top: 4, bottom: 4 }}
       onPress={showTask}

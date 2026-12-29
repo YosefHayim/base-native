@@ -141,14 +141,9 @@
       "notes": "Runs when a press or the Escape key opens or closes it."
     },
     {
-      "name": "detailsLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the press. Default Details."
-    },
-    {
-      "name": "progressLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the ring. Default Progress."
+      "name": "words",
+      "kind": "Partial<LivePillWords>",
+      "notes": "Replace only the words you want: details and progress. The others stay English."
     },
     {
       "name": "numberEffect",

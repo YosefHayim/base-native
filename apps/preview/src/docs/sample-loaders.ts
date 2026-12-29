@@ -231,6 +231,12 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/map-stops'() {
     return (await import('./samples/map-stops-sample')).MapStopsSample
   },
+  async '/components/places-map'() {
+    return (await import('./samples/places-map-sample')).PlacesMapSample
+  },
+  async '/components/dot-globe'() {
+    return (await import('./samples/dot-globe-sample')).DotGlobeSample
+  },
   async '/components/run-splits'() {
     return (await import('./samples/run-splits-sample')).RunSplitsSample
   },

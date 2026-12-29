@@ -228,8 +228,8 @@
       "notes": "Sends a failed comment again. Without it the button is left out."
     },
     {
-      "name": "labels",
-      "kind": "Partial<CommentThreadLabels>",
+      "name": "words",
+      "kind": "Partial<CommentThreadWords>",
       "notes": "The thread's own words, for another language."
     },
     {

@@ -112,7 +112,7 @@ export function EventDayStrip({
   onDayPress,
 }: EventDayStripProps) {
   const looks = useLooks(describeLooks)
-  const { writer, labels, now } = tools
+  const { writer, words, now } = tools
   const shownColumns = shownDays.map(function readDay(day) {
     return day.getTime()
   })
@@ -132,7 +132,7 @@ export function EventDayStrip({
 
         return (
           <Pressable
-            accessibilityLabel={`${writer.longDay(day)}, ${labels.events(eventCount)}`}
+            accessibilityLabel={`${writer.longDay(day)}, ${words.events(eventCount)}`}
             accessibilityRole="button"
             accessibilityState={{ selected: isChosen }}
             key={day.getTime()}

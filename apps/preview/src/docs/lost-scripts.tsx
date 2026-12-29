@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
-import { docsColors } from './docs-colors'
+import { PageMessage } from './page-message'
 
 const MESSAGE_ID = 'lost-scripts'
 const PLACE_KEY = 'touchmade-place-before-loading-again'
@@ -110,49 +110,26 @@ export const watchScriptsEarly = `
 // The kit isn't there when somebody reads this.
 export function LostScriptsMessage() {
   return (
-    <div hidden id={MESSAGE_ID} style={looks.place}>
-      <div role="alert" style={looks.message}>
-        {en.pageLost}
-        <button style={looks.button} type="button">
-          {en.pageTryAgain}
-        </button>
-      </div>
-    </div>
+    <PageMessage id={MESSAGE_ID}>
+      {en.pageLost}
+      <button style={looks.button} type="button">
+        {en.pageTryAgain}
+      </button>
+    </PageMessage>
   )
 }
 
-const looks: Record<'place' | 'message' | 'button', CSSProperties> = {
-  place: {
-    position: 'fixed',
-    zIndex: 100,
-    insetInline: 16,
-    bottom: 24,
-  },
-  message: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 16,
-    width: 'fit-content',
-    maxWidth: 460,
-    boxSizing: 'border-box',
-    margin: '0 auto',
-    padding: '12px 12px 12px 20px',
-    border: `1px solid ${docsColors.hairline}`,
-    borderRadius: 20,
-    backgroundColor: docsColors.surface,
-    boxShadow: docsColors.sheetShadow,
-    color: design.foreground,
-    font: '14px/20px system-ui, sans-serif',
-  },
+const looks: Record<'button', CSSProperties> = {
   button: {
     flex: 'none',
+    marginInlineEnd: -8,
     minHeight: 36,
     paddingInline: 14,
     border: 0,
     borderRadius: 10,
     backgroundColor: design.primary,
     color: design.primaryForeground,
-    font: '600 14px/20px system-ui, sans-serif',
+    font: '600 14px/20px var(--site-font)',
     cursor: 'pointer',
   },
 }

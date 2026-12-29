@@ -134,29 +134,9 @@
       "notes": "The size of the words. Default md."
     },
     {
-      "name": "likelyLabel",
-      "kind": "string",
-      "notes": "The words for a likely part. Default Fairly sure."
-    },
-    {
-      "name": "unsureLabel",
-      "kind": "string",
-      "notes": "The words for an unsure part. Default Less sure."
-    },
-    {
-      "name": "guessLabel",
-      "kind": "string",
-      "notes": "The words for a guess. Default A guess."
-    },
-    {
-      "name": "checkLabel",
-      "kind": "string",
-      "notes": "The words on the button that checks a part. Default Check."
-    },
-    {
-      "name": "filterLabel",
-      "kind": "string",
-      "notes": "The words beside the switch. Default Dim what is sure."
+      "name": "words",
+      "kind": "Partial<ConfidenceTextWords>",
+      "notes": "Replace only the words you want: fairlySure, lessSure, aGuess, check and dimWhatIsSure. The others stay English."
     },
     {
       "name": "style",

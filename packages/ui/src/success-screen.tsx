@@ -158,7 +158,7 @@ function Fact({ fact, words, onCopy }: FactProps) {
 
       {fact.copyable && (
         <CopyButton
-          copiedLabel={words.copied}
+          words={{ copied: words.copied }}
           entrance="none"
           label={words.copyValue(fact.label)}
           size="sm"

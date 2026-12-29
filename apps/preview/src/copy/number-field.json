@@ -116,24 +116,9 @@
       "notes": "Whether it can't be changed. Off by default."
     },
     {
-      "name": "decreaseLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the minus. Default Decrease."
-    },
-    {
-      "name": "increaseLabel",
-      "kind": "string",
-      "notes": "The same for the plus. Default Increase."
-    },
-    {
-      "name": "minLabel",
-      "kind": "string",
-      "notes": "Comes before the lowest number when somebody typed a lower one. Default Lowest:"
-    },
-    {
-      "name": "maxLabel",
-      "kind": "string",
-      "notes": "Comes before the highest number when somebody typed a higher one. Default Highest:"
+      "name": "words",
+      "kind": "Partial<NumberFieldWords>",
+      "notes": "Replace only the words you want: decrease, increase, lowest and highest. The others stay English."
     },
     {
       "name": "style",

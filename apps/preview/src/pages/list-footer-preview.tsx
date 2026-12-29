@@ -61,11 +61,13 @@ function PressableFooter({ restingStatus }: PressableFooterProps) {
 
   return (
     <ListFooter
-      endMessage={copy.endWords}
+      words={{
+        endReached: copy.endWords,
+        loadingFailed: copy.errorWords,
+        loadingMore: copy.loadingWords,
+        loadMore: copy.idleMore,
+      }}
       entrance="none"
-      errorMessage={copy.errorWords}
-      loadingLabel={copy.loadingWords}
-      moreLabel={copy.idleMore}
       status={status}
       onLoadMore={loadMore}
     />

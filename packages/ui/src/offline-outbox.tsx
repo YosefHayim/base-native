@@ -15,7 +15,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { BeadFace, OutboxLine } from './offline-outbox-line'
 import {
   type OutboxItem,
@@ -70,17 +70,7 @@ const englishWords = {
 }
 
 interface OfflineOutboxProps {
-  offlineLabel?: string
-  sendingLabel?: string
-  waitingLabel?: string
-  sentLabel?: string
-  failedLabel?: string
-  retryLabel?: string
-  removeLabel?: string
-  emptyLabel?: string
-  waitingCountLabel?: (count: number) => string
-  failedCountLabel?: (count: number) => string
-  allSentLabel?: (count: number) => string
+  words?: SomeWords<OutboxWords>
   items: OutboxItem[]
   online: boolean
   layout?: 'list' | 'bar'
@@ -96,32 +86,10 @@ export function OfflineOutbox({
   onRetry,
   onRemove,
   style,
-  offlineLabel,
-  sendingLabel,
-  waitingLabel,
-  sentLabel,
-  failedLabel,
-  retryLabel,
-  removeLabel,
-  emptyLabel,
-  waitingCountLabel,
-  failedCountLabel,
-  allSentLabel,
+  words: ownWords,
 }: OfflineOutboxProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('offlineOutbox', englishWords, {
-    offline: offlineLabel,
-    sending: sendingLabel,
-    waiting: waitingLabel,
-    sent: sentLabel,
-    notSent: failedLabel,
-    tryAgain: retryLabel,
-    remove: removeLabel,
-    nothingToSend: emptyLabel,
-    waitingCount: waitingCountLabel,
-    notSentCount: failedCountLabel,
-    allSent: allSentLabel,
-  })
+  const words = useWords('offlineOutbox', englishWords, ownWords)
   const overview = readOverview(items, online)
   const headline = pickHeadline(overview, words)
   const detail = pickDetail(overview, words)

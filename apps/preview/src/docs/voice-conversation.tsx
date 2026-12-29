@@ -98,15 +98,17 @@ export function VoiceConversation({ copy, Drawing }: VoiceConversationProps) {
       </View>
 
       <Drawing
-        idleLabel={pickIdleLabel()}
         level={moment.level}
-        listeningLabel={copy.showcaseListening}
         onStateChange={startOrStop}
         size="lg"
-        speakingLabel={copy.showcaseSpeaking}
         state={moment.state}
-        stopLabel={copy.showcaseStop}
-        thinkingLabel={copy.showcaseThinking}
+        words={{
+          tapToTalk: pickIdleLabel(),
+          listening: copy.showcaseListening,
+          thinking: copy.showcaseThinking,
+          speaking: copy.showcaseSpeaking,
+          stopTalking: copy.showcaseStop,
+        }}
       />
 
       <View style={looks.words}>

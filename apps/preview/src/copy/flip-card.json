@@ -58,7 +58,7 @@
   "appHide": "Done",
   "installCommand": "npx touchmade add flip-card",
   "manualImport": "import { FlipCard } from 'touchmade/flip-card'",
-  "codeSample": "import { Text } from 'react-native'\nimport { FlipCard } from 'touchmade/flip-card'\n\nexport function WordCard() {\n  return (\n    <FlipCard\n      back={<Text>the window</Text>}\n      front={<Text>a janela</Text>}\n      turnLabel=\"Show the meaning\"\n      turnBackLabel=\"Show the word\"\n    />\n  )\n}",
+  "codeSample": "import { Text } from 'react-native'\nimport { FlipCard } from 'touchmade/flip-card'\n\nexport function WordCard() {\n  return (\n    <FlipCard\n      back={<Text>the window</Text>}\n      front={<Text>a janela</Text>}\n      words={{ showBack: 'Show the meaning', showFront: 'Show the word' }}\n    />\n  )\n}",
   "api": [
     {
       "name": "front",
@@ -96,14 +96,9 @@
       "notes": "Whether the whole card is a button. On by default. Turn it off when the sides hold their own buttons."
     },
     {
-      "name": "turnLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the press while the front shows. Default Show the back."
-    },
-    {
-      "name": "turnBackLabel",
-      "kind": "string",
-      "notes": "The same while the back shows. Default Show the front."
+      "name": "words",
+      "kind": "Partial<FlipCardWords>",
+      "notes": "Replace only the words you want: showBack and showFront. The others stay English."
     },
     {
       "name": "style",

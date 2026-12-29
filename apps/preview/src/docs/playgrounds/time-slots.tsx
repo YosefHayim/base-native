@@ -25,7 +25,7 @@ export const timeSlotsPlayground = createPlayground({
   start: (
     <TimeSlots
       clock={24}
-      loading={false}
+      busy={false}
       onTimeZoneChange={changesSetting('timeZone')}
       onValueChange={changesSetting('value')}
       slots={slots}
@@ -35,6 +35,6 @@ export const timeSlotsPlayground = createPlayground({
       value={chosenStart}
     />
   ),
-  leavesOut: ['defaultValue', 'defaultDay', 'timeZone', 'labels'],
+  leavesOut: ['defaultValue', 'defaultDay', 'timeZone', 'words'],
   writesDatesInUtc: true,
 })

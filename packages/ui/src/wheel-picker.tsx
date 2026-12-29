@@ -31,8 +31,10 @@ import {
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { keepBetween } from './keep-between'
+import type { SharedWords, SomeWords } from './language'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 import {
   keepRecentMoves,
   readFlickSpeed,
@@ -66,15 +68,26 @@ export interface WheelColumn {
   choices: readonly WheelChoice[]
 }
 
-export interface WheelPickerLabels {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    wheelPicker: WheelPickerWords
+  }
+}
+
+export interface WheelPickerWords extends Pick<SharedWords, 'cancel'> {
   title: string
-  cancel: string
   confirm: string
+}
+
+const englishWords = {
+  title: 'Choose',
+  confirm: 'Confirm',
 }
 
 interface WheelPickerProps {
   columns: readonly WheelColumn[]
-  labels: WheelPickerLabels
+  words?: SomeWords<WheelPickerWords>
   value?: readonly string[]
   defaultValue?: readonly string[]
   open?: boolean
@@ -116,7 +129,7 @@ interface WheelColumnLaneProps {
 
 export function WheelPicker({
   columns,
-  labels,
+  words: ownWords,
   value,
   defaultValue,
   open,
@@ -128,6 +141,7 @@ export function WheelPicker({
   style,
 }: WheelPickerProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('wheelPicker', englishWords, ownWords)
   const passedChosen = value ?? null
   const passedDefaultChosen = defaultValue ?? null
   const passedOpen = open ?? null
@@ -228,25 +242,25 @@ export function WheelPicker({
 
   return (
     <Entrance preset={entrance} style={panelLook}>
-      {hasTitleLine && <Text style={looks.titleLine}>{labels.title}</Text>}
+      {hasTitleLine && <Text style={looks.titleLine}>{words.title}</Text>}
 
       <View onLayout={measureToolbar} style={looks.toolbar}>
         <View style={looks.slotStart}>
           <Button
             entrance="none"
-            label={labels.cancel}
+            label={words.cancel}
             onPress={handleCancelPress}
             size="sm"
             variant="outline"
           />
         </View>
         {hasTitleLine == false && (
-          <Text style={looks.title}>{labels.title}</Text>
+          <Text style={looks.title}>{words.title}</Text>
         )}
         <View style={looks.slotEnd}>
           <Button
             entrance="none"
-            label={labels.confirm}
+            label={words.confirm}
             onPress={handleConfirmPress}
             size="sm"
             variant="primary"

@@ -351,7 +351,7 @@ function CheckoutOfOrder({
         defaultOpen={true}
         entrance="none"
         folding="always"
-        labels={{
+        words={{
           subtotal: words.subtotal,
           delivery: words.delivery,
           tax: words.tax,

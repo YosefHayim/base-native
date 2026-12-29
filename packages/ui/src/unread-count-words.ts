@@ -11,7 +11,7 @@ declare module './language' {
 }
 
 // After the name of the button or the tab, such as "Alerts, 3 unread".
-interface UnreadCountWords {
+export interface UnreadCountWords {
   unread: DescribeUnread
 }
 

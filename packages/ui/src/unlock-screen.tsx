@@ -161,8 +161,10 @@ export function UnlockScreen({
         <>
           {isPin && (
             <NumberKeypad
-              clearLabel={words.deletePin}
-              deleteLabel={words.deleteDigit}
+              words={{
+                deleteEverything: words.deletePin,
+                delete: words.deleteDigit,
+              }}
               disabled={isSending || isOpen}
               entrance="none"
               kind="code"

@@ -24,6 +24,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
   readTopOnScreen,
@@ -57,8 +58,7 @@ import {
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
-export type { SortableGridItem }
-export type SortableGridLabels = SortableGridWords
+export type { SortableGridItem, SortableGridWords }
 export type SortableGridCover = GridCover
 
 export interface GridPlace {
@@ -85,7 +85,7 @@ interface SortableGridProps<Item extends SortableGridItem> {
   // On a phone the page around the grid must stand still while one is carried.
   onLiftedChange?: (lifted: boolean) => void
   disabled?: boolean
-  labels?: Partial<SortableGridLabels>
+  words?: SomeWords<SortableGridWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -132,12 +132,12 @@ export function SortableGrid<Item extends SortableGridItem>({
   onItemPress,
   onLiftedChange,
   disabled = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: SortableGridProps<Item>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('sortableGrid', englishSortableGridWords, labels)
+  const words = useWords('sortableGrid', englishSortableGridWords, ownWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 

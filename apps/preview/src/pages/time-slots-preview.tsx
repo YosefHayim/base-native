@@ -53,7 +53,7 @@ export function TimeSlotsPreview() {
         <SampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
           <View style={looks.sheet}>
             <TimeSlots
-              loading
+              busy
               maxDate={lastDay}
               minDate={firstDay}
               slots={[]}

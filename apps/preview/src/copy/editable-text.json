@@ -70,8 +70,8 @@
       "notes": "Default false. The text can only be read."
     },
     {
-      "name": "labels",
-      "kind": "Partial<EditableTextLabels>",
+      "name": "words",
+      "kind": "Partial<EditableTextWords>",
       "notes": "Other words for saving, saved and refused."
     },
     {

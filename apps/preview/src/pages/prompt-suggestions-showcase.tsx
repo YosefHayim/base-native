@@ -83,7 +83,7 @@ export function PromptSuggestionsShowcase() {
 
         <Answer
           key={`${question.id} answer`}
-          onEnd={rememberAnswer}
+          onFinish={rememberAnswer}
           words={answers.get(question.id) ?? ''}
         />
 
@@ -112,10 +112,10 @@ export function PromptSuggestionsShowcase() {
 
 interface AnswerProps {
   words: string
-  onEnd: () => void
+  onFinish: () => void
 }
 
-function Answer({ words, onEnd }: AnswerProps) {
+function Answer({ words, onFinish }: AnswerProps) {
   const [text, setText] = useState('')
 
   useEffect(
@@ -131,7 +131,7 @@ function Answer({ words, onEnd }: AnswerProps) {
     [words],
   )
 
-  return <StreamingText onEnd={onEnd} size="sm" text={text} />
+  return <StreamingText onFinish={onFinish} size="sm" text={text} />
 }
 
 function listOtherQuestions(question: PromptSuggestion) {

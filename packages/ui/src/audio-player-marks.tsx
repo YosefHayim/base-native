@@ -8,7 +8,7 @@ import { useReducedMotion } from './use-reduced-motion'
 interface PlayPauseMarkProps {
   playing: boolean
   // Playing was asked for, and the sound is still on its way.
-  loading?: boolean
+  busy?: boolean
   color: string
   side: number
 }
@@ -46,14 +46,14 @@ const PAUSE_CORNERS = [
 
 export function PlayPauseMark({
   playing,
-  loading = false,
+  busy = false,
   color,
   side,
 }: PlayPauseMarkProps) {
   const target = pickCorners(playing)
   const corners = useGlide({ start: target, target, mix: mixAmounts })
 
-  if (playing && loading) {
+  if (playing && busy) {
     return <LoadingMark color={color} side={side} />
   }
 

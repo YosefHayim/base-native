@@ -27,7 +27,8 @@ function writeScript(heightAroundPhones: number) {
   return `
 {
   const heightAroundPhones = ${heightAroundPhones}
-  const rules = []
+  const sheet = document.createElement('style')
+  let rules = []
   const phones = document.querySelector('[data-testid=waiting-phones]')
   const piece = document.querySelector('[data-testid=waiting-piece]')
 
@@ -46,8 +47,32 @@ function writeScript(heightAroundPhones: number) {
     rules.push('[data-testid=waiting-piece]{transform:scale(' + times + ')!important;margin-block:' + -emptyEdge + 'px!important}')
   }
 
+  document.head.append(sheet)
+
   if (phones != null) {
     fitPhones()
+
+    // The words beside the phones can take a line more or less once their
+    // letters have loaded.
+    const words = document.querySelector('#stage-heading-beside')
+    const wordsObserver = new ResizeObserver(fitPhonesAgain)
+    wordsObserver.observe(words)
+  }
+
+  function fitPhonesAgain(_changes, wordsObserver) {
+    const isWaiting = phones.matches('[data-testid=waiting-phones]')
+
+    // The real phones have taken over, or the visitor went to another page.
+    if (isWaiting == false || phones.isConnected == false) {
+      wordsObserver.disconnect()
+
+      return
+    }
+
+    rules = []
+    sheet.textContent = ''
+    fitPhones()
+    sheet.textContent = rules.join('')
   }
 
   function fitPhones() {
@@ -60,7 +85,6 @@ function writeScript(heightAroundPhones: number) {
 
     const phone = phones.querySelector('[data-testid=device]')
     const drawnWidth = phone.offsetWidth
-    const drawnMiddle = (drawnWidth + ${between}) / 2
     const widthBeside = (roomWidth - ${between}) / 2
     const fitsTwo = widthBeside >= ${phoneGaps.narrowestBeside}
     const names = ['iphone', 'android', 'both']
@@ -79,6 +103,7 @@ function writeScript(heightAroundPhones: number) {
     let iphoneMiddle = 0
     let androidMiddle = 0
     let slotWidth = roomWidth
+    let rowWidth = roomWidth
 
     if (choice == 'both' && fitsTwo) {
       phoneWidth = readWidthOfTwo()
@@ -97,6 +122,7 @@ function writeScript(heightAroundPhones: number) {
 
     if (choice == 'both' && fitsTwo == false) {
       androidMiddle = phoneWidth + ${phoneGaps.whenSliding}
+      rowWidth = roomWidth + androidMiddle
     }
 
     if (choice == 'both') {
@@ -106,13 +132,21 @@ function writeScript(heightAroundPhones: number) {
     const times = phoneWidth / drawnWidth
     const row = '[data-testid=waiting-phones]'
 
-    // The phones stand at the lower end of their row.
-    const drawnRowHeight = phones.firstElementChild.offsetHeight
-    const wayDown = roomHeight - drawnRowHeight * times
+    // Everything around the phones already has its size. The browser counts a
+    // box that changes later as a jump, also when nobody can see its edge.
+    rules.push(':has(>' + row + '){width:' + roomWidth + 'px!important;height:' + room.offsetHeight + 'px!important}')
+    rules.push(row + '{width:' + roomWidth + 'px!important;height:' + (roomHeight + ${phoneRoom.seenShadowHeight}) + 'px!important}')
+    rules.push(row + '>*{width:' + rowWidth + 'px!important;height:' + roomHeight + 'px!important}')
 
-    rules.push(row + '{scale:' + times + ';transform-origin:top;translate:0 ' + wayDown + 'px}')
-    rules.push(row + ' [data-testid=stage-phone]:first-child{translate:' + (iphoneMiddle / times + drawnMiddle) + 'px}')
-    rules.push(row + ' [data-testid=stage-phone]:last-child{translate:' + (androidMiddle / times - drawnMiddle) + 'px}')
+    // The phones stand at the lower end of their row, each in its slot.
+    const drawnSlotWidth = slotWidth / times
+    const roomMiddle = Math.round(roomWidth / 2)
+    const slotStart = roomMiddle - drawnSlotWidth / 2
+    const slot = row + ' [data-testid=stage-phone]'
+
+    rules.push(slot + '{width:' + drawnSlotWidth + 'px!important;transform:none!important;scale:' + times + '}')
+    rules.push(slot + ':first-child{translate:' + (slotStart + iphoneMiddle) + 'px}')
+    rules.push(slot + ':last-child{translate:' + (slotStart + androidMiddle) + 'px}')
 
     if (choice == 'iphone') {
       rules.push(row + ' [data-testid=stage-phone]:last-child{display:none}')
@@ -174,9 +208,7 @@ function writeScript(heightAroundPhones: number) {
     }
   }
 
-  const sheet = document.createElement('style')
   sheet.textContent = rules.join('')
-  document.head.append(sheet)
 }
 `
 }

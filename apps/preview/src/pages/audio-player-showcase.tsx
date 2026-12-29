@@ -32,7 +32,7 @@ export function AudioPlayerShowcase() {
 
       <AudioPlayer
         levels={song.track.levels}
-        loading={sound.isLoading}
+        busy={sound.isLoading}
         onNext={playNext}
         onPlayingChange={sound.setIsPlaying}
         onPrevious={playPrevious}
@@ -41,7 +41,7 @@ export function AudioPlayerShowcase() {
         onVolumeChange={sound.setVolume}
         playing={sound.isPlaying}
         position={sound.position}
-        positionLabel={copy.sampleLabel}
+        words={{ positionInRecording: copy.sampleLabel }}
         seconds={song.track.seconds}
         skipSeconds={0}
         speed={sound.speed}

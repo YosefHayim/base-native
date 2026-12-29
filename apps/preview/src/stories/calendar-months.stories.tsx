@@ -57,7 +57,7 @@ async function chooseYearThenMonth({ canvas, userEvent }: PlayStep) {
 
   await expect(
     canvas.getByRole('button', { name: 'May 2027' }),
-  ).toHaveAttribute('aria-selected', 'true')
+  ).toHaveAttribute('aria-pressed', 'true')
   await expect(canvas.getByText('Months, 2027')).toBeInTheDocument()
 
   await press('2027, Choose a year')
@@ -319,7 +319,7 @@ function CalendarInOtherWords() {
     <Calendar
       defaultView="years"
       entrance="none"
-      labels={{ backToDays: 'Zurück zu den Tagen', nextYears: 'Weiter' }}
+      words={{ backToDays: 'Zurück zu den Tagen', nextYears: 'Weiter' }}
       month={month}
       onMonthChange={setMonth}
     />

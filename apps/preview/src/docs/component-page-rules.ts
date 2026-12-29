@@ -16,7 +16,7 @@ const TIP_LOOK = [
   'border-radius:8px',
   'background:var(--tm-foreground)',
   'color:var(--tm-background)',
-  'font:500 12px/16px system-ui,sans-serif',
+  'font:500 12px/16px var(--site-font)',
   'white-space:nowrap',
   'opacity:0',
   'pointer-events:none',
@@ -62,11 +62,14 @@ const GRAIN = [
 const stageRules = [
   `#preview{overflow:clip;isolation:isolate;min-height:${STAGE_HEIGHT}}`,
   '#stage-light{background:radial-gradient(62% 74% at 58% 34%,var(--docs-wallLight) 0%,transparent 72%),linear-gradient(100deg,var(--docs-wallEdge) 0%,transparent 34%,transparent 78%,var(--docs-wallEdge) 100%)}',
-  // One wide beam from the upper left.
-  '#stage-beam{background:linear-gradient(180deg,var(--docs-beam),transparent 88%);filter:blur(34px);transform:skewX(-24deg)}',
+  // One wide beam from the upper left. It is pushed up and not placed higher: the
+  // stage grows while a slow page arrives, and the browser would call it a jump.
+  '#stage-beam{translate:0 -20%;background:linear-gradient(180deg,var(--docs-beam),transparent 88%);filter:blur(34px);transform:skewX(-24deg)}',
   '#stage-floor{background:radial-gradient(58% 120% at 60% 0%,var(--docs-floorNear),transparent 80%),linear-gradient(180deg,var(--docs-floorFar),transparent 82%);mask-image:linear-gradient(180deg,transparent,#000 26%)}',
   '#stage-end{background:linear-gradient(180deg,transparent,var(--tm-background))}',
-  `#stage-light::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}");mix-blend-mode:overlay;opacity:.07}`,
+  // The grain is no background: Google would take it for the main picture of the
+  // page, and say that a page nobody waits for appears late.
+  `#stage-light::after{content:"";position:absolute;inset:0;border:0 solid;border-image:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}") 0 fill/0 repeat;mix-blend-mode:overlay;opacity:.07}`,
   '#stage-description{text-wrap:pretty}',
   // Room for three lines, so the phone below stands at the same place on almost
   // every page.
@@ -93,6 +96,9 @@ const stageRules = [
   // Where two phones don't fit, they slide sideways and stop in the middle.
   '#stage-phones{scroll-snap-type:x mandatory;scrollbar-width:none}',
   '#stage-phones [data-testid=stage-phone]{scroll-snap-align:center}',
+  // It finds its columns once it is measured. Nobody sees that, but the browser
+  // counts it as a jump of the page.
+  '#stage-phones [data-testid=covered-screen]{visibility:hidden}',
   // The words are as wide beside a phone as above a component, so they stay
   // where they are when the device changes.
   '@media (width >= 1280px) or (1000px <= width < 1180px){#stage-words{max-width:312px}#stage-actions{max-width:334px}}',
@@ -127,7 +133,7 @@ const barRules = [
   `#section-marker{transition:transform .46s ${MOVE},width .46s ${MOVE}}`,
   `#section-title{transition:max-width .4s ${MOVE},margin .4s ${MOVE},opacity .3s}`,
   // The key that leads to a section shows while the mouse is over its name.
-  '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
+  '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px var(--site-font);opacity:0;transition:opacity .16s}',
   '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
   '#installation,#usage,#examples,#answers,#api-reference,#similar{scroll-margin-top:52px}',
   '#docs-scroller{overscroll-behavior:none}',

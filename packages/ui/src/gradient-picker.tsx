@@ -40,6 +40,7 @@ import { GradientDrawing } from './gradient-picker-fill'
 import { useSpringyPull, useSwingingThread } from './gradient-picker-swing'
 import { Bead, BeadThread, type PulledBead } from './gradient-picker-thread'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -55,11 +56,11 @@ export { GradientFill } from './gradient-picker-fill'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    gradientPicker: GradientPickerLabels
+    gradientPicker: GradientPickerWords
   }
 }
 
-export interface GradientPickerLabels {
+export interface GradientPickerWords {
   // One line under the gradient. It says what can be done next.
   canAdd: string
   canRemove: string
@@ -88,7 +89,7 @@ interface GradientPickerProps {
   // Width divided by height.
   ratio?: number
   disabled?: boolean
-  labels?: Partial<GradientPickerLabels>
+  words?: SomeWords<GradientPickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -135,13 +136,13 @@ export function GradientPicker({
   onValueChange,
   ratio = 8 / 5,
   disabled = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('gradientPicker', englishWords, labels)
+  const words = useWords('gradientPicker', englishWords, ownWords)
   const vibrate = useVibration()
 
   const [storedGradient, setStoredGradient] = useState(function createFirst() {

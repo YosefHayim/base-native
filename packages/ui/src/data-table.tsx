@@ -40,7 +40,7 @@ export type {
   DataTableStatus,
 } from './data-table-state'
 export { DataTableFilterChips, DataTableToolbar } from './data-table-toolbar'
-export type { DataTableLabels } from './data-table-words'
+export type { DataTableWords } from './data-table-words'
 
 interface DataTableProps<Row extends DataTableRow>
   extends DataTableSettings<Row> {
@@ -86,7 +86,7 @@ function WholeTable() {
 export function DataTableFooter({ style }: DataTableFooterProps) {
   const looks = useLooks(describeLooks)
   const table = useDataTable()
-  const { labels, shownPage, isPaged, knownCount } = table
+  const { words, shownPage, isPaged, knownCount } = table
 
   function turnBack() {
     table.turnToPage(shownPage.page - 1)
@@ -101,14 +101,14 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   }
 
   const count = writeCount(knownCount, table)
-  let place = labels.rows(count)
+  let place = words.rows(count)
 
   // After an error the rows are still those of another page.
   if (isPaged && table.status != 'error') {
     const from = writeCount(shownPage.from, table)
     const to = writeCount(shownPage.to, table)
 
-    place = labels.range(from, to, count)
+    place = words.range(from, to, count)
   }
 
   return (
@@ -123,14 +123,14 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
             disabled={shownPage.page <= 1}
             icon="chevron-left"
             isLabelShown={false}
-            label={labels.previousPage}
+            label={words.previousPage}
             onPress={turnBack}
           />
           <ToolButton
             disabled={shownPage.page >= shownPage.pageCount}
             icon="chevron-right"
             isLabelShown={false}
-            label={labels.nextPage}
+            label={words.nextPage}
             onPress={turnForward}
           />
         </View>

@@ -42,7 +42,7 @@ export function WeeklyHoursShowcase() {
       <Button
         disabled={hasProblem}
         disabledReason={copy.fixFirst}
-        doneLabel={copy.saved}
+        words={{ finished: copy.saved }}
         entrance="none"
         label={copy.save}
         status={saving}

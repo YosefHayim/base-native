@@ -24,6 +24,7 @@ import {
   writeNeckPath,
   writeShare,
 } from './funnel-chart-steps'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
@@ -40,10 +41,7 @@ interface FunnelChartProps {
   defaultValue?: string
   onValueChange?: (stepName: string) => void
   formatValue?: FormatValue
-  ofFirstLabel?: string
-  ofBeforeLabel?: string
-  lostLabel?: string
-  biggestDropLabel?: string
+  words?: SomeWords<FunnelChartWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -55,11 +53,11 @@ interface FunnelBodyProps {
 interface StepDetailsProps {
   step: MeasuredStep
   formatValue: FormatValue
-  labels: DetailLabels
+  words: FunnelStepWords
   isBiggestDrop: boolean
 }
 
-interface DetailLabels {
+interface FunnelStepWords {
   ofFirst: string
   ofBefore: string
   lost: string
@@ -99,10 +97,7 @@ export function FunnelChart({
   defaultValue,
   onValueChange,
   formatValue = String,
-  ofFirstLabel,
-  ofBeforeLabel,
-  lostLabel,
-  biggestDropLabel,
+  words: ownWords,
   style,
   entrance,
 }: FunnelChartProps) {
@@ -111,12 +106,7 @@ export function FunnelChart({
   const measuredSteps = measureSteps(steps)
   const biggestDrop = findBiggestDrop(measuredSteps)
   const shownStep = pickShownStep()
-  const words = useWords('funnelChart', englishWords, {
-    ofEveryone: ofFirstLabel,
-    ofStepBefore: ofBeforeLabel,
-    leftBeforeThis: lostLabel,
-    biggestDrop: biggestDropLabel,
-  })
+  const words = useWords('funnelChart', englishWords, ownWords)
 
   // Nobody has to look for the weak spot: it is open from the start.
   function pickShownStep() {
@@ -206,7 +196,7 @@ export function FunnelChart({
           <StepDetails
             formatValue={formatValue}
             isBiggestDrop={shownStep == biggestDrop}
-            labels={{
+            words={{
               ofFirst: words.ofEveryone,
               ofBefore: words.ofStepBefore,
               lost: words.leftBeforeThis,
@@ -326,7 +316,7 @@ function FunnelBody({ steps }: FunnelBodyProps) {
 function StepDetails({
   step,
   formatValue,
-  labels,
+  words,
   isBiggestDrop,
 }: StepDetailsProps) {
   const looks = useLooks(describeLooks)
@@ -340,23 +330,23 @@ function StepDetails({
 
         {isBiggestDrop && (
           <Badge entrance="none" variant="outline">
-            {labels.biggestDrop}
+            {words.biggestDrop}
           </Badge>
         )}
       </View>
 
       <View style={looks.figures}>
-        <Figure figure={writeShare(step.shareOfFirst)} label={labels.ofFirst} />
+        <Figure figure={writeShare(step.shareOfFirst)} label={words.ofFirst} />
 
         {step.shareOfBefore != null && (
           <Figure
             figure={writeShare(step.shareOfBefore)}
-            label={labels.ofBefore}
+            label={words.ofBefore}
           />
         )}
 
         {step.shareOfBefore != null && (
-          <Figure figure={formatValue(step.lostBefore)} label={labels.lost} />
+          <Figure figure={formatValue(step.lostBefore)} label={words.lost} />
         )}
       </View>
     </View>

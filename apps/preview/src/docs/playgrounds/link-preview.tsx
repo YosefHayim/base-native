@@ -17,7 +17,7 @@ export const linkPreviewPlayground = createPlayground({
     <LinkPreview
       description={copy.plainDescription}
       layout="wide"
-      loading={false}
+      busy={false}
       style={cardWidth}
       title={copy.plainTitle}
       url={copy.plainUrl}

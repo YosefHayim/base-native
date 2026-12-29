@@ -101,7 +101,7 @@ function AmountSample() {
     <Sheet entrance="none" open={isOpen} onOpenChange={setIsOpen}>
       <Trigger label={copy.bottomTrigger} />
 
-      <SheetContent closeLabel={copy.close}>
+      <SheetContent words={{ close: copy.close }}>
         <SheetHeader>
           <SheetTitle>{copy.drink}</SheetTitle>
           <SheetDescription>{copy.price}</SheetDescription>
@@ -147,7 +147,7 @@ function FiltersSample() {
     <Sheet entrance="none" open={isOpen} onOpenChange={setIsOpen}>
       <Trigger label={copy.rightTrigger} />
 
-      <SheetContent closeLabel={copy.close} side="right">
+      <SheetContent words={{ close: copy.close }} side="right">
         <SheetHeader>
           <SheetTitle>{copy.filtersTitle}</SheetTitle>
           <SheetDescription>{copy.filtersDescription}</SheetDescription>
@@ -192,7 +192,7 @@ function MenuSample() {
     <Sheet entrance="none">
       <Trigger label={copy.leftTrigger} />
 
-      <SheetContent closeLabel={copy.close} side="left" size="sm">
+      <SheetContent words={{ close: copy.close }} side="left" size="sm">
         <SheetHeader>
           <SheetTitle>{copy.leftTitle}</SheetTitle>
         </SheetHeader>
@@ -216,7 +216,7 @@ function OrderSample() {
     <Sheet entrance="none">
       <Trigger label={copy.topTrigger} />
 
-      <SheetContent closeLabel={copy.close} side="top">
+      <SheetContent words={{ close: copy.close }} side="top">
         <SheetHeader>
           <SheetTitle>{copy.topTitle}</SheetTitle>
         </SheetHeader>
@@ -232,7 +232,7 @@ function DeparturesSample() {
     <Sheet entrance="none">
       <Trigger label={copy.threeTrigger} />
 
-      <SheetContent closeLabel={copy.close} stops={THREE_STOPS}>
+      <SheetContent words={{ close: copy.close }} stops={THREE_STOPS}>
         <SheetHeader>
           <SheetTitle>{copy.threeTitle}</SheetTitle>
         </SheetHeader>
@@ -279,7 +279,7 @@ function WalkSample() {
       <Trigger label={copy.appTrigger} />
 
       <SheetContent
-        closeLabel={copy.close}
+        words={{ close: copy.close }}
         stop={stop}
         stops={WALK_STOPS}
         onStopChange={setStop}

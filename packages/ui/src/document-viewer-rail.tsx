@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import type { DocumentViewerLabels } from './document-viewer-words'
+import type { DocumentViewerWords } from './document-viewer-words'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { neverScrolls } from './web-touches'
@@ -27,7 +27,7 @@ interface DocumentRailProps {
   marks: readonly RailMark[]
   pageNumber: number
   pageCount: number
-  labels: DocumentViewerLabels
+  words: DocumentViewerWords
   onProgressChange: (progress: number) => void
   onPageChange: (pageNumber: number) => void
   onFlyingChange: (isFlying: boolean) => void
@@ -45,7 +45,7 @@ export function DocumentRail({
   marks,
   pageNumber,
   pageCount,
-  labels,
+  words,
   onProgressChange,
   onPageChange,
   onFlyingChange,
@@ -150,19 +150,19 @@ export function DocumentRail({
 
       <Animated.View
         accessibilityActions={SPOKEN_STEPS}
-        accessibilityLabel={labels.page}
+        accessibilityLabel={words.page}
         accessibilityRole="adjustable"
         accessibilityValue={{
           min: 1,
           max: pageCount,
           now: pageNumber,
-          text: labels.formatPage(pageNumber, pageCount),
+          text: words.formatPage(pageNumber, pageCount),
         }}
         accessible={true}
         aria-valuemax={pageCount}
         aria-valuemin={1}
         aria-valuenow={pageNumber}
-        aria-valuetext={labels.formatPage(pageNumber, pageCount)}
+        aria-valuetext={words.formatPage(pageNumber, pageCount)}
         onAccessibilityAction={handleSpokenStep}
         onKeyDown={handleKeyDown}
         onResponderGrant={takeGrip}

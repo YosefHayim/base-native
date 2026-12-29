@@ -23,6 +23,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import {
   readFingerOnScreen,
   readTopOnScreen,
@@ -73,9 +74,7 @@ interface ReorderListProps<Item extends ReorderListItem> {
   maxHeight?: number
   disabled?: boolean
   hint?: string
-  moveUpLabel?: string
-  moveDownLabel?: string
-  describeMove?: (move: ReorderMove) => string
+  words?: SomeWords<typeof englishReorderListWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -114,17 +113,11 @@ export function ReorderList<Item extends ReorderListItem>({
   maxHeight,
   disabled = false,
   hint,
-  moveUpLabel,
-  moveDownLabel,
-  describeMove,
+  words: ownWords,
   style,
   entrance,
 }: ReorderListProps<Item>) {
-  const words = useWords('reorderList', englishReorderListWords, {
-    moveUp: moveUpLabel,
-    moveDown: moveDownLabel,
-    describeMove,
-  })
+  const words = useWords('reorderList', englishReorderListWords, ownWords)
   let spokenHint = hint ?? words.touchHint
 
   if (hint == null && Platform.OS == 'web') {

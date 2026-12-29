@@ -78,7 +78,7 @@
       "notes": "Runs on play and pause. Start or stop your sound here."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Play was pressed and the sound is still on its way. The button shows a turning ring and the clock waits. Off by default."
     },
@@ -138,54 +138,9 @@
       "notes": "Extra layout on the outside, such as a width."
     },
     {
-      "name": "playLabel",
-      "kind": "string",
-      "notes": "Name of the play button. Default Play."
-    },
-    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
-    {
-      "name": "positionLabel",
-      "kind": "string",
-      "notes": "Name of the wave for a screen reader. Default Place in the recording."
-    },
-    {
-      "name": "skipBackLabel",
-      "kind": "string",
-      "notes": "Said before the number of seconds. Default Back."
-    },
-    {
-      "name": "skipForwardLabel",
-      "kind": "string",
-      "notes": "Said before the number of seconds. Default Forward."
-    },
-    { "name": "previousLabel", "kind": "string", "notes": "Default Previous." },
-    { "name": "nextLabel", "kind": "string", "notes": "Default Next." },
-    {
-      "name": "speedLabel",
-      "kind": "string",
-      "notes": "Said before the speed. Default Speed."
-    },
-    {
-      "name": "chaptersLabel",
-      "kind": "string",
-      "notes": "Name of the button for the list. Default Chapters."
-    },
-    {
-      "name": "scrubHint",
-      "kind": "string",
-      "notes": "Shown while a finger moves along the wave. Default Pull away to refine."
-    },
-    {
-      "name": "finerLabel",
-      "kind": "string",
-      "notes": "Stands after the number when the wave is open, as in 4.0× finer. Default finer."
-    },
-    {
-      "name": "volumeLabel",
-      "kind": "string",
-      "notes": "Name of the volume line. Default Volume."
-    },
-    { "name": "muteLabel", "kind": "string", "notes": "Default Mute." },
-    { "name": "unmuteLabel", "kind": "string", "notes": "Default Unmute." }
+      "name": "words",
+      "kind": "Partial<AudioPlayerWords>",
+      "notes": "Replace only the words you want: play, pause, positionInRecording, skipBackBy, skipForwardBy, previous, next, speedNow, chapters, scrubHint, finer, volume, mute and unmute. The others stay English."
+    }
   ]
 }

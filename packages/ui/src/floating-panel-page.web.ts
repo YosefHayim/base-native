@@ -83,7 +83,7 @@ const ROWS =
 const CHOSEN_ROW = '[aria-selected=true], [aria-checked=true]'
 // Of all days in a calendar, only the one to start from can be reached by Tab.
 const FIRST_DAY_OR_WHEEL =
-  '[aria-selected][tabindex="0"], [role=slider][tabindex="0"]'
+  '[aria-pressed][tabindex="0"], [aria-selected][tabindex="0"], [role=slider][tabindex="0"]'
 const FOCUSABLE =
   'button:not([tabindex="-1"]), input, textarea, a[href], [tabindex="0"]'
 // Tab reaches only one button of a menubar, but each can open a menu.

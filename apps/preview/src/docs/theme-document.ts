@@ -2,6 +2,8 @@ import { createDesignStyleSheet } from 'touchmade/design'
 
 import type { ThemeChange, ThemeMode } from 'touchmade/theme-toggle'
 
+import { createFontStyleSheet } from '@/site-font/style-sheet'
+
 import { createDocsStyleSheet } from './docs-colors'
 
 function readStoredThemeName(): string | null {
@@ -114,7 +116,11 @@ export function installThemeColors() {
 }
 
 export function createPageStyleSheet(): string {
-  return createDesignStyleSheet() + createDocsStyleSheet()
+  return [
+    createDesignStyleSheet(),
+    createFontStyleSheet(),
+    createDocsStyleSheet(),
+  ].join('')
 }
 
 // Runs inside the built page before its first drawing, so a reader who chose

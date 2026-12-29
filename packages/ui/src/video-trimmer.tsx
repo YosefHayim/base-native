@@ -18,6 +18,7 @@ import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { PlayButton } from './play-button'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -47,8 +48,7 @@ import {
 } from './video-trimmer-words'
 import { scrollsUpAndDown } from './web-touches'
 
-export type { TrimRange }
-export type VideoTrimmerLabels = VideoTrimmerWords
+export type { TrimRange, VideoTrimmerWords }
 
 interface VideoTrimmerProps {
   label: string
@@ -70,7 +70,7 @@ interface VideoTrimmerProps {
   onPlayingChange?: (playing: boolean) => void
   loop?: boolean
   disabled?: boolean
-  labels?: Partial<VideoTrimmerLabels>
+  words?: SomeWords<VideoTrimmerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -106,12 +106,12 @@ export function VideoTrimmer({
   onPlayingChange,
   loop = true,
   disabled = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: VideoTrimmerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoTrimmer', englishVideoTrimmerWords, labels)
+  const words = useWords('videoTrimmer', englishVideoTrimmerWords, ownWords)
   const vibrate = useVibration()
 
   const [storedRange, setStoredRange] = useState(defaultValue)

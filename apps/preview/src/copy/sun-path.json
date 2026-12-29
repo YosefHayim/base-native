@@ -88,14 +88,9 @@
       "notes": "What a screen reader calls it. Default Time of day."
     },
     {
-      "name": "sunriseLabel",
-      "kind": "string",
-      "notes": "The word under sunrise. Default Sunrise."
-    },
-    {
-      "name": "sunsetLabel",
-      "kind": "string",
-      "notes": "The word under sunset. Default Sunset."
+      "name": "words",
+      "kind": "Partial<SunPathWords>",
+      "notes": "Replace only the words you want: sunrise and sunset. The others stay English."
     },
     {
       "name": "formatTime",

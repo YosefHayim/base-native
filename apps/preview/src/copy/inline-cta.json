@@ -11,7 +11,7 @@
   "casesTitle": "Around the press",
   "casesNote": "Every one can be pressed. The one for a guest and the one for tickets can be taken back.",
   "emailName": "Asks for an email",
-  "emailApi": "children, failedLabel",
+  "emailApi": "children, words={{ failed: … }}",
   "emailTitle": "All dates of the season",
   "emailDescription": "One email with everything we play until June.",
   "emailField": "Your email",
@@ -110,19 +110,9 @@
       "notes": "Default false. The button waits, for example until a name is typed."
     },
     {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Stands in for the description after a failed try. Default That didn't work."
-    },
-    {
-      "name": "undoLabel",
-      "kind": "string",
-      "notes": "Default Undo."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "Default Not now."
+      "name": "words",
+      "kind": "Partial<InlineCtaWords>",
+      "notes": "Replace only the words you want: failed, undo and notNow. The others stay English."
     },
     {
       "name": "style",

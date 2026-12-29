@@ -137,7 +137,7 @@ export function WaitingListForm() {
         <Button
           entrance="none"
           label={words.join}
-          loadingLabel={words.sending}
+          words={{ loading: words.sending }}
           status="loading"
           style={looks.button}
         />

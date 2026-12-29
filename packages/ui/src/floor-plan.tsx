@@ -25,6 +25,7 @@ import {
   sortForReading,
 } from './floor-plan-geometry'
 import { PlanTables } from './floor-plan-tables'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -62,10 +63,7 @@ interface FloorPlanProps {
   switchable?: boolean
   disabled?: boolean
   label?: string
-  chosenLabel?: string
-  busyLabel?: string
-  closedLabel?: string
-  formatLight?: (level: number) => string
+  words?: SomeWords<FloorPlanWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -130,18 +128,12 @@ export function FloorPlan({
   switchable = true,
   disabled = false,
   label,
-  chosenLabel,
-  busyLabel,
-  closedLabel,
-  formatLight,
+  words: ownWords,
   style,
 }: FloorPlanProps) {
   const words = useWords('floorPlan', englishWords, {
-    floorPlan: label,
-    chosen: chosenLabel,
-    busy: busyLabel,
-    closed: closedLabel,
-    light: formatLight,
+    ...ownWords,
+    floorPlan: label ?? ownWords?.floorPlan,
   })
   const looks = useLooks(describeLooks)
   const [heldLights, setHeldLights] = useState(defaultValue)

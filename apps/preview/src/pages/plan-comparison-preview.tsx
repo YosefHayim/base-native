@@ -18,7 +18,7 @@ export function PlanComparisonPreview() {
 
         <SampleCase api={copy.twoApi} name={copy.twoName} span="half">
           <PlanComparison
-            differencesLabel={copy.twoDifferences}
+            words={{ onlyDifferences: copy.twoDifferences }}
             features={copy.twoFeatures}
             label={copy.twoLabel}
             plans={copy.twoPlans}

@@ -29,6 +29,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -45,7 +46,7 @@ export interface CameraCaptureMode {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    cameraCapture: CameraCaptureLabels
+    cameraCapture: CameraCaptureWords
   }
 }
 
@@ -63,7 +64,7 @@ const englishWords = {
   lastPicture: 'Last picture',
 }
 
-export interface CameraCaptureLabels {
+export interface CameraCaptureWords {
   photo: string
   video: string
   modes: string
@@ -98,7 +99,7 @@ interface CameraCaptureProps {
   onFlip?: () => void
   lastPicture?: ReactNode
   onLastPicturePress?: () => void
-  labels?: Partial<CameraCaptureLabels>
+  words?: SomeWords<CameraCaptureWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -129,7 +130,7 @@ export function CameraCapture({
   onFlip,
   lastPicture,
   onLastPicturePress,
-  labels,
+  words: ownWords,
   disabled = false,
   style,
   entrance,
@@ -142,7 +143,7 @@ export function CameraCapture({
   const [storedGrid, setStoredGrid] = useState(defaultGrid)
   const [pictureCount, setPictureCount] = useState(0)
 
-  const words = useWords('cameraCapture', englishWords, labels)
+  const words = useWords('cameraCapture', englishWords, ownWords)
   const defaultModes: readonly CameraCaptureMode[] = [
     { id: 'picture', label: words.photo },
     { id: 'video', label: words.video, films: true },

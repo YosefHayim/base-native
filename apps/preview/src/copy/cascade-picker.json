@@ -51,29 +51,9 @@
       "notes": "Shown before the first choice. Default 'Nothing chosen yet'."
     },
     {
-      "name": "searchLabel",
-      "kind": "string",
-      "notes": "Words in the search field. Default 'Search'."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Shown when a search or a step has nothing in it. Default 'Nothing found'."
-    },
-    {
-      "name": "loadingLabel",
-      "kind": "string",
-      "notes": "Shown while choices are fetched. Default 'Loading'."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Shown when fetching failed. Default 'This list did not load'."
-    },
-    {
-      "name": "retryLabel",
-      "kind": "string",
-      "notes": "The button that fetches again. Default 'Try again'."
+      "name": "words",
+      "kind": "Partial<CascadePickerWords>",
+      "notes": "Replace only the words you want: search, nothingFound, loading, listFailed and tryAgain. The others stay English."
     },
     {
       "name": "disabled",

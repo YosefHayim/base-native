@@ -55,7 +55,7 @@ export function ColumnHeading({
   onFocus,
 }: ColumnHeadingProps) {
   const looks = useLooks(describeLooks)
-  const { labels, sort, sortBy, measureColumn } = useDataTable()
+  const { words, sort, sortBy, measureColumn } = useDataTable()
   const sortRef = useCellFocus<PressableInstance>(isActive)
   const isScrolled = useIsScrolledSideways()
   const isNumber = column.kind == 'number'
@@ -84,8 +84,8 @@ export function ColumnHeading({
   }
 
   const spokenDirection = pickSpokenDirection(direction, {
-    ascending: labels.ascending,
-    descending: labels.descending,
+    ascending: words.ascending,
+    descending: words.descending,
   })
 
   return (
@@ -155,7 +155,7 @@ function SortArrow({ direction }: SortArrowProps) {
 function ColumnMenu({ column, isActive }: ColumnMenuProps) {
   const looks = useLooks(describeLooks)
   const table = useDataTable()
-  const { labels } = table
+  const { words } = table
   const buttonRef = useRef<PressableInstance | null>(null)
   const [isOpen, setIsOpen] = useState(false)
   const isFiltered = findFilter(table.filters, column.id) != null
@@ -192,7 +192,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
   return (
     <>
       <Pressable
-        accessibilityLabel={labels.columnOptions(column.heading)}
+        accessibilityLabel={words.columnOptions(column.heading)}
         accessibilityRole="button"
         accessibilityState={{ expanded: isOpen }}
         hitSlop={MENU_HIT_SLOP}
@@ -227,16 +227,12 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
           </View>
         )}
 
-        <PanelLine
-          icon="minus"
-          label={labels.narrower}
-          onPress={makeNarrower}
-        />
-        <PanelLine icon="plus" label={labels.wider} onPress={makeWider} />
+        <PanelLine icon="minus" label={words.narrower} onPress={makeNarrower} />
+        <PanelLine icon="plus" label={words.wider} onPress={makeWider} />
         <PanelLine
           disabled={table.shownColumns.length < 2}
           icon="eye-off"
-          label={labels.hideColumn}
+          label={words.hideColumn}
           onPress={hideColumn}
         />
       </TablePanel>

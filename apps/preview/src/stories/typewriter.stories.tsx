@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
+import { Typewriter } from 'touchmade/typewriter'
 
 import { TypewriterShowcase } from '@/pages/typewriter-showcase'
 
@@ -62,4 +63,23 @@ export const ReadableAtOnce: Story = {
 
 export const AskedAgain: Story = {
   play: askNextQuestion,
+}
+
+const handleLastLetter = fn()
+
+function showShortLine() {
+  return <Typewriter lines={['Hi']} onFinish={handleLastLetter} />
+}
+
+async function waitForTheApp() {
+  handleLastLetter.mockClear()
+
+  await waitFor(async function lastLetterIsThere() {
+    await expect(handleLastLetter).toHaveBeenCalledOnce()
+  })
+}
+
+export const TellsTheAppAfterTheLastLetter: Story = {
+  render: showShortLine,
+  play: waitForTheApp,
 }

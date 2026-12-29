@@ -69,14 +69,9 @@
       "notes": "The size of the letters. Default md."
     },
     {
-      "name": "copyLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the button on code. Default Copy code."
-    },
-    {
-      "name": "copiedLabel",
-      "kind": "string",
-      "notes": "What it says once the code is copied. Default Copied."
+      "name": "words",
+      "kind": "Partial<MarkdownWords>",
+      "notes": "Replace only the words you want: copyCode and copied. The others stay English."
     },
     {
       "name": "style",

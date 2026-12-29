@@ -18,7 +18,7 @@ export function PhoneFieldPreview() {
             countryNames={copy.shortNames}
             defaultCountry="DE"
             label={copy.shortLabel}
-            searchLabel={copy.shortSearch}
+            words={{ searchCountries: copy.shortSearch }}
           />
         </SampleCase>
       </SampleGroup>

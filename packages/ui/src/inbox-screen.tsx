@@ -262,8 +262,7 @@ export function InboxScreen({
 
       {hasConversations && status != 'loading' && (
         <SearchBar
-          cancelLabel={words.cancel}
-          clearLabel={words.clearSearch}
+          words={{ cancel: words.cancel, clearSearch: words.clearSearch }}
           entrance="none"
           label={words.search}
           placeholder={words.search}

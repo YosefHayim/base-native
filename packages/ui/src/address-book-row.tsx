@@ -18,7 +18,7 @@ import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 import type { useRadioKeys } from './use-radio-keys'
 
-export interface AddressBookRowLabels {
+export interface AddressBookRowWords {
   defaultAddress: string
   edit: string
   makeDefault: string
@@ -30,7 +30,7 @@ type RadioParts = ReturnType<ReturnType<typeof useRadioKeys>>
 
 interface AddressBookRowProps {
   address: SavedAddress
-  labels: AddressBookRowLabels
+  words: AddressBookRowWords
   isDefault: boolean
   isChosen: boolean
   isUnfolded: boolean
@@ -54,7 +54,7 @@ interface AddressActionProps {
 
 export function AddressBookRow({
   address,
-  labels,
+  words,
   isDefault,
   isChosen,
   isUnfolded,
@@ -73,7 +73,7 @@ export function AddressBookRow({
   const spokenParts = [name, ...lines]
 
   if (isDefault) {
-    spokenParts.push(labels.defaultAddress)
+    spokenParts.push(words.defaultAddress)
   }
 
   if (problem != null) {
@@ -120,7 +120,7 @@ export function AddressBookRow({
               </Text>
               {isDefault && (
                 <Badge entrance="none" variant="secondary">
-                  {labels.defaultAddress}
+                  {words.defaultAddress}
                 </Badge>
               )}
             </View>
@@ -132,7 +132,7 @@ export function AddressBookRow({
 
         {hasActions && (
           <Pressable
-            accessibilityLabel={labels.moreFor(name)}
+            accessibilityLabel={words.moreFor(name)}
             accessibilityRole="button"
             accessibilityState={{ expanded: isUnfolded }}
             aria-expanded={isUnfolded}
@@ -153,26 +153,26 @@ export function AddressBookRow({
         <View style={looks.actions}>
           {onEdit != null && (
             <AddressAction
-              label={labels.edit}
+              label={words.edit}
               sign="edit"
-              spokenLabel={`${labels.edit}: ${name}`}
+              spokenLabel={`${words.edit}: ${name}`}
               onPress={onEdit}
             />
           )}
           {onMakeDefault != null && (
             <AddressAction
-              label={labels.makeDefault}
+              label={words.makeDefault}
               sign="home"
-              spokenLabel={`${labels.makeDefault}: ${name}`}
+              spokenLabel={`${words.makeDefault}: ${name}`}
               onPress={onMakeDefault}
             />
           )}
           {onRemove != null && (
             <AddressAction
               isDangerous
-              label={labels.remove}
+              label={words.remove}
               sign="delete"
-              spokenLabel={`${labels.remove}: ${name}`}
+              spokenLabel={`${words.remove}: ${name}`}
               onPress={onRemove}
             />
           )}

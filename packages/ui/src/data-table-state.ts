@@ -7,7 +7,6 @@ import {
   useState,
 } from 'react'
 import { Dimensions, Platform } from 'react-native'
-
 import {
   addIds,
   changeFilter,
@@ -29,8 +28,9 @@ import {
   toggleRow,
   writeDayInWords,
 } from './data-table-rules'
-import { type DataTableLabels, englishDataTableWords } from './data-table-words'
+import { type DataTableWords, englishDataTableWords } from './data-table-words'
 import type { IconName } from './icon'
+import type { SomeWords } from './language'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { useLocale } from './locale'
 import { useRightToLeft } from './use-right-to-left'
@@ -120,7 +120,7 @@ export interface DataTableSettings<Row extends DataTableRow> {
   size?: DataTableSize
   height?: number
   empty?: ReactNode
-  labels?: Partial<DataTableLabels>
+  words?: SomeWords<DataTableWords>
 }
 
 export interface PreparedColumn {
@@ -192,7 +192,7 @@ export function useDataTableState<Row extends DataTableRow>(
 
   const isRightToLeft = useRightToLeft()
   const locale = useLocale()
-  const labels = useWords('dataTable', englishDataTableWords, settings.labels)
+  const words = useWords('dataTable', englishDataTableWords, settings.words)
 
   const [sort, setSort] = useHeld(
     settings.sort,
@@ -469,7 +469,7 @@ export function useDataTableState<Row extends DataTableRow>(
 
   return {
     label: settings.label,
-    labels,
+    words,
     locale,
     isRightToLeft,
     status,

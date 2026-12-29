@@ -40,11 +40,7 @@ export function FinishedBirthday() {
   return (
     <Sheet>
       <SheetLabel>{words.birthday}</SheetLabel>
-      <DatePicker
-        entrance="none"
-        labels={birthdayLabels}
-        maxDate={new Date()}
-      />
+      <DatePicker entrance="none" words={birthdayLabels} maxDate={new Date()} />
     </Sheet>
   )
 }

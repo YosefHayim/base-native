@@ -12,7 +12,7 @@ interface TypewriterProps {
   lines: readonly string[]
   loop?: boolean
   lettersPerSecond?: number
-  onEnd?: () => void
+  onFinish?: () => void
   size?: TypewriterSize
   variant?: TypewriterVariant
   style?: StyleProp<ViewStyle>
@@ -51,7 +51,7 @@ function TypedLines({
   lines,
   loop: isLooping = false,
   lettersPerSecond = 28,
-  onEnd,
+  onFinish,
   size = 'md',
   variant = 'default',
   style,
@@ -85,8 +85,8 @@ function TypedLines({
   )
 
   const tellTheEnd = useEffectEvent(function tellTheEnd() {
-    if (onEnd != null) {
-      onEnd()
+    if (onFinish != null) {
+      onFinish()
     }
   })
 

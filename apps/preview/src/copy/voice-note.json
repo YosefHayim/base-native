@@ -115,73 +115,9 @@
       "notes": "Extra layout on the outside, such as a width."
     },
     {
-      "name": "recordLabel",
-      "kind": "string",
-      "notes": "Name of the record button. Default Record a voice note."
-    },
-    {
-      "name": "stopLabel",
-      "kind": "string",
-      "notes": "Default Stop recording."
-    },
-    {
-      "name": "cancelLabel",
-      "kind": "string",
-      "notes": "Default Cancel recording."
-    },
-    { "name": "sendLabel", "kind": "string", "notes": "Default Send." },
-    { "name": "deleteLabel", "kind": "string", "notes": "Default Delete." },
-    { "name": "playLabel", "kind": "string", "notes": "Default Play." },
-    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
-    {
-      "name": "positionLabel",
-      "kind": "string",
-      "notes": "Default Place in the note."
-    },
-    {
-      "name": "trimStartLabel",
-      "kind": "string",
-      "notes": "Default Start of the note."
-    },
-    {
-      "name": "trimEndLabel",
-      "kind": "string",
-      "notes": "Default End of the note."
-    },
-    {
-      "name": "holdHint",
-      "kind": "string",
-      "notes": "Default Hold to record."
-    },
-    {
-      "name": "slideHint",
-      "kind": "string",
-      "notes": "Default Slide to cancel."
-    },
-    {
-      "name": "releaseHint",
-      "kind": "string",
-      "notes": "Default Release to cancel."
-    },
-    {
-      "name": "tooShortHint",
-      "kind": "string",
-      "notes": "Default Keep holding to record."
-    },
-    {
-      "name": "recordingLabel",
-      "kind": "string",
-      "notes": "Said when recording starts. Default Recording."
-    },
-    {
-      "name": "cancelledLabel",
-      "kind": "string",
-      "notes": "Default Recording cancelled."
-    },
-    {
-      "name": "sentLabel",
-      "kind": "string",
-      "notes": "Default Voice note sent."
+      "name": "words",
+      "kind": "Partial<VoiceNoteWords>",
+      "notes": "Replace only the words you want: record, stopRecording, cancelRecording, send, deleteNote, play, pause, positionInNote, trimStart, trimEnd, holdHint, slideHint, releaseHint, tooShortHint, recording, recordingCancelled and noteSent. The others stay English."
     }
   ]
 }

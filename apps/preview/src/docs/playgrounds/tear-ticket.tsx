@@ -19,10 +19,9 @@ export const tearTicketPlayground = createPlayground({
   },
   start: (
     <TearTicket
-      stampLabel={copy.showcase.stamp}
+      words={{ used: copy.showcase.stamp, tearOffStub: copy.showcase.tear }}
       stub={<ItemTitle>{copy.showcase.seat}</ItemTitle>}
       style={ticketWidth}
-      tearLabel={copy.showcase.tear}
       torn={false}
       onTornChange={changesSetting('torn')}
     >

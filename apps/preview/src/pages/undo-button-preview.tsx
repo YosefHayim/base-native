@@ -12,7 +12,7 @@ export function UndoButtonPreview() {
       <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
         <SampleCase api={copy.deleteApi} name={copy.deleteName} span="half">
           <UndoButton
-            doneLabel={copy.deleteDone}
+            words={{ jobDone: copy.deleteDone }}
             label={copy.deleteLabel}
             onCommit={doNothing}
             variant="destructive"
@@ -21,7 +21,7 @@ export function UndoButtonPreview() {
 
         <SampleCase api={copy.leaveApi} name={copy.leaveName} span="half">
           <UndoButton
-            doneLabel={copy.leaveDone}
+            words={{ jobDone: copy.leaveDone }}
             label={copy.leaveLabel}
             onCommit={doNothing}
             size="sm"
@@ -31,7 +31,7 @@ export function UndoButtonPreview() {
 
         <SampleCase api={copy.archiveApi} name={copy.archiveName} span="full">
           <UndoButton
-            doneLabel={copy.archiveDone}
+            words={{ jobDone: copy.archiveDone }}
             label={copy.archiveLabel}
             onCommit={doNothing}
             seconds={10}
@@ -76,7 +76,7 @@ function MessageComposer() {
       <UndoButton
         counting={isSending}
         disabled={message == ''}
-        doneLabel={copy.messageSent}
+        words={{ jobDone: copy.messageSent }}
         label={copy.messageSend}
         onCommit={clearMessage}
         onCountingChange={setIsSending}

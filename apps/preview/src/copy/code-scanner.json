@@ -67,19 +67,9 @@
       "notes": "What a screen reader calls it. Default Code scanner."
     },
     {
-      "name": "searchingLabel",
-      "kind": "string",
-      "notes": "The words while it searches. Default Point the camera at a code."
-    },
-    {
-      "name": "foundLabel",
-      "kind": "string",
-      "notes": "The words when the code is right. Default Found."
-    },
-    {
-      "name": "invalidLabel",
-      "kind": "string",
-      "notes": "The words when it isn't. Default This code is not valid here."
+      "name": "words",
+      "kind": "Partial<CodeScannerWords>",
+      "notes": "Replace only the words you want: searching, found, invalid, light and typeCode. The others stay English."
     },
     {
       "name": "torch",
@@ -97,19 +87,9 @@
       "notes": "Runs when the light button is pressed. The button shows only with it."
     },
     {
-      "name": "torchLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the light button. Default Light."
-    },
-    {
       "name": "onTypePress",
       "kind": "() => void",
       "notes": "Opens your way to type the code. The button shows only with it."
-    },
-    {
-      "name": "typeLabel",
-      "kind": "string",
-      "notes": "The words on that button. Default Type the code."
     },
     {
       "name": "style",

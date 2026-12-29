@@ -4,6 +4,7 @@ import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
 
 import { CookieSettingsLink } from '@/consent/cookie-settings-link'
+import { useSupportPage } from '@/support/support-page'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
@@ -120,6 +121,7 @@ function showGroup(group: FooterGroup) {
     >
       <Text style={looks.groupTitle}>{group.title}</Text>
       {group.links.map(showLink)}
+      {group.title == en.footerProject && <SupportLink />}
       {group.title == en.footerLegal && (
         <CookieSettingsLink
           hoveredStyle={looks.hoveredLink}
@@ -129,6 +131,17 @@ function showGroup(group: FooterGroup) {
       )}
     </View>
   )
+}
+
+// The lasting way to support the library, also after the invitation was closed.
+function SupportLink() {
+  const supportPage = useSupportPage()
+
+  if (supportPage == '') {
+    return null
+  }
+
+  return showLink({ label: en.footerSupport, href: supportPage })
 }
 
 function showLink(link: FooterLink) {

@@ -114,7 +114,7 @@ export function MiniPlayerShowcase() {
         <MiniPlayer
           cover={<Cover art={song.art} />}
           description={secondLine}
-          loading={sound.isLoading}
+          busy={sound.isLoading}
           onNext={playNext}
           onPlayingChange={sound.setIsPlaying}
           panel={
@@ -136,7 +136,7 @@ export function MiniPlayerShowcase() {
         >
           <AudioPlayer
             levels={song.track.levels}
-            loading={sound.isLoading}
+            busy={sound.isLoading}
             onNext={playNext}
             onPlayingChange={sound.setIsPlaying}
             onPrevious={playPrevious}

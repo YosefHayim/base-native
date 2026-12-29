@@ -66,14 +66,9 @@
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
-      "name": "ComboboxInput openLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the arrow. Default Show choices."
-    },
-    {
-      "name": "ComboboxInput clearLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the cross. Default Clear."
+      "name": "ComboboxInput words",
+      "kind": "Partial<ComboboxWords>",
+      "notes": "Replace only the words you want: showChoices and clearChoice. The others stay English."
     },
     {
       "name": "ComboboxInput children",
@@ -216,9 +211,9 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "ComboboxChip removeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the cross on a chip. Default Remove and the chip."
+      "name": "ComboboxChip words",
+      "kind": "Partial<ComboboxWords>",
+      "notes": "Replace only the words you want: removeChoice. The others stay English."
     },
     {
       "name": "ComboboxChip children",

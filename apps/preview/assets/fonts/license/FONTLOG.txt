@@ -1,0 +1,17 @@
+FONTLOG for Touchmade Site
+
+Touchmade Site is a Modified Version of these fonts by IBM Corp.:
+
+  IBM Plex Sans         https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+  IBM Plex Sans Hebrew  https://github.com/google/fonts/tree/main/ofl/ibmplexsanshebrew
+  IBM Plex Sans Arabic  https://github.com/google/fonts/tree/main/ofl/ibmplexsansarabic
+
+They come under the SIL Open Font License 1.1 (OFL.txt), and so do these files.
+The license reserves the name "Plex" for the original fonts, so the files here
+have a name of their own.
+
+29 December 2026
+- Kept only the letters that touchmade.dev shows
+- Kept the weights 400 to 700 of the normal width
+- Removed the hinting and the features the website doesn't use
+- Renamed the fonts and packed them as WOFF2

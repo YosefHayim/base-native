@@ -23,7 +23,7 @@ export const scratchCardPlayground = createPlayground({
       onReveal={changesSettingTo('revealed', true, 'handleReveal')}
       revealAt={0.55}
       revealed={false}
-      revealLabel={copy.revealLabel}
+      words={{ reveal: copy.revealLabel }}
       style={cardSize}
     >
       <ItemTitle>{copy.primaryBig}</ItemTitle>

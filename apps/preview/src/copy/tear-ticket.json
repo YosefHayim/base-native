@@ -43,7 +43,7 @@
   "stateTitle": "State",
   "stateNote": "The ticket keeps its own state, or your app does with torn.",
   "usedName": "Already used",
-  "usedApi": "defaultTorn\nstampLabel=\"Used 18:52\"",
+  "usedApi": "defaultTorn\nwords={{ used: 'Used 18:52' }}",
   "usedTitle": "Night swim",
   "usedDetail": "Tue 9 February 2027",
   "usedStubLabel": "Locker",
@@ -74,7 +74,7 @@
   "rtlStamp": "נוצל",
   "installCommand": "npx touchmade add tear-ticket",
   "manualImport": "import { TearTicket } from 'touchmade/tear-ticket'",
-  "codeSample": "import { useState } from 'react'\nimport { Text } from 'react-native'\nimport { TearTicket } from 'touchmade/tear-ticket'\n\nexport function CinemaTicket() {\n  const [isTorn, setIsTorn] = useState(false)\n\n  return (\n    <TearTicket\n      onTornChange={setIsTorn}\n      stampLabel=\"Used 20:14\"\n      stub={<Text>F7</Text>}\n      tearLabel=\"Tear off the stub for seat F7\"\n      torn={isTorn}\n    >\n      <Text>Cinema Aurora</Text>\n      <Text>Fri 12 March 2027, 20:30</Text>\n    </TearTicket>\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { Text } from 'react-native'\nimport { TearTicket } from 'touchmade/tear-ticket'\n\nexport function CinemaTicket() {\n  const [isTorn, setIsTorn] = useState(false)\n\n  return (\n    <TearTicket\n      onTornChange={setIsTorn}\n      words={{\n        used: 'Used 20:14',\n        tearOffStub: 'Tear off the stub for seat F7',\n      }}\n      stub={<Text>F7</Text>}\n      torn={isTorn}\n    >\n      <Text>Cinema Aurora</Text>\n      <Text>Fri 12 March 2027, 20:30</Text>\n    </TearTicket>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -107,14 +107,9 @@
       "notes": "The stub at the side or at the bottom. Default horizontal."
     },
     {
-      "name": "stampLabel",
-      "kind": "string",
-      "notes": "The words of the stamp on a used ticket. Add the time if you know it. Default Used."
-    },
-    {
-      "name": "tearLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the stub, which is a button for it and for the keyboard. Default Tear off the stub."
+      "name": "words",
+      "kind": "Partial<TearTicketWords>",
+      "notes": "Replace only the words you want: used and tearOffStub. The others stay English."
     },
     {
       "name": "disabled",

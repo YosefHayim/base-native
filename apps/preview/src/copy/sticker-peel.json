@@ -93,39 +93,9 @@
       "notes": "Keeps every sticker where it is. Off by default."
     },
     {
-      "name": "sheetLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the sheet. Default Sticker sheet."
-    },
-    {
-      "name": "hint",
-      "kind": "string",
-      "notes": "What a screen reader says about a sticker on the sheet. Default that a press puts it on the page and the arrow keys move it."
-    },
-    {
-      "name": "placeLabels",
-      "kind": "Partial<Record<StickerPlace, string>>",
-      "notes": "Words for the nine places: topLeft, top, topRight, left, middle, right, bottomLeft, bottom and bottomRight. Default in English."
-    },
-    {
-      "name": "placedLabel",
-      "kind": "(label: string, place: string) => string",
-      "notes": "Words for a sticker on the page. Default its label and its place."
-    },
-    {
-      "name": "returnedLabel",
-      "kind": "(label: string) => string",
-      "notes": "Said when a sticker is back. Default its label and back on the sheet."
-    },
-    {
-      "name": "putLabel",
-      "kind": "(place: string) => string",
-      "notes": "The name of the screen reader action for each place. Default Put on the page and the place."
-    },
-    {
-      "name": "takeOffLabel",
-      "kind": "string",
-      "notes": "The name of the screen reader action that takes a sticker off. Default Put back on the sheet."
+      "name": "words",
+      "kind": "Partial<StickerPeelWords>",
+      "notes": "Replace only the words you want: stickerSheet, howToPlace, placeTopLeft, placeTop, placeTopRight, placeLeft, placeMiddle, placeRight, placeBottomLeft, placeBottom, placeBottomRight, stickerOnPage, stickerBackOnSheet, putOnPage and putBackOnSheet. The others stay English."
     },
     {
       "name": "style",

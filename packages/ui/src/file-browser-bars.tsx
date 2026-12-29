@@ -20,7 +20,7 @@ import {
 } from './dropdown-menu'
 import type { FileLayout } from './file-browser-entry'
 import type { BrowserEntry, FileOrder } from './file-browser-rules'
-import type { FileBrowserLabels } from './file-browser-words'
+import type { FileBrowserAllWords } from './file-browser-words'
 import { Icon, type IconName } from './icon'
 import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
@@ -29,7 +29,7 @@ import { useRightToLeft } from './use-right-to-left'
 
 interface PathBarProps {
   path: readonly BrowserEntry[]
-  labels: FileBrowserLabels
+  words: FileBrowserAllWords
   onFolderChange: (folderId: string | null) => void
   onUpload: (() => void) | undefined
 }
@@ -37,7 +37,7 @@ interface PathBarProps {
 // Where somebody is, with every folder on the way there one press away.
 export function PathBar({
   path,
-  labels,
+  words,
   onFolderChange,
   onUpload,
 }: PathBarProps) {
@@ -65,7 +65,7 @@ export function PathBar({
   return (
     <View style={looks.pathBar}>
       {path.length > 0 && (
-        <BarButton icon={backArrow} label={labels.back} onPress={goBack} />
+        <BarButton icon={backArrow} label={words.back} onPress={goBack} />
       )}
 
       <ScrollView
@@ -82,7 +82,7 @@ export function PathBar({
         <PathStep
           folderId={null}
           isLast={path.length == 0}
-          name={labels.top}
+          name={words.top}
           onPress={onFolderChange}
         />
 
@@ -105,7 +105,7 @@ export function PathBar({
 
       {onUpload != null && (
         <Pressable
-          accessibilityLabel={labels.upload}
+          accessibilityLabel={words.upload}
           accessibilityRole="button"
           onPress={onUpload}
           style={looks.barButton}
@@ -168,7 +168,7 @@ interface OrderBarProps {
   // Null when nothing can be done with chosen files.
   onChoosingChange: ((isChoosing: boolean) => void) | null
   choosing: boolean
-  labels: FileBrowserLabels
+  words: FileBrowserAllWords
 }
 
 export function OrderBar({
@@ -178,16 +178,16 @@ export function OrderBar({
   onLayoutChange,
   onChoosingChange,
   choosing,
-  labels,
+  words,
 }: OrderBarProps) {
   const looks = useLooks(describeLooks)
   const [room, setRoom] = useState(0)
   const [ordersWidth, setOrdersWidth] = useState(0)
   const fits = room == 0 || ordersWidth <= room
   const orderChoices: readonly OrderChoice[] = [
-    { label: labels.byName, upwards: 'name', downwards: 'name-reversed' },
-    { label: labels.byDate, upwards: 'newest', downwards: 'oldest' },
-    { label: labels.bySize, upwards: 'largest', downwards: 'smallest' },
+    { label: words.byName, upwards: 'name', downwards: 'name-reversed' },
+    { label: words.byDate, upwards: 'newest', downwards: 'oldest' },
+    { label: words.bySize, upwards: 'largest', downwards: 'smallest' },
   ]
 
   function measureRoom(event: LayoutChangeEvent) {
@@ -212,16 +212,16 @@ export function OrderBar({
   }
 
   let layoutIcon: IconName = 'grid'
-  let layoutLabel = labels.showGrid
-  let choosingLabel = labels.choose
+  let layoutLabel = words.showGrid
+  let choosingLabel = words.choose
 
   if (layout == 'grid') {
     layoutIcon = 'list'
-    layoutLabel = labels.showList
+    layoutLabel = words.showList
   }
 
   if (choosing) {
-    choosingLabel = labels.stopChoosing
+    choosingLabel = words.stopChoosing
   }
 
   return (
@@ -245,7 +245,7 @@ export function OrderBar({
         {fits == false && (
           <OrderMenu
             choices={orderChoices}
-            label={labels.orderBy}
+            label={words.orderBy}
             onOrderChange={onOrderChange}
             order={order}
           />

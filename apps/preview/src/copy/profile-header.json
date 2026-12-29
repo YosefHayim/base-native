@@ -46,6 +46,11 @@
       "notes": "Everything else, below the states: id, label, and if you like icon, variant and onPress. Without states they open from three dots."
     },
     {
+      "name": "words",
+      "kind": "Partial<ProfileHeaderWords>",
+      "notes": "Replace only the words you want: stateAt, moreActions and notChanged. The others stay English."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside."

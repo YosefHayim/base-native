@@ -160,7 +160,7 @@ export function ForgotPasswordScreen({
 
     return (
       <ScreenFrame
-        backLabel={shownWords.back}
+        words={{ back: shownWords.back }}
         footer={
           onBack != null && (
             <ScreenButton label={shownWords.backToSignIn} onPress={onBack} />
@@ -206,7 +206,7 @@ export function ForgotPasswordScreen({
 
   return (
     <ScreenFrame
-      backLabel={shownWords.back}
+      words={{ back: shownWords.back }}
       footer={
         <ScreenButton
           isWaiting={isSending}

@@ -25,7 +25,7 @@ export function TagShowcase() {
         key={guest}
         entrance="none"
         label={guest}
-        onClose={function removeGuest() {
+        onRemove={function removeGuest() {
           setRemovedGuests([...removedGuests, guest])
         }}
       />

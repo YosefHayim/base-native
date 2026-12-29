@@ -3,11 +3,11 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    textEditors: EditorLabels
+    textEditors: EditorWords
   }
 }
 
-export interface EditorLabels extends Pick<SharedWords, 'undo'> {
+export interface EditorWords extends Pick<SharedWords, 'undo'> {
   heading: string
   bold: string
   italic: string

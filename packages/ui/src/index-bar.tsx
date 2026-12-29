@@ -18,6 +18,7 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
 import { keepBetween } from './keep-between'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
@@ -54,6 +55,7 @@ interface IndexBarProps {
   value?: string
   defaultValue?: string
   onValueChange?: (letter: string) => void
+  words?: SomeWords<IndexBarWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -99,11 +101,15 @@ export function IndexBar({
   value,
   defaultValue,
   onValueChange,
+  words: ownWords,
   style,
   entrance,
 }: IndexBarProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('indexBar', englishWords, { letters: label })
+  const words = useWords('indexBar', englishWords, {
+    ...ownWords,
+    letters: label ?? ownWords?.letters,
+  })
   const vibrate = useVibration()
   const session = useRef<IndexBarSession | null>(null)
   const railHeightRef = useRef(0)

@@ -64,7 +64,7 @@
       "notes": "The light goes around one time whenever active turns on. Off by default."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs after that one time."
     },

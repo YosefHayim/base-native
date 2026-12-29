@@ -132,19 +132,9 @@
       "notes": "How high the garden is. Default md."
     },
     {
-      "name": "formatDays",
-      "kind": "(days: number) => string",
-      "notes": "Writes the days under the plant and for a screen reader. Default 12 days."
-    },
-    {
-      "name": "formatMissedDays",
-      "kind": "(missedDays: number) => string",
-      "notes": "Writes the missed days for a screen reader. Default 1 day missed."
-    },
-    {
-      "name": "stageLabels",
-      "kind": "Record<HabitStage, string>",
-      "notes": "What a screen reader says for seed, sprout, leaf, bud and flower. Default a seed, sprouting, in leaf, in bud, in flower."
+      "name": "words",
+      "kind": "Partial<HabitGardenWords>",
+      "notes": "What a screen reader says for seed, sprout, leaf, bud and flower. Default a seed, sprouting, in leaf, in bud, in flower. Replace only the words you want: days and missedDays. The others stay English."
     },
     {
       "name": "numberEffect",

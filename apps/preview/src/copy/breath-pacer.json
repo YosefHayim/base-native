@@ -23,7 +23,7 @@
   "useTitle": "Words and buttons",
   "useNote": "Every word is yours, and so is the button if you want it elsewhere.",
   "wordsName": "Small, in Spanish",
-  "wordsApi": "size=\"sm\"\nphaseLabels={{ in: 'Inspira', … }}",
+  "wordsApi": "size=\"sm\"\nwords={{ in: 'Inspira', … }}",
   "wordsIn": "Inspira",
   "wordsHold": "Mantén",
   "wordsOut": "Espira",
@@ -88,19 +88,9 @@
       "notes": "168, 244 or 304 wide. Default md."
     },
     {
-      "name": "phaseLabels",
-      "kind": "Partial<Record<BreathPhase, string>>",
-      "notes": "One short word each for in, holdFull, out and holdEmpty. Default In, Hold, Out and Hold."
-    },
-    {
-      "name": "startLabel",
-      "kind": "string",
-      "notes": "The word in the middle while it stands still, and the name of the button. Default Start."
-    },
-    {
-      "name": "pauseLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the button while it moves. Default Pause."
+      "name": "words",
+      "kind": "Partial<BreathPacerWords>",
+      "notes": "One short word each for in, holdFull, out and holdEmpty. Default In, Hold, Out and Hold. Replace only the words you want: start and pause. The others stay English."
     },
     {
       "name": "style",

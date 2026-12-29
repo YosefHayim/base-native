@@ -216,7 +216,7 @@ export function EventBars({
 
               return (
                 <Pressable
-                  accessibilityLabel={`${tools.labels.more(count)}, ${tools.writer.longDay(day)}`}
+                  accessibilityLabel={`${tools.words.more(count)}, ${tools.writer.longDay(day)}`}
                   accessibilityRole="button"
                   hitSlop={{ top: 8, bottom: 12 }}
                   key={day.getTime()}
@@ -224,7 +224,7 @@ export function EventBars({
                   style={[looks.more, place]}
                 >
                   <Text numberOfLines={1} style={looks.moreWords}>
-                    {tools.labels.more(count)}
+                    {tools.words.more(count)}
                   </Text>
                 </Pressable>
               )

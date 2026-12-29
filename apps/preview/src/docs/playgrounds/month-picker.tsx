@@ -21,5 +21,5 @@ export const monthPickerPlayground = createPlayground({
       value={chosenMonth}
     />
   ),
-  leavesOut: ['mode', 'defaultValue', 'defaultMonth', 'mostMonths', 'labels'],
+  leavesOut: ['mode', 'defaultValue', 'defaultMonth', 'mostMonths', 'words'],
 })

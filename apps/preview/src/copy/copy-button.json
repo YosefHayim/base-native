@@ -13,7 +13,7 @@
   "looksTitle": "Looks",
   "looksNote": "The button keeps its size when the words change.",
   "wordsName": "With words",
-  "wordsApi": "label\ncopiedLabel",
+  "wordsApi": "label\nwords={{ copied: … }}",
   "wordsText": "GB33 BUKB 2020 1555 5555 55",
   "wordsLabel": "Copy account number",
   "wordsCopied": "Number copied",
@@ -42,9 +42,9 @@
       "notes": "Default Copy. On an icon only button, a screen reader says it."
     },
     {
-      "name": "copiedLabel",
-      "kind": "string",
-      "notes": "Default Copied. Shown and said for two seconds."
+      "name": "words",
+      "kind": "Partial<SharedWords>",
+      "notes": "Replace only the words you want: copied. The others stay English."
     },
     {
       "name": "variant",

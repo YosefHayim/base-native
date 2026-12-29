@@ -148,8 +148,8 @@
       "notes": "Between the lines and the sums, such as a coupon field. Folded they keep what was typed."
     },
     {
-      "name": "labels",
-      "kind": "Partial<OrderSummaryLabels>",
+      "name": "words",
+      "kind": "Partial<OrderSummaryWords>",
       "notes": "Other words for subtotal, delivery, tax, total, free, notKnownYet, taxIncluded and countPieces."
     },
     {

@@ -38,13 +38,15 @@ export function SignaturePadPreview() {
       <SampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <SignaturePad
-            clearLabel={copy.spanish.clear}
+            words={{
+              clear: copy.spanish.clear,
+              signed: copy.spanish.signed,
+              undo: copy.spanish.undo,
+              notSigned: copy.spanish.unsigned,
+            }}
             entrance="none"
             label={copy.spanish.label}
             placeholder={copy.spanish.placeholder}
-            signedLabel={copy.spanish.signed}
-            undoLabel={copy.spanish.undo}
-            unsignedLabel={copy.spanish.unsigned}
           />
         </SampleCase>
       </SampleGroup>

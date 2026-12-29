@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { RatingInput } from './rating-stars-input'
 import {
   keepRatingInRange,
@@ -34,7 +35,7 @@ interface RatingStarsProps {
   onValueChange?: (rating: number) => void
   step?: RatingStep
   label?: string
-  describeValue?: (rating: number) => string
+  words?: SomeWords<RatingStarsWords>
   disabled?: boolean
   color?: string
   size?: RatingSize
@@ -48,7 +49,7 @@ export function RatingStars({
   onValueChange,
   step = 1,
   label,
-  describeValue,
+  words: ownWords,
   disabled = false,
   color,
   size = 'md',
@@ -56,8 +57,8 @@ export function RatingStars({
   entrance,
 }: RatingStarsProps) {
   const words = useWords('ratingStars', englishWords, {
-    rating: label,
-    starsGiven: describeValue,
+    ...ownWords,
+    rating: label ?? ownWords?.rating,
   })
   const design = useDesign()
   const isRightToLeft = useRightToLeft()

@@ -192,7 +192,7 @@ function DayCell({
 
   return (
     <Pressable
-      accessibilityLabel={`${tools.writer.longDay(day)}, ${tools.labels.events(eventCount)}`}
+      accessibilityLabel={`${tools.writer.longDay(day)}, ${tools.words.events(eventCount)}`}
       accessibilityRole="button"
       accessibilityState={{ selected: isChosen }}
       onKeyDown={handleKeyDown}
@@ -283,7 +283,7 @@ interface DayListProps {
 
 function DayList({ date, events, tools }: DayListProps) {
   const looks = useLooks(describeLooks)
-  const { writer, labels, isPressable } = tools
+  const { writer, words, isPressable } = tools
   const eventsOfDay = listEventsOfDay(events, date)
 
   return (
@@ -291,7 +291,7 @@ function DayList({ date, events, tools }: DayListProps) {
       <Text style={looks.listTitle}>{writer.longDay(date)}</Text>
 
       {eventsOfDay.length == 0 && (
-        <Text style={looks.nothing}>{labels.nothing}</Text>
+        <Text style={looks.nothing}>{words.nothing}</Text>
       )}
 
       {eventsOfDay.map(function drawEvent(event) {
@@ -327,7 +327,7 @@ function DayList({ date, events, tools }: DayListProps) {
               )}
             </View>
             <Text aria-hidden style={looks.listTime}>
-              {event.allDay && labels.allDay}
+              {event.allDay && words.allDay}
               {event.allDay != true && writer.time(event.from)}
             </Text>
           </Pressable>

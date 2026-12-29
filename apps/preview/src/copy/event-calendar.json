@@ -290,8 +290,8 @@
       "notes": "Default the first weekday of the country in the app's language, else Sunday."
     },
     {
-      "name": "labels",
-      "kind": "Partial<EventCalendarLabels>",
+      "name": "words",
+      "kind": "Partial<EventCalendarWords>",
       "notes": "Other words for the buttons, the all-day row, the number of further events and a screen reader."
     },
     {

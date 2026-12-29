@@ -48,7 +48,7 @@ export function BreathPacerShowcase() {
         pattern={sleepPattern}
         rounds={ROUND_COUNT}
         running={step == 'breathing'}
-        startLabel={pickStartLabel(step)}
+        words={{ start: pickStartLabel(step) }}
       />
 
       <View style={looks.under}>

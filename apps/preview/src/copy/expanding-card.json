@@ -135,9 +135,9 @@
       "notes": "Width of the picture on the card divided by its height, for the column layout. Default 1.5."
     },
     {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the close button. Default Close."
+      "name": "words",
+      "kind": "Partial<SharedWords>",
+      "notes": "Replace only the words you want: close. The others stay English."
     },
     {
       "name": "topInset",

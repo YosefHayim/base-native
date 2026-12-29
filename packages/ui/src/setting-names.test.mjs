@@ -28,6 +28,13 @@ const wordsWithOneOtherName = [
   'tone',
 ]
 
+// Here the name says something else: a list of content, or hanging up a call.
+const controlsWithTheirOwnMeaning = {
+  labels: ['carousel', 'color-picker'],
+  loading: [],
+  onEnd: ['call-screen'],
+}
+
 const sizeWords = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
 
 const wrappersAndIcons = [
@@ -226,6 +233,20 @@ describe('the names of the settings', function describeNames() {
     )
 
     expect(settingsWithAnotherName.map(describeSetting)).toEqual([])
+  })
+
+  test('words, waiting and the end of something have one name', function usesOneNameForEvents() {
+    const settingsWithOldName = settings.filter(function hasOldName(setting) {
+      const allowedControls = controlsWithTheirOwnMeaning[setting.name]
+
+      return (
+        allowedControls != null &&
+        setting.path == setting.name &&
+        allowedControls.includes(setting.control) == false
+      )
+    })
+
+    expect(settingsWithOldName.map(describeSetting)).toEqual([])
   })
 
   test('a yes or no setting does not start with is or shows', function skipsIsAndShows() {

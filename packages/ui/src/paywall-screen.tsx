@@ -201,7 +201,7 @@ export function PaywallScreen({
   return (
     <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
       <ScreenFrame
-        backLabel={words.close}
+        words={{ back: words.close }}
         backSign="close"
         insets={insets}
         picture={picture}

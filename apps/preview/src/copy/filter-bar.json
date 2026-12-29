@@ -123,7 +123,7 @@
   "oneHome": "1 home",
   "manyHomes": "homes",
   "hebrewName": "In Hebrew",
-  "hebrewApi": "labels={{ or: joinInHebrew }}\nDirectionProvider",
+  "hebrewApi": "words={{ or: joinInHebrew }}\nDirectionProvider",
   "hebrewSubject": "תורים",
   "hebrewFilters": [
     {
@@ -197,8 +197,8 @@
       "notes": "What is left, such as 3 expenses. Shown under the sentence, and a screen reader says every change."
     },
     {
-      "name": "FilterBar labels",
-      "kind": "Partial<FilterBarLabels>",
+      "name": "FilterBar words",
+      "kind": "Partial<FilterBarWords>",
       "notes": "The words addFilter, remove and clear, and or, which joins the last two choices."
     },
     {

@@ -72,7 +72,7 @@ export function OrderSummaryPreview() {
             currency="EUR"
             delivery={490}
             folding="never"
-            labels={germanLabels}
+            words={germanLabels}
             lines={germanPotteryLines}
             locale="de-DE"
             style={looks.order}

@@ -135,9 +135,9 @@
       "notes": "How to confirm, for a screen reader. Default Press and hold Enter to confirm on the web, Double tap to confirm on a phone."
     },
     {
-      "name": "pressAgainLabel",
-      "kind": "string",
-      "notes": "What a slide says for 5 seconds after a first press. Default Press again to confirm."
+      "name": "words",
+      "kind": "Partial<ConfirmSliderWords>",
+      "notes": "Replace only the words you want: pressAgain. The others stay English."
     },
     {
       "name": "style",

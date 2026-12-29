@@ -72,7 +72,7 @@ export function BrokenPicture({
       <Button
         entrance="none"
         label={words.tryAgain}
-        loadingLabel={words.tryAgain}
+        words={{ loading: words.tryAgain }}
         onPress={onTryAgain}
         size="sm"
         status={pickStatus(retrying)}

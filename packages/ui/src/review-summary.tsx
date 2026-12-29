@@ -60,7 +60,7 @@ interface ReviewSummaryProps {
   shownCount?: number
   color?: string
   locale?: string
-  labels?: SomeWords<ReviewSummaryWords>
+  words?: SomeWords<ReviewSummaryWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -78,13 +78,13 @@ export function ReviewSummary({
   shownCount,
   color,
   locale: ownLocale,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: ReviewSummaryProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('reviewSummary', englishReviewSummaryWords, labels)
+  const words = useWords('reviewSummary', englishReviewSummaryWords, ownWords)
   const locale = useLocale(ownLocale)
   const [storedFilter, setStoredFilter] = useState(defaultValue)
 

@@ -9,7 +9,7 @@ export function LessonPathSample() {
     <LessonPath
       doneCount={1}
       label={copy.sampleLabel}
-      startLabel=""
+      words={{ start: '' }}
       steps={sampleSteps}
       style={looks.path}
     />

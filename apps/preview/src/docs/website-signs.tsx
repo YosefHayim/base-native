@@ -2,7 +2,6 @@ import type { Href } from 'expo-router'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-import { BrandIcon } from 'touchmade/brand-icon'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
@@ -10,6 +9,7 @@ import en from '../en.json'
 import { docsColors } from './docs-colors'
 import { githubUrl, npmUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
+import { WebsiteMark } from './website-mark'
 
 const signSide = 18
 
@@ -22,10 +22,10 @@ export function WebsiteSigns() {
   return (
     <View style={looks.signs} testID="website-signs">
       <SignLink href={githubUrl} label={en.topGithubLink}>
-        <BrandIcon name="github" width={signSide} />
+        <WebsiteMark name="github" width={signSide} />
       </SignLink>
       <SignLink href={npmUrl} label={en.npmLink}>
-        <BrandIcon name="npm" width={npmSide} />
+        <WebsiteMark name="npm" width={npmSide} />
       </SignLink>
       <SignLink href="/getting-started" label={en.topDocsLink}>
         <Icon height={signSide} name="book" width={signSide} />

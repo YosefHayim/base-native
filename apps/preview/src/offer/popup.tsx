@@ -290,7 +290,7 @@ function EmailStub({ offer, stage, words }: EmailStubProps) {
         <Button
           entrance="none"
           label={step == 'failed' ? words.tryAgain : words.save}
-          loadingLabel={words.sending}
+          words={{ loading: words.sending }}
           status={pickButtonStatus(step)}
           onPress={saveByButton}
         />

@@ -23,6 +23,7 @@ import {
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -63,7 +64,7 @@ interface ConfirmSliderProps {
   variant?: ConfirmSliderVariant
   disabled?: boolean
   hint?: string
-  pressAgainLabel?: string
+  words?: SomeWords<ConfirmSliderWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -108,15 +109,13 @@ export function ConfirmSlider({
   variant = 'primary',
   disabled = false,
   hint,
-  pressAgainLabel,
+  words: ownWords,
   style,
   entrance,
 }: ConfirmSliderProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('confirmSlider', englishWords, {
-    pressAgain: pressAgainLabel,
-  })
+  const words = useWords('confirmSlider', englishWords, ownWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()

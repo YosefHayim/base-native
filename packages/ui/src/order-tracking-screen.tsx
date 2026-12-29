@@ -299,7 +299,7 @@ export function OrderTrackingScreen({
             {words.order.replace('{number}', orderNumber)}
           </Text>
           <CopyButton
-            copiedLabel={words.copied}
+            words={{ copied: words.copied }}
             entrance="none"
             label={words.copyOrderNumber}
             size="sm"

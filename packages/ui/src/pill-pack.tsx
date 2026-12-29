@@ -10,6 +10,7 @@ import {
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { Blister, DOME_GAP } from './pill-pack-blister'
 import { FoilSurface } from './pill-pack-drawing'
 import {
@@ -62,11 +63,7 @@ interface PillPackProps {
   lockWaiting?: boolean
   undoSeconds?: number
   disabled?: boolean
-  dueLabel?: string
-  missedLabel?: string
-  waitingLabel?: string
-  takenLabel?: string
-  putBackLabel?: string
+  words?: SomeWords<PillPackWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -85,21 +82,11 @@ export function PillPack({
   lockWaiting = true,
   undoSeconds = 8,
   disabled = false,
-  dueLabel,
-  missedLabel,
-  waitingLabel,
-  takenLabel,
-  putBackLabel,
+  words: ownWords,
   style,
 }: PillPackProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('pillPack', englishWords, {
-    dueNow: dueLabel,
-    missed: missedLabel,
-    notYetDue: waitingLabel,
-    taken: takenLabel,
-    putBack: putBackLabel,
-  })
+  const words = useWords('pillPack', englishWords, ownWords)
   const isRightToLeft = useRightToLeft()
   const [storedIds, setStoredIds] = useState(defaultValue)
   const [walkedId, setWalkedId] = useState<string>()

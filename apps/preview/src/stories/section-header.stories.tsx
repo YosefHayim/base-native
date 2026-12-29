@@ -82,7 +82,7 @@ function RestoredSearch({ isLate }: { isLate: boolean }) {
         </Pressable>
         <SectionHeader
           onSearchTextChange={setSearchText}
-          searchHint={copy.searchHint}
+          words={{ search: copy.searchHint }}
           searchText={searchText}
           title="Breads"
         />
@@ -93,7 +93,7 @@ function RestoredSearch({ isLate }: { isLate: boolean }) {
   return (
     <SectionHeader
       onSearchTextChange={setFirstText}
-      searchHint={copy.searchHint}
+      words={{ search: copy.searchHint }}
       searchText={firstText}
       title="Breads"
     />

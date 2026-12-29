@@ -81,19 +81,9 @@
       "notes": "What plays while loading. By default the one that suits the platform."
     },
     {
-      "name": "loadingLabel",
-      "kind": "string",
-      "notes": "Words shown and read out while loading. Longer words may take the whole button beside the logo, and the button keeps its size. Without them the label stays, and Loading is read out."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "Words shown and read out beside the check. Without them only the check shows, and Done is read out."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Words shown and read out after a failure. Without them the label stays, and That didn’t work is read out."
+      "name": "words",
+      "kind": "Partial<SocialButtonWords>",
+      "notes": "Replace only the words you want: loading, finished and failed. The others stay English."
     },
     {
       "name": "disabled",

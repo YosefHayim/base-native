@@ -19,7 +19,7 @@ export const envelopePlayground = createPlayground({
   },
   start: (
     <Envelope
-      closeLabel={copy.showcaseClose}
+      words={{ putBack: copy.showcaseClose }}
       label={copy.showcaseOpen}
       open={false}
       sealLetter={copy.showcaseSealLetter}

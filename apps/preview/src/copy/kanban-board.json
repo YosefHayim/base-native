@@ -22,7 +22,7 @@
     {
       "id": "sign",
       "columnId": "next",
-      "label": "Hang the sign over the door",
+      "label": "Hang up the new sign",
       "owner": "Leo Brandt",
       "due": "14 May"
     },
@@ -154,49 +154,9 @@
       "notes": "Dims the board and keeps every card in place. Off by default."
     },
     {
-      "name": "hint",
-      "kind": "string",
-      "notes": "Tells a screen reader how to move a card."
-    },
-    {
-      "name": "fullLabel",
-      "kind": "string",
-      "notes": "Stands on a full column while a card is carried. Default Full."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Stands in a column without cards. Default Nothing here."
-    },
-    {
-      "name": "moveUpLabel",
-      "kind": "string",
-      "notes": "The choice that moves a card up, in its move sheet and for a screen reader. Default Move up."
-    },
-    {
-      "name": "moveDownLabel",
-      "kind": "string",
-      "notes": "The choice that moves a card down. Default Move down."
-    },
-    {
-      "name": "moveToLabel",
-      "kind": "(columnLabel: string) => string",
-      "notes": "The choice that moves a card to another column. Default Move to Done."
-    },
-    {
-      "name": "moveCardLabel",
-      "kind": "(cardLabel: string) => string",
-      "notes": "What a screen reader calls the button with three dots, which moves a card without dragging. Default Move Print the menu."
-    },
-    {
-      "name": "cancelLabel",
-      "kind": "string",
-      "notes": "Closes the move sheet. Default Cancel."
-    },
-    {
-      "name": "describeMove",
-      "kind": "(move: KanbanMove) => string",
-      "notes": "What a screen reader says for a card that rests, was picked up, moved, put down or brought back."
+      "name": "words",
+      "kind": "Partial<KanbanBoardWords>",
+      "notes": "Replace only the words you want: keyboardHint, touchHint, fullColumn, emptyColumn, moveUp, moveDown, moveToColumn, moveCard, cancel, cardPlace, cardPickedUp, cardMoved, cardPutDown and cardReturned. The others stay English."
     },
     {
       "name": "style",

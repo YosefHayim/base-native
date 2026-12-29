@@ -192,8 +192,8 @@
       "notes": "Writes a time. Default 9:30."
     },
     {
-      "name": "labels",
-      "kind": "Partial<AgendaLabels>",
+      "name": "words",
+      "kind": "Partial<AgendaWords>",
       "notes": "The words for a new event and for a screen reader: add, end, moveEarlier, moveLater, shorten, lengthen and keyboardHint."
     },
     {

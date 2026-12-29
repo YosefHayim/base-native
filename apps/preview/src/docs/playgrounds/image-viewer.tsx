@@ -22,7 +22,6 @@ export const imageViewerPlayground = createPlayground({
     <>
       <Button label={copy.showcase.title} onPress={openViewer} />
       <ImageViewer
-        labels={copy.labels}
         pictures={copy.pictures}
         open={false}
         onOpenChange={changesSetting('open')}

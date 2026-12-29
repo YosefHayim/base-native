@@ -29,7 +29,7 @@
   "rangeApi": "layout=\"range\"",
   "installCommand": "npx touchmade add date-picker",
   "manualImport": "import { DatePicker } from 'touchmade/date-picker'",
-  "codeSample": "import { useState } from 'react'\nimport { DatePicker } from 'touchmade/date-picker'\n\nexport function DatePickerSample() {\n  const [visit, setVisit] = useState<Date | null>(null)\n\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Open calendar\",\n        placeholder: \"Pick a day\",\n        timeLabel: \"Time\",\n        startCaption: \"Start\",\n        endCaption: \"End\",\n        emptyDay: \"No day yet\",\n        today: \"Today\",\n        lastSevenDays: \"Last 7 days\",\n        lastThirtyDays: \"Last 30 days\",\n        presetCaption: \"Chosen preset\",\n        noPreset: \"None\"\n      }}\n      mode=\"date-time\"\n      onValueChange={setVisit}\n      value={visit}\n    />\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { DatePicker } from 'touchmade/date-picker'\n\nexport function DatePickerSample() {\n  const [visit, setVisit] = useState<Date | null>(null)\n\n  return (\n    <DatePicker\n      mode=\"date-time\"\n      onValueChange={setVisit}\n      value={visit}\n    />\n  )\n}",
   "answers": {
     "goodFor": "You need a day, a day with a time, or the first and the last day of a trip, and your app has its own look or also runs in a browser. The picker is the same everywhere, on iPhone, Android and the web. With `minDate` and `maxDate` people can't choose a day you don't offer, and for a report there are buttons for the last 7 and 30 days.",
     "betterElsewhere": "If you want the picker people already know from their phone, take that one. `Expo UI` has the real one of iOS and of Android, but not one for the web. When only some times are free, like at a hairdresser, use `Time slots`, because here people can choose any time of the day. The time is always the one of the phone, so take Time slots for a meeting in another time zone too.",
@@ -42,9 +42,9 @@
   },
   "api": [
     {
-      "name": "labels",
-      "kind": "DatePickerLabels",
-      "notes": "All the words the picker shows or reads aloud. Its calendar and time keys take the calendar's and the time field's own words. Required."
+      "name": "words",
+      "kind": "Partial<DatePickerWords>",
+      "notes": "Replace only the words you want: openCalendar, placeholder, timeLabel, startCaption, endCaption, emptyDay, today, lastSevenDays, lastThirtyDays, presetCaption and noPreset. The others stay English. Its calendar and time keys take the calendar's and the time field's own words."
     },
     {
       "name": "minDate",

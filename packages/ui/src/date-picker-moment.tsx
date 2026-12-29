@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
-import { Calendar, type CalendarLabels } from './calendar'
+import { Calendar, type CalendarWords } from './calendar'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import {
   joinDayAndTime,
@@ -9,6 +9,7 @@ import {
 } from './date-picker-rules'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { ChevronDownMark } from './marks'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
@@ -17,17 +18,17 @@ import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
   englishTimePickerWords,
-  type TimePickerLabels,
+  type TimePickerWords,
   useTimeFormat,
 } from './time-picker-words'
 import { useWords } from './use-words'
 
-interface MomentLabels {
+interface MomentWords {
   openCalendar: string
   placeholder: string
   timeLabel: string
-  time?: Partial<TimePickerLabels>
-  calendar?: Partial<CalendarLabels>
+  time?: SomeWords<TimePickerWords>
+  calendar?: SomeWords<CalendarWords>
 }
 
 interface DayLimits {
@@ -40,7 +41,7 @@ interface MomentFieldsProps {
   moment: Date | null
   onMomentChange: (moment: Date | null) => void
   writeDay: (day: Date) => string
-  labels: MomentLabels
+  words: MomentWords
   dayLimits: DayLimits
   minuteStep: number
   clock: Clock | undefined
@@ -58,7 +59,7 @@ export function MomentFields({
   moment,
   onMomentChange,
   writeDay,
-  labels,
+  words,
   dayLimits,
   minuteStep,
   clock,
@@ -71,9 +72,9 @@ export function MomentFields({
   const [waitingTime, setWaitingTime] = useState<number | null>(null)
   const [openPart, setOpenPart] = useState<OpenPart>('none')
 
-  const words = useWords('timePicker', englishTimePickerWords, {
-    title: labels.timeLabel,
-    ...labels.time,
+  const timeWords = useWords('timePicker', englishTimePickerWords, {
+    title: words.timeLabel,
+    ...words.time,
   })
   const day = moment ?? waitingDay
   const time = readMomentTime(moment) ?? waitingTime
@@ -123,14 +124,14 @@ export function MomentFields({
     setOpenPart('none')
   }
 
-  const dayText = writeDayOrHint(day, { writeDay, hint: labels.placeholder })
+  const dayText = writeDayOrHint(day, { writeDay, hint: words.placeholder })
 
   return (
     <View style={looks.column}>
       <View ref={fields} collapsable={false} style={looks.fields}>
         {mode == 'date-time' && (
           <Pressable
-            accessibilityLabel={nameWithChoice(labels.openCalendar, dayText)}
+            accessibilityLabel={nameWithChoice(words.openCalendar, dayText)}
             accessibilityRole="button"
             accessibilityState={{ expanded: openPart == 'calendar' }}
             onPress={toggleCalendar}
@@ -152,10 +153,10 @@ export function MomentFields({
             format={format}
             invalid={false}
             isOpen={openPart == 'wheels'}
-            label={labels.timeLabel}
-            labels={words}
+            label={words.timeLabel}
+            words={timeWords}
             limits={timeLimits}
-            placeholder={labels.timeLabel}
+            placeholder={words.timeLabel}
             time={time}
             onOpenPress={toggleWheels}
             onTimeChange={takeTime}
@@ -170,7 +171,7 @@ export function MomentFields({
       >
         <Calendar
           {...dayLimits}
-          labels={labels.calendar ?? {}}
+          words={words.calendar ?? {}}
           mode="single"
           onValueChange={takeDay}
           value={day}
@@ -181,7 +182,7 @@ export function MomentFields({
         anchorRef={fields}
         format={format}
         isOpen={openPart == 'wheels'}
-        labels={words}
+        words={timeWords}
         limits={timeLimits}
         time={time}
         onClose={closePart}

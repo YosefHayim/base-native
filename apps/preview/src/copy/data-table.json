@@ -235,8 +235,8 @@
       "notes": "Shown in place of the words when there are no rows at all."
     },
     {
-      "name": "DataTable labels",
-      "kind": "Partial<DataTableLabels>",
+      "name": "DataTable words",
+      "kind": "Partial<DataTableWords>",
       "notes": "Every word the table brings itself. Default English."
     },
     {

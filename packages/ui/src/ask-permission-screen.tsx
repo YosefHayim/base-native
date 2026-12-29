@@ -140,7 +140,7 @@ export function AskPermissionScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       backSign={backSign}
       footer={
         <View>

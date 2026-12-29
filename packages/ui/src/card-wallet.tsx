@@ -10,7 +10,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   type CardPlace,
   isPutBack,
@@ -24,6 +23,7 @@ import {
 import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -58,7 +58,7 @@ interface CardWalletProps {
   onValueChange?: (openCardId: string | null) => void
   cardHeight?: number
   variant?: CardWalletVariant
-  putBackLabel?: string
+  words?: SomeWords<CardWalletWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -89,11 +89,11 @@ export function CardWallet({
   onValueChange,
   cardHeight = 176,
   variant = 'secondary',
-  putBackLabel,
+  words: ownWords,
   style,
 }: CardWalletProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('cardWallet', englishWords, { putBack: putBackLabel })
+  const words = useWords('cardWallet', englishWords, ownWords)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
