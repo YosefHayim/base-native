@@ -223,6 +223,9 @@ export function ShutterWheel({
     }
 
     setHeldTurn(turn)
+
+    // On Android this stops the page from scrolling under the finger.
+    return true
   }
 
   // The values lie on the wheel and follow the finger, so pulling them to the
