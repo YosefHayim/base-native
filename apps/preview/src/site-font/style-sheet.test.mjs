@@ -36,6 +36,20 @@ test('bold letters have a file of their own, so a page without them stays light'
   expect(boldFaces[0]).toContain('font-weight:700')
 })
 
+test.each(['Arial', 'Liberation Sans', 'Roboto', 'DejaVu Sans'])(
+  'where only %s is there, it is drawn as wide as our letters until those load',
+  function hasStandIn(fontName) {
+    const standIn = fontFaces.find(function isOfFont(fontFace) {
+      return fontFace.includes(`local("${fontName}")`)
+    })
+
+    const [, standInName] = standIn.split('"')
+
+    expect(standIn).toContain('size-adjust:')
+    expect(styleSheet).toContain(`"${standInName}",`)
+  },
+)
+
 test('Arabic titles keep their letters joined', function keepsJoined() {
   expect(styleSheet).toContain(':dir(rtl){letter-spacing:0!important}')
 })
