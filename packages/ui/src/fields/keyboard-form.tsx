@@ -15,11 +15,11 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   type FormElement,
   findFieldBlock,

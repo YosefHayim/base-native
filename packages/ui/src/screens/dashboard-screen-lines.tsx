@@ -6,13 +6,13 @@ import {
   View,
 } from 'react-native'
 import { Chart } from '../charts/chart'
+import { MetricDrawing } from '../charts/metric-drawing'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon, type IconName } from '../icons/icon'
-import { MetricDrawing } from '../lists-and-tables/metric-drawing'
 import { Entrance } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   type DashboardChange,
   type DashboardChart,

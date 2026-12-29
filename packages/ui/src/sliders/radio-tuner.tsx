@@ -15,13 +15,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   findNearestStation,
   findTunedStation,

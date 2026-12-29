@@ -7,8 +7,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 export type CallButtonVariant = 'quiet' | 'on' | 'accept' | 'end'
 

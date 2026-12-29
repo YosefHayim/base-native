@@ -17,7 +17,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { SearchBar } from '../fields/search-bar'
@@ -26,6 +25,7 @@ import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Illustration } from '../illustrations/illustration'
+import { Text } from '../words-and-labels/text'
 import {
   arrangeInbox,
   findLongestWaiting,

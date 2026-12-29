@@ -22,13 +22,13 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { Spinner } from '../feedback/spinner'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { FileIcon } from '../icons/file-icon'
 import { ArrowUpMark, CloseMark, PlusMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   Attachment,
   AttachmentAction,

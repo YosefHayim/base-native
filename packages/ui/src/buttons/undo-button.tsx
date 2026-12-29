@@ -16,7 +16,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -30,6 +29,7 @@ import {
   type NumberEffect,
   useNumberEffect,
 } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { UndoButtonLine } from './undo-button-line'
 
 // The app's list of words knows the words of the controls it uses, and no others.

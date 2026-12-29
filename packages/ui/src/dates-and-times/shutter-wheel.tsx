@@ -13,7 +13,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
@@ -40,6 +39,7 @@ import {
   readFlickSpeed,
   type WheelMove,
 } from '../sliders/wheel-picker-roll'
+import { Text } from '../words-and-labels/text'
 import {
   BUTTON_SHARE,
   MARK_SHARE,

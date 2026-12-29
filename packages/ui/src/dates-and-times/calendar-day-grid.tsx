@@ -9,9 +9,9 @@ import {
 } from '../design/design-provider'
 import type { WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
+import { Text } from '../words-and-labels/text'
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
 import {
   type CalendarDayFlags,

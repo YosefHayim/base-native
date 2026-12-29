@@ -12,10 +12,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { readStatusBarHeight } from '../device/status-bar-height'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useSharedWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
 

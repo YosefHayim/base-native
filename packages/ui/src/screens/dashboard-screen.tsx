@@ -12,13 +12,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   ChangeLine,
   ChartLine,

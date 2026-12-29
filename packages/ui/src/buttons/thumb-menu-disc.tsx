@@ -3,10 +3,10 @@ import { Animated, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { DISC_SIZE, type Point } from './thumb-menu-arc'
 
 export interface ThumbMenuAction {

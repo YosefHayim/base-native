@@ -15,7 +15,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -23,6 +22,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { IndexBarRail } from './index-bar-rail'
 
 export interface IndexBarGroup {

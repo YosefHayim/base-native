@@ -16,10 +16,10 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import {
   type PeekBlockSize,
   type PeekLine,

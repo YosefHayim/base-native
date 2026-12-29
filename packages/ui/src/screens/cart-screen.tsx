@@ -3,7 +3,6 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -18,6 +17,7 @@ import {
   type OrderDiscount,
   readPartsTotal,
 } from '../shop/order-summary-sums'
+import { Text } from '../words-and-labels/text'
 import {
   type CartDelivery,
   type CartItem,

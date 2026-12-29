@@ -28,7 +28,6 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text, TextInput } from '../design/text'
 import { useBackButton } from '../hooks/use-back-button'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
@@ -43,6 +42,7 @@ import {
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { Text, TextInput } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {

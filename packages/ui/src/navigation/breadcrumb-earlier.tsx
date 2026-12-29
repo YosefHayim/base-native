@@ -8,13 +8,13 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 import { englishBreadcrumbWords } from './breadcrumb-words'
 
 export interface Crumb {

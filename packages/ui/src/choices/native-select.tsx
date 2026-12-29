@@ -21,13 +21,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { ChevronDownMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { opensPanel } from '../overlays/panel-keys'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 
 export type NativeSelectSize = 'sm' | 'md'
 

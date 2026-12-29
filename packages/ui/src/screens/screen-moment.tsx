@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 
 interface ScreenMomentProps {
   // Small for a moment in a screen that already has its own large title.

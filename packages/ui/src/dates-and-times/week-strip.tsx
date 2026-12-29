@@ -29,7 +29,6 @@ import { useDirection } from '../design/direction'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -39,6 +38,7 @@ import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWeekStart } from '../hooks/use-week-start'
 import { useWords } from '../hooks/use-words'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import {
   addDays,
   DAYS_IN_WEEK,

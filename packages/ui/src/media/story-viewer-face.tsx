@@ -3,9 +3,9 @@ import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { pickImportance } from '../device/screen-reader-reach'
 import { AvatarDrawing } from '../people/avatar-drawing'
+import { Text } from '../words-and-labels/text'
 import type { Story, StorySlide } from './story-viewer-rules'
 
 export interface CardTurn {

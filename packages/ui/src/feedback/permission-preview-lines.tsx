@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 
 interface SightColumnProps {
   heading: string

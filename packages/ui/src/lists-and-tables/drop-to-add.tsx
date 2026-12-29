@@ -30,7 +30,6 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
@@ -42,6 +41,7 @@ import { useTellWhileLifted } from '../hooks/use-tell-while-lifted'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { focusOn } from '../navigation/menu-button-focus'
+import { Text } from '../words-and-labels/text'
 import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './drop-to-add-row'
 import {
   findGapIndex,

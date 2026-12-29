@@ -12,7 +12,7 @@ import { isSameCode } from './same-code.mjs'
 const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
 const templateFolder = join(sourceDirectory, 'kit')
 
-const COMPONENTS_FOLDER = 'components/ui'
+export const COMPONENTS_FOLDER = 'components/ui'
 const KIT_FOLDER = 'kit'
 
 export const DESIGN_FILE = 'kit/app-design.tsx'
@@ -20,7 +20,12 @@ export const PICKED_FILE = 'kit/picked.ts'
 
 // Everything a kit adds to an app, as { path, content }, and the names of the
 // components those files need. Nothing is written here.
-export function planKitFiles({ kit, routesFolder, isNewApp }) {
+export function planKitFiles({
+  kit,
+  routesFolder,
+  isNewApp,
+  componentsFolder,
+}) {
   const files = [
     { path: DESIGN_FILE, content: writeDesignFile(kit.settings) },
     { path: PICKED_FILE, content: writePickedFile(kit.picks) },
@@ -43,7 +48,9 @@ export function planKitFiles({ kit, routesFolder, isNewApp }) {
   })
 
   return {
-    files: everyFile.map(connectImports),
+    files: everyFile.map(function connectFile(file) {
+      return connectImports({ ...file, componentsFolder })
+    }),
     componentNames: [...new Set([...kit.picks, ...neededNames])],
     // Any component can stand in a code, but not all of them have an example.
     picksWithoutExample: kit.picks.filter(function hasNoExample(name) {
@@ -135,8 +142,8 @@ function isKitComponent(importName) {
 
 // The templates import touchmade/button and #kit/picked. In the app these are
 // files, and every import says the way to them.
-function connectImports({ path, content }) {
-  const componentsFolder = writeWay(path, COMPONENTS_FOLDER)
+function connectImports({ path, content, componentsFolder }) {
+  const wayToComponents = writeWay(path, componentsFolder)
   const kitFolder = writeWay(path, KIT_FOLDER)
   let connectedContent = content.replaceAll(
     " from '#kit/",
@@ -149,7 +156,7 @@ function connectImports({ path, content }) {
 
     connectedContent = connectedContent.replace(
       ` from '${importName}'`,
-      ` from '${componentsFolder}/${folder}/${name}'`,
+      ` from '${wayToComponents}/${folder}/${name}'`,
     )
   }
 
@@ -164,7 +171,7 @@ function findFolderOfComponent(name) {
 }
 
 // Whether a design file is still what the command wrote, for whatever code.
-export function isUntouchedDesign(designContent) {
+export function isUntouchedDesign(designContent, componentsFolder) {
   const firstSettings = readFirstSettings(designContent)
 
   if (firstSettings == null) {
@@ -172,6 +179,7 @@ export function isUntouchedDesign(designContent) {
   }
 
   const firstFile = connectImports({
+    componentsFolder,
     path: DESIGN_FILE,
     content: writeDesignFile(firstSettings),
   })

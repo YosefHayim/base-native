@@ -8,8 +8,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { markFoundWords } from './help-search'
 import { ScreenRowArrow } from './screen-row'
 import type {

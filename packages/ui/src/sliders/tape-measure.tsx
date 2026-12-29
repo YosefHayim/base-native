@@ -21,7 +21,6 @@ import {
 } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -29,6 +28,7 @@ import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   CASE_LONG,
   readMarkerAlong,

@@ -16,12 +16,12 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { EndlessMove } from '../motion/endless-move'
 import { keepShare, readFade } from '../motion/liquid-body'
+import { Text } from '../words-and-labels/text'
 import {
   ButtonLiquidBody,
   type ButtonPaint,

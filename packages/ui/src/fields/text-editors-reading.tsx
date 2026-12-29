@@ -10,8 +10,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { listLines, readAddress } from './text-editors-changes'
 import {
   type EditorLetter,

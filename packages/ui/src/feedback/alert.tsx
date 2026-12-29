@@ -14,8 +14,8 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 type AlertVariant = 'default' | 'destructive'
 type AlertLayout = 'stacked' | 'floating' | 'banner'

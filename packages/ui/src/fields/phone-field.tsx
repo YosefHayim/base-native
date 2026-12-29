@@ -10,10 +10,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { ChevronDownMark } from '../icons/marks'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   describeField,
   readTypedCaret,

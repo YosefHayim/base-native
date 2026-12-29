@@ -8,7 +8,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
 
 interface ChosenChipsProps {

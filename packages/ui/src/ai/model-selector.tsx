@@ -17,7 +17,6 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRadioKeys } from '../hooks/use-radio-keys'
@@ -26,6 +25,7 @@ import { ChevronDownMark, WarningMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
 import type { PanelAlign, PanelSide } from '../overlays/floating-panel-rules'
+import { Text } from '../words-and-labels/text'
 import { ModelRow } from './model-selector-row'
 import {
   type AiModel,

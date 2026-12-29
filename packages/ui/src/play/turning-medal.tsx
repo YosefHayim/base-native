@@ -17,7 +17,6 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -28,6 +27,7 @@ import {
   moveSpring,
   type Spring,
 } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { GroundShadow, Metal, readFace } from './turning-medal-metal'
 import {
   type MedalSide,

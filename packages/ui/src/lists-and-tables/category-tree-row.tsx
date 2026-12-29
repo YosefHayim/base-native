@@ -10,10 +10,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { ChevronDownMark, ChevronRightMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import type { CategoryRow, PickedPart } from './category-tree-rules'
 
 interface CategoryTreeRowProps {

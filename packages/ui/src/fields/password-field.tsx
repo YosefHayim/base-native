@@ -12,11 +12,11 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   type PasswordRule,
   readStrength,

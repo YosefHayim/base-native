@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
+import { RatingStars } from '../choices/rating-stars'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
-import { RatingStars } from '../sliders/rating-stars'
 import { HighlightText } from '../words-and-labels/highlight-text'
 import { ShowMore } from '../words-and-labels/show-more'
+import { Text } from '../words-and-labels/text'
 import type { StarCount } from './review-summary-rules'
 
 export interface Review {

@@ -11,11 +11,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { AnimatedText } from '../design/text'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { AnimatedText } from '../words-and-labels/text'
 
 export interface LargeTitle {
   scrolledDown: Animated.Value

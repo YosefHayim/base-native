@@ -10,10 +10,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Slider } from '../sliders/slider'
+import { Text } from '../words-and-labels/text'
 
 export interface ColorSwatch extends ColorChannels {
   name: string

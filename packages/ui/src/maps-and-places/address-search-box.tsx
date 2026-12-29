@@ -9,11 +9,11 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { Icon } from '../icons/icon'
 import { ScreenField } from '../screens/screen-field'
+import { Text } from '../words-and-labels/text'
 import { type AddressRowElement, AddressSearchRow } from './address-search-row'
 import {
   type Address,

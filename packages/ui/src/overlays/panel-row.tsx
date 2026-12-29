@@ -18,8 +18,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRowHeight } from '../hooks/use-row-height'
+import { Text } from '../words-and-labels/text'
 import { SharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
 import { describePanelLooks } from './panel-looks'

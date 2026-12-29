@@ -11,7 +11,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -21,6 +20,7 @@ import { ChevronDownMark } from '../icons/marks'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { pickAvatarSize } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import {
   ActivityPile,
   PILE_MILLISECONDS,

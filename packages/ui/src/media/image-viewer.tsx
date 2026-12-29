@@ -24,7 +24,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -34,6 +33,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { useModalRoom } from '../overlays/modal-room'
+import { Text } from '../words-and-labels/text'
 
 export type PictureStep = 'earlier' | 'later'
 // Over everything, in a frame on the page, or filling the box around it, such as

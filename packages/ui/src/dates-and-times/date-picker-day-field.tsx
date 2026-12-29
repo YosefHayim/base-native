@@ -3,7 +3,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { DayLeaf } from './date-picker-leaf'
 import { writeLongDay, writeSpokenDay } from './date-picker-rules'
 

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
 import type { CompareChangesWords } from './compare-changes-words'
+import { Text } from './text'
 import { type ComparedLine, readLineText } from './text-changes'
 
 interface ChangedLineProps {

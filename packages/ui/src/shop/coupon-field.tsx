@@ -11,7 +11,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -19,6 +18,7 @@ import { Icon } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { ScreenField } from '../screens/screen-field'
+import { Text } from '../words-and-labels/text'
 import {
   type Coupon,
   type CouponAnswer,

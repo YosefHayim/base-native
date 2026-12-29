@@ -9,7 +9,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
@@ -22,6 +21,7 @@ import {
   type SoftPhrase,
   softenLastWords,
 } from './markdown-words'
+import { Text } from './text'
 
 interface MarkdownPhrasesProps {
   words: string

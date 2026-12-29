@@ -1,5 +1,5 @@
+import { writeLine } from '../words-and-labels/path-text'
 import type { Corner } from './folded-paper-sheet'
-import { writeLine } from './path-text'
 
 export interface OutlineCorner {
   corner: Corner

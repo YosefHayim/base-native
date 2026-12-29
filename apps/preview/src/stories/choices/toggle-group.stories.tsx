@@ -7,7 +7,7 @@ import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
-import { ToggleGroupExamples } from '@/examples/buttons/toggle-group-examples'
+import { ToggleGroupExamples } from '@/examples/choices/toggle-group-examples'
 import { AppWithMotion } from '@/stories/steps/app-with-motion'
 import { wait } from '@/stories/steps/wait'
 

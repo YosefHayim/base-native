@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CHANGE_MILLISECONDS } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
+import { Text } from '../words-and-labels/text'
 import {
   type ChartScale,
   type ChartSeries,

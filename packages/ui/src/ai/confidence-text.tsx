@@ -16,11 +16,11 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
-import { AnimatedText, Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
+import { AnimatedText, Text } from '../words-and-labels/text'
 import { Phrase } from './confidence-text-phrase'
 import {
   readConfidence,

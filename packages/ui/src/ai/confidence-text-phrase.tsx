@@ -1,4 +1,4 @@
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 
 export interface PhraseProps {
   text: string

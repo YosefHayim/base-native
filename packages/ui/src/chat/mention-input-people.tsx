@@ -12,11 +12,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { Avatar, AvatarImage } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import type { MentionPerson } from './mention-input-rules'
 
 interface PeopleListProps {

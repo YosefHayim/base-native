@@ -9,7 +9,6 @@ import {
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import {
   type GlideChange,
   mixAmounts,
@@ -17,6 +16,7 @@ import {
   useGlide,
 } from '../hooks/use-glide'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 export interface PieSlice {
   amount: number

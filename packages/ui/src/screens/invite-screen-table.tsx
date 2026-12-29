@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
 import { Avatar, pickAvatarSize } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { Text } from '../words-and-labels/text'
 
 // Who sits at the table. Without a picture, they get their own drawing.
 export interface InviteGuest {

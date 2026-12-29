@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface CommentFieldProps {
   label: string

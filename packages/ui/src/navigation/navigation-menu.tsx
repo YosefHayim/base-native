@@ -20,7 +20,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useRowHeight } from '../hooks/use-row-height'
 import { ChevronDownMark } from '../icons/marks'
@@ -32,6 +31,7 @@ import {
 } from '../overlays/floating-panel-page'
 import { findPressedButton } from '../overlays/floating-panel-rules'
 import { describePanelLooks, drawRowRing } from '../overlays/panel-looks'
+import { Text } from '../words-and-labels/text'
 
 interface SectionPanel {
   children: ReactNode

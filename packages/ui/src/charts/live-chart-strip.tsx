@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { PlotSize } from './chart-scale'
 import {
   type LivePoint,

@@ -21,7 +21,7 @@
     },
     "npx touchmade add activity-gauge": {
       "files": 25,
-      "kilobytes": 112,
+      "kilobytes": 113,
       "needsSvg": true,
       "sourceFile": "charts/activity-gauge.tsx"
     },
@@ -33,7 +33,7 @@
     },
     "npx touchmade add address-search": {
       "files": 72,
-      "kilobytes": 303,
+      "kilobytes": 304,
       "needsSvg": true,
       "sourceFile": "maps-and-places/address-search.tsx"
     },
@@ -51,7 +51,7 @@
     },
     "npx touchmade add app-bar": {
       "files": 25,
-      "kilobytes": 94,
+      "kilobytes": 95,
       "needsSvg": true,
       "sourceFile": "navigation/app-bar.tsx"
     },
@@ -125,7 +125,7 @@
       "files": 60,
       "kilobytes": 275,
       "needsSvg": true,
-      "sourceFile": "sliders/bill-splitter.tsx"
+      "sourceFile": "shop/bill-splitter.tsx"
     },
     "npx touchmade add body-map": {
       "files": 33,
@@ -165,7 +165,7 @@
     },
     "npx touchmade add button": {
       "files": 51,
-      "kilobytes": 217,
+      "kilobytes": 218,
       "needsSvg": true,
       "sourceFile": "buttons/button.tsx"
     },
@@ -183,7 +183,7 @@
     },
     "npx touchmade add calendar": {
       "files": 47,
-      "kilobytes": 199,
+      "kilobytes": 200,
       "needsSvg": true,
       "sourceFile": "dates-and-times/calendar.tsx"
     },
@@ -225,7 +225,7 @@
     },
     "npx touchmade add carousel": {
       "files": 27,
-      "kilobytes": 107,
+      "kilobytes": 108,
       "needsSvg": true,
       "sourceFile": "layout/carousel.tsx"
     },
@@ -279,13 +279,13 @@
     },
     "npx touchmade add chip-group": {
       "files": 51,
-      "kilobytes": 197,
+      "kilobytes": 198,
       "needsSvg": true,
       "sourceFile": "choices/chip-group.tsx"
     },
     "npx touchmade add choice-card": {
       "files": 22,
-      "kilobytes": 80,
+      "kilobytes": 81,
       "needsSvg": true,
       "sourceFile": "choices/choice-card.tsx"
     },
@@ -369,7 +369,7 @@
     },
     "npx touchmade add conversation-screen": {
       "files": 105,
-      "kilobytes": 507,
+      "kilobytes": 508,
       "needsSvg": true,
       "sourceFile": "screens/conversation-screen.tsx"
     },
@@ -429,7 +429,7 @@
     },
     "npx touchmade add day-ring": {
       "files": 27,
-      "kilobytes": 118,
+      "kilobytes": 119,
       "needsSvg": true,
       "sourceFile": "dates-and-times/day-ring.tsx"
     },
@@ -465,13 +465,13 @@
     },
     "npx touchmade add dial": {
       "files": 28,
-      "kilobytes": 114,
+      "kilobytes": 115,
       "needsSvg": true,
       "sourceFile": "sliders/dial.tsx"
     },
     "npx touchmade add dialog": {
       "files": 31,
-      "kilobytes": 102,
+      "kilobytes": 103,
       "needsSvg": false,
       "sourceFile": "overlays/dialog.tsx"
     },
@@ -573,7 +573,7 @@
     },
     "npx touchmade add event-calendar": {
       "files": 100,
-      "kilobytes": 464,
+      "kilobytes": 465,
       "needsSvg": true,
       "sourceFile": "dates-and-times/event-calendar.tsx"
     },
@@ -609,7 +609,7 @@
     },
     "npx touchmade add file-browser": {
       "files": 103,
-      "kilobytes": 444,
+      "kilobytes": 445,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/file-browser.tsx"
     },
@@ -699,7 +699,7 @@
     },
     "npx touchmade add forgot-password-screen": {
       "files": 38,
-      "kilobytes": 130,
+      "kilobytes": 131,
       "needsSvg": true,
       "sourceFile": "screens/forgot-password-screen.tsx"
     },
@@ -759,7 +759,7 @@
     },
     "npx touchmade add grouped-bars": {
       "files": 47,
-      "kilobytes": 190,
+      "kilobytes": 191,
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
     },
@@ -807,7 +807,7 @@
     },
     "npx touchmade add hundred-squares": {
       "files": 44,
-      "kilobytes": 151,
+      "kilobytes": 152,
       "needsSvg": true,
       "sourceFile": "charts/hundred-squares.tsx"
     },
@@ -879,7 +879,7 @@
     },
     "npx touchmade add input-group": {
       "files": 19,
-      "kilobytes": 83,
+      "kilobytes": 84,
       "needsSvg": false,
       "sourceFile": "fields/input-group.tsx"
     },
@@ -897,7 +897,7 @@
     },
     "npx touchmade add invite-screen": {
       "files": 72,
-      "kilobytes": 319,
+      "kilobytes": 320,
       "needsSvg": true,
       "sourceFile": "screens/invite-screen.tsx"
     },
@@ -915,13 +915,13 @@
     },
     "npx touchmade add kanban-board": {
       "files": 51,
-      "kilobytes": 213,
+      "kilobytes": 214,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/kanban-board.tsx"
     },
     "npx touchmade add kbd": {
       "files": 19,
-      "kilobytes": 67,
+      "kilobytes": 68,
       "needsSvg": false,
       "sourceFile": "words-and-labels/kbd.tsx"
     },
@@ -939,13 +939,13 @@
     },
     "npx touchmade add language-picker": {
       "files": 43,
-      "kilobytes": 158,
+      "kilobytes": 159,
       "needsSvg": true,
       "sourceFile": "choices/language-picker.tsx"
     },
     "npx touchmade add leaderboard": {
       "files": 62,
-      "kilobytes": 296,
+      "kilobytes": 297,
       "needsSvg": true,
       "sourceFile": "play/leaderboard.tsx"
     },
@@ -999,13 +999,13 @@
     },
     "npx touchmade add location-picker": {
       "files": 59,
-      "kilobytes": 248,
+      "kilobytes": 249,
       "needsSvg": true,
       "sourceFile": "maps-and-places/location-picker.tsx"
     },
     "npx touchmade add lyrics": {
       "files": 29,
-      "kilobytes": 116,
+      "kilobytes": 117,
       "needsSvg": true,
       "sourceFile": "media/lyrics.tsx"
     },
@@ -1091,7 +1091,7 @@
       "files": 70,
       "kilobytes": 280,
       "needsSvg": true,
-      "sourceFile": "lists-and-tables/metric.tsx"
+      "sourceFile": "charts/metric.tsx"
     },
     "npx touchmade add mini-player": {
       "files": 44,
@@ -1119,7 +1119,7 @@
     },
     "npx touchmade add money-flow": {
       "files": 41,
-      "kilobytes": 151,
+      "kilobytes": 152,
       "needsSvg": true,
       "sourceFile": "charts/money-flow.tsx"
     },
@@ -1263,7 +1263,7 @@
     },
     "npx touchmade add passport-stamps": {
       "files": 68,
-      "kilobytes": 299,
+      "kilobytes": 300,
       "needsSvg": true,
       "sourceFile": "play/passport-stamps.tsx"
     },
@@ -1439,7 +1439,7 @@
       "files": 19,
       "kilobytes": 92,
       "needsSvg": true,
-      "sourceFile": "words-and-labels/qr-code.tsx"
+      "sourceFile": "media/qr-code.tsx"
     },
     "npx touchmade add questionnaire": {
       "files": 20,
@@ -1481,7 +1481,7 @@
       "files": 34,
       "kilobytes": 122,
       "needsSvg": true,
-      "sourceFile": "sliders/rating-badge.tsx"
+      "sourceFile": "words-and-labels/rating-badge.tsx"
     },
     "npx touchmade add reaction-picker": {
       "files": 42,
@@ -1713,7 +1713,7 @@
     },
     "npx touchmade add skeleton": {
       "files": 22,
-      "kilobytes": 78,
+      "kilobytes": 79,
       "needsSvg": false,
       "sourceFile": "feedback/skeleton.tsx"
     },
@@ -1749,7 +1749,7 @@
     },
     "npx touchmade add speed-dial": {
       "files": 27,
-      "kilobytes": 102,
+      "kilobytes": 103,
       "needsSvg": true,
       "sourceFile": "buttons/speed-dial.tsx"
     },
@@ -1767,7 +1767,7 @@
     },
     "npx touchmade add split-view": {
       "files": 41,
-      "kilobytes": 129,
+      "kilobytes": 130,
       "needsSvg": true,
       "sourceFile": "layout/split-view.tsx"
     },
@@ -1985,13 +1985,13 @@
       "files": 27,
       "kilobytes": 124,
       "needsSvg": true,
-      "sourceFile": "buttons/toggle.tsx"
+      "sourceFile": "choices/toggle.tsx"
     },
     "npx touchmade add toggle-group": {
       "files": 34,
       "kilobytes": 160,
       "needsSvg": true,
-      "sourceFile": "buttons/toggle-group.tsx"
+      "sourceFile": "choices/toggle-group.tsx"
     },
     "npx touchmade add tooltip": {
       "files": 41,
@@ -2007,7 +2007,7 @@
     },
     "npx touchmade add trace": {
       "files": 28,
-      "kilobytes": 104,
+      "kilobytes": 105,
       "needsSvg": true,
       "sourceFile": "ai/trace.tsx"
     },
@@ -2019,7 +2019,7 @@
     },
     "npx touchmade add treemap": {
       "files": 65,
-      "kilobytes": 282,
+      "kilobytes": 283,
       "needsSvg": true,
       "sourceFile": "charts/treemap.tsx"
     },
@@ -2172,10 +2172,10 @@
     "people-description.ts",
     "moving-number-piece.tsx",
     "digit-reel.tsx",
-    "native-driver.ts",
     "text.tsx",
-    "shared-direction.ts",
     "use-field-focus.ts",
+    "shared-direction.ts",
+    "native-driver.ts",
     "entrance.tsx",
     "use-right-to-left.ts",
     "design-color-sheet.tsx",

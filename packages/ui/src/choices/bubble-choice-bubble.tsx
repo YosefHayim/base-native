@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
+import { Text } from '../words-and-labels/text'
 import { type BubblePlace, SWAY_DISTANCE } from './bubble-choice-places'
 
 interface BubbleProps {

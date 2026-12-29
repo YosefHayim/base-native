@@ -10,12 +10,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { TicketSeam } from './coupon-field-ticket'
 
 interface CouponWalletTicketProps {

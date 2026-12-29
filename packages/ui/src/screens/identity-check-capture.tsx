@@ -16,7 +16,6 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -24,6 +23,7 @@ import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import type { ScreenProblem } from '../hooks/use-screen-send'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { CameraFrame } from './identity-check-frame'
 import {
   type FramedPicture,

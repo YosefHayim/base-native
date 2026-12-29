@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest'
-import { readShares } from '../lists-and-tables/metric-drawing'
 import { readBoxSpan as readChartSpan } from './chart'
 import { readSlopes, sampleCurve } from './chart-curve'
 import { readKeySlot } from './chart-frame'
@@ -20,6 +19,7 @@ import {
   readSlotAt,
 } from './chart-scale'
 import { readLabelStep } from './chart-window'
+import { readShares } from './metric-drawing'
 import { readBoxSpan as readPieSpan } from './pie-chart'
 import { readBoxSpan as readRadarSpan } from './radar-chart'
 

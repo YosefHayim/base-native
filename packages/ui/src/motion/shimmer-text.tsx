@@ -10,8 +10,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 

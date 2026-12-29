@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { MapPlace } from './places-map-groups'
 import { CloseButton, PANEL_WIDTH } from './places-map-list'
 

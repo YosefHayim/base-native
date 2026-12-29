@@ -18,13 +18,13 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { SearchLine } from '../fields/search-line'
 import { useRowHeight } from '../hooks/use-row-height'
 import { CheckMark } from '../icons/check-mark'
 import { drawRowRing } from '../overlays/panel-looks'
 import { HighlightText } from '../words-and-labels/highlight-text'
+import { Text } from '../words-and-labels/text'
 import {
   findOptions,
   groupOptions,

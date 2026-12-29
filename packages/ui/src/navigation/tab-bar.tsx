@@ -18,7 +18,6 @@ import {
 import type { ColorToken, Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -34,6 +33,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane, MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 
 const INDICATOR_WIDTH = 56
 

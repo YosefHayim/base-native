@@ -21,11 +21,11 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text, TextInput } from '../words-and-labels/text'
 import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'
 import {
   applySkinTone,

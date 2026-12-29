@@ -19,11 +19,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Toggle } from '../buttons/toggle'
+import { Toggle } from '../choices/toggle'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
@@ -33,6 +32,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   isDifferent,
   measureColumns,

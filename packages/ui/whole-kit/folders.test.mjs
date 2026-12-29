@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 
@@ -37,6 +37,28 @@ test('every published name leads to a file', function leadsToAFile() {
 
   expect(publishedPaths.length).toBeGreaterThan(400)
   expect(lostPaths).toEqual([])
+})
+
+test('every file that a license names is there', function namesRealFiles() {
+  const packageFolder = join(kitFolder, '..')
+  const namedFiles = readdirSync(join(packageFolder, 'licenses'))
+    .flatMap(function listWords(fileName) {
+      const text = readFileSync(
+        join(packageFolder, 'licenses', fileName),
+        'utf8',
+      )
+
+      return text.replaceAll('\n', ' ').split(' ')
+    })
+    .filter(function isKitFile(word) {
+      return word.startsWith('src/')
+    })
+  const lostFiles = namedFiles.filter(function isLost(path) {
+    return existsSync(join(packageFolder, path)) == false
+  })
+
+  expect(namedFiles.length).toBeGreaterThan(2)
+  expect(lostFiles).toEqual([])
 })
 
 test('the website and a kit find the files of every folder', function findsFolders() {

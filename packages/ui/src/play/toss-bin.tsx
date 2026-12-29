@@ -14,7 +14,6 @@ import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { keepBetween } from '../device/keep-between'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
@@ -25,6 +24,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { readFlickSpeed } from '../sliders/wheel-picker-roll'
+import { Text } from '../words-and-labels/text'
 import {
   type AirThing,
   AirThingPicture,

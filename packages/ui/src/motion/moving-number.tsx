@@ -17,11 +17,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { readPoints } from '../device/read-points'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import {
   type Letters,
   MovingPiece,

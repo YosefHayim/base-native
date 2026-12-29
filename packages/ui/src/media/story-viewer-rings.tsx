@@ -11,8 +11,8 @@ import Svg, { Circle } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { StoryAvatar } from './story-viewer-face'
 import {
   isStorySeen,

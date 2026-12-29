@@ -4,7 +4,6 @@ import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -22,6 +21,7 @@ import {
 } from '../overlays/dropdown-menu'
 import { SharedCloseMenu } from '../overlays/panel-menu'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 import {
   findNextState,
   findStatePlace,

@@ -4,12 +4,12 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useUndoHold } from '../hooks/use-undo-hold'
+import { Text } from '../words-and-labels/text'
 
 interface SavedCardsRemovedRowProps {
   words: string

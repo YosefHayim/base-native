@@ -12,11 +12,11 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { mixAmounts, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { MISSING_AMOUNT } from './chart-amounts'
 import {
   ChartAmount,

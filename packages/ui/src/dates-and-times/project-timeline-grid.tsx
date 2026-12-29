@@ -2,7 +2,7 @@ import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { BAR_HEIGHT, type BarPlace } from './project-timeline-bar'
 import {
   isWeekend,

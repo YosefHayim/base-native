@@ -9,11 +9,11 @@ import { Button } from '../buttons/button'
 import { UndoButton } from '../buttons/undo-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { focusFirstButton } from '../device/undo-focus'
 import { useUndoHold, useUndoSeconds } from '../hooks/use-undo-hold'
 import { Icon } from '../icons/icon'
 import { Avatar, AvatarImage } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import { CommentField } from './comment-thread-field'
 import {
   type CommentAuthor,

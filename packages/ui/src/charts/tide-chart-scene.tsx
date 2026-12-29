@@ -11,7 +11,6 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import { Text } from '../design/text'
 import {
   MINUTES_IN_DAY,
   measureSunHeight,
@@ -22,6 +21,7 @@ import {
   SKY_WHITE,
   type SkyLight,
 } from '../maps-and-places/sun-path-light'
+import { Text } from '../words-and-labels/text'
 import {
   readTideHeight,
   readTideMovement,

@@ -3,9 +3,9 @@ import { ScrollView, StyleSheet, View } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { type CodeTone, readCodePieces } from './markdown-code'
 import { CODE_FONT, SharedReading } from './markdown-reading'
+import { Text } from './text'
 
 interface MarkdownCodeProps {
   code: string

@@ -10,7 +10,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { DigitReel } from './digit-reel'
 import {
   MovingNumber,

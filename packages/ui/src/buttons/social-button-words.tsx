@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { SocialButtonStatus } from './social-button'
 import { useFade } from './social-button-status'
 

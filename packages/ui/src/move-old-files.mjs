@@ -2,21 +2,37 @@
 // files lie in folders. This moves the files of an app into them, with
 // everything somebody changed in them, and corrects the imports.
 import {
+  accessSync,
+  constants,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   renameSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, extname, join, relative, sep } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 
+import {
+  findAppRoot,
+  isFileWithThisName,
+  isInside,
+  listCodeFiles,
+  listCodeFilesIn,
+} from './app-files.mjs'
+import {
+  correctImports,
+  createShortcutReader,
+  ENDINGS_AN_IMPORT_LEAVES_OUT,
+  listImportsOfMovedFiles,
+  listMeantPaths,
+  listQuotedParts,
+} from './app-imports.mjs'
 import { listComponentFiles, listComponentFolders } from './component-files.mjs'
-
-const CODE_ENDINGS = ['.ts', '.tsx', '.js', '.jsx', '.mjs']
-const ENDINGS_AN_IMPORT_LEAVES_OUT = ['', '.tsx', '.ts', '.web.tsx', '.web.ts']
-const FOLDERS_WITHOUT_OWN_CODE = ['node_modules', 'ios', 'android', 'dist']
 
 // The path of every file that this version copies, such as "buttons/button.tsx".
 function listKitPaths(sourceDirectory) {
@@ -35,17 +51,28 @@ function listKitPaths(sourceDirectory) {
     })
 }
 
-// The files beside this one that it imports as "./text", also for the web.
-function listImportedNeighbours(file) {
-  const code = readFileSync(file, 'utf8')
+// The files that a file imports from its own folder, also for the web.
+function listImportedNeighbours(file, readShortcuts) {
+  const folder = dirname(file)
 
-  return [...code.split("'"), ...code.split('"')]
-    .filter(function isNeighbour(part) {
-      return part.startsWith('./')
+  return listQuotedParts(readFileSync(file, 'utf8'))
+    .flatMap(function findPaths({ text }) {
+      const paths = listMeantPaths(text, { folder, readShortcuts }).map(
+        function readPath({ path }) {
+          return path
+        },
+      )
+
+      // Nobody has to know the shortcut of "@/components/ui/text".
+      if (text.includes('components/ui/')) {
+        paths.push(join(folder, text.split('components/ui/').at(-1)))
+      }
+
+      return paths
     })
-    .flatMap(function listFiles(importPath) {
+    .flatMap(function listFiles(path) {
       return ENDINGS_AN_IMPORT_LEAVES_OUT.map(function addEnding(ending) {
-        return join(dirname(file), `${importPath}${ending}`)
+        return `${path}${ending}`
       })
     })
 }
@@ -53,25 +80,53 @@ function listImportedNeighbours(file) {
 // Finds what lies directly in components/ui under the name of a file of the kit.
 // An app can have such a file of its own, like the collapsible.tsx of a new Expo
 // app. A file of Touchmade imports its neighbours, or they import it.
-export function findOldFiles(sourceDirectory, destinationDirectory) {
+//
+// newPlaces has the files to move, and knownPlaces also the ones that lie in their
+// folder already, because an earlier move was interrupted.
+function findOldFiles({
+  sourceDirectory,
+  destinationDirectory,
+  readShortcuts,
+}) {
   const newPlaces = new Map()
+  const knownPlaces = new Map()
 
   for (const path of listKitPaths(sourceDirectory)) {
     const oldPlace = join(destinationDirectory, basename(path))
+    const newPlace = join(destinationDirectory, path)
 
-    if (existsSync(oldPlace)) {
-      newPlaces.set(oldPlace, join(destinationDirectory, path))
+    if (isFileWithThisName(oldPlace)) {
+      newPlaces.set(oldPlace, newPlace)
+      knownPlaces.set(oldPlace, newPlace)
+    } else if (existsSync(oldPlace) == false && existsSync(newPlace)) {
+      knownPlaces.set(oldPlace, newPlace)
     }
   }
 
   const filesOfTouchmade = new Set()
 
   for (const oldPlace of newPlaces.keys()) {
-    for (const neighbour of listImportedNeighbours(oldPlace)) {
-      if (newPlaces.has(neighbour)) {
+    for (const neighbour of listImportedNeighbours(oldPlace, readShortcuts)) {
+      if (knownPlaces.has(neighbour)) {
         filesOfTouchmade.add(oldPlace)
         filesOfTouchmade.add(neighbour)
       }
+    }
+  }
+
+  // The last file of an interrupted move has no neighbours any more.
+  for (const [oldPlace, newPlace] of newPlaces) {
+    const { correctedCode } = correctImports({
+      ...readCode(oldPlace),
+      newFile: newPlace,
+      newPlaces: knownPlaces,
+      movedNames: new Set(),
+      componentsFolder: destinationDirectory,
+      readShortcuts,
+    })
+
+    if (hasCode(newPlace, correctedCode)) {
+      filesOfTouchmade.add(oldPlace)
     }
   }
 
@@ -83,9 +138,18 @@ export function findOldFiles(sourceDirectory, destinationDirectory) {
 
   for (const fileOfTheApp of filesOfTheApp) {
     newPlaces.delete(fileOfTheApp)
+    knownPlaces.delete(fileOfTheApp)
   }
 
-  return { newPlaces, filesOfTheApp }
+  return { newPlaces, knownPlaces, filesOfTheApp }
+}
+
+function readCode(file) {
+  return { file, code: readFileSync(file, 'utf8') }
+}
+
+function hasCode(file, code) {
+  return existsSync(file) && readFileSync(file, 'utf8') == code
 }
 
 // What already lies directly in components/ui under the name of a file that
@@ -107,10 +171,11 @@ export function findSameNames({
     return neededNames.includes(basename(filePath))
   }
 
-  const { newPlaces, filesOfTheApp } = findOldFiles(
+  const { newPlaces, filesOfTheApp } = findOldFiles({
     sourceDirectory,
     destinationDirectory,
-  )
+    readShortcuts: createShortcutReader(findAppRoot(destinationDirectory)),
+  })
 
   return {
     oldCopies: [...newPlaces.keys()].filter(isNeeded),
@@ -118,159 +183,288 @@ export function findSameNames({
   }
 }
 
-function listAppFiles(directory) {
-  const entries = readdirSync(directory, { withFileTypes: true })
+// Null when components/ui lies in the app, and the folder it leads to otherwise.
+export function findPlaceOutsideTheApp(folder) {
+  const destinationDirectory = join(folder, 'components', 'ui')
 
-  return entries.flatMap(function listFiles(entry) {
-    const path = join(directory, entry.name)
+  if (existsSync(destinationDirectory) == false) {
+    return null
+  }
 
-    if (entry.isDirectory()) {
-      const isSkipped =
-        entry.name.startsWith('.') ||
-        FOLDERS_WITHOUT_OWN_CODE.includes(entry.name)
+  const realPlace = realpathSync(destinationDirectory)
 
-      if (isSkipped) {
-        return []
+  if (isInside(realpathSync(findAppRoot(folder)), realPlace)) {
+    return null
+  }
+
+  return realPlace
+}
+
+// Every components/ui of the app that has copies already. The one in this folder
+// counts before all others.
+export function listPlacesOfCopies(folder) {
+  const placeHere = join(folder, 'components', 'ui')
+
+  if (holdsCopies(placeHere)) {
+    return [placeHere]
+  }
+
+  const appRoot = findAppRoot(folder)
+  const places = listCodeFilesIn(appRoot, { appRoot, isOfThisApp: true })
+    .filter(function isDesignOfTheApp({ file, isOfThisApp }) {
+      return isOfThisApp && basename(file) == DESIGN_FILE
+    })
+    .map(function findComponentsFolder({ file }) {
+      const folderOfFile = dirname(file)
+
+      if (basename(folderOfFile) == 'design') {
+        return dirname(folderOfFile)
       }
 
-      return listAppFiles(path)
-    }
+      return folderOfFile
+    })
+    .filter(function isComponentsFolder(place) {
+      return place.endsWith(join('components', 'ui'))
+    })
 
-    if (entry.isFile() && CODE_ENDINGS.includes(extname(entry.name))) {
-      return [path]
-    }
+  // An interrupted move has the design in both places.
+  return [...new Set(places)]
+}
 
-    return []
+// Every component brings it.
+const DESIGN_FILE = 'design-provider.tsx'
+
+function holdsCopies(componentsFolder) {
+  return ['.', 'design'].some(function hasDesign(folder) {
+    return existsSync(join(componentsFolder, folder, DESIGN_FILE))
   })
 }
 
-// "./button" is the file "button.tsx" or "button.ts".
-function findImportedFile(path) {
-  for (const ending of ENDINGS_AN_IMPORT_LEAVES_OUT) {
-    const file = `${path}${ending}`
+// Moves the files of version 3 that lie directly in this folder. Everything that
+// can go wrong is checked before the first change, and then comes in { problem }.
+//
+// First every file is copied to its new place, then the app's imports change, and
+// the old files go last. So no import of the app leads nowhere after any step, and
+// another move can go on wherever this one was interrupted.
+export function moveOldFiles({ sourceDirectory, destinationDirectory }) {
+  const appRoot = findAppRoot(destinationDirectory)
+  const nothingToDo = { moved: [], corrected: [], lostImports: [] }
 
-    if (existsSync(file) && statSync(file).isFile()) {
-      return { file, ending }
+  if (existsSync(destinationDirectory) == false) {
+    return nothingToDo
+  }
+
+  const realPlace = realpathSync(destinationDirectory)
+
+  if (realPlace != destinationDirectory) {
+    return {
+      problem: [
+        `${destinationDirectory} is a link to ${realPlace}.`,
+        'Put the folder itself there, then run this again.',
+      ].join('\n'),
     }
+  }
+
+  const readShortcuts = createShortcutReader(appRoot)
+  const { newPlaces, knownPlaces } = findOldFiles({
+    sourceDirectory,
+    destinationDirectory,
+    readShortcuts,
+  })
+  const move = {
+    newPlaces: knownPlaces,
+    movedNames: listNames(knownPlaces),
+    componentsFolder: destinationDirectory,
+    readShortcuts,
+  }
+
+  const copies = [...newPlaces].map(function readCopy([oldPlace, newPlace]) {
+    const source = readCode(oldPlace)
+
+    return {
+      oldPlace,
+      newPlace,
+      ...correctImports({ ...move, ...source, newFile: newPlace }),
+    }
+  })
+
+  const { correctedFiles, lostImports } = correctOtherFiles({
+    files: listCodeFiles(appRoot).filter(function staysHere({ file }) {
+      return newPlaces.has(file) == false
+    }),
+    move,
+  })
+
+  const problem = findProblem({ copies, correctedFiles, destinationDirectory })
+
+  if (problem != null) {
+    return { problem }
+  }
+
+  for (const { oldPlace, newPlace, correctedCode } of copies) {
+    if (existsSync(newPlace) == false) {
+      mkdirSync(dirname(newPlace), { recursive: true })
+      writeWholeFile(newPlace, correctedCode, oldPlace)
+    }
+  }
+
+  for (const { file, correctedCode } of correctedFiles) {
+    writeWholeFile(file, correctedCode, file)
+  }
+
+  for (const { oldPlace } of copies) {
+    rmSync(oldPlace)
+  }
+
+  return {
+    moved: [...newPlaces.values()],
+    corrected: correctedFiles.map(function readFile({ file }) {
+      return file
+    }),
+    lostImports: [
+      ...copies.flatMap(function readLostImports(copy) {
+        return copy.lostImports
+      }),
+      ...lostImports,
+    ],
+  }
+}
+
+function listNames(places) {
+  return new Set(
+    [...places.keys()].map(function readName(place) {
+      return basename(place).split('.')[0]
+    }),
+  )
+}
+
+function correctOtherFiles({ files, move }) {
+  const correctedFiles = []
+  const lostImports = []
+
+  for (const { file, isOfThisApp } of files) {
+    const source = readCode(file)
+    const canChange = isOfThisApp && file.endsWith('.json') == false
+
+    if (canChange) {
+      const corrected = correctImports({ ...move, ...source, newFile: file })
+
+      lostImports.push(...corrected.lostImports)
+
+      if (corrected.correctedCode != source.code) {
+        correctedFiles.push({ file, correctedCode: corrected.correctedCode })
+      }
+    } else {
+      lostImports.push(...listImportsOfMovedFiles({ ...move, ...source }))
+    }
+  }
+
+  return { correctedFiles, lostImports }
+}
+
+// A half-written file would break the app, so it gets its name when it is whole.
+function writeWholeFile(file, code, fileWithTheRights) {
+  const unfinishedFile = `${file}.touchmade`
+
+  writeFileSync(unfinishedFile, code, {
+    mode: statSync(fileWithTheRights).mode,
+  })
+  renameSync(unfinishedFile, file)
+}
+
+function findProblem({ copies, correctedFiles, destinationDirectory }) {
+  const filesInBothPlaces = copies
+    .filter(function isAnotherFile({ newPlace, correctedCode }) {
+      return existsSync(newPlace) && hasCode(newPlace, correctedCode) == false
+    })
+    .map(readOldPlace)
+
+  // Nobody but the owner knows which of the two is the right one.
+  if (filesInBothPlaces.length > 0) {
+    return [
+      'These files are in a folder too:',
+      ...filesInBothPlaces,
+      '',
+      'Keep the one with your changes, then run this again.',
+    ].join('\n')
+  }
+
+  const links = copies.map(readOldPlace).filter(function isLink(oldPlace) {
+    return lstatSync(oldPlace).isSymbolicLink()
+  })
+
+  if (links.length > 0) {
+    return [
+      'These are links to files somewhere else:',
+      ...links,
+      '',
+      'Put the files themselves there, then run this again.',
+    ].join('\n')
+  }
+
+  const newFolders = new Set(
+    copies.map(function readFolder({ newPlace }) {
+      return dirname(newPlace)
+    }),
+  )
+  const foldersInTheWay = [...newFolders].filter(function isTaken(newFolder) {
+    return existsSync(newFolder) && isFolderWithThisName(newFolder) == false
+  })
+
+  if (foldersInTheWay.length > 0) {
+    return [
+      'Something of yours already has the name of these new folders:',
+      ...foldersInTheWay,
+      '',
+      'Give yours another name, then run this again.',
+    ].join('\n')
+  }
+
+  const changingPlaces = [
+    ...copies.map(readOldPlace),
+    ...correctedFiles.flatMap(function listPlaces({ file }) {
+      return [file, dirname(file)]
+    }),
+    ...[...newFolders].filter(existsSync),
+  ]
+
+  if (copies.length > 0) {
+    changingPlaces.push(destinationDirectory)
+  }
+
+  const lockedPlaces = [...new Set(changingPlaces)].filter(isLocked)
+
+  if (lockedPlaces.length > 0) {
+    return [
+      'These can not be changed, because they are locked or read-only:',
+      ...lockedPlaces,
+      '',
+      'Unlock them, then run this again.',
+    ].join('\n')
   }
 
   return null
 }
 
-function dropEnding(path, ending) {
-  return path.slice(0, path.length - ending.length)
+function readOldPlace({ oldPlace }) {
+  return oldPlace
 }
 
-function writeImportPath(fromFile, toPath) {
-  const path = relative(dirname(fromFile), toPath).split(sep).join('/')
-
-  if (path.startsWith('.')) {
-    return path
-  }
-
-  return `./${path}`
-}
-
-function correctRelativePath(importPath, { oldPlace, newPlaces }) {
-  const imported = findImportedFile(join(dirname(oldPlace), importPath))
-
-  if (imported == null) {
-    return importPath
-  }
-
-  const newPlace = newPlaces.get(oldPlace) ?? oldPlace
-  const newImportedPlace = newPlaces.get(imported.file) ?? imported.file
-
-  if (newPlace == oldPlace && newImportedPlace == imported.file) {
-    return importPath
-  }
-
-  return writeImportPath(
-    newPlace,
-    dropEnding(newImportedPlace, imported.ending),
-  )
-}
-
-// An app can also write "@/components/ui/button".
-function correctShortcut(importPath, { destinationDirectory, newPlaces }) {
-  const [start, name] = importPath.split('components/ui/')
-
-  if (name == null) {
-    return importPath
-  }
-
-  const imported = findImportedFile(join(destinationDirectory, name))
-  const newPlace = newPlaces.get(imported?.file)
-
-  if (newPlace == null) {
-    return importPath
-  }
-
-  const path = relative(destinationDirectory, newPlace).split(sep).join('/')
-
-  return `${start}components/ui/${dropEnding(path, imported.ending)}`
-}
-
-function correctImports(code, places) {
-  function correctPart(part) {
-    if (part.startsWith('./') || part.startsWith('../')) {
-      return correctRelativePath(part, places)
-    }
-
-    return correctShortcut(part, places)
-  }
-
-  // Every path stands between two quotes of the same kind.
-  let correctedCode = code
-
-  for (const quote of ["'", '"']) {
-    correctedCode = correctedCode.split(quote).map(correctPart).join(quote)
-  }
-
-  return correctedCode
-}
-
-export function moveOldFiles({ sourceDirectory, appDirectory }) {
-  const destinationDirectory = join(appDirectory, 'components', 'ui')
-  const { newPlaces } = findOldFiles(sourceDirectory, destinationDirectory)
-  const filesInBothPlaces = [...newPlaces.keys()].filter(
-    function isInBothPlaces(oldPlace) {
-      return existsSync(newPlaces.get(oldPlace))
+// A Mac also finds "Buttons" as "buttons".
+function isFolderWithThisName(folder) {
+  return readdirSync(dirname(folder), { withFileTypes: true }).some(
+    function isIt(entry) {
+      return entry.name == basename(folder) && entry.isDirectory()
     },
   )
+}
 
-  // Nobody but the owner knows which of the two is the right one.
-  if (filesInBothPlaces.length > 0 || newPlaces.size == 0) {
-    return { moved: [], corrected: [], filesInBothPlaces }
+function isLocked(path) {
+  try {
+    accessSync(path, constants.W_OK)
+
+    return false
+  } catch {
+    return true
   }
-
-  const correctedFiles = listAppFiles(appDirectory)
-    .map(function correctFile(oldPlace) {
-      const code = readFileSync(oldPlace, 'utf8')
-      const places = { oldPlace, newPlaces, destinationDirectory }
-
-      return { oldPlace, code, correctedCode: correctImports(code, places) }
-    })
-    .filter(function isChanged({ code, correctedCode }) {
-      return code != correctedCode
-    })
-
-  for (const { oldPlace, correctedCode } of correctedFiles) {
-    writeFileSync(oldPlace, correctedCode)
-  }
-
-  for (const [oldPlace, newPlace] of newPlaces) {
-    mkdirSync(dirname(newPlace), { recursive: true })
-    renameSync(oldPlace, newPlace)
-  }
-
-  const corrected = correctedFiles
-    .map(function readPlace({ oldPlace }) {
-      return oldPlace
-    })
-    .filter(function isNotMoved(oldPlace) {
-      return newPlaces.has(oldPlace) == false
-    })
-
-  return { moved: [...newPlaces.values()], corrected, filesInBothPlaces }
 }

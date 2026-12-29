@@ -18,10 +18,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import {
   type ConfettiFlight,
   type ConfettiOrigin,

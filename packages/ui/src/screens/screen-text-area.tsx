@@ -2,7 +2,7 @@ import type { Ref } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface ScreenTextAreaProps {
   label: string

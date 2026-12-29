@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { HEAD_HEIGHT } from './project-timeline-grid'
 import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
 import type { ProjectTimelineWords } from './project-timeline-words'

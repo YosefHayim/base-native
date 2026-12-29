@@ -8,11 +8,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { moveSpring, type Spring } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { PAN_HEIGHT, readPanDown } from './weighing-scale-drawing'
 import {
   pickOtherSide,
