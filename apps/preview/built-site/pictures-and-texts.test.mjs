@@ -144,6 +144,14 @@ function describePicturesAndTexts() {
         )
       }
 
+      const samples = await page
+        .locator('#guide-sections [data-testid="code"]')
+        .allTextContents()
+
+      for (const sample of samples) {
+        expect(text, guide).toContain(`\n${sample}\n\`\`\``)
+      }
+
       expect(text, guide).toContain(`\nThe page: ${siteUrl}${guide}\n`)
       expect(text, guide).toMatch(/\]\(https:/)
       expect(text, guide).not.toContain('undefined')
