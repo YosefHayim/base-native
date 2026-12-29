@@ -17,6 +17,10 @@ import {
   writeComponentFacts,
 } from '../../../built-site/component-facts.mjs'
 import {
+  componentListFile,
+  writeComponentList,
+} from '../../../built-site/component-list.mjs'
+import {
   marksFile,
   writeWebsiteMarks,
 } from '../../../built-site/website-marks.mjs'
@@ -78,6 +82,11 @@ function describeFacts() {
     expect(readFileSync(factsFile, 'utf8')).toBe(writeComponentFacts())
     // It reads every file of the kit, which takes a while on a busy computer.
   }, 30000)
+
+  // Failed? Run `pnpm --filter preview facts` to write it again.
+  test('the search of the command knows every component of the website', function isTheSameList() {
+    expect(readFileSync(componentListFile, 'utf8')).toBe(writeComponentList())
+  })
 
   // Failed? Run `pnpm --filter preview facts` to write them again.
   test('the brands on every page are drawn as the kit draws them', function isDrawnTheSame() {

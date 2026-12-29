@@ -29,6 +29,10 @@ const lightDocsColors = {
   newsGround: '#0b241a',
   newsWords: '#ffffff',
   newsAccent: '#7fe3b4',
+  removedLine: '#fdecec',
+  removedWord: '#f8b9b9',
+  addedLine: '#e2f6eb',
+  addedWord: '#97dfb8',
 }
 
 const darkDocsColors: typeof lightDocsColors = {
@@ -50,6 +54,10 @@ const darkDocsColors: typeof lightDocsColors = {
   newsGround: '#12291f',
   newsWords: '#f4faf7',
   newsAccent: '#4ade99',
+  removedLine: '#33171a',
+  removedWord: '#82282e',
+  addedLine: '#112b1e',
+  addedWord: '#1b6841',
 }
 
 // The things on the front page: the laptop, the glass of the three devices and
@@ -238,6 +246,10 @@ export const docsColors = {
   newsGround: readDocsColor('newsGround'),
   newsWords: readDocsColor('newsWords'),
   newsAccent: readDocsColor('newsAccent'),
+  removedLine: readDocsColor('removedLine'),
+  removedWord: readDocsColor('removedWord'),
+  addedLine: readDocsColor('addedLine'),
+  addedWord: readDocsColor('addedWord'),
 }
 
 export function pickCodeFont(): string {
