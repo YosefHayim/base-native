@@ -311,7 +311,7 @@ function MoveButton({ label, isBlocked, onPress, children }: MoveButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked }}
+      aria-disabled={isBlocked}
       disabled={isBlocked}
       style={pickLook}
       onPress={onPress}

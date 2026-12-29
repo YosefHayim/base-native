@@ -133,7 +133,7 @@ export function ExpandingCard({
       <Pressable
         accessibilityLabel={joinWords(title, description)}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
         onPress={openCard}
         ref={pressRef}
         style={pickCardLook}

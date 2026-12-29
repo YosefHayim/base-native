@@ -173,7 +173,7 @@ export function FunnelChart({
               <Pressable
                 accessibilityLabel={spokenStep}
                 accessibilityRole="button"
-                accessibilityState={{ selected: isShown }}
+                aria-selected={isShown}
                 aria-pressed={isShown}
                 hitSlop={STEP_TOUCH_MARGIN}
                 onPress={chooseStep}

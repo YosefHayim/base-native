@@ -139,7 +139,7 @@ function Chip({ label, onRemovePress, removeLabel, disabled }: ChipProps) {
       <Pressable
         accessibilityLabel={removeLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         hitSlop={REMOVE_TOUCH_MARGIN}
         onPress={onRemovePress}

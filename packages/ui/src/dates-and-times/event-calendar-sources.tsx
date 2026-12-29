@@ -43,7 +43,7 @@ export function EventSources({
           <Pressable
             accessibilityLabel={name}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: isShown }}
+            aria-checked={isShown}
             hitSlop={{ top: 6, bottom: 6 }}
             key={name}
             onPress={toggle}

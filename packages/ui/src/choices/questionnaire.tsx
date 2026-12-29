@@ -238,7 +238,7 @@ function ActionButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       style={pickPressStyle}
       onPress={onPress}
@@ -433,7 +433,7 @@ export function QuestionnaireChoice({
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen }}
+      aria-checked={isChosen}
       style={pickPressedChoiceLook}
       onPress={handleChoicePress}
     >

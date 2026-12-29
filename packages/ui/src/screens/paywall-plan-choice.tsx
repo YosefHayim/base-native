@@ -35,7 +35,7 @@ export function PaywallPlanChoice({
       accessibilityHint={line}
       accessibilityLabel={`${name}, ${price} ${period}`}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-disabled={disabled}
       aria-checked={isChosen}
       disabled={disabled}
       style={[

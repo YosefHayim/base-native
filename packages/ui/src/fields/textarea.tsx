@@ -63,7 +63,7 @@ export function Textarea({
     return (
       <TextInput
         accessibilityLabel={label}
-        accessibilityState={{ disabled: isFieldDisabled }}
+        aria-disabled={isFieldDisabled}
         aria-invalid={invalid}
         editable={isFieldDisabled == false}
         multiline={true}

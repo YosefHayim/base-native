@@ -279,7 +279,7 @@ function RankedRow({
       <Pressable
         accessibilityLabel={spokenRow}
         accessibilityRole="button"
-        accessibilityState={{ selected: isShown }}
+        aria-selected={isShown}
         aria-pressed={isShown}
         onPress={onPress}
         style={[looks.row, isShown && looks.shownRow]}

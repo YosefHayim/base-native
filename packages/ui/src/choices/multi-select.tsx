@@ -143,8 +143,9 @@ export function MultiSelect({
           ref={field}
           accessibilityLabel={label}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: isOpen }}
-          accessibilityValue={{ text: chosenNames }}
+          aria-disabled={disabled}
+          aria-expanded={isOpen}
+          aria-valuetext={chosenNames}
           disabled={disabled}
           onKeyDown={handleKeyDown}
           onPress={toggleList}

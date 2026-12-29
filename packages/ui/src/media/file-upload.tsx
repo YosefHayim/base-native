@@ -94,7 +94,7 @@ export function FileUpload({
       <Pressable
         accessibilityLabel={prompt}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         style={pickAddLook}
         onPress={onPress}

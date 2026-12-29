@@ -330,7 +330,7 @@ function PartRow({
     <Pressable
       accessibilityLabel={spokenWords.join(', ')}
       accessibilityRole="button"
-      accessibilityState={{ selected: isShown }}
+      aria-selected={isShown}
       aria-pressed={isShown}
       onPress={onPress}
       style={[looks.row, isShown && looks.shownRow]}

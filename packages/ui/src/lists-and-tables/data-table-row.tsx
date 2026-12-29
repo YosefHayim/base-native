@@ -230,7 +230,7 @@ export const DataTableRowLine = memo(function DataTableRowLine({
   const phoneReading: ViewProps = {
     accessibilityActions: listRowActions(isSelectable, canOpen, selectLabel),
     accessibilityLabel: readWholeRow(line, columns),
-    accessibilityState: { selected: isChosen },
+    'aria-selected': isChosen,
     onAccessibilityAction: handleAccessibilityAction,
   }
 
@@ -339,7 +339,6 @@ export function RowCheck({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: readSpokenCheck(checked) }}
       aria-checked={readSpokenCheck(checked)}
       onFocus={onFocus}
       onPress={handlePress}

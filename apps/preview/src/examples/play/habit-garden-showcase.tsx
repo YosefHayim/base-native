@@ -122,7 +122,6 @@ function TodayButton({ label, isKept, onPress }: TodayButtonProps) {
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="checkbox"
-        accessibilityState={{ checked: isKept }}
         aria-checked={isKept}
         hitSlop={6}
         onPress={onPress}

@@ -174,7 +174,8 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
           <Pressable
             key={label}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen, disabled: isDisabled }}
+            aria-selected={isChosen}
+            aria-disabled={isDisabled}
             disabled={isDisabled}
             style={function pickPresetLook({ pressed }) {
               return [

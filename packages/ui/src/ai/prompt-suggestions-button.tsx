@@ -90,7 +90,7 @@ export function SuggestionButton({
       <Pressable
         accessibilityLabel={writeSpokenWords(suggestion)}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         disabled={isDisabled}
         onBlur={handleLeave}
         onFocus={handleReach}

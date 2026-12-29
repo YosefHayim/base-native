@@ -88,12 +88,10 @@ export function SavingsJar({
     <View
       accessibilityLabel={label}
       accessibilityRole="progressbar"
-      accessibilityValue={{
-        min: 0,
-        max,
-        now: filledShare * max,
-        text: `${format(value)} / ${format(max)}`,
-      }}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={filledShare * max}
+      aria-valuetext={`${format(value)} / ${format(max)}`}
       accessible
       style={[looks.frame, style]}
     >

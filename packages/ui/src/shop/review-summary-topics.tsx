@@ -33,7 +33,7 @@ export function TopicChips({
           <Pressable
             accessibilityLabel={describeTopic(topic)}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen }}
+            aria-selected={isChosen}
             aria-pressed={isChosen}
             key={topic.id}
             style={[looks.chip, isChosen && looks.chosenChip]}

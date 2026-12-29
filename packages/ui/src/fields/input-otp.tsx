@@ -1,11 +1,5 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
-import {
-  type AccessibilityState,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -25,10 +19,6 @@ interface CodeFieldShared {
   maxLength: number
   isInvalid: boolean
   isSuccess: boolean
-}
-
-type FieldAccess = AccessibilityState & {
-  required: boolean
 }
 
 interface CaretSlotCheck {
@@ -102,7 +92,6 @@ export function InputOTP({
   const isFieldDisabled = disabled
   const isFieldRequired = required
   const disabledLook = isFieldDisabled && looks.disabled
-  const fieldAccess = readFieldAccess(isFieldDisabled, isFieldRequired)
 
   function handleFocusEvent() {
     setIsFocused(true)
@@ -133,7 +122,7 @@ export function InputOTP({
         <View style={fieldStyle}>
           <TextInput
             accessibilityLabel={label}
-            accessibilityState={fieldAccess}
+            aria-disabled={isFieldDisabled}
             aria-required={isFieldRequired}
             autoCapitalize="none"
             autoComplete="one-time-code"
@@ -358,16 +347,6 @@ function pickSlotBorder(check: SlotBorderCheck, looks: Looks) {
     check.isSuccess && looks.slotSuccess,
     check.isInvalid && looks.slotInvalid,
   ]
-}
-
-function readFieldAccess(
-  isDisabled: boolean,
-  isRequired: boolean,
-): FieldAccess {
-  return {
-    disabled: isDisabled,
-    required: isRequired,
-  }
 }
 
 function throwMissingCodeField(): never {

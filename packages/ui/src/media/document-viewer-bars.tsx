@@ -339,7 +339,8 @@ export function ViewerButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn, disabled }}
+      aria-selected={isOn}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={pickLook}

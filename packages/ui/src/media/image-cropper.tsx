@@ -464,7 +464,7 @@ export function ImageCropper({
         ]}
         accessibilityHint={words.hint}
         accessibilityLabel={words.photo}
-        accessibilityState={{ disabled: isLocked }}
+        aria-disabled={isLocked}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onBlur={forgetFocus}

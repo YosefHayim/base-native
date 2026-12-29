@@ -269,7 +269,6 @@ function ShowMoreButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       hitSlop={TOUCH_MARGIN}
       onPress={onPress}

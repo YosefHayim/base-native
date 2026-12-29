@@ -100,10 +100,7 @@ export function CollapsibleTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{
-        disabled: openFlags.isDisabled,
-        expanded: openFlags.isOpen,
-      }}
+      aria-disabled={openFlags.isDisabled}
       aria-expanded={openFlags.isOpen}
       disabled={openFlags.isDisabled}
       onPress={handleTriggerPress}

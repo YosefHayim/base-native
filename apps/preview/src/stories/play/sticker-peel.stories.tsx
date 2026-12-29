@@ -3,7 +3,11 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/sticker-peel.json'
 import { StickerPeelShowcase } from '@/examples/play/sticker-peel-showcase'
-import { wait, waitForTwoFrames } from '@/stories/steps/wait'
+import {
+  wait,
+  waitForFirstLayout,
+  waitForTwoFrames,
+} from '@/stories/steps/wait'
 
 const meta = {
   title: 'Sticker peel',
@@ -87,7 +91,7 @@ async function swipeOverOrPickUp({ canvas }: PlayStep) {
 }
 
 async function pressBesideTheWords({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.click(canvas.getByRole('button', { name: boat }))
   await userEvent.click(canvas.getByRole('button', { name: tram }))
 
@@ -113,7 +117,7 @@ async function dropBesideThePage({ canvas }: PlayStep) {
 }
 
 async function useKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   canvas.getByRole('button', { name: tram }).focus()
 
   await userEvent.keyboard('{Enter}')

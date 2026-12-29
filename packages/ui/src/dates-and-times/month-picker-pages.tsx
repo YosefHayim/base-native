@@ -255,7 +255,7 @@ export function MonthPickerPages({
           <Pressable
             accessibilityLabel={`${title}, ${hintAtTitle()}`}
             accessibilityRole="button"
-            accessibilityState={{ expanded: isInYears }}
+            aria-expanded={isInYears}
             onPress={changeView}
             ref={titleRef}
             style={pickTitleLook}
@@ -337,7 +337,7 @@ function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={function turn() {
         onTurn(step)

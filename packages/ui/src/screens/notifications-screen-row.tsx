@@ -396,7 +396,8 @@ function AnswerButton({
     <Pressable
       accessibilityLabel={action.label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isWaiting, disabled }}
+      aria-busy={isWaiting}
+      aria-disabled={disabled}
       disabled={disabled}
       style={pickTouchLook}
       onPress={function choose() {

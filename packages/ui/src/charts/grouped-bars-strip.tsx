@@ -215,7 +215,7 @@ export function GroupedBarsStrip({
       <View
         accessibilityActions={READING_ACTIONS}
         accessibilityLabel={name}
-        accessibilityValue={describeSpokenPlace({
+        {...describeSpokenPlace({
           place: slot,
           placeCount: slotCount,
           words: written,

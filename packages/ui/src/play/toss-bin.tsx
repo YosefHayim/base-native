@@ -698,6 +698,8 @@ export function TossBin({
           accessibilityActions={[{ name: 'activate', label: binLabel }]}
           accessibilityLabel={binLabel}
           accessibilityRole="button"
+          // With aria-disabled, it would lose the focus after the last thing, in
+          // the browser of an Expo 58 app. Its name then says that it is empty.
           accessibilityState={{ disabled: takesBinTouch() == false }}
           accessible
           onAccessibilityAction={takeTopThingBack}

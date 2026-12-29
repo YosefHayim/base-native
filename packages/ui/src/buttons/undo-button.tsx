@@ -317,7 +317,7 @@ export function UndoButton({
       <Pressable
         accessibilityLabel={pickSpokenName()}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isBlocked }}
+        aria-disabled={isBlocked}
         disabled={isBlocked}
         hitSlop={readTouchMargin(height)}
         onPress={handlePress}

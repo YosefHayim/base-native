@@ -74,7 +74,7 @@ export function MentionField({
   const fieldProps: TextInputProps = {
     ...caretPlace,
     accessibilityLabel: label,
-    accessibilityState: { disabled },
+    'aria-disabled': disabled,
     editable: disabled == false,
     multiline: true,
     onBlur,

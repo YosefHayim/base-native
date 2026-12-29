@@ -255,7 +255,7 @@ function HeaderLink({ isCurrent, name, onPick }: HeaderLinkProps) {
     <Pressable
       ref={stopRef}
       accessibilityRole="link"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickLinkLook({ pressed }) {
         return [looks.link, hasOwnMark && looks.sheet, pressed && looks.pressed]
@@ -278,7 +278,7 @@ function HeaderSublink({ isCurrent, name, onPick }: HeaderLinkProps) {
     <Pressable
       ref={stopRef}
       accessibilityRole="link"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickSublinkLook({ pressed }) {
         return [
@@ -354,7 +354,6 @@ function HeaderMenu({
         ref={buttonRef}
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup={pickPopup()}
         hitSlop={MENU_BUTTON_ROOM}

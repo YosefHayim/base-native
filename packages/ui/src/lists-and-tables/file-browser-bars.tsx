@@ -394,7 +394,7 @@ function OrderButton({ choice, order, onPress }: OrderButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn }}
+      aria-selected={isOn}
       aria-pressed={isOn}
       onPress={changeOrder}
       style={pickLook}
@@ -430,7 +430,7 @@ function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn }}
+      aria-selected={isOn}
       onPress={onPress}
       style={pickLook}
     >
