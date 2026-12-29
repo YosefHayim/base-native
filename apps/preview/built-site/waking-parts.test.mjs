@@ -3,9 +3,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { openBuiltSite } from './open-built-site.mjs'
 
 const PATH = '/components/button'
-const LIST_SCRIPT = '**/component-list-*'
+const LIST_SCRIPT = '**/website-list-*'
 // The list, the footer, the bar of the sections, and the sections.
-const LATE_SCRIPTS = '**/{component-list,docs-footer,page-bar,page-sections}-*'
+const LATE_SCRIPTS = '**/{website-list,docs-footer,page-bar,page-sections}-*'
 
 const phone = { width: 390, height: 844 }
 const laptop = { width: 1440, height: 900 }

@@ -4,11 +4,11 @@ import type { DocsFooterProps } from './docs-footer'
 
 // What stands around the page and is not needed first. On a phone the list is a
 // closed drawer, and the footer is always below the window.
-export const componentLists = createLateParts<'list', ComponentListProps>(
+export const websiteLists = createLateParts<'list', ComponentListProps>(
   async function loadList() {
-    const { ComponentList } = await import('./component-list')
+    const { WebsiteList } = await import('./website-list')
 
-    return ComponentList
+    return WebsiteList
   },
 )
 

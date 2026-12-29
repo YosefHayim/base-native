@@ -5,7 +5,6 @@ import { design } from 'touchmade/design'
 import { SCROLLER_ID } from '@/docs/component-page/section-glide'
 import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
 import { PreviewRoom } from '@/docs/list-preview/late-preview-room'
-import { ListPreview } from '@/docs/list-preview/list-preview'
 import { NewsBar } from '@/docs/news/news-bar'
 import { PageTurnLayer, usePageTurn } from '@/docs/page-turn/use-page-turn'
 import { docsColors } from '@/docs/theme/docs-colors'
@@ -22,7 +21,7 @@ import {
 import type { DocsFooterProps } from './docs-footer'
 import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
-import { componentLists, docsFooters } from './late-shell-parts'
+import { docsFooters, websiteLists } from './late-shell-parts'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
@@ -155,10 +154,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
               <WakingPart
                 name="list"
                 partProps={{ isDrawer: isWidePage, isDrawerOpen: isMenuOpen }}
-                parts={componentLists}
+                parts={websiteLists}
                 placeId="docs-list"
               />
-              <ListPreview />
             </View>
 
             <View style={looks.overPage}>
