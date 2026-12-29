@@ -1,7 +1,15 @@
 // Finds what the imports of an app lead to, and writes them for the new places.
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join, normalize, relative, resolve, sep } from 'node:path'
+import {
+  basename,
+  dirname,
+  join,
+  normalize,
+  relative,
+  resolve,
+  sep,
+} from 'node:path'
 
 import { listFoldersUpwards, readJson, readPackageName } from './app-files.mjs'
 
@@ -24,20 +32,6 @@ export const ENDINGS_AN_IMPORT_LEAVES_OUT = [
   '.json',
 ]
 
-const WORDS_BEFORE_AN_IMPORT = [
-  'from',
-  'import',
-  'module',
-  'import(',
-  'require(',
-  'resolve(',
-  'context(',
-  'glob(',
-  'mock(',
-  'Mock(',
-  'requireActual(',
-]
-
 // What stands between two quotes of the same kind, and where it starts. A path
 // is never longer than its line.
 export function listQuotedParts(code) {
@@ -57,7 +51,7 @@ export function listQuotedParts(code) {
   })
 }
 
-function isRelative(text) {
+export function isRelative(text) {
   return (
     text == '.' ||
     text == '..' ||
@@ -315,33 +309,53 @@ export function listMeantPaths(text, { folder, readShortcuts }) {
     })
 }
 
-function isImportPlace(code, start) {
-  const codeBefore = code.slice(Math.max(0, start - 30), start - 1).trimEnd()
+// "." and ".." are words like any, except where something is imported.
+function isImportOfAFolder({ text, start }, code) {
+  const codeBefore = code.slice(0, start - 1).trimEnd()
 
-  return WORDS_BEFORE_AN_IMPORT.some(function comesBefore(word) {
-    return codeBefore.endsWith(word)
-  })
+  return (
+    (text == '.' || text == '..') &&
+    ['from', 'import', 'require('].some(function comesBefore(word) {
+      return codeBefore.endsWith(word)
+    })
+  )
 }
 
-function isInstalled(text, folder) {
+// A picture in several sizes: "./icon.png" also means "icon@2x.png".
+function isPictureInSizes(path) {
+  const [name] = basename(path).split('.')
+
+  return (
+    existsSync(dirname(path)) &&
+    readdirSync(dirname(path)).some(function isOneSize(fileName) {
+      return fileName.startsWith(`${name}@`)
+    })
+  )
+}
+
+export function leadsToAFile(path) {
+  const paths = [path, join(path, 'index')]
+
+  if (path.endsWith('.js')) {
+    paths.push(dropEnding(path, '.js'))
+  }
+
+  const isCode = paths.some(function isThere(possiblePath) {
+    return ENDINGS_AN_IMPORT_LEAVES_OUT.some(function hasEnding(ending) {
+      return isFile(`${possiblePath}${ending}`)
+    })
+  })
+
+  return isCode || isPictureInSizes(path)
+}
+
+export function isInstalled(text, folder) {
   const [scope, name] = text.split('/')
   const packageName = text.startsWith('@') ? join(scope, name ?? '') : scope
 
   return listFoldersUpwards(folder).some(function hasPackage(above) {
     return existsSync(join(above, 'node_modules', packageName))
   })
-}
-
-// An import such as "~ui/button", whose shortcut only another tool knows.
-function isUnknownWayToMovedFile(text, { folder, movedNames }) {
-  const names = text.split('/')
-
-  return (
-    names.length > 1 &&
-    isRelative(text) == false &&
-    movedNames.has(names.at(-1).split('.')[0]) &&
-    isInstalled(text, folder) == false
-  )
 }
 
 // `./images/${name}.png` and './images/' + name: the folder, and the rest.
@@ -361,20 +375,15 @@ function splitUnfinishedPath(text) {
   return { folderPath: text.slice(0, end), rest: text.slice(end) }
 }
 
-// What an import has to be after the move: { text } when it changes, { isLost }
-// when only a person can correct it, and null when it stays right.
-function correctImport(part, move) {
-  const { file, newFile, code, newPlaces, movedNames, componentsFolder } = move
+// What a path has to be after the move. Null when it stays as it is.
+function correctPath(part, move) {
+  const { file, newFile, code, newPlaces, readShortcuts } = move
   const folder = dirname(file)
   const newFolder = dirname(newFile)
-  const isImport = isImportPlace(code, part.start)
-  const wayToFolder = { folder, readShortcuts: move.readShortcuts }
 
-  // A word such as "button" or "." is only a path where something is imported.
   if (
-    isImport == false &&
-    part.text.startsWith('./') == false &&
-    part.text.startsWith('../') == false
+    part.text.includes('/') == false &&
+    isImportOfAFolder(part, code) == false
   ) {
     return null
   }
@@ -382,50 +391,36 @@ function correctImport(part, move) {
   const unfinished = splitUnfinishedPath(part.text)
 
   if (unfinished != null) {
-    if (isImport == false) {
-      return null
+    const { folderPath, rest } = unfinished
+    const placeOfFolder = resolve(folder, folderPath)
+    const hasToChange =
+      newFolder != folder && isRelative(folderPath) && existsSync(placeOfFolder)
+
+    if (hasToChange) {
+      return `${writeRelativeImport(newFolder, placeOfFolder)}${rest}`
     }
 
-    const [meant] = listMeantPaths(unfinished.folderPath, wayToFolder)
-
-    if (meant?.path == componentsFolder) {
-      return { isLost: true }
-    }
-
-    if (meant == null || meant.shortcut != null || newFolder == folder) {
-      return null
-    }
-
-    const newFolderPath = writeRelativeImport(newFolder, meant.path)
-
-    return { text: `${newFolderPath}${unfinished.rest}` }
+    return null
   }
 
-  for (const { path, shortcut } of listMeantPaths(part.text, wayToFolder)) {
+  const meantPaths = listMeantPaths(part.text, { folder, readShortcuts })
+
+  for (const { path, shortcut } of meantPaths) {
     let place = findPlace(path, newPlaces)
 
-    // It led nowhere that is known here, such as a picture in three sizes. From
-    // the new folder it has to lead to the same place.
-    if (place == null && shortcut == null && isImport) {
+    if (place == null && isPictureInSizes(path)) {
       place = path
     }
 
     if (place != null) {
-      return writeImport({ place, path, shortcut, folder, newFolder })
+      return writePath({ place, path, shortcut, folder, newFolder })
     }
-  }
-
-  const isLost =
-    isImport && isUnknownWayToMovedFile(part.text, { folder, movedNames })
-
-  if (isLost) {
-    return { isLost }
   }
 
   return null
 }
 
-function writeImport({ place, path, shortcut, folder, newFolder }) {
+function writePath({ place, path, shortcut, folder, newFolder }) {
   const staysRight = place == path && (newFolder == folder || shortcut != null)
 
   if (staysRight) {
@@ -433,99 +428,32 @@ function writeImport({ place, path, shortcut, folder, newFolder }) {
   }
 
   if (shortcut == null) {
-    return { text: writeRelativeImport(newFolder, place) }
+    return writeRelativeImport(newFolder, place)
   }
 
-  const text = writeWithShortcut(place, shortcut)
-
-  if (text == null) {
-    return { isLost: true }
-  }
-
-  return { text }
+  return writeWithShortcut(place, shortcut)
 }
 
-function countLine(code, start) {
-  return code.slice(0, start).split('\n').length
-}
-
-// The imports of moved files in a file that is never changed, such as one of
-// another package, or the settings of a tool.
-export function listImportsOfMovedFiles({
-  file,
-  code,
-  newPlaces,
-  componentsFolder,
-  readShortcuts,
-}) {
-  const folder = dirname(file)
-
-  return listQuotedParts(code)
-    .filter(function leadsToAMovedFile({ start, text }) {
-      const isPath =
-        isRelative(text) || isImportPlace(code, start) || file.endsWith('.json')
-
-      if (isPath == false || text.includes('/') == false) {
-        return false
-      }
-
-      const unfinished = splitUnfinishedPath(text)
-      const wayToFolder = { folder, readShortcuts }
-
-      if (unfinished != null) {
-        return listMeantPaths(unfinished.folderPath, wayToFolder).some(
-          function isComponentsFolder({ path }) {
-            return path == componentsFolder
-          },
-        )
-      }
-
-      const meantPaths = listMeantPaths(text, wayToFolder)
-
-      // Settings also write "components/ui/button.tsx", without a beginning.
-      if (file.endsWith('.json')) {
-        meantPaths.push({ path: resolve(folder, text) })
-      }
-
-      return meantPaths.some(function isMoved({ path }) {
-        const place = findPlace(path, newPlaces)
-
-        return place != null && place != path
-      })
-    })
-    .map(function describe({ start, text }) {
-      return { file, line: countLine(code, start), text }
-    })
-}
-
-// The code of one file after the move, and the imports only a person can correct,
-// as { file, line, text }.
-export function correctImports(move) {
-  const lostImports = []
-  let correctedCode = move.code
-
+// The code of one file after the move. It changes every path between quotes that
+// leads to a moved file, whatever stands before it.
+export function correctPaths(move) {
   const partsFromTheEnd = listQuotedParts(move.code).sort(
     function putLastFirst(first, second) {
       return second.start - first.start
     },
   )
+  let correctedCode = move.code
 
   for (const part of partsFromTheEnd) {
-    const correction = correctImport(part, move)
+    const correctedPath = correctPath(part, move)
 
-    if (correction?.isLost) {
-      lostImports.unshift({
-        file: move.newFile,
-        line: countLine(move.code, part.start),
-        text: part.text,
-      })
-    } else if (correction != null) {
+    if (correctedPath != null) {
       const codeBefore = correctedCode.slice(0, part.start)
       const codeAfter = correctedCode.slice(part.start + part.text.length)
 
-      correctedCode = `${codeBefore}${correction.text}${codeAfter}`
+      correctedCode = `${codeBefore}${correctedPath}${codeAfter}`
     }
   }
 
-  return { correctedCode, lostImports }
+  return correctedCode
 }

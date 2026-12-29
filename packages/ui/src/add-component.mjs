@@ -144,10 +144,11 @@ function stopAtOldCopies(sameCommand, oldCopies) {
 }
 
 function runMove() {
-  const { problem, moved, corrected, lostImports } = moveOldFiles({
-    sourceDirectory: readSourceDirectory(),
-    destinationDirectory: chooseDestinationDirectory([]),
-  })
+  const { problem, moved, movedForOnePlatform, corrected, linesWithOldPlaces } =
+    moveOldFiles({
+      sourceDirectory: readSourceDirectory(),
+      destinationDirectory: chooseDestinationDirectory(),
+    })
 
   if (problem != null) {
     stopWithProblem(problem)
@@ -155,33 +156,44 @@ function runMove() {
 
   if (moved.length == 0 && corrected.length == 0) {
     console.log('No files of an older version lie directly in components/ui.')
-    printLostImports(lostImports)
+    printLinesWithOldPlaces(linesWithOldPlaces)
     return
   }
 
   moved.forEach(printFile)
+
+  if (movedForOnePlatform.length > 0) {
+    console.log('\nYour own versions for one platform moved along:')
+    movedForOnePlatform.forEach(printFile)
+  }
 
   if (corrected.length > 0) {
     console.log('\nThe imports in these files lead to the new places:')
     corrected.forEach(printFile)
   }
 
-  printLostImports(lostImports)
   console.log(
     '\nYour changes are still in the files. To compare them with this',
   )
   console.log('version, add your components again: npx touchmade add <name>')
+
+  if (linesWithOldPlaces.length > 0) {
+    console.log('\nThe files are moved, but your app is not ready yet.')
+  }
+
+  printLinesWithOldPlaces(linesWithOldPlaces)
 }
 
-// Never silent about an import that still leads to an old place.
-function printLostImports(lostImports) {
-  if (lostImports.length == 0) {
+// Never silent about a line that can still lead to an old place.
+function printLinesWithOldPlaces(linesWithOldPlaces) {
+  if (linesWithOldPlaces.length == 0) {
     return
   }
 
-  console.log('\nThese lines still name the old places. Correct them by hand:')
+  process.exitCode = 1
+  console.log('\nThese lines still name old places. Correct them by hand:')
 
-  for (const { file, line, text } of lostImports) {
+  for (const { file, line, text } of linesWithOldPlaces) {
     console.log(`${file}:${line}  ${text}`)
   }
 }
@@ -201,15 +213,10 @@ function stopAtLinkOutOfTheApp() {
 }
 
 // The copies an app has already get the new ones too, wherever they lie.
-function chooseDestinationDirectory(options) {
+function chooseDestinationDirectory() {
   stopAtLinkOutOfTheApp()
 
   const placeHere = join(process.cwd(), 'components', 'ui')
-
-  if (options.includes('--beside')) {
-    return placeHere
-  }
-
   const places = listPlacesOfCopies(process.cwd())
 
   if (places.length > 1) {
@@ -351,7 +358,7 @@ function addComponents({ names, options }) {
 
   const sameCommand = `npx touchmade add ${names.join(' ')}`
 
-  const destinationDirectory = chooseDestinationDirectory(options)
+  const destinationDirectory = chooseDestinationDirectory()
   const { oldCopies, filesOfTheApp } = findSameNames({
     names,
     sourceDirectory: readSourceDirectory(),
@@ -385,7 +392,7 @@ function addKit({ code, names, options }) {
   const added = addKitToApp({
     code,
     appFolder: process.cwd(),
-    destinationDirectory: chooseDestinationDirectory(options),
+    destinationDirectory: chooseDestinationDirectory(),
     isReplacing: options.includes('--replace'),
     isBeside: options.includes('--beside'),
   })

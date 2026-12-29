@@ -19,7 +19,17 @@ const ENDINGS_OF_CODE = [
   '.mjs',
   '.cjs',
   '.mdx',
+]
+
+// Files that name others, but are never changed.
+const ENDINGS_OF_TEXT = [
   '.json',
+  '.md',
+  '.yml',
+  '.yaml',
+  '.css',
+  '.html',
+  '.sh',
 ]
 
 const FOLDERS_OF_TOOLS = [
@@ -55,14 +65,33 @@ export function findAppRoot(folder) {
   return appRoot ?? folder
 }
 
-// An app can be one of several packages in a repository.
+export function isCodeFile(file) {
+  return ENDINGS_OF_CODE.includes(extname(file))
+}
+
+function isReadable(file) {
+  return isCodeFile(file) || ENDINGS_OF_TEXT.includes(extname(file))
+}
+
+// An app can be one of several packages in a repository. Without git, the folder
+// above that lists its packages is the repository.
 function findRepository(appRoot) {
-  return listFoldersUpwards(appRoot).find(function isRepository(folder) {
+  const folders = listFoldersUpwards(appRoot).filter(function isNoHome(folder) {
+    return folder != homedir()
+  })
+  const gitFolder = folders.find(function hasGit(folder) {
+    return existsSync(join(folder, '.git'))
+  })
+
+  if (gitFolder != null) {
+    return gitFolder
+  }
+
+  return folders.find(function listsItsPackages(folder) {
     return (
-      folder != homedir() &&
-      ['.git', 'pnpm-workspace.yaml'].some(function isThere(name) {
-        return existsSync(join(folder, name))
-      })
+      folder != appRoot &&
+      (existsSync(join(folder, 'pnpm-workspace.yaml')) ||
+        readJson(join(folder, 'package.json'))?.workspaces != null)
     )
   })
 }
@@ -71,7 +100,7 @@ export function isInside(folder, path) {
   return path == folder || path.startsWith(`${folder}${sep}`)
 }
 
-// Every file of the app that can import another one, as { file, isOfThisApp }.
+// Every file of the app that can name another one, as { file, isOfThisApp }.
 // Other packages of the repository, and folders behind a link, are only read.
 export function listCodeFiles(appRoot) {
   const ownFiles = listCodeFilesIn(appRoot, { appRoot, isOfThisApp: true })
@@ -113,7 +142,7 @@ export function listCodeFilesIn(folder, { appRoot, isOfThisApp }) {
       return listCodeFilesIn(path, { appRoot, isOfThisApp: isPartOfThisApp })
     }
 
-    if (ENDINGS_OF_CODE.includes(extname(entry.name))) {
+    if (isReadable(entry.name)) {
       return [{ file: path, isOfThisApp: isPartOfThisApp }]
     }
 
@@ -137,7 +166,7 @@ function listFilesBehindLink(link, appRoot) {
     return listCodeFilesIn(path, { appRoot, isOfThisApp: false })
   }
 
-  if (ENDINGS_OF_CODE.includes(extname(path))) {
+  if (isReadable(path)) {
     return [{ file: path, isOfThisApp: false }]
   }
 
@@ -151,6 +180,16 @@ export function isFileWithThisName(path) {
     statSync(path).isFile() &&
     readdirSync(dirname(path)).includes(basename(path))
   )
+}
+
+// A Mac and Windows open "Components" as "components". The imports of the app are
+// written like the real name. A link stays as it is.
+export function writeWithRealCapitals(folder) {
+  if (existsSync(folder) == false || realpathSync(folder) != folder) {
+    return folder
+  }
+
+  return realpathSync.native(folder)
 }
 
 export function readPackageName(folder) {

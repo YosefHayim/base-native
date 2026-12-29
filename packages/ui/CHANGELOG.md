@@ -14,7 +14,7 @@ Nothing in your app changes until you ask for it. Commit first, so that `git dif
 npx touchmade@latest move
 ```
 
-It moves the files of Touchmade into their folders, with every line you changed, and corrects the imports that lead to them in your whole app. Your own files stay where they are. It lists every file it changed, and names the line of each import it can't correct, for you to do by hand. If a file is locked, or there twice, it says so and changes nothing. Was it interrupted? Run it again, and it finishes.
+It moves the files of Touchmade into their folders, with every line you changed, and corrects the imports that lead to them in your whole app. Your own files stay where they are, and a version you made for one platform, such as `button.ios.tsx`, moves along with its component. It lists every file it changed. At the end it names every line in your app that still names an old place, for you to do by hand. If a file is locked, or there twice, it says so and changes nothing. Was it interrupted? Run it again, and it finishes.
 
 **2. Take the new version.** Name the components you use:
 

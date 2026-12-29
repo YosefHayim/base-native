@@ -19,20 +19,25 @@ import { basename, dirname, join } from 'node:path'
 
 import {
   findAppRoot,
+  isCodeFile,
   isFileWithThisName,
   isInside,
   listCodeFiles,
   listCodeFilesIn,
+  writeWithRealCapitals,
 } from './app-files.mjs'
 import {
-  correctImports,
+  correctPaths,
   createShortcutReader,
   ENDINGS_AN_IMPORT_LEAVES_OUT,
-  listImportsOfMovedFiles,
   listMeantPaths,
   listQuotedParts,
 } from './app-imports.mjs'
 import { listComponentFiles, listComponentFolders } from './component-files.mjs'
+import { FILES_OF_VERSION_3 } from './files-of-version-3.mjs'
+import { listLinesWithOldPlaces } from './lines-with-old-places.mjs'
+
+const PLATFORMS = ['ios', 'android', 'native', 'web']
 
 // The path of every file that this version copies, such as "buttons/button.tsx".
 function listKitPaths(sourceDirectory) {
@@ -79,7 +84,8 @@ function listImportedNeighbours(file, readShortcuts) {
 
 // Finds what lies directly in components/ui under the name of a file of the kit.
 // An app can have such a file of its own, like the collapsible.tsx of a new Expo
-// app. A file of Touchmade imports its neighbours, or they import it.
+// app. A file of Touchmade was in version 3, and imports its neighbours, or they
+// import it.
 //
 // newPlaces has the files to move, and knownPlaces also the ones that lie in their
 // folder already, because an earlier move was interrupted.
@@ -90,12 +96,19 @@ function findOldFiles({
 }) {
   const newPlaces = new Map()
   const knownPlaces = new Map()
+  const filesWithNewNames = []
 
   for (const path of listKitPaths(sourceDirectory)) {
     const oldPlace = join(destinationDirectory, basename(path))
     const newPlace = join(destinationDirectory, path)
 
-    if (isFileWithThisName(oldPlace)) {
+    const wasInVersion3 = FILES_OF_VERSION_3.includes(basename(path))
+
+    if (wasInVersion3 == false) {
+      if (isFileWithThisName(oldPlace)) {
+        filesWithNewNames.push(oldPlace)
+      }
+    } else if (isFileWithThisName(oldPlace)) {
       newPlaces.set(oldPlace, newPlace)
       knownPlaces.set(oldPlace, newPlace)
     } else if (existsSync(oldPlace) == false && existsSync(newPlace)) {
@@ -116,12 +129,10 @@ function findOldFiles({
 
   // The last file of an interrupted move has no neighbours any more.
   for (const [oldPlace, newPlace] of newPlaces) {
-    const { correctedCode } = correctImports({
+    const correctedCode = correctPaths({
       ...readCode(oldPlace),
       newFile: newPlace,
       newPlaces: knownPlaces,
-      movedNames: new Set(),
-      componentsFolder: destinationDirectory,
       readShortcuts,
     })
 
@@ -130,18 +141,62 @@ function findOldFiles({
     }
   }
 
-  const filesOfTheApp = [...newPlaces.keys()].filter(
+  const filesWithOldNames = [...newPlaces.keys()].filter(
     function isNotFromTouchmade(oldPlace) {
       return filesOfTouchmade.has(oldPlace) == false
     },
   )
 
-  for (const fileOfTheApp of filesOfTheApp) {
+  for (const fileOfTheApp of filesWithOldNames) {
     newPlaces.delete(fileOfTheApp)
     knownPlaces.delete(fileOfTheApp)
   }
 
-  return { newPlaces, knownPlaces, filesOfTheApp }
+  const filesForOnePlatform = findFilesForOnePlatform(knownPlaces)
+
+  for (const [oldPlace, newPlace] of filesForOnePlatform) {
+    knownPlaces.set(oldPlace, newPlace)
+
+    if (existsSync(oldPlace)) {
+      newPlaces.set(oldPlace, newPlace)
+    }
+  }
+
+  return {
+    newPlaces,
+    knownPlaces,
+    filesForOnePlatform,
+    filesOfTheApp: [...filesWithOldNames, ...filesWithNewNames].filter(
+      function stays(file) {
+        return newPlaces.has(file) == false
+      },
+    ),
+  }
+}
+
+// Somebody can have a button.ios.tsx of their own beside our button.tsx. It only
+// counts while both lie in the same folder.
+function findFilesForOnePlatform(knownPlaces) {
+  const filesForOnePlatform = new Map()
+
+  for (const [oldPlace, newPlace] of knownPlaces) {
+    const [name] = basename(oldPlace).split('.')
+
+    for (const platform of PLATFORMS) {
+      for (const ending of ['tsx', 'ts', 'jsx', 'js']) {
+        const fileName = `${name}.${platform}.${ending}`
+        const place = join(dirname(oldPlace), fileName)
+        const placeInFolder = join(dirname(newPlace), fileName)
+        const isThere = isFileWithThisName(place) || existsSync(placeInFolder)
+
+        if (isThere && knownPlaces.has(place) == false) {
+          filesForOnePlatform.set(place, placeInFolder)
+        }
+      }
+    }
+  }
+
+  return filesForOnePlatform
 }
 
 function readCode(file) {
@@ -157,8 +212,9 @@ function hasCode(file, code) {
 export function findSameNames({
   names,
   sourceDirectory,
-  destinationDirectory,
+  destinationDirectory: typedDirectory,
 }) {
+  const destinationDirectory = writeWithRealCapitals(typedDirectory)
   const neededNames = names
     .flatMap(function listFiles(name) {
       return listComponentFiles(sourceDirectory, name)
@@ -224,7 +280,7 @@ export function listPlacesOfCopies(folder) {
       return folderOfFile
     })
     .filter(function isComponentsFolder(place) {
-      return place.endsWith(join('components', 'ui'))
+      return place.toLowerCase().endsWith(join('components', 'ui'))
     })
 
   // An interrupted move has the design in both places.
@@ -246,34 +302,42 @@ function holdsCopies(componentsFolder) {
 // First every file is copied to its new place, then the app's imports change, and
 // the old files go last. So no import of the app leads nowhere after any step, and
 // another move can go on wherever this one was interrupted.
-export function moveOldFiles({ sourceDirectory, destinationDirectory }) {
-  const appRoot = findAppRoot(destinationDirectory)
-  const nothingToDo = { moved: [], corrected: [], lostImports: [] }
-
-  if (existsSync(destinationDirectory) == false) {
-    return nothingToDo
+//
+// The last step looks for every old place that is still named somewhere.
+export function moveOldFiles({
+  sourceDirectory,
+  destinationDirectory: typedDirectory,
+}) {
+  if (existsSync(typedDirectory) == false) {
+    return {
+      moved: [],
+      movedForOnePlatform: [],
+      corrected: [],
+      linesWithOldPlaces: [],
+    }
   }
 
-  const realPlace = realpathSync(destinationDirectory)
+  const realPlace = realpathSync(typedDirectory)
 
-  if (realPlace != destinationDirectory) {
+  if (realPlace != typedDirectory) {
     return {
       problem: [
-        `${destinationDirectory} is a link to ${realPlace}.`,
+        `${typedDirectory} is a link to ${realPlace}.`,
         'Put the folder itself there, then run this again.',
       ].join('\n'),
     }
   }
 
+  const destinationDirectory = writeWithRealCapitals(typedDirectory)
+  const appRoot = findAppRoot(destinationDirectory)
   const readShortcuts = createShortcutReader(appRoot)
-  const { newPlaces, knownPlaces } = findOldFiles({
+  const { newPlaces, knownPlaces, filesForOnePlatform } = findOldFiles({
     sourceDirectory,
     destinationDirectory,
     readShortcuts,
   })
   const move = {
     newPlaces: knownPlaces,
-    movedNames: listNames(knownPlaces),
     componentsFolder: destinationDirectory,
     readShortcuts,
   }
@@ -284,11 +348,11 @@ export function moveOldFiles({ sourceDirectory, destinationDirectory }) {
     return {
       oldPlace,
       newPlace,
-      ...correctImports({ ...move, ...source, newFile: newPlace }),
+      correctedCode: correctPaths({ ...move, ...source, newFile: newPlace }),
     }
   })
 
-  const { correctedFiles, lostImports } = correctOtherFiles({
+  const correctedFiles = correctOtherFiles({
     files: listCodeFiles(appRoot).filter(function staysHere({ file }) {
       return newPlaces.has(file) == false
     }),
@@ -316,50 +380,42 @@ export function moveOldFiles({ sourceDirectory, destinationDirectory }) {
     rmSync(oldPlace)
   }
 
+  const movedFiles = new Set(knownPlaces.values())
+  const files = listCodeFiles(appRoot).map(function readFile({ file }) {
+    return file
+  })
+
   return {
     moved: [...newPlaces.values()],
+    movedForOnePlatform: [...filesForOnePlatform]
+      .filter(function wasMovedNow([oldPlace]) {
+        return newPlaces.has(oldPlace)
+      })
+      .map(function readNewPlace([, newPlace]) {
+        return newPlace
+      }),
     corrected: correctedFiles.map(function readFile({ file }) {
       return file
     }),
-    lostImports: [
-      ...copies.flatMap(function readLostImports(copy) {
-        return copy.lostImports
-      }),
-      ...lostImports,
-    ],
+    linesWithOldPlaces: listLinesWithOldPlaces({ files, move, movedFiles }),
   }
 }
 
-function listNames(places) {
-  return new Set(
-    [...places.keys()].map(function readName(place) {
-      return basename(place).split('.')[0]
-    }),
-  )
-}
-
+// Only the code of this app. Settings and other packages are never changed.
 function correctOtherFiles({ files, move }) {
-  const correctedFiles = []
-  const lostImports = []
+  return files
+    .filter(function canChange({ file, isOfThisApp }) {
+      return isOfThisApp && isCodeFile(file)
+    })
+    .map(function correct({ file }) {
+      const source = readCode(file)
+      const correctedCode = correctPaths({ ...move, ...source, newFile: file })
 
-  for (const { file, isOfThisApp } of files) {
-    const source = readCode(file)
-    const canChange = isOfThisApp && file.endsWith('.json') == false
-
-    if (canChange) {
-      const corrected = correctImports({ ...move, ...source, newFile: file })
-
-      lostImports.push(...corrected.lostImports)
-
-      if (corrected.correctedCode != source.code) {
-        correctedFiles.push({ file, correctedCode: corrected.correctedCode })
-      }
-    } else {
-      lostImports.push(...listImportsOfMovedFiles({ ...move, ...source }))
-    }
-  }
-
-  return { correctedFiles, lostImports }
+      return { file, correctedCode, isChanged: correctedCode != source.code }
+    })
+    .filter(function needsCorrection({ isChanged }) {
+      return isChanged
+    })
 }
 
 // A half-written file would break the app, so it gets its name when it is whole.
@@ -373,19 +429,23 @@ function writeWholeFile(file, code, fileWithTheRights) {
 }
 
 function findProblem({ copies, correctedFiles, destinationDirectory }) {
-  const filesInBothPlaces = copies
-    .filter(function isAnotherFile({ newPlace, correctedCode }) {
-      return existsSync(newPlace) && hasCode(newPlace, correctedCode) == false
-    })
-    .map(readOldPlace)
+  const filesInBothPlaces = copies.filter(function isAnotherFile({
+    newPlace,
+    correctedCode,
+  }) {
+    return existsSync(newPlace) && hasCode(newPlace, correctedCode) == false
+  })
 
   // Nobody but the owner knows which of the two is the right one.
   if (filesInBothPlaces.length > 0) {
     return [
-      'These files are in a folder too:',
-      ...filesInBothPlaces,
-      '',
-      'Keep the one with your changes, then run this again.',
+      'These files are in two places:',
+      ...filesInBothPlaces.map(function nameBoth({ oldPlace, newPlace }) {
+        return `${oldPlace}\n${newPlace}\n`
+      }),
+      'Is one of the two your own component? Then give it another name.',
+      'Are both from Touchmade? Then keep the one with your changes.',
+      'Then run this again.',
     ].join('\n')
   }
 

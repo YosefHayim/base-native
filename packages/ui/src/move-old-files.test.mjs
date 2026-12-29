@@ -191,6 +191,8 @@ function movesNothingOverAnotherFile() {
     expect(outcome.status).toBe(2)
     expect(outcome.stderr).toContain('Nothing was written')
     expect(outcome.stderr).toContain(join('components', 'ui', 'button.tsx'))
+    // The one in the folder can be anything, so nobody is told to delete it.
+    expect(outcome.stderr).toContain('give it another name')
     expect(listFiles(app)).toEqual(filesBefore)
     expect(readAppFile('app/index.tsx')).toBe(files['app/index.tsx'])
   })
@@ -401,9 +403,8 @@ const APP_WITH_SRC = {
 
 function correctsTheWholeAppFromSrc() {
   openApp(APP_WITH_SRC, function moves({ app, readAppFile, runCommandIn }) {
-    const { status, stdout } = runCommandIn('mobile/src', 'move')
+    const { stdout } = runCommandIn('mobile/src', 'move')
 
-    expect(status).toBe(0)
     expect(readAppFile('mobile/App.tsx')).toBe(
       "import { Button } from './src/components/ui/buttons/button'\n",
     )
@@ -439,6 +440,10 @@ import icon from './text.png'
     'app/index.tsx': `import { Button } from '@ui/button'
 const Late = lazy(() => import(\`../components/ui/text\`))
 jest.mock('../components/ui/text')
+jest.mock<typeof import('@/components/ui/text')>('@/components/ui/text')
+const real = await vi.importActual('@/components/ui/text')
+const mock = jest.createMockFromModule('@/components/ui/text')
+const Later = import(/* webpackPrefetch: true */ '@/components/ui/text')
 `,
     'metro.config.cjs': "require('./components/ui/design.ts')\n",
     'app/help.mdx': "import { Text } from '../components/ui/text'\n",
@@ -447,13 +452,18 @@ jest.mock('../components/ui/text')
   openApp(files, function moves({ app, readAppFile, runCommand }) {
     symlinkSync(typescriptFolder, join(app, 'node_modules/typescript'))
 
-    const { stdout } = runCommand('move')
+    const { status, stdout } = runCommand('move')
 
+    expect(status).toBe(0)
     expect(
       readAppFile('app/index.tsx'),
     ).toBe(`import { Button } from '@ui/buttons/button'
 const Late = lazy(() => import(\`../components/ui/words-and-labels/text\`))
 jest.mock('../components/ui/words-and-labels/text')
+jest.mock<typeof import('@/components/ui/words-and-labels/text')>('@/components/ui/words-and-labels/text')
+const real = await vi.importActual('@/components/ui/words-and-labels/text')
+const mock = jest.createMockFromModule('@/components/ui/words-and-labels/text')
+const Later = import(/* webpackPrefetch: true */ '@/components/ui/words-and-labels/text')
 `)
     expect(readAppFile('metro.config.cjs')).toContain(
       './components/ui/design/design.ts',
@@ -469,26 +479,129 @@ import icon from '../text.png'
   })
 }
 
+// Every line but the last one names an old place, each in another way.
+const LINES_FOR_A_PERSON = `import { Button } from '~ui/button'
+const Any = require(\`../components/ui/\${name}\`)
+const folder = require.resolve('../components/ui/' + name)
+import { Text } from '@/Components/UI/text'
+// The colors are in components/ui/design.ts.
+const other = [<Text>~/components/ui/button</Text>]
+const every = import.meta.glob('../components/ui/*.tsx')
+const folderOnly = require.context('@/components/ui')
+const label = 'a/button'
+`
+
 function namesWhatItCanNotCorrect() {
   const files = {
     ...APP_OF_VERSION_3,
-    'app/index.tsx': `import { View } from 'react-native'
-import { Button } from '~ui/button'
-const Any = require(\`../components/ui/\${name}\`)
-const label = 'a/button'
+    'app/index.tsx': LINES_FOR_A_PERSON,
+    'components/ui/text.tsx': `import { useDesign } from './design-provider'
+import later from './made-later'
+const files = require.context('./')
 `,
+    'components/ui/my-own-row.tsx': "import { Button } from './Button'\n",
+    'README.md': 'Look at [the button](components/ui/button.tsx).\n',
     'jest.json': '{ "setup": "./components/ui/design.ts" }',
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    const { status, stdout } = runCommand('move')
+    const page = join(app, 'app/index.tsx')
+    const movedText = join(app, 'components/ui/words-and-labels/text.tsx')
+
+    expect(status).toBe(1)
+    expect(stdout).toContain('The files are moved')
+    expect(stdout).toContain('by hand')
+    expect(readAppFile('app/index.tsx')).toBe(LINES_FOR_A_PERSON)
+
+    for (const line of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      expect(stdout).toContain(`${page}:${line} `)
+    }
+
+    expect(stdout).not.toContain(`${page}:9 `)
+    expect(stdout).not.toContain(`${movedText}:1 `)
+    expect(stdout).toContain(`${movedText}:2 `)
+    expect(stdout).toContain(`${movedText}:3 `)
+    expect(stdout).toContain(`${join(app, 'components/ui/my-own-row.tsx')}:1 `)
+    expect(stdout).toContain(`${join(app, 'README.md')}:1 `)
+    expect(stdout).toContain(`${join(app, 'jest.json')}:1 `)
+
+    // It says so until they are corrected.
+    expect(runCommand('move').status).toBe(1)
+  })
+}
+
+function followsAFolderWithCapitals() {
+  const files = {
+    'package.json': '{ "name": "my-app" }',
+    'tsconfig.json': APP_OF_VERSION_3['tsconfig.json'],
+    'Components/ui/button.tsx': "import { Text } from './text'\n",
+    'Components/ui/text.tsx': "import { useDesign } from './design-provider'\n",
+    'Components/ui/design-provider.tsx': 'export const design = {}\n',
+    'app/index.tsx': "import { Button } from '@/Components/ui/button'\n",
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    expect(runCommand('move').status).toBe(0)
+    expect(readAppFile('app/index.tsx')).toBe(
+      "import { Button } from '@/Components/ui/buttons/button'\n",
+    )
+    expect(listFiles(app)).toContain('Components/ui/buttons/button.tsx')
+  })
+}
+
+function movesFilesForOnePlatform() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'components/ui/button.ios.tsx': "import { Text } from './text'\n",
+    'components/ui/my-own-row.android.tsx': "import { Text } from './text'\n",
   }
 
   openApp(files, function moves({ app, readAppFile, runCommand }) {
     const { stdout } = runCommand('move')
 
-    expect(readAppFile('app/index.tsx')).toBe(files['app/index.tsx'])
-    expect(stdout).toContain('by hand')
-    expect(stdout).toContain(`${join(app, 'app/index.tsx')}:2`)
-    expect(stdout).toContain(`${join(app, 'app/index.tsx')}:3`)
-    expect(stdout).not.toContain(`${join(app, 'app/index.tsx')}:4`)
-    expect(stdout).toContain(`${join(app, 'jest.json')}:1`)
+    expect(readAppFile('components/ui/buttons/button.ios.tsx')).toBe(
+      "import { Text } from '../words-and-labels/text'\n",
+    )
+    expect(existsSync(join(app, 'components/ui/button.ios.tsx'))).toBe(false)
+    expect(stdout).toContain('Your own versions for one platform')
+    expect(readAppFile('components/ui/my-own-row.android.tsx')).toContain(
+      './words-and-labels/text',
+    )
+  })
+}
+
+// Version 3 had no gift-card.tsx.
+function leavesAFileWithANewName() {
+  const ownCard = "import { Text } from './text'\n// mine\n"
+  const files = {
+    ...APP_OF_VERSION_3,
+    'components/ui/gift-card.tsx': ownCard,
+  }
+
+  openApp(files, function moves({ readAppFile, runCommand }) {
+    runCommand('move')
+
+    const { stdout } = runCommand('add', 'gift-card', '--replace')
+
+    expect(stdout).toContain('Not from Touchmade, so they stay')
+    expect(readAppFile('components/ui/gift-card.tsx')).toBe(
+      "import { Text } from './words-and-labels/text'\n// mine\n",
+    )
+  })
+}
+
+function readsOtherAppsWithoutGit() {
+  const files = { ...APP_WITH_SRC }
+
+  delete files['.git/HEAD']
+  files['package.json'] = '{ "workspaces": ["mobile", "desktop"] }'
+
+  openApp(files, function moves({ app, runCommandIn }) {
+    const { status, stdout } = runCommandIn('mobile/src', 'move')
+
+    expect(status).toBe(1)
+    expect(stdout).toContain(`${join(app, 'desktop/index.tsx')}:1 `)
   })
 }
 
@@ -581,12 +694,14 @@ function neverMakesASecondCopy() {
       expect(existsSync(join(app, 'mobile/kit'))).toBe(false)
     }
 
-    expect(runCommandIn('mobile', 'move').status).toBe(0)
+    runCommandIn('mobile', 'move')
     expect(existsSync(join(placeOfCopies, 'buttons/button.tsx'))).toBe(true)
 
     for (const words of [
       ['add', 'card'],
+      ['add', 'card', '--beside'],
       ['add', '--kit', kitWithAButton],
+      ['add', '--kit', kitWithAButton, '--beside'],
     ]) {
       expect(runCommandIn('mobile', ...words).status).toBe(0)
       expect(existsSync(join(app, 'mobile/components'))).toBe(false)
@@ -662,6 +777,10 @@ describe('what a move touches', function describeReach() {
   test('corrects the whole app, also from src', correctsTheWholeAppFromSrc)
   test('corrects every import it can follow', correctsEveryWayToImport)
   test('names the line of what it can not correct', namesWhatItCanNotCorrect)
+  test('follows a folder with capitals', followsAFolderWithCapitals)
+  test('moves your file for one platform along', movesFilesForOnePlatform)
+  test('leaves a file whose name is new in version 4', leavesAFileWithANewName)
+  test('reads the other apps of a workspace', readsOtherAppsWithoutGit)
   test('stops at a link to another folder', neverFollowsALinkOutOfTheApp)
   test('keeps your file with other capitals', keepsAFileWithOtherCapitals)
 })
