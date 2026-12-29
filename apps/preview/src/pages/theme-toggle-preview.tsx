@@ -38,6 +38,8 @@ const SCENE_APIS: Record<SceneName, string> = {
   astronaut: 'spread={astronautScene}',
   pixels: 'spread={pixelsScene}',
   magnet: 'spread={magnetScene}',
+  'station-board': 'spread={stationBoardScene}',
+  'paper-bird': 'spread={paperBirdScene}',
 }
 
 // Room for the figures that look out of the button. The button of a scene is 44

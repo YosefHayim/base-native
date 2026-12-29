@@ -9,6 +9,7 @@ import { letterScene } from './letter-scene'
 import { magnetScene } from './magnet-scene'
 import { ninjaScene } from './ninja-scene'
 import { octopusScene } from './octopus-scene'
+import { paperBirdScene } from './paper-bird-scene'
 import { penguinScene } from './penguin-scene'
 import { pixelsScene } from './pixels-scene'
 import type { PlayableScene } from './playable-scene'
@@ -18,6 +19,7 @@ import { screwScene } from './screw-scene'
 import { signScene } from './sign-scene'
 import { skaterScene } from './skater-scene'
 import { skeletonScene } from './skeleton-scene'
+import { stationBoardScene } from './station-board-scene'
 import { swallowScene } from './swallow-scene'
 import { tableclothScene } from './tablecloth-scene'
 import { zipScene } from './zip-scene'
@@ -47,4 +49,6 @@ export const THEME_SCENES: readonly PlayableScene[] = [
   astronautScene,
   pixelsScene,
   magnetScene,
+  stationBoardScene,
+  paperBirdScene,
 ]

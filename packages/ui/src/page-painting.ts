@@ -28,10 +28,17 @@ export interface PageBrush {
   save: () => void
   restore: () => void
   beginPath: () => void
+  // The first one after beginPath only sets where the line starts.
+  lineTo: (x: number, y: number) => void
+  closePath: () => void
   clip: () => void
   fill: (path?: OutlinePath) => void
   stroke: (path?: OutlinePath) => void
   scale: (x: number, y: number) => void
+  // Forgets all moves before it. transform goes on from them.
+  setTransform: (
+    ...matrix: [number, number, number, number, number, number]
+  ) => void
   transform: (
     ...matrix: [number, number, number, number, number, number]
   ) => void

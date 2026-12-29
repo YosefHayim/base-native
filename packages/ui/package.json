@@ -327,6 +327,8 @@
     "./astronaut-scene": "./src/astronaut-scene.ts",
     "./pixels-scene": "./src/pixels-scene.ts",
     "./magnet-scene": "./src/magnet-scene.ts",
+    "./station-board-scene": "./src/station-board-scene.ts",
+    "./paper-bird-scene": "./src/paper-bird-scene.ts",
     "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",

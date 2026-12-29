@@ -173,7 +173,7 @@ function bringsOnlyTheThemeSceneYouPick() {
   }
 }
 
-function bringsThePainterOnlyForPixels() {
+function bringsThePainterOnlyForPaintedPages() {
   const scenesWithPainter = Object.keys(packageDetails.exports)
     .map(function readControlName(publishedPath) {
       return basename(publishedPath)
@@ -189,7 +189,11 @@ function bringsThePainterOnlyForPixels() {
       })
     })
 
-  expect(scenesWithPainter).toEqual(['pixels-scene'])
+  expect(scenesWithPainter).toEqual([
+    'pixels-scene',
+    'station-board-scene',
+    'paper-bird-scene',
+  ])
 }
 
 function listsTheFileThatOnlyTheWebUses() {
@@ -213,8 +217,8 @@ describe('listComponentFiles', function describeListComponentFiles() {
     bringsOnlyTheThemeSceneYouPick,
   )
   test(
-    'only the pixel scene brings the files that paint a page',
-    bringsThePainterOnlyForPixels,
+    'only a scene that moves pieces of a page brings the files that paint it',
+    bringsThePainterOnlyForPaintedPages,
   )
   test(
     'also lists the file that takes its place on the web',

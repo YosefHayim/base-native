@@ -115,7 +115,7 @@ export interface PageTile {
   move: TileMove
   // 'print' shows what is on the page there, and 'paper' only its plain color.
   look: 'print' | 'paper' | CardLook
-  // 0 is full light, 1 is black.
+  // 0 is as bright as the page, 1 is black, and -1 is white.
   shade: number
 }
 

@@ -43,7 +43,9 @@
     "astronaut": "An eclipse, pushed by hand",
     "air-cushion": "Somebody pumps it up",
     "pixels": "The page falls into pixels",
-    "magnet": "A magnet pulls in iron dust"
+    "magnet": "A magnet pulls in iron dust",
+    "station-board": "It turns like a station board",
+    "paper-bird": "It folds into a paper bird"
   },
   "timeTitle": "How long it takes",
   "timeNote": "duration is in milliseconds. The default is 800, and a scene takes its own time of about two seconds.",
