@@ -662,6 +662,14 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: shimmer,
   },
+  'punch-card': {
+    still: [
+      box({ x: 3, y: 3, width: 18, height: 12, corner: 2.5 }),
+      circle(8, 9, 1.75),
+    ],
+    moving: [circle(15.5, 19, 1.75)],
+    movement: arriveFrom({ y: -10 }),
+  },
   'sticker-peel': {
     still: [line('M12 3.5a8.5 8.5 0 1 0 8.5 8.5')],
     moving: [line('M12 3.5c0 5 3.5 8.5 8.5 8.5z')],

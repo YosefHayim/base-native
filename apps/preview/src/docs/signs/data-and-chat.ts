@@ -164,6 +164,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ y: 4 }),
   },
+  // A buoy that rides on the waves.
+  'tide-chart': {
+    still: [
+      line(
+        'M3 18c1.5-1.500 3-1.500 4.500 0s3 1.500 4.500 0 3-1.500 4.500 0 3 1.500 4.500 0',
+      ),
+    ],
+    moving: [line('M10.500 5h3l2.250 9h-7.500zM12 2.750V5')],
+    movement: slide({ y: 2 }),
+  },
   'journey-line': {
     still: [line('M8.5 17L6 20.75M15.5 17l2.5 3.75')],
     moving: [
