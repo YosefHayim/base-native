@@ -17,15 +17,24 @@ async function watchScene(sceneName) {
   const page = await site.browser.newPage()
 
   await page.goto(`${site.address}/components/theme-toggle`)
-  await page.waitForLoadState('networkidle')
 
   // Inside the drawn phones a scene only plays on their screens.
-  await page.getByRole('button', { name: 'Web', exact: true }).click()
+  const webButton = page.getByRole('button', { name: 'Web', exact: true })
 
   // The second one copies the name.
   const box = page.locator(`[role=button][aria-label$=" ${sceneName}"]`).first()
-  await box.waitFor()
-  await page.waitForLoadState('networkidle')
+
+  // A press before the page has woken up does nothing, so it is pressed again.
+  await expect
+    .poll(
+      async function showsTheBox() {
+        await webButton.click()
+
+        return box.isVisible()
+      },
+      { timeout: 15000 },
+    )
+    .toBe(true)
 
   const oldTheme = await page.locator('html').getAttribute('data-theme')
 

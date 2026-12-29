@@ -12,6 +12,7 @@ import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const quickMilliseconds = 300
 const longerThanTheMovement = 1200
+const longestMovementOnASlowComputer = 10_000
 
 interface TwoTogglesProps {
   onThemeChange: (themeMode: ThemeMode) => void
@@ -72,9 +73,13 @@ function TwoToggles({ onThemeChange }: TwoTogglesProps) {
 }
 
 async function waitForMovementToEnd() {
+  // Nothing moves yet right after a press, so an early look would see no
+  // movement. A slow computer needs longer than this time.
   await new Promise(function endMovement(resolve) {
     setTimeout(resolve, longerThanTheMovement)
   })
+
+  await waitFor(expectNothingLeft, { timeout: longestMovementOnASlowComputer })
 }
 
 function listMovements() {
