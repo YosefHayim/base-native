@@ -7,7 +7,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Line } from 'react-native-svg'
+import { MISSING_AMOUNT } from './chart-amounts'
 import { useIsRightToLeft } from './chart-axis'
+import { ChartAmount, countMostLetters } from './chart-details'
 import { ChartHeading } from './chart-heading'
 import { type FormatValue, ReadingArea } from './chart-reading'
 import { type PlotSize, readAmountX } from './chart-scale'
@@ -85,6 +87,8 @@ const BAR_HEIGHT = 22
 const EMPTY_HEIGHT = 176
 // The plate behind the row that is read reaches a little past its words.
 const PLATE_MARGIN = 8
+// The bars keep their room, and longer amounts are written smaller.
+const WIDEST_AMOUNTS = 0.42
 
 // The kinds differ without any color: a total is full, a rise is tinted, a fall
 // is only an outline.
@@ -152,9 +156,11 @@ function WaterfallFrame({
 }: WaterfallFrameProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
+  const [width, setWidth] = useState(0)
   const [barsWidth, setBarsWidth] = useState(0)
   const rows = listWaterfallRows({ start, steps, endName: words.end })
   const rowCount = rows.length
+  const mostLetters = countMostLetters(rows.map(writeRowAmount))
 
   const { slot, setSlot, readerProps } = useChartReader({
     slotCount: rowCount,
@@ -164,6 +170,10 @@ function WaterfallFrame({
   })
 
   function writeRowAmount(row: WaterfallRow) {
+    if (row.isKnown == false) {
+      return MISSING_AMOUNT
+    }
+
     if (row.change == null) {
       return formatValue(row.to)
     }
@@ -188,12 +198,17 @@ function WaterfallFrame({
     return `${rowWords}, ${words.balance} ${formatValue(row.to)}`
   }
 
+  function measureWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
+
   function measureBars(event: LayoutChangeEvent) {
     setBarsWidth(event.nativeEvent.layout.width)
   }
 
   const shownSlot = slot ?? rowCount - 1
   const shownRow = rows[shownSlot]
+  let balance = formatValue(shownRow?.to ?? 0)
   let figure = {
     name: words.sinceStart,
     written: writeSignedAmount(
@@ -209,6 +224,11 @@ function WaterfallFrame({
     }
   }
 
+  // The balance at the start came without a number.
+  if (shownRow?.kind == 'total' && shownRow.isKnown == false) {
+    balance = MISSING_AMOUNT
+  }
+
   // The rows stand below each other, so only the height of the area is asked.
   const areaSize: PlotSize = {
     width: 0,
@@ -221,11 +241,11 @@ function WaterfallFrame({
     <View {...readerProps} style={looks.frame}>
       <ChartHeading
         figures={[figure]}
-        mainFigure={formatValue(shownRow?.to ?? 0)}
+        mainFigure={balance}
         place={shownRow?.name ?? ''}
       />
 
-      <View style={looks.rows}>
+      <View onLayout={measureWidth} style={looks.rows}>
         {slot != null && (
           <View style={[looks.plate, { top: slot * ROW_HEIGHT }]} />
         )}
@@ -268,12 +288,13 @@ function WaterfallFrame({
 
             return (
               <View key={amountName} style={[looks.row, looks.amountRow]}>
-                <Text
-                  numberOfLines={1}
+                <ChartAmount
+                  mostLetters={mostLetters}
+                  room={width * WIDEST_AMOUNTS}
                   style={[looks.amount, isTotal && looks.totalWords]}
                 >
                   {writeRowAmount(row)}
-                </Text>
+                </ChartAmount>
               </View>
             )
           })}
@@ -356,11 +377,13 @@ function WaterfallBars({
               />
             )}
 
-            <SeriesBox
-              box={box}
-              color={colorOfKind[row.kind]}
-              seriesIndex={FORM_OF_KIND[row.kind]}
-            />
+            {row.isKnown && (
+              <SeriesBox
+                box={box}
+                color={colorOfKind[row.kind]}
+                seriesIndex={FORM_OF_KIND[row.kind]}
+              />
+            )}
           </G>
         )
       })}
@@ -421,9 +444,8 @@ function describeLooks(design: Design) {
     mirrored: {
       transform: [{ scaleX: -1 }],
     },
-    // As wide as its longest number, so no number is cut before the bars are.
     amounts: {
-      maxWidth: '48%',
+      maxWidth: `${WIDEST_AMOUNTS * 100}%`,
     },
     amountRow: {
       alignItems: 'flex-end',
@@ -433,8 +455,6 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
-      // A minus stays in front of its number, also from right to left.
-      writingDirection: 'ltr',
     },
     totalWords: {
       color: design.foreground,

@@ -1,3 +1,5 @@
+import { sumAmounts } from './chart-amounts'
+
 export interface RankedListRow {
   name: string
   amount: number
@@ -6,8 +8,9 @@ export interface RankedListRow {
 }
 
 export interface PlacedRow extends RankedListRow {
-  // Rows with the same amount share a place, and the next one skips it.
-  place: number
+  // Rows with the same amount share a place, and the next one skips it. Null
+  // for a row without a number.
+  place: number | null
   // Of everything together. Null as soon as one amount is below zero.
   share: number | null
   // To the next row with more. The first place has none.
@@ -28,15 +31,24 @@ export interface PlacedBar {
   length: number
 }
 
-// The largest amount first. Equal amounts stay in the order of the app.
+// The largest amount first. Equal amounts stay in the order of the app. Rows
+// without a number are the last ones.
 export function placeRows(rows: readonly RankedListRow[]): PlacedRow[] {
-  const largestFirst = rows.toSorted(function compareAmounts(first, second) {
-    return second.amount - first.amount
+  const rowsWithNumber = listRowsWithNumber(rows)
+
+  const rowsWithoutNumber = rows.filter(function hasNoNumber({ amount }) {
+    return Number.isFinite(amount) == false
   })
 
-  const total = readTotalOfParts(rows)
+  const largestFirst = rowsWithNumber.toSorted(
+    function compareAmounts(first, second) {
+      return second.amount - first.amount
+    },
+  )
 
-  return largestFirst.map(function placeRow(row) {
+  const total = readTotalOfParts(rowsWithNumber)
+
+  const placedRows = largestFirst.map(function placeRow(row) {
     const rowsWithMore = largestFirst.filter(function hasMore({ amount }) {
       return amount > row.amount
     })
@@ -54,14 +66,26 @@ export function placeRows(rows: readonly RankedListRow[]): PlacedRow[] {
     }
 
     if (nextRowWithMore != null) {
-      behind = nextRowWithMore.amount - row.amount
+      behind = sumAmounts([nextRowWithMore.amount, -row.amount])
     }
 
     if (nextRowWithMore == null && rowWithLess != null) {
-      ahead = row.amount - rowWithLess.amount
+      ahead = sumAmounts([row.amount, -rowWithLess.amount])
     }
 
     return { ...row, place: rowsWithMore.length + 1, share, behind, ahead }
+  })
+
+  const lastRows = rowsWithoutNumber.map(function leaveUnplaced(row) {
+    return { ...row, place: null, share: null, behind: null, ahead: null }
+  })
+
+  return [...placedRows, ...lastRows]
+}
+
+function listRowsWithNumber(rows: readonly RankedListRow[]): RankedListRow[] {
+  return rows.filter(function hasNumber({ amount }) {
+    return Number.isFinite(amount)
   })
 }
 
@@ -88,7 +112,7 @@ export function describeBarScale(rows: readonly RankedListRow[]): BarScale {
   let lowest = 0
   let highest = 0
 
-  for (const { amount } of rows) {
+  for (const { amount } of listRowsWithNumber(rows)) {
     lowest = Math.min(lowest, amount)
     highest = Math.max(highest, amount)
   }
@@ -103,7 +127,7 @@ export function placeBar(
 ): PlacedBar {
   const wholeLength = highest - lowest
 
-  if (wholeLength == 0) {
+  if (wholeLength == 0 || Number.isFinite(amount) == false) {
     return { start: 0, length: 0 }
   }
 

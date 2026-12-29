@@ -1,3 +1,5 @@
+import { sumAmounts } from './chart-amounts'
+
 export interface FlowPart {
   name: string
   amount: number
@@ -8,8 +10,9 @@ export interface FlowPart {
 export type FlowSide = 'in' | 'out'
 
 // "turned" was below zero, so it belongs to the other side. "joined" holds the
-// smallest parts together. "balance" makes both sides equal.
-export type FlowKind = 'plain' | 'turned' | 'joined' | 'balance'
+// smallest parts together. "unknown" came without a number, so it has a name
+// and no band. "balance" makes both sides equal.
+export type FlowKind = 'plain' | 'turned' | 'joined' | 'unknown' | 'balance'
 
 export interface FlowEntry {
   key: string
@@ -75,9 +78,6 @@ export const WHOLE_THICKNESS = 160
 const LOWEST_SLOT = 44
 const SLOT_GAP = 8
 
-// 0.1 + 0.2 is not exactly 0.3, and that is no money left over.
-const SMALLEST_REAL_SHARE = 1e-9
-
 export function describeFlow({
   sources,
   uses,
@@ -96,17 +96,23 @@ export function describeFlow({
   const moneyIn = sumEntries(entriesIn)
   const moneyOut = sumEntries(entriesOut)
   const total = Math.max(moneyIn, moneyOut)
-  const smallestDifference = total * SMALLEST_REAL_SHARE
+  const difference = sumAmounts([moneyIn, -moneyOut])
 
-  const shownIn = joinSmallestEntries(entriesIn, mostBands, names)
-  const shownOut = joinSmallestEntries(entriesOut, mostBands, names)
+  const shownIn = [
+    ...joinSmallestEntries(entriesIn, mostBands, names),
+    ...listUnknownParts(sources, 'in'),
+  ]
+  const shownOut = [
+    ...joinSmallestEntries(entriesOut, mostBands, names),
+    ...listUnknownParts(uses, 'out'),
+  ]
 
-  if (moneyIn - moneyOut > smallestDifference) {
-    shownOut.push(createBalance('out', names.leftOver, moneyIn - moneyOut))
+  if (difference > 0) {
+    shownOut.push(createBalance('out', names.leftOver, difference))
   }
 
-  if (moneyOut - moneyIn > smallestDifference) {
-    shownIn.push(createBalance('in', names.missing, moneyOut - moneyIn))
+  if (difference < 0) {
+    shownIn.push(createBalance('in', names.missing, -difference))
   }
 
   return {
@@ -123,7 +129,7 @@ function listPlainParts(
   side: FlowSide,
 ): FlowEntry[] {
   const plainParts = parts.filter(function isNotBelowZero({ amount }) {
-    return amount >= 0
+    return Number.isFinite(amount) && amount >= 0
   })
 
   return plainParts.map(function createPlainEntry({ name, amount, color }) {
@@ -145,7 +151,7 @@ function listTurnedParts(
   side: FlowSide,
 ): FlowEntry[] {
   const partsBelowZero = parts.filter(function isBelowZero({ amount }) {
-    return amount < 0
+    return Number.isFinite(amount) && amount < 0
   })
 
   return partsBelowZero.map(function createTurnedEntry({
@@ -159,6 +165,27 @@ function listTurnedParts(
       kind: 'turned',
       name,
       amount: Math.abs(amount),
+      color,
+      joinedNames: [],
+    }
+  })
+}
+
+function listUnknownParts(
+  parts: readonly FlowPart[],
+  side: FlowSide,
+): FlowEntry[] {
+  const partsWithoutNumber = parts.filter(function hasNoNumber({ amount }) {
+    return Number.isFinite(amount) == false
+  })
+
+  return partsWithoutNumber.map(function createUnknownEntry({ name, color }) {
+    return {
+      key: `${side}-unknown-${name}`,
+      side,
+      kind: 'unknown',
+      name,
+      amount: 0,
       color,
       joinedNames: [],
     }
@@ -225,13 +252,11 @@ function joinSmallestEntries(
 }
 
 function sumEntries(entries: readonly FlowEntry[]): number {
-  let sum = 0
+  const amounts = entries.map(function readAmount({ amount }) {
+    return amount
+  })
 
-  for (const entry of entries) {
-    sum += entry.amount
-  }
-
-  return sum
+  return sumAmounts(amounts)
 }
 
 export function readShareOfWhole(amount: number, total: number): number {

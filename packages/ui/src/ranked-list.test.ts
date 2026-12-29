@@ -46,6 +46,24 @@ describe('places', function describePlaces() {
     expect(mugs[0]).toBe(firstMug)
   })
 
+  test('a row without a number stands last, without a place', function ranksUnknown() {
+    const [desk, lamp, chair] = placeRows([
+      { name: 'Chair', amount: Number.NaN },
+      { name: 'Desk', amount: 30 },
+      { name: 'Lamp', amount: 10 },
+    ])
+
+    expect(desk).toMatchObject({ place: 1, share: 0.75, ahead: 20 })
+    expect(lamp).toMatchObject({ place: 2, share: 0.25, behind: 20 })
+    expect(chair).toMatchObject({
+      name: 'Chair',
+      place: null,
+      share: null,
+      behind: null,
+      ahead: null,
+    })
+  })
+
   test('a loss is ranked below nothing', function ranksLoss() {
     const places = listPlaces([
       { name: 'Lamp', amount: -40 },
@@ -66,6 +84,16 @@ describe('details', function describeDetails() {
     // Its equal is not ahead of it.
     expect(green).toMatchObject({ behind: 100, ahead: null })
     expect(plain).toMatchObject({ behind: 50, ahead: null })
+  })
+
+  test('a distance has no more decimals than the amounts', function cleansDistance() {
+    const [first, second] = placeRows([
+      { name: 'Desk', amount: 0.3 },
+      { name: 'Lamp', amount: 0.1 },
+    ])
+
+    expect(first?.ahead).toBe(0.2)
+    expect(second?.behind).toBe(0.2)
   })
 
   test('the shares of all rows add up to the whole', function readsShare() {
@@ -117,6 +145,20 @@ describe('bars', function describeBars() {
     expect(bars).toEqual([
       { start: 0.75, length: 0.25 },
       { start: 0, length: 1 },
+    ])
+  })
+
+  test('one row without a number leaves the other bars as they are', function skipsUnknown() {
+    const bars = listBars([
+      { name: 'Desk', amount: 300 },
+      { name: 'Chair', amount: Number.NaN },
+      { name: 'Lamp', amount: 150 },
+    ])
+
+    expect(bars).toEqual([
+      { start: 0, length: 1 },
+      { start: 0, length: 0 },
+      { start: 0, length: 0.5 },
     ])
   })
 

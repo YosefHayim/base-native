@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg'
+import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
 import { useIsRightToLeft } from './chart-axis'
 import { ChartHeading } from './chart-heading'
 import { ReadingArea } from './chart-reading'
@@ -85,7 +86,6 @@ const EARLIER_RADIUS = 3.5
 const PLOT_SIDE_PAD = 4
 const TRACK_STRENGTH = 0.2
 const EMPTY_HEIGHT = 120
-const MISSING_NUMBER = '–'
 const FIGURE_COUNT = 4
 // How far before the end a bar that is too long shows its cut.
 const CUT_DISTANCE = 12
@@ -162,9 +162,19 @@ function GoalFrame({
     writeSlot: writeRow,
   })
 
-  function writeShare({ share }: MeasuredGoal) {
-    if (share == null) {
+  function writeAmount(amount: number, goalName: string) {
+    return writeKnownAmount(amount, function writeOfGoal(knownAmount) {
+      return formatValue(knownAmount, goalName)
+    })
+  }
+
+  function writeShare({ hasGoal, share }: MeasuredGoal) {
+    if (hasGoal == false) {
       return words.noGoal
+    }
+
+    if (share == null) {
+      return MISSING_AMOUNT
     }
 
     return writeGoalShare(share)
@@ -173,7 +183,7 @@ function GoalFrame({
   // How far it is to the goal, or how far past it.
   function describeDistance(goal: MeasuredGoal) {
     if (goal.share == null) {
-      return { name: words.left, written: MISSING_NUMBER }
+      return { name: words.left, written: MISSING_AMOUNT }
     }
 
     if (goal.over > 0) {
@@ -185,10 +195,10 @@ function GoalFrame({
 
   function writeEarlier({ name, earlier }: MeasuredGoal) {
     if (earlier == null) {
-      return MISSING_NUMBER
+      return MISSING_AMOUNT
     }
 
-    return formatValue(earlier, name)
+    return writeAmount(earlier, name)
   }
 
   // One row with an earlier number gives every row a place for it.
@@ -207,8 +217,8 @@ function GoalFrame({
   }
 
   function writeGoal(goal: MeasuredGoal) {
-    if (goal.share == null) {
-      return MISSING_NUMBER
+    if (goal.hasGoal == false) {
+      return MISSING_AMOUNT
     }
 
     return formatValue(goal.goal, goal.name)
@@ -221,19 +231,25 @@ function GoalFrame({
       return ''
     }
 
-    const spokenFigures = [
-      writeShare(goal),
-      `${words.now} ${formatValue(goal.amount, goal.name)}`,
-    ]
+    const spokenFigures = [writeShare(goal)]
+
+    if (Number.isFinite(goal.amount)) {
+      const amount = formatValue(goal.amount, goal.name)
+
+      spokenFigures.push(`${words.now} ${amount}`)
+    }
+
+    if (goal.hasGoal) {
+      spokenFigures.push(`${words.goal} ${writeGoal(goal)}`)
+    }
 
     if (goal.share != null) {
       const distance = describeDistance(goal)
 
-      spokenFigures.push(`${words.goal} ${writeGoal(goal)}`)
       spokenFigures.push(`${distance.name} ${distance.written}`)
     }
 
-    if (goal.earlier != null) {
+    if (goal.earlier != null && Number.isFinite(goal.earlier)) {
       const earlier = formatValue(goal.earlier, goal.name)
 
       spokenFigures.push(`${words.earlier} ${earlier}`)
@@ -249,9 +265,9 @@ function GoalFrame({
   // Asked once for all rows, so nothing jumps from one row to the next.
   const writtenAmounts = goals.flatMap(function writeAmounts(goal) {
     return [
-      formatValue(goal.amount, goal.name),
-      formatValue(goal.goal, goal.name),
-      formatValue(goal.earlier ?? 0, goal.name),
+      writeAmount(goal.amount, goal.name),
+      writeAmount(goal.goal, goal.name),
+      writeAmount(goal.earlier ?? 0, goal.name),
     ]
   })
   const widestFigure = Math.max(
@@ -271,7 +287,7 @@ function GoalFrame({
           figures={[
             {
               name: words.now,
-              written: formatValue(shownGoal.amount, shownGoal.name),
+              written: writeAmount(shownGoal.amount, shownGoal.name),
               mark: <ChartSwatch color={color} seriesIndex={0} />,
             },
             {
@@ -423,7 +439,7 @@ function GoalRows({ goals, color, width, isInRows }: GoalRowsProps) {
               />
             )}
 
-            {goal.share != null && (
+            {goal.hasGoal && (
               <>
                 <Rect
                   fill={design.background}

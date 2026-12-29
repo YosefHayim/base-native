@@ -12,14 +12,17 @@ import {
   describeSharedScale,
   type LineAmount,
   matchLineToBars,
+  placeMissingAtZero,
   readAmounts,
 } from './bars-with-line-places'
 import { BarsWithLinePlot, type PlotDrawing } from './bars-with-line-plot'
+import { MISSING_AMOUNT } from './chart-amounts'
 import {
   LABEL_LINE_HEIGHT,
   SIDE_COLUMN_WIDTH,
   useIsRightToLeft,
 } from './chart-axis'
+import { ChartAmount, countMostLetters } from './chart-details'
 import type { FormatValue } from './chart-reading'
 import { type ChartSeries, listLabels } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
@@ -53,7 +56,8 @@ declare module './language' {
 interface BarsWithLineProps {
   label: string
   bars: ChartSeries
-  // Its numbers belong to the bars with the same label.
+  // Its numbers belong to the bars with the same label. Labels may repeat, such
+  // as "T" for two days, when both lists have the same order.
   line: ChartSeries
   scale?: BarsWithLineScale
   formatBars?: FormatValue
@@ -78,12 +82,13 @@ interface SeriesNumberProps {
   written: string
   color: string
   isLine: boolean
+  room: number
+  mostLetters: number
 }
 
 const BARS_HEIGHT = 128
 const LINE_HEIGHT = 72
 const SHARED_HEIGHT = 176
-const MISSING_NUMBER = '–'
 
 const englishWords = {
   empty: 'No numbers yet',
@@ -144,6 +149,7 @@ function BarsWithLineFrame({
 
   const labels = listLabels([bars])
   const barAmounts = readAmounts(bars.readings)
+  const drawnBars = placeMissingAtZero(barAmounts)
   const lineAmounts = matchLineToBars(bars.readings, line.readings)
   const slotCount = labels.length
   const plotWidth = width - SIDE_COLUMN_WIDTH
@@ -156,23 +162,28 @@ function BarsWithLineFrame({
   })
 
   function writeSlot(spokenSlot: number) {
-    const barAmount = barAmounts[spokenSlot] ?? 0
+    const barAmount = barAmounts[spokenSlot] ?? null
     const lineAmount = lineAmounts[spokenSlot] ?? null
+    let writtenBar = words.noNumber
     let writtenLine = words.noNumber
+
+    if (barAmount != null) {
+      writtenBar = formatBars(barAmount)
+    }
 
     if (lineAmount != null) {
       writtenLine = formatLine(lineAmount)
     }
 
-    return `${labels[spokenSlot]}: ${bars.name} ${formatBars(barAmount)}, ${line.name} ${writtenLine}`
+    return `${labels[spokenSlot]}: ${bars.name} ${writtenBar}, ${line.name} ${writtenLine}`
   }
 
-  function writeLineAmount(amount: LineAmount) {
+  function writeAmount(amount: LineAmount, formatValue: FormatValue) {
     if (amount == null) {
-      return MISSING_NUMBER
+      return MISSING_AMOUNT
     }
 
-    return formatLine(amount)
+    return formatValue(amount)
   }
 
   function measureWidth(event: LayoutChangeEvent) {
@@ -183,19 +194,34 @@ function BarsWithLineFrame({
   const barColor = bars.color ?? design.primaryInk
   const lineColor = line.color ?? design.foreground
   const drawing: PlotDrawing = {
-    bars: barAmounts,
+    bars: drawnBars,
     line: lineAmounts,
     barColor,
     lineColor,
   }
   const reading = { slot, slotCount, isRightToLeft, onSlotChange: setSlot }
 
+  const writtenBar = writeAmount(barAmounts[shownSlot] ?? null, formatBars)
+  const writtenLine = writeAmount(lineAmounts[shownSlot] ?? null, formatLine)
+  let roomForNumber = width
+
+  // Both numbers stand beside each other.
+  if (scale == 'shared') {
+    roomForNumber = (width - design.dialogGap * 2) / 2
+  }
+
+  const numberPlace = {
+    room: roomForNumber,
+    mostLetters: countMostLetters([writtenBar, writtenLine]),
+  }
+
   const lineNumber = (
     <SeriesNumber
       color={lineColor}
       isLine={true}
       name={line.name}
-      written={writeLineAmount(lineAmounts[shownSlot] ?? null)}
+      written={writtenLine}
+      {...numberPlace}
     />
   )
 
@@ -204,7 +230,8 @@ function BarsWithLineFrame({
       color={barColor}
       isLine={false}
       name={bars.name}
-      written={formatBars(barAmounts[shownSlot] ?? 0)}
+      written={writtenBar}
+      {...numberPlace}
     />
   )
 
@@ -234,7 +261,7 @@ function BarsWithLineFrame({
               height={BARS_HEIGHT}
               plotWidth={plotWidth}
               reading={reading}
-              targetScale={describeBarScale(barAmounts)}
+              targetScale={describeBarScale(drawnBars)}
             />
           </View>
         </>
@@ -251,7 +278,7 @@ function BarsWithLineFrame({
             height={SHARED_HEIGHT}
             plotWidth={plotWidth}
             reading={reading}
-            targetScale={describeSharedScale(barAmounts, lineAmounts)}
+            targetScale={describeSharedScale(drawnBars, lineAmounts)}
           />
         </View>
       )}
@@ -274,7 +301,14 @@ function BarsWithLineFrame({
 }
 
 // The name, the sign and the number of a series stand right above its drawing.
-function SeriesNumber({ name, written, color, isLine }: SeriesNumberProps) {
+function SeriesNumber({
+  name,
+  written,
+  color,
+  isLine,
+  room,
+  mostLetters,
+}: SeriesNumberProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -285,9 +319,9 @@ function SeriesNumber({ name, written, color, isLine }: SeriesNumberProps) {
           {name}
         </Text>
       </View>
-      <Text numberOfLines={1} style={looks.written}>
+      <ChartAmount mostLetters={mostLetters} room={room} style={looks.written}>
         {written}
-      </Text>
+      </ChartAmount>
     </View>
   )
 }
@@ -343,8 +377,6 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
       letterSpacing: -0.4,
       lineHeight: 26,
-      // A minus stays in front of its number, also from right to left.
-      writingDirection: 'ltr',
     },
     labels: {
       height: LABEL_LINE_HEIGHT,

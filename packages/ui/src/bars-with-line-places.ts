@@ -12,6 +12,12 @@ import { type GlideChange, mixAmounts, mixNumbers } from './use-glide'
 // A place without a number, such as the average order of a day without orders.
 export type LineAmount = number | null
 
+interface LabelMatch {
+  label: string
+  barReadings: readonly ChartReading[]
+  lineReadings: readonly ChartReading[]
+}
+
 export interface BarsAndLineMoment {
   bars: readonly number[]
   line: readonly LineAmount[]
@@ -43,23 +49,65 @@ const BAR_SHARE = 0.62
 const WIDEST_BAR = 36
 const THINNEST_BAR = 1
 
-export function readAmounts(readings: readonly ChartReading[]): number[] {
-  return readings.map(function readAmount({ amount }) {
-    return amount
-  })
+export function readAmounts(readings: readonly ChartReading[]): LineAmount[] {
+  return readings.map(readKnownAmount)
 }
 
-// Both follow the same time, so a number belongs to the bar with its label.
+function readKnownAmount(reading: ChartReading | undefined): LineAmount {
+  if (reading == null || Number.isFinite(reading.amount) == false) {
+    return null
+  }
+
+  return reading.amount
+}
+
+// With the same labels in the same order, the first number belongs to the first
+// bar, so a week may have two days called "T". Otherwise the label decides. One
+// that is there twice could then mean two bars, and a gap is better than the
+// number of another day.
 export function matchLineToBars(
   barReadings: readonly ChartReading[],
   lineReadings: readonly ChartReading[],
 ): LineAmount[] {
-  return barReadings.map(function findLineAmount({ label }) {
-    const lineReading = lineReadings.find(function hasSameLabel(reading) {
-      return reading.label == label
-    })
+  const isInSameOrder = lineReadings.every(function hasLabelOfBar(
+    { label },
+    slot,
+  ) {
+    return label == barReadings[slot]?.label
+  })
 
-    return lineReading?.amount ?? null
+  return barReadings.map(function findLineAmount({ label }, slot) {
+    if (isInSameOrder) {
+      return readKnownAmount(lineReadings[slot])
+    }
+
+    return findAmountOfLabel({ label, barReadings, lineReadings })
+  })
+}
+
+function findAmountOfLabel({
+  label,
+  barReadings,
+  lineReadings,
+}: LabelMatch): LineAmount {
+  function hasLabel(reading: ChartReading) {
+    return reading.label == label
+  }
+
+  const barsWithLabel = barReadings.filter(hasLabel)
+  const numbersWithLabel = lineReadings.filter(hasLabel)
+
+  if (barsWithLabel.length > 1 || numbersWithLabel.length > 1) {
+    return null
+  }
+
+  return readKnownAmount(numbersWithLabel[0])
+}
+
+// A bar that nobody knows has no height, and a point of the line is left out.
+export function placeMissingAtZero(amounts: readonly LineAmount[]): number[] {
+  return amounts.map(function readPlace(amount) {
+    return amount ?? 0
   })
 }
 
@@ -177,9 +225,7 @@ export function placeLineDots(
   size: PlotSize,
 ): LineDot[] {
   const points = placePoints({
-    amounts: amounts.map(function placeMissingAtZero(amount) {
-      return amount ?? 0
-    }),
+    amounts: placeMissingAtZero(amounts),
     size,
     fromEdgeToEdge: false,
   })

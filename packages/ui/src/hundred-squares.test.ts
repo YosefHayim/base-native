@@ -100,6 +100,33 @@ describe('honest parts', function describeHonesty() {
     ])
   })
 
+  test('a part without a number keeps its name, and the others stay right', function keepsUnknown() {
+    const parts = countAll([
+      { name: 'Repairs', amount: Number.NaN },
+      { name: 'Sales', amount: 75 },
+      { name: 'Rent', amount: 25 },
+    ])
+
+    expect(parts).toMatchObject([
+      { name: 'Sales', squares: 75, share: 0.75 },
+      { name: 'Rent', squares: 25, share: 0.25 },
+      { name: 'Repairs', squares: 0, share: null },
+    ])
+  })
+
+  test('joined amounts have no more decimals than the parts', function cleansSum() {
+    const parts = countAll(
+      [
+        { name: 'Tea', amount: 0.1 },
+        { name: 'Milk', amount: 0.2 },
+        { name: 'Coffee', amount: 5 },
+      ],
+      2,
+    )
+
+    expect(parts.at(-1)?.amount).toBe(0.3)
+  })
+
   test('the smallest of many are one part, and their names are kept', function joins() {
     const parts = countAll(
       [

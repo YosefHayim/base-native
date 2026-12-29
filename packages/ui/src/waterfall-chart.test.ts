@@ -80,6 +80,58 @@ describe('the balance', function describeBalance() {
     expect(cents.at(-1)?.to).toBe(0)
   })
 
+  test('ends at exactly zero, however large the first step was', function run() {
+    const account = { name: 'January', amount: 1234.56 }
+    const emptied = listWaterfallRows({
+      start: account,
+      steps: [
+        { name: 'Rent', change: -1234.46 },
+        { name: 'Fee', change: -0.1 },
+      ],
+      endName: 'End',
+    })
+
+    expect(emptied.at(-1)?.to).toBe(0)
+    expect(readChangeSinceStart(emptied, 3, account)).toBe(-1234.56)
+  })
+
+  test('large amounts keep every digit', function run() {
+    const largeRows = listWaterfallRows({
+      start: { name: 'January', amount: 1234567890123 },
+      steps: [{ name: 'Fee', change: 0.55 }],
+      endName: 'End',
+    })
+
+    expect(largeRows.at(-1)?.to).toBe(1234567890123.55)
+  })
+
+  test('a step without a number keeps its name, and the others stay right', function run() {
+    const [first, unknown, last] = listWaterfallRows({
+      start: undefined,
+      steps: [
+        { name: 'Sales', change: 600 },
+        { name: 'Rent', change: Number.NaN },
+      ],
+      endName: 'End',
+    })
+
+    expect(first).toMatchObject({ isKnown: true, to: 600 })
+    expect(unknown).toMatchObject({ name: 'Rent', isKnown: false, to: 600 })
+    expect(last).toMatchObject({ isKnown: true, to: 600 })
+  })
+
+  test('without a first balance nobody knows how far it is from it', function run() {
+    const unknownStart = { name: 'January', amount: Number.NaN }
+    const unknownRows = listWaterfallRows({
+      start: unknownStart,
+      steps: [{ name: 'Sales', change: 600 }],
+      endName: 'End',
+    })
+
+    expect(unknownRows[0]).toMatchObject({ isKnown: false, to: 0 })
+    expect(readChangeSinceStart(unknownRows, 2, unknownStart)).toBeNaN()
+  })
+
   test('says how far it is from where it began', function run() {
     expect(readChangeSinceStart(rows, 3, start)).toBe(-600)
     expect(readChangeSinceStart(rows, 5, start)).toBe(-100)

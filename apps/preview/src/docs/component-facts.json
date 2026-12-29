@@ -92,8 +92,8 @@
       "needsSvg": true
     },
     "npx touchmade add bars-with-line": {
-      "files": 43,
-      "kilobytes": 173,
+      "files": 46,
+      "kilobytes": 190,
       "needsSvg": true
     },
     "npx touchmade add bill-splitter": {
@@ -562,8 +562,8 @@
       "needsSvg": true
     },
     "npx touchmade add goal-bar": {
-      "files": 41,
-      "kilobytes": 167,
+      "files": 44,
+      "kilobytes": 183,
       "needsSvg": true
     },
     "npx touchmade add gradient-picker": {
@@ -612,8 +612,8 @@
       "needsSvg": false
     },
     "npx touchmade add hundred-squares": {
-      "files": 40,
-      "kilobytes": 147,
+      "files": 41,
+      "kilobytes": 150,
       "needsSvg": true
     },
     "npx touchmade add icon": {
@@ -872,8 +872,8 @@
       "needsSvg": false
     },
     "npx touchmade add money-flow": {
-      "files": 38,
-      "kilobytes": 148,
+      "files": 39,
+      "kilobytes": 151,
       "needsSvg": true
     },
     "npx touchmade add month-picker": {
@@ -1142,8 +1142,8 @@
       "needsSvg": true
     },
     "npx touchmade add ranked-list": {
-      "files": 72,
-      "kilobytes": 296,
+      "files": 73,
+      "kilobytes": 300,
       "needsSvg": true
     },
     "npx touchmade add rating-stars\nnpx touchmade add rating-badge": {
@@ -1617,8 +1617,8 @@
       "needsSvg": true
     },
     "npx touchmade add waterfall-chart": {
-      "files": 40,
-      "kilobytes": 161,
+      "files": 43,
+      "kilobytes": 178,
       "needsSvg": true
     },
     "npx touchmade add wave-progress": {

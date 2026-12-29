@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { ChartAmount } from './chart-details'
+import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
+import { ChartAmount, countMostLetters } from './chart-details'
 import type { FormatValue } from './chart-reading'
 import { writeExactShare } from './chart-share'
 import { CrossFade } from './cross-fade'
@@ -78,7 +79,9 @@ interface PartRowProps {
   place: number
   isShown: boolean
   words: HundredSquaresWords
-  formatValue: FormatValue
+  amount: string
+  roomForAmount: number
+  mostLetters: number
   onPress: () => void
 }
 
@@ -133,9 +136,17 @@ export function HundredSquares({
   const shownName = touchedName ?? chosenName
   const isWide = width >= NARROWEST_ROW
   let side = Math.min(width, WIDEST_GRID)
+  let widthOfNames = width
 
   if (isWide) {
     side = GRID_BESIDE_NAMES
+    widthOfNames = width - GRID_BESIDE_NAMES - GAP_BESIDE_GRID
+  }
+
+  const mostLetters = countMostLetters(countedParts.map(writeAmount))
+
+  function writeAmount({ amount }: CountedPart) {
+    return writeKnownAmount(amount, formatValue)
   }
 
   const hasSquares = countedParts.some(function hasSquare({ squares }) {
@@ -224,12 +235,14 @@ export function HundredSquares({
 
               return (
                 <PartRow
-                  formatValue={formatValue}
+                  amount={writeAmount(part)}
                   isShown={part.name == shownName}
                   key={part.name}
+                  mostLetters={mostLetters}
                   onPress={pressPart}
                   part={part}
                   place={place}
+                  roomForAmount={widthOfNames * WIDEST_AMOUNTS}
                   words={words}
                 />
               )
@@ -285,17 +298,17 @@ function PartRow({
   place,
   isShown,
   words,
-  formatValue,
+  amount,
+  roomForAmount,
+  mostLetters,
   onPress,
 }: PartRowProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale()
-  const amount = formatValue(part.amount)
   const spokenWords = [part.name, amount]
-  const isBelowZero = part.share == null
-  const isTooSmall =
-    isBelowZero == false && part.amount > 0 && part.squares == 0
-  let writtenShare = NO_SHARE
+  const isPartOfWhole = part.share != null
+  const isTooSmall = isPartOfWhole && part.amount > 0 && part.squares == 0
+  let writtenShare = MISSING_AMOUNT
   let note = part.joinedNames.join(', ')
 
   if (part.share != null) {
@@ -307,7 +320,7 @@ function PartRow({
     note = words.tooSmall
   }
 
-  if (isBelowZero) {
+  if (isPartOfWhole == false && part.amount < 0) {
     note = words.belowZero
   }
 
@@ -325,7 +338,7 @@ function PartRow({
       style={[looks.row, isShown && looks.shownRow]}
     >
       <View style={looks.swatch}>
-        {isBelowZero == false && (
+        {isPartOfWhole && (
           <Svg height={SWATCH_SIDE} width={SWATCH_SIDE}>
             <SquareMark
               color={part.color}
@@ -347,14 +360,26 @@ function PartRow({
       </View>
 
       <View style={looks.numbers}>
-        <ChartAmount style={looks.share}>{writtenShare}</ChartAmount>
-        <ChartAmount style={looks.amount}>{amount}</ChartAmount>
+        <Text style={looks.share}>{writtenShare}</Text>
+
+        {/* Without a number, one dash says enough. */}
+        {amount != MISSING_AMOUNT && (
+          <ChartAmount
+            mostLetters={mostLetters}
+            room={roomForAmount}
+            style={looks.amount}
+          >
+            {amount}
+          </ChartAmount>
+        )}
       </View>
     </Pressable>
   )
 }
 
-const NO_SHARE = '–'
+// The name keeps its room, and longer amounts are written smaller.
+const WIDEST_AMOUNTS = 0.5
+const GAP_BESIDE_GRID = 32
 const SQUARE_GAP = 4
 const SWATCH_SIDE = 14
 const WIDEST_GRID = 342
@@ -373,7 +398,7 @@ function describeLooks(design: Design) {
     wideChart: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: 32,
+      gap: GAP_BESIDE_GRID,
     },
     gridColumn: {
       width: '100%',

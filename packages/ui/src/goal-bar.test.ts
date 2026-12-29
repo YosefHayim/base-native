@@ -54,8 +54,34 @@ describe('how far it is to the goal', function describeDistance() {
 
   test('a goal of zero is no goal yet', function run() {
     expect(measureOne({ amount: 40, goal: 0, earlier: 20 })).toMatchObject({
+      hasGoal: false,
       share: null,
       earlierShare: null,
+    })
+  })
+
+  test('large amounts keep every digit', function run() {
+    expect(measureOne({ amount: 0.45, goal: 10000000001 })).toMatchObject({
+      left: 10000000000.55,
+    })
+  })
+
+  test('an amount without a number has a goal, but no share', function run() {
+    const goals = measureGoals([
+      { name: 'Sales', amount: Number.NaN, goal: 1000, earlier: Number.NaN },
+      { name: 'Visitors', amount: 1500, goal: 1000 },
+    ])
+
+    expect(goals[0]).toMatchObject({
+      name: 'Sales',
+      hasGoal: true,
+      share: null,
+      earlierShare: null,
+    })
+    expect(describeGoalMoment(goals)).toMatchObject({
+      shares: [0, 1.5],
+      floor: 0,
+      peak: 1.5,
     })
   })
 })

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   Animated,
+  type LayoutChangeEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -9,11 +10,13 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import { writeKnownAmount } from './chart-amounts'
 import {
   ChartAmount,
   ChartDetails,
   ChartEmpty,
   type ChartFigure,
+  countMostLetters,
 } from './chart-details'
 import type { FormatValue } from './chart-reading'
 import { writeExactShare } from './chart-share'
@@ -77,7 +80,9 @@ interface RankedRowProps {
   scale: BarScale
   isShown: boolean
   amount: string
-  spokenPlace: string
+  roomForAmount: number
+  mostLetters: number
+  spokenRow: string
   onPress: () => void
 }
 
@@ -118,6 +123,7 @@ export function RankedList({
   const locale = useLocale()
   const [storedName, setStoredName] = useState(defaultValue)
   const [showsAll, setShowsAll] = useState(false)
+  const [width, setWidth] = useState(0)
 
   const placedRows = placeRows(rows)
   const scale = describeBarScale(rows)
@@ -128,11 +134,30 @@ export function RankedList({
     visibleRows = placedRows.slice(0, mostRows)
   }
 
-  const chosenRow = visibleRows.find(function isChosen({ name }) {
+  // Also a row that waits behind the button has its details below.
+  const chosenRow = placedRows.find(function isChosen({ name }) {
     return name == (value ?? storedName)
   })
 
-  const shownRow = chosenRow ?? visibleRows[0]
+  const shownRow = chosenRow ?? placedRows[0]
+
+  function writeAmount({ amount }: PlacedRow) {
+    return writeKnownAmount(amount, formatValue)
+  }
+
+  function writeSpokenRow(row: PlacedRow) {
+    const nameAndAmount = `${row.name}, ${writeAmount(row)}`
+
+    if (row.place == null) {
+      return nameAndAmount
+    }
+
+    return `${words.place(row.place)}, ${nameAndAmount}`
+  }
+
+  function measureWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
 
   function toggleRows() {
     setShowsAll(showsAll == false)
@@ -173,8 +198,10 @@ export function RankedList({
 
   // Zeros alone, or one row below zero, have nothing to be compared with.
   if (figures.length == 0) {
-    figures.push({ figure: formatValue(shownRow.amount), label })
+    figures.push({ figure: writeAmount(shownRow), label })
   }
+
+  const mostLetters = countMostLetters(visibleRows.map(writeAmount))
 
   let moreLabel = words.showAll(placedRows.length)
 
@@ -186,6 +213,7 @@ export function RankedList({
     <Entrance preset={entrance} style={[looks.frame, style]}>
       <View
         accessibilityLabel={label}
+        onLayout={measureWidth}
         role="group"
         style={[looks.rows, { height: visibleRows.length * ROW_HEIGHT }]}
       >
@@ -197,13 +225,15 @@ export function RankedList({
 
           return (
             <RankedRow
-              amount={formatValue(row.amount)}
+              amount={writeAmount(row)}
               isShown={row == shownRow}
               key={row.name}
+              mostLetters={mostLetters}
               onPress={chooseRow}
+              roomForAmount={width * WIDEST_AMOUNTS}
               row={row}
               scale={scale}
-              spokenPlace={words.place(row.place)}
+              spokenRow={writeSpokenRow(row)}
               top={index * ROW_HEIGHT}
             />
           )
@@ -230,7 +260,9 @@ function RankedRow({
   scale,
   isShown,
   amount,
-  spokenPlace,
+  roomForAmount,
+  mostLetters,
+  spokenRow,
   onPress,
 }: RankedRowProps) {
   const looks = useLooks(describeLooks)
@@ -241,7 +273,7 @@ function RankedRow({
       style={[looks.movingRow, { transform: [{ translateY: place }] }]}
     >
       <Pressable
-        accessibilityLabel={`${spokenPlace}, ${row.name}, ${amount}`}
+        accessibilityLabel={spokenRow}
         accessibilityRole="button"
         accessibilityState={{ selected: isShown }}
         aria-pressed={isShown}
@@ -255,7 +287,13 @@ function RankedRow({
             <Text numberOfLines={1} style={looks.name}>
               {row.name}
             </Text>
-            <ChartAmount style={looks.amount}>{amount}</ChartAmount>
+            <ChartAmount
+              mostLetters={mostLetters}
+              room={roomForAmount}
+              style={looks.amount}
+            >
+              {amount}
+            </ChartAmount>
           </View>
 
           <RowBar row={row} scale={scale} />
@@ -291,7 +329,7 @@ function RowBar({ row, scale }: RowBarProps) {
 
   return (
     <View aria-hidden={true} style={looks.barRoom}>
-      {row.amount != 0 && (
+      {row.place != null && row.amount != 0 && (
         <View style={[looks.bar, barLook]} testID={`bar-${row.name}`} />
       )}
 
@@ -304,6 +342,8 @@ function writePercent(share: number): `${number}%` {
   return `${share * 100}%`
 }
 
+// The name keeps its room, and longer amounts are written smaller.
+const WIDEST_AMOUNTS = 0.5
 const ROW_HEIGHT = 56
 const ROW_INSET = 10
 const NAME_LINE = 20

@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 
+import { ChartAmount, countMostLetters } from './chart-details'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text } from './text'
 
 export interface HeadingFigure {
@@ -30,15 +31,32 @@ export function ChartHeading({
   isInPairs = false,
 }: ChartHeadingProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const [width, setWidth] = useState(0)
+  let roomForFigure = width
+
+  if (isInPairs) {
+    roomForFigure = (width - design.dialogGap) / 2
+  }
+
+  const mostLetters = countMostLetters(
+    figures.map(function readWritten({ written }) {
+      return written
+    }),
+  )
+
+  function measureWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
 
   return (
-    <View style={looks.heading}>
+    <View onLayout={measureWidth} style={looks.heading}>
       <Text numberOfLines={1} style={looks.place}>
         {place}
       </Text>
-      <Text numberOfLines={1} style={looks.mainFigure}>
+      <ChartAmount room={width} style={looks.mainFigure}>
         {mainFigure}
-      </Text>
+      </ChartAmount>
 
       <View style={looks.figures}>
         {figures.map(function showFigure({ name, written, mark }) {
@@ -50,9 +68,13 @@ export function ChartHeading({
                   {name}
                 </Text>
               </View>
-              <Text numberOfLines={1} style={looks.written}>
+              <ChartAmount
+                mostLetters={mostLetters}
+                room={roomForFigure}
+                style={looks.written}
+              >
                 {written}
-              </Text>
+              </ChartAmount>
             </View>
           )
         })}
@@ -79,8 +101,6 @@ function describeLooks(design: Design) {
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       letterSpacing: -0.6,
-      // A minus stays in front of its number, also from right to left.
-      writingDirection: 'ltr',
     },
     figures: {
       width: '100%',
@@ -116,7 +136,6 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
-      writingDirection: 'ltr',
     },
   })
 

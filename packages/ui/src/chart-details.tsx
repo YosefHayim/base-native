@@ -1,5 +1,11 @@
-import type { ReactNode } from 'react'
-import { type StyleProp, StyleSheet, type TextStyle, View } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  type TextStyle,
+  View,
+} from 'react-native'
 
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
@@ -22,22 +28,34 @@ interface ChartDetailsProps {
 interface ChartAmountProps {
   children: string
   style: StyleProp<TextStyle>
-  // Where the room is limited: a longer amount is written smaller.
-  mostFullSizeLetters?: number
+  // How wide it may be. Zero until the chart is measured.
+  room: number
+  // Of the longest amount beside it, so all of them are equally large.
+  mostLetters?: number
 }
 
 // The numbers of the part of a chart that somebody pressed.
 export function ChartDetails({ name, note, figures }: ChartDetailsProps) {
   const looks = useLooks(describeLooks)
+  const [width, setWidth] = useState(0)
 
   const writtenFigures = figures.map(function writeFigure({ figure, label }) {
     return `${figure} ${label}`
   })
 
   const contentName = [name, note, ...writtenFigures].join(', ')
+  const roomForGaps = FIGURE_GAP * (figures.length - 1)
+
+  function measureWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.frame}>
+    <View
+      accessibilityLiveRegion="polite"
+      onLayout={measureWidth}
+      style={looks.frame}
+    >
       <CrossFade name={contentName}>
         <View style={looks.details}>
           <Text style={looks.name}>{name}</Text>
@@ -49,7 +67,7 @@ export function ChartDetails({ name, note, figures }: ChartDetailsProps) {
               return (
                 <View key={label} style={looks.figureColumn}>
                   <ChartAmount
-                    mostFullSizeLetters={MOST_LARGE_LETTERS}
+                    room={(width - roomForGaps) / figures.length}
                     style={looks.figure}
                   >
                     {figure}
@@ -70,20 +88,21 @@ export function ChartDetails({ name, note, figures }: ChartDetailsProps) {
 export function ChartAmount({
   children,
   style,
-  mostFullSizeLetters = children.length,
+  room,
+  mostLetters = children.length,
 }: ChartAmountProps) {
-  const usualSize = StyleSheet.flatten(style)?.fontSize
-  let fontSize = usualSize
-
-  const isTooLong = children.length > mostFullSizeLetters
+  let fontSize = StyleSheet.flatten(style)?.fontSize
+  const largestSize = room / (mostLetters * DIGIT_SHARE)
 
   // On the web, Expo also allows a size such as "1rem".
-  if (typeof usualSize == 'number' && isTooLong) {
-    fontSize = (usualSize * mostFullSizeLetters) / children.length
+  if (typeof fontSize == 'number' && room > 0) {
+    fontSize = Math.min(fontSize, largestSize)
   }
 
   return (
     <Text
+      // The phone measures the letters itself, also when they are enlarged.
+      adjustsFontSizeToFit={true}
       numberOfLines={1}
       style={[
         style,
@@ -94,6 +113,16 @@ export function ChartAmount({
       {children}
     </Text>
   )
+}
+
+export function countMostLetters(amounts: readonly string[]): number {
+  let mostLetters = 0
+
+  for (const amount of amounts) {
+    mostLetters = Math.max(mostLetters, amount.length)
+  }
+
+  return mostLetters
 }
 
 interface ChartEmptyProps {
@@ -111,8 +140,9 @@ export function ChartEmpty({ children }: ChartEmptyProps) {
   )
 }
 
-// So many large letters fit in half of a chart on a phone.
-export const MOST_LARGE_LETTERS = 11
+// The width of a digit, as a share of the size of its letters.
+const DIGIT_SHARE = 0.61
+const FIGURE_GAP = 12
 const EMPTY_HEIGHT = 160
 
 function describeLooks(design: Design) {
@@ -132,7 +162,7 @@ function describeLooks(design: Design) {
     },
     figures: {
       flexDirection: 'row',
-      gap: 12,
+      gap: FIGURE_GAP,
       paddingTop: 6,
     },
     figureColumn: {

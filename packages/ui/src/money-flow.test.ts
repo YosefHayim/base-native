@@ -86,6 +86,39 @@ describe('both sides add up', function describeBalance() {
     expect(flow.entriesOut).toHaveLength(1)
   })
 
+  test('what is left over has no more decimals than the amounts', function cleansRest() {
+    const { entriesOut } = describeMonth(
+      [{ name: 'Tip', amount: 0.3 }],
+      [{ name: 'Gum', amount: 0.1 }],
+    )
+
+    expect(listNamesAndAmounts(entriesOut)).toEqual([
+      'Gum 0.1',
+      'Left over 0.2',
+    ])
+  })
+
+  test('one cent of a very large amount is still left over', function keepsCent() {
+    const { entriesOut } = describeMonth(
+      [{ name: 'Sales', amount: 48200000000 }],
+      [{ name: 'Costs', amount: 48199999999.99 }],
+    )
+
+    expect(entriesOut.at(-1)).toMatchObject({ kind: 'balance', amount: 0.01 })
+  })
+
+  test('a cost without a number keeps its name, and is never joined', function keepsUnknown() {
+    const broken: FlowPart = { name: 'Gym', amount: Number.NaN }
+    const flow = describeMonth([wages], [broken, rent, food, wages], 2)
+
+    expect(flow.moneyOut).toBe(5250)
+    expect(flow.entriesOut).toMatchObject([
+      { name: 'Wages', amount: 3000 },
+      { name: '2 others', amount: 2250 },
+      { name: 'Gym', kind: 'unknown', amount: 0 },
+    ])
+  })
+
   test('one income and nothing spent is all left over', function keepsAll() {
     const { entriesOut } = describeMonth([wages], [])
 

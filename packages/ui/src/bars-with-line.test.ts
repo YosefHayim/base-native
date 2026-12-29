@@ -7,6 +7,7 @@ import {
   drawLine,
   matchLineToBars,
   placeBar,
+  readAmounts,
 } from './bars-with-line-places'
 import type { PlotSize } from './chart-scale'
 
@@ -25,6 +26,13 @@ const size: PlotSize = {
   peak: 500,
 }
 
+// The first amount is 1, the second 2, and so on.
+function createReadings(labels: readonly string[]) {
+  return labels.map(function createReading(label, index) {
+    return { label, amount: index + 1 }
+  })
+}
+
 function measureBar(amount: number) {
   return placeBar({ amount, slot: 0, slotCount: 3, reach: 1, size })
 }
@@ -37,6 +45,39 @@ describe('which number belongs to which bar', function describeMatching() {
     ]
 
     expect(matchLineToBars(sales, averageOrders)).toEqual([40, null, 30])
+  })
+
+  test('days with the same letter keep their own numbers', function run() {
+    const week = createReadings(['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+    const firstDays = createReadings(['M', 'T', 'W', 'T'])
+
+    expect(matchLineToBars(week, week)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(matchLineToBars(week, firstDays)).toEqual([
+      1,
+      2,
+      3,
+      4,
+      null,
+      null,
+      null,
+    ])
+  })
+
+  test('a gap is better than the number of another day', function run() {
+    const week = createReadings(['M', 'T', 'W', 'T', 'F'])
+    const withoutTuesday = createReadings(['M', 'W', 'T', 'F'])
+
+    expect(matchLineToBars(week, withoutTuesday)).toEqual([1, null, 2, null, 4])
+  })
+
+  test('something that is no number is a gap, not a zero', function run() {
+    const brokenSales = [
+      { label: 'Mon', amount: Number.NaN },
+      { label: 'Tue', amount: 40 },
+    ]
+
+    expect(readAmounts(brokenSales)).toEqual([null, 40])
+    expect(matchLineToBars(brokenSales, brokenSales)).toEqual([null, 40])
   })
 
   test('a day without a number leaves a gap in the line', function run() {

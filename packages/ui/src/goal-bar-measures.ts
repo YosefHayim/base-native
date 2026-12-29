@@ -1,3 +1,4 @@
+import { sumAmounts } from './chart-amounts'
 import type { DrawnBox } from './chart-boxes'
 import { type PlotSize, readAmountX } from './chart-scale'
 import { type GlideChange, mixAmounts, mixNumbers } from './use-glide'
@@ -11,8 +12,10 @@ export interface Goal {
 }
 
 export interface MeasuredGoal extends Goal {
-  // Shares of the goal, where 1 is exactly the goal. A goal of zero or less
-  // has no shares.
+  // A goal of zero or less is no goal yet.
+  hasGoal: boolean
+  // Shares of the goal, where 1 is exactly the goal. Null without a goal, and
+  // for something that is no number.
   share: number | null
   earlierShare: number | null
   // Zero once the goal is reached.
@@ -48,10 +51,11 @@ const LOWEST_SHARE = -1
 
 export function measureGoals(goals: readonly Goal[]): MeasuredGoal[] {
   return goals.map(function measureGoal(goal) {
-    const distance = cleanAmount(goal.goal - goal.amount)
+    const distance = sumAmounts([goal.goal, -goal.amount])
 
     return {
       ...goal,
+      hasGoal: isRealGoal(goal.goal),
       share: divideByGoal(goal.amount, goal.goal),
       earlierShare: divideByGoal(goal.earlier, goal.goal),
       left: Math.max(0, distance),
@@ -60,17 +64,20 @@ export function measureGoals(goals: readonly Goal[]): MeasuredGoal[] {
   })
 }
 
+function isRealGoal(goal: number): boolean {
+  return Number.isFinite(goal) && goal > 0
+}
+
 function divideByGoal(amount: number | undefined, goal: number): number | null {
-  if (amount == null || goal <= 0) {
+  if (amount == null || Number.isFinite(amount) == false) {
+    return null
+  }
+
+  if (isRealGoal(goal) == false) {
     return null
   }
 
   return amount / goal
-}
-
-// 0.3 - 0.1 is 0.19999999999999998 for a computer.
-function cleanAmount(amount: number): number {
-  return Number(amount.toPrecision(12))
 }
 
 export function describeGoalMoment(

@@ -1,3 +1,5 @@
+import { sumAmounts } from './chart-amounts'
+
 export interface SquaresPart {
   name: string
   amount: number
@@ -10,7 +12,7 @@ export interface CountedPart {
   amount: number
   color: string | undefined
   // Of the whole, from 0 to 1. Null for an amount below zero, which can't be a
-  // part of a whole.
+  // part of a whole, and for something that is no number.
   share: number | null
   squares: number
   // The names behind parts that were joined.
@@ -92,13 +94,11 @@ function compareRests(first: PartOfWhole, second: PartOfWhole): number {
 }
 
 function sumPositive(amounts: readonly number[]): number {
-  let sum = 0
+  const positiveAmounts = amounts.map(function leaveOutLoss(amount) {
+    return Math.max(0, amount)
+  })
 
-  for (const amount of amounts) {
-    sum += Math.max(0, amount)
-  }
-
-  return sum
+  return sumAmounts(positiveAmounts)
 }
 
 export function countParts({
@@ -106,11 +106,14 @@ export function countParts({
   mostParts,
   writeOthers,
 }: CountRequest): CountedPart[] {
-  const partsOfWhole = parts.filter(function isNotBelowZero({ amount }) {
-    return amount >= 0
-  })
-  const partsBelowZero = parts.filter(function isBelowZero({ amount }) {
-    return amount < 0
+  function isPartOfWhole({ amount }: SquaresPart) {
+    return Number.isFinite(amount) && amount >= 0
+  }
+
+  const partsOfWhole = parts.filter(isPartOfWhole)
+
+  const partsOutsideWhole = parts.filter(function isOutsideWhole(part) {
+    return isPartOfWhole(part) == false
   })
 
   const shownParts = joinSmallestParts(partsOfWhole, mostParts, writeOthers)
@@ -138,7 +141,7 @@ export function countParts({
     }
   })
 
-  const leftOutParts = partsBelowZero.map(function leaveOut(part) {
+  const leftOutParts = partsOutsideWhole.map(function leaveOut(part) {
     return {
       name: part.name,
       amount: part.amount,
@@ -174,20 +177,20 @@ function joinSmallestParts(
   const largestParts = new Set(largestFirst.slice(0, mostParts - 1))
   const ownParts: ShownPart[] = []
   const joinedNames: string[] = []
-  let joinedAmount = 0
+  const joinedAmounts: number[] = []
 
   for (const part of parts) {
     if (largestParts.has(part)) {
       ownParts.push({ ...part, joinedNames: [] })
     } else {
       joinedNames.push(part.name)
-      joinedAmount += part.amount
+      joinedAmounts.push(part.amount)
     }
   }
 
   const joinedPart: ShownPart = {
     name: writeOthers(joinedNames.length),
-    amount: joinedAmount,
+    amount: sumAmounts(joinedAmounts),
     joinedNames,
   }
 

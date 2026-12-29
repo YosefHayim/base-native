@@ -9,11 +9,12 @@ import {
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
+import { MISSING_AMOUNT } from './chart-amounts'
 import {
   ChartAmount,
   ChartDetails,
   ChartEmpty,
-  MOST_LARGE_LETTERS,
+  countMostLetters,
 } from './chart-details'
 import type { FormatValue } from './chart-reading'
 import { writeExactShare } from './chart-share'
@@ -93,16 +94,11 @@ interface FlowDrawingProps extends FlowSideProps {
 }
 
 interface FlowNamesProps extends FlowSideProps {
-  writeAmount: FormatValue
-  writeShare: (amount: number) => string
+  mostLetters: number
+  writeAmount: (entry: FlowEntry) => string
+  writeShare: (entry: FlowEntry) => string
   writeMeaning: (entry: FlowEntry) => string
   onChoose: (entry: FlowEntry) => void
-}
-
-interface NameWidthRequest {
-  bands: readonly PlacedBand[]
-  width: number
-  formatValue: FormatValue
 }
 
 const englishWords = {
@@ -166,17 +162,32 @@ export function MoneyFlow({
   const height = readFlowHeight(flow)
   const bandsIn = placeBands(entriesIn, { total, height })
   const bandsOut = placeBands(entriesOut, { total, height })
-  const nameWidth = readNameWidth({
-    bands: [...bandsIn, ...bandsOut],
-    width,
-    formatValue,
-  })
+  const mostLetters = countMostLetters(entries.map(writeAmount))
+  const nameWidth = readNameWidth(mostLetters, width)
+  const writtenIn = formatValue(flow.moneyIn)
+  const writtenOut = formatValue(flow.moneyOut)
+  const totalPlace = {
+    room: (width - TOTAL_GAP) / 2,
+    mostLetters: countMostLetters([writtenIn, writtenOut]),
+  }
 
   function measureWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
   }
 
-  function writeShare(amount: number): string {
+  function writeAmount({ kind, amount }: FlowEntry): string {
+    if (kind == 'unknown') {
+      return MISSING_AMOUNT
+    }
+
+    return formatValue(amount)
+  }
+
+  function writeShare({ kind, amount }: FlowEntry): string {
+    if (kind == 'unknown') {
+      return MISSING_AMOUNT
+    }
+
     return writeExactShare(readShareOfWhole(amount, total), locale)
   }
 
@@ -222,7 +233,8 @@ export function MoneyFlow({
   const bandParts = { nameWidth, chosenKey: shownEntry.key }
   const nameParts = {
     ...bandParts,
-    writeAmount: formatValue,
+    mostLetters,
+    writeAmount,
     writeShare,
     writeMeaning: pickMeaning,
     onChoose: chooseEntry,
@@ -233,21 +245,15 @@ export function MoneyFlow({
       <View style={looks.totals}>
         <View style={looks.total}>
           <Text style={looks.totalLabel}>{words.moneyIn}</Text>
-          <ChartAmount
-            mostFullSizeLetters={MOST_LARGE_LETTERS}
-            style={looks.totalAmount}
-          >
-            {formatValue(flow.moneyIn)}
+          <ChartAmount style={looks.totalAmount} {...totalPlace}>
+            {writtenIn}
           </ChartAmount>
         </View>
 
         <View style={[looks.total, looks.totalOut]}>
           <Text style={looks.totalLabel}>{words.moneyOut}</Text>
-          <ChartAmount
-            mostFullSizeLetters={MOST_LARGE_LETTERS}
-            style={looks.totalAmount}
-          >
-            {formatValue(flow.moneyOut)}
+          <ChartAmount style={looks.totalAmount} {...totalPlace}>
+            {writtenOut}
           </ChartAmount>
         </View>
       </View>
@@ -294,10 +300,10 @@ export function MoneyFlow({
       <ChartDetails
         figures={[
           {
-            figure: formatValue(shownEntry.amount),
+            figure: writeAmount(shownEntry),
             label: pickMeaning(shownEntry),
           },
-          { figure: writeShare(shownEntry.amount), label: words.ofEverything },
+          { figure: writeShare(shownEntry), label: words.ofEverything },
         ]}
         name={shownEntry.name}
         note={pickNote(shownEntry)}
@@ -384,6 +390,7 @@ function FlowNames({
   bands,
   nameWidth,
   chosenKey,
+  mostLetters,
   writeAmount,
   writeShare,
   writeMeaning,
@@ -396,13 +403,15 @@ function FlowNames({
   return bands.map(function showName(band) {
     const { entry, slotTop, slotHeight, thickness } = band
     const isChosen = entry.key == chosenKey
-    const amount = writeAmount(entry.amount)
-    const spokenEntry = [
-      entry.name,
-      amount,
-      writeShare(entry.amount),
-      writeMeaning(entry),
-    ].join(', ')
+    const amount = writeAmount(entry)
+    const isKnown = entry.kind != 'unknown'
+    const spokenWords = [entry.name, amount]
+
+    if (isKnown) {
+      spokenWords.push(writeShare(entry))
+    }
+
+    spokenWords.push(writeMeaning(entry))
 
     let edgeColor = design.primaryInk
 
@@ -421,7 +430,7 @@ function FlowNames({
 
     return (
       <Pressable
-        accessibilityLabel={spokenEntry}
+        accessibilityLabel={spokenWords.join(', ')}
         accessibilityRole="button"
         accessibilityState={{ selected: isChosen }}
         aria-pressed={isChosen}
@@ -443,34 +452,23 @@ function FlowNames({
             {entry.name}
           </Text>
           <ChartAmount
-            mostFullSizeLetters={(nameWidth - NAME_GAP) / DIGIT_WIDTH}
+            mostLetters={mostLetters}
+            room={nameWidth - NAME_GAP}
             style={looks.amount}
           >
             {amount}
           </ChartAmount>
         </View>
 
-        <View style={[looks.edge, edgeLook]} />
+        {isKnown && <View style={[looks.edge, edgeLook]} />}
       </Pressable>
     )
   })
 }
 
 // As wide as the longest amount, because a number that is cut off is wrong.
-function readNameWidth({
-  bands,
-  width,
-  formatValue,
-}: NameWidthRequest): number {
-  let mostDigits = 0
-
-  for (const { entry } of bands) {
-    const { length } = formatValue(entry.amount)
-
-    mostDigits = Math.max(mostDigits, length)
-  }
-
-  const wantedWidth = mostDigits * DIGIT_WIDTH + NAME_GAP
+function readNameWidth(mostLetters: number, width: number): number {
+  const wantedWidth = mostLetters * DIGIT_WIDTH + NAME_GAP
   // In a wide chart the names stay close to their bands.
   const narrowest = Math.min(MOST_ROOM_FOR_NAMES, width * NARROWEST_NAMES)
   const widest = width * WIDEST_NAMES
@@ -478,6 +476,7 @@ function readNameWidth({
   return Math.min(widest, Math.max(narrowest, wantedWidth))
 }
 
+const TOTAL_GAP = 12
 const NUMBERS_OF_BAND = 3
 const MIDDLE_WIDTH = 6
 const EDGE_WIDTH = 4
@@ -499,7 +498,7 @@ function describeLooks(design: Design) {
     },
     totals: {
       flexDirection: 'row',
-      gap: 12,
+      gap: TOTAL_GAP,
     },
     total: {
       flex: 1,

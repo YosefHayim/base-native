@@ -1,3 +1,4 @@
+import { MISSING_AMOUNT, sumAmounts } from './chart-amounts'
 import type { DrawnBox } from './chart-boxes'
 import { readBarGrowth } from './chart-places'
 import { type PlotSize, readAmountX } from './chart-scale'
@@ -27,6 +28,9 @@ export type WaterfallRowKind = 'total' | 'rise' | 'fall' | 'unchanged'
 export interface WaterfallRow {
   name: string
   kind: WaterfallRowKind
+  // False when the app gave something that is no number. The balance goes on as
+  // if the row wasn't there.
+  isKnown: boolean
   // A total has none.
   change: number | null
   // The two ends of the bar. The bar of a total begins at zero.
@@ -64,22 +68,30 @@ export function listWaterfallRows({
   endName,
 }: WaterfallRequest): WaterfallRow[] {
   const rows: WaterfallRow[] = []
+  // Added up from the beginning each time, so no rounding builds up.
+  const amountsSoFar: number[] = []
   let balance = 0
 
   if (start != null) {
-    balance = start.amount
-    rows.push(createTotalRow(start.name, balance))
+    amountsSoFar.push(start.amount)
+    balance = sumAmounts(amountsSoFar)
+    rows.push({
+      ...createTotalRow(start.name, balance),
+      isKnown: Number.isFinite(start.amount),
+    })
   }
 
   for (const step of steps) {
     if ('total' in step) {
       rows.push(createTotalRow(step.name, balance))
     } else {
-      const balanceAfter = cleanAmount(balance + step.change)
+      amountsSoFar.push(step.change)
+      const balanceAfter = sumAmounts(amountsSoFar)
 
       rows.push({
         name: step.name,
         kind: readChangeKind(step.change),
+        isKnown: Number.isFinite(step.change),
         change: step.change,
         from: balance,
         to: balanceAfter,
@@ -95,7 +107,14 @@ export function listWaterfallRows({
 }
 
 function createTotalRow(name: string, balance: number): WaterfallRow {
-  return { name, kind: 'total', change: null, from: 0, to: balance }
+  return {
+    name,
+    kind: 'total',
+    isKnown: true,
+    change: null,
+    from: 0,
+    to: balance,
+  }
 }
 
 function readChangeKind(change: number): WaterfallRowKind {
@@ -108,11 +127,6 @@ function readChangeKind(change: number): WaterfallRowKind {
   }
 
   return 'unchanged'
-}
-
-// 0.1 + 0.2 is 0.30000000000000004 for a computer.
-function cleanAmount(amount: number): number {
-  return Number(amount.toPrecision(12))
 }
 
 // Zero is always in sight, or the length of a total would lie.
@@ -175,15 +189,21 @@ export function placeWaterfallBar(
   }
 }
 
-// The balance after the last row, compared with the one before the first step.
+// The balance after a row, compared with the one before the first step. No
+// number when nobody knows that first balance.
 export function readChangeSinceStart(
   rows: readonly WaterfallRow[],
   row: number,
   start: WaterfallStart | undefined,
 ): number {
   const balance = rows[row]?.to ?? 0
+  const firstBalance = start?.amount ?? 0
 
-  return cleanAmount(balance - (start?.amount ?? 0))
+  if (Number.isFinite(firstBalance) == false) {
+    return Number.NaN
+  }
+
+  return sumAmounts([balance, -firstBalance])
 }
 
 // The sign says rise or fall, also to people who don't see the colors.
@@ -191,6 +211,10 @@ export function writeSignedAmount(
   amount: number,
   formatValue: (amount: number) => string,
 ): string {
+  if (Number.isFinite(amount) == false) {
+    return MISSING_AMOUNT
+  }
+
   const writtenSize = formatValue(Math.abs(amount))
 
   if (amount > 0) {
