@@ -23,7 +23,7 @@
       "lines": ["Keeps for three days", "Better the next morning"]
     }
   ],
-  "description": "Triggers that show one panel at a time.",
+  "description": "One page at a time. The open tab is open towards its page, so the two read as one sheet.",
   "defaultLook": "Default",
   "lineLook": "Line",
   "brandHorizontal": "Brand",
@@ -42,7 +42,10 @@
   "accountPanel": "Make changes to your account here.",
   "passwordPanel": "Change your password here.",
   "looksTitle": "Looks",
-  "looksNote": "variant paints the list. These two sit in a horizontal row.",
+  "looksNote": "variant changes what shows the open tab: a line that climbs over it, a filled plate, or a line under its words.",
+  "borderApi": "variant=\"border\"",
+  "columnName": "In a column",
+  "columnApi": "orientation=\"vertical\"",
   "brandApi": "variant=\"brand\"",
   "underlineApi": "variant=\"underline\"",
   "swipeTitle": "Swipe",
@@ -148,12 +151,12 @@
     {
       "name": "TabsList style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra layout on the root. Tabs in a row stay on one line and scroll when they need more room."
     },
     {
       "name": "TabsList variant",
       "kind": "default | line | brand | gray | border | minimal | underline",
-      "notes": "Default default."
+      "notes": "Default default, a tray that opens at the chosen tab. border is one line that climbs over it. brand and gray fill it. line and underline draw a line under it, and minimal shows only words."
     },
     {
       "name": "TabsTrigger value",

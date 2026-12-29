@@ -16,6 +16,8 @@ interface MarkerChoicesSettings {
   onChoose: (name: string) => void
   // A narrower marker in the middle of its choice, as on a tab bar.
   markerWidth?: number
+  // The choices stand below each other, so left and width mean top and height.
+  isInColumn?: boolean
 }
 
 interface ChoiceFrame extends MarkerFrame {
@@ -30,6 +32,8 @@ export interface MarkerChoices {
   thickness: number
   // The choice under the marker, also on the way and while a finger carries it.
   shownValue: string | null
+  // Nothing until this one has been measured.
+  readFrame: (name: string) => MarkerFrame | undefined
   followMarker: (center: number) => void
   rememberDisabled: (name: string, isDisabled: boolean) => void
   touches: ReturnType<typeof useMarkerDrag>['touches']
@@ -48,6 +52,7 @@ export function useMarkerChoices({
   value,
   onChoose,
   markerWidth,
+  isInColumn = false,
 }: MarkerChoicesSettings): MarkerChoices {
   const [frames, setFrames] = useState<readonly ChoiceFrame[]>([])
   const [isPressed, setIsPressed] = useState(false)
@@ -112,7 +117,20 @@ export function useMarkerChoices({
   }
 
   function rememberFrame(name: string, event: LayoutChangeEvent) {
-    const { x, width, height } = event.nativeEvent.layout
+    const { x, y, width, height } = event.nativeEvent.layout
+
+    if (isInColumn) {
+      setFrames(function placeFrame(currentFrames) {
+        return replaceFrame(currentFrames, {
+          name,
+          left: y,
+          width: height,
+          height: width,
+        })
+      })
+      return
+    }
+
     const shownWidth = markerWidth ?? width
     const left = x + (width - shownWidth) / 2
 
@@ -168,6 +186,7 @@ export function useMarkerChoices({
     goal: pickGoal(),
     thickness: chosenFrame?.height ?? 0,
     shownValue: passedName ?? value,
+    readFrame: findFrame,
     followMarker,
     rememberDisabled,
     touches,

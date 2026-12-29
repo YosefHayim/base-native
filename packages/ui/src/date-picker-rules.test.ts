@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { joinDayAndTime, readTimeLimits } from './date-picker-rules'
+import {
+  isSpanAllowed,
+  joinDayAndTime,
+  readLastDays,
+  readTimeLimits,
+  writeLongDay,
+  writeSpokenDay,
+} from './date-picker-rules'
 
 const opening = new Date(2027, 2, 8, 10, 30)
 const closing = new Date(2027, 2, 12, 16, 0)
@@ -40,4 +47,38 @@ describe('a day with a time', function describeMoment() {
 
     expect(timeLimits.latest).toBeNull()
   })
+})
+
+describe('the last days', function describeLastDays() {
+  test('end today and count today as one of them', function countToday() {
+    const today = new Date(2027, 2, 3, 18, 45)
+
+    expect(readLastDays(7, today)).toEqual({
+      from: new Date(2027, 1, 25),
+      to: today,
+    })
+  })
+
+  test('are today alone when it is one day', function pickToday() {
+    const today = new Date(2027, 2, 3)
+
+    expect(readLastDays(1, today)).toEqual({ from: today, to: today })
+  })
+
+  test('can only be chosen when none of them is forbidden', function keepLimits() {
+    const today = new Date(2027, 2, 10)
+    const lastDays = readLastDays(7, today)
+
+    expect(isSpanAllowed(lastDays, {})).toBe(true)
+    expect(isSpanAllowed(lastDays, { maxDate: today })).toBe(true)
+    expect(isSpanAllowed(lastDays, { minDate: opening })).toBe(false)
+    expect(isSpanAllowed(lastDays, { maxDate: opening })).toBe(false)
+  })
+})
+
+test('a day is read out with its weekday, because the leaf is only seen', function sayWeekday() {
+  const day = new Date(2027, 2, 9)
+
+  expect(writeLongDay(day, 'en-US')).toBe('March 9, 2027')
+  expect(writeSpokenDay(day, 'en-US')).toBe('Tuesday, March 9, 2027')
 })

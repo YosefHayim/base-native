@@ -279,6 +279,18 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A wrong field keeps its red line and also shows the ring while somebody types in it
 - When signing in or signing up fails, the message stands under the last field and is shorter. No button moves
 - A command menu is a little taller, because its rows have air to the edge
+- Tabs have a design of their own, with the same names and props. The open tab is open towards its page, and `border` is one line that climbs over it. Every tab is as high as a button
+- Tabs in a row stay on one line. When they need more room they scroll, and the open one comes into view. `flexWrap` in the `style` of `TabsList` no longer makes a second row
+- The words of `line`, `underline` and `minimal` tabs start where the page starts, and these tabs no longer grow by themselves. `style={{ flex: 1 }}` on each `TabsTrigger` fills the row
+- A table has a design of its own, with the same names and props. A strong line opens the rows and a double line closes the total. Rows are taller, and headings are gray
+- Rows of a `default` table have no lines between them. `variant="divided"` brings them back
+- A selected row has a mark at its start, so it looks different from a striped one
+- A `TableCaption` stays in place while a wide table scrolls
+- The date picker has a design of its own. A small calendar leaf in the field names the weekday, and a screen reader says it too. A range is two leaves on one line
+- In a narrow place the time stands below the day, so neither is cut off. `presetCaption` and `noPreset` are only heard, because the chosen preset shows its own mark
+- The file upload has a design of its own. The line under a file shows how far it has arrived, and is read out as progress. The place to add a file is a row, no longer a dashed box
+- Long file names take two lines, and a long reason for a failure wraps
+- Empty has a design of its own, with the same names and props. `variant="icon"` draws the open place of the first row around your icon. The dashed frame around everything is gone, and `borderWidth`, `borderStyle` and `borderColor` in `style` bring one back
 
 ### New components
 

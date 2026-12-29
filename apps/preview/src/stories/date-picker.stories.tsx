@@ -149,7 +149,11 @@ async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
 
   await expect(visit).toHaveTextContent('Mar 09 2027 09:00')
 
-  await expect(day).toHaveAccessibleName(`Open calendar, ${day.textContent}`)
+  await expect(day).toHaveTextContent('March 9, 2027')
+  await expect(day).toHaveTextContent('Tue')
+  await expect(day).toHaveAccessibleName(
+    'Open calendar, Tuesday, March 9, 2027',
+  )
   await userEvent.click(day)
   await userEvent.click(screen.getByRole('button', { name: 'March 8, 2027' }))
 
