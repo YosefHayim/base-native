@@ -122,10 +122,14 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function retryTheFailedFile({ canvas, userEvent }: PlayStep) {
   const retryButton = canvas.getByRole('button', { name: copy.retry })
+  const photoLine = canvas.getByRole('progressbar', { name: copy.photo })
+
+  await expect(photoLine).toHaveAttribute('aria-valuenow', '20')
 
   await userEvent.click(retryButton)
 
   await expect(canvas.getByText(copy.complete)).toBeVisible()
+  await expect(photoLine).toHaveAttribute('aria-valuenow', '100')
 }
 
 async function keepTheClosedZoneShut({ canvas }: PlayStep) {
