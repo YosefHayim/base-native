@@ -1156,6 +1156,23 @@ export const language = createLanguage({
         return `We'll see “${search}” and the ${count} answers you read`
       },
     },
+    hundredSquares: {
+      eachSquare: 'Each square is 1%',
+      tooSmall: 'Too small for a square',
+      belowZero: 'Below zero, so not part of the whole',
+      empty: 'Nothing to share yet',
+      others(count: number) {
+        return `${count} others`
+      },
+      // Only heard, with a screen reader.
+      squares(count: number) {
+        if (count == 1) {
+          return '1 square'
+        }
+
+        return `${count} squares`
+      },
+    },
     identityCheckScreen: {
       title: 'Check that it’s you',
       purpose: 'What your pictures are for',
@@ -1709,6 +1726,24 @@ export const language = createLanguage({
       speed: 'speed {score} of 4',
       cost: 'cost {score} of 4',
     },
+    moneyFlow: {
+      moneyIn: 'Money in',
+      moneyOut: 'Money out',
+      leftOver: 'Left over',
+      missing: 'Missing',
+      ofEverything: 'of everything',
+      // Beside the amounts that are left over and missing.
+      moreIn: 'more in than out',
+      moreOut: 'more out than in',
+      empty: 'No money in or out yet',
+      // Under a cost below zero, which is money that came back.
+      cameBack: 'This cost is below zero, so it counts as money in',
+      // Under income below zero.
+      wentBack: 'This income is below zero, so it counts as money out',
+      others(count: number) {
+        return `${count} others`
+      },
+    },
     monthPicker: {
       chooseMonth: 'Choose a month',
       chooseMonths: 'Choose the months',
@@ -2222,6 +2257,20 @@ export const language = createLanguage({
     radioTuner: {
       // Only heard, with a screen reader.
       betweenStations: 'Between stations',
+    },
+    rankedList: {
+      ofEverything: 'of everything',
+      behindNext: 'behind the next one up',
+      aheadOfNext: 'ahead of the next one',
+      empty: 'Nothing to compare yet',
+      showFewer: 'Show fewer',
+      showAll(count: number) {
+        return `Show all ${count}`
+      },
+      // Only heard, with a screen reader.
+      place(place: number) {
+        return `Place ${place}`
+      },
     },
     ratingBadge: {
       // Only heard, with a screen reader.
