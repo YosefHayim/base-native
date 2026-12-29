@@ -18,7 +18,12 @@ import {
 } from '../component-files.mjs'
 import { readNewNames } from '../renamed-components.mjs'
 import { readKitCode } from './kit-code.mjs'
-import { DESIGN_FILE, PICKED_FILE, planKitFiles } from './kit-files.mjs'
+import {
+  DESIGN_FILE,
+  isUntouchedDesign,
+  PICKED_FILE,
+  planKitFiles,
+} from './kit-files.mjs'
 import { listNewAppFiles } from './new-app-files.mjs'
 import { joinPickedFile } from './picked-file.mjs'
 
@@ -49,17 +54,21 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
   const isKitTheApp = startsWithKit(appFolder, routesFolder)
   const plan = planKitFiles({ kit, routesFolder, isNewApp: isKitTheApp })
   const { files, missingLines } = joinEarlierPicks({ plan, kit, appFolder })
+  const keptDesign = readKeptDesign({ plan, appFolder, isReplacing })
   const outcome = writeKit({
-    plan: { ...plan, files },
+    plan: {
+      ...plan,
+      files: files.filter(function isToWrite({ path }) {
+        return path != DESIGN_FILE || keptDesign == null
+      }),
+    },
     appFolder,
     isReplacing,
   })
 
   const neededPackages = ['react-native-svg']
-  const hasNewDesign =
-    outcome.personal.includes(join(appFolder, DESIGN_FILE)) == false
 
-  if (kit.settings.vibration == 'on' && hasNewDesign) {
+  if (kit.settings.vibration == 'on' && keptDesign == null) {
     neededPackages.push('expo-haptics')
   }
 
@@ -67,6 +76,9 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
     ...outcome,
     problem: null,
     missingLines,
+    keptDesign,
+    designFile: join(appFolder, DESIGN_FILE),
+    needsInstall: hasInstalledPackages(appFolder) == false,
     pickedFile: join(appFolder, PICKED_FILE),
     hasRoutes: routesFolder != null,
     isKitTheApp,
@@ -75,6 +87,46 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
       return packages[name] == null
     }),
   }
+}
+
+// Null when the design of the kit can be written. Otherwise the app keeps its
+// own: 'edited' by a person, or 'untouched' since an earlier kit.
+function readKeptDesign({ plan, appFolder, isReplacing }) {
+  const designFile = join(appFolder, DESIGN_FILE)
+
+  if (existsSync(designFile) == false) {
+    return null
+  }
+
+  const earlierDesign = readFileSync(designFile, 'utf8')
+  const newDesign = plan.files.find(function isDesign({ path }) {
+    return path == DESIGN_FILE
+  })
+
+  if (earlierDesign == newDesign.content) {
+    return null
+  }
+
+  if (isUntouchedDesign(earlierDesign) == false) {
+    return 'edited'
+  }
+
+  if (isReplacing) {
+    return null
+  }
+
+  return 'untouched'
+}
+
+// An app in a bigger repository can have its packages in a folder above it.
+function hasInstalledPackages(appFolder) {
+  if (existsSync(join(appFolder, 'node_modules'))) {
+    return true
+  }
+
+  const folderAbove = dirname(appFolder)
+
+  return folderAbove != appFolder && hasInstalledPackages(folderAbove)
 }
 
 // An app shows what it had before and the new picks.
@@ -141,7 +193,18 @@ export function createAppWithKit({ code, appFolder, packageManager }) {
   return { problem: null, picksWithoutExample: plan.picksWithoutExample }
 }
 
-const FILES_OF_GIT_AND_MAC = ['.git', '.DS_Store']
+// Git, a Mac and an interrupted installation make these.
+const FILES_OF_OTHER_TOOLS = [
+  '.git',
+  '.DS_Store',
+  'node_modules',
+  'package-lock.json',
+  'pnpm-lock.yaml',
+  'yarn.lock',
+  '.yarn',
+  'bun.lock',
+  'bun.lockb',
+]
 
 // Files that this command wrote before it was interrupted don't count, so the
 // same command goes on where it stopped.
@@ -170,7 +233,7 @@ function hasOtherFiles(appFolder, plan) {
   }
 
   const topEntries = readdirSync(appFolder).filter(function counts(name) {
-    return FILES_OF_GIT_AND_MAC.includes(name) == false
+    return FILES_OF_OTHER_TOOLS.includes(name) == false
   })
 
   return topEntries.some(function hasAnotherFile(name) {
@@ -269,16 +332,10 @@ function startsWithKit(appFolder, routesFolder) {
   )
 }
 
-// The connection to a server and the design of an app are the work of a person,
-// so no option replaces them.
-function isPersonal(path) {
-  return path == DESIGN_FILE || path.startsWith('kit/data/')
-}
-
 function writeKit({ plan, appFolder, isReplacing }) {
   const written = []
   const kept = []
-  const personal = []
+  const keptData = []
 
   for (const { path, content, isJoined } of plan.files) {
     const destination = join(appFolder, ...path.split('/'))
@@ -288,8 +345,10 @@ function writeKit({ plan, appFolder, isReplacing }) {
       continue
     }
 
-    if (copyState == 'changed' && isPersonal(path)) {
-      personal.push(destination)
+    // The connection to a server is the work of a person, so no option replaces
+    // it.
+    if (copyState == 'changed' && path.startsWith('kit/data/')) {
+      keptData.push(destination)
       continue
     }
 
@@ -313,6 +372,6 @@ function writeKit({ plan, appFolder, isReplacing }) {
   return {
     written: [...written, ...components.written],
     kept: [...kept, ...components.kept],
-    personal,
+    keptData,
   }
 }

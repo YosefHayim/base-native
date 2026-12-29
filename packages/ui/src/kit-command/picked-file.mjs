@@ -1,4 +1,5 @@
 import { kitComponents, kitScreens } from './kit-list.mjs'
+import { isSameCode } from './same-code.mjs'
 
 // Writes kit/picked.ts: the components and screens that the app shows.
 export function writePickedFile(names) {
@@ -40,11 +41,8 @@ export function joinPickedFile({ earlierContent, names }) {
   const newNames = names.filter(function isNew(name) {
     return earlierNames.includes(name) == false
   })
-  const isUnchanged =
-    dropFormatting(earlierContent) ==
-    dropFormatting(writePickedFile(earlierNames))
 
-  if (isUnchanged) {
+  if (isSameCode(earlierContent, writePickedFile(earlierNames))) {
     return {
       content: writePickedFile([...earlierNames, ...newNames]),
       missingLines: [],
@@ -61,17 +59,6 @@ export function joinPickedFile({ earlierContent, names }) {
       ...newPicks.map(readEntryLine),
     ],
   }
-}
-
-// A formatter may change these without changing the list.
-const FORMATTING = [' ', '\n', '\r', '\t', ';', ',', "'", '"']
-
-function dropFormatting(content) {
-  return [...content]
-    .filter(function isMeaning(letter) {
-      return FORMATTING.includes(letter) == false
-    })
-    .join('')
 }
 
 function describePicks(names) {

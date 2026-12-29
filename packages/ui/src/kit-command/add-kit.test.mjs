@@ -221,6 +221,28 @@ describe('a new app from a code', function describeNewApp() {
     expect(findBrokenImports(appFolder)).toEqual([])
   })
 
+  test('goes on after an interrupted installation', function installLater() {
+    const words = [
+      'create',
+      'my-app',
+      '--kit',
+      writeCode(['button']),
+      '--no-install',
+    ]
+    const appFolder = join(workFolder, 'my-app')
+
+    runTouchmade(words)
+    mkdirSync(join(appFolder, 'node_modules/expo'), { recursive: true })
+    writeFileSync(join(appFolder, 'node_modules/expo/index.js'), '')
+    writeFileSync(join(appFolder, 'package-lock.json'), '{}')
+
+    expect(runTouchmade(words).status).toBe(0)
+
+    writeFileSync(join(appFolder, 'my-notes.txt'), 'mine')
+
+    expect(runTouchmade(words).status).toBe(2)
+  })
+
   test('takes a folder that only has git in it', function takeGitFolder() {
     mkdirSync(join(workFolder, 'my-app/.git'), { recursive: true })
     writeFileSync(join(workFolder, 'my-app/.git/HEAD'), 'main')
@@ -398,11 +420,89 @@ describe('a kit in an app you already have', function describeExisting() {
     expect(readFileSync(cartData, 'utf8')).toBe('my server')
     expect(findBrokenImports(appFolder)).toEqual([])
 
-    // The app keeps its own design and its own first screen.
+    // The app keeps its own colors and its own first screen.
     expect(readFileSync(design, 'utf8')).toContain('#0f766e')
-    expect(stdout).toContain(design)
-    expect(stdout).not.toContain('--replace')
+    expect(stdout).toContain('Your app keeps its colors')
     expect(existsSync(join(appFolder, 'app/kit'))).toBe(false)
+  })
+
+  test('takes the colors of a second kit when you ask', function takeColors() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+    const design = join(appFolder, 'kit/app-design.tsx')
+    const tealCode = writeCode(['button'], { brand: '#0f766e' })
+    const roundCode = writeCode(['metric'], { corners: 'round' })
+
+    runTouchmade(['add', '--kit', tealCode], appFolder)
+
+    // A formatter changes nothing that counts.
+    const formattedDesign = readFileSync(design, 'utf8').replaceAll("'", '"')
+
+    writeFileSync(design, formattedDesign)
+
+    const again = runTouchmade(['add', '--kit', roundCode], appFolder)
+
+    expect(readFileSync(design, 'utf8')).toBe(formattedDesign)
+    expect(again.stdout).toContain(`add --kit ${roundCode} --replace`)
+
+    runTouchmade(['add', '--kit', roundCode, '--replace'], appFolder)
+
+    expect(readFileSync(design, 'utf8')).toContain("corners: 'round'")
+    expect(readFileSync(design, 'utf8')).not.toContain('#0f766e')
+  })
+
+  test('never replaces a design you changed', function keepDesign() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+    const design = join(appFolder, 'kit/app-design.tsx')
+
+    runTouchmade(
+      ['add', '--kit', writeCode(['button'], { brand: '#0f766e' })],
+      appFolder,
+    )
+
+    const myDesign = readFileSync(design, 'utf8').replace('#0f766e', '#123456')
+
+    writeFileSync(design, myDesign)
+
+    const { stdout } = runTouchmade(
+      ['add', '--kit', writeCode(['metric']), '--replace'],
+      appFolder,
+    )
+
+    expect(readFileSync(design, 'utf8')).toBe(myDesign)
+    expect(stdout).toContain('app-design.tsx, so your app keeps its design')
+    expect(stdout).toContain('delete that file')
+  })
+
+  test('keeps a title you wrote with other spaces', function keepTitle() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+    const pickedFile = join(appFolder, 'kit/picked.ts')
+
+    runTouchmade(['add', '--kit', writeCode(['sign-in-screen'])], appFolder)
+
+    const myList = readFileSync(pickedFile, 'utf8').replace(
+      "title: 'Sign in'",
+      "title: 'Signin'",
+    )
+
+    writeFileSync(pickedFile, myList)
+    runTouchmade(['add', '--kit', writeCode(['metric'])], appFolder)
+
+    expect(myList).toContain('Signin')
+    expect(readFileSync(pickedFile, 'utf8')).toBe(myList)
+  })
+
+  test('says when the packages are not installed yet', function sayInstall() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+
+    const before = runTouchmade(['add', '--kit', shopCode], appFolder)
+
+    expect(before.stdout).toContain('pnpm install')
+
+    mkdirSync(join(appFolder, 'node_modules'))
+
+    const after = runTouchmade(['add', '--kit', shopCode], appFolder)
+
+    expect(after.stdout).not.toContain('pnpm install')
   })
 
   test('names the lines for a list you changed yourself', function nameLines() {
