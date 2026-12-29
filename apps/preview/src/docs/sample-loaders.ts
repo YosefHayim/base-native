@@ -638,6 +638,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/tear-ticket'() {
     return (await import('./samples/tear-ticket-sample')).TearTicketSample
   },
+  async '/components/passport-stamps'() {
+    return (await import('./samples/passport-stamps-sample'))
+      .PassportStampsSample
+  },
   async '/components/scratch-card'() {
     return (await import('./samples/scratch-card-sample')).ScratchCardSample
   },

@@ -602,6 +602,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: slide({ y: -1.5 }),
   },
+  'passport-stamps': {
+    still: [line('M4 20.25h16')],
+    moving: [
+      line(
+        'M10 11.5c0-1.750-1.750-2.750-1.750-5a3.750 3.750 0 0 1 7.500 0c0 2.250-1.750 3.250-1.750 5h3.250a1.750 1.750 0 0 1 1.750 1.750v3.250H5v-3.250a1.750 1.750 0 0 1 1.750-1.750z',
+      ),
+    ],
+    movement: slide({ y: 1.5 }),
+  },
   'habit-garden': {
     still: [line('M6 14h12l-1.75 7h-8.5z')],
     moving: [

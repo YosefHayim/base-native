@@ -1,0 +1,70 @@
+{
+  "title": "Passport stamps",
+  "description": "A passport page that collects stamps for places, days or rewards. A new one comes down on a wooden stamp, presses the page and leaves uneven ink.",
+  "showcaseTitle": "Your summer by train",
+  "showcaseLine": "Every city you check in to gets its stamp.",
+  "showcaseBook": "Interrail 2026",
+  "showcaseAdd": "Check in to the next city",
+  "showcaseAgain": "Start the trip again",
+  "howTitle": "One page, many pages",
+  "howNote": "Six stamps lie on a page. The next one turns to a new page before it comes down.",
+  "emptyName": "Nothing yet",
+  "emptyApi": "stamps={[]}",
+  "emptyBook": "City library",
+  "turnName": "A full page",
+  "turnApi": "stamps={visits}",
+  "turnBook": "Coffee around town",
+  "turnAdd": "Visit one more café",
+  "turnAgain": "Back to six",
+  "shapeTitle": "Shape and ink",
+  "shapeNote": "Choose shape and ink, or leave them out: the id then decides, and the same stamp always looks the same.",
+  "shapesName": "Five shapes, five inks",
+  "shapesApi": "shape=\"hexagon\" ink=\"violet\"",
+  "shapesBook": "Swimming badges",
+  "longName": "Very long names",
+  "longApi": "place=\"San Cristóbal de las Casas\"",
+  "longBook": "Letters from everywhere my grandmother has ever been",
+  "wordsTitle": "Words and pauses",
+  "wordsNote": "labels replaces the words. disabled keeps the book as it is.",
+  "hebrewName": "From right to left",
+  "hebrewApi": "labels={hebrewWords}",
+  "hebrewBook": "שביל ישראל",
+  "pausedName": "Closed",
+  "pausedApi": "disabled",
+  "pausedBook": "Museum night",
+  "installCommand": "npx touchmade add passport-stamps",
+  "manualImport": "import { PassportStamps } from 'touchmade/passport-stamps'",
+  "codeSample": "import { PassportStamps } from 'touchmade/passport-stamps'\n\nconst visits = [\n  {\n    id: 'lisbon-2026',\n    place: 'Lisbon',\n    region: 'Portugal',\n    date: '12 Jun 2026',\n    note: 'Tram 28 to the end',\n  },\n  { id: 'porto-2026', place: 'Porto', date: '16 Jun 2026' },\n]\n\nexport function Travels() {\n  return <PassportStamps stamps={visits} title=\"Interrail 2026\" />\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Whose book it is, at the top of every page. Required."
+    },
+    {
+      "name": "stamps",
+      "kind": "PassportStamp[]",
+      "notes": "Each has an id, a place and a date, and may have a region, a note, a shape (circle, oval, box, hexagon, triangle) and an ink (blue, red, green, violet, brand). Add new ones at the end: they come down on the page. Required."
+    },
+    {
+      "name": "onStampPress",
+      "kind": "(stamp: PassportStamp) => void",
+      "notes": "Runs when somebody presses a stamp. Its full place, date and note are also shown under the book."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the book as it is. Off by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<PassportStampsWords>",
+      "notes": "Your own words for the count, the pages, an empty book and what a screen reader says. Default in English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
