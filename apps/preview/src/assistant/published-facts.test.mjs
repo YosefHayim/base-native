@@ -3,21 +3,8 @@ import { describe, expect, test } from 'vitest'
 import { writeAssistantFacts } from '../../built-site/assistant-facts.mjs'
 import { listAddCommands } from '../../built-site/component-facts.mjs'
 import { componentDocsGroups, componentLinks } from '../docs/docs-groups'
-import { legalFacts } from '../legal/facts'
-import { screenCount } from '../pricing/booking-app/screens'
 
-const facts = writeAssistantFacts({
-  componentGroups: componentDocsGroups,
-  screenCount,
-})
-
-function readPage(address) {
-  const page = facts.pages.find(function hasAddress(knownPage) {
-    return knownPage.address == address
-  })
-
-  return page.lines.join('\n')
-}
+const facts = writeAssistantFacts(componentDocsGroups)
 
 describe('what the assistant may talk about', () => {
   test('is every component of the website, and no other', () => {
@@ -42,18 +29,12 @@ describe('what the assistant may talk about', () => {
     }
   })
 
-  test('holds the two prices of Booking and says that nobody can buy it yet', () => {
-    const pricing = readPage('/pricing')
+  test('is how to install and change them, but nothing about money, rights or privacy', () => {
+    const addresses = facts.pages.map(function readAddress(page) {
+      return page.address
+    })
 
-    expect(pricing).toContain(legalFacts.firstPrice)
-    expect(pricing).toContain(legalFacts.laterPrice)
-    expect(readPage('/license')).toContain('isn’t for sale yet')
-  })
-
-  test('says what is allowed with the free components only', () => {
-    expect(readPage('/license')).toContain(
-      'Put the code in a public repository: allowed with the free components, not allowed with Booking',
-    )
+    expect(addresses).toEqual(['/getting-started', '/your-code'])
   })
 
   test('has no empty place in a sentence', () => {
