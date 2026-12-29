@@ -1,0 +1,802 @@
+import {
+  Children,
+  createContext,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
+  type LayoutChangeEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+import { UnreadCount } from '../buttons/unread-count'
+import {
+  englishUnreadCountWords,
+  readUnreadLabel,
+  type UnreadCountWords,
+} from '../buttons/unread-count-words'
+import type { Design } from '../design/design'
+import { prepareLooks, useLooks } from '../design/design-provider'
+import type { SomeWords } from '../design/language'
+import { Text } from '../design/text'
+import { canUseNativeDriver } from '../device/native-driver'
+import { useArrowKeys } from '../hooks/use-arrow-keys'
+import {
+  type MarkerChoices,
+  useMarkerChoices,
+} from '../hooks/use-marker-choices'
+import { useOwnValue } from '../hooks/use-own-value'
+import { useFadeScale } from '../hooks/use-reduced-motion'
+import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useWords } from '../hooks/use-words'
+import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { MarkerLane } from '../motion/moving-marker'
+import type { MarkerFrame } from '../motion/moving-marker-shape'
+import { TabsLane } from './tabs-lane'
+import { pickLaneLook, pickTabsLook } from './tabs-list-look'
+import {
+  SwipedTabsMarker,
+  type TabsListVariant,
+  TabsMarker,
+  UNDERLINE_WIDTH,
+} from './tabs-marker'
+import { OUTLINE_WIDTH, readTabCorner, TRAY_EDGE } from './tabs-open-tab'
+import type { PageSide, TabListSize } from './tabs-opening'
+import { writeTabId } from './tabs-page-rules'
+import { type TabPage, TabsPages } from './tabs-pages'
+import { StillMarker } from './tabs-still-marker'
+
+type TabsOrientation = 'horizontal' | 'vertical'
+
+interface TabsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  value?: string
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  orientation?: TabsOrientation
+  swipeable?: boolean
+  entrance?: EntrancePreset
+}
+
+interface TabsState {
+  tabsId: string
+  selectedTab: string | null
+  // The first page is simply there, and every page after it fades in.
+  hasChangedTab: boolean
+  orientation: TabsOrientation
+  // The tabs whose pages can be swiped. Nothing when they can't.
+  swipedTabs: readonly string[] | null
+  // Pages from the first one, 0.5 while a finger is halfway to the second.
+  swipePosition: Animated.Value
+  selectTab: (nextTab: string) => void
+  rememberDisabledTab: (tab: string, isDisabled: boolean) => void
+}
+
+const SharedTabs = createContext<TabsState | null>(null)
+
+export function Tabs({
+  children,
+  style,
+  value,
+  defaultValue,
+  onValueChange,
+  orientation = 'horizontal',
+  swipeable = false,
+  entrance,
+}: TabsProps) {
+  const looks = useLooks(describeLooks)
+  const tabsId = useId()
+  const isRightToLeft = useRightToLeft()
+  const [currentTab, changeTab] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [disabledTabs, setDisabledTabs] = useState<readonly string[]>([])
+
+  const parts = Children.toArray(children)
+  const panels = parts.filter(isTabsContent)
+  const pages = panels
+    .map(function readPage({ props }): TabPage {
+      return {
+        tab: props.value,
+        style: props.style,
+        children: showWords(props.children),
+      }
+    })
+    .filter(function canBeOpened({ tab }) {
+      return disabledTabs.includes(tab) == false
+    })
+  const pageTabs = pages.map(function readTab({ tab }) {
+    return tab
+  })
+  let selectedTab = currentTab ?? null
+
+  // Pages beside each other always show one of them.
+  if (selectedTab == null && swipeable) {
+    selectedTab = pageTabs[0] ?? null
+  }
+
+  const selectedPage = pageTabs.indexOf(selectedTab ?? '')
+  const isSwiped = swipeable && selectedPage >= 0
+
+  const [firstTab] = useState(selectedTab)
+  const [hasLeftFirstTab, setHasLeftFirstTab] = useState(false)
+
+  if (hasLeftFirstTab == false && selectedTab != firstTab) {
+    setHasLeftFirstTab(true)
+  }
+
+  const swipePosition = useAnimatedValue(Math.max(selectedPage, 0))
+
+  function selectTab(nextTab: string) {
+    if (nextTab == selectedTab) {
+      return
+    }
+
+    changeTab(nextTab)
+  }
+
+  function rememberDisabledTab(tab: string, isDisabled: boolean) {
+    setDisabledTabs(function updateDisabledTabs(latestTabs) {
+      if (latestTabs.includes(tab) == isDisabled) {
+        return latestTabs
+      }
+
+      if (isDisabled) {
+        return [...latestTabs, tab]
+      }
+
+      return latestTabs.filter(function isOtherTab(disabledTab) {
+        return disabledTab != tab
+      })
+    })
+  }
+
+  // Swiped pages lie beside each other in one part, where the first one stood.
+  function showPart(part: ReactNode) {
+    if (isSwiped == false || isTabsContent(part) == false) {
+      return part
+    }
+
+    if (part != panels[0]) {
+      return null
+    }
+
+    return (
+      <TabsPages
+        key="pages"
+        fillsHeight={hasOwnHeight(style)}
+        isBesideList={orientation == 'vertical'}
+        isRightToLeft={isRightToLeft}
+        pages={pages}
+        position={swipePosition}
+        selectedPage={selectedPage}
+        tabsId={tabsId}
+        onSelectTab={selectTab}
+      />
+    )
+  }
+
+  let swipedTabs: readonly string[] | null = null
+
+  if (isSwiped) {
+    swipedTabs = pageTabs
+  }
+
+  return (
+    <SharedTabs
+      value={{
+        tabsId,
+        selectedTab,
+        hasChangedTab: hasLeftFirstTab,
+        orientation,
+        swipedTabs,
+        swipePosition,
+        selectTab,
+        rememberDisabledTab,
+      }}
+    >
+      <Entrance
+        preset={entrance}
+        style={[
+          looks.tabs,
+          orientation == 'vertical' && looks.tabsBesidePage,
+          style,
+        ]}
+      >
+        {parts.map(showPart)}
+      </Entrance>
+    </SharedTabs>
+  )
+}
+
+interface TabsListProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  variant?: TabsListVariant
+}
+
+interface TabsListState {
+  variant: TabsListVariant
+  pageSide: PageSide
+  marker: MarkerChoices
+  // The moving marker is drawn. Before that the open tab draws its own.
+  isMarkerReady: boolean
+}
+
+const SharedTabsList = createContext<TabsListState | null>(null)
+
+export function TabsList({
+  children,
+  style,
+  variant = 'default',
+}: TabsListProps) {
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  const listRef = useRef<ViewInstance>(null)
+  const [list, setList] = useState<TabListSize | null>(null)
+  const { selectedTab, orientation, swipedTabs, swipePosition, selectTab } =
+    useTabs()
+
+  const isInColumn = orientation == 'vertical'
+  const pageSide = pickPageSide(isInColumn, isRightToLeft)
+  const marker = useMarkerChoices({
+    value: selectedTab,
+    onChoose: selectTab,
+    isInColumn,
+  })
+  const isMarkerReady = marker.goal != null && list != null
+  const swipedFrames = readSwipedFrames(swipedTabs, marker)
+
+  useArrowKeys({
+    groupRef: listRef,
+    stopRole: 'tab',
+    axis: pickArrowAxis(orientation),
+  })
+
+  function rememberSize(event: LayoutChangeEvent) {
+    const { width, height } = event.nativeEvent.layout
+
+    setList({ width, height })
+    marker.measureAgain()
+  }
+
+  // The other direction puts every tab in a new place, and a browser only
+  // reports a new size. Drawn anew, they are all measured again.
+  const tabList = (
+    <View
+      key={String(isRightToLeft)}
+      ref={listRef}
+      accessibilityRole="tablist"
+      aria-orientation={orientation}
+      style={[
+        looks.list,
+        pickListLook(variant, looks),
+        isInColumn && looks.listInColumn,
+        isInColumn && variant == 'default' && looks.trayInColumn,
+        isInColumn && variant == 'border' && looks.linedListInColumn,
+        isInColumn && style,
+        isInColumn == false && pickTabsLook(style),
+      ]}
+      onLayout={rememberSize}
+    >
+      {variant == 'line' && (
+        <View
+          style={[looks.baseLine, isInColumn && looks.baseLineBesidePage]}
+        />
+      )}
+
+      {variant == 'border' && isMarkerReady == false && (
+        <View
+          style={[
+            looks.baseLine,
+            looks.stillOutline,
+            isInColumn && looks.baseLineBesidePage,
+            isInColumn && looks.stillOutlineBesidePage,
+          ]}
+        />
+      )}
+
+      {marker.goal != null && list != null && (
+        <MarkerLane style={looks.markerLane}>
+          {swipedFrames == null && (
+            <TabsMarker
+              goal={marker.goal}
+              list={list}
+              pageSide={pageSide}
+              variant={variant}
+              onMove={marker.followMarker}
+            />
+          )}
+
+          {swipedFrames != null && (
+            <SwipedTabsMarker
+              frames={swipedFrames}
+              list={list}
+              pageSide={pageSide}
+              position={swipePosition}
+              selectedPage={swipedTabs?.indexOf(selectedTab ?? '') ?? 0}
+              variant={variant}
+              onMove={marker.followMarker}
+            />
+          )}
+        </MarkerLane>
+      )}
+
+      {children}
+    </View>
+  )
+
+  return (
+    <SharedTabsList value={{ variant, pageSide, marker, isMarkerReady }}>
+      {isInColumn && tabList}
+
+      {isInColumn == false && (
+        <TabsLane
+          hasTray={variant == 'default'}
+          openFrame={marker.readFrame(selectedTab ?? '')}
+          style={pickLaneLook(style)}
+        >
+          {tabList}
+        </TabsLane>
+      )}
+    </SharedTabsList>
+  )
+}
+
+interface TabsTriggerProps {
+  value: string
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  disabled?: boolean
+  count?: number | null
+  hasDot?: boolean
+  words?: SomeWords<UnreadCountWords>
+}
+
+export function TabsTrigger({
+  value,
+  children,
+  style,
+  disabled = false,
+  count = null,
+  hasDot = false,
+  words: passedWords,
+}: TabsTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
+  const { tabsId, selectedTab, orientation, rememberDisabledTab } = useTabs()
+  const { variant, marker, isMarkerReady } = useTabsList()
+
+  const isOpen = isTriggerSelected(selectedTab, value)
+  const isUnderMarker = isTriggerSelected(marker.shownValue, value)
+  const isInColumn = orientation == 'vertical'
+  const isBare = isBareVariant(variant)
+  const { onLayout, onPress, onPressIn, onPressOut } =
+    marker.readChoiceEvents(value)
+  const label = readPlainWords(children)
+  let spokenLabel: string | undefined
+
+  if (label != '') {
+    spokenLabel = readUnreadLabel({
+      label,
+      count,
+      hasDot,
+      describeUnread: words.unread,
+    })
+  }
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: both functions are new on every drawing and do the same
+  useEffect(
+    function tellDisabled() {
+      rememberDisabledTab(value, disabled)
+      marker.rememberDisabled(value, disabled)
+
+      return function forgetTab() {
+        rememberDisabledTab(value, false)
+        marker.rememberDisabled(value, false)
+      }
+    },
+    [value, disabled],
+  )
+
+  return (
+    <Pressable
+      accessibilityLabel={spokenLabel}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: isOpen, disabled }}
+      disabled={disabled}
+      hitSlop={FINGER_ROOM}
+      id={writeTabId(tabsId, value)}
+      onLayout={onLayout}
+      onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      style={function pickTriggerLook({ pressed }) {
+        return [
+          looks.trigger,
+          isBare && looks.bareTrigger,
+          isInColumn && looks.triggerInColumn,
+          isInColumn && isBare && looks.bareTriggerInColumn,
+          pressed && looks.pressedTrigger,
+          disabled && looks.disabledTrigger,
+          style,
+        ]
+      }}
+    >
+      {isOpen && isMarkerReady == false && (
+        <StillMarker isInColumn={isInColumn} variant={variant} />
+      )}
+
+      {label != '' && (
+        <Text
+          numberOfLines={1}
+          style={[
+            looks.label,
+            isUnderMarker && looks.openLabel,
+            isUnderMarker && variant == 'brand' && looks.brandLabel,
+          ]}
+        >
+          {label}
+        </Text>
+      )}
+
+      {label == '' && children}
+
+      <UnreadCount count={count} hasDot={hasDot} variant="quiet" />
+    </Pressable>
+  )
+}
+
+interface TabsContentProps {
+  value: string
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function TabsContent({ value, children, style }: TabsContentProps) {
+  const { selectedTab } = useTabs()
+
+  if (isTriggerSelected(selectedTab, value) == false) {
+    return null
+  }
+
+  return (
+    <OpenPanel style={style} tab={value}>
+      {showWords(children)}
+    </OpenPanel>
+  )
+}
+
+interface OpenPanelProps {
+  tab: string
+  children: ReactNode
+  style: StyleProp<ViewStyle>
+}
+
+function OpenPanel({ tab, children, style }: OpenPanelProps) {
+  const looks = useLooks(describeLooks)
+  const fadeScale = useFadeScale()
+  const { tabsId, orientation, hasChangedTab } = useTabs()
+  const [opacity] = useState(function createOpacity() {
+    if (hasChangedTab) {
+      return new Animated.Value(0)
+    }
+
+    return new Animated.Value(1)
+  })
+
+  useEffect(
+    function fadeIn() {
+      const fade = Animated.timing(opacity, {
+        toValue: 1,
+        duration: FADE_MILLISECONDS * fadeScale,
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      fade.start()
+
+      return function stopFade() {
+        fade.stop()
+      }
+    },
+    [fadeScale, opacity],
+  )
+
+  return (
+    <Animated.View
+      aria-labelledby={writeTabId(tabsId, tab)}
+      role="tabpanel"
+      style={[
+        orientation == 'vertical' && looks.panelBesideTabs,
+        style,
+        { opacity },
+      ]}
+    >
+      {children}
+    </Animated.View>
+  )
+}
+
+export function isTriggerSelected(
+  selectedTab: string | null,
+  triggerTab: string,
+): boolean {
+  return selectedTab == triggerTab
+}
+
+function useTabs(): TabsState {
+  const tabs = useContext(SharedTabs)
+
+  if (tabs == null) {
+    throw new Error('Put TabsList, TabsTrigger and TabsContent inside Tabs.')
+  }
+
+  return tabs
+}
+
+function useTabsList(): TabsListState {
+  const tabsList = useContext(SharedTabsList)
+
+  if (tabsList == null) {
+    throw new Error('Put TabsTrigger inside TabsList.')
+  }
+
+  return tabsList
+}
+
+function isTabsContent(
+  part: ReactNode,
+): part is ReactElement<TabsContentProps> {
+  return isValidElement(part) && part.type == TabsContent
+}
+
+// A phone only draws words inside a Text.
+function showWords(children: ReactNode): ReactNode {
+  if (typeof children == 'string') {
+    return <PanelWords>{children}</PanelWords>
+  }
+
+  return children
+}
+
+function PanelWords({ children }: { children: string }) {
+  const looks = useLooks(describeLooks)
+
+  return <Text style={looks.panelWords}>{children}</Text>
+}
+
+// "Step {number}" arrives as two parts. Empty when there is more than words.
+function readPlainWords(children: ReactNode): string {
+  const parts = Children.toArray(children)
+  const hasOnlyWords = parts.every(function isWord(part) {
+    return typeof part == 'string' || typeof part == 'number'
+  })
+
+  if (hasOnlyWords) {
+    return parts.join('')
+  }
+
+  return ''
+}
+
+// With a height of its own, every page fills what is left of it.
+function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
+  const { height, flex, flexGrow } = StyleSheet.flatten(style) ?? {}
+
+  return height != null || (flex ?? 0) > 0 || (flexGrow ?? 0) > 0
+}
+
+function pickPageSide(isInColumn: boolean, isRightToLeft: boolean): PageSide {
+  if (isInColumn == false) {
+    return 'below'
+  }
+
+  if (isRightToLeft) {
+    return 'left'
+  }
+
+  return 'right'
+}
+
+function pickArrowAxis(orientation: TabsOrientation) {
+  if (orientation == 'vertical') {
+    return 'down'
+  }
+
+  return 'sideways'
+}
+
+// The marker follows a finger once every page's tab is measured.
+function readSwipedFrames(
+  swipedTabs: readonly string[] | null,
+  marker: MarkerChoices,
+): readonly MarkerFrame[] | null {
+  if (swipedTabs == null) {
+    return null
+  }
+
+  const frames: MarkerFrame[] = []
+
+  for (const tab of swipedTabs) {
+    const frame = marker.readFrame(tab)
+
+    if (frame == null) {
+      return null
+    }
+
+    frames.push(frame)
+  }
+
+  return frames
+}
+
+// Only words, without a plate or a tray. They start where the page starts.
+function isBareVariant(variant: TabsListVariant): boolean {
+  return variant == 'line' || variant == 'underline' || variant == 'minimal'
+}
+
+function pickListLook(variant: TabsListVariant, looks: Looks) {
+  if (variant == 'default') {
+    return looks.tray
+  }
+
+  if (variant == 'border') {
+    return looks.linedList
+  }
+
+  if (isBareVariant(variant)) {
+    return looks.bareList
+  }
+
+  return looks.plates
+}
+
+const FADE_MILLISECONDS = 180
+const FINGER_ROOM = { top: 4, bottom: 4 }
+const WORD_GAP = 20
+
+function describeLooks(design: Design) {
+  const tabCorner = readTabCorner(design)
+
+  const looks = StyleSheet.create({
+    tabs: {
+      gap: design.actionGap,
+      minWidth: 0,
+    },
+    tabsBesidePage: {
+      columnGap: design.dialogGap,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+    },
+    panelBesideTabs: {
+      flex: 1,
+      minWidth: 0,
+    },
+    panelWords: {
+      color: design.foreground,
+      fontSize: design.bodySize,
+    },
+    list: {
+      flexGrow: 1,
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    listInColumn: {
+      flexGrow: 0,
+      flexDirection: 'column',
+      rowGap: 0,
+    },
+    tray: {
+      paddingHorizontal: TRAY_EDGE,
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusLarge,
+    },
+    trayInColumn: {
+      paddingHorizontal: 0,
+      paddingVertical: TRAY_EDGE,
+    },
+    // Room for the foot of the first and the last tab.
+    linedList: {
+      paddingHorizontal: tabCorner,
+    },
+    linedListInColumn: {
+      paddingHorizontal: 0,
+      paddingVertical: tabCorner,
+    },
+    bareList: {
+      gap: WORD_GAP,
+    },
+    plates: {
+      gap: TRAY_EDGE,
+    },
+    markerLane: {
+      alignItems: 'stretch',
+      justifyContent: 'flex-start',
+    },
+    baseLine: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      bottom: 0,
+      height: UNDERLINE_WIDTH,
+      backgroundColor: design.border,
+    },
+    baseLineBesidePage: {
+      start: 'auto',
+      top: 0,
+      height: 'auto',
+      width: UNDERLINE_WIDTH,
+    },
+    stillOutline: {
+      height: OUTLINE_WIDTH,
+      backgroundColor: design.foreground,
+    },
+    stillOutlineBesidePage: {
+      height: 'auto',
+      width: OUTLINE_WIDTH,
+    },
+    trigger: {
+      flexGrow: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: design.actionGap,
+      minHeight: design.controlHeight,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusMedium,
+      // The list cuts off what stands out, so the ring of the keyboard is inside.
+      outlineOffset: -2,
+    },
+    triggerInColumn: {
+      flexGrow: 0,
+      justifyContent: 'flex-start',
+    },
+    bareTrigger: {
+      flexGrow: 0,
+      paddingHorizontal: 0,
+    },
+    bareTriggerInColumn: {
+      paddingEnd: design.dialogGap,
+    },
+    pressedTrigger: {
+      opacity: 0.6,
+    },
+    disabledTrigger: {
+      opacity: design.disabledOpacity,
+    },
+    label: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      // One line that may end in dots cuts off a g that hangs lower than this.
+      lineHeight: design.labelSize + 6,
+      fontWeight: '500',
+    },
+    openLabel: {
+      color: design.foreground,
+    },
+    brandLabel: {
+      color: design.primaryForeground,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+prepareLooks(describeLooks)

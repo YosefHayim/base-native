@@ -16,7 +16,36 @@
     "verbatimModuleSyntax": true,
     "paths": {
       "@/*": ["./src/*"],
-      "touchmade/*": ["../../packages/ui/src/*"]
+      "touchmade/*": [
+        "../../packages/ui/src/*",
+        "../../packages/ui/src/design/*",
+        "../../packages/ui/src/hooks/*",
+        "../../packages/ui/src/device/*",
+        "../../packages/ui/src/motion/*",
+        "../../packages/ui/src/buttons/*",
+        "../../packages/ui/src/theme/*",
+        "../../packages/ui/src/fields/*",
+        "../../packages/ui/src/choices/*",
+        "../../packages/ui/src/sliders/*",
+        "../../packages/ui/src/dates-and-times/*",
+        "../../packages/ui/src/navigation/*",
+        "../../packages/ui/src/overlays/*",
+        "../../packages/ui/src/feedback/*",
+        "../../packages/ui/src/lists-and-tables/*",
+        "../../packages/ui/src/charts/*",
+        "../../packages/ui/src/maps-and-places/*",
+        "../../packages/ui/src/shop/*",
+        "../../packages/ui/src/people/*",
+        "../../packages/ui/src/words-and-labels/*",
+        "../../packages/ui/src/icons/*",
+        "../../packages/ui/src/illustrations/*",
+        "../../packages/ui/src/media/*",
+        "../../packages/ui/src/layout/*",
+        "../../packages/ui/src/chat/*",
+        "../../packages/ui/src/ai/*",
+        "../../packages/ui/src/play/*",
+        "../../packages/ui/src/screens/*"
+      ]
     }
   },
   "include": ["src", "public", ".rnstorybook", ".storybook"]

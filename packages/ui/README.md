@@ -81,9 +81,9 @@ npx expo install react-native-svg
 Then use them like any other file of yours. The design belongs around the whole app.
 
 ```tsx
-import { Button } from './components/ui/button'
-import { createDesign } from './components/ui/design'
-import { DesignProvider } from './components/ui/design-provider'
+import { Button } from './components/ui/buttons/button'
+import { createDesign } from './components/ui/design/design'
+import { DesignProvider } from './components/ui/design/design-provider'
 
 const design = createDesign({ brand: '#b4532a', corners: 'round' })
 

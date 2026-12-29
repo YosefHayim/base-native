@@ -49,7 +49,7 @@
       "component": {
         "label": "Every button",
         "line": "Now you open the file. I made this one 56 high instead of the usual height, and both buttons grew while the switch stayed as it was.",
-        "file": "components/ui/button.tsx",
+        "file": "components/ui/buttons/button.tsx",
         "code": "sizeMedium: {\n  height: 56,\n  paddingHorizontal: design.buttonPaddingHorizontal,\n},"
       }
     }
@@ -65,17 +65,17 @@
       "missing": {
         "label": "New file",
         "line": "A file you don't have yet is written, and you see its name.",
-        "output": "src/components/ui/button-status.tsx"
+        "output": "src/components/ui/buttons/button-status.tsx"
       },
       "changed": {
         "label": "Different file",
         "line": "It stays exactly as it is. The command can't know if you changed it or if it's just from an older version, it only sees that it's different, so it leaves that to you.",
-        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --replace"
+        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/buttons/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --replace"
       },
       "replace": {
         "label": "With --replace",
         "line": "Now it takes the new version of every file this component uses, also the ones you changed. Your commit from before still has your lines.",
-        "output": "$ npx touchmade@latest add button --replace\nsrc/components/ui/button.tsx"
+        "output": "$ npx touchmade@latest add button --replace\nsrc/components/ui/buttons/button.tsx"
       }
     },
     "after": [
