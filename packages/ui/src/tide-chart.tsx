@@ -458,7 +458,7 @@ function describeLooks(design: Design) {
       minHeight: 44,
       gap: 1,
       paddingVertical: 8,
-      paddingHorizontal: 8,
+      paddingHorizontal: 6,
       borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusLarge,
@@ -478,6 +478,7 @@ function describeLooks(design: Design) {
       fontSize: 14,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
+      letterSpacing: -0.4,
       lineHeight: 19,
     },
   })

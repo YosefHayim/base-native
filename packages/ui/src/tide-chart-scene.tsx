@@ -90,6 +90,7 @@ const SUN_SIZE = 26
 // The sea is a real thing with its own colors, the same in light and dark.
 const SEA_TOP = '#3d8fa6'
 const SEA_DEEP = '#123f5c'
+const STAFF_WHITE = '#f4f1e8'
 const BUOY_RED = '#d6402b'
 const BUOY_LIGHT = '#ffd166'
 
@@ -499,7 +500,7 @@ function placeMinute(minute: number) {
   return `${(minute / MINUTES_IN_DAY) * 100}%` as const
 }
 
-export function placeHeight(
+function placeHeight(
   height: number,
   { lowest, highest }: TideScale,
   { lowLine, highLine }: TideSceneSize,
@@ -653,7 +654,7 @@ const looks = StyleSheet.create({
   staffBoard: {
     borderTopStartRadius: 3,
     borderTopEndRadius: 3,
-    backgroundColor: '#f4f1e8',
+    backgroundColor: STAFF_WHITE,
   },
   staffMark: {
     height: 14,

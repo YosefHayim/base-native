@@ -184,6 +184,7 @@ export type CatalogueHref =
   | '/components/savings-jar'
   | '/components/sun-path'
   | '/components/tide-chart'
+  | '/components/punch-card'
   | '/components/departure-board'
   | '/components/approval-card'
   | '/components/thinking-trail'
@@ -554,6 +555,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Savings jar', '/components/savings-jar'),
   createLiveCard('Sun path', '/components/sun-path'),
   createLiveCard('Tide chart', '/components/tide-chart'),
+  createLiveCard('Punch card', '/components/punch-card'),
   createLiveCard('Departure board', '/components/departure-board'),
   createLiveCard('Approval card', '/components/approval-card'),
   createLiveCard('Thinking trail', '/components/thinking-trail'),

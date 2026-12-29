@@ -2190,6 +2190,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       suggestionList: 'Suggestions',
     },
+    punchCard: {
+      punchesLeft(count: number) {
+        return `${count} to go`
+      },
+      cardFull: 'Card full',
+      // Only heard, with a screen reader.
+      punchesOf(count: number, total: number) {
+        return `${count} of ${total} punched`
+      },
+      howToPunch: 'Punches the next hole',
+    },
     questionsScreen: {
       skip: 'Skip',
       next: 'Continue',

@@ -1091,6 +1091,11 @@
       "kilobytes": 130,
       "needsSvg": true
     },
+    "npx touchmade add punch-card": {
+      "files": 28,
+      "kilobytes": 111,
+      "needsSvg": true
+    },
     "npx touchmade add qr-code": {
       "files": 18,
       "kilobytes": 93,

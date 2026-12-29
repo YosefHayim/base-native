@@ -219,6 +219,7 @@ import { ProgressStepsSample } from './samples/progress-steps-sample'
 import { ProjectTimelineSample } from './samples/project-timeline-sample'
 import { PromptSuggestionsSample } from './samples/prompt-suggestions-sample'
 import { PullToRefreshSample } from './samples/pull-to-refresh-sample'
+import { PunchCardSample } from './samples/punch-card-sample'
 import { QrCodeSample } from './samples/qr-code-sample'
 import { QuestionnaireSample } from './samples/questionnaire-sample'
 import { QuestionsScreenSample } from './samples/questions-screen-sample'
@@ -516,6 +517,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/savings-jar': SavingsJarSample,
   '/components/sun-path': SunPathSample,
   '/components/tide-chart': TideChartSample,
+  '/components/punch-card': PunchCardSample,
   '/components/departure-board': DepartureBoardSample,
   '/components/approval-card': ApprovalCardSample,
   '/components/thinking-trail': ThinkingTrailSample,

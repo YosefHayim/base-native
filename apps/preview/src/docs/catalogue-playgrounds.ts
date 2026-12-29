@@ -217,6 +217,7 @@ import { progressStepsPlayground } from './playgrounds/progress-steps'
 import { projectTimelinePlayground } from './playgrounds/project-timeline'
 import { promptSuggestionsPlayground } from './playgrounds/prompt-suggestions'
 import { pullToRefreshPlayground } from './playgrounds/pull-to-refresh'
+import { punchCardPlayground } from './playgrounds/punch-card'
 import { qrCodePlayground } from './playgrounds/qr-code'
 import { questionnairePlayground } from './playgrounds/questionnaire'
 import { questionsScreenPlayground } from './playgrounds/questions-screen'
@@ -622,6 +623,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/streak-map': streakMapPlayground,
   '/components/sun-path': sunPathPlayground,
   '/components/tide-chart': tideChartPlayground,
+  '/components/punch-card': punchCardPlayground,
   '/components/swipe-action': swipeActionPlayground,
   '/components/switch': switchPlayground,
   '/components/tab-bar': tabBarPlayground,

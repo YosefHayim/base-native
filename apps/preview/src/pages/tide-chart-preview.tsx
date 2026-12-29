@@ -1,3 +1,4 @@
+import { View } from 'react-native'
 import { DirectionProvider } from 'touchmade/direction'
 import { TideChart } from 'touchmade/tide-chart'
 
@@ -34,16 +35,18 @@ export function TideChartPreview() {
 
       <SampleGroup note={copy.unitNote} title={copy.unitTitle}>
         <SampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
-          <DirectionProvider direction="rtl" entrance="none" style={wholeWidth}>
-            <TideChart
-              defaultValue={1130}
-              formatHeight={writeHebrewMeters}
-              labels={hebrewWords}
-              readings={ashdodTides}
-              sunrise={341}
-              sunset={1175}
-            />
-          </DirectionProvider>
+          <View style={wholeWidth}>
+            <DirectionProvider direction="rtl" entrance="none">
+              <TideChart
+                defaultValue={1130}
+                formatHeight={writeHebrewMeters}
+                labels={hebrewWords}
+                readings={ashdodTides}
+                sunrise={341}
+                sunset={1175}
+              />
+            </DirectionProvider>
+          </View>
         </SampleCase>
 
         <SampleCase api={copy.unitApi} name={copy.unitName} span="half">
@@ -127,7 +130,7 @@ const ashdodTides = [
   { minute: 1690, height: 0.07 },
 ]
 
-const wholeWidth = { width: 340, maxWidth: '100%' } as const
+const wholeWidth = { width: '100%' } as const
 
 const hebrewWords = {
   tideOfDay: 'הגאות באשדוד',

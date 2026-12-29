@@ -166,6 +166,22 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { press: 'Save' },
     { wait: 1600 },
   ],
+  'tide-chart': [
+    { wait: 500 },
+    { pushSlider: 0, key: 'ArrowRight', times: 30 },
+    { wait: 900 },
+    { pushSlider: 0, key: 'ArrowLeft', times: 30 },
+    { wait: 700 },
+  ],
+  'punch-card': [
+    { wait: 700 },
+    { pressPart: '[role=button]' },
+    { wait: 1200 },
+    { pressPart: '[role=button]' },
+    { wait: 1200 },
+    { pressPart: '[role=button]' },
+    { wait: 1900 },
+  ],
   'tear-ticket': [
     { wait: 700 },
     {
