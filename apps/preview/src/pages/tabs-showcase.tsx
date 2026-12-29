@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface RecipePart {
   name: string
@@ -15,7 +16,7 @@ export function TabsShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.summary}>{copy.showcaseSummary}</Text>
       </View>
 
@@ -59,12 +60,6 @@ function showLine(line: string, position: number) {
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   summary: {
     color: design.mutedForeground,

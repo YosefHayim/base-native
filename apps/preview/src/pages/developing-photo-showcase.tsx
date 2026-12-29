@@ -6,6 +6,7 @@ import { DevelopingPhoto } from 'touchmade/developing-photo'
 
 import copy from '@/copy/developing-photo.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { LighthousePicture } from '@/pages/developing-photo-lighthouse'
 
 export function DevelopingPhotoShowcase() {
@@ -43,7 +44,7 @@ export function DevelopingPhotoShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+        <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcase.prompt}</Text>
       </View>
 
@@ -97,12 +98,6 @@ const STEP_MILLISECONDS = 900
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     flexShrink: 1,

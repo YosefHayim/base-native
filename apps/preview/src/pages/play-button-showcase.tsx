@@ -5,13 +5,14 @@ import { PlayButton, type PlayMarkKind } from 'touchmade/play-button'
 
 import copy from '@/copy/play-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function PlayButtonShowcase() {
   const [playingPhrase, setPlayingPhrase] = useState('')
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       {copy.showcasePhrases.map(function showPhrase(phrase) {
         const isPlaying = phrase.spoken == playingPhrase
@@ -52,12 +53,6 @@ function readMark(isPlaying: boolean): PlayMarkKind {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   phrase: {
     flexDirection: 'row',
     alignItems: 'center',

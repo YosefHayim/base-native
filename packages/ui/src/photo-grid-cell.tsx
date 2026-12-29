@@ -4,7 +4,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
 } from 'react'
 import {
   Animated,
@@ -12,6 +11,7 @@ import {
   Platform,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -58,9 +58,7 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const cellRef = useRef<ComponentRef<typeof View>>(null)
-  const [choice] = useState(function createChoice() {
-    return new Animated.Value(Number(isChosen))
-  })
+  const choice = useAnimatedValue(Number(isChosen))
 
   // Drawn once, so choosing hundreds of photos never draws a picture again.
   const picture = useMemo(

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -64,9 +65,7 @@ export function LocationPicture({
     target = 1
   }
 
-  const [spread] = useState(function startSpread() {
-    return new Animated.Value(target)
-  })
+  const spread = useAnimatedValue(target)
 
   useEffect(
     function openOrCloseTheArea() {

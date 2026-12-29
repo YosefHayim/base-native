@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // A time is minutes after midnight, so 9:30 is 570.
 export interface AgendaTimes {
   from: number
@@ -216,8 +218,4 @@ export function writeTime(minute: number): string {
   const minutes = String(minute % 60).padStart(2, '0')
 
   return `${hours}:${minutes}`
-}
-
-function keepBetween(minute: number, earliest: number, latest: number): number {
-  return Math.max(earliest, Math.min(latest, minute))
 }

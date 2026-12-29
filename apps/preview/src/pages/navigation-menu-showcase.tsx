@@ -12,6 +12,7 @@ import {
 
 import copy from '@/copy/navigation-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface MuseumPage {
   name: string
@@ -82,7 +83,7 @@ export function NavigationMenuShowcase() {
         </View>
 
         <View style={looks.page}>
-          <Text style={looks.heading}>{openPage.name}</Text>
+          <ShowcaseTitle>{openPage.name}</ShowcaseTitle>
           <Text style={looks.line}>{openPage.line}</Text>
         </View>
       </ShowcaseSheet>
@@ -111,12 +112,6 @@ const looks = StyleSheet.create({
   },
   page: {
     gap: 6,
-  },
-  heading: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

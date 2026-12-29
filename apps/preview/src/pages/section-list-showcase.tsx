@@ -9,6 +9,7 @@ import {
 
 import copy from '@/copy/section-list.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const ALPHABET = Array.from(copy.alphabet)
 
@@ -18,7 +19,7 @@ export function SectionListShowcase() {
   return (
     <View style={looks.sheet}>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text accessibilityLiveRegion="polite" style={looks.line}>
           {writeChosenSinger(chosenSinger)}
         </Text>
@@ -70,12 +71,6 @@ const looks = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 20,
     paddingBottom: 16,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -5,6 +5,7 @@ import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/showcases.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface SettingProps {
   label: string
@@ -16,7 +17,7 @@ interface SettingProps {
 export function SwitchShowcase() {
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.notificationsTitle}</Text>
+      <ShowcaseTitle>{copy.notificationsTitle}</ShowcaseTitle>
 
       <Setting label={copy.messages} line={copy.messagesLine} startsOn={true} />
       <Setting
@@ -56,12 +57,6 @@ function Setting({ label, line, startsOn, isLocked = false }: SettingProps) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   setting: {
     flexDirection: 'row',
     alignItems: 'center',

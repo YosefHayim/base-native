@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import { createFlock, type FlockOfBirds, moveFlock } from './flock-birds'
 import { drawFlock } from './flock-picture'
 import type { VoiceOrbState } from './voice-orb-motion'
@@ -20,11 +20,9 @@ interface Conversation {
 }
 
 function play(flock: FlockOfBirds, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    moveFlock(flock, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    moveFlock(flock, { state, level, ...frame })
+  })
 }
 
 function countBirds(flock: FlockOfBirds, side: number): number {

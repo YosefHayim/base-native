@@ -11,12 +11,10 @@ import {
 import {
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Platform,
   type PointerEvent,
   ScrollView,
   type StyleProp,
@@ -26,7 +24,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
 import type { SharedWords } from './language'
@@ -46,6 +43,7 @@ import { pickNextColumns } from './photo-grid-zoom'
 import { readFingerOnScreen, useStillPage } from './reorder-list-page'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -172,7 +170,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
     noPhotos: emptyLabel,
     chosenCount: formatCount,
   })
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
   const [storedIds, setStoredIds] = useState(defaultValue)
@@ -828,17 +826,6 @@ function mirrorKey(key: string, isRightToLeft: boolean) {
 
 function keepTouch() {
   return false
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const NOTHING_CHOSEN: readonly string[] = []

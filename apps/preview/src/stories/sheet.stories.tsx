@@ -18,6 +18,7 @@ import copy from '@/copy/sheet.json'
 import { SheetPreview } from '@/pages/sheet-preview'
 import { SheetShowcase } from '@/pages/sheet-showcase'
 import { dragSlowly } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const LOWEST_PERCENT = '40'
 const HIGHEST_PERCENT = '90'
@@ -138,12 +139,6 @@ async function openByTrigger({ canvas, userEvent }: PlayStep, name: string) {
 
   // The drawing follows the finger only once the sheet has arrived.
   await wait(PAUSE_MILLISECONDS * 3)
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(finishWaiting) {
-    setTimeout(finishWaiting, milliseconds)
-  })
 }
 
 async function dragHandle(draggedDown: number) {

@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import copy from '@/copy/sign-up-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const meta: Meta<typeof SignUpScreen> = {
   title: 'Sign up screen',
@@ -30,10 +31,6 @@ async function sayTaken(newAccount: { email: string }) {
 
 async function loseConnection() {
   throw new Error('No connection')
-}
-
-async function waitForever() {
-  await new Promise(function neverFinish() {})
 }
 
 async function fillEverything({ canvas, userEvent }: PlayStep) {

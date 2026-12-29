@@ -11,7 +11,7 @@ import { expect, fn, mocked, spyOn, waitFor } from 'storybook/test'
 import { CheckoutScreen, type PaymentAnswer } from 'touchmade/checkout-screen'
 
 import shop from '@/copy/buying-flow.json'
-
+import { wait, waitForever } from '@/stories/wait'
 import { leavesAfterBackPress, pretendToBeAndroid } from './android-back-button'
 
 const bowls = { id: 'bowl', title: 'Speckled bowl', price: 3800, quantity: 2 }
@@ -51,9 +51,7 @@ async function takePayment(): Promise<PaymentAnswer> {
 }
 
 async function takePaymentSlowly(): Promise<PaymentAnswer> {
-  await new Promise(function waitALittle(resolve) {
-    setTimeout(resolve, 200)
-  })
+  await wait(200)
 
   return { status: 'paid' }
 }
@@ -68,7 +66,7 @@ async function answerWithError(): Promise<PaymentAnswer> {
 }
 
 async function neverAnswer(): Promise<PaymentAnswer> {
-  await new Promise(function wait() {})
+  await waitForever()
 
   return { status: 'unsure' }
 }
@@ -226,9 +224,7 @@ async function payTheNextOrder({ canvas, userEvent, args }: PlayStep) {
 async function keepTheNextOrder({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
   await userEvent.click(canvas.getByRole('button', { name: 'Next order' }))
-  await new Promise(function waitForOldAnswer(resolve) {
-    setTimeout(resolve, 500)
-  })
+  await wait(500)
 
   await expect(args.onPaymentChange).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({ status: 'paying', orderId: '4821' }),

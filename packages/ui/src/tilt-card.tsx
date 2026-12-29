@@ -11,6 +11,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -68,9 +69,7 @@ export function TiltCard({
   const timeScale = useTimeScale()
   const [box, setBox] = useState({ width: 0, height: 0 })
   const { frame, across, down, strength, touches } = useTilt(listenToPhone)
-  const [pressScale] = useState(function createPressScale() {
-    return new Animated.Value(1)
-  })
+  const pressScale = useAnimatedValue(1)
 
   const sharedTilt = useMemo(
     function shareTilt() {
@@ -128,12 +127,12 @@ export function TiltCard({
   }
 
   const inside = (
-    <TiltContext.Provider value={sharedTilt}>
+    <TiltContext value={sharedTilt}>
       {children}
       {hasLight && (
         <CardLight across={across} box={box} down={down} strength={strength} />
       )}
-    </TiltContext.Provider>
+    </TiltContext>
   )
 
   return (

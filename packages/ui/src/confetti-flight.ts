@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type ConfettiPattern = 'burst' | 'cannons' | 'rain'
 
 export type ConfettiShape = 'strip' | 'square' | 'dot' | 'ribbon'
@@ -77,9 +79,8 @@ export function readConfettiMilliseconds(pattern: ConfettiPattern): number {
 
 export function limitConfettiCount(count: number): number {
   const wholeCount = Math.round(count)
-  const cappedCount = Math.min(wholeCount, LARGEST_CONFETTI_COUNT)
 
-  return Math.max(cappedCount, 0)
+  return keepBetween(wholeCount, 0, LARGEST_CONFETTI_COUNT)
 }
 
 export function planConfettiFlights(plan: ConfettiPlan): ConfettiFlight[] {

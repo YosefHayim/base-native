@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  listFileIconKinds,
-  readFileArtwork,
-  readFileIconSide,
-} from './file-icon'
+import { listFileIconKinds, readFileArtwork } from './file-icon'
 
 const TONES = ['default', 'gray', 'solid'] as const
 
@@ -83,22 +79,6 @@ function keepsGrayDifferentFromDefault() {
   expect(gray).not.toBe(plain)
 }
 
-function returnsTheSmallSide() {
-  expect(readFileIconSide('sm')).toBe(24)
-}
-
-function returnsTheMediumSide() {
-  expect(readFileIconSide('md')).toBe(40)
-}
-
-function returnsTheLargeSide() {
-  expect(readFileIconSide('lg')).toBe(48)
-}
-
-function returnsTheExtraLargeSide() {
-  expect(readFileIconSide('xl')).toBe(64)
-}
-
 function listsTheRegisteredKinds() {
   const kinds = listFileIconKinds()
 
@@ -148,12 +128,4 @@ function describeReadFileArtwork() {
   test('takes the colors of the design', takesTheColorsOfTheDesign)
 }
 
-function describeReadFileIconSide() {
-  test('returns the small side', returnsTheSmallSide)
-  test('returns the medium side', returnsTheMediumSide)
-  test('returns the large side', returnsTheLargeSide)
-  test('returns the extra large side', returnsTheExtraLargeSide)
-}
-
 describe('readFileArtwork', describeReadFileArtwork)
-describe('readFileIconSide', describeReadFileIconSide)

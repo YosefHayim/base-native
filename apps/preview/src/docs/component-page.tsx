@@ -48,7 +48,6 @@ export interface ComponentReference {
 interface ComponentPageProps {
   title: string
   description: string
-  previewPath: string
   // None for a component without settings.
   playground: Playground | null
   reference: ComponentReference
@@ -78,6 +77,8 @@ const sectionsWithoutAnswers = sectionsWithAnswers.filter(
 export function ComponentPage(props: ComponentPageProps) {
   const { title, playground, reference, answers, showcase, children } = props
   const pathname = usePathname()
+  // The address already names the next page while this one is still shown.
+  const [ownPathname] = useState(pathname)
   const isInDevice = useIsInDevice()
   const isInPreviewRoom = useIsInPreviewRoom()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
@@ -86,7 +87,7 @@ export function ComponentPage(props: ComponentPageProps) {
   const sourceFileName = reference.installCommand.split(' ').at(-1)
 
   if (isInPreviewRoom) {
-    const name = props.previewPath.replace('/preview/', '')
+    const name = ownPathname.replace('/components/', '')
 
     return <RoomPiece name={name}>{showcase}</RoomPiece>
   }

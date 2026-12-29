@@ -7,6 +7,7 @@ import { TapeMeasure } from 'touchmade/tape-measure'
 
 import copy from '@/copy/tape-measure.json'
 import { TapeMeasureShowcase } from '@/pages/tape-measure-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Tape measure',
@@ -18,12 +19,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
-
-function waitForFrame() {
-  return new Promise(function waitForPaint(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
 
 async function setHeightByKeyAndSwitchUnit({ canvas, userEvent }: PlayStep) {
   const tape = canvas.getByRole('slider', { name: copy.showcaseLabel })
@@ -48,8 +43,7 @@ async function setHeightByKeyAndSwitchUnit({ canvas, userEvent }: PlayStep) {
 async function pullTheTape({ canvas }: PlayStep) {
   const tape = canvas.getByRole('slider', { name: copy.showcaseLabel })
 
-  await waitForFrame()
-  await waitForFrame()
+  await waitForTwoFrames()
 
   const place = tape.getBoundingClientRect()
   const startX = place.left + place.width / 2

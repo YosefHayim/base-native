@@ -5,6 +5,7 @@ import { GroupedBars } from 'touchmade/grouped-bars'
 import copy from '@/copy/grouped-bars.json'
 import { GroupedBarsPreview } from '@/pages/grouped-bars-preview'
 import { GroupedBarsShowcase } from '@/pages/grouped-bars-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Grouped bars',
@@ -77,8 +78,7 @@ async function dragTheFrame({ canvas }: PlayStep) {
   await expect(frame).toHaveAttribute('aria-valuetext', '12 Apr - 31 May')
 
   // The strip finds its place in the first two pictures.
-  await new Promise(requestAnimationFrame)
-  await new Promise(requestAnimationFrame)
+  await waitForTwoFrames()
 
   const place = frame.getBoundingClientRect()
   const clientX = place.left + place.width / 2

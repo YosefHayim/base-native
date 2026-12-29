@@ -5,6 +5,7 @@ import type {
   NativeSyntheticEvent,
   ScrollView,
 } from 'react-native'
+import { keepBetween } from './keep-between'
 
 import {
   readPageElement,
@@ -65,7 +66,7 @@ export function useListScroll({
       lowestTop = Math.min(lowestTop, windowBottom - height)
     }
 
-    return Math.max(Math.min(top, lowestTop), highestTop)
+    return keepBetween(top, highestTop, Math.max(lowestTop, highestTop))
   }
 
   function showRow({ top, height }: RowPlace) {

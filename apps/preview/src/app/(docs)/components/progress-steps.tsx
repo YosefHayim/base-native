@@ -1,15 +1,33 @@
 import copy from '@/copy/progress-steps.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ProgressStepsPage } from '@/pages/progress-steps-page'
+import { progressStepsPlayground } from '@/docs/playgrounds/progress-steps'
+import { ProgressStepsPreview } from '@/pages/progress-steps-preview'
+import { ProgressStepsShowcase } from '@/pages/progress-steps-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Progress steps',
+    copy.title,
     '/components/progress-steps',
     copy.description,
   )
 }
 
-export default function ProgressStepsRoute() {
-  return <ProgressStepsPage />
+export default function ProgressStepsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={progressStepsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ProgressStepsShowcase />}
+      title={copy.title}
+    >
+      <ProgressStepsPreview />
+    </ComponentPage>
+  )
 }

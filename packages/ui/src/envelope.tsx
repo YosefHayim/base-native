@@ -6,6 +6,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -110,13 +111,9 @@ export function Envelope({
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
   const isOpen = open ?? isOpenByPress
 
-  const [openingTime] = useState(function createOpeningTime() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openingTime = useAnimatedValue(Number(isOpen))
 
-  const [pressDepth] = useState(function createPressDepth() {
-    return new Animated.Value(0)
-  })
+  const pressDepth = useAnimatedValue(0)
 
   useEffect(
     function openOrClose() {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -6,6 +6,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -55,9 +56,7 @@ export function FilmHandle({ handle, held, ...movable }: TrimHandleProps) {
   const timeScale = useTimeScale()
   const spokenProps = useSpokenSlider(movable)
   const share = readShare(movable.seconds, movable.duration)
-  const [hold] = useState(function createHold() {
-    return new Animated.Value(0)
-  })
+  const hold = useAnimatedValue(0)
 
   useEffect(
     function answerFinger() {
@@ -112,9 +111,7 @@ export function Playhead({
   const spokenProps = useSpokenSlider(movable)
   const { seconds, duration } = movable
   const lastSeconds = useRef(seconds)
-  const [shownSeconds] = useState(function createShownSeconds() {
-    return new Animated.Value(seconds)
-  })
+  const shownSeconds = useAnimatedValue(seconds)
 
   useEffect(
     function followPlayer() {

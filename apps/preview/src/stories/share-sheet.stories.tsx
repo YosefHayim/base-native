@@ -3,6 +3,7 @@ import { expect, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/share-sheet.json'
 import { ShareSheetShowcase } from '@/pages/share-sheet-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Share sheet',
@@ -31,9 +32,7 @@ async function sendToNoa({ canvas, canvasElement, userEvent }: PlayStep) {
   await userEvent.click(noa)
 
   // Long enough for a wrong second send to arrive.
-  await new Promise(function waitOneSend(finish) {
-    setTimeout(finish, 900)
-  })
+  await wait(900)
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(canvas.getByText('Sent to Noa')).toBeInTheDocument()
 }

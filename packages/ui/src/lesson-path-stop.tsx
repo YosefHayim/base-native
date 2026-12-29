@@ -1,5 +1,12 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -188,9 +195,7 @@ function pickIcon(step: LessonStep, state: LessonStepState): IconName | null {
 function BreathingLight() {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [breath] = useState(function createBreath() {
-    return new Animated.Value(0)
-  })
+  const breath = useAnimatedValue(0)
 
   useEffect(
     function breathe() {

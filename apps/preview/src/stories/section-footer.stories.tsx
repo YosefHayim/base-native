@@ -6,6 +6,7 @@ import { SectionFooter } from 'touchmade/section-footer'
 import copy from '@/copy/section-footer.json'
 import { SectionFooterPreview } from '@/pages/section-footer-preview'
 import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Section footer',
@@ -98,9 +99,7 @@ function PriceListOnSlowServer() {
   }
 
   function saveSlowly() {
-    return new Promise<void>(function answerLater(resolve) {
-      setTimeout(resolve, 1500)
-    })
+    return wait(1500)
   }
 
   return <SectionFooter changes={changes} onSave={saveSlowly} onUndo={undo} />

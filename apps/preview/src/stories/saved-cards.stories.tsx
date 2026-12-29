@@ -12,6 +12,7 @@ import {
   walletDay,
   workCard,
 } from '@/pages/saved-cards-wallet'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Saved cards',
@@ -123,12 +124,6 @@ async function loseTheRowWhileUndoing({ canvas, userEvent, args }: PlayStep) {
 
   await userEvent.click(canvas.getByRole('button', { name: BRING_ALL }))
   await expect(canvas.queryByRole('radio', { name: DAILY_NAME })).toBeNull()
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function waitForIt(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function removeDailyCard({ canvas, userEvent }: PlayStep) {

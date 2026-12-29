@@ -5,6 +5,7 @@ import { BreathPacer } from 'touchmade/breath-pacer'
 import copy from '@/copy/breath-pacer.json'
 import { BreathPacerPreview } from '@/pages/breath-pacer-preview'
 import { BreathPacerShowcase } from '@/pages/breath-pacer-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Breath pacer',
@@ -97,9 +98,7 @@ async function stayFinished() {
     await expect(tellFinish).toHaveBeenCalledTimes(1)
   }, longWait)
 
-  await new Promise(function waitForAnotherRound(finish) {
-    setTimeout(finish, 3400)
-  })
+  await wait(3400)
 
   await expect(tellRoundEnd).toHaveBeenCalledTimes(1)
 }

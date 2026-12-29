@@ -5,24 +5,16 @@ import {
   useEffect,
   useState,
 } from 'react'
-import {
-  Animated,
-  Easing,
-  I18nManager,
-  Platform,
-  StyleSheet,
-  View,
-} from 'react-native'
-
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import {
   type CalendarPage,
   type PageMovement,
   readPageMovement,
   writePageKey,
 } from './calendar-periods'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface CalendarPageStackProps {
   page: CalendarPage
@@ -80,7 +72,7 @@ export function CalendarPageStack({
   showPage,
 }: CalendarPageStackProps) {
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const next: StackedPage = {
     page,
     pageKey: writePageKey(page),
@@ -271,17 +263,6 @@ function pickPoses(movement: PageMovement, isRightToLeft: boolean) {
   }
 
   return { arriving: left, leaving: right }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const looks = StyleSheet.create({

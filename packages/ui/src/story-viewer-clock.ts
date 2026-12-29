@@ -11,6 +11,7 @@ import {
   AppState,
   Easing,
   Platform,
+  useAnimatedValue,
 } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
@@ -29,9 +30,7 @@ export function useSlideClock({
   running,
   onEnd,
 }: SlideClock): Animated.Value {
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
   const spentTime = useRef({ slideKey, milliseconds: 0 })
   const tellEnd = useEffectEvent(onEnd)
 

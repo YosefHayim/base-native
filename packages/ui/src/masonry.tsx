@@ -13,6 +13,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -254,9 +255,7 @@ function Cell({
   const [corner] = useState(function startCorner() {
     return new Animated.ValueXY({ x: place.x, y: place.y })
   })
-  const [presence] = useState(function startPresence() {
-    return new Animated.Value(Number(!isLate))
-  })
+  const presence = useAnimatedValue(Number(!isLate))
 
   useLayoutEffect(
     function moveToThePlace() {

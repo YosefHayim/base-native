@@ -1,15 +1,33 @@
 import copy from '@/copy/split-view.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SplitViewPage } from '@/pages/split-view-page'
+import { splitViewPlayground } from '@/docs/playgrounds/split-view'
+import { SplitViewPreview } from '@/pages/split-view-preview'
+import { SplitViewShowcase } from '@/pages/split-view-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Split view',
+    copy.title,
     '/components/split-view',
     copy.description,
   )
 }
 
-export default function SplitViewRoute() {
-  return <SplitViewPage />
+export default function SplitViewPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={splitViewPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SplitViewShowcase />}
+      title={copy.title}
+    >
+      <SplitViewPreview />
+    </ComponentPage>
+  )
 }

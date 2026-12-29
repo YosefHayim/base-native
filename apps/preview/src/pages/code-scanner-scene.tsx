@@ -3,8 +3,8 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, {
@@ -19,6 +19,7 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 import type { ScannedCode } from 'touchmade/code-scanner'
+import { canUseNativeDriver } from 'touchmade/native-driver'
 import { readQrModules } from 'touchmade/qr-code'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
@@ -129,9 +130,7 @@ export function CodeScannerScene({
 function SlidingTicket({ name }: TicketProps) {
   const isMotionReduced = useReducedMotion()
   const [height, setHeight] = useState(0)
-  const [way] = useState(function createWay() {
-    return new Animated.Value(1)
-  })
+  const way = useAnimatedValue(1)
   const isMeasured = height > 0
 
   function rememberHeight(event: LayoutChangeEvent) {
@@ -148,7 +147,7 @@ function SlidingTicket({ name }: TicketProps) {
         toValue: 0,
         duration: pickSlideMilliseconds(isMotionReduced),
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: Platform.OS != 'web',
+        useNativeDriver: canUseNativeDriver(),
       })
 
       slide.start()

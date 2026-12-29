@@ -1,15 +1,34 @@
 import copy from '@/copy/feedback-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FeedbackScreenPage } from '@/pages/feedback-screen-page'
+import { feedbackScreenPlayground } from '@/docs/playgrounds/feedback-screen'
+import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
+import { FeedbackScreenPreview } from '@/pages/feedback-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Feedback screen',
+    copy.title,
     '/components/feedback-screen',
     copy.description,
   )
 }
 
-export default function FeedbackScreenRoute() {
-  return <FeedbackScreenPage />
+export default function FeedbackScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={feedbackScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('FeedbackWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SettingsPhone startsAt="feedback" />}
+      title={copy.title}
+    >
+      <FeedbackScreenPreview />
+    </ComponentPage>
+  )
 }

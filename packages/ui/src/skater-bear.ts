@@ -4,8 +4,8 @@ import {
   FIGURE_LINE,
   placeFigure,
 } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   drawOval,
   followCurve,
   mix,
@@ -204,7 +204,7 @@ function place(
     }
 
     // A line grows with the bear, but on a phone it's 1.5 wide like any other.
-    const lineSize = clamp(size, SMALLEST_SIZE, BEAR_SIZE_ON_PHONE)
+    const lineSize = keepBetween(size, SMALLEST_SIZE, BEAR_SIZE_ON_PHONE)
 
     return { ...inPlace, strokeWidth: 1.5 / lineSize }
   })

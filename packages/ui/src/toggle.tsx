@@ -15,6 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type View,
   type ViewStyle,
 } from 'react-native'
@@ -22,10 +23,11 @@ import { readButtonTouch } from './button-touch'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useIsRightToLeft } from './moving-marker'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 
 type ToggleVariant = 'default' | 'outline'
@@ -69,7 +71,9 @@ interface SharedToggleFill {
 }
 
 // A group lends its toggles one fill. While it travels, theirs are hidden.
-export const sharedToggleFill = createContext<SharedToggleFill | null>(null)
+export const SharedToggleFillContext = createContext<SharedToggleFill | null>(
+  null,
+)
 
 function ToggleLabel({ children }: ToggleLabelProps) {
   const looks = useLooks(describeLooks)
@@ -95,11 +99,11 @@ export function Toggle({
   entrance,
 }: ToggleProps) {
   const looks = useLooks(describeLooks)
-  const sharedFill = useContext(sharedToggleFill)
+  const sharedFill = useContext(SharedToggleFillContext)
   const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const selectionMotion = useSelectionMotion()
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const toggleNode = useRef<ComponentRef<typeof View>>(null)
   const [touchedPlace, setTouchedPlace] = useState<SpreadPlace | null>(null)
 
@@ -112,9 +116,7 @@ export function Toggle({
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
   const fadeScale = useFadeScale()
-  const [fill] = useState(function createStoredFill() {
-    return createPressedFill(shownPressed)
-  })
+  const fill = useAnimatedValue(readPressedFill(shownPressed))
   const sizeLook = pickToggleSize(size, looks)
   const plate = pickTogglePlate(variant, looks)
 
@@ -122,7 +124,6 @@ export function Toggle({
     function fadePressedPlate() {
       const fadeMilliseconds = 200 * fadeScale
       const fillTarget = readPressedFill(shownPressed)
-      const isWeb = Platform.OS == 'web'
 
       // A fade stops when its plate leaves the screen. Nobody sees the plate
       // while the shared fill travels, so it is ready for when it comes back.
@@ -134,7 +135,7 @@ export function Toggle({
       const fade = Animated.timing(fill, {
         toValue: fillTarget,
         duration: fadeMilliseconds,
-        useNativeDriver: isWeb == false,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       fade.start()
@@ -349,12 +350,6 @@ function readPressedFill(isPressed: boolean): number {
   }
 
   return 0
-}
-
-function createPressedFill(startPressed: boolean) {
-  const startFill = readPressedFill(startPressed)
-
-  return new Animated.Value(startFill)
 }
 
 function pickToggleSize(size: ToggleSize, looks: Looks): ToggleSizeLook {

@@ -5,6 +5,7 @@ import {
   type GestureResponderEvent,
   Keyboard,
   type LayoutChangeEvent,
+  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native'
 
@@ -64,8 +65,8 @@ export function useSheetMovement({
   const timeScale = useTimeScale()
 
   const dragRef = useRef<SheetDrag | null>(null)
-  const [share] = useState(createClosedShare)
-  const [liftedShare] = useState(createClosedShare)
+  const share = useAnimatedValue(CLOSED_SHARE)
+  const liftedShare = useAnimatedValue(CLOSED_SHARE)
   const [isMounted, setIsMounted] = useState(false)
   const [releaseCount, setReleaseCount] = useState(0)
   const [storedStop, setStoredStop] = useState<number | null>(null)
@@ -288,10 +289,6 @@ export function useSheetMovement({
       onStartShouldSetResponder: claimTouch,
     },
   }
-}
-
-function createClosedShare() {
-  return new Animated.Value(CLOSED_SHARE)
 }
 
 function claimTouch() {

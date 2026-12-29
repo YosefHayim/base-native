@@ -6,6 +6,7 @@ import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function RadioTunerShowcase() {
   const [stationId, setStationId] = useState('lumen')
@@ -27,7 +28,7 @@ export function RadioTunerShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <RadioTuner
         label={copy.showcaseLabel}
@@ -62,12 +63,6 @@ export function RadioTunerShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   playing: {
     flexDirection: 'row',
     alignItems: 'center',

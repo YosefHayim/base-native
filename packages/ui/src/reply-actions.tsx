@@ -3,6 +3,7 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -327,9 +328,7 @@ function CopyAction({ text, label, copiedLabel, onCopy }: CopyActionProps) {
 // Older answers keep their row, only lighter, so nobody has to look for it.
 function useInk(isNeeded: boolean): Animated.Value {
   const timeScale = useTimeScale()
-  const [ink] = useState(function createInk() {
-    return new Animated.Value(pickInk(isNeeded))
-  })
+  const ink = useAnimatedValue(pickInk(isNeeded))
 
   useEffect(
     function changeInk() {

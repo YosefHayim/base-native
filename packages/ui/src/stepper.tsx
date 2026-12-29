@@ -2,10 +2,10 @@ import { useState } from 'react'
 import {
   Animated,
   type KeyboardTypeOptions,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -17,6 +17,7 @@ import {
   type NumberEffect,
   useNumberEffect,
 } from './moving-number'
+import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -108,14 +109,10 @@ export function Stepper({
     return clampStepperAmount(defaultValue, min, max, step)
   }
 
-  function createAmountOpacity() {
-    return new Animated.Value(1)
-  }
-
   const [heldAmount, setHeldAmount] = useState(createHeldAmount)
   const [typedAmount, setTypedAmount] = useState<string | null>(null)
   const [isAmountFocused, setIsAmountFocused] = useState(false)
-  const [amountOpacity] = useState(createAmountOpacity)
+  const amountOpacity = useAnimatedValue(1)
   const fadeScale = useFadeScale()
 
   function readDraftAmount(): number | null {
@@ -689,16 +686,6 @@ function readAmountFieldWidth(amountLabel: string): number {
   const extraDigits = amountLabel.length - SHORTEST_AMOUNT_LENGTH
 
   return AMOUNT_FIELD_MIN_WIDTH + extraDigits * AMOUNT_DIGIT_WIDTH
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

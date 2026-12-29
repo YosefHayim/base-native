@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Animated, Platform, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Platform,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -36,9 +42,7 @@ const PARTS: readonly PagePart[] = [
 export function LanguagePage({ isRightToLeft }: LanguagePageProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [turn] = useState(function startOnItsSide() {
-    return new Animated.Value(Number(isRightToLeft))
-  })
+  const turn = useAnimatedValue(Number(isRightToLeft))
 
   useEffect(
     function turnPage() {

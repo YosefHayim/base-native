@@ -6,6 +6,7 @@ import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Memo {
   title: string
@@ -62,7 +63,7 @@ export function SwipeActionShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.hint}>{copy.showcaseHint}</Text>
 
         {isChanged && (
@@ -94,12 +95,6 @@ function pickStartingRest(position: number): SwipeRest {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   hint: {
     color: design.mutedForeground,

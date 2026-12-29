@@ -12,6 +12,7 @@ import {
 
 import copy from '@/copy/identity-check-screen.json'
 import { IdentityScene } from '@/docs/identity-check-scene'
+import { wait } from '@/stories/wait'
 
 const documents: IdentityDocument[] = [
   { id: 'licence', kind: 'card', ...copy.documents.licence },
@@ -283,9 +284,7 @@ async function takeLicenceSlowly(
   { kind }: IdentityDocument,
 ) {
   if (kind == 'card') {
-    await new Promise(function wait(finish) {
-      setTimeout(finish, SLOW_CAPTURE_MILLISECONDS)
-    })
+    await wait(SLOW_CAPTURE_MILLISECONDS)
   }
 
   return { uri: `${kind}-${shot}.jpg` }

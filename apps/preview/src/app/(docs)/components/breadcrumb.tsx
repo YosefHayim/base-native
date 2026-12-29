@@ -1,15 +1,33 @@
 import copy from '@/copy/breadcrumb.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { BreadcrumbPage } from '@/pages/breadcrumb-page'
+import { breadcrumbPlayground } from '@/docs/playgrounds/breadcrumb'
+import { BreadcrumbPreview } from '@/pages/breadcrumb-preview'
+import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Breadcrumb',
+    copy.title,
     '/components/breadcrumb',
     copy.description,
   )
 }
 
-export default function BreadcrumbRoute() {
-  return <BreadcrumbPage />
+export default function BreadcrumbPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={breadcrumbPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BreadcrumbShowcase />}
+      title={copy.title}
+    >
+      <BreadcrumbPreview />
+    </ComponentPage>
+  )
 }

@@ -7,7 +7,7 @@ import { ConfirmSlider } from 'touchmade/confirm-slider'
 import copy from '@/copy/confirm-slider.json'
 import { ConfirmSliderPreview } from '@/pages/confirm-slider-preview'
 import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Confirm slider',
@@ -97,7 +97,7 @@ async function payWithTwoPresses({ canvas, userEvent }: PlayStep) {
   await userEvent.dblClick(payButton)
   await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
 
-  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await wait(LONGER_THAN_A_DOUBLE_PRESS)
   await userEvent.click(payButton)
   await waitFor(function expectPaid() {
     expect(payButton).toHaveAccessibleName(copy.showcase.paid)
@@ -109,7 +109,7 @@ async function restOnTheBill({ canvas, userEvent }: PlayStep) {
   const payButton = canvas.getByRole('button', { name: copy.showcase.pay })
 
   await userEvent.pointer({ target: payButton, keys: '[MouseLeft>]' })
-  await waitMilliseconds(LONGER_THAN_A_HOLD)
+  await wait(LONGER_THAN_A_HOLD)
   await expect(payButton).toHaveAccessibleName(copy.showcase.pay)
 
   await userEvent.pointer({ target: payButton, keys: '[/MouseLeft]' })
@@ -188,13 +188,13 @@ async function payOnceForOneQuestion({ canvas, userEvent }: PlayStep) {
   const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
 
   await userEvent.click(payButton)
-  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await wait(LONGER_THAN_A_DOUBLE_PRESS)
   await userEvent.click(payButton)
   await expect(await canvas.findByText('Asked the bank: 1')).toBeVisible()
   await expect(payButton).toHaveAccessibleName(REFUSED_BILL)
 
   // This press asks a new question.
-  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await wait(LONGER_THAN_A_DOUBLE_PRESS)
   await userEvent.click(payButton)
   await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
   await expect(canvas.getByText('Asked the bank: 1')).toBeVisible()
@@ -205,9 +205,9 @@ async function doublePressSlowly({ canvas, userEvent }: PlayStep) {
   const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
 
   await userEvent.click(payButton)
-  await waitMilliseconds(SLOW_DOUBLE_PRESS)
+  await wait(SLOW_DOUBLE_PRESS)
   await userEvent.pointer({ target: payButton, keys: '[MouseLeft>]' })
-  await waitMilliseconds(LONG_SECOND_PRESS)
+  await wait(LONG_SECOND_PRESS)
   await userEvent.pointer({ target: payButton, keys: '[/MouseLeft]' })
 
   await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
@@ -226,11 +226,11 @@ async function slideThereAndBack(payButton: HTMLElement, fromTheStart: number) {
   }
 
   fireEvent.mouseDown(touched, start)
-  await waitMilliseconds(BETWEEN_MOVES)
+  await wait(BETWEEN_MOVES)
   fireEvent.mouseMove(touched, { ...start, clientX: clientX + 60 })
-  await waitMilliseconds(BETWEEN_MOVES)
+  await wait(BETWEEN_MOVES)
   fireEvent.mouseMove(touched, { ...start, clientX: clientX + 2 })
-  await waitMilliseconds(BETWEEN_MOVES)
+  await wait(BETWEEN_MOVES)
   fireEvent.mouseUp(touched, { ...start, clientX: clientX + 2 })
 }
 
@@ -239,13 +239,13 @@ async function slideBackWhileItAsks({ canvas, userEvent }: PlayStep) {
   const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
 
   await userEvent.click(payButton)
-  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await wait(LONGER_THAN_A_DOUBLE_PRESS)
   await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
 
   await slideThereAndBack(payButton, ON_THE_PLATE)
   await slideThereAndBack(payButton, BESIDE_THE_PLATE)
 
-  await waitMilliseconds(BETWEEN_MOVES)
+  await wait(BETWEEN_MOVES)
   await expect(canvas.getByText('Asked the bank: 0')).toBeVisible()
 }
 
@@ -298,9 +298,9 @@ async function changePriceDuringHold({ canvas, userEvent }: PlayStep) {
   const changePrice = canvas.getByRole('button', { name: 'Change the price' })
 
   await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
-  await waitMilliseconds(HALF_OF_A_HOLD)
+  await wait(HALF_OF_A_HOLD)
   changePrice.click()
-  await waitMilliseconds(LONGER_THAN_A_HOLD)
+  await wait(LONGER_THAN_A_HOLD)
   await expect(canvas.getByText('Nothing paid')).toBeVisible()
   await userEvent.pointer({ target: hold, keys: '[/MouseLeft]' })
 }
@@ -311,9 +311,9 @@ async function changePriceDuringEnter({ canvas, userEvent }: PlayStep) {
 
   slide.focus()
   await userEvent.keyboard('{Enter>}')
-  await waitMilliseconds(HALF_OF_A_HOLD)
+  await wait(HALF_OF_A_HOLD)
   changePrice.click()
-  await waitMilliseconds(LONGER_THAN_A_HOLD)
+  await wait(LONGER_THAN_A_HOLD)
   await expect(canvas.getByText('Nothing paid')).toBeVisible()
   await userEvent.keyboard('{/Enter}')
 
@@ -329,7 +329,7 @@ async function changeRateDuringHold({ canvas, userEvent }: PlayStep) {
   const changeRate = canvas.getByRole('button', { name: 'Change the rate' })
 
   await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
-  await waitMilliseconds(HALF_OF_A_HOLD)
+  await wait(HALF_OF_A_HOLD)
   changeRate.click()
   await canvas.findByText('Paid at the night rate', {}, LONG_WAIT)
   await userEvent.pointer({ target: hold, keys: '[/MouseLeft]' })

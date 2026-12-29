@@ -10,6 +10,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -22,6 +23,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
@@ -116,9 +118,9 @@ export function TraceLine({ children, status, style }: TraceLineProps) {
   const shownChild = showTraceLineChild(children, ink, looks)
 
   return (
-    <sharedTraceStatus.Provider value={status}>
+    <SharedTraceStatus value={status}>
       <View style={[looks.line, style]}>{shownChild}</View>
-    </sharedTraceStatus.Provider>
+    </SharedTraceStatus>
   )
 }
 
@@ -134,7 +136,7 @@ function showTraceIconChild(children: ReactNode, ink: TraceInk, looks: Looks) {
 
 export function TraceIcon({ children, style }: TraceIconProps) {
   const looks = useLooks(describeLooks)
-  const status = useContext(sharedTraceStatus)
+  const status = useContext(SharedTraceStatus)
   const ink = pickTraceLineInk(status, looks)
   const shownChild = showTraceIconChild(children, ink, looks)
 
@@ -152,7 +154,7 @@ export function TraceIcon({ children, style }: TraceIconProps) {
 
 export function TraceTitle({ children, style }: TraceTitleProps) {
   const looks = useLooks(describeLooks)
-  const status = useContext(sharedTraceStatus)
+  const status = useContext(SharedTraceStatus)
   const ink = pickTraceLineInk(status, looks)
   const titleLineCount = 1
 
@@ -199,7 +201,7 @@ export function TraceCollapsible({
   }
 
   return (
-    <sharedTraceOpen.Provider value={openFlags}>
+    <SharedTraceOpen value={openFlags}>
       <Collapsible
         defaultOpen={defaultOpen}
         disabled={disabled}
@@ -209,7 +211,7 @@ export function TraceCollapsible({
       >
         {children}
       </Collapsible>
-    </sharedTraceOpen.Provider>
+    </SharedTraceOpen>
   )
 }
 
@@ -217,32 +219,25 @@ function TraceMark() {
   const design = useDesign()
   const openFlags = useTraceOpen()
   const timeScale = useTimeScale()
+  let markTurn = MARK_FLAT
 
-  function createTurn() {
-    const isRowOpen = openFlags.isOpen
-
-    if (isRowOpen) {
-      return new Animated.Value(MARK_TURNED)
-    }
-
-    return new Animated.Value(MARK_FLAT)
+  if (openFlags.isOpen) {
+    markTurn = MARK_TURNED
   }
 
-  const [turn] = useState(createTurn)
+  const turn = useAnimatedValue(markTurn)
 
   useEffect(
     function turnMark() {
       const markTurnMilliseconds = 150
-      const isRowOpen = openFlags.isOpen
-      const nextTurn = isRowOpen ? MARK_TURNED : MARK_FLAT
 
       Animated.timing(turn, {
-        toValue: nextTurn,
+        toValue: markTurn,
         duration: markTurnMilliseconds * timeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [openFlags.isOpen, turn, timeScale],
+    [markTurn, turn, timeScale],
   )
 
   const rotation = turn.interpolate({
@@ -394,7 +389,7 @@ function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
 }
 
 function useTraceOpen(): TraceOpenFlags {
-  const openFlags = useContext(sharedTraceOpen)
+  const openFlags = useContext(SharedTraceOpen)
 
   const isMissingOpen = openFlags == null
 
@@ -410,8 +405,8 @@ const MARK_TURNED = 1
 
 // A View does not pass color down to its text, so the line shares its status
 // and each part picks the ink of the design that is shown now.
-const sharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
+const SharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
 
-const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)
+const SharedTraceOpen = createContext<TraceOpenFlags | null>(null)
 
 prepareLooks(describeLooks)

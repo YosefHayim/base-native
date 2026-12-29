@@ -8,6 +8,7 @@ import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/bill-splitter.json'
 import { BillSplitterShowcase } from '@/pages/bill-splitter-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Bill splitter',
@@ -24,17 +25,8 @@ const youAndInes = { name: 'Move money between: You, Inês' }
 const inesAndTomas = { name: 'Move money between: Inês, Tomás' }
 const noaAndBen = { name: 'Move money between: Noa, Ben' }
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 async function dragRight(border: HTMLElement, { userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const place = border.getBoundingClientRect()
   const middleX = place.left + place.width / 2
@@ -281,8 +273,8 @@ function showStubbornApp() {
 }
 
 async function tellsAStubbornAppOnce(step: PlayStep) {
-  await waitForWidth()
-  await waitForWidth()
+  await waitForFirstLayout()
+  await waitForFirstLayout()
 
   await expect(step.canvas.getByText('Answers: 1')).toBeVisible()
   await expect(await readBorders(step)).toEqual(['Noa 11.00, Ben 55.00'])

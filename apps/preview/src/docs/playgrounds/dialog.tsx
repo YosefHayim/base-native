@@ -2,7 +2,6 @@ import { Button } from 'touchmade/button'
 import { Dialog } from 'touchmade/dialog'
 
 import copy from '@/copy/dialog.json'
-import en from '@/en.json'
 
 import {
   changesSetting,
@@ -15,7 +14,7 @@ const closeDialog = changesSettingTo('open', false, 'handleClosePress')
 
 export const dialogPlayground = createPlayground({
   control: Dialog,
-  apiRows: en.dialogApi,
+  apiRows: copy.api,
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/dialog': { Dialog },

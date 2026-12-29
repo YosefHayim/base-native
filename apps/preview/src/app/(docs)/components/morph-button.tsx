@@ -1,15 +1,33 @@
 import copy from '@/copy/morph-button.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MorphButtonPage } from '@/pages/morph-button-page'
+import { morphButtonPlayground } from '@/docs/playgrounds/morph-button'
+import { MorphButtonPreview } from '@/pages/morph-button-preview'
+import { MorphButtonShowcase } from '@/pages/morph-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Morph button',
+    copy.title,
     '/components/morph-button',
     copy.description,
   )
 }
 
-export default function MorphButtonRoute() {
-  return <MorphButtonPage />
+export default function MorphButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={morphButtonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MorphButtonShowcase />}
+      title={copy.title}
+    >
+      <MorphButtonPreview />
+    </ComponentPage>
+  )
 }
