@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { openBuiltSite } from './open-built-site.mjs'
 
-for (const [name, ...more] of [['725-ready-on-a-slow-phone'], ['725-ready-on-a-slow-phone', '--blocked-url-patterns=*on-device*']]) {
+for (const [name, ...more] of [['725-ready-on-a-slow-phone'], ['main']]) {
   const site = await openBuiltSite(`${process.env.GITHUB_WORKSPACE}/${name}`, { isLikeLive: true })
 
   await site.browser.close()
