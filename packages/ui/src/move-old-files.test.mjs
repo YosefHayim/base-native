@@ -479,55 +479,129 @@ import icon from '../text.png'
   })
 }
 
-// Every line but the last one names an old place, each in another way.
-const LINES_FOR_A_PERSON = `import { Button } from '~ui/button'
-const Any = require(\`../components/ui/\${name}\`)
-const folder = require.resolve('../components/ui/' + name)
-import { Text } from '@/Components/UI/text'
-// The colors are in components/ui/design.ts.
-const other = [<Text>~/components/ui/button</Text>]
-const every = import.meta.glob('../components/ui/*.tsx')
-const folderOnly = require.context('@/components/ui')
-const label = 'a/button'
-`
-
-function namesWhatItCanNotCorrect() {
+function namesEveryBrokenLine() {
   const files = {
     ...APP_OF_VERSION_3,
-    'app/index.tsx': LINES_FOR_A_PERSON,
-    'components/ui/text.tsx': `import { useDesign } from './design-provider'
-import later from './made-later'
-const files = require.context('./')
+    'tsconfig.json':
+      '{ "compilerOptions": { "paths": { "@/*": ["./*"], "@button": ["./components/ui/button.tsx"] } } }',
+    'app/index.tsx': `// Every button is one of ours.
+import { Button } from '@button'
+import { Text } from '../components/ui/text?raw'
 `,
-    'components/ui/my-own-row.tsx': "import { Button } from './Button'\n",
-    'README.md': 'Look at [the button](components/ui/button.tsx).\n',
     'jest.json': '{ "setup": "./components/ui/design.ts" }',
   }
 
-  openApp(files, function moves({ app, readAppFile, runCommand }) {
+  openApp(files, function moves({ app, runCommand }) {
     const { status, stdout } = runCommand('move')
-    const page = join(app, 'app/index.tsx')
-    const movedText = join(app, 'components/ui/words-and-labels/text.tsx')
 
     expect(status).toBe(1)
-    expect(stdout).toContain('The files are moved')
-    expect(stdout).toContain('by hand')
-    expect(readAppFile('app/index.tsx')).toBe(LINES_FOR_A_PERSON)
-
-    for (const line of [1, 2, 3, 4, 5, 6, 7, 8]) {
-      expect(stdout).toContain(`${page}:${line} `)
-    }
-
-    expect(stdout).not.toContain(`${page}:9 `)
-    expect(stdout).not.toContain(`${movedText}:1 `)
-    expect(stdout).toContain(`${movedText}:2 `)
-    expect(stdout).toContain(`${movedText}:3 `)
-    expect(stdout).toContain(`${join(app, 'components/ui/my-own-row.tsx')}:1 `)
-    expect(stdout).toContain(`${join(app, 'README.md')}:1 `)
+    expect(stdout).toContain('your app is not ready yet')
+    expect(stdout).toContain(`${join(app, 'app/index.tsx')}:3 `)
     expect(stdout).toContain(`${join(app, 'jest.json')}:1 `)
+    expect(stdout).toContain(`${join(app, 'tsconfig.json')}:1 `)
 
     // It says so until they are corrected.
     expect(runCommand('move').status).toBe(1)
+  })
+}
+
+// Where "Button" is another name than "button", these lines never worked.
+function readsCapitalsLikeTheDisk() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'app/index.tsx': "import { Text } from '@/Components/UI/text'\n",
+    'components/ui/my-own-row.tsx': "import { Button } from './Button'\n",
+  }
+
+  openApp(files, function moves({ app, runCommand }) {
+    const ignoresCapitals = existsSync(join(app, 'APP'))
+    const { status, stdout } = runCommand('move')
+
+    expect(status == 1).toBe(ignoresCapitals)
+
+    for (const path of ['app/index.tsx', 'components/ui/my-own-row.tsx']) {
+      expect(stdout.includes(`${join(app, path)}:1 `)).toBe(ignoresCapitals)
+    }
+  })
+}
+
+function pointsCalmlyAtWhatItDoesNotKnow() {
+  const unknownImports = Array.from({ length: 12 }, function writeImport() {
+    return "import { Button } from '~ui/button'"
+  })
+  const page = [
+    'const Any = require(`../components/ui/$' + '{name}`)',
+    "import.meta.glob('../components/ui/*.tsx')",
+    ...unknownImports,
+  ].join('\n')
+
+  openApp(
+    { ...APP_OF_VERSION_3, 'app/index.tsx': page },
+    function moves({ app, runCommand }) {
+      const { status, stdout } = runCommand('move')
+      const [success, worthALook] = stdout.split('worth a look')
+      const pageFile = join(app, 'app/index.tsx')
+
+      expect(status).toBe(0)
+      expect(stdout).not.toContain('not ready')
+      expect(success).toContain('Your changes are still in the files.')
+      expect(worthALook).toContain(`${pageFile}:1 `)
+      expect(worthALook).toContain(`${pageFile}:10 `)
+      expect(worthALook).not.toContain(`${pageFile}:11 `)
+      expect(worthALook).toContain('and 4 more')
+    },
+  )
+}
+
+function staysSilentAboutOtherTexts() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'package.json':
+      '{ "name": "my-app", "dependencies": { "expo": "58.1.5", "@other/ui": "1.0.0" } }',
+    'app/button.stories.tsx': `// See https://ui.shadcn.com/docs/components/ui/button
+// import { Button } from '~ui/button'
+/* It was in '../components/ui/*.tsx'
+   and '~ui/button' until version 3. */
+export default { title: 'UI/Button' }
+const look = <View className="@container/card" />
+const small = <View className="flex @md/text group/button" />
+const button = require('@other/ui/button')
+const address = 'https://touchmade.dev/ui/button'
+`,
+    'eslint.config.js':
+      "module.exports = [{ ignores: ['components/ui/', './components/ui'] }]\n",
+    'vitest.config.ts': "export default { exclude: ['./components/ui'] }\n",
+    'package-lock.json': '{ "packages": { "./components/ui/button": {} } }',
+    'pnpm-lock.yaml': "'@react-aria/button': 1.0.0\n",
+    'README.md': 'Look at [the button](./components/ui/button.tsx).\n',
+  }
+
+  openApp(files, function moves({ runCommand }) {
+    const { status, stdout } = runCommand('move')
+
+    expect(status).toBe(0)
+    expect(stdout).not.toContain('not ready')
+    expect(stdout).not.toContain('worth a look')
+    expect(runCommand('move').stdout).not.toContain('worth a look')
+  })
+}
+
+// It read 5,000 files in 31 seconds once.
+function isQuickInALargeApp() {
+  const files = { ...APP_OF_VERSION_3 }
+  const manyPaths = Array.from({ length: 300 }, function writePath(_, number) {
+    return `const path${number} = '@/screens/folder/text-${number}'\n`
+  }).join('')
+
+  for (const number of Array.from({ length: 500 }).keys()) {
+    files[`app/page-${number}.tsx`] = manyPaths
+  }
+
+  openApp(files, function moves({ runCommand }) {
+    const start = performance.now()
+
+    expect(runCommand('move').status).toBe(0)
+    expect(performance.now() - start).toBeLessThan(4000)
   })
 }
 
@@ -768,6 +842,8 @@ describe('a move that was interrupted', function describeInterruption() {
   )
   test(
     'is finished by a second one, wherever it stopped',
+    // It runs the command once for every step.
+    { timeout: 30_000 },
     finishesAfterEveryStep,
     30000,
   )
@@ -777,7 +853,14 @@ describe('what a move touches', function describeReach() {
   test('leaves another app in the same folder alone', leavesAnotherAppAlone)
   test('corrects the whole app, also from src', correctsTheWholeAppFromSrc)
   test('corrects every import it can follow', correctsEveryWayToImport)
-  test('names the line of what it can not correct', namesWhatItCanNotCorrect)
+  test('names every line that is broken', namesEveryBrokenLine)
+  test('reads capitals like the disk does', readsCapitalsLikeTheDisk)
+  test(
+    'points calmly at what it does not know',
+    pointsCalmlyAtWhatItDoesNotKnow,
+  )
+  test('stays silent about other texts', staysSilentAboutOtherTexts)
+  test('is quick in a large app', isQuickInALargeApp)
   test('follows a folder with capitals', followsAFolderWithCapitals)
   test('moves your file for one platform along', movesFilesForOnePlatform)
   test('leaves a file whose name is new in version 4', leavesAFileWithANewName)

@@ -32,6 +32,7 @@ import {
   ENDINGS_AN_IMPORT_LEAVES_OUT,
   listMeantPaths,
   listQuotedParts,
+  listWaysToWrite,
 } from './app-imports.mjs'
 import { listComponentFiles, listComponentFolders } from './component-files.mjs'
 import { FILES_OF_VERSION_3 } from './files-of-version-3.mjs'
@@ -133,6 +134,7 @@ function findOldFiles({
       ...readCode(oldPlace),
       newFile: newPlace,
       newPlaces: knownPlaces,
+      oldPaths: new Set(),
       readShortcuts,
     })
 
@@ -313,7 +315,8 @@ export function moveOldFiles({
       moved: [],
       movedForOnePlatform: [],
       corrected: [],
-      linesWithOldPlaces: [],
+      broken: [],
+      worthALook: [],
     }
   }
 
@@ -338,6 +341,7 @@ export function moveOldFiles({
   })
   const move = {
     newPlaces: knownPlaces,
+    oldPaths: new Set([...knownPlaces.keys()].flatMap(listWaysToWrite)),
     componentsFolder: destinationDirectory,
     readShortcuts,
   }
@@ -380,7 +384,6 @@ export function moveOldFiles({
     rmSync(oldPlace)
   }
 
-  const movedFiles = new Set(knownPlaces.values())
   const files = listCodeFiles(appRoot).map(function readFile({ file }) {
     return file
   })
@@ -397,7 +400,7 @@ export function moveOldFiles({
     corrected: correctedFiles.map(function readFile({ file }) {
       return file
     }),
-    linesWithOldPlaces: listLinesWithOldPlaces({ files, move, movedFiles }),
+    ...listLinesWithOldPlaces({ files, move }),
   }
 }
 

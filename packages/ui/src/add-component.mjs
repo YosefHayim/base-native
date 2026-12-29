@@ -17,6 +17,8 @@ import { RENAMED_COMPONENTS } from './renamed-components.mjs'
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
+const MOST_LINES_WORTH_A_LOOK = 10
+
 const OPTIONS_TO_ADD = ['--replace', '--beside']
 const OPTIONS_TO_CREATE = ['--no-install']
 
@@ -144,7 +146,7 @@ function stopAtOldCopies(sameCommand, oldCopies) {
 }
 
 function runMove() {
-  const { problem, moved, movedForOnePlatform, corrected, linesWithOldPlaces } =
+  const { problem, moved, movedForOnePlatform, corrected, broken, worthALook } =
     moveOldFiles({
       sourceDirectory: readSourceDirectory(),
       destinationDirectory: chooseDestinationDirectory(),
@@ -156,7 +158,8 @@ function runMove() {
 
   if (moved.length == 0 && corrected.length == 0) {
     console.log('No files of an older version lie directly in components/ui.')
-    printLinesWithOldPlaces(linesWithOldPlaces)
+    printBrokenLines(broken)
+    printLinesWorthALook(worthALook)
     return
   }
 
@@ -177,25 +180,41 @@ function runMove() {
   )
   console.log('version, add your components again: npx touchmade add <name>')
 
-  if (linesWithOldPlaces.length > 0) {
-    console.log('\nThe files are moved, but your app is not ready yet.')
-  }
-
-  printLinesWithOldPlaces(linesWithOldPlaces)
+  printBrokenLines(broken)
+  printLinesWorthALook(worthALook)
 }
 
-// Never silent about a line that can still lead to an old place.
-function printLinesWithOldPlaces(linesWithOldPlaces) {
-  if (linesWithOldPlaces.length == 0) {
+function printBrokenLines(lines) {
+  if (lines.length == 0) {
     return
   }
 
   process.exitCode = 1
-  console.log('\nThese lines still name old places. Correct them by hand:')
+  console.log(
+    '\nThe files are moved, but your app is not ready yet. These lines',
+  )
+  console.log('lead to an old place. Correct them by hand:')
+  lines.forEach(printLine)
+}
 
-  for (const { file, line, text } of linesWithOldPlaces) {
-    console.log(`${file}:${line}  ${text}`)
+function printLinesWorthALook(lines) {
+  if (lines.length == 0) {
+    return
   }
+
+  const shownLines = lines.slice(0, MOST_LINES_WORTH_A_LOOK)
+  const hiddenCount = lines.length - shownLines.length
+
+  console.log('\nThese lines may be worth a look, if they mean a moved file:')
+  shownLines.forEach(printLine)
+
+  if (hiddenCount > 0) {
+    console.log(`and ${hiddenCount} more`)
+  }
+}
+
+function printLine({ file, line, text }) {
+  console.log(`${file}:${line}  ${text}`)
 }
 
 function stopAtLinkOutOfTheApp() {

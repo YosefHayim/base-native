@@ -1,183 +1,187 @@
-// The last step of a move. It reads the files as plain text, so it also finds an
-// old place that is written in a way no other step knows.
+// The last step of a move. It finds every text between quotes that still leads to
+// an old place, whatever way of importing stands around it.
 import { existsSync, readFileSync } from 'node:fs'
-import { basename, dirname, extname, join, resolve } from 'node:path'
+import { dirname } from 'node:path'
 
-import { listFoldersUpwards } from './app-files.mjs'
+import { isCodeFile } from './app-files.mjs'
 import {
   isInstalled,
-  isRelative,
   leadsToAFile,
   listMeantPaths,
+  listQuotedParts,
+  listWaysToWrite,
+  QUOTES,
+  readImportedName,
 } from './app-imports.mjs'
 
-const SIGNS_BETWEEN_PATHS = [
-  "'",
-  '"',
-  '`',
-  '(',
-  ')',
-  '<',
-  '>',
-  '{',
-  '}',
-  '[',
-  ']',
-  ',',
-  ';',
-  ':',
-  '=',
-  '?',
-  '|',
-  '\\',
-  '\t',
-  '\r',
-]
-
-const FIRST_SIGNS_OF_A_SHORTCUT = ['@', '~', '#', '$']
-
-// Settings and texts can name a whole folder, which is still there.
-const ENDINGS_OF_FILES_THAT_IMPORT = [
-  '.ts',
-  '.tsx',
-  '.mts',
-  '.cts',
-  '.js',
-  '.jsx',
-  '.mjs',
-  '.cjs',
-  '.mdx',
-]
-
-function listWordsWithSlash(line) {
-  let words = line
-
-  for (const sign of SIGNS_BETWEEN_PATHS) {
-    words = words.split(sign).join(' ')
+// A Mac and Windows find "button.tsx" as "Button.tsx" too.
+function writeLikeTheDisk(path, ignoresCapitals) {
+  if (ignoresCapitals) {
+    return path.toLowerCase()
   }
 
-  const wordsWithSlash = words.split(' ').filter(function hasSlash(word) {
-    return word.includes('/')
-  })
-
-  return new Set(wordsWithSlash)
+  return path
 }
 
-// "/app/components/ui/Button.tsx" becomes "/app/components/ui/button". A Mac and
-// Windows don't care about capitals.
-function writeWithoutEnding(path) {
-  const [name] = basename(path).split('.')
-
-  return join(dirname(path), name).toLowerCase()
-}
-
-// Every line that still names an old place, as { file, line, text }. The files
-// have to be moved already.
-export function listLinesWithOldPlaces({ files, move, movedFiles }) {
-  const oldPlaces = new Set(
-    [...move.newPlaces.keys()].map(function readPlace(oldPlace) {
-      return writeWithoutEnding(oldPlace)
-    }),
-  )
-  const oldNames = new Set(
-    [...oldPlaces].map(function readName(oldPlace) {
-      return basename(oldPlace)
-    }),
-  )
-  const old = { ...move, oldPlaces, oldNames, movedFiles }
-
-  return files.flatMap(function readFile(file) {
-    const lines = readFileSync(file, 'utf8').split('\n')
-
-    return lines.flatMap(function readLine(line, position) {
-      return [...listWordsWithSlash(line)]
-        .filter(function isOld(word) {
-          return namesOldPlace(word, file, old)
-        })
-        .map(function describe(word) {
-          return { file, line: position + 1, text: word }
-        })
+// The files have to be moved already. "broken" are the lines that lead to an old
+// place for sure, and "worthALook" the ones that only look like it. Both are lists
+// of { file, line, text }.
+export function listLinesWithOldPlaces({ files, move }) {
+  const { newPlaces, componentsFolder, readShortcuts } = move
+  const ignoresCapitals = existsSync(componentsFolder.toUpperCase())
+  const oldPaths = [...newPlaces.keys()]
+    .flatMap(listWaysToWrite)
+    .map(function writePath(path) {
+      return writeLikeTheDisk(path, ignoresCapitals)
     })
+  const oldNames = [...newPlaces.keys()].map(readImportedName)
+  const old = {
+    paths: new Set(oldPaths),
+    names: new Set(oldNames),
+    componentsFolder,
+    readShortcuts,
+    ignoresCapitals,
+  }
+
+  const lines = files.flatMap(function listLines(file) {
+    return listOldLines(file, old)
   })
+
+  return {
+    broken: lines.filter(function isSure({ isBroken }) {
+      return isBroken
+    }),
+    worthALook: lines.filter(function isUnsure({ isBroken }) {
+      return isBroken == false
+    }),
+  }
 }
 
-function namesOldPlace(word, file, old) {
-  const folder = dirname(file)
-  const importedPaths = listMeantPaths(word, {
-    folder,
+function listOldLines(file, old) {
+  const code = readFileSync(file, 'utf8')
+
+  // Nearly every file ends here, so the slow look at its comments is rare.
+  if (findOldLines({ file, code, old }).length == 0) {
+    return []
+  }
+
+  return findOldLines({ file, code: dropComments(code), old })
+}
+
+function findOldLines({ file, code, old }) {
+  return listQuotedParts(code)
+    .filter(function hasSlash({ text }) {
+      return text.includes('/')
+    })
+    .map(function judge({ start, text }) {
+      const path = text.split('?')[0]
+      const isBroken = isOldPlace(path, file, old)
+      const isFound = isBroken || isLikeAnOldPlace(path, file, old)
+
+      return { file, text, start, isBroken, isFound }
+    })
+    .filter(function isOld({ isFound }) {
+      return isFound
+    })
+    .sort(function putFirstLineFirst(first, second) {
+      return first.start - second.start
+    })
+    .map(function addLine({ text, start, isBroken }) {
+      const line = code.slice(0, start).split('\n').length
+
+      return { file, line, text, isBroken }
+    })
+}
+
+function listPathsOf(text, file, old) {
+  return listMeantPaths(text, {
+    folder: dirname(file),
     readShortcuts: old.readShortcuts,
   }).map(function readPath({ path }) {
     return path
   })
-  const paths = [
-    ...importedPaths,
-    resolve(folder, word),
-    resolve(findPackageFolder(folder), word),
-  ]
-  const [folderName, lastName] = word.toLowerCase().split('/').slice(-2)
-  const canImport = ENDINGS_OF_FILES_THAT_IMPORT.includes(extname(file))
+}
 
-  function isOldFolder(path) {
-    const pathWithoutSlash = join(path, '.').toLowerCase()
+function isOldPlace(text, file, old) {
+  const paths = listPathsOf(text, file, old)
+  const leadsToOldPlace = paths.some(function isOld(path) {
+    return old.paths.has(writeLikeTheDisk(path, old.ignoresCapitals))
+  })
 
-    return pathWithoutSlash == old.componentsFolder.toLowerCase()
-  }
+  return leadsToOldPlace && paths.some(leadsToAFile) == false
+}
 
-  function isOldPlace(path) {
-    return old.oldPlaces.has(writeWithoutEnding(path))
-  }
-
-  // The rest is only known when the app runs, as in `components/ui/${name}`.
-  if (lastName == '$' || lastName.startsWith('*.')) {
-    const folders = paths.map(function readFolder(path) {
-      return dirname(path)
-    })
-
-    return (
-      folders.some(isOldFolder) ||
-      (folderName.endsWith('ui') && folders.some(existsSync) == false)
-    )
-  }
-
-  if (paths.some(leadsToAFile)) {
+// A shortcut that only another tool knows, such as "~ui/button", or a name that is
+// only known when the app runs, as in `components/ui/${name}`.
+function isLikeAnOldPlace(text, file, old) {
+  if (isCodeFile(file) == false) {
     return false
   }
 
-  const isWholeFolder =
-    (lastName == '' && paths.some(isOldFolder)) ||
-    importedPaths.some(isOldFolder)
+  const lastSlash = text.lastIndexOf('/')
+  const folderPath = text.slice(0, lastSlash)
+  const lastName = text.slice(lastSlash + 1)
 
-  // Such as 'components/ui/' + name, or require.context('@/components/ui').
-  if (canImport && isWholeFolder) {
-    return true
+  if (lastName.startsWith('${') || lastName.startsWith('*.')) {
+    return listPathsOf(folderPath, file, old).includes(old.componentsFolder)
   }
 
-  if (paths.some(isOldPlace)) {
-    return true
-  }
+  const isAddress = text.includes('://')
 
-  // It led to something beside the old place, and now leads nowhere.
-  if (old.movedFiles.has(file) && isRelative(word)) {
-    return importedPaths.some(existsSync) == false
-  }
-
-  const canBeShortcutToOldPlace =
-    folderName.endsWith('ui') || FIRST_SIGNS_OF_A_SHORTCUT.includes(word[0])
-
-  // A shortcut that only another tool knows, such as "~ui/button".
   return (
-    canBeShortcutToOldPlace &&
-    old.oldNames.has(lastName.split('.')[0]) &&
-    isInstalled(word, folder) == false
+    folderPath.endsWith('ui') &&
+    old.names.has(readImportedName(lastName)) &&
+    isAddress == false &&
+    text.includes(' ') == false &&
+    listPathsOf(text, file, old).some(leadsToAFile) == false &&
+    isInstalled(text, dirname(file)) == false
   )
 }
 
-function findPackageFolder(folder) {
-  const packageFolder = listFoldersUpwards(folder).find(
-    function hasPackage(above) {
-      return existsSync(join(above, 'package.json'))
-    },
-  )
+// The code without its comments. Every line keeps its number.
+function dropComments(code) {
+  let codeWithoutComments = ''
+  let openComment = null
+  let openQuote = null
+  let letterBefore = ''
 
-  return packageFolder ?? folder
+  for (const letter of code) {
+    const lastTwo = `${letterBefore}${letter}`
+
+    letterBefore = letter
+
+    if (openComment != null) {
+      if (letter == '\n') {
+        codeWithoutComments += letter
+      }
+
+      const isEndOfLine = openComment == '//' && letter == '\n'
+      const isEndOfBlock = openComment == '/*' && lastTwo == '*/'
+
+      if (isEndOfLine || isEndOfBlock) {
+        openComment = null
+      }
+    } else if (openQuote != null) {
+      codeWithoutComments += letter
+
+      const isEndOfLine = letter == '\n' && openQuote != '`'
+      const isEndOfText = letter == openQuote && lastTwo[0] != '\\'
+
+      if (isEndOfLine || isEndOfText) {
+        openQuote = null
+      }
+    } else if (lastTwo == '//' || lastTwo == '/*') {
+      codeWithoutComments = codeWithoutComments.slice(0, -1)
+      openComment = lastTwo
+      letterBefore = ''
+    } else {
+      codeWithoutComments += letter
+
+      if (QUOTES.includes(letter)) {
+        openQuote = letter
+      }
+    }
+  }
+
+  return codeWithoutComments
 }
