@@ -17,8 +17,9 @@ export interface LoadingSceneProps {
   height: number
   radius: number
   paint: LoadingPaint
-  // The logo and the words together. They stand in the middle.
+  // The logo and the words together, and the middle of them from the left.
   contentWidth: number
+  contentMiddle: number
 }
 
 export interface LoadingPaint {

@@ -143,16 +143,25 @@ async function pressTwiceAndFail({
 interface WordsFit {
   button: HTMLElement
   words: HTMLElement
+  // Where the logo stood before anybody pressed.
+  logoLeft: number
 }
 
-// The logo and the words stand inside the button and don't touch each other.
-async function expectWordsToFit({ button, words }: WordsFit) {
-  const plate = button.getBoundingClientRect()
+function findLogo(button: HTMLElement): Element {
   const logo = button.querySelector('svg[width="20"]')
 
   if (logo == null) {
     throw new Error('The logo is missing')
   }
+
+  return logo
+}
+
+// The logo and the words stand inside the button and don't touch each other, and
+// the logo stands where it always was.
+async function expectWordsToFit({ button, words, logoLeft }: WordsFit) {
+  const plate = button.getBoundingClientRect()
+  const logo = findLogo(button)
 
   await waitFor(async function expectSettled() {
     const logoPlace = logo.getBoundingClientRect()
@@ -166,7 +175,9 @@ async function expectWordsToFit({ button, words }: WordsFit) {
 
     await expect(isLogoFirst || isLogoLast).toBe(true)
     await expect(roomLeft).toBeGreaterThan(8)
-    await expect(Math.abs(roomLeft - roomRight)).toBeLessThan(2)
+    await expect(roomRight).toBeGreaterThan(8)
+    // The whole button shakes its head for a moment when it fails.
+    await expect(Math.abs(logoPlace.left - logoLeft)).toBeLessThan(0.5)
   })
 }
 
@@ -207,13 +218,14 @@ async function readLongWords({ canvas, userEvent }: PlayStep) {
   const button = canvas.getByRole('button', { name: copy.showcaseGoogle })
   const widthBefore = button.getBoundingClientRect().width
   const heightBefore = button.getBoundingClientRect().height
+  const logoLeft = findLogo(button).getBoundingClientRect().left
 
   await userEvent.click(button)
 
   const longWords = await within(button).findByText(LONG_WORDS)
 
   await expect(longWords.scrollWidth).toBe(longWords.clientWidth)
-  await expectWordsToFit({ button, words: longWords })
+  await expectWordsToFit({ button, words: longWords, logoLeft })
 
   await userEvent.click(canvas.getByRole('button', { name: 'Fail' }))
 
@@ -222,7 +234,7 @@ async function readLongWords({ canvas, userEvent }: PlayStep) {
   await expect(endlessWords.scrollWidth).toBeGreaterThan(
     endlessWords.clientWidth,
   )
-  await expectWordsToFit({ button, words: endlessWords })
+  await expectWordsToFit({ button, words: endlessWords, logoLeft })
   await expect(button.getBoundingClientRect().width).toBe(widthBefore)
   await expect(button.getBoundingClientRect().height).toBe(heightBefore)
 }

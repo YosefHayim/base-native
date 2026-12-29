@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
 import {
   Animated,
-  Easing,
   I18nManager,
   type LayoutChangeEvent,
   Platform,
@@ -12,22 +10,22 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
-import { canUseNativeDriver } from './native-driver'
 import type { SocialButtonStatus } from './social-button'
 import { useFade } from './social-button-status'
 import { Text } from './text'
-import { useTimeScale } from './use-reduced-motion'
 
 // The words of the app, and the words that take their place for a while.
 export interface ButtonWords {
   label: string | null
   loadingLabel: string | undefined
+  doneLabel: string | undefined
   failedLabel: string | undefined
 }
 
 export interface WordsWidths {
   label: number
   loading: number
+  done: number
   failed: number
 }
 
@@ -54,12 +52,6 @@ interface ShownWords {
   shownStatus: SocialButtonStatus
 }
 
-interface WordsShiftPlan {
-  labelWidth: number
-  shownWidth: number
-  isRightToLeft: boolean
-}
-
 // The app's own words keep their place, so the button never changes its size.
 export function SocialWords({
   color,
@@ -70,11 +62,11 @@ export function SocialWords({
 }: SocialWordsProps) {
   const looks = useLooks(describeLooks)
   const isLoadingShown = shownStatus == 'loading' && words.loadingLabel != null
+  const isDoneShown = shownStatus == 'done' && words.doneLabel != null
   const isFailureShown = shownStatus == 'failed' && words.failedLabel != null
+  const hasOtherWords = isLoadingShown || isDoneShown || isFailureShown
 
-  const { opacity } = useFade(
-    isLoadingShown == false && isFailureShown == false,
-  )
+  const { opacity } = useFade(hasOtherWords == false)
 
   function measureLabel(event: LayoutChangeEvent) {
     onMeasure({ label: event.nativeEvent.layout.width })
@@ -82,6 +74,10 @@ export function SocialWords({
 
   function measureLoading(width: number) {
     onMeasure({ loading: width })
+  }
+
+  function measureDone(width: number) {
+    onMeasure({ done: width })
   }
 
   function measureFailed(width: number) {
@@ -106,6 +102,14 @@ export function SocialWords({
         room={room}
         words={words.loadingLabel}
         onMeasure={measureLoading}
+      />
+
+      <StatusWords
+        color={color}
+        isShown={isDoneShown}
+        room={room}
+        words={words.doneLabel}
+        onMeasure={measureDone}
       />
 
       <StatusWords
@@ -152,63 +156,20 @@ function StatusWords({
   )
 }
 
-// Glides the logo and the words so that together they stand in the middle again.
-export function useContentPlace(shownWidth: number, labelWidth: number) {
-  const timeScale = useTimeScale()
-  const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(0)
-  })
-
-  const distance = planWordsShift({ labelWidth, shownWidth, isRightToLeft })
-
-  useEffect(
-    function glideToMiddle() {
-      const gliding = Animated.timing(shift, {
-        toValue: distance,
-        duration: 260 * timeScale,
-        easing: Easing.bezier(0.2, 0.8, 0.2, 1),
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      gliding.start()
-
-      return function stopGliding() {
-        gliding.stop()
-      }
-    },
-    [distance, shift, timeScale],
-  )
-
-  return [
-    { transform: [{ translateX: shift }] },
-    pickPhoneDirection(isRightToLeft),
-  ]
+export function useIsRightToLeftButton(): boolean {
+  return useDirection() == 'rtl' || I18nManager.isRTL
 }
 
 // A phone reads the direction from the style, and the web from `dir`, which is
 // already on the page.
-function pickPhoneDirection(isRightToLeft: boolean): ViewStyle | null {
+export function usePhoneDirection(): ViewStyle | null {
+  const isRightToLeft = useIsRightToLeftButton()
+
   if (Platform.OS == 'web' || isRightToLeft == false) {
     return null
   }
 
   return { direction: 'rtl' }
-}
-
-// Longer words push the logo back by half of what they are longer.
-export function planWordsShift({
-  labelWidth,
-  shownWidth,
-  isRightToLeft,
-}: WordsShiftPlan): number {
-  const towardTheEnd = (labelWidth - shownWidth) / 2
-
-  if (isRightToLeft) {
-    return -towardTheEnd
-  }
-
-  return towardTheEnd
 }
 
 // Words that were not measured yet count as the label, so nothing jumps.
@@ -219,6 +180,10 @@ export function pickShownWidth({
 }: ShownWords): number {
   if (shownStatus == 'loading' && words.loadingLabel != null) {
     return widths.loading || widths.label
+  }
+
+  if (shownStatus == 'done' && words.doneLabel != null) {
+    return widths.done || widths.label
   }
 
   if (shownStatus == 'failed' && words.failedLabel != null) {

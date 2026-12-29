@@ -15,6 +15,7 @@ import { SquaresEffect } from './social-button-squares'
 import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
 import { TilesEffect } from './social-button-tiles'
 import { VoiceEffect } from './social-button-voice'
+import { useIsRightToLeftButton } from './social-button-words'
 
 interface LoadingLayerProps {
   effect: SocialButtonLoadingEffect
@@ -44,6 +45,16 @@ export function LoadingLayer({
 }: LoadingLayerProps) {
   const { isPresent, opacity } = useFade(isShown, LIGHT_LEAVES_MILLISECONDS)
   const [size, setSize] = useState<PlateSize | null>(null)
+  const isRightToLeft = useIsRightToLeftButton()
+
+  // The logo and the words begin where the button begins.
+  function findContentMiddle(plateWidth: number): number {
+    if (isRightToLeft) {
+      return plateWidth - contentWidth / 2
+    }
+
+    return contentWidth / 2
+  }
 
   function measurePlate(event: LayoutChangeEvent) {
     const { width, height } = event.nativeEvent.layout
@@ -63,6 +74,7 @@ export function LoadingLayer({
     >
       {size != null && (
         <LoadingEffect
+          contentMiddle={findContentMiddle(size.width)}
           contentWidth={contentWidth}
           effect={effect}
           height={size.height}

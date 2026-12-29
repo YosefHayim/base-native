@@ -41,7 +41,7 @@
   "gray": "Gray",
   "iconOnly": "Icon only",
   "tonesTitle": "Tones",
-  "tonesNote": "variant paints the plate. A button with no label is the icon.",
+  "tonesNote": "variant paints the plate. Google and Microsoft keep the colors of their logo in every one, as they ask. A button with no label is the icon.",
   "brandApi": "variant=\"brand\"\nlabel",
   "colorApi": "variant=\"color\"\nlabel",
   "grayApi": "variant=\"gray\"\nlabel",
@@ -83,12 +83,12 @@
     {
       "name": "loadingLabel",
       "kind": "string",
-      "notes": "Words shown and read out while loading. Longer words may take the whole button beside the logo, and the button keeps its size. Without them the label stays, and Loading is read out."
+      "notes": "Words shown and read out while loading. Longer words may take the whole button beside the logo, and neither the logo nor the size of the button moves. Without them the label stays, and Loading is read out."
     },
     {
       "name": "doneLabel",
       "kind": "string",
-      "notes": "Words shown and read out beside the check. Without them only the check shows, and Done is read out."
+      "notes": "Words shown and read out beside the check, which takes the place of the logo. Without them the label stays, and Done is read out."
     },
     {
       "name": "failedLabel",

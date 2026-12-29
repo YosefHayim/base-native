@@ -6,13 +6,11 @@ import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { SoftSpot } from './social-button-light'
 import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
-import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
-interface DoneAnswerProps {
+interface DoneCheckProps {
   ink: string
   isShown: boolean
-  label: string | null
 }
 
 interface FailureRingProps {
@@ -25,9 +23,9 @@ interface FailureShakeProps {
   hasFailed: boolean
 }
 
-// The light of the waiting gathers in the middle, spreads once, and leaves a
+// The light of the waiting gathers where the logo was, spreads once, and leaves a
 // check behind.
-export function DoneAnswer({ ink, isShown, label }: DoneAnswerProps) {
+export function DoneCheck({ ink, isShown }: DoneCheckProps) {
   const looks = useLooks(describeLooks)
   const { isPresent, opacity } = useFade(isShown)
 
@@ -38,12 +36,6 @@ export function DoneAnswer({ ink, isShown, label }: DoneAnswerProps) {
   return (
     <Animated.View aria-hidden style={[looks.done, { opacity }]}>
       <GrowingCheck ink={ink} />
-
-      {label != null && (
-        <Text numberOfLines={1} style={[looks.words, { color: ink }]}>
-          {label}
-        </Text>
-      )}
     </Animated.View>
   )
 }
@@ -208,19 +200,11 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     done: {
       ...StyleSheet.absoluteFill,
-      flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: design.actionGap,
-      paddingHorizontal: design.actionGap,
       borderRadius: design.radiusMedium,
       overflow: 'hidden',
       pointerEvents: 'none',
-    },
-    words: {
-      flexShrink: 1,
-      fontSize: design.labelSize,
-      fontWeight: '600',
     },
     check: {
       width: CHECK_SIDE,
@@ -257,8 +241,6 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       flexShrink: 1,
       alignItems: 'center',
-      justifyContent: 'center',
-      gap: design.actionGap,
     },
   })
 
