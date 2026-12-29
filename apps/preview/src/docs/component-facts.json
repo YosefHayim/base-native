@@ -212,7 +212,7 @@
       "needsSvg": true
     },
     "npx touchmade add chip-group": {
-      "files": 50,
+      "files": 51,
       "kilobytes": 197,
       "needsSvg": true
     },
@@ -432,8 +432,8 @@
       "needsSvg": true
     },
     "npx touchmade add event-calendar": {
-      "files": 102,
-      "kilobytes": 488,
+      "files": 97,
+      "kilobytes": 468,
       "needsSvg": true
     },
     "npx touchmade add expanding-card": {
@@ -1077,8 +1077,8 @@
       "needsSvg": true
     },
     "npx touchmade add project-timeline": {
-      "files": 97,
-      "kilobytes": 449,
+      "files": 86,
+      "kilobytes": 405,
       "needsSvg": true
     },
     "npx touchmade add prompt-suggestions": {
@@ -1412,14 +1412,14 @@
       "needsSvg": true
     },
     "npx touchmade add table": {
-      "files": 24,
-      "kilobytes": 99,
-      "needsSvg": true
+      "files": 19,
+      "kilobytes": 80,
+      "needsSvg": false
     },
     "npx touchmade add tabs": {
-      "files": 53,
-      "kilobytes": 212,
-      "needsSvg": true
+      "files": 42,
+      "kilobytes": 168,
+      "needsSvg": false
     },
     "npx touchmade add tag": {
       "files": 19,

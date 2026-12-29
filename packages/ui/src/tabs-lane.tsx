@@ -1,5 +1,12 @@
-import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react'
 import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type LayoutChangeEvent,
   Platform,
   ScrollView,
   type StyleProp,
@@ -7,12 +14,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { readCenteredOffset } from './chip-group-rules'
+import { readCenteredOffset } from './centered-offset'
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { prepareLooks, useLooks } from './design-provider'
 import { useIsRightToLeft } from './moving-marker'
 import { type MarkerFrame, readFrameCenter } from './moving-marker-shape'
-import { ScrollFade, useScrollFade } from './scroll-fade'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface TabsLaneProps {
@@ -30,22 +36,16 @@ export function TabsLane({
   style,
 }: TabsLaneProps) {
   const looks = useLooks(describeLooks)
-  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)
   const hasScrolled = useRef(false)
-  const track = useScrollFade('horizontal')
-  const { contentLength, windowLength } = track
+  const [contentLength, setContentLength] = useState(0)
+  const [windowLength, setWindowLength] = useState(0)
   let openCenter: number | null = null
-  let fadeColor = design.background
 
   if (openFrame != null) {
     openCenter = readFrameCenter(openFrame)
-  }
-
-  if (hasTray) {
-    fadeColor = design.secondary
   }
 
   useEffect(
@@ -71,24 +71,22 @@ export function TabsLane({
     [openCenter, contentLength, windowLength, isRightToLeft, isMotionReduced],
   )
 
+  function rememberWindow(event: LayoutChangeEvent) {
+    setWindowLength(event.nativeEvent.layout.width)
+  }
+
   return (
-    <ScrollFade
-      entrance="none"
-      fadeColor={fadeColor}
-      style={[looks.lane, style]}
-      track={track}
+    <ScrollView
+      ref={scroller}
+      contentContainerStyle={looks.content}
+      horizontal={true}
+      showsHorizontalScrollIndicator={false}
+      style={[looks.lane, hasTray && looks.trayCorners, style]}
+      onContentSizeChange={setContentLength}
+      onLayout={rememberWindow}
     >
-      <ScrollView
-        ref={scroller}
-        contentContainerStyle={looks.content}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        style={[looks.scroller, hasTray && looks.trayCorners]}
-        {...track.listProps}
-      >
-        {children}
-      </ScrollView>
-    </ScrollFade>
+      {children}
+    </ScrollView>
   )
 }
 
@@ -96,10 +94,8 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     lane: {
       alignSelf: 'flex-start',
-      maxWidth: '100%',
-    },
-    scroller: {
       flexGrow: 0,
+      maxWidth: '100%',
     },
     trayCorners: {
       borderRadius: design.radiusLarge,

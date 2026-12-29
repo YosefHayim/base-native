@@ -4,8 +4,10 @@ import {
   isValidElement,
   type ReactNode,
   useContext,
+  useState,
 } from 'react'
 import {
+  type LayoutChangeEvent,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -14,9 +16,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { ScrollFade, useScrollFade } from './scroll-fade'
 import { placeCells, TableColumns, useTableColumn } from './table-columns'
 import { Text } from './text'
 
@@ -73,28 +74,29 @@ export function Table({
   )
 }
 
-// Columns that need more room scroll sideways, and fade where they go on.
+// Columns that need more room scroll sideways.
 function TableScroller({ children }: { children: ReactNode }) {
   const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const track = useScrollFade('horizontal')
+  const [tableWidth, setTableWidth] = useState(0)
+
+  function rememberWidth(event: LayoutChangeEvent) {
+    setTableWidth(event.nativeEvent.layout.width)
+  }
 
   return (
-    <ScrollFade entrance="none" fadeColor={design.background} track={track}>
-      <ScrollView
-        contentContainerStyle={looks.scrolled}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        style={looks.scroller}
-        {...track.listProps}
-      >
-        <TableColumns tableWidth={track.windowLength}>
-          <View role="table" style={looks.rows}>
-            {children}
-          </View>
-        </TableColumns>
-      </ScrollView>
-    </ScrollFade>
+    <ScrollView
+      contentContainerStyle={looks.scrolled}
+      horizontal={true}
+      showsHorizontalScrollIndicator={false}
+      style={looks.scroller}
+      onLayout={rememberWidth}
+    >
+      <TableColumns tableWidth={tableWidth}>
+        <View role="table" style={looks.rows}>
+          {children}
+        </View>
+      </TableColumns>
+    </ScrollView>
   )
 }
 

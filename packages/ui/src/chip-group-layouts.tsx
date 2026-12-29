@@ -7,12 +7,9 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import { readCenteredOffset } from './centered-offset'
 import { Chip, type ChipSize, FoldChip, PLATE_HEIGHTS } from './chip-group-chip'
-import {
-  type ChipGroupChip,
-  listFoldedChips,
-  readCenteredOffset,
-} from './chip-group-rules'
+import { type ChipGroupChip, listFoldedChips } from './chip-group-rules'
 import type { ChipGroupWords } from './chip-group-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
