@@ -75,7 +75,7 @@ export function FlyingProgressPreview() {
               <ExportScreen
                 exportWords={copy.hebrewExport}
                 jobName={copy.hebrewJob}
-                labels={hebrewWords}
+                words={hebrewWords}
                 tabs={copy.hebrewTabs}
               />
             </DirectionProvider>
@@ -141,7 +141,7 @@ interface ExportScreenProps {
   jobName: string
   tabs: { edit: string; exports: string }
   failsAt?: number
-  labels?: typeof hebrewWords
+  words?: typeof hebrewWords
 }
 
 function ExportScreen({
@@ -149,7 +149,7 @@ function ExportScreen({
   jobName,
   tabs,
   failsAt = 2,
-  labels,
+  words,
 }: ExportScreenProps) {
   const [exportCount, setExportCount] = useState(0)
   const { jobs, start, retry, forgetFinished } = useDemoJobs()
@@ -172,7 +172,7 @@ function ExportScreen({
     <FlyingProgress
       icon="video"
       jobs={jobs}
-      labels={labels ?? {}}
+      words={words ?? {}}
       onRetry={retry}
       style={looks.screen}
     >

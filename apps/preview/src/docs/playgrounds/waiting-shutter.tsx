@@ -34,7 +34,7 @@ export const waitingShutterPlayground = createPlayground({
     </WaitingShutter>
   ),
   dataTypes: { status: 'WaitingShutterStatus' },
-  leavesOut: ['children', 'defaultStatus', 'labels'],
+  leavesOut: ['children', 'defaultStatus', 'words'],
   kinds: {
     seconds: { type: 'number', least: 1, most: 60, step: 1 },
   },

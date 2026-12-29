@@ -92,7 +92,7 @@ interface TeleprompterProps {
   playing?: boolean
   defaultPlaying?: boolean
   onPlayingChange?: (isPlaying: boolean) => void
-  onEnd?: () => void
+  onFinish?: () => void
   size?: TeleprompterSize
   mirrored?: boolean
   emptyLabel?: string
@@ -122,7 +122,7 @@ export function Teleprompter({
   playing,
   defaultPlaying = false,
   onPlayingChange,
-  onEnd,
+  onFinish,
   size = 'md',
   mirrored = false,
   emptyLabel,
@@ -176,7 +176,7 @@ export function Teleprompter({
 
   const finish = useEffectEvent(function finish() {
     changePlaying(false)
-    onEnd?.()
+    onFinish?.()
   })
 
   const isMoving = isReading && isHeld == false

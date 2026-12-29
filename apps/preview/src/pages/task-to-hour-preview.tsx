@@ -40,7 +40,7 @@ export function TaskToHourPreview() {
               <TaskToHour
                 defaultTasks={copy.hebrewTasks}
                 fromHour={9}
-                labels={hebrewWords}
+                words={hebrewWords}
                 toHour={13}
               />
             </DirectionProvider>

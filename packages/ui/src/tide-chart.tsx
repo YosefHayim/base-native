@@ -82,7 +82,7 @@ interface TideChartProps {
   step?: number
   size?: TideChartSize
   label?: string
-  labels?: Partial<TideChartWords>
+  words?: Partial<TideChartWords>
   formatTime?: (minute: number) => string
   formatHeight?: (height: number) => string
   style?: StyleProp<ViewStyle>
@@ -108,7 +108,7 @@ export function TideChart({
   step = 10,
   size = 'md',
   label,
-  labels,
+  words: ownWords,
   formatTime = writeTime,
   formatHeight: ownFormatHeight,
   style,
@@ -118,8 +118,8 @@ export function TideChart({
   const locale = useLocale()
   const isRightToLeft = useRightToLeft()
   const words = useWords('tideChart', englishWords, {
-    ...labels,
-    tideOfDay: label ?? labels?.tideOfDay,
+    ...ownWords,
+    tideOfDay: label ?? ownWords?.tideOfDay,
   })
   const [heldMinute, setHeldMinute] = useState(defaultValue)
   const [width, setWidth] = useState(FIRST_WIDTH)

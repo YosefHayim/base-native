@@ -80,7 +80,7 @@ interface FlyingProgressProps {
   icon?: IconName
   // The screen, with the buttons and the target in it.
   children: ReactNode
-  labels?: Partial<FlyingProgressWords>
+  words?: Partial<FlyingProgressWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -108,11 +108,11 @@ export function FlyingProgress({
   onRetry,
   icon = 'file',
   children,
-  labels,
+  words: ownWords,
   style,
 }: FlyingProgressProps) {
   const timeScale = useTimeScale()
-  const words = useWords('flyingProgress', englishWords, labels)
+  const words = useWords('flyingProgress', englishWords, ownWords)
   const roomView = useRef<ViewInstance>(null)
   const [seen, setSeen] = useState<SeenJobs>(function seeFirstJobs() {
     return {

@@ -14,7 +14,7 @@ import {
 import copy from '@/copy/drop-to-add.json'
 import { DropToAddPreview } from '@/pages/drop-to-add-preview'
 import { DropToAddShowcase } from '@/pages/drop-to-add-showcase'
-import { wait } from '@/stories/wait'
+import { wait, waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Drop to add',

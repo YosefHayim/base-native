@@ -82,7 +82,7 @@ interface PassportStampsProps {
   stamps: readonly PassportStamp[]
   onStampPress?: (stamp: PassportStamp) => void
   disabled?: boolean
-  labels?: Partial<PassportStampsWords>
+  words?: Partial<PassportStampsWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -96,7 +96,7 @@ export function PassportStamps({
   stamps,
   onStampPress,
   disabled = false,
-  labels,
+  words: ownWords,
   style,
 }: PassportStampsProps) {
   const [book, setBook] = useState<SpokenBook>({
@@ -110,7 +110,7 @@ export function PassportStamps({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
-  const words = useWords('passportStamps', englishWords, labels)
+  const words = useWords('passportStamps', englishWords, ownWords)
   const jolt = useAnimatedValue(0)
 
   const { seats, page, turning, landings } = book

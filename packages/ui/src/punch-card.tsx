@@ -63,7 +63,7 @@ interface PunchCardProps {
   onValueChange?: (value: number) => void
   hole?: PunchHole
   disabled?: boolean
-  labels?: Partial<PunchCardWords>
+  words?: Partial<PunchCardWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -89,13 +89,13 @@ export function PunchCard({
   onValueChange,
   hole: holeShape = 'circle',
   disabled = false,
-  labels,
+  words: ownWords,
   style,
 }: PunchCardProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
-  const words = useWords('punchCard', englishWords, labels)
+  const words = useWords('punchCard', englishWords, ownWords)
   const [heldValue, setHeldValue] = useState(defaultValue)
 
   const total = keepHoleCount(wantedTotal)

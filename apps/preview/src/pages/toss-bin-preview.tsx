@@ -46,7 +46,7 @@ export function TossBinPreview() {
         <SampleCase api={copy.rtlApi} name={copy.rtlName} span="half">
           <View style={looks.bin}>
             <DirectionProvider direction="rtl" entrance="none">
-              <TossBin labels={hebrewWords} things={copy.rtlThings} />
+              <TossBin words={hebrewWords} things={copy.rtlThings} />
             </DirectionProvider>
           </View>
         </SampleCase>

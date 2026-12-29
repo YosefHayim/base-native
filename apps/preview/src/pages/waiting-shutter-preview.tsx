@@ -27,7 +27,7 @@ export function WaitingShutterPreview() {
 
         <SampleCase api={copy.ownApi} name={copy.ownName} span="half">
           <WaitingShutter
-            labels={ownWords}
+            words={ownWords}
             name={copy.showcase.name}
             seconds={60}
             style={looks.shutter}
@@ -76,7 +76,7 @@ export function WaitingShutterPreview() {
           <View style={looks.shutter}>
             <DirectionProvider direction="rtl" entrance="none">
               <WaitingShutter
-                labels={hebrewWords}
+                words={hebrewWords}
                 name={copy.rtlAppName}
                 seconds={90}
               >

@@ -9,7 +9,7 @@ import { Shredder } from 'touchmade/shredder'
 
 import { ShredderPreview } from '@/pages/shredder-preview'
 import { ShredderShowcase } from '@/pages/shredder-showcase'
-import { wait } from '@/stories/wait'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Shredder',

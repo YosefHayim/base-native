@@ -99,7 +99,7 @@
       "notes": "Draws a thing your way, such as a photo. Default a small note with the name and the detail."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "object",
       "notes": "Your own words: emptyBin, countInBin, toss, takeBack, tossedNews and backNews. The ones you leave out follow the language of the app."
     },

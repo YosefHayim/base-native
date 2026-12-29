@@ -25,9 +25,9 @@
   "longApi": "place=\"San Cristóbal de las Casas\"",
   "longBook": "Letters from everywhere my grandmother has ever been",
   "wordsTitle": "Words and pauses",
-  "wordsNote": "labels replaces the words. disabled keeps the book as it is.",
+  "wordsNote": "words replaces what it says. disabled keeps the book as it is.",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={hebrewWords}",
+  "hebrewApi": "words={hebrewWords}",
   "hebrewBook": "שביל ישראל",
   "pausedName": "Closed",
   "pausedApi": "disabled",
@@ -57,7 +57,7 @@
       "notes": "Keeps the book as it is. Off by default."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<PassportStampsWords>",
       "notes": "Your own words for the count, the pages, an empty book and what a screen reader says. Default in English."
     },

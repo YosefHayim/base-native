@@ -28,7 +28,7 @@ export const taskToHourPlayground = createPlayground({
       toHour={13}
     />
   ),
-  leavesOut: ['tasks', 'formatTime', 'labels', 'dayHeight'],
+  leavesOut: ['tasks', 'formatTime', 'words', 'dayHeight'],
   kinds: {
     fromHour: { type: 'number', least: 6, most: 11, step: 1 },
     toHour: { type: 'number', least: 12, most: 20, step: 1 },

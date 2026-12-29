@@ -15,9 +15,9 @@
   "gapApi": "longestGap={120}",
   "gapLabel": "Water at the gauge in Cascais",
   "unitTitle": "Your units and your words",
-  "unitNote": "formatHeight, formatTime and labels write everything. The staff at the side picks round marks, below zero as well.",
+  "unitNote": "formatHeight, formatTime and words write everything. The staff at the side picks round marks, below zero as well.",
   "hebrewName": "Ashdod, from right to left",
-  "hebrewApi": "labels={hebrewWords}\nformatHeight={writeHebrewMeters}",
+  "hebrewApi": "words={hebrewWords}\nformatHeight={writeHebrewMeters}",
   "unitName": "Seattle, in feet",
   "unitApi": "formatHeight={writeFeet}\nformatTime={writeTwelveHourTime}",
   "unitLabel": "Tide in Seattle",
@@ -84,7 +84,7 @@
       "notes": "What a screen reader calls it. Default Tide of the day."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<TideChartWords>",
       "notes": "Your own words for high tide, low tide, rising, falling and a time without a reading. Default in English."
     },

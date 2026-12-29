@@ -35,7 +35,7 @@ export function PassportStampsPreview() {
           <View style={looks.bookWidth}>
             <DirectionProvider direction="rtl" entrance="none">
               <PassportStamps
-                labels={hebrewWords}
+                words={hebrewWords}
                 stamps={hebrewStamps}
                 title={copy.hebrewBook}
               />

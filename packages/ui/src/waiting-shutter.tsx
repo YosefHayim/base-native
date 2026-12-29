@@ -76,7 +76,7 @@ interface WaitingShutterProps {
   status?: WaitingShutterStatus
   defaultStatus?: WaitingShutterStatus
   onStatusChange?: (status: WaitingShutterStatus) => void
-  labels?: SomeWords<WaitingShutterWords>
+  words?: SomeWords<WaitingShutterWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -87,12 +87,12 @@ export function WaitingShutter({
   status,
   defaultStatus = 'waiting',
   onStatusChange,
-  labels,
+  words: ownWords,
   style,
 }: WaitingShutterProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('waitingShutter', englishWords, labels)
+  const words = useWords('waitingShutter', englishWords, ownWords)
   const isAppInFront = useAppInFront()
 
   const [ownStatus, setOwnStatus] = useState(defaultStatus)

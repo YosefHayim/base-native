@@ -40,7 +40,7 @@ export function TideChartPreview() {
               <TideChart
                 defaultValue={1130}
                 formatHeight={writeHebrewMeters}
-                labels={hebrewWords}
+                words={hebrewWords}
                 readings={ashdodTides}
                 sunrise={341}
                 sunset={1175}

@@ -99,7 +99,7 @@ interface TossBinProps {
   // The last one lies on top.
   onTossedIdsChange?: (tossedIds: string[]) => void
   renderThing?: (thing: TossBinThing) => ReactNode
-  labels?: SomeWords<TossBinWords>
+  words?: SomeWords<TossBinWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -127,14 +127,14 @@ export function TossBin({
   defaultTossedIds = [],
   onTossedIdsChange,
   renderThing = showPaperNote,
-  labels,
+  words: ownWords,
   disabled = false,
   style,
 }: TossBinProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const timeScale = useTimeScale()
-  const words = useWords('tossBin', englishWords, labels)
+  const words = useWords('tossBin', englishWords, ownWords)
 
   const [ownTossedIds, setOwnTossedIds] = useState(defaultTossedIds)
   const [controlSize, setControlSize] = useState<ThingSize | null>(null)

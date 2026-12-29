@@ -80,7 +80,7 @@
       "notes": "Runs when somebody starts or stops the text, and when it stops at its end."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs once when the last word is spoken, such as to stop the recording."
     },

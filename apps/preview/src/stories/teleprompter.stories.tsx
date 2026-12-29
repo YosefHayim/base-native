@@ -60,7 +60,7 @@ function ShortSpeech() {
       <Teleprompter
         defaultWordsPerMinute={600}
         max={600}
-        onEnd={countEnd}
+        onFinish={countEnd}
         text="One two three four"
       />
       <Text>{`Ended ${endCount} times`}</Text>

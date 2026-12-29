@@ -21,5 +21,5 @@ export const tossBinPlayground = createPlayground({
       tossedIds={['gym']}
     />
   ),
-  leavesOut: ['defaultTossedIds', 'renderThing', 'labels'],
+  leavesOut: ['defaultTossedIds', 'renderThing', 'words'],
 })

@@ -16,7 +16,7 @@
   "secondsName": "A longer wait",
   "secondsApi": "seconds={30}",
   "ownName": "Your own words",
-  "ownApi": "labels={{ question, notNow, waitAgain }}",
+  "ownApi": "words={{ question, notNow, waitAgain }}",
   "ownWords": {
     "question": "Third time today. Still want it?",
     "notNow": "Leave it",
@@ -82,7 +82,7 @@
       "notes": "Runs when the wait is over, when somebody shuts it, and when they start a new wait."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "object",
       "notes": "Your own words: question, opensIn, notNow, pullHint, pushHint, staysClosed, closedNote, waitAgain and openNews. The ones you leave out follow the language of the app."
     },

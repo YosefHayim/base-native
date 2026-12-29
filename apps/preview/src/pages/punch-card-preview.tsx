@@ -53,7 +53,7 @@ export function PunchCardPreview() {
             <DirectionProvider direction="rtl" entrance="none">
               <PunchCard
                 defaultValue={3}
-                labels={hebrewWords}
+                words={hebrewWords}
                 reward={copy.hebrewReward}
                 title={copy.hebrewCard}
                 total={7}

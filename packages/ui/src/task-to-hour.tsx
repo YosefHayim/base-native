@@ -75,7 +75,7 @@ interface TaskToHourProps {
   // With a height the day scrolls in itself, and the list stays in sight.
   dayHeight?: number
   formatTime?: (minute: number) => string
-  labels?: Partial<TaskToHourWords>
+  words?: Partial<TaskToHourWords>
   disabled?: boolean
   // An iPhone scrolls the page around the control along with the finger. Only
   // the app can stop that page.
@@ -125,13 +125,13 @@ export function TaskToHour({
   size = 'md',
   dayHeight,
   formatTime = writeTime,
-  labels,
+  words: ownWords,
   disabled = false,
   onLiftedChange,
   style,
 }: TaskToHourProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('taskToHour', englishTaskToHourWords, labels)
+  const words = useWords('taskToHour', englishTaskToHourWords, ownWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 

@@ -22,7 +22,7 @@
   "failExport": "Render poster",
   "failJob": "Poster",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={hebrewWords}",
+  "hebrewApi": "words={hebrewWords}",
   "hebrewExport": "ייצוא הסרט",
   "hebrewJob": "הסרט מהקיץ",
   "hebrewTabs": { "edit": "עריכה", "exports": "ייצואים" },
@@ -65,7 +65,7 @@
       "notes": "The screen it flies over. FlyingProgressStart with an id goes around each button. FlyingProgressTarget takes a label, an icon, onPress and showsLabel. Required."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<FlyingProgressWords>",
       "notes": "Your own words for what a screen reader says. Default in English."
     },

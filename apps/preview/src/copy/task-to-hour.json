@@ -24,9 +24,9 @@
     { "id": "orders", "title": "Pack the orders", "minutes": 60, "from": 720 }
   ],
   "wordsTitle": "Words and pauses",
-  "wordsNote": "labels replaces the words and formatTime the hours. disabled keeps the day as it is.",
+  "wordsNote": "words replaces what it says and formatTime the hours. disabled keeps the day as it is.",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={hebrewWords}",
+  "hebrewApi": "words={hebrewWords}",
   "hebrewTasks": [
     { "id": "bank", "title": "להתקשר לבנק", "minutes": 30 },
     { "id": "gift", "title": "לקנות מתנה לנועה", "minutes": 60 },
@@ -102,7 +102,7 @@
       "notes": "Writes a time. Default 9:30."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<TaskToHourWords>",
       "notes": "Your own words for the list, the hint, the empty list and the lengths. Default in English."
     },

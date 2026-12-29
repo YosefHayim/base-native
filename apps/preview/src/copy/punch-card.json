@@ -29,9 +29,9 @@
   "starCard": "Reading summer",
   "starReward": "A book of your choice",
   "wordsTitle": "Words and pauses",
-  "wordsNote": "labels replaces the words. disabled keeps the card as it is.",
+  "wordsNote": "words replaces what it says. disabled keeps the card as it is.",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={hebrewWords} total={7}",
+  "hebrewApi": "words={hebrewWords} total={7}",
   "hebrewCard": "קפה לוינסקי",
   "hebrewReward": "קפה במתנה",
   "pausedName": "Closed for the day",
@@ -83,7 +83,7 @@
       "notes": "Keeps the card as it is. Off by default."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<PunchCardWords>",
       "notes": "Your own words for how many are left, a full card and what a screen reader says. Default in English."
     },
