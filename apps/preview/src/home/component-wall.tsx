@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Text } from 'touchmade/text'
 
-import type { CatalogueHref } from '@/docs/catalogue'
+import type { CatalogueHref } from '@/docs/component-groups'
 import { HoverLink } from '@/docs/hover-link'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'

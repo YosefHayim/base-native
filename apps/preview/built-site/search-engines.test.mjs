@@ -13,6 +13,8 @@ const OLD_ADDRESSES = [
   '/components/bottom-sheet',
   '/components/drawer',
   '/components/sortable-table',
+  '/components/card-header',
+  '/components/badge-group',
   '/theme',
 ]
 
@@ -256,6 +258,32 @@ function describeSearchEngines() {
   test('Google reads every page to its end', function staysReadable() {
     for (const { address, html } of searchPages) {
       expect(Buffer.byteLength(html), address).toBeLessThan(GOOGLE_READS_BYTES)
+    }
+  })
+
+  test('whoever reads a page without scripts sees its email addresses', function showsEmails() {
+    for (const { address, html } of searchPages) {
+      const [, afterStart] = html.split('<!--email_off-->')
+      const [untouchedPart] = afterStart.split('<!--/email_off-->')
+
+      expect(untouchedPart, address).toContain('<body')
+      expect(untouchedPart, address).toContain('</body>')
+    }
+  })
+
+  test('the overview for assistants leads to every page', function leadsToEveryPage() {
+    const overview = readBuiltFile('llms.txt')
+
+    const otherPages = searchPages.filter(function isOtherPage({ address }) {
+      const path = address.replace(siteUrl, '')
+
+      return path != '/' && path.startsWith('/components') == false
+    })
+
+    expect(otherPages.length).toBeGreaterThan(0)
+
+    for (const { address, description } of otherPages) {
+      expect(overview).toContain(`](${address}): ${description}`)
     }
   })
 

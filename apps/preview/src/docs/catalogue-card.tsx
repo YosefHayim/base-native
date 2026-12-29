@@ -1,13 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import type { CatalogueLiveEntry } from './catalogue'
+import type { CatalogueEntry } from './component-groups'
 import { docsColors } from './docs-colors'
 import { GallerySample } from './gallery-sample'
 import { HoverLink } from './hover-link'
 
 interface CatalogueCardProps {
-  entry: CatalogueLiveEntry
+  entry: CatalogueEntry
   isShownFirst: boolean
   isFarDown: boolean
 }

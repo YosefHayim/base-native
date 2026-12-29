@@ -295,7 +295,7 @@ function replacesAChangedCopyWhenAsked() {
 
 const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'activity-gauge',
-  'badge-group',
+  'badge-link',
   'date-picker',
   'empty',
   'featured-icon',
@@ -620,6 +620,19 @@ test.each([
     expect(closestNames.length).toBeLessThanOrEqual(3)
   })
 })
+
+test.each([
+  { oldName: 'card-header', newName: 'profile-header' },
+  { oldName: 'badge-group', newName: 'badge-link' },
+])(
+  'the old name $oldName is answered with $newName first',
+  ({ oldName, newName }) => {
+    runCliInANewApp(['add', oldName], function namesTheNewOneFirst(outcome) {
+      expect(outcome.status).toBe(2)
+      expect(outcome.stderr).toContain(`Closest names: ${newName}`)
+    })
+  },
+)
 
 function suggestsNothingWhenNoNameIsAlike() {
   runCliInANewApp(['add', 'xyz'], function onlyLinksToAllNames(outcome) {
