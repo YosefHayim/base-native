@@ -16,7 +16,7 @@ export function TextLinkShowcase() {
 
       <KitText style={looks.words}>
         {copy.showcaseRulesBefore}
-        <TextLink href="/rules" onOpenInApp={setOpenedPage}>
+        <TextLink href="/terms" onOpenInApp={setOpenedPage}>
           {copy.showcaseRulesLink}
         </TextLink>
         {copy.showcaseRulesAfter}

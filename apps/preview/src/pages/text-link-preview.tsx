@@ -7,7 +7,8 @@ import copy from '@/copy/text-link.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 export function TextLinkPreview() {
-  // The page of this link is only an example.
+  // The link is only an example. Its address is a real page of this website,
+  // because search engines follow it.
   function stayHere() {}
 
   return (
@@ -16,7 +17,7 @@ export function TextLinkPreview() {
         <SampleCase api={copy.inAppApi} name={copy.inAppName} span="half">
           <Text style={looks.words}>
             {copy.sampleBefore}
-            <TextLink href="/rules" onOpenInApp={stayHere}>
+            <TextLink href="/terms" onOpenInApp={stayHere}>
               {copy.sampleLink}
             </TextLink>
             {copy.sampleAfter}
