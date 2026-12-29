@@ -81,14 +81,14 @@ interface SplitViewNow {
   goBack: () => void
 }
 
-const sharedSplitView = createContext<SplitViewNow>({
+const SharedSplitView = createContext<SplitViewNow>({
   isSplit: false,
   goBack() {},
 })
 
 // For a detail with a header of its own.
 export function useSplitView(): SplitViewNow {
-  return useContext(sharedSplitView)
+  return useContext(SharedSplitView)
 }
 
 const NOT_MEASURED = 0
@@ -196,7 +196,7 @@ export function SplitView({
   const seemsSplit = isSplit || needsRules
 
   return (
-    <sharedSplitView.Provider value={{ isSplit: seemsSplit, goBack }}>
+    <SharedSplitView value={{ isSplit: seemsSplit, goBack }}>
       <Entrance preset={entrance} style={[looks.frame, style]}>
         {needsRules && (
           <FirstFrameRules
@@ -276,7 +276,7 @@ export function SplitView({
           )}
         </View>
       </Entrance>
-    </sharedSplitView.Provider>
+    </SharedSplitView>
   )
 }
 

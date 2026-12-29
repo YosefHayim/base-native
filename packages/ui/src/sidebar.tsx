@@ -57,10 +57,7 @@ type SidebarVariant = 'sidebar' | 'floating' | 'inset'
 
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
 
-type SidebarLayout =
-  'simple' | 'dualTier' | 'slim' | 'sectionDividers' | 'sectionSubheadings'
-
-type SidebarShell = 'column' | 'railBesideColumn' | 'railOnly'
+type SidebarLayout = 'simple' | 'dualTier' | 'slim'
 
 interface SidebarRailMark {
   mark: string
@@ -270,7 +267,7 @@ interface SidebarMenuButtonProps {
 
 interface SidebarMenuActionProps {
   children: ReactNode
-  showOnHover?: boolean
+  inRow?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -379,9 +376,9 @@ export function SidebarProvider({
   }
 
   return (
-    <sharedSidebar.Provider value={sidebar}>
+    <SharedSidebar value={sidebar}>
       <View style={[looks.provider, style]}>{children}</View>
-    </sharedSidebar.Provider>
+    </SharedSidebar>
   )
 }
 
@@ -569,10 +566,9 @@ export function Sidebar({
 }: SidebarProps): ReactElement {
   const looks = useLooks(describeLooks)
   const columnChildren = children ?? null
-  const shell = pickSidebarShell(layout)
 
-  switch (shell) {
-    case 'railOnly':
+  switch (layout) {
+    case 'slim':
       return (
         <Entrance preset={entrance}>
           <SidebarIconRail
@@ -584,7 +580,7 @@ export function Sidebar({
         </Entrance>
       )
 
-    case 'railBesideColumn':
+    case 'dualTier':
       return (
         <Entrance preset={entrance}>
           <View style={looks.dualTier}>
@@ -606,7 +602,7 @@ export function Sidebar({
         </Entrance>
       )
 
-    case 'column':
+    case 'simple':
       return (
         <Entrance preset={entrance}>
           <SidebarFrame
@@ -865,12 +861,12 @@ export function SidebarMenuButton({
 
 export function SidebarMenuAction({
   children,
-  showOnHover = false,
+  inRow = false,
   onPress,
   style,
 }: SidebarMenuActionProps) {
   const looks = useLooks(describeLooks)
-  const placeLook = pickMenuActionPlace(showOnHover, looks)
+  const placeLook = pickMenuActionPlace(inRow, looks)
 
   function handleActionPress() {
     const isMissingPress = onPress == null
@@ -1338,25 +1334,6 @@ function pickSidebarVariantLook(
   }
 }
 
-function pickSidebarShell(layout: SidebarLayout): SidebarShell {
-  switch (layout) {
-    case 'simple':
-      return 'column'
-
-    case 'sectionDividers':
-      return 'column'
-
-    case 'sectionSubheadings':
-      return 'column'
-
-    case 'dualTier':
-      return 'railBesideColumn'
-
-    case 'slim':
-      return 'railOnly'
-  }
-}
-
 function pickRailMarkLook(
   isChosen: boolean,
   looks: Looks,
@@ -1461,13 +1438,8 @@ function pickSubButtonLabelLook(
   }
 }
 
-function pickMenuActionPlace(
-  showOnHover: boolean,
-  looks: Looks,
-): MenuActionPlace {
-  const staysInRow = showOnHover
-
-  if (staysInRow) {
+function pickMenuActionPlace(inRow: boolean, looks: Looks): MenuActionPlace {
+  if (inRow) {
     return looks.menuActionInRow
   }
 
@@ -1475,7 +1447,7 @@ function pickMenuActionPlace(
 }
 
 export function useSidebar(): SidebarShared {
-  const sidebar = useContext(sharedSidebar)
+  const sidebar = useContext(SharedSidebar)
 
   const isMissingSidebar = sidebar == null
 
@@ -1487,7 +1459,7 @@ export function useSidebar(): SidebarShared {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedSidebar = createContext<SidebarShared | null>(null)
+const SharedSidebar = createContext<SidebarShared | null>(null)
 const noRailMarks: readonly SidebarRailMark[] = []
 
 prepareLooks(describeLooks)

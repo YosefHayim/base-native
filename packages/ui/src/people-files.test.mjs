@@ -3,7 +3,7 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 
-import { listComponentFiles } from './add-component.mjs'
+import { listComponentFiles } from './component-files.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
 

@@ -7,6 +7,7 @@ import { KanbanBoard } from 'touchmade/kanban-board'
 import copy from '@/copy/kanban-board.json'
 import { KanbanBoardPreview } from '@/pages/kanban-board-preview'
 import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Kanban board',
@@ -19,15 +20,6 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 type Canvas = PlayStep['canvas']
-
-// The browser tells a card its height one frame after it is drawn.
-function waitForHeights() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
 
 function findCard(canvas: Canvas, label: string) {
   return canvas.getByRole('button', {
@@ -51,7 +43,7 @@ function readSpot(card: HTMLElement, movedAcross: number) {
 }
 
 async function boardFollowsToTheLastColumn({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
   await expect(canvas.getByText('1 of 6 things done')).toBeVisible()
 
   const menu = findCard(canvas, 'Print the menu')
@@ -84,7 +76,7 @@ async function boardFollowsToTheLastColumn({ canvas, userEvent }: PlayStep) {
 }
 
 async function fullColumnIsSteppedOver({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const card = findCard(canvas, 'Export as PDF')
 
@@ -100,7 +92,7 @@ async function fullColumnIsSteppedOver({ canvas, userEvent }: PlayStep) {
 }
 
 async function escapeBringsBack({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const card = findCard(canvas, 'Invite by link')
 
@@ -110,7 +102,7 @@ async function escapeBringsBack({ canvas, userEvent }: PlayStep) {
 }
 
 async function cardMovesWithoutDragging({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
   await userEvent.click(
     canvas.getByRole('button', { name: 'Move Export as PDF' }),
   )
@@ -147,7 +139,7 @@ function showPressableBoard() {
 }
 
 async function shortTapOpensTheCard({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
   await userEvent.click(findCard(canvas, 'Export as PDF'))
 
   await expect(canvas.getByText('Opened: export')).toBeVisible()

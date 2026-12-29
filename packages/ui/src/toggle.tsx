@@ -69,7 +69,9 @@ interface SharedToggleFill {
 }
 
 // A group lends its toggles one fill. While it travels, theirs are hidden.
-export const sharedToggleFill = createContext<SharedToggleFill | null>(null)
+export const SharedToggleFillContext = createContext<SharedToggleFill | null>(
+  null,
+)
 
 function ToggleLabel({ children }: ToggleLabelProps) {
   const looks = useLooks(describeLooks)
@@ -95,7 +97,7 @@ export function Toggle({
   entrance,
 }: ToggleProps) {
   const looks = useLooks(describeLooks)
-  const sharedFill = useContext(sharedToggleFill)
+  const sharedFill = useContext(SharedToggleFillContext)
   const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const selectionMotion = useSelectionMotion()
   const isMotionReduced = useReducedMotion()

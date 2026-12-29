@@ -3,6 +3,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { EmailCodeScreen } from 'touchmade/email-code-screen'
 
 import copy from '@/copy/email-code-screen.json'
+import { wait } from '@/stories/wait'
 
 const meta: Meta<typeof EmailCodeScreen> = {
   title: 'Email code screen',
@@ -106,12 +107,6 @@ async function askForNewCode({ args, canvas, userEvent }: PlayStep) {
 
   await waitFor(function countsAgain() {
     expect(canvas.getByText('New code in 0:01')).toBeVisible()
-  })
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(finishWaiting) {
-    setTimeout(finishWaiting, milliseconds)
   })
 }
 

@@ -46,7 +46,7 @@ export {
 
 export type ScrollProgressVariant = 'line' | 'bar' | 'ring'
 
-const sharedTrack = createContext<ScrollProgressTrack | null>(null)
+const SharedTrack = createContext<ScrollProgressTrack | null>(null)
 
 interface ScrollProgressGroupProps {
   children: ReactNode
@@ -61,14 +61,14 @@ export function ScrollProgressGroup({
   const track = useScrollProgress()
 
   return (
-    <sharedTrack.Provider value={track}>
+    <SharedTrack value={track}>
       <View style={style}>{children}</View>
-    </sharedTrack.Provider>
+    </SharedTrack>
   )
 }
 
 function useTrack(ownTrack: ScrollProgressTrack | undefined) {
-  const groupTrack = useContext(sharedTrack)
+  const groupTrack = useContext(SharedTrack)
   const track = ownTrack ?? groupTrack
 
   if (track == null) {
@@ -326,7 +326,7 @@ export function ScrollProgressView({
   }
 
   return (
-    <sharedTrack.Provider value={track}>
+    <SharedTrack value={track}>
       <ScrollView
         {...track.listProps}
         {...describeLabel(label)}
@@ -337,7 +337,7 @@ export function ScrollProgressView({
           {children}
         </View>
       </ScrollView>
-    </sharedTrack.Provider>
+    </SharedTrack>
   )
 }
 
@@ -361,7 +361,7 @@ interface ScrollSectionProps {
 }
 
 export function ScrollSection({ title, children, style }: ScrollSectionProps) {
-  const track = useContext(sharedTrack)
+  const track = useContext(SharedTrack)
   const id = useId()
   const viewRef = useRef<ViewInstance>(null)
 

@@ -4,6 +4,7 @@ import { AccessibilityInfo, Text, View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 import { archerScene } from 'touchmade/archer-scene'
 import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
+import { wait } from '@/stories/wait'
 
 const settingArrivesWithin = 100
 
@@ -43,9 +44,7 @@ function CalmToggle({ spread }: CalmToggleProps) {
 }
 
 async function changeAtOnce({ canvas }: PlayStep) {
-  await new Promise(function waitForSetting(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
+  await wait(settingArrivesWithin)
 
   canvas.getByRole('button', { name: 'Calm' }).click()
 
@@ -54,9 +53,7 @@ async function changeAtOnce({ canvas }: PlayStep) {
 
   // A movement would take 800 ms and still be on the page here.
   await expect(await canvas.findByText('dark')).toBeVisible()
-  await new Promise(function waitForFirstPicture(resolve) {
-    setTimeout(resolve, settingArrivesWithin)
-  })
+  await wait(settingArrivesWithin)
   await expect(document.querySelector('[role=dialog]')).toBeNull()
   await expect(document.getAnimations()).toEqual([])
 }

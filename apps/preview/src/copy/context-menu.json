@@ -260,11 +260,6 @@
       "name": "ContextMenuRadioGroup style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra style for the outer box."
-    },
-    {
-      "name": "ContextMenuPortal children",
-      "kind": "ReactNode",
-      "notes": "Content, drawn right where you place it. Required."
     }
   ]
 }

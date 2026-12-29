@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import { OfflineOutboxShowcase } from '@/pages/offline-outbox-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Offline outbox',
@@ -50,9 +51,7 @@ async function loseTheConnectionMidSend({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Sending', { selector: '[aria-live]' }))
   await userEvent.click(connection)
 
-  await new Promise(function outlastTheSend(resolve) {
-    setTimeout(resolve, 1600)
-  })
+  await wait(1600)
 
   await expect(canvas.getByText('Offline')).toBeVisible()
   await expect(canvas.getByText('4 waiting')).toBeVisible()

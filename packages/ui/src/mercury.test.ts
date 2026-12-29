@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import {
   collectDrops,
   createPuddle,
@@ -27,11 +27,9 @@ interface Conversation {
 }
 
 function play(puddle: Puddle, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    movePuddle(puddle, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    movePuddle(puddle, { state, level, ...frame })
+  })
 }
 
 function countLetters(puddle: Puddle): number {

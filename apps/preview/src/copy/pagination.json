@@ -209,7 +209,7 @@
     {
       "name": "PaginationNumbered nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. Required."
+      "notes": "Words on the next button. On a phone only its arrow shows. Required."
     },
     {
       "name": "PaginationNumbered onPageChange",
@@ -224,7 +224,7 @@
     {
       "name": "PaginationNumbered previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. Required."
+      "notes": "Words on the previous button. On a phone only its arrow shows. Required."
     },
     {
       "name": "PaginationNumbered showBreak",
