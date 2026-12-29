@@ -1,0 +1,597 @@
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import {
+  Keyboard,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import {
+  type BuyAnswer,
+  type BuyableStock,
+  isAtCustomerLimit,
+  keepBuyableAmount,
+  readBuyAnswer,
+  readMostAmount,
+  readOldPrice,
+} from './buy-bar-rules'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
+import { useKeyboardTop } from './keyboard-form-top'
+import { useLocale } from './locale'
+import { writeMoney } from './money-text'
+import { MovingNumber } from './moving-number'
+import { ScreenButton } from './screen-button'
+import { Stepper } from './stepper'
+import { Text } from './text'
+import { useWords } from './use-words'
+
+export interface BuyBarLabels {
+  buy: string
+  added: string
+  soldOut: string
+  tellMe: string
+  // After somebody asked to hear about it.
+  willTell: string
+  // Something went wrong, such as no connection.
+  failed: string
+  cartHasAll: string
+  onlyLeft: (count: number) => string
+  limit: (count: number) => string
+  each: (price: string) => string
+  priceBefore: (price: string) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    buyBar: BuyBarLabels
+  }
+}
+
+interface BuyBarProps {
+  // The cents of one.
+  price: number
+  priceBefore?: number
+  currency: string
+  onBuy: (amount: number) => Promise<void> | void
+  // Shown when it is sold out. Without it the button is closed.
+  onTellMe?: () => Promise<void> | void
+  amount?: number
+  defaultAmount?: number
+  onAmountChange?: (amount: number) => void
+  inStock?: number
+  limitPerCustomer?: number
+  amountInCart?: number
+  // The place at the lower edge of the phone where nothing may stand.
+  bottomInset?: number
+  locale?: string
+  labels?: Partial<BuyBarLabels>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+type BuyMoment = 'idle' | 'busy' | 'added' | 'failed'
+
+interface CaptionChoice {
+  answer: BuyAnswer
+  moment: BuyMoment
+  amount: number
+  stock: BuyableStock
+  eachPrice: string
+  willBeTold: boolean
+  canTell: boolean
+  labels: BuyBarLabels
+}
+
+export function BuyBar({
+  price,
+  priceBefore,
+  currency,
+  onBuy,
+  onTellMe,
+  amount: ownAmount,
+  defaultAmount = 1,
+  onAmountChange,
+  inStock,
+  limitPerCustomer,
+  amountInCart,
+  bottomInset = 0,
+  locale: ownLocale,
+  labels: ownLabels,
+  style,
+  entrance,
+}: BuyBarProps) {
+  const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
+  const locale = useLocale(ownLocale)
+  const labels = useWords('buyBar', englishWords, ownLabels)
+  const keyboardTop = useKeyboardTop()
+  const frameRef = useRef<ViewInstance>(null)
+
+  const [storedAmount, setStoredAmount] = useState(defaultAmount)
+  const [moment, setMoment] = useState<BuyMoment>('idle')
+  const [willBeTold, setWillBeTold] = useState(false)
+  const [frameBottom, setFrameBottom] = useState(0)
+  // A typed amount only counts once the keyboard is gone.
+  const [waitsForKeyboard, setWaitsForKeyboard] = useState(false)
+
+  const stock = { inStock, limitPerCustomer, amountInCart }
+  const answer = readBuyAnswer(stock)
+  const mostAmount = readMostAmount(stock)
+  const amount = keepBuyableAmount(ownAmount ?? storedAmount, mostAmount)
+  const oldPrice = readOldPrice(price, priceBefore)
+  const isOpen = answer == 'open'
+  const canTell = onTellMe != null
+  const caption = pickCaption({
+    answer,
+    moment,
+    amount,
+    stock,
+    eachPrice: writePrice(price),
+    willBeTold,
+    canTell,
+    labels,
+  })
+
+  function writePrice(cents: number) {
+    return writeMoney({ cents, currency, locale })
+  }
+
+  function measureNewSize() {
+    measureBottom(frameRef.current, setFrameBottom)
+  }
+
+  function changeAmount(nextAmount: number) {
+    setMoment('idle')
+    setStoredAmount(nextAmount)
+    onAmountChange?.(nextAmount)
+  }
+
+  async function run(job: () => Promise<void> | void) {
+    setMoment('busy')
+
+    try {
+      await job()
+      vibrate('success')
+      setMoment('added')
+    } catch {
+      vibrate('warning')
+      setMoment('failed')
+    }
+  }
+
+  function buyNow() {
+    run(function buyThisMany() {
+      return onBuy(amount)
+    })
+  }
+
+  function handleBuy() {
+    if (keyboardTop == null) {
+      buyNow()
+      return
+    }
+
+    setWaitsForKeyboard(true)
+    Keyboard.dismiss()
+  }
+
+  function handleTellMe() {
+    run(async function askToHear() {
+      await onTellMe?.()
+      setWillBeTold(true)
+    })
+  }
+
+  const buyAfterTyping = useEffectEvent(function buyAfterTyping() {
+    setWaitsForKeyboard(false)
+    buyNow()
+  })
+
+  useEffect(
+    function buyOnceKeyboardIsGone() {
+      if (waitsForKeyboard == false || keyboardTop != null) {
+        return
+      }
+
+      const timer = setTimeout(function buy() {
+        buyAfterTyping()
+      }, 0)
+
+      return function stopBuying() {
+        clearTimeout(timer)
+      }
+    },
+    [keyboardTop, waitsForKeyboard],
+  )
+
+  useEffect(
+    function findCoveredPart() {
+      if (keyboardTop != null) {
+        measureBottom(frameRef.current, setFrameBottom)
+      }
+    },
+    [keyboardTop],
+  )
+
+  useEffect(
+    function offerToBuyAgain() {
+      if (moment != 'added') {
+        return
+      }
+
+      const timer = setTimeout(function forgetAdded() {
+        setMoment('idle')
+      }, ADDED_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(timer)
+      }
+    },
+    [moment],
+  )
+
+  const button = pickButton({
+    answer,
+    moment,
+    labels,
+    canTell,
+  })
+  const isProblem = moment == 'failed'
+  const isWaitingForStock = willBeTold && answer == 'soldOut'
+  let handlePress = handleBuy
+  let spokenNews = ''
+
+  if (answer == 'soldOut') {
+    handlePress = handleTellMe
+  }
+
+  if (moment == 'failed') {
+    spokenNews = labels.failed
+  }
+
+  if (moment == 'added' && isOpen) {
+    spokenNews = labels.added
+  }
+
+  if (isWaitingForStock) {
+    spokenNews = labels.willTell
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.whole, style]}>
+      <View
+        collapsable={false}
+        ref={frameRef}
+        style={[
+          looks.bar,
+          {
+            paddingBottom: pickRoomBelow({
+              bottomInset,
+              frameBottom,
+              keyboardTop,
+            }),
+          },
+        ]}
+        onLayout={measureNewSize}
+      >
+        <View style={looks.inside}>
+          <View style={looks.priceAndAmount}>
+            <View style={looks.prices}>
+              <View style={looks.priceLine}>
+                <MovingNumber
+                  style={[looks.price, isOpen == false && looks.quietPrice]}
+                >
+                  {writePrice(price * amount)}
+                </MovingNumber>
+
+                {oldPrice != null && (
+                  <Text
+                    accessibilityLabel={labels.priceBefore(
+                      writePrice(oldPrice * amount),
+                    )}
+                    style={looks.oldPrice}
+                  >
+                    {writePrice(oldPrice * amount)}
+                  </Text>
+                )}
+              </View>
+
+              <Text style={[looks.caption, isProblem && looks.problem]}>
+                {caption}
+              </Text>
+            </View>
+
+            {isOpen && (
+              <Stepper
+                disabled={moment == 'busy'}
+                entrance="none"
+                max={mostAmount}
+                min={1}
+                value={amount}
+                onValueChange={changeAmount}
+              />
+            )}
+          </View>
+
+          <View style={looks.button}>
+            <ScreenButton
+              disabled={button.isClosed || isWaitingForStock}
+              isWaiting={moment == 'busy' || waitsForKeyboard}
+              label={button.label}
+              sign={<ButtonSign isQuiet={button.isQuiet} name={button.sign} />}
+              variant={pickVariant(button.isQuiet)}
+              onPress={handlePress}
+            />
+          </View>
+        </View>
+
+        <Announcement words={spokenNews} />
+      </View>
+    </Entrance>
+  )
+}
+
+const englishWords = {
+  buy: 'Add to cart',
+  added: 'Added',
+  soldOut: 'Sold out',
+  tellMe: "Tell me when it's back",
+  willTell: "We'll tell you when it's back",
+  failed: 'That did not work. Try again.',
+  cartHasAll: 'Your cart has all you can get',
+  onlyLeft(count: number) {
+    return `Only ${count} left`
+  },
+  limit(count: number) {
+    return `At most ${count} for each customer`
+  },
+  each(price: string) {
+    return `${price} each`
+  },
+  // Only heard, with a screen reader.
+  priceBefore(price: string) {
+    return `Before ${price}`
+  },
+}
+
+interface ButtonSignProps {
+  name: IconName
+  isQuiet: boolean
+}
+
+function ButtonSign({ name, isQuiet }: ButtonSignProps) {
+  if (isQuiet) {
+    return <Icon color="foreground" height={18} name={name} width={18} />
+  }
+
+  return <Icon color="primaryForeground" height={18} name={name} width={18} />
+}
+
+interface ButtonChoice {
+  answer: BuyAnswer
+  moment: BuyMoment
+  labels: BuyBarLabels
+  canTell: boolean
+}
+
+interface ButtonFace {
+  label: string
+  sign: IconName
+  isQuiet: boolean
+  isClosed: boolean
+}
+
+function pickButton({
+  answer,
+  moment,
+  labels,
+  canTell,
+}: ButtonChoice): ButtonFace {
+  if (answer == 'soldOut' && canTell) {
+    return {
+      label: labels.tellMe,
+      sign: 'bell',
+      isQuiet: true,
+      isClosed: false,
+    }
+  }
+
+  if (answer == 'soldOut') {
+    return { label: labels.soldOut, sign: 'bag', isQuiet: true, isClosed: true }
+  }
+
+  if (moment == 'added') {
+    return {
+      label: labels.added,
+      sign: 'check',
+      isQuiet: false,
+      isClosed: false,
+    }
+  }
+
+  return {
+    label: labels.buy,
+    sign: 'bag',
+    isQuiet: false,
+    isClosed: answer == 'cartHasAll',
+  }
+}
+
+function pickVariant(isQuiet: boolean): 'main' | 'outline' {
+  if (isQuiet) {
+    return 'outline'
+  }
+
+  return 'main'
+}
+
+// One line for the news that matters most. It is there even when it is empty,
+// so the bar never changes its height.
+function pickCaption({
+  answer,
+  moment,
+  amount,
+  stock,
+  eachPrice,
+  willBeTold,
+  canTell,
+  labels,
+}: CaptionChoice): string {
+  if (moment == 'failed') {
+    return labels.failed
+  }
+
+  if (willBeTold && answer == 'soldOut') {
+    return labels.willTell
+  }
+
+  if (answer == 'soldOut' && canTell) {
+    return labels.soldOut
+  }
+
+  // The closed button says it already.
+  if (answer == 'soldOut') {
+    return ' '
+  }
+
+  if (answer == 'cartHasAll') {
+    return labels.cartHasAll
+  }
+
+  if (stock.limitPerCustomer != null && isAtCustomerLimit(amount, stock)) {
+    return labels.limit(stock.limitPerCustomer)
+  }
+
+  if (stock.inStock != null && isNearlyGone(amount, stock.inStock)) {
+    return labels.onlyLeft(stock.inStock)
+  }
+
+  if (amount > 1) {
+    return labels.each(eachPrice)
+  }
+
+  return ' '
+}
+
+function isNearlyGone(amount: number, inStock: number): boolean {
+  return inStock <= FEW_LEFT || amount >= inStock
+}
+
+function measureBottom(
+  frame: ViewInstance | null,
+  tellBottom: (bottom: number) => void,
+) {
+  frame?.measureInWindow(function readBottom(_left, top, _width, height) {
+    tellBottom(top + height)
+  })
+}
+
+interface RoomBelow {
+  bottomInset: number
+  frameBottom: number
+  keyboardTop: number | null
+}
+
+// The keyboard covers the safe area, so only one of them needs room.
+function pickRoomBelow({
+  bottomInset,
+  frameBottom,
+  keyboardTop,
+}: RoomBelow): number {
+  if (keyboardTop == null) {
+    return bottomInset + BAR_PADDING
+  }
+
+  return Math.max(frameBottom - keyboardTop, 0) + BAR_PADDING
+}
+
+const BAR_PADDING = 12
+const FEW_LEFT = 5
+const ADDED_MILLISECONDS = 2000
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    whole: {
+      alignSelf: 'stretch',
+    },
+    bar: {
+      paddingTop: BAR_PADDING,
+      paddingHorizontal: 16,
+      borderTopWidth: 1,
+      borderColor: design.border,
+      backgroundColor: design.background,
+    },
+    // The button goes under the price where the two don't fit beside each other.
+    inside: {
+      width: '100%',
+      maxWidth: 720,
+      alignSelf: 'center',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 20,
+      rowGap: 12,
+    },
+    priceAndAmount: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 280,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+    prices: {
+      flex: 1,
+    },
+    priceLine: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'baseline',
+      columnGap: 8,
+    },
+    // As high as the buttons beside it, so all of them share one middle.
+    price: {
+      color: design.foreground,
+      fontSize: 20,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      lineHeight: design.controlHeight,
+    },
+    quietPrice: {
+      color: design.mutedForeground,
+    },
+    oldPrice: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      fontVariant: ['tabular-nums'],
+      lineHeight: 20,
+      textDecorationLine: 'line-through',
+    },
+    caption: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+      lineHeight: 18,
+    },
+    problem: {
+      color: design.destructiveInk,
+    },
+    button: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 240,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
