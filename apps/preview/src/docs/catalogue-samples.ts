@@ -174,6 +174,7 @@ import { ModelSelectorSample } from './samples/model-selector-sample'
 import { MoneyFieldSample } from './samples/money-field-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
+import { MoonDialSample } from './samples/moon-dial-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
 import { MovingBackgroundSample } from './samples/moving-background-sample'
 import { MultiSelectSample } from './samples/multi-select-sample'
@@ -506,6 +507,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
   '/components/price-tug': PriceTugSample,
   '/components/weighing-scale': WeighingScaleSample,
+  '/components/moon-dial': MoonDialSample,
   '/components/undo-button': UndoButtonSample,
   '/components/live-pill': LivePillSample,
   '/components/card-wallet': CardWalletSample,

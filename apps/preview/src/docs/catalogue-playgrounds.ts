@@ -172,6 +172,7 @@ import { modelSelectorPlayground } from './playgrounds/model-selector'
 import { moneyFieldPlayground } from './playgrounds/money-field'
 import { monthPickerPlayground } from './playgrounds/month-picker'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
+import { moonDialPlayground } from './playgrounds/moon-dial'
 import { morphButtonPlayground } from './playgrounds/morph-button'
 import { movingBackgroundPlayground } from './playgrounds/moving-background'
 import { multiSelectPlayground } from './playgrounds/multi-select'
@@ -652,5 +653,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/voice-orb': voiceOrbPlayground,
   '/components/week-strip': weekStripPlayground,
   '/components/weighing-scale': weighingScalePlayground,
+  '/components/moon-dial': moonDialPlayground,
   '/components/wheel-picker': wheelPickerPlayground,
 }

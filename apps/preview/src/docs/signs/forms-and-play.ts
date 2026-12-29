@@ -247,6 +247,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: turn(9, { x: 12, y: 7 }),
   },
+  'moon-dial': {
+    still: [line('M14.5 7a5.75 5.75 0 1 0 2.75 6.75A4.6 4.6 0 0 1 14.5 7z')],
+    moving: [fullCircle, dot(12, 3)],
+    movement: turn(90),
+  },
   'pill-pack': {
     still: [line('M9 9l6 6')],
     moving: [

@@ -217,6 +217,7 @@
     "./time-zone-ribbon": "./src/time-zone-ribbon.tsx",
     "./price-tug": "./src/price-tug.tsx",
     "./weighing-scale": "./src/weighing-scale.tsx",
+    "./moon-dial": "./src/moon-dial.tsx",
     "./undo-button": "./src/undo-button.tsx",
     "./live-pill": "./src/live-pill.tsx",
     "./card-wallet": "./src/card-wallet.tsx",

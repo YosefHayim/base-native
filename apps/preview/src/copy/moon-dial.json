@@ -1,0 +1,79 @@
+{
+  "title": "Moon dial",
+  "description": "Turn the ring through the days and see the true moon of each date.",
+  "showcase": {
+    "title": "A night for the stars",
+    "line": "Turn the ring. New moon is at the top, full moon at the bottom.",
+    "earth": "Where you look from",
+    "north": "North",
+    "south": "South"
+  },
+  "phasesTitle": "One month",
+  "phasesNote": "The moon is worked out from the date, for any year. Its full and new moons agree with the tables of NASA.",
+  "newName": "The day of a solar eclipse",
+  "newApi": "defaultValue={new Date(2026, 7, 12)}",
+  "halfName": "Half lit",
+  "halfApi": "defaultValue={new Date(2026, 4, 23)}",
+  "earthTitle": "Both halves of the earth",
+  "earthNote": "In the south the moon stands upside down, so a growing moon is lit on the left.",
+  "northName": "Seen from Oslo",
+  "northApi": "hemisphere=\"north\"",
+  "southName": "Seen from Sydney",
+  "southApi": "hemisphere=\"south\"",
+  "restTitle": "Other languages and quiet dials",
+  "restNote": "The date follows the language of the app. The names of the phases are words that you can replace.",
+  "germanName": "German date",
+  "germanApi": "locale=\"de-DE\"",
+  "disabledName": "Only to look at",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add moon-dial",
+  "manualImport": "import { MoonDial } from 'touchmade/moon-dial'",
+  "codeSample": "import { useState } from 'react'\nimport { MoonDial } from 'touchmade/moon-dial'\n\nexport function NightOfThePicnic() {\n  const [night, setNight] = useState(new Date(2026, 7, 28))\n\n  return (\n    <MoonDial\n      hemisphere=\"north\"\n      onValueChange={setNight}\n      value={night}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "Date",
+      "notes": "The date on the dial, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Date",
+      "notes": "The first date, when the control holds it. Today by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(date: Date) => void",
+      "notes": "Runs with every new day, also while the ring turns. The time of the day stays the same."
+    },
+    {
+      "name": "hemisphere",
+      "kind": "north | south",
+      "notes": "The half of the earth that the moon is seen from. In the south it is upside down. Default north."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "200, 260 or 320 points across. Default md."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of the dates, such as de-DE. By default the app's, or else the phone's."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name a screen reader says. Default Moon."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Fades it and lets nobody turn it. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

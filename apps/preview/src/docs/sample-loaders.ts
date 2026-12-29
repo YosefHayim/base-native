@@ -568,6 +568,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/weighing-scale'() {
     return (await import('./samples/weighing-scale-sample')).WeighingScaleSample
   },
+  async '/components/moon-dial'() {
+    return (await import('./samples/moon-dial-sample')).MoonDialSample
+  },
   async '/components/undo-button'() {
     return (await import('./samples/undo-button-sample')).UndoButtonSample
   },
