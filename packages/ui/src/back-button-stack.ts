@@ -14,12 +14,12 @@ export function countOpening(): number {
   return openingCount
 }
 
-export function joinBackOrder(close: () => void): () => void {
+export function joinBackButtonStack(close: () => void): () => void {
   const opened = { openedAt: countOpening(), close }
 
   openOnPage.push(opened)
 
-  return function leaveBackOrder() {
+  return function leaveBackButtonStack() {
     openOnPage.splice(openOnPage.indexOf(opened), 1)
   }
 }

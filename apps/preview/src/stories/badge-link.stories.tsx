@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { BadgeGroupPreview } from '@/pages/badge-group-preview'
+import { BadgeLinkPreview } from '@/pages/badge-link-preview'
 
 const meta = {
-  title: 'Badge group',
-  component: BadgeGroupPreview,
-} satisfies Meta<typeof BadgeGroupPreview>
+  title: 'Badge link',
+  component: BadgeLinkPreview,
+} satisfies Meta<typeof BadgeLinkPreview>
 
 export default meta
 

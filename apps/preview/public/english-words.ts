@@ -268,15 +268,6 @@ export const language = createLanguage({
         return `1 candle = ${dayCount} days`
       },
     },
-    cardHeader: {
-      // Only heard, with a screen reader.
-      stateAt(state: string, step: number, stepCount: number) {
-        return `${state}, step ${step} of ${stepCount}`
-      },
-      moreActions: 'More actions',
-      // On the screen, when the app couldn't change the state.
-      notChanged: 'Not changed, please try again',
-    },
     cardWallet: {
       putBack: 'Put back',
     },
@@ -2134,6 +2125,15 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       valueSoldOut: '{value}, sold out',
       valueNotMade: "{value}, isn't made like this",
+    },
+    profileHeader: {
+      // Only heard, with a screen reader.
+      stateAt(state: string, step: number, stepCount: number) {
+        return `${state}, step ${step} of ${stepCount}`
+      },
+      moreActions: 'More actions',
+      // On the screen, when the app couldn't change the state.
+      notChanged: 'Not changed, please try again',
     },
     profileScreen: {
       edit: 'Edit',

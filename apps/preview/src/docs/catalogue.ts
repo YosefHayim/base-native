@@ -11,7 +11,7 @@ export type CatalogueHref =
   | '/components/avatar'
   | '/components/background-pattern'
   | '/components/badge'
-  | '/components/badge-group'
+  | '/components/badge-link'
   | '/components/brand-icon'
   | '/components/breadcrumb'
   | '/components/bubble'
@@ -268,7 +268,7 @@ export type CatalogueHref =
   | '/components/trace'
   | '/components/video-player'
   | '/components/wheel-picker'
-  | '/components/card-header'
+  | '/components/profile-header'
   | '/components/image-picker'
   | '/components/activity-gauge'
   | '/components/filter-bar'
@@ -370,7 +370,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Avatar', '/components/avatar'),
   createLiveCard('Background pattern', '/components/background-pattern'),
   createLiveCard('Badge', '/components/badge'),
-  createLiveCard('Badge group', '/components/badge-group'),
+  createLiveCard('Badge link', '/components/badge-link'),
   createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
   createLiveCard('Bubble', '/components/bubble'),
@@ -652,7 +652,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Trace', '/components/trace'),
   createLiveCard('Video player', '/components/video-player'),
   createLiveCard('Wheel picker', '/components/wheel-picker'),
-  createLiveCard('Card header', '/components/card-header'),
+  createLiveCard('Profile header', '/components/profile-header'),
   createLiveCard('Image picker', '/components/image-picker'),
   createLiveCard('Activity gauge', '/components/activity-gauge'),
   createLiveCard('Filter bar', '/components/filter-bar'),

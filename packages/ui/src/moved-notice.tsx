@@ -13,19 +13,19 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
-export interface ChangeAction {
+export interface MovedNoticeAction {
   label: string
   onPress: () => void
 }
 
-interface ChangeLineProps {
+interface MovedNoticeProps {
   title: string
   words: string
-  actions: readonly ChangeAction[]
+  actions: readonly MovedNoticeAction[]
 }
 
 // Things are moved by accident easily, so the way back lies right below them.
-export function ChangeLine({ title, words, actions }: ChangeLineProps) {
+export function MovedNotice({ title, words, actions }: MovedNoticeProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const arrival = useAnimatedValue(0)

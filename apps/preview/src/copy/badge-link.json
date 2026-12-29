@@ -1,5 +1,5 @@
 {
-  "title": "Badge group",
+  "title": "Badge link",
   "showcaseTitle": "Trail updates",
   "showcaseNew": "New",
   "showcaseRead": "Read",
@@ -25,9 +25,9 @@
   "joinedNote": "badge is the short mark. label is the line beside it. onPress runs when it is pressed.",
   "pressName": "Press",
   "pressApi": "onPress",
-  "installCommand": "npx touchmade add badge-group",
-  "manualImport": "import { BadgeGroup } from 'touchmade/badge-group'",
-  "codeSample": "import { BadgeGroup } from 'touchmade/badge-group'\n\nexport function BadgeGroupSample() {\n  return <BadgeGroup badge=\"Label\" label=\"Name\" />\n}",
+  "installCommand": "npx touchmade add badge-link",
+  "manualImport": "import { BadgeLink } from 'touchmade/badge-link'",
+  "codeSample": "import { BadgeLink } from 'touchmade/badge-link'\n\nexport function BadgeLinkSample() {\n  return <BadgeLink badge=\"Label\" label=\"Name\" />\n}",
   "api": [
     {
       "name": "badge",

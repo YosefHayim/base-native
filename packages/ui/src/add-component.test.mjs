@@ -295,7 +295,7 @@ function replacesAChangedCopyWhenAsked() {
 
 const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'activity-gauge',
-  'badge-group',
+  'badge-link',
   'date-picker',
   'empty',
   'featured-icon',

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { BadgeGroup } from 'touchmade/badge-group'
+import { BadgeLink } from 'touchmade/badge-link'
 import { design } from 'touchmade/design'
-import copy from '@/copy/badge-group.json'
+import copy from '@/copy/badge-link.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-function BadgeGroupSample() {
+function BadgeLinkSample() {
   const [isOpened, setIsOpened] = useState(false)
 
   function handleOpenPress() {
@@ -16,7 +16,7 @@ function BadgeGroupSample() {
 
   if (isStillClosed) {
     return (
-      <BadgeGroup
+      <BadgeLink
         badge={copy.badge}
         entrance="none"
         label={copy.label}
@@ -27,18 +27,18 @@ function BadgeGroupSample() {
 
   return (
     <View style={looks.stack}>
-      <BadgeGroup badge={copy.badge} entrance="none" label={copy.label} />
+      <BadgeLink badge={copy.badge} entrance="none" label={copy.label} />
       <Text style={looks.note}>{copy.pressed}</Text>
     </View>
   )
 }
 
-export function BadgeGroupPreview() {
+export function BadgeLinkPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.joinedNote} title={copy.joinedTitle}>
         <SampleCase api={copy.pressApi} name={copy.pressName} span="half">
-          <BadgeGroupSample />
+          <BadgeLinkSample />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

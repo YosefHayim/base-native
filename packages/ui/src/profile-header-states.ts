@@ -1,4 +1,4 @@
-export interface CardHeaderState {
+export interface ProfileHeaderState {
   id: string
   label: string
   // What this state means, shown where a state is chosen.
@@ -14,7 +14,7 @@ export interface TrackSizes {
 
 // A state that isn't in the list counts as the first one.
 export function findStatePlace(
-  states: readonly CardHeaderState[],
+  states: readonly ProfileHeaderState[],
   stateId: string | undefined,
 ): number {
   const place = states.findIndex(function isThisState(state) {
@@ -26,9 +26,9 @@ export function findStatePlace(
 
 // The last state leads nowhere, and neither does one without words for it.
 export function findNextState(
-  states: readonly CardHeaderState[],
+  states: readonly ProfileHeaderState[],
   place: number,
-): CardHeaderState | null {
+): ProfileHeaderState | null {
   if (states[place]?.nextLabel == null) {
     return null
   }

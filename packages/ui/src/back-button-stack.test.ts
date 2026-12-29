@@ -1,20 +1,24 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { closeLastOpened, countOpening, joinBackOrder } from './back-order'
+import {
+  closeLastOpened,
+  countOpening,
+  joinBackButtonStack,
+} from './back-button-stack'
 
 describe('the back button inside a window', function describeBack() {
   test('closes the open list first, then the window', function listFirst() {
     const closeSheet = vi.fn()
     const closeList = vi.fn()
     const sheetOpenedAt = countOpening()
-    const leaveBackOrder = joinBackOrder(closeList)
+    const leaveBackButtonStack = joinBackButtonStack(closeList)
 
     closeLastOpened(sheetOpenedAt, closeSheet)
 
     expect(closeList).toHaveBeenCalledTimes(1)
     expect(closeSheet).not.toHaveBeenCalled()
 
-    leaveBackOrder()
+    leaveBackButtonStack()
     closeLastOpened(sheetOpenedAt, closeSheet)
 
     expect(closeList).toHaveBeenCalledTimes(1)
@@ -24,7 +28,7 @@ describe('the back button inside a window', function describeBack() {
   test('leaves a list on the page behind it open', function keepsOlderList() {
     const closeSheet = vi.fn()
     const closeListBehind = vi.fn()
-    const leaveBackOrder = joinBackOrder(closeListBehind)
+    const leaveBackButtonStack = joinBackButtonStack(closeListBehind)
     const sheetOpenedAt = countOpening()
 
     closeLastOpened(sheetOpenedAt, closeSheet)
@@ -32,7 +36,7 @@ describe('the back button inside a window', function describeBack() {
     expect(closeSheet).toHaveBeenCalledTimes(1)
     expect(closeListBehind).not.toHaveBeenCalled()
 
-    leaveBackOrder()
+    leaveBackButtonStack()
   })
 
   test('closes the newest of two lists', function newestFirst() {
@@ -40,8 +44,8 @@ describe('the back button inside a window', function describeBack() {
     const closeSecond = vi.fn()
     const closeSheet = vi.fn()
     const sheetOpenedAt = countOpening()
-    const leaveFirst = joinBackOrder(closeFirst)
-    const leaveSecond = joinBackOrder(closeSecond)
+    const leaveFirst = joinBackButtonStack(closeFirst)
+    const leaveSecond = joinBackButtonStack(closeSecond)
 
     leaveFirst()
     closeLastOpened(sheetOpenedAt, closeSheet)

@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
-import { CardHeader } from 'touchmade/card-header'
+import { ProfileHeader } from 'touchmade/profile-header'
 
-import copy from '@/copy/card-header.json'
-import { CardHeaderShowcase } from '@/pages/card-header-showcase'
+import copy from '@/copy/profile-header.json'
+import { ProfileHeaderShowcase } from '@/pages/profile-header-showcase'
 
 const meta = {
-  title: 'Card header',
-  component: CardHeaderShowcase,
-} satisfies Meta<typeof CardHeaderShowcase>
+  title: 'Profile header',
+  component: ProfileHeaderShowcase,
+} satisfies Meta<typeof ProfileHeaderShowcase>
 
 export default meta
 
@@ -81,7 +81,7 @@ function OrderOnSlowServer() {
 
   return (
     <View>
-      <CardHeader
+      <ProfileHeader
         defaultValue="new"
         onValueChange={tellTheBakery}
         states={ORDER_STATES}

@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native'
 import { Card } from 'touchmade/card'
-import { CardHeader } from 'touchmade/card-header'
+import { ProfileHeader } from 'touchmade/profile-header'
 
-import copy from '@/copy/card-header.json'
+import copy from '@/copy/profile-header.json'
 
 import { FittedSample } from './sample-frame'
 
-export function CardHeaderSample() {
+export function ProfileHeaderSample() {
   return (
     <FittedSample
       sampleHeight={headerSampleHeight}
@@ -14,7 +14,7 @@ export function CardHeaderSample() {
     >
       <View style={looks.page}>
         <Card entrance="none">
-          <CardHeader
+          <ProfileHeader
             defaultValue="baking"
             description={copy.orderNote}
             entrance="none"

@@ -17,7 +17,7 @@ import { audioPlayerPlayground } from './playgrounds/audio-player'
 import { avatarPlayground } from './playgrounds/avatar'
 import { backgroundPatternPlayground } from './playgrounds/background-pattern'
 import { badgePlayground } from './playgrounds/badge'
-import { badgeGroupPlayground } from './playgrounds/badge-group'
+import { badgeLinkPlayground } from './playgrounds/badge-link'
 import { billSplitterPlayground } from './playgrounds/bill-splitter'
 import { bodyMapPlayground } from './playgrounds/body-map'
 import { brandIconPlayground } from './playgrounds/brand-icon'
@@ -32,7 +32,6 @@ import { cameraCapturePlayground } from './playgrounds/camera-capture'
 import { candleTimerPlayground } from './playgrounds/candle-timer'
 import { candlestickChartPlayground } from './playgrounds/candlestick-chart'
 import { cardPlayground } from './playgrounds/card'
-import { cardHeaderPlayground } from './playgrounds/card-header'
 import { cardWalletPlayground } from './playgrounds/card-wallet'
 import { carouselPlayground } from './playgrounds/carousel'
 import { cartScreenPlayground } from './playgrounds/cart-screen'
@@ -211,6 +210,7 @@ import { priceTugPlayground } from './playgrounds/price-tug'
 import { privacyChoicesScreenPlayground } from './playgrounds/privacy-choices-screen'
 import { problemScreenPlayground } from './playgrounds/problem-screen'
 import { productOptionsPlayground } from './playgrounds/product-options'
+import { profileHeaderPlayground } from './playgrounds/profile-header'
 import { profileScreenPlayground } from './playgrounds/profile-screen'
 import { progressPlayground } from './playgrounds/progress'
 import { progressStepsPlayground } from './playgrounds/progress-steps'
@@ -341,7 +341,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/avatar': avatarPlayground,
   '/components/background-pattern': backgroundPatternPlayground,
   '/components/badge': badgePlayground,
-  '/components/badge-group': badgeGroupPlayground,
+  '/components/badge-link': badgeLinkPlayground,
   '/components/bill-splitter': billSplitterPlayground,
   '/components/body-map': bodyMapPlayground,
   '/components/brand-icon': brandIconPlayground,
@@ -353,7 +353,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/calendar': calendarPlayground,
   '/components/candle-timer': candleTimerPlayground,
   '/components/card': cardPlayground,
-  '/components/card-header': cardHeaderPlayground,
+  '/components/profile-header': profileHeaderPlayground,
   '/components/card-wallet': cardWalletPlayground,
   '/components/carousel': carouselPlayground,
   '/components/cascade-picker': cascadePickerPlayground,

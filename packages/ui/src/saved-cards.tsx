@@ -27,7 +27,7 @@ import {
   type SavedCard,
 } from './saved-cards-rules'
 import { Text } from './text'
-import { useStillRows } from './use-still-rows'
+import { useMovedRowGuard } from './use-moved-row-guard'
 import { useUndoSeconds } from './use-undo-hold'
 import { useWords } from './use-words'
 
@@ -118,7 +118,7 @@ export function SavedCards({
   const shownIds = shownCards.map(function readId(card) {
     return card.id
   })
-  const { areRowsStill, pressParts } = useStillRows(shownIds.join(' '))
+  const { areRowsStill, pressParts } = useMovedRowGuard(shownIds.join(' '))
   const usableCards = shownCards.filter(function isUsable(card) {
     const isRemoved = removals[card.id] == 'waiting'
 

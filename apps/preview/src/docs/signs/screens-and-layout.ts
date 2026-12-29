@@ -643,7 +643,7 @@ const layoutSigns: Record<string, ListSign> = {
     moving: [line('M7.75 14h8.5'), line('M7.75 17h4.5')],
     movement: draw,
   },
-  'card-header': {
+  'profile-header': {
     still: [
       box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 4 }),
       line('M3.5 14h17'),

@@ -279,7 +279,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/filter-bar',
       '/components/avatar',
       '/components/badge',
-      '/components/badge-group',
+      '/components/badge-link',
       '/components/tag',
       '/components/dot',
       '/components/marker',
@@ -324,7 +324,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Holding a screen together',
     hrefs: [
       '/components/card',
-      '/components/card-header',
+      '/components/profile-header',
       '/components/item',
       '/components/swipe-action',
       '/components/accordion',

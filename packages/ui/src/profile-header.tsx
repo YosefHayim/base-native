@@ -2,13 +2,6 @@ import { type ReactNode, useContext, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button, type ButtonStatus } from './button'
-import {
-  type CardHeaderState,
-  findNextState,
-  findStatePlace,
-  readStepFill,
-  readTrackEnd,
-} from './card-header-states'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -23,14 +16,21 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelRow } from './panel-row'
+import {
+  findNextState,
+  findStatePlace,
+  type ProfileHeaderState,
+  readStepFill,
+  readTrackEnd,
+} from './profile-header-states'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useSpring } from './use-spring'
 import { useWords } from './use-words'
 
-export type { CardHeaderState } from './card-header-states'
+export type { ProfileHeaderState } from './profile-header-states'
 
-interface CardHeaderWords {
+interface ProfileHeaderWords {
   stateAt: (state: string, step: number, stepCount: number) => string
   moreActions: string
   notChanged: string
@@ -39,7 +39,7 @@ interface CardHeaderWords {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    cardHeader: CardHeaderWords
+    profileHeader: ProfileHeaderWords
   }
 }
 
@@ -53,7 +53,7 @@ export const englishWords = {
   notChanged: 'Not changed, please try again',
 }
 
-export interface CardHeaderAction {
+export interface ProfileHeaderAction {
   id: string
   label: string
   icon?: IconName
@@ -61,17 +61,17 @@ export interface CardHeaderAction {
   onPress?: () => void
 }
 
-interface CardHeaderProps {
+interface ProfileHeaderProps {
   title: string
   description?: string
   // At the end of the first line, such as a time or a price.
   detail?: string
-  states?: readonly CardHeaderState[]
+  states?: readonly ProfileHeaderState[]
   value?: string
   defaultValue?: string
   // The card stays in its state until the app agreed.
   onValueChange?: (stateId: string) => ScreenAnswer | Promise<ScreenAnswer>
-  actions?: readonly CardHeaderAction[]
+  actions?: readonly ProfileHeaderAction[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -82,19 +82,19 @@ interface TrackProps {
 }
 
 interface StateRowProps {
-  state: CardHeaderState
+  state: ProfileHeaderState
   stepPlace: number
   place: number
   onChoose: (stateId: string) => void
 }
 
 interface ActionRowsProps {
-  actions: readonly CardHeaderAction[]
+  actions: readonly ProfileHeaderAction[]
 }
 
 interface StateMenuProps extends ActionRowsProps {
-  state: CardHeaderState
-  states: readonly CardHeaderState[]
+  state: ProfileHeaderState
+  states: readonly ProfileHeaderState[]
   place: number
   label: string
   onChoose: (stateId: string) => void
@@ -106,7 +106,7 @@ interface MoreActionsProps extends ActionRowsProps {
 
 // The state leads. It stands above the title, one press moves it on, and the
 // same words open every other state and the rest of the actions.
-export function CardHeader({
+export function ProfileHeader({
   title,
   description,
   detail,
@@ -117,8 +117,8 @@ export function CardHeader({
   actions = NO_ACTIONS,
   style,
   entrance,
-}: CardHeaderProps) {
-  const words = useWords('cardHeader', englishWords)
+}: ProfileHeaderProps) {
+  const words = useWords('profileHeader', englishWords)
   const looks = useLooks(describeLooks)
   const [ownState, setOwnState] = useState(defaultValue)
   const [hasMoved, setHasMoved] = useState(false)
@@ -419,8 +419,8 @@ function MoreActions({ actions, label }: MoreActionsProps) {
 
 function ignorePress() {}
 
-const NO_STATES: readonly CardHeaderState[] = []
-const NO_ACTIONS: readonly CardHeaderAction[] = []
+const NO_STATES: readonly ProfileHeaderState[] = []
+const NO_ACTIONS: readonly ProfileHeaderAction[] = []
 const TRACK = { stepWidth: 11, gap: 3 }
 const TRACK_THICKNESS = 4
 const TOUCH_HEIGHT = 44
