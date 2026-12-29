@@ -204,6 +204,7 @@ import { PhotoPileSample } from './samples/photo-pile-sample'
 import { PictureSample } from './samples/picture-sample'
 import { PieChartSample } from './samples/pie-chart-sample'
 import { PillPackSample } from './samples/pill-pack-sample'
+import { PlacesMapSample } from './samples/places-map-sample'
 import { PlanComparisonSample } from './samples/plan-comparison-sample'
 import { PlayButtonSample } from './samples/play-button-sample'
 import { PollSample } from './samples/poll-sample'
@@ -396,6 +397,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/code-scanner': CodeScannerSample,
   '/components/camera-capture': CameraCaptureSample,
   '/components/map-stops': MapStopsSample,
+  '/components/places-map': PlacesMapSample,
   '/components/run-splits': RunSplitsSample,
   '/components/poll': PollSample,
   '/components/leaderboard': LeaderboardSample,

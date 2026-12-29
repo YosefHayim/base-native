@@ -202,6 +202,7 @@ import { photoPilePlayground } from './playgrounds/photo-pile'
 import { picturePlayground } from './playgrounds/picture'
 import { pieChartPlayground } from './playgrounds/pie-chart'
 import { pillPackPlayground } from './playgrounds/pill-pack'
+import { placesMapPlayground } from './playgrounds/places-map'
 import { planComparisonPlayground } from './playgrounds/plan-comparison'
 import { playButtonPlayground } from './playgrounds/play-button'
 import { pollPlayground } from './playgrounds/poll'
@@ -415,6 +416,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/code-scanner': codeScannerPlayground,
   '/components/camera-capture': cameraCapturePlayground,
   '/components/map-stops': mapStopsPlayground,
+  '/components/places-map': placesMapPlayground,
   '/components/run-splits': runSplitsPlayground,
   '/components/poll': pollPlayground,
   '/components/leaderboard': leaderboardPlayground,

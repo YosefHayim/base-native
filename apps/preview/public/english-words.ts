@@ -1976,6 +1976,35 @@ export const language = createLanguage({
       missed: 'missed, not taken',
       notYetDue: 'not yet due',
     },
+    placesMap: {
+      // The button that opens the list of what the map shows now.
+      placesInView(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place in view'
+        }
+
+        return `${shownCount} places in view`
+      },
+      // Several at one address, or so close that they share one pin.
+      placesTogether(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      noPlacesInView: 'No places in view',
+      showAllPlaces: 'Show all places',
+      showMore: 'Show more',
+      // Such as when the phone may not tell where it is.
+      myPlaceFailed: 'Your place could not be found',
+      // Only heard, with a screen reader.
+      map: 'Map, move it with the arrow keys, zoom with plus and minus',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      myPlace: 'Go to my place',
+      youAreHere: 'You are here',
+    },
     planComparison: {
       onlyDifferences: 'Only differences',
       // Only heard, with a screen reader.

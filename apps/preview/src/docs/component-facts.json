@@ -1016,6 +1016,11 @@
       "kilobytes": 134,
       "needsSvg": true
     },
+    "npx touchmade add places-map": {
+      "files": 47,
+      "kilobytes": 197,
+      "needsSvg": true
+    },
     "npx touchmade add plan-comparison": {
       "files": 40,
       "kilobytes": 182,

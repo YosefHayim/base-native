@@ -296,6 +296,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/day-agenda',
       '/components/kanban-board',
       '/components/map-stops',
+      '/components/places-map',
       '/components/run-splits',
       '/components/trend-line',
       '/components/funnel-chart',

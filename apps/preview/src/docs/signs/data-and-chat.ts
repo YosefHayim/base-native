@@ -214,6 +214,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ y: -3 }),
   },
+  'places-map': {
+    still: [box({ x: 3, y: 3, width: 18, height: 18, corner: 4 })],
+    moving: [
+      line(
+        'M12 16.75c-2.75-2.5-4-4.25-4-6.25a4 4 0 0 1 8 0c0 2-1.25 3.75-4 6.25z',
+      ),
+      dot(12, 10.5),
+    ],
+    movement: arriveFrom({ y: -3 }),
+  },
   'run-splits': {
     moving: [
       line(
