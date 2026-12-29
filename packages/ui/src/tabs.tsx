@@ -29,6 +29,7 @@ import { MarkerLane } from './moving-marker'
 import type { MarkerFrame } from './moving-marker-shape'
 import { canUseNativeDriver } from './native-driver'
 import { TabsLane } from './tabs-lane'
+import { pickLaneLook, pickTabsLook } from './tabs-list-look'
 import {
   SwipedTabsMarker,
   type TabsListVariant,
@@ -98,14 +99,6 @@ export function Tabs({
   const [ownTab, setOwnTab] = useState(defaultValue)
   const [disabledTabs, setDisabledTabs] = useState<readonly string[]>([])
 
-  const selectedTab = value ?? ownTab ?? null
-  const [firstTab] = useState(selectedTab)
-  const [hasLeftFirstTab, setHasLeftFirstTab] = useState(false)
-
-  if (hasLeftFirstTab == false && selectedTab != firstTab) {
-    setHasLeftFirstTab(true)
-  }
-
   const parts = Children.toArray(children)
   const panels = parts.filter(isTabsContent)
   const pages = panels
@@ -122,8 +115,22 @@ export function Tabs({
   const pageTabs = pages.map(function readTab({ tab }) {
     return tab
   })
+  let selectedTab = value ?? ownTab ?? null
+
+  // Pages beside each other always show one of them.
+  if (selectedTab == null && swipeable) {
+    selectedTab = pageTabs[0] ?? null
+  }
+
   const selectedPage = pageTabs.indexOf(selectedTab ?? '')
   const isSwiped = swipeable && selectedPage >= 0
+
+  const [firstTab] = useState(selectedTab)
+  const [hasLeftFirstTab, setHasLeftFirstTab] = useState(false)
+
+  if (hasLeftFirstTab == false && selectedTab != firstTab) {
+    setHasLeftFirstTab(true)
+  }
 
   const swipePosition = useAnimatedValue(Math.max(selectedPage, 0))
 
@@ -166,6 +173,7 @@ export function Tabs({
       <TabsPages
         key="pages"
         fillsHeight={hasOwnHeight(style)}
+        isBesideList={orientation == 'vertical'}
         isRightToLeft={isRightToLeft}
         pages={pages}
         position={swipePosition}
@@ -257,6 +265,7 @@ export function TabsList({
     const { width, height } = event.nativeEvent.layout
 
     setList({ width, height })
+    marker.measureAgain()
   }
 
   // The other direction puts every tab in a new place, and a browser only
@@ -274,6 +283,7 @@ export function TabsList({
         isInColumn && variant == 'default' && looks.trayInColumn,
         isInColumn && variant == 'border' && looks.linedListInColumn,
         isInColumn && style,
+        isInColumn == false && pickTabsLook(style),
       ]}
       onLayout={rememberSize}
     >
@@ -332,7 +342,7 @@ export function TabsList({
         <TabsLane
           hasTray={variant == 'default'}
           openFrame={marker.readFrame(selectedTab ?? '')}
-          style={style}
+          style={pickLaneLook(style)}
         >
           {tabList}
         </TabsLane>

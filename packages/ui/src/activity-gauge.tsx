@@ -1,22 +1,36 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
+
+import {
+  type ActivityGaugeRing,
+  readInnerWidth,
+  readNameScale,
+  readPortion,
+  readRingRadius,
+  writeAmount,
+  writeRingDash,
+  writeSpokenGauge,
+} from './activity-gauge-rules'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { fitValueSize } from './gauge-dial'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { listZeros, mixAmounts, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
+
+export type { ActivityGaugeRing }
 
 export type ActivityGaugeSize = 'xs' | 'sm' | 'md' | 'lg'
-
-export interface ActivityGaugeRing {
-  amount: number
-  label: string
-  maximum: number
-}
 
 interface ActivityGaugeProps {
   rings: readonly ActivityGaugeRing[]
@@ -28,107 +42,7 @@ interface ActivityGaugeProps {
   entrance?: EntrancePreset
 }
 
-interface RingRadius {
-  ringIndex: number
-  side: number
-  stroke: number
-}
-
-interface RingBox {
-  ringCount: number
-  side: number
-  stroke: number
-}
-
-interface GaugeWords {
-  rings: readonly ActivityGaugeRing[]
-  subtitle: string
-  title: string
-}
-
-interface ActivityGaugeRingDrawn {
-  amount: number
-  center: number
-  label: string
-  maximum: number
-  portion: number
-  radius: number
-  stroke: number
-  strength: number
-}
-
-interface ActivityGaugeRingProps {
-  ring: ActivityGaugeRingDrawn
-}
-
-function ActivityGaugeArc({ ring }: ActivityGaugeRingProps) {
-  const design = useDesign()
-  const isEmptyRing = ring.portion == 0
-
-  if (isEmptyRing) {
-    return null
-  }
-
-  const dash = readArcDash(ring.radius, ring.portion)
-
-  const isFullRing = dash == null
-
-  if (isFullRing) {
-    return (
-      <Circle
-        cx={ring.center}
-        cy={ring.center}
-        fill="none"
-        r={ring.radius}
-        stroke={design.primary}
-        strokeOpacity={ring.strength}
-        strokeWidth={ring.stroke}
-      />
-    )
-  }
-
-  // SVG strokes start at the right. This turn starts the arc at the top.
-  const arcTurn = `rotate(-90, ${ring.center}, ${ring.center})`
-
-  return (
-    <Circle
-      cx={ring.center}
-      cy={ring.center}
-      fill="none"
-      r={ring.radius}
-      stroke={design.primary}
-      strokeOpacity={ring.strength}
-      strokeDasharray={dash}
-      strokeLinecap="round"
-      strokeWidth={ring.stroke}
-      transform={arcTurn}
-    />
-  )
-}
-
-function showArc(ring: ActivityGaugeRingDrawn) {
-  return <ActivityGaugeArc key={ring.label} ring={ring} />
-}
-
-function ActivityGaugeLegendRow({ ring }: ActivityGaugeRingProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const amountLine = readAmountLine(ring)
-  const dotLook = { backgroundColor: design.primary, opacity: ring.strength }
-
-  return (
-    <View style={looks.legendRow}>
-      <View style={[looks.dot, dotLook]} />
-      <Text style={looks.legendLabel}>{ring.label}</Text>
-      <Text style={looks.legendAmount}>{amountLine}</Text>
-    </View>
-  )
-}
-
-function showLegendRow(ring: ActivityGaugeRingDrawn) {
-  return <ActivityGaugeLegendRow key={ring.label} ring={ring} />
-}
-
+// Every ring starts beside its own name, so nobody has to match colors.
 export function ActivityGauge({
   rings,
   size = 'md',
@@ -140,332 +54,268 @@ export function ActivityGauge({
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const side = readGaugeSide(size)
-  const stroke = readRingStroke(size)
-  const center = side / 2
-  const titleSize = readTitleSize(size, design)
+  const { fontScale } = useWindowDimensions()
+  const { usualSide, stroke, usualPitch, nameSize } = GAUGE_SIZES[size]
+  const [side, setSide] = useState(usualSide)
+  const usualSpace = {
+    side,
+    stroke,
+    pitch: usualPitch,
+    ringCount: rings.length,
+  }
+  const nameScale = readNameScale(fontScale, usualSpace)
+  const pitch = usualPitch * nameScale
+  const space = { ...usualSpace, pitch }
+  const wordsWidth = readInnerWidth(space) * WORDS_SHARE_OF_INNER_WIDTH
+  const spaceAboveRings = (pitch - stroke) / 2
 
-  const centerWidth = readCenterWidth(
-    {
-      ringCount: rings.length,
-      side,
-      stroke,
-    },
-    design,
+  // The line is as wide as the gauge wants to be, and shorter in a narrow place.
+  function fitIntoPlace(event: LayoutChangeEvent) {
+    setSide(event.nativeEvent.layout.width)
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.place, style]}>
+      <View
+        accessible={true}
+        aria-label={writeSpokenGauge({ title, description, rings })}
+        role="img"
+        style={[looks.gauge, { minHeight: spaceAboveRings + side }]}
+      >
+        <View
+          style={[looks.widthLine, { width: usualSide }]}
+          onLayout={fitIntoPlace}
+        />
+
+        <View
+          style={[
+            looks.drawing,
+            { top: spaceAboveRings, width: side, height: side },
+          ]}
+        >
+          <Rings pitch={pitch} rings={rings} side={side} stroke={stroke} />
+
+          <View style={[looks.words, { width: wordsWidth }]}>
+            <MovingNumber
+              effect={numberEffect}
+              style={[
+                looks.title,
+                {
+                  fontSize: fitValueSize({
+                    words: title,
+                    fontSize: readTitleSize(size, design),
+                    width: wordsWidth / Math.max(fontScale, 1),
+                  }),
+                },
+              ]}
+            >
+              {title}
+            </MovingNumber>
+            <Text style={looks.description}>{description}</Text>
+          </View>
+        </View>
+
+        <View style={{ marginEnd: side / 2 + stroke / 2 + NAME_GAP }}>
+          {rings.map(function showName(ring) {
+            return (
+              <View key={ring.label} style={[looks.name, { height: pitch }]}>
+                <Text
+                  maxFontSizeMultiplier={nameScale}
+                  numberOfLines={1}
+                  style={[
+                    looks.label,
+                    { fontSize: nameSize, lineHeight: usualPitch },
+                  ]}
+                >
+                  {ring.label}
+                </Text>
+                <Text
+                  maxFontSizeMultiplier={nameScale}
+                  style={[
+                    looks.amount,
+                    { fontSize: nameSize, lineHeight: usualPitch },
+                  ]}
+                >
+                  {writeAmount(ring)}
+                </Text>
+              </View>
+            )
+          })}
+        </View>
+      </View>
+    </Entrance>
   )
+}
 
-  const gaugeLabel = readGaugeLabel({ rings, subtitle: description, title })
+interface RingsProps {
+  rings: readonly ActivityGaugeRing[]
+  side: number
+  stroke: number
+  pitch: number
+}
 
-  const portions = rings.map(readRingPortion)
+function Rings({ rings, side, stroke, pitch }: RingsProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const isRightToLeft = useRightToLeft()
+  const portions = rings.map(readPortion)
   const shownPortions = useGlide({
     start: listZeros(portions),
     target: portions,
     mix: mixAmounts,
   })
 
-  function drawRing(
-    ring: ActivityGaugeRing,
-    ringIndex: number,
-  ): ActivityGaugeRingDrawn {
-    const radius = readRingRadius({ ringIndex, side, stroke })
-    const portion = shownPortions[ringIndex] ?? 0
-    const strength = readRingStrength(ringIndex)
-
-    return {
-      amount: ring.amount,
-      center,
-      label: ring.label,
-      maximum: ring.maximum,
-      portion,
-      radius,
-      stroke,
-      strength,
-    }
-  }
-
-  const drawnRings = rings.map(drawRing)
-
-  const frameLook = { width: side, maxWidth: '100%' } as const
-  const titleLook = { fontSize: titleSize, maxWidth: centerWidth }
-  const subtitleLook = { maxWidth: centerWidth }
-
   return (
-    <Entrance preset={entrance} style={frameLook}>
-      <View
-        accessibilityLabel={gaugeLabel}
-        accessible={true}
-        style={[looks.gauge, frameLook, style]}
-      >
-        <View style={looks.ringBox}>
-          <Svg height="100%" viewBox={`0 0 ${side} ${side}`} width="100%">
-            {drawnRings.map(function showTrack(ring) {
-              return (
-                <Circle
-                  key={`${ring.label}-track`}
-                  cx={ring.center}
-                  cy={ring.center}
-                  fill="none"
-                  r={ring.radius}
-                  stroke={design.border}
-                  strokeWidth={ring.stroke}
-                />
-              )
-            })}
-            {drawnRings.map(showArc)}
-          </Svg>
+    <View
+      aria-hidden={true}
+      style={[looks.rings, isRightToLeft && looks.mirrored]}
+    >
+      <Svg height="100%" viewBox={`0 0 ${side} ${side}`} width="100%">
+        {rings.map(function drawRing({ label }, place) {
+          const portion = shownPortions[place] ?? 0
+          const radius = readRingRadius(place, {
+            side,
+            stroke,
+            pitch,
+            ringCount: rings.length,
+          })
 
-          <View
-            pointerEvents="none"
-            style={[StyleSheet.absoluteFill, looks.center]}
-          >
-            <MovingNumber
-              effect={numberEffect}
-              style={[looks.title, titleLook]}
-            >
-              {title}
-            </MovingNumber>
-            <Text style={[looks.subtitle, subtitleLook]}>{description}</Text>
-          </View>
-        </View>
+          if (radius == 0) {
+            return null
+          }
 
-        <View style={looks.legend}>{drawnRings.map(showLegendRow)}</View>
-      </View>
-    </Entrance>
+          return [
+            <RingLine
+              key={`${label} way`}
+              color={design.border}
+              portion={1}
+              radius={radius}
+              side={side}
+              stroke={stroke}
+            />,
+            portion > 0 && (
+              <RingLine
+                key={label}
+                color={design.chosenControl}
+                portion={portion}
+                radius={radius}
+                side={side}
+                stroke={stroke}
+              />
+            ),
+          ]
+        })}
+      </Svg>
+    </View>
   )
 }
 
-const legendDotRadius = 4
-const legendDotSide = legendDotRadius + legendDotRadius
+interface RingLineProps {
+  color: string
+  portion: number
+  radius: number
+  side: number
+  stroke: number
+}
+
+// From the top with the clock. An SVG circle starts on its right.
+function RingLine({ color, portion, radius, side, stroke }: RingLineProps) {
+  const middle = side / 2
+
+  return (
+    <Circle
+      cx={middle}
+      cy={middle}
+      fill="none"
+      r={radius}
+      stroke={color}
+      strokeDasharray={writeRingDash(radius, portion)}
+      strokeLinecap="round"
+      strokeWidth={stroke}
+      transform={`rotate(-90 ${middle} ${middle})`}
+    />
+  )
+}
+
+const GAUGE_SIZES = {
+  xs: { usualSide: 220, stroke: 8, usualPitch: 16, nameSize: 12 },
+  sm: { usualSide: 260, stroke: 9, usualPitch: 18, nameSize: 13 },
+  md: { usualSide: 300, stroke: 10, usualPitch: 20, nameSize: 14 },
+  lg: { usualSide: 340, stroke: 12, usualPitch: 22, nameSize: 14 },
+}
+
+const NAME_GAP = 6
+const WORDS_SHARE_OF_INNER_WIDTH = 0.8
+
+function readTitleSize(size: ActivityGaugeSize, design: Design): number {
+  if (size == 'xs' || size == 'sm') {
+    return design.titleSize
+  }
+
+  return design.pageTitleSize
+}
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    place: {
+      maxWidth: '100%',
+    },
+    widthLine: {
+      maxWidth: '100%',
+      height: 0,
+    },
+    // Wider than its rings when a name is long, and never wider than its place.
     gauge: {
-      alignItems: 'stretch',
-      gap: design.dialogGap,
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
     },
-    ringBox: {
-      aspectRatio: 1,
+    // It fits a narrow place before that place has been measured.
+    drawing: {
+      position: 'absolute',
+      end: 0,
+      maxWidth: '100%',
       alignItems: 'center',
       justifyContent: 'center',
     },
-    center: {
+    rings: {
+      width: '100%',
+      height: '100%',
+    },
+    mirrored: {
+      transform: [{ scaleX: -1 }],
+    },
+    words: {
+      position: 'absolute',
       alignItems: 'center',
-      justifyContent: 'center',
-      gap: design.captionGap,
     },
     title: {
       color: design.foreground,
-      fontWeight: '500',
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
       textAlign: 'center',
     },
-    subtitle: {
+    description: {
       color: design.mutedForeground,
       fontSize: design.labelSize,
       textAlign: 'center',
     },
-    legend: {
+    name: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
       gap: design.captionGap,
     },
-    legendRow: {
-      alignItems: 'center',
-      flexDirection: 'row',
-      gap: design.actionGap,
-    },
-    dot: {
-      borderRadius: legendDotRadius,
-      height: legendDotSide,
-      width: legendDotSide,
-    },
-    legendLabel: {
+    label: {
+      flexShrink: 1,
       color: design.foreground,
-      flex: 1,
-      fontSize: design.labelSize,
+      fontWeight: '500',
     },
-    legendAmount: {
+    amount: {
       color: design.mutedForeground,
-      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })
 
   return looks
-}
-
-function readGaugeSide(size: ActivityGaugeSize): number {
-  const extraSmallSide = 220
-  const smallSide = 260
-  const mediumSide = 300
-  const largeSide = 340
-
-  switch (size) {
-    case 'xs':
-      return extraSmallSide
-
-    case 'sm':
-      return smallSide
-
-    case 'md':
-      return mediumSide
-
-    case 'lg':
-      return largeSide
-  }
-}
-
-function readRingStroke(size: ActivityGaugeSize): number {
-  const extraSmallStroke = 10
-  const smallStroke = 12
-  const mediumStroke = 14
-  const largeStroke = 16
-
-  switch (size) {
-    case 'xs':
-      return extraSmallStroke
-
-    case 'sm':
-      return smallStroke
-
-    case 'md':
-      return mediumStroke
-
-    case 'lg':
-      return largeStroke
-  }
-}
-
-function readTitleSize(size: ActivityGaugeSize, design: Design): number {
-  switch (size) {
-    case 'xs':
-      return design.bodySize
-
-    case 'sm':
-      return design.titleSize
-
-    case 'md':
-      return design.titleSize
-
-    case 'lg':
-      return design.pageTitleSize
-  }
-}
-
-function readRingRadius(ring: RingRadius): number {
-  const ringGap = 6
-  const edgeInset = ring.stroke / 2
-  const outerRadius = ring.side / 2 - edgeInset
-
-  const step = ring.stroke + ringGap
-  const radius = outerRadius - ring.ringIndex * step
-
-  const isRadiusTooSmall = radius < edgeInset
-
-  if (isRadiusTooSmall) {
-    return edgeInset
-  }
-
-  return radius
-}
-
-function readRingPortion(ring: ActivityGaugeRing): number {
-  const isMaximumEmpty = ring.maximum == 0
-
-  if (isMaximumEmpty) {
-    return 0
-  }
-
-  const isMaximumNegative = ring.maximum < 0
-
-  if (isMaximumNegative) {
-    return 0
-  }
-
-  const portion = ring.amount / ring.maximum
-
-  const isBelowEmpty = portion < 0
-
-  if (isBelowEmpty) {
-    return 0
-  }
-
-  const isAboveFull = portion > 1
-
-  if (isAboveFull) {
-    return 1
-  }
-
-  return portion
-}
-
-// Steps of one colour stay apart in light and dark, which design greys do not.
-function readRingStrength(ringIndex: number): number {
-  const ringStrengths = [1, 0.55, 0.32]
-  const strength = ringStrengths[ringIndex % ringStrengths.length]
-
-  if (strength == null) {
-    return 1
-  }
-
-  return strength
-}
-
-function readArcDash(radius: number, portion: number): string | null {
-  const isFullRing = portion == 1
-
-  if (isFullRing) {
-    return null
-  }
-
-  const fullTurn = 2 * Math.PI * radius
-  const drawn = fullTurn * portion
-  const remainder = fullTurn - drawn
-
-  return `${drawn} ${remainder}`
-}
-
-function readCenterWidth(gauge: RingBox, design: Design): number {
-  const hasNoRings = gauge.ringCount == 0
-
-  if (hasNoRings) {
-    return gauge.side
-  }
-
-  const lastRingIndex = gauge.ringCount - 1
-  const innermostRadius = readRingRadius({
-    ringIndex: lastRingIndex,
-    side: gauge.side,
-    stroke: gauge.stroke,
-  })
-
-  const halfStroke = gauge.stroke / 2
-  const innerHoleRadius = innermostRadius - halfStroke
-  const innerClear = innerHoleRadius + innerHoleRadius
-  const centerInset = design.actionGap + design.actionGap
-  const centerWidth = innerClear - centerInset
-
-  const isCenterTooNarrow = centerWidth < 0
-
-  if (isCenterTooNarrow) {
-    return 0
-  }
-
-  return centerWidth
-}
-
-function readAmountLine(ring: ActivityGaugeRing): string {
-  return `${ring.amount} / ${ring.maximum}`
-}
-
-function readRingSummary(ring: ActivityGaugeRing): string {
-  const amountLine = readAmountLine(ring)
-
-  return `${ring.label} ${amountLine}`
-}
-
-function readGaugeLabel(gauge: GaugeWords): string {
-  const summaries = gauge.rings.map(readRingSummary)
-  const ringLine = summaries.join('. ')
-
-  return `${gauge.title}. ${gauge.subtitle}. ${ringLine}`
 }
 
 prepareLooks(describeLooks)

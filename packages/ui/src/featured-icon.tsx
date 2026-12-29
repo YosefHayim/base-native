@@ -1,14 +1,11 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import type { ReactNode } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
+
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 
 export type FeaturedIconSize = 'sm' | 'md' | 'lg' | 'xl'
-
 export type FeaturedIconVariant = 'light' | 'dark' | 'outline'
 
 interface FeaturedIconProps {
@@ -19,6 +16,8 @@ interface FeaturedIconProps {
   entrance?: EntrancePreset
 }
 
+// The icon speaks first. Its plate is round, except at the corner towards the
+// words that go on.
 export function FeaturedIcon({
   children,
   size = 'md',
@@ -27,69 +26,71 @@ export function FeaturedIcon({
   entrance,
 }: FeaturedIconProps) {
   const looks = useLooks(describeLooks)
-  const side = readFeaturedIconSide(size)
-  const chosenLook = pickFeaturedIconLook(variant, looks)
-  const plateStyle = [looks.plate, chosenLook, { width: side, height: side }]
 
   return (
-    <Entrance preset={entrance} style={[{ width: side, height: side }, style]}>
-      <View style={plateStyle}>{children}</View>
+    <Entrance
+      preset={entrance}
+      style={[
+        looks.plate,
+        size == 'sm' && looks.small,
+        size == 'md' && looks.medium,
+        size == 'lg' && looks.large,
+        size == 'xl' && looks.extraLarge,
+        variant == 'light' && looks.light,
+        variant == 'dark' && looks.dark,
+        variant == 'outline' && looks.outline,
+        style,
+      ]}
+    >
+      {children}
     </Entrance>
   )
 }
 
-function describeLooks(design: Design) {
+export function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
+      flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: design.radiusMedium,
+    },
+    small: {
+      width: 32,
+      height: 32,
+      ...describeCorners(design.radiusLarge),
+    },
+    medium: {
+      width: 40,
+      height: 40,
+      ...describeCorners(design.radiusNotice),
+    },
+    large: {
+      width: 48,
+      height: 48,
+      ...describeCorners(design.radiusPanel),
+    },
+    extraLarge: {
+      width: 56,
+      height: 56,
+      ...describeCorners(design.radiusExtraLarge),
     },
     light: {
-      backgroundColor: design.accent,
+      backgroundColor: design.secondary,
     },
     dark: {
       backgroundColor: design.foreground,
     },
     outline: {
-      backgroundColor: design.background,
-      borderColor: design.border,
       borderWidth: 1,
+      borderColor: design.foreground,
     },
   })
 
   return looks
 }
 
-type Looks = ReturnType<typeof describeLooks>
-
-function readFeaturedIconSide(size: FeaturedIconSize): number {
-  switch (size) {
-    case 'sm':
-      return 32
-
-    case 'md':
-      return 40
-
-    case 'lg':
-      return 48
-
-    case 'xl':
-      return 56
-  }
-}
-
-function pickFeaturedIconLook(tone: FeaturedIconVariant, looks: Looks) {
-  switch (tone) {
-    case 'light':
-      return looks.light
-
-    case 'dark':
-      return looks.dark
-
-    case 'outline':
-      return looks.outline
-  }
+function describeCorners(roundness: number) {
+  return { borderRadius: roundness, borderBottomStartRadius: 0 }
 }
 
 prepareLooks(describeLooks)
