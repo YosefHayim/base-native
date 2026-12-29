@@ -189,10 +189,38 @@ function describePageWeight() {
 
   test('on the next page, a similar component wakes up before it can be seen', async function wakesUpInTime() {
     const { page } = await openPage('/components/button')
+    const start = Date.now()
+    const say = (text) => console.log(`NOTE ${Date.now() - start} ${text}`)
 
-    await page.evaluate(function pressLink() {
-      document.querySelector('a[href="/components/slider"]').click()
-    })
+    page.on('console', (message) => say(`console ${message.text().slice(0, 400)}`))
+    page.on('pageerror', (error) => say(`error ${error.message.slice(0, 400)}`))
+    page.on('request', (request) => say(`asks ${request.url().slice(-70)}`))
+    page.on('requestfailed', (request) => say(`failed ${request.url().slice(-70)}`))
+    page.on('requestfinished', (request) => say(`has ${request.url().slice(-70)}`))
+    say(`pressed ${await page.evaluate(() => {
+      const link = document.querySelector('a[href="/components/slider"]')
+
+      link.click()
+
+      return Object.keys(link).join()
+    })}`)
+    let last = ''
+    const timer = setInterval(async () => {
+      const state = await page.evaluate(() => JSON.stringify({
+        path: location.pathname,
+        moment: document.getElementById('page-turn')?.dataset.moment,
+        layer: document.getElementById('page-turn')?.childElementCount,
+        isHidden: document.hidden,
+        titles: [...document.querySelectorAll('#stage-title')].map((title) =>
+          `${title.closest('#page-turn') ? 'picture' : 'page'} ${title.closest('#docs-scroller') ? 'scroller' : ''} ${title.innerText}`),
+      })).catch((error) => error.message.slice(0, 80))
+
+      if (state != last) {
+        last = state
+        say(state)
+      }
+    }, 100)
+    setTimeout(() => clearInterval(timer), 13000)
     await expect
       .poll(function readTitle() {
         return page.locator('#docs-scroller #stage-title').innerText()
