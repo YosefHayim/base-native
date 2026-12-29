@@ -87,13 +87,15 @@ function copyDrawings(original: HTMLElement, picture: HTMLElement) {
 }
 
 // A copied window would load its page again and be white meanwhile, so the
-// picture shows what stands in it now.
+// picture shows what stands in it now. A window that nobody sees yet stays
+// empty: until it wakes up it holds the whole website, thousands of elements for
+// nothing, and the picture of the component stands in front of it anyway.
 function copyWindows(original: HTMLElement, picture: HTMLElement) {
   const windows = [...original.querySelectorAll('iframe')]
   const copiedWindows = [...picture.querySelectorAll('iframe')]
 
   for (const [order, copiedWindow] of copiedWindows.entries()) {
-    const windowPage = windows[order]?.contentDocument?.body
+    const windowPage = readSeenPage(windows[order])
     const page = document.createElement('div')
 
     page.style.cssText = copiedWindow.style.cssText
@@ -109,4 +111,12 @@ function copyWindows(original: HTMLElement, picture: HTMLElement) {
 
     copiedWindow.replaceWith(page)
   }
+}
+
+function readSeenPage(pageWindow: HTMLIFrameElement | undefined) {
+  if (pageWindow == null || getComputedStyle(pageWindow).opacity == '0') {
+    return null
+  }
+
+  return pageWindow.contentDocument?.body
 }
