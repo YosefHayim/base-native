@@ -7,7 +7,10 @@ export function ScratchCardPiece() {
   const { foreground } = useDesign()
 
   return (
-    <ScratchCard label="Scratch to see your gift" revealLabel="Show my gift">
+    <ScratchCard
+      label="Scratch to see your gift"
+      words={{ reveal: 'Show my gift' }}
+    >
       <Text style={[looks.gift, { color: foreground }]}>10% off today</Text>
     </ScratchCard>
   )

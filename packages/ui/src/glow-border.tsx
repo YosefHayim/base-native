@@ -29,7 +29,7 @@ interface GlowBorderProps {
   // The light goes around one time whenever `active` turns on.
   once?: boolean
   // After that one time.
-  onEnd?: () => void
+  onFinish?: () => void
   color?: string
   // The same corners as the thing inside. More than fits makes a pill.
   radius?: number
@@ -52,7 +52,7 @@ export function GlowBorder({
   children,
   active = true,
   once = false,
-  onEnd,
+  onFinish,
   color,
   radius,
   thickness = 1.5,
@@ -73,7 +73,7 @@ export function GlowBorder({
     active: active && isMeasured,
     once,
     roundMilliseconds,
-    onEnd,
+    onFinish,
   })
 
   function rememberBox({ nativeEvent }: LayoutChangeEvent) {

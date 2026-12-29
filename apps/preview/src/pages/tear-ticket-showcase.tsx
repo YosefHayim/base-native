@@ -34,9 +34,8 @@ export function TearTicketShowcase() {
       <TearTicket
         layout="vertical"
         onTornChange={setIsTorn}
-        stampLabel={copy.showcase.stamp}
+        words={{ used: copy.showcase.stamp, tearOffStub: copy.showcase.tear }}
         stub={<SeatStub />}
-        tearLabel={copy.showcase.tear}
         torn={isTorn}
       >
         <View style={looks.film}>

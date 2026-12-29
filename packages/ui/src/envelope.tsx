@@ -31,6 +31,7 @@ import {
   openingMoments,
   VISIBLE_POCKET_SHARE,
 } from './envelope-timeline'
+import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
@@ -51,7 +52,7 @@ interface EnvelopeProps {
   onOpenChange?: (isOpen: boolean) => void
   sealLetter?: string
   label?: string
-  closeLabel?: string
+  words?: SomeWords<EnvelopeWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -96,12 +97,12 @@ export function Envelope({
   onOpenChange,
   sealLetter = '',
   label: ownLabel,
-  closeLabel: ownCloseLabel,
+  words: ownWords,
   style,
 }: EnvelopeProps) {
   const words = useWords('envelope', englishWords, {
-    open: ownLabel,
-    putBack: ownCloseLabel,
+    ...ownWords,
+    open: ownLabel ?? ownWords?.open,
   })
   const label = words.open
   const closeLabel = words.putBack

@@ -49,9 +49,9 @@
       "notes": "Words on the retry link for a failed file. Required."
     },
     {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "Default Remove. Read out with the file name."
+      "name": "words",
+      "kind": "Partial<FileUploadWords>",
+      "notes": "Replace only the words you want: removeFile. The others stay English."
     },
     {
       "name": "files",

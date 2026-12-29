@@ -88,19 +88,9 @@
       "notes": "The name a screen reader says. Default Price."
     },
     {
-      "name": "yourLabel",
-      "kind": "string",
-      "notes": "The words over your price. Default You offer."
-    },
-    {
-      "name": "theirLabel",
-      "kind": "string",
-      "notes": "The words over their price. Default They ask."
-    },
-    {
-      "name": "likelyLabel",
-      "kind": "string",
-      "notes": "The words over the likely prices. Default Likely."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['priceTug']>",
+      "notes": "Replace only the words you want: yourOffer, theirAsk and likely. The others stay English."
     },
     {
       "name": "disabled",

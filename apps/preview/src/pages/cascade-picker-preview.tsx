@@ -43,7 +43,7 @@ export function CascadePickerPreview() {
             label={copy.label}
             options={copy.places}
             search
-            searchLabel={copy.searchLabel}
+            words={{ search: copy.searchLabel }}
           />
         </SampleCase>
       </SampleGroup>

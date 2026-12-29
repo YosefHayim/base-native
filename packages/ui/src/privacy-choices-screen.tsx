@@ -102,7 +102,7 @@ export function PrivacyChoicesScreen({
   if (status == 'loading') {
     return (
       <ScreenFrame
-        backLabel={words.back}
+        words={{ back: words.back }}
         insets={insets}
         style={style}
         title={words.title}
@@ -232,7 +232,7 @@ function Choices({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <View style={looks.footer}>
           <Receivers receivers={receivers} words={words} />

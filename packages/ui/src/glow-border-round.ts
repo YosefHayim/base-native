@@ -9,7 +9,7 @@ interface GlowPlan {
   // Goes around one time each time `active` turns on.
   once: boolean
   roundMilliseconds: number
-  onEnd: (() => void) | undefined
+  onFinish: (() => void) | undefined
 }
 
 interface Round {
@@ -19,7 +19,12 @@ interface Round {
 
 // Whether the light is there. It comes and goes softly, and runs on while it
 // goes, so work that ends never stops it in the middle of its way.
-export function useGlow({ active, once, roundMilliseconds, onEnd }: GlowPlan) {
+export function useGlow({
+  active,
+  once,
+  roundMilliseconds,
+  onFinish,
+}: GlowPlan) {
   const fadeScale = useFadeScale()
   const [round, setRound] = useState<Round>({
     wasActive: active,
@@ -39,8 +44,8 @@ export function useGlow({ active, once, roundMilliseconds, onEnd }: GlowPlan) {
   }
 
   const tellTheEnd = useEffectEvent(function tellTheEnd() {
-    if (onEnd != null) {
-      onEnd()
+    if (onFinish != null) {
+      onFinish()
     }
   })
 

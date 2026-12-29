@@ -92,14 +92,9 @@
       "notes": "Shown while it is empty. Default Write a message, @ for a person."
     },
     {
-      "name": "peopleLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the list. Default People."
-    },
-    {
-      "name": "sendLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls the button. Default Send."
+      "name": "words",
+      "kind": "Partial<MentionInputWords>",
+      "notes": "Replace only the words you want: people and send. The others stay English."
     },
     {
       "name": "style",

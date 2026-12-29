@@ -26,8 +26,7 @@ export function ShowMorePreview() {
           <ShowMore
             entrance="none"
             height={INGREDIENTS_HEIGHT}
-            lessLabel={copy.heightLess}
-            moreLabel={copy.heightMore}
+            words={{ showLess: copy.heightLess, showMore: copy.heightMore }}
             style={looks.fullWidth}
           >
             <View>{copy.ingredients.map(showIngredient)}</View>

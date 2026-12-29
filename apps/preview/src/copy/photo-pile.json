@@ -101,14 +101,9 @@
       "notes": "How big the photos are. Default md."
     },
     {
-      "name": "openLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds to a photo. Default Opens the photo."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "The same for the open photo. Default Puts the photo back."
+      "name": "words",
+      "kind": "Partial<PhotoPileWords>",
+      "notes": "Replace only the words you want: opensPhoto and putsPhotoBack. The others stay English."
     },
     {
       "name": "style",

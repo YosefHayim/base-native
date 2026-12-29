@@ -12,6 +12,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import {
   MovingNumber,
   type NumberEffect,
@@ -67,6 +68,7 @@ interface StepperProps {
   disabled?: boolean
   onValueChange?: (nextAmount: number) => void
   numberEffect?: NumberEffect
+  words?: SomeWords<StepperWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -92,12 +94,13 @@ export function Stepper({
   disabled: isDisabled = false,
   onValueChange,
   numberEffect: ownNumberEffect,
+  words: ownWords,
   style,
   entrance,
 }: StepperProps) {
   const looks = useLooks(describeLooks)
   const numberEffect = useNumberEffect(ownNumberEffect)
-  const words = useWords('stepper', englishWords)
+  const words = useWords('stepper', englishWords, ownWords)
 
   function createHeldAmount() {
     const isDefaultMissing = defaultValue == null

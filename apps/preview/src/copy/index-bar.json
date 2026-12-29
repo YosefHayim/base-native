@@ -84,6 +84,11 @@
       "notes": "Called when a letter is pressed or dragged."
     },
     {
+      "name": "words",
+      "kind": "Partial<IndexBarWords>",
+      "notes": "Replace the word: letters."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

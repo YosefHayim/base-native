@@ -82,7 +82,7 @@ export function WhatsNewScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.close}
+      words={{ back: words.close }}
       backSign="close"
       footer={<ScreenButton label={words.goOn} onPress={onDone} />}
       insets={insets}

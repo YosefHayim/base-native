@@ -172,7 +172,7 @@ async function pressDoneButton({ args, canvas, userEvent }: PlayStep) {
 
 export const DoneButtonTurnsBackByItself: Story = {
   args: {
-    doneLabel: copy.payDone,
+    words: { finished: copy.payDone },
     label: copy.payLabel,
     onPress: recordPress,
     onStatusChange: recordStatus,
@@ -191,7 +191,7 @@ async function pressFailedButton({ args, canvas, userEvent }: PlayStep) {
 
 export const FailedButtonCanBePressedAtOnce: Story = {
   args: {
-    failedLabel: copy.sendFailed,
+    words: { failed: copy.sendFailed },
     label: copy.sendLabel,
     onPress: recordPress,
     status: 'failed',

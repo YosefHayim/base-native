@@ -89,7 +89,7 @@ export function News() {
           <Button
             entrance="none"
             label={news.join}
-            loadingLabel={news.sending}
+            words={{ loading: news.sending }}
             status={pickButtonStatus(newsState)}
             onPress={joinList}
           />

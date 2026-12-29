@@ -10,5 +10,5 @@ export const tagPlayground = createPlayground({
   control: Tag,
   apiRows: copy.api,
   importsByPath: { 'touchmade/tag': { Tag } },
-  start: <Tag label={copy.design} onClose={handleClose} />,
+  start: <Tag label={copy.design} onRemove={handleClose} />,
 })

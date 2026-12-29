@@ -16,12 +16,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useLanguage, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
+import type { SomeWords } from './language'
 import type { MapPoint } from './location-picker-points'
 import { PlacesMapButtons } from './places-map-buttons'
 import {
@@ -83,7 +83,7 @@ interface PlacesMapProps {
   // On an iPhone, turn off scrollEnabled of the page around the map while it is
   // true.
   onLiftedChange?: (lifted: boolean) => void
-  labels?: Partial<PlacesMapWords>
+  words?: SomeWords<PlacesMapWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -102,13 +102,13 @@ export function PlacesMap({
   onFindMyPlace,
   renderPlace,
   onLiftedChange,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: PlacesMapProps) {
   const looks = useLooks(describeLooks)
   const { locale } = useLanguage()
-  const words = useWords('placesMap', englishPlacesMapWords, labels)
+  const words = useWords('placesMap', englishPlacesMapWords, ownWords)
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [startView] = useState(defaultView)

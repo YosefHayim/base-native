@@ -11,6 +11,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { BrokenPicture } from './picture-broken'
 import {
   type PictureImage,
@@ -24,7 +25,7 @@ import {
   type PicturePoint,
   type PictureSize,
 } from './picture-rules'
-import { englishPictureWords } from './picture-words'
+import { englishPictureWords, type PictureWords } from './picture-words'
 import { Skeleton } from './skeleton'
 import { type PictureSource, useAskedPicture } from './use-asked-picture'
 import { useWords } from './use-words'
@@ -51,8 +52,7 @@ interface PictureProps {
   renderImage?: (image: PictureImage) => ReactNode
   onLoad?: () => void
   onError?: () => void
-  brokenLabel?: string
-  tryAgainLabel?: string
+  words?: SomeWords<PictureWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -69,16 +69,12 @@ export function Picture({
   renderImage,
   onLoad,
   onError,
-  brokenLabel,
-  tryAgainLabel,
+  words: ownWords,
   style,
   entrance,
 }: PictureProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('picture', englishPictureWords, {
-    broken: brokenLabel,
-    tryAgain: tryAgainLabel,
-  })
+  const words = useWords('picture', englishPictureWords, ownWords)
   const [box, setBox] = useState<PictureSize | null>(null)
   const asked = useAskedPicture({ source, box, zoom })
   const { askedPicture, keptPicture, attempt, isBroken } = asked

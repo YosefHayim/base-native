@@ -191,7 +191,7 @@
       "notes": "The color behind a line that scrolls, for the soft ends on a phone. Default the page."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<ChipGroupWords>",
       "notes": "Other words for more, fewer, chosenCount and limitReached."
     },

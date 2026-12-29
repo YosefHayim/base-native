@@ -93,7 +93,7 @@ export function LinkPreviewShowcase() {
         )}
 
         {sent == null && isPreviewShown && (
-          <WalkPreview loading={hasLoaded == false} onRemove={removePreview} />
+          <WalkPreview busy={hasLoaded == false} onRemove={removePreview} />
         )}
       </View>
 
@@ -116,7 +116,7 @@ function SentLink({ sent }: SentLinkProps) {
   if (sent.hasPreview) {
     return (
       <Bubble align="end" style={looks.sentPreview} variant="ghost">
-        <WalkPreview loading={false} />
+        <WalkPreview busy={false} />
       </Bubble>
     )
   }
@@ -129,20 +129,22 @@ function SentLink({ sent }: SentLinkProps) {
 }
 
 interface WalkPreviewProps {
-  loading: boolean
+  busy: boolean
   onRemove?: () => void
 }
 
-function WalkPreview({ loading, onRemove }: WalkPreviewProps) {
+function WalkPreview({ busy, onRemove }: WalkPreviewProps) {
   const removal = { onRemove }
 
   return (
     <LinkPreview
       description={copy.peaksDescription}
-      loading={loading}
-      loadingLabel={copy.loadingLabel}
+      busy={busy}
+      words={{
+        loadingPreview: copy.loadingLabel,
+        removePreview: copy.removeLabel,
+      }}
       picture={<MadeiraPicture place="peaks" />}
-      removeLabel={copy.removeLabel}
       title={copy.peaksTitle}
       url={copy.peaksUrl}
       {...(onRemove != null && removal)}

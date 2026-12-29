@@ -76,7 +76,7 @@
   "topicName": "By a word",
   "topicApi": "value={{ stars: null, topicId: 'heavy' }}",
   "hebrewName": "In Hebrew",
-  "hebrewApi": "labels={…}",
+  "hebrewApi": "words={…}",
   "hebrewReviews": "{count} ביקורות",
   "hebrewStars": "עם {stars} כוכבים",
   "hebrewLabels": {
@@ -150,7 +150,7 @@
       "notes": "How numbers and dates are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<ReviewSummaryWords>",
       "notes": "Other words, such as mentions, helpfulGood and showAll. The app's list of words by default."
     },

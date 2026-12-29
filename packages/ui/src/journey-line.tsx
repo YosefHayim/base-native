@@ -23,6 +23,7 @@ import {
   englishJourneyLineWords,
   type JourneyLineWords,
 } from './journey-line-words'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -37,20 +38,17 @@ const LETTER_WIDTH = 7
 const TRACK_WIDTH = 36
 const DOT_CENTER = 10
 
-interface JourneyWords {
+interface JourneyWords extends JourneyLineWords {
   formatTime: (minutes: number) => string
-  delayLabel: (delayMinutes: number) => string
-  nextLabel: string
-  arrivedLabel: string
-  skippedLabel: string
 }
 
-interface JourneyLineProps extends Partial<JourneyWords> {
+interface JourneyLineProps {
+  formatTime?: JourneyWords['formatTime']
   stops: JourneyStop[]
   now: number
   layout?: 'vertical' | 'horizontal'
   label?: string
-  passedLabel?: (passed: number, total: number) => string
+  words?: SomeWords<JourneyLineWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -59,30 +57,19 @@ export function JourneyLine({
   now,
   layout = 'vertical',
   label,
-  passedLabel,
+  words: ownWords,
   formatTime = formatClockTime,
-  delayLabel,
-  nextLabel,
-  arrivedLabel,
-  skippedLabel,
   style,
 }: JourneyLineProps) {
   const looks = useLooks(describeLooks)
   const route = readRoute(stops, now)
   const shownWords = useWords('journeyLine', englishJourneyLineWords, {
-    journey: label,
-    passed: passedLabel,
-    delay: delayLabel,
-    next: nextLabel,
-    arrived: arrivedLabel,
-    skipped: skippedLabel,
+    ...ownWords,
+    journey: label ?? ownWords?.journey,
   })
   const words = {
+    ...shownWords,
     formatTime,
-    delayLabel: shownWords.delay,
-    nextLabel: shownWords.next,
-    arrivedLabel: shownWords.arrived,
-    skippedLabel: shownWords.skipped,
   }
   const passedText = shownWords.passed(route.passedCount, route.servedCount)
 
@@ -126,12 +113,12 @@ function Status({
   }
 
   const time = words.formatTime(readArrival(upcoming))
-  const delay = words.delayLabel(route.delayMinutes)
+  const delay = words.delay(route.delayMinutes)
 
-  let heading = words.nextLabel
+  let heading = words.next
 
   if (route.hasArrived) {
-    heading = words.arrivedLabel
+    heading = words.arrived
   }
 
   const sentence = spokenStatus({
@@ -338,7 +325,7 @@ function StopRow({
         <View style={looks.stopWords}>
           <Text numberOfLines={1} style={looks.skippedTitle}>
             <Text style={looks.struck}>{stop.title}</Text>
-            {`  ${words.skippedLabel}`}
+            {`  ${words.skipped}`}
           </Text>
         </View>
       </Animated.View>
@@ -381,9 +368,7 @@ function StopRow({
       {leg.lateLength > 0 && (
         <>
           <Animated.View style={[looks.latePiece, lateSize]} />
-          <Text style={looks.lateNote}>
-            {words.delayLabel(leg.addedMinutes)}
-          </Text>
+          <Text style={looks.lateNote}>{words.delay(leg.addedMinutes)}</Text>
         </>
       )}
     </Animated.View>

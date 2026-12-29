@@ -22,7 +22,7 @@ function SearchedHeader() {
       entrance="none"
       foundCount={foundBreads.length}
       onSearchTextChange={setSearchText}
-      searchHint={copy.searchHint}
+      words={{ search: copy.searchHint }}
       searchText={searchText}
       title={copy.sectionTitle}
     />
@@ -42,7 +42,7 @@ function RoomyHeader() {
       entrance="none"
       foundCount={foundCount}
       onSearchTextChange={setSearchText}
-      searchHint={copy.ordersSearch}
+      words={{ search: copy.ordersSearch }}
       searchText={searchText}
       title={copy.ordersTitle}
     />
@@ -62,7 +62,7 @@ export function SectionHeaderPreview() {
             description={copy.sectionNote}
             entrance="none"
             onSearchTextChange={ignoreSearch}
-            searchHint={copy.searchHint}
+            words={{ search: copy.searchHint }}
             title={copy.sectionTitle}
           />
         </SampleCase>
@@ -80,7 +80,7 @@ export function SectionHeaderPreview() {
               entrance="none"
               folded
               onSearchTextChange={ignoreSearch}
-              searchHint={copy.searchHint}
+              words={{ search: copy.searchHint }}
               title={copy.sectionTitle}
             />
 

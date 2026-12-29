@@ -155,14 +155,9 @@
       "notes": "What a screen reader calls the deck. Default Cards to sort."
     },
     {
-      "name": "undoLabel",
-      "kind": "string",
-      "notes": "The word on the undo button. Default Undo."
-    },
-    {
-      "name": "countLabel",
-      "kind": "(count: number) => string",
-      "notes": "Words for the cards left. Default the number and left."
+      "name": "words",
+      "kind": "Partial<SortDeckWords>",
+      "notes": "Replace only the words you want: undo and cardsLeft. The others stay English."
     },
     {
       "name": "disabled",

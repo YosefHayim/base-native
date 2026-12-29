@@ -96,34 +96,14 @@
       "notes": "Name for screen readers. Default 'Journey'."
     },
     {
-      "name": "passedLabel",
-      "kind": "(passed: number, total: number) => string",
-      "notes": "Words for the stops behind. Default '2 of 5'."
+      "name": "words",
+      "kind": "Partial<JourneyLineWords>",
+      "notes": "Replace only the words you want: passed, delay, next, arrived and skipped. The others stay English."
     },
     {
       "name": "formatTime",
       "kind": "(minutes: number) => string",
       "notes": "Writes a time. Default is a 24 hour clock, '14:52'."
-    },
-    {
-      "name": "delayLabel",
-      "kind": "(delayMinutes: number) => string",
-      "notes": "Words for a delay. Default '12 minutes late' or 'on time'."
-    },
-    {
-      "name": "nextLabel",
-      "kind": "string",
-      "notes": "Word before the next stop. Default 'Next'."
-    },
-    {
-      "name": "arrivedLabel",
-      "kind": "string",
-      "notes": "Word at the end of the way. Default 'Arrived'."
-    },
-    {
-      "name": "skippedLabel",
-      "kind": "string",
-      "notes": "Word beside a skipped stop. Default 'Skipped'."
     },
     {
       "name": "style",

@@ -15,9 +15,8 @@ export const priceRangePlayground = createPlayground({
     <PriceRange
       countLabel={copy.showcaseStays}
       counts={copy.sampleCounts}
-      highestLabel={copy.highestLabel}
+      words={{ highestPrice: copy.highestLabel, lowestPrice: copy.lowestLabel }}
       label={copy.showcaseLabel}
-      lowestLabel={copy.lowestLabel}
       max={180}
       min={40}
       onValueChange={changesSetting('value')}

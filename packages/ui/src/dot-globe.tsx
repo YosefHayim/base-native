@@ -7,7 +7,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import {
@@ -20,6 +19,7 @@ import type { GlobeArc } from './dot-globe-sphere'
 import { DotGlobeStage } from './dot-globe-stage'
 import { type DotGlobeWords, englishDotGlobeWords } from './dot-globe-words'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import type { MapPoint } from './location-picker-points'
 import { PlacesMapCard } from './places-map-card'
 import type { MapPlace } from './places-map-groups'
@@ -48,7 +48,7 @@ interface DotGlobeProps {
   // On an iPhone, turn off scrollEnabled of the page around the globe while it
   // is true.
   onLiftedChange?: (lifted: boolean) => void
-  labels?: Partial<DotGlobeWords>
+  words?: SomeWords<DotGlobeWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -66,13 +66,13 @@ export function DotGlobe({
   turnsAlone = true,
   renderPlace,
   onLiftedChange,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: DotGlobeProps) {
   const looks = useLooks(describeLooks)
   const { locale } = useLanguage()
-  const words = useWords('dotGlobe', englishDotGlobeWords, labels)
+  const words = useWords('dotGlobe', englishDotGlobeWords, ownWords)
   const isMotionReduced = useReducedMotion()
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [isListOpen, setIsListOpen] = useState(false)

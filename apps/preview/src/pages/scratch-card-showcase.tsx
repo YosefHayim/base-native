@@ -37,7 +37,7 @@ export function ScratchCardShowcase() {
         key={filledCardCount}
         label={copy.scratchLabel}
         onReveal={showGift}
-        revealLabel={copy.revealLabel}
+        words={{ reveal: copy.revealLabel }}
         style={looks.card}
       >
         <Text style={looks.gift}>{gift?.name}</Text>

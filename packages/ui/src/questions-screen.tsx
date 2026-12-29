@@ -346,7 +346,7 @@ export function QuestionsScreen({
     <View style={looks.whole} onLayout={rememberScreenHeight}>
       <ScreenFrame
         action={skipButton}
-        backLabel={words.back}
+        words={{ back: words.back }}
         footer={mainButton}
         insets={insets}
         pageId={question?.id ?? 'ready'}

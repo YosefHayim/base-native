@@ -11,6 +11,7 @@ import {
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import {
   putLink,
@@ -33,10 +34,7 @@ import {
   type EditorToolbarMode,
   useEditorShare,
 } from './text-editors-share'
-import {
-  type EditorLabels,
-  englishTextEditorsWords,
-} from './text-editors-words'
+import { type EditorWords, englishTextEditorsWords } from './text-editors-words'
 import { useEditorWriting } from './use-editor-writing'
 import { useWords } from './use-words'
 
@@ -47,11 +45,11 @@ export type {
   EditorSize,
   EditorToolbarMode,
 } from './text-editors-share'
-export type { EditorLabels } from './text-editors-words'
+export type { EditorWords } from './text-editors-words'
 
 interface TextEditorProps {
   children: ReactNode
-  labels?: Partial<EditorLabels>
+  words?: SomeWords<EditorWords>
   size?: EditorSize
   level?: EditorLevel
   toolbar?: EditorToolbarMode
@@ -94,7 +92,7 @@ interface MousePress {
 
 export function TextEditor({
   children,
-  labels,
+  words: ownWords,
   size = 'md',
   level = 'basic',
   toolbar = 'static',
@@ -108,7 +106,7 @@ export function TextEditor({
   entrance,
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('textEditors', englishTextEditorsWords, labels)
+  const words = useWords('textEditors', englishTextEditorsWords, ownWords)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })
   const [isReading, setIsReading] = useState(false)
   const [isLinking, setIsLinking] = useState(false)
@@ -195,7 +193,7 @@ export function TextEditor({
   return (
     <EditorShareContext
       value={{
-        labels: words,
+        words: words,
         size,
         level,
         toolbar,
@@ -298,9 +296,9 @@ export function TextEditorTooltip({
   style,
 }: TextEditorTooltipProps) {
   const looks = useLooks(describeLooks)
-  const { activeFormats, labels } = useEditorShare()
+  const { activeFormats, words } = useEditorShare()
   const activeNames = activeFormats.map(function readName(format) {
-    return labels[format]
+    return words[format]
   })
 
   return (
@@ -341,7 +339,7 @@ function EditorButton({ name }: EditorButtonProps) {
 
   return (
     <Pressable
-      accessibilityLabel={share.labels[name]}
+      accessibilityLabel={share.words[name]}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, selected: isActive }}
       aria-pressed={isActive}

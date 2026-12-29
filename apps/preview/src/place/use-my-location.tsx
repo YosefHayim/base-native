@@ -84,7 +84,7 @@ function PlaceControl({
         entrance="none"
         icon={<Icon height={18} name={iconName} width={18} />}
         label={label}
-        loadingLabel={copy.asking}
+        words={{ loading: copy.asking }}
         onPress={onPress}
         status={status}
         variant="outline"

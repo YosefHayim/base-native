@@ -3,18 +3,18 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { MovingNumber } from './moving-number'
 import { PollAnswer } from './poll-answer'
 import { usePollClock } from './poll-clock'
 import {
   chooseOption,
   countVotes,
-  formatTimeLeft as formatTimeLeftInWords,
-  type PollCount,
+  formatTimeLeft,
   type PollOption,
   sumVotes,
 } from './poll-rules'
-import { englishPollWords } from './poll-words'
+import { englishPollWords, type PollWords } from './poll-words'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -34,14 +34,9 @@ interface PollProps {
   changeable?: boolean
   closed?: boolean
   secondsLeft?: number
-  onEnd?: () => void
+  onFinish?: () => void
   disabled?: boolean
-  voteLabel?: string
-  changeLabel?: string
-  closedLabel?: string
-  formatVotes?: (totalVotes: number) => string
-  formatTimeLeft?: (secondsLeft: number) => string
-  describeResult?: (label: string, count: PollCount) => string
+  words?: SomeWords<PollWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -57,29 +52,18 @@ export function Poll({
   changeable = true,
   closed = false,
   secondsLeft,
-  onEnd,
+  onFinish,
   disabled = false,
-  voteLabel,
-  changeLabel,
-  closedLabel,
-  formatVotes,
-  formatTimeLeft,
-  describeResult,
+  words: ownWords,
   style,
 }: PollProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('poll', englishPollWords, {
-    vote: voteLabel,
-    changeVote: changeLabel,
-    closed: closedLabel,
-    votes: formatVotes,
-    describeResult,
-  })
+  const words = useWords('poll', englishPollWords, ownWords)
   const [storedAnswer, setStoredAnswer] = useState(defaultValue)
 
   // Several answers are collected first and given all at once.
   const [draft, setDraft] = useState<readonly string[] | null>(null)
-  const shownSecondsLeft = usePollClock({ secondsLeft, onEnd })
+  const shownSecondsLeft = usePollClock({ secondsLeft, onFinish })
 
   const answer = value ?? storedAnswer
   const hasVoted = answer.length > 0
@@ -163,18 +147,10 @@ export function Poll({
     )
   }
 
-  function writeTimeLeft(seconds: number): string {
-    if (formatTimeLeft != null) {
-      return formatTimeLeft(seconds)
-    }
-
-    return formatTimeLeftInWords(seconds, words)
-  }
-
   let timeWords = ''
 
   if (shownSecondsLeft != null) {
-    timeWords = writeTimeLeft(shownSecondsLeft)
+    timeWords = formatTimeLeft(shownSecondsLeft, words)
   }
 
   if (isClosed) {

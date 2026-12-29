@@ -12,15 +12,12 @@ import {
   type EventMove,
   isDayLong,
 } from './event-calendar-times'
-import type {
-  CalendarWriter,
-  EventCalendarLabels,
-} from './event-calendar-words'
+import type { CalendarWriter, EventCalendarWords } from './event-calendar-words'
 import type { CarryTouches } from './event-carry'
 
 // What every drawn event needs from the calendar it lies in.
 export interface EventTools {
-  labels: EventCalendarLabels
+  words: EventCalendarWords
   writer: CalendarWriter
   now: Date | undefined
   step: number
@@ -89,7 +86,7 @@ export function useEventHandle({
   onCancel,
 }: EventHandleOptions) {
   const handleRef = useRef<ComponentRef<typeof View>>(null)
-  const { stepped, labels, isChangeable, isPressable } = tools
+  const { stepped, words, isChangeable, isPressable } = tools
   let ownSteps = 0
 
   if (stepped.id == event.id) {
@@ -203,22 +200,22 @@ export function useEventHandle({
 
     if (isChangeable) {
       actions.push(
-        { name: 'moveDayBefore', label: labels.moveDayBefore },
-        { name: 'moveDayAfter', label: labels.moveDayAfter },
+        { name: 'moveDayBefore', label: words.moveDayBefore },
+        { name: 'moveDayAfter', label: words.moveDayAfter },
       )
     }
 
     if (isChangeable && downMove.minutes != 0) {
       actions.push(
-        { name: 'moveEarlier', label: labels.moveEarlier },
-        { name: 'moveLater', label: labels.moveLater },
+        { name: 'moveEarlier', label: words.moveEarlier },
+        { name: 'moveLater', label: words.moveLater },
       )
     }
 
     if (isChangeable && (downMove.minutes != 0 || isDayLong(event))) {
       actions.push(
-        { name: 'shorten', label: labels.shorten },
-        { name: 'lengthen', label: labels.lengthen },
+        { name: 'shorten', label: words.shorten },
+        { name: 'lengthen', label: words.lengthen },
       )
     }
 
@@ -231,17 +228,17 @@ export function useEventHandle({
 
   const isTouchable = isChangeable || isPressable
   const webClicks = { onClick: handleWebClick }
-  const words: ViewProps = {
+  const spokenEvent: ViewProps = {
     accessible: true,
     accessibilityLabel: tools.writer.eventWords(event),
   }
 
   if (isTouchable == false) {
-    return { handleRef, handleParts: words }
+    return { handleRef, handleParts: spokenEvent }
   }
 
   const handleParts: ViewProps = {
-    ...words,
+    ...spokenEvent,
     accessibilityActions: listActions(),
     accessibilityRole: 'button',
     onAccessibilityAction: handleAccessibilityAction,

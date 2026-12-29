@@ -101,7 +101,7 @@
       "notes": "Runs on play and pause on the bar. Required."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Play was pressed and the sound is still on its way. The pause mark becomes a turning ring. Off by default."
     },
@@ -141,9 +141,9 @@
       "notes": "Something to show in place of the large cover, such as Lyrics. It gets the free height."
     },
     {
-      "name": "panelLabel",
-      "kind": "string",
-      "notes": "Words on the button of the panel. Default Lyrics."
+      "name": "words",
+      "kind": "Partial<MiniPlayerWords>",
+      "notes": "Replace only the words you want: lyrics, openPlayer, closePlayer, play, pause and next. The others stay English."
     },
     {
       "name": "panelOpen",
@@ -180,19 +180,6 @@
       "kind": "number",
       "notes": "The safe area below the grown player. Default 0."
     },
-    {
-      "name": "openLabel",
-      "kind": "string",
-      "notes": "Said before the title on the bar. Default Open player."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "Name of the handle. Default Close player."
-    },
-    { "name": "playLabel", "kind": "string", "notes": "Default Play." },
-    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
-    { "name": "nextLabel", "kind": "string", "notes": "Default Next." },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

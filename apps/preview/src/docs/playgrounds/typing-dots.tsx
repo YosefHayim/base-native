@@ -15,6 +15,6 @@ export const typingDotsPlayground = createPlayground({
   otherKitParts: [Avatar, Bubble, BubbleContent],
   importsByPath: { 'touchmade/typing-dots': { TypingDots } },
   start: <TypingDots layout="bubble" people={writers} />,
-  leavesOut: ['describe'],
+  leavesOut: ['words'],
   dataTypes: { people: 'TypingPerson[]' },
 })

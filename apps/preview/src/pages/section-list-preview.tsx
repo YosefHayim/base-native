@@ -66,7 +66,7 @@ function TrainList() {
       entrance="none"
       footer={
         <ListFooter
-          endMessage={copy.trainsEnd}
+          words={{ endReached: copy.trainsEnd }}
           entrance="none"
           status="end"
           onLoadMore={refresh}
@@ -85,7 +85,7 @@ function TrainList() {
         </View>
       }
       refreshing={isRefreshing}
-      refreshingLabel={copy.refreshing}
+      words={{ refreshing: copy.refreshing }}
       sections={copy.trainSections}
       style={looks.list}
       onRefresh={refresh}

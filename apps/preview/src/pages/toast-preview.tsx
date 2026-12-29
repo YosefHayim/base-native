@@ -112,7 +112,7 @@ function KindsSample() {
         })}
       </View>
 
-      <Toaster closeLabel={copy.closeLabel} toasterId={KINDS_TOASTER} />
+      <Toaster words={{ close: copy.closeLabel }} toasterId={KINDS_TOASTER} />
     </View>
   )
 }
@@ -156,7 +156,7 @@ export function WaitingSample() {
   return (
     <View style={looks.lowStage}>
       <Button entrance="none" label={copy.waitingTrigger} onPress={callToast} />
-      <Toaster closeLabel={copy.closeLabel} toasterId={WAITING_TOASTER} />
+      <Toaster words={{ close: copy.closeLabel }} toasterId={WAITING_TOASTER} />
     </View>
   )
 }

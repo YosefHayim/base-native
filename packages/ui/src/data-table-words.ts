@@ -4,12 +4,12 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    dataTable: DataTableLabels
+    dataTable: DataTableWords
   }
 }
 
 // Every word the table brings itself. Counts arrive written, such as 1,000.
-export interface DataTableLabels
+export interface DataTableWords
   extends Pick<
     SharedWords,
     'back' | 'clearSearch' | 'loading' | 'search' | 'tryAgain'
@@ -146,7 +146,7 @@ interface FilterWords {
 }
 
 type SayingWords = Pick<
-  DataTableLabels,
+  DataTableWords,
   | 'atLeast'
   | 'atMost'
   | 'byDay'
@@ -160,23 +160,23 @@ type SayingWords = Pick<
 // Says a filter the way a person would: Amount from 500, Due by May 1.
 export function sayFilter(
   filter: DataTableFilter,
-  labels: SayingWords,
+  words: SayingWords,
   writeValue: (value: string | number) => string,
 ): FilterWords {
   switch (filter.kind) {
     case 'text':
-      return { link: labels.contains, picked: filter.text }
+      return { link: words.contains, picked: filter.text }
 
     case 'choices':
-      return { link: labels.is, picked: labels.oneOf(filter.choices) }
+      return { link: words.is, picked: words.oneOf(filter.choices) }
 
     case 'range':
       return saySpan({
         from: filter.least,
         to: filter.most,
-        fromWord: labels.atLeast,
-        toWord: labels.atMost,
-        labels,
+        fromWord: words.atLeast,
+        toWord: words.atMost,
+        words,
         writeValue,
       })
 
@@ -184,9 +184,9 @@ export function sayFilter(
       return saySpan({
         from: filter.earliest,
         to: filter.latest,
-        fromWord: labels.fromDay,
-        toWord: labels.byDay,
-        labels,
+        fromWord: words.fromDay,
+        toWord: words.byDay,
+        words,
         writeValue,
       })
   }
@@ -197,7 +197,7 @@ interface SpanWords {
   to: string | number | null
   fromWord: string
   toWord: string
-  labels: SayingWords
+  words: SayingWords
   writeValue: (value: string | number) => string
 }
 
@@ -206,18 +206,18 @@ function saySpan({
   to,
   fromWord,
   toWord,
-  labels,
+  words,
   writeValue,
 }: SpanWords): FilterWords {
   if (from != null && to != null && from != to) {
     return {
-      link: labels.is,
-      picked: labels.span(writeValue(from), writeValue(to)),
+      link: words.is,
+      picked: words.span(writeValue(from), writeValue(to)),
     }
   }
 
   if (from != null && to != null) {
-    return { link: labels.is, picked: writeValue(from) }
+    return { link: words.is, picked: writeValue(from) }
   }
 
   if (from != null) {

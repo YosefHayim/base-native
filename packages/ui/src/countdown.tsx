@@ -3,6 +3,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -17,9 +18,9 @@ declare module './language' {
 export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'
 export type CountdownVariant = 'boxes' | 'line'
 export type CountdownSize = 'sm' | 'md' | 'lg'
-export type CountdownLabels = Record<CountdownUnit, string>
+export type CountdownUnitWords = Record<CountdownUnit, string>
 
-interface CountdownWords extends CountdownLabels {
+interface CountdownWords extends CountdownUnitWords {
   shortDays: string
   shortHours: string
   shortMinutes: string
@@ -42,9 +43,8 @@ interface CountdownProps {
   variant?: CountdownVariant
   size?: CountdownSize
   units?: readonly CountdownUnit[]
-  labels?: Partial<CountdownLabels>
-  onEnd?: () => void
-  describeTimeLeft?: (parts: readonly CountdownPart[]) => string
+  words?: SomeWords<CountdownWords>
+  onFinish?: () => void
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -63,19 +63,18 @@ export function Countdown({
   variant = 'boxes',
   size = 'md',
   units = UNITS_FROM_LARGEST,
-  labels,
-  onEnd,
-  describeTimeLeft,
+  words: ownWords,
+  onFinish,
   numberEffect,
   style,
   entrance,
 }: CountdownProps) {
   const looks = useLooks(describeLooks)
-  const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onEnd)
+  const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onFinish)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
-  const words = useWords('countdown', englishWords)
-  const shownLabels = { ...pickLabels(variant, words), ...labels }
+  const words = useWords('countdown', englishWords, ownWords)
+  const shownLabels = pickLabels(variant, words)
 
   // The first real time replaces the empty figures without a movement.
   function pickNumberEffect() {
@@ -107,10 +106,6 @@ export function Countdown({
   function pickSpokenTime() {
     if (isWaitingForClock) {
       return undefined
-    }
-
-    if (describeTimeLeft != null) {
-      return describeTimeLeft(parts)
     }
 
     return sayTimeLeft(parts, words)
@@ -179,13 +174,13 @@ function CountdownWord({
 // clock than the browser that opens it.
 function useMillisecondsLeft(
   endsAt: number,
-  onEnd: (() => void) | undefined,
+  onFinish: (() => void) | undefined,
 ): number | null {
   const [millisecondsLeft, setMillisecondsLeft] = useState<number | null>(null)
-  const latestOnEnd = useRef(onEnd)
+  const latestOnFinish = useRef(onFinish)
 
   useEffect(function rememberOnEnd() {
-    latestOnEnd.current = onEnd
+    latestOnFinish.current = onFinish
   })
 
   useEffect(
@@ -206,7 +201,7 @@ function useMillisecondsLeft(
         setMillisecondsLeft(timeLeft)
 
         if (timeLeft == 0) {
-          latestOnEnd.current?.()
+          latestOnFinish.current?.()
           return
         }
 
@@ -427,7 +422,7 @@ export const englishWords = {
 function pickLabels(
   variant: CountdownVariant,
   words: CountdownWords,
-): CountdownLabels {
+): CountdownUnitWords {
   switch (variant) {
     case 'boxes':
       return words

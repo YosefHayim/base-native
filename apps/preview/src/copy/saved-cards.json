@@ -18,7 +18,7 @@
   "emptyName": "No cards yet",
   "emptyApi": "cards={[]}\nonAddPress={…}",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={{…}}",
+  "hebrewApi": "words={{…}}",
   "hebrewLabel": "אמצעי תשלום",
   "hebrewWords": {
     "add": "הוספת כרטיס",
@@ -89,8 +89,8 @@
       "notes": "The words above the cards. Default Pay with."
     },
     {
-      "name": "labels",
-      "kind": "Partial<SavedCardsLabels>",
+      "name": "words",
+      "kind": "Partial<SavedCardsWords>",
       "notes": "Other words for add, edit, done, remove, undo, renew, notRemoved, empty, endingIn, removed, expires, expiresSoon and expired."
     },
     {

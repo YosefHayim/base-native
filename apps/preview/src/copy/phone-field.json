@@ -106,24 +106,9 @@
       "notes": "Whether it can't be changed. Off by default."
     },
     {
-      "name": "countryLabel",
-      "kind": "string",
-      "notes": "What a screen reader says before the country. Default Country."
-    },
-    {
-      "name": "searchLabel",
-      "kind": "string",
-      "notes": "The words in the search. Default Search countries."
-    },
-    {
-      "name": "emptyLabel",
-      "kind": "string",
-      "notes": "Shows when the search finds nothing. Default No country found."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the cross that closes the list. Default Close the list."
+      "name": "words",
+      "kind": "Partial<PhoneFieldWords>",
+      "notes": "Replace only the words you want: country, searchCountries, noCountryFound and closeList. The others stay English."
     },
     {
       "name": "style",

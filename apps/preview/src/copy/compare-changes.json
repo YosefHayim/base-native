@@ -58,7 +58,7 @@
       "notes": "Default 2. How many lines without a change stay in sight on both sides of a change."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<CompareChangesWords>",
       "notes": "Other words, such as Draft and Final for the two versions."
     },

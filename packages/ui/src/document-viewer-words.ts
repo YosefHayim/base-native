@@ -3,12 +3,12 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    documentViewer: DocumentViewerLabels
+    documentViewer: DocumentViewerWords
   }
 }
 
 // Every word the viewer brings itself.
-export interface DocumentViewerLabels
+export interface DocumentViewerWords
   extends Pick<SharedWords, 'search' | 'tryAgain'> {
   page: string
   closeSearch: string

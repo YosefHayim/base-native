@@ -70,7 +70,7 @@ function RightToLeftReminder() {
         icon="bell"
         onUndo={forgetReminder}
         title="הכרטיסים נפתחים ביום שני ב-10:00"
-        undoLabel="ביטול"
+        words={{ undo: 'ביטול' }}
       />
     </DirectionProvider>
   )

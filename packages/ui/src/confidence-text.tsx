@@ -24,6 +24,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
+import type { SomeWords } from './language'
 import { SharedDirection } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
@@ -81,11 +82,7 @@ interface ConfidenceTextProps {
   onDimmedChange?: (isDimmed: boolean) => void
   filter?: boolean
   size?: ConfidenceTextSize
-  likelyLabel?: string
-  unsureLabel?: string
-  guessLabel?: string
-  checkLabel?: string
-  filterLabel?: string
+  words?: SomeWords<ConfidenceTextWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -113,21 +110,11 @@ export function ConfidenceText({
   onDimmedChange,
   filter: hasFilter = true,
   size = 'md',
-  likelyLabel,
-  unsureLabel,
-  guessLabel,
-  checkLabel,
-  filterLabel,
+  words: ownWords,
   style,
 }: ConfidenceTextProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('confidenceText', englishWords, {
-    fairlySure: likelyLabel,
-    lessSure: unsureLabel,
-    aGuess: guessLabel,
-    check: checkLabel,
-    dimWhatIsSure: filterLabel,
-  })
+  const words = useWords('confidenceText', englishWords, ownWords)
   const [lines, setLines] = useState<readonly TextLine[]>([])
   const [storedOpenPart, setStoredOpenPart] = useState(defaultOpenPart)
   const { isOpen: isDimmed, changeOpen: changeDimmed } = useControlledOpen(

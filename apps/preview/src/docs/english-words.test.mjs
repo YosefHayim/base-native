@@ -21,7 +21,7 @@ function readKitFile(fileName) {
   return readFileSync(`${kitFolder}${fileName}`, 'utf8')
 }
 
-// The name in front of the colon, such as "    multiSelect: MultiSelectLabels".
+// The name in front of the colon, such as "    multiSelect: MultiSelectWords".
 function readGroupName(fileName, source) {
   if (fileName == 'language.ts') {
     return 'shared'

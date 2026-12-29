@@ -110,8 +110,8 @@
       "notes": "Fades the grid, and nothing can be moved."
     },
     {
-      "name": "labels",
-      "kind": "Partial<SortableGridLabels>",
+      "name": "words",
+      "kind": "Partial<SortableGridWords>",
       "notes": "Your own words: cover, add, countOfMost, moveEarlier, moveLater, makeCover, remove, removed, keyboardHint, removeHint, touchHint, describeMove."
     },
     {

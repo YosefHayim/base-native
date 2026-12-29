@@ -31,7 +31,7 @@ import {
   moveReaderToCard,
 } from './feature-tour-page'
 import { keepBetween } from './keep-between'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
@@ -52,11 +52,7 @@ interface FeatureTourProps {
   step?: number
   defaultStep?: number
   onStepChange?: (nextStep: number) => void
-  nextLabel?: string
-  backLabel?: string
-  skipLabel?: string
-  doneLabel?: string
-  describeProgress?: (stepNumber: number, stepCount: number) => string
+  words?: SomeWords<FeatureTourWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -103,20 +99,10 @@ export function FeatureTour({
   step,
   defaultStep = 0,
   onStepChange,
-  nextLabel,
-  backLabel,
-  skipLabel,
-  doneLabel,
-  describeProgress,
+  words: ownWords,
   style,
 }: FeatureTourProps) {
-  const words = useWords('featureTour', englishWords, {
-    next: nextLabel,
-    back: backLabel,
-    skip: skipLabel,
-    done: doneLabel,
-    progress: describeProgress,
-  })
+  const words = useWords('featureTour', englishWords, ownWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,

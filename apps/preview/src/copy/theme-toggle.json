@@ -125,14 +125,9 @@
       "notes": "How long the spread takes, in milliseconds. Default 800, and a scene has its own time. With reduce motion the theme changes at once."
     },
     {
-      "name": "lightLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds while the light theme is on. Default Light theme is on."
-    },
-    {
-      "name": "darkLabel",
-      "kind": "string",
-      "notes": "The same for the dark theme. Default Dark theme is on."
+      "name": "words",
+      "kind": "Partial<ThemeToggleWords>",
+      "notes": "Replace only the words you want: lightThemeIsOn and darkThemeIsOn. The others stay English."
     },
     {
       "name": "style",

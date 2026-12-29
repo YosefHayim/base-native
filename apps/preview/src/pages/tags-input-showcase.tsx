@@ -56,7 +56,7 @@ export function TagsInputShowcase() {
         <TagsInput
           entrance="none"
           label={copy.showcaseLabel}
-          limitMessage={copy.showcaseLimit}
+          words={{ listIsFull: copy.showcaseLimit }}
           maxTags={MOST_WORDS}
           placeholder={copy.showcasePlaceholder}
           value={searchWords}

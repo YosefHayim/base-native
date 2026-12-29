@@ -32,7 +32,7 @@ export function SeatMapPreview() {
             layout="straight"
             max={2}
             rows={cabin}
-            stageLabel={copy.aloneFront}
+            words={{ stage: copy.aloneFront }}
           />
         </SampleCase>
       </SampleGroup>

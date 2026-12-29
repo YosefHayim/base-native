@@ -35,7 +35,7 @@ export function FilterBarPreview() {
                 defaultValue={copy.hebrewChoices}
                 entrance="none"
                 filters={copy.hebrewFilters}
-                labels={hebrewLabels}
+                words={hebrewLabels}
                 subject={copy.hebrewSubject}
               />
             </DirectionProvider>

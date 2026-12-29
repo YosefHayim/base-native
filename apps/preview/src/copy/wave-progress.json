@@ -52,9 +52,9 @@
       "notes": "What a screen reader calls it. Default Progress."
     },
     {
-      "name": "pausedLabel",
-      "kind": "string",
-      "notes": "What a screen reader says while it is paused. Default Paused."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['waveProgress']>",
+      "notes": "Replace only the words you want: paused. The others stay English."
     },
     {
       "name": "style",

@@ -109,7 +109,7 @@ function PhotoScreen() {
 
       {isOpen && (
         <UndoButton
-          doneLabel={copy.deleteDone}
+          words={{ jobDone: copy.deleteDone }}
           label={copy.deleteLabel}
           onCommit={countDelete}
           seconds={1}
@@ -180,7 +180,7 @@ function SilentScreen() {
 
       <UndoButton
         counting={isDeleting}
-        doneLabel={copy.deleteDone}
+        words={{ jobDone: copy.deleteDone }}
         label={copy.deleteLabel}
         onCommit={countDelete}
         seconds={seconds}

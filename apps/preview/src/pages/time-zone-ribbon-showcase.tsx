@@ -52,9 +52,8 @@ export function TimeZoneRibbonShowcase() {
         cities={copy.showcaseCities}
         disabled={isSent}
         label={copy.showcaseLabel}
-        nextDayLabel={copy.friday}
+        words={{ nextDay: copy.friday, dayBefore: copy.wednesday }}
         onValueChange={setMinutes}
-        previousDayLabel={copy.wednesday}
         value={minutes}
       />
 

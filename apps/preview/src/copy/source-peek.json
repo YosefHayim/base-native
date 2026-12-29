@@ -112,29 +112,9 @@
       "notes": "Runs when Open is pressed. Without it, the source's url opens in the browser."
     },
     {
-      "name": "sourceLabel",
-      "kind": "string",
-      "notes": "What a screen reader says before the number. Default Source."
-    },
-    {
-      "name": "openLabel",
-      "kind": "string",
-      "notes": "The words of the link to the source. Default Open."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "What a phone's screen reader says for closing the card. Default Close."
-    },
-    {
-      "name": "previousLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the arrow back. Default Previous source."
-    },
-    {
-      "name": "nextLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the arrow on. Default Next source."
+      "name": "words",
+      "kind": "Partial<SourcePeekWords>",
+      "notes": "Replace only the words you want: sourceNumber, open, close, previousSource and nextSource. The others stay English."
     },
     {
       "name": "style",

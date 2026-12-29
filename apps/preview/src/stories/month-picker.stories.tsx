@@ -87,7 +87,7 @@ async function walkIntoTheNextYear({ canvas, userEvent }: PlayStep) {
     return expect(january).toHaveFocus()
   })
   await userEvent.keyboard('{Enter}')
-  await expect(january).toHaveAttribute('aria-selected', 'true')
+  await expect(january).toHaveAttribute('aria-pressed', 'true')
 }
 
 export const SpanOverNewYear: Story = { play: chooseOverNewYear }

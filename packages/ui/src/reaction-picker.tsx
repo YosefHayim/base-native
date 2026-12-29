@@ -19,6 +19,7 @@ import { useDirection } from './direction'
 import { EmojiPicker } from './emoji-picker'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { ReactionCounts } from './reaction-picker-counts'
 import {
   FlyingReaction,
@@ -87,9 +88,7 @@ interface ReactionPickerProps {
   reactions?: readonly ReactionChoice[]
   // The moments small ticks in the hand belong to.
   onHighlight?: (emoji: string) => void
-  reactLabel?: string
-  moreLabel?: string
-  mineLabel?: string
+  words?: SomeWords<typeof englishReactionWords>
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -103,17 +102,11 @@ export function ReactionPicker({
   onValueChange,
   reactions,
   onHighlight,
-  reactLabel,
-  moreLabel,
-  mineLabel,
+  words: ownWords,
   disabled = false,
   style,
 }: ReactionPickerProps) {
-  const words = useWords('reactionPicker', englishReactionWords, {
-    react: reactLabel,
-    moreReactions: moreLabel,
-    yours: mineLabel,
-  })
+  const words = useWords('reactionPicker', englishReactionWords, ownWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const screen = useModalSize()

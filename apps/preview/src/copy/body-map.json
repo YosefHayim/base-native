@@ -20,7 +20,7 @@
   "readApi": "disabled",
   "readLabel": "Report of 2 March",
   "wordsName": "Your own words",
-  "wordsApi": "areaLabels={…}\nlevelLabels={…}\nshowBackLabel=\"Ver as costas\"",
+  "wordsApi": "levelLabels={…}\nwords={{ showBack: 'Ver as costas', … }}",
   "wordsLabel": "Onde dói?",
   "wordsAreas": {
     "head": "Cabeça",
@@ -97,34 +97,14 @@
       "notes": "What a screen reader says for the whole map. Default Body map."
     },
     {
-      "name": "areaLabels",
-      "kind": "Partial<Record<BodyAreaId, string>>",
-      "notes": "Your words for the areas, by id. The others keep their English name, such as Left upper arm."
+      "name": "words",
+      "kind": "Partial<BodyMapWords>",
+      "notes": "Replace only the words you want: areaName, showBack, showFront, leftLetter and rightLetter. The others stay English."
     },
     {
       "name": "levelLabels",
       "kind": "readonly string[]",
       "notes": "The spoken words for the levels, beginning with none. Default Not marked, Light, Medium, Strong."
-    },
-    {
-      "name": "showBackLabel",
-      "kind": "string",
-      "notes": "The turn button while the front shows. Default Show the back."
-    },
-    {
-      "name": "showFrontLabel",
-      "kind": "string",
-      "notes": "The turn button while the back shows. Default Show the front."
-    },
-    {
-      "name": "leftLabel",
-      "kind": "string",
-      "notes": "The small mark under the person's left. Default L."
-    },
-    {
-      "name": "rightLabel",
-      "kind": "string",
-      "notes": "The small mark under the person's right. Default R."
     },
     {
       "name": "style",

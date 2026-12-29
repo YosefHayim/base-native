@@ -38,8 +38,10 @@ export function LyricsPreview() {
         <SampleCase api={copy.hebrewApi} name={copy.hebrewName} span="half">
           <DirectionProvider direction="rtl">
             <Lyrics
-              breakLabel={copy.hebrewBreak}
-              followLabel={copy.hebrewFollow}
+              words={{
+                musicWithoutWords: copy.hebrewBreak,
+                backToSong: copy.hebrewFollow,
+              }}
               label={copy.hebrewLabel}
               lines={copy.hebrewLines}
               onSeek={singHebrew}

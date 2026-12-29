@@ -9,6 +9,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { TimeField } from './time-picker-field'
 import { readClockTime, writeClockTime } from './time-picker-rules'
@@ -16,7 +17,7 @@ import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
   englishTimePickerWords,
-  type TimePickerLabels,
+  type TimePickerWords,
   useTimeFormat,
 } from './time-picker-words'
 import { useWords } from './use-words'
@@ -34,7 +35,7 @@ interface TimePickerProps {
   placeholder?: string
   disabled?: boolean
   invalid?: boolean
-  labels?: Partial<TimePickerLabels>
+  words?: SomeWords<TimePickerWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -51,7 +52,7 @@ export function TimePicker({
   placeholder = '',
   disabled = false,
   invalid = false,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: TimePickerProps) {
@@ -62,8 +63,8 @@ export function TimePicker({
   const [isOpen, setIsOpen] = useState(false)
 
   const words = useWords('timePicker', englishTimePickerWords, {
-    title: label,
-    ...labels,
+    ...ownWords,
+    title: label ?? ownWords?.title,
   })
   const time = readChosenTime(pickValue(value, storedValue))
 
@@ -109,7 +110,7 @@ export function TimePicker({
           invalid={invalid}
           isOpen={isOpen}
           label={label}
-          labels={words}
+          words={words}
           limits={limits}
           placeholder={placeholder}
           time={time}
@@ -122,7 +123,7 @@ export function TimePicker({
         anchorRef={field}
         format={format}
         isOpen={isOpen}
-        labels={words}
+        words={words}
         limits={limits}
         time={time}
         onClose={closeWheels}

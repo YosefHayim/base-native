@@ -73,7 +73,7 @@
       "notes": "Default: read from the address. Pass false for your own website."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<TextLinkWords>",
       "notes": "Other words for leavesApp, which a screen reader says."
     },

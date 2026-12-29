@@ -20,6 +20,7 @@ import {
   type FlashcardsWords,
 } from './flashcards-words'
 import { Icon } from './icon'
+import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { mixAmounts, useGlide } from './use-glide'
 import { useWords } from './use-words'
@@ -39,7 +40,7 @@ interface FlashcardsProps {
   // In the place of the usual end.
   finish?: ReactNode
   cardHeight?: number
-  labels?: Partial<FlashcardsWords>
+  words?: SomeWords<FlashcardsWords>
   numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -55,7 +56,7 @@ export function Flashcards({
   onFinish,
   finish,
   cardHeight = 280,
-  labels,
+  words: ownWords,
   numberEffect,
   disabled = false,
   style,
@@ -63,7 +64,7 @@ export function Flashcards({
 }: FlashcardsProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('flashcards', englishFlashcardsWords, labels)
+  const words = useWords('flashcards', englishFlashcardsWords, ownWords)
   const [storedAnswers, setStoredAnswers] = useState(defaultValue)
   const [returning, setReturning] = useState<FlashcardAnswer>()
   // Only the hard cards, after somebody chose to practice them again.

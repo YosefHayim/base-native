@@ -11,7 +11,7 @@ import { Announcement } from './announcement'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTypedPage } from './document-viewer-rules'
-import type { DocumentViewerLabels } from './document-viewer-words'
+import type { DocumentViewerWords } from './document-viewer-words'
 import { Icon, type IconName } from './icon'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
@@ -54,7 +54,7 @@ interface SearchRowProps {
   wasPressedOpen: boolean
   onStep: (step: 1 | -1) => void
   onClose: () => void
-  labels: DocumentViewerLabels
+  words: DocumentViewerWords
 }
 
 export function SearchRow({
@@ -66,7 +66,7 @@ export function SearchRow({
   wasPressedOpen,
   onStep,
   onClose,
-  labels,
+  words,
 }: SearchRowProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
@@ -75,11 +75,11 @@ export function SearchRow({
   let line = ''
 
   if (search.trim() != '' && searching == false) {
-    line = labels.noHits
+    line = words.noHits
   }
 
   if (hasHits) {
-    line = labels.formatHit(hitNumber, hitCount)
+    line = words.formatHit(hitNumber, hitCount)
   }
 
   function goBack() {
@@ -114,7 +114,7 @@ export function SearchRow({
       <Announcement words={line} />
 
       <TextInput
-        accessibilityLabel={labels.search}
+        accessibilityLabel={words.search}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus={wasPressedOpen}
@@ -122,7 +122,7 @@ export function SearchRow({
         onChangeText={onSearchChange}
         onFocus={enterField}
         onSubmitEditing={goOn}
-        placeholder={labels.search}
+        placeholder={words.search}
         placeholderTextColor={design.mutedForeground}
         returnKeyType="search"
         style={looks.searchField}
@@ -131,7 +131,7 @@ export function SearchRow({
       />
 
       {searching && (
-        <Spinner entrance="none" label={labels.searching} size="sm" />
+        <Spinner entrance="none" label={words.searching} size="sm" />
       )}
       {searching == false && <Text style={looks.hitLine}>{line}</Text>}
 
@@ -139,13 +139,13 @@ export function SearchRow({
         <ViewerButton
           disabled={hasHits == false}
           icon="chevron-up"
-          label={labels.previousHit}
+          label={words.previousHit}
           onPress={goBack}
         />
         <ViewerButton
           disabled={hasHits == false}
           icon="chevron-down"
-          label={labels.nextHit}
+          label={words.nextHit}
           onPress={goOn}
         />
       </View>
@@ -167,7 +167,7 @@ interface FootBarProps {
   onSmallPagesChange: (hasSmallPages: boolean) => void
   // Without room for the size in numbers.
   isNarrow: boolean
-  labels: DocumentViewerLabels
+  words: DocumentViewerWords
 }
 
 export function FootBar({
@@ -183,13 +183,13 @@ export function FootBar({
   hasSmallPages,
   onSmallPagesChange,
   isNarrow,
-  labels,
+  words,
 }: FootBarProps) {
   const looks = useLooks(describeLooks)
-  let smallPagesLabel = labels.showPages
+  let smallPagesLabel = words.showPages
 
   if (hasSmallPages) {
-    smallPagesLabel = labels.hidePages
+    smallPagesLabel = words.hidePages
   }
 
   function turnSmallPages() {
@@ -206,7 +206,7 @@ export function FootBar({
       />
 
       <PageField
-        labels={labels}
+        words={words}
         onPageChange={onPageChange}
         pageCount={pageCount}
         pageNumber={pageNumber}
@@ -218,12 +218,12 @@ export function FootBar({
         <ViewerButton
           disabled={canZoomOut == false}
           icon="minus"
-          label={labels.zoomOut}
+          label={words.zoomOut}
           onPress={onZoomOut}
         />
         {isNarrow == false && (
           <Pressable
-            accessibilityLabel={`${labels.zoomBack}, ${Math.round(zoom * 100)}%`}
+            accessibilityLabel={`${words.zoomBack}, ${Math.round(zoom * 100)}%`}
             accessibilityRole="button"
             onPress={onZoomBack}
             style={looks.zoomPress}
@@ -234,7 +234,7 @@ export function FootBar({
         <ViewerButton
           disabled={canZoomIn == false}
           icon="plus"
-          label={labels.zoomIn}
+          label={words.zoomIn}
           onPress={onZoomIn}
         />
       </View>
@@ -246,7 +246,7 @@ interface PageFieldProps {
   pageNumber: number
   pageCount: number
   onPageChange: (pageNumber: number) => void
-  labels: DocumentViewerLabels
+  words: DocumentViewerWords
 }
 
 // The number of the page is a field: type another one and go there.
@@ -254,7 +254,7 @@ function PageField({
   pageNumber,
   pageCount,
   onPageChange,
-  labels,
+  words,
 }: PageFieldProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
@@ -285,7 +285,7 @@ function PageField({
           style={[looks.pagePlate, typedText != null && looks.pagePlateFocused]}
         />
         <TextInput
-          accessibilityLabel={labels.formatPage(pageNumber, pageCount)}
+          accessibilityLabel={words.formatPage(pageNumber, pageCount)}
           inputMode="numeric"
           maxLength={5}
           onBlur={stopTyping}

@@ -44,10 +44,9 @@ export function ButtonGroupWithStatus({
   return (
     <ButtonGroup entrance="none">
       <Button
-        doneLabel={copy.archived}
+        words={{ finished: copy.archived, loading: copy.archiving }}
         entrance="none"
         label={copy.leading}
-        loadingLabel={copy.archiving}
         onPress={archive}
         status={status}
         variant="outline"

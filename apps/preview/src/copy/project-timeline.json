@@ -171,8 +171,8 @@
       "notes": "Default the first weekday of the country in the app's language, else Sunday."
     },
     {
-      "name": "labels",
-      "kind": "Partial<ProjectTimelineLabels>",
+      "name": "words",
+      "kind": "Partial<ProjectTimelineWords>",
       "notes": "Other words for the buttons, the days a task is too early and a screen reader."
     },
     {

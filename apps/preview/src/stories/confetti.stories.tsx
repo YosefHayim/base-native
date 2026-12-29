@@ -26,7 +26,7 @@ function FinishedShowers() {
     <View style={looks.stage}>
       <Text>{`Finished: ${finishedCount}`}</Text>
       <Button entrance="none" label={copy.fire} onPress={handlePress} />
-      <Confetti onEnd={countFinished} ref={confetti} />
+      <Confetti onFinish={countFinished} ref={confetti} />
     </View>
   )
 }

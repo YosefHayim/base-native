@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  type ApprovalLabels,
+  type ApprovalWords,
   countRiskBars,
   describeChange,
   hasSlidAway,
@@ -11,7 +11,7 @@ import {
   readTickPart,
 } from './approval-card-rules'
 
-const labels: ApprovalLabels = {
+const words: ApprovalWords = {
   hold: 'Hold to approve',
   pressAgain: 'Press again',
   hint: 'Press and hold to approve',
@@ -83,16 +83,16 @@ describe('what a screen reader hears', function describeHeardWords() {
   test('the old and the new value are told apart in words', function names() {
     const change = { label: 'Reminder', before: '1 hour', after: '1 day' }
 
-    expect(describeChange(change, labels)).toBe(
+    expect(describeChange(change, words)).toBe(
       'Reminder. Before: 1 hour. After: 1 day',
     )
   })
 
   test('something new has no old value, something gone no new one', function skips() {
-    expect(describeChange({ label: 'To', after: 'Maya' }, labels)).toBe(
+    expect(describeChange({ label: 'To', after: 'Maya' }, words)).toBe(
       'To. After: Maya',
     )
-    expect(describeChange({ label: 'Folder', before: '2024' }, labels)).toBe(
+    expect(describeChange({ label: 'Folder', before: '2024' }, words)).toBe(
       'Folder. Before: 2024',
     )
   })

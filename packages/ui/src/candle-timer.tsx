@@ -23,9 +23,13 @@ import {
 } from './candle-timer-drawing'
 import { CandleMarkLabels } from './candle-timer-mark-labels'
 import { CandlePicture } from './candle-timer-picture'
-import { englishCandleTimerWords } from './candle-timer-words'
+import {
+  type CandleTimerWords,
+  englishCandleTimerWords,
+} from './candle-timer-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -43,11 +47,8 @@ interface CandleTimerProps {
   onFinish?: () => void
   marks?: readonly CandleMark[]
   label?: string
-  lightLabel?: string
-  blowOutLabel?: string
-  finishedLabel?: string
+  words?: SomeWords<CandleTimerWords>
   formatTime?: (secondsLeft: number) => string
-  describeTimeLeft?: (secondsLeft: number) => string
   showTime?: boolean
   variant?: CandleVariant
   size?: CandleSize
@@ -72,11 +73,8 @@ export function CandleTimer({
   onFinish,
   marks = listQuarterMarks(seconds),
   label,
-  lightLabel,
-  blowOutLabel,
-  finishedLabel,
+  words: ownWords,
   formatTime = formatClockTime,
-  describeTimeLeft,
   showTime: isTimeShown = true,
   variant = 'ivory',
   size = 'md',
@@ -85,10 +83,8 @@ export function CandleTimer({
 }: CandleTimerProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('candleTimer', englishCandleTimerWords, {
-    timerName: label,
-    light: lightLabel,
-    blowOut: blowOutLabel,
-    burnedDown: finishedLabel,
+    ...ownWords,
+    timerName: label ?? ownWords?.timerName,
   })
   const [isPressed, setIsPressed] = useState(false)
   const [isLitByPress, setIsLitByPress] = useState(defaultRunning)
@@ -140,20 +136,12 @@ export function CandleTimer({
     setIsPressed(false)
   }
 
-  function sayTimeLeft(secondsToSay: number): string {
-    if (describeTimeLeft != null) {
-      return describeTimeLeft(secondsToSay)
-    }
-
-    return describeMinutesLeft(secondsToSay, words)
-  }
-
   function pickSpokenWords(): string {
     if (isBurnedDown) {
       return `${words.timerName}. ${words.burnedDown}`
     }
 
-    const timeLeft = sayTimeLeft(shownSeconds)
+    const timeLeft = describeMinutesLeft(shownSeconds, words)
 
     if (isBurning) {
       return `${words.timerName}. ${timeLeft}. ${words.blowOut}`
@@ -173,7 +161,11 @@ export function CandleTimer({
       return ''
     }
 
-    return reachedMark.label ?? sayTimeLeft(reachedMark.secondsLeft)
+    if (reachedMark.label != null) {
+      return reachedMark.label
+    }
+
+    return describeMinutesLeft(reachedMark.secondsLeft, words)
   }
 
   return (

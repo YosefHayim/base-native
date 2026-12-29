@@ -28,10 +28,9 @@ export function TearTicketPreview() {
           span="half"
         >
           <TearTicket
-            stampLabel={copy.coatStamp}
+            words={{ used: copy.coatStamp, tearOffStub: copy.coatTear }}
             stub={<StubWords label={copy.coatStubLabel} mark={copy.coatStub} />}
             style={looks.ticket}
-            tearLabel={copy.coatTear}
           >
             <TicketWords detail={copy.coatDetail} title={copy.coatTitle} />
           </TearTicket>
@@ -40,12 +39,11 @@ export function TearTicketPreview() {
         <SampleCase api={copy.verticalApi} name={copy.verticalName} span="half">
           <TearTicket
             layout="vertical"
-            stampLabel={copy.ferryStamp}
+            words={{ used: copy.ferryStamp, tearOffStub: copy.ferryTear }}
             stub={
               <StubWords label={copy.ferryStubLabel} mark={copy.ferryStub} />
             }
             style={looks.narrowTicket}
-            tearLabel={copy.ferryTear}
           >
             <TicketWords detail={copy.ferryDetail} title={copy.ferryTitle} />
           </TearTicket>
@@ -56,7 +54,7 @@ export function TearTicketPreview() {
         <SampleCase api={copy.usedApi} name={copy.usedName} span="half">
           <TearTicket
             defaultTorn
-            stampLabel={copy.usedStamp}
+            words={{ used: copy.usedStamp }}
             stub={<StubWords label={copy.usedStubLabel} mark={copy.usedStub} />}
             style={looks.ticket}
           >
@@ -90,11 +88,10 @@ export function TearTicketPreview() {
           <View style={looks.ticket}>
             <DirectionProvider direction="rtl" entrance="none">
               <TearTicket
-                stampLabel={copy.rtlStamp}
+                words={{ used: copy.rtlStamp, tearOffStub: copy.rtlTear }}
                 stub={
                   <StubWords label={copy.rtlStubLabel} mark={copy.rtlStub} />
                 }
-                tearLabel={copy.rtlTear}
               >
                 <TicketWords detail={copy.rtlDetail} title={copy.rtlTitle} />
               </TearTicket>
@@ -125,7 +122,7 @@ function LunchVoucher() {
     <View style={looks.withButton}>
       <TearTicket
         onTornChange={setIsTorn}
-        stampLabel={copy.appStamp}
+        words={{ used: copy.appStamp }}
         stub={<StubWords label={copy.appStubLabel} mark={copy.appStub} />}
         torn={isTorn}
       >

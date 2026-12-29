@@ -192,7 +192,7 @@ export function FeedbackScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.close}
+      words={{ back: words.close }}
       backSign="close"
       footer={
         <>

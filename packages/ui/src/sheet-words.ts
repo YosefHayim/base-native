@@ -7,7 +7,7 @@ declare module './language' {
   }
 }
 
-interface SheetWords extends Pick<SharedWords, 'close'> {
+export interface SheetWords extends Pick<SharedWords, 'close'> {
   sheetHeight: string
 }
 

@@ -172,7 +172,7 @@ export function DataTablePreview() {
                 defaultSelectedIds={CHOSEN_PAYMENTS}
                 entrance="none"
                 label={copy.rightToLeftLabel}
-                labels={HEBREW_LABELS}
+                words={HEBREW_LABELS}
                 rows={PAYMENTS}
                 selectable
               />
@@ -203,7 +203,7 @@ export function DataTablePreview() {
             columns={SHORT_COLUMNS}
             entrance="none"
             label={copy.emptyName}
-            labels={{
+            words={{
               emptyTitle: copy.emptyTitle,
               emptyDescription: copy.emptyDescription,
             }}

@@ -71,9 +71,9 @@
       "notes": "The line under the map. '3 on 12 March' by default."
     },
     {
-      "name": "formatSummary",
-      "kind": "(activeDays: number) => string",
-      "notes": "The line when no day is chosen. '12 active days' by default."
+      "name": "words",
+      "kind": "Partial<StreakMapWords>",
+      "notes": "Replace only the words you want: activeDays, lessActivity and moreActivity. The others stay English."
     },
     {
       "name": "weekStartsOn",
@@ -94,16 +94,6 @@
       "name": "label",
       "kind": "string",
       "notes": "Name a screen reader says. 'Activity' by default."
-    },
-    {
-      "name": "lessLabel",
-      "kind": "string",
-      "notes": "Start of the key. 'Less' by default."
-    },
-    {
-      "name": "moreLabel",
-      "kind": "string",
-      "notes": "End of the key. 'More' by default."
     },
     {
       "name": "style",

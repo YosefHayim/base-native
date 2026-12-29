@@ -100,24 +100,9 @@
       "notes": "What a screen reader calls the whole plan. Default Floor plan."
     },
     {
-      "name": "chosenLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds to the chosen place. Default Chosen."
-    },
-    {
-      "name": "busyLabel",
-      "kind": "string",
-      "notes": "The word for a busy place. Default Busy."
-    },
-    {
-      "name": "closedLabel",
-      "kind": "string",
-      "notes": "The word for a closed place. Default Closed."
-    },
-    {
-      "name": "formatLight",
-      "kind": "(level: number) => string",
-      "notes": "What a screen reader says for the light of a room, such as light 70%."
+      "name": "words",
+      "kind": "Partial<FloorPlanWords>",
+      "notes": "Replace only the words you want: chosen, busy, closed and light. The others stay English."
     },
     {
       "name": "style",

@@ -13,7 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import {
   drawOutline,
   type LoaderShape,
@@ -49,7 +49,7 @@ interface ShapeLoaderProps {
   shapes?: readonly LoaderShape[]
   size?: ShapeLoaderSize
   label?: string | null
-  doneLabel?: string
+  words?: SomeWords<ShapeLoaderWords>
   color?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -60,12 +60,12 @@ export function ShapeLoader({
   shapes = USUAL_SHAPES,
   size = 'md',
   label = null,
-  doneLabel,
+  words: ownWords,
   color,
   style,
   entrance,
 }: ShapeLoaderProps) {
-  const words = useWords('shapeLoader', englishWords, { finished: doneLabel })
+  const words = useWords('shapeLoader', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)

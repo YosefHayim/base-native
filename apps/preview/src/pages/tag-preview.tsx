@@ -22,7 +22,7 @@ function ClosableTag({ label, onClose }: ClosableTagProps) {
     onClose(label)
   }
 
-  return <Tag entrance="none" label={label} onClose={handleClosePress} />
+  return <Tag entrance="none" label={label} onRemove={handleClosePress} />
 }
 
 function createStartingLabels(): readonly string[] {

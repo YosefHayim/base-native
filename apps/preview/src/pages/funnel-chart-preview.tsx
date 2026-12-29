@@ -18,8 +18,10 @@ export function FunnelChartPreview() {
         <SampleCase api={copy.keepApi} name={copy.keepName} span="half">
           <FunnelChart
             label={copy.keepLabel}
-            lostLabel={copy.keepLost}
-            ofFirstLabel={copy.keepOfFirst}
+            words={{
+              leftBeforeThis: copy.keepLost,
+              ofEveryone: copy.keepOfFirst,
+            }}
             steps={copy.keepSteps}
           />
         </SampleCase>

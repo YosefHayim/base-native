@@ -21,6 +21,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -58,7 +59,7 @@ interface CategoryTreeProps {
   open?: readonly string[]
   defaultOpen?: readonly string[]
   onOpenChange?: (openIds: readonly string[]) => void
-  labels?: Partial<CategoryTreeWords>
+  words?: SomeWords<CategoryTreeWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -72,7 +73,7 @@ export function CategoryTree({
   open,
   defaultOpen = [],
   onOpenChange,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: CategoryTreeProps) {
@@ -84,7 +85,7 @@ export function CategoryTree({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
-  const words = useWords('categoryTree', englishWords, labels)
+  const words = useWords('categoryTree', englishWords, ownWords)
 
   const pickedIds = value ?? storedPickedIds
   const openIds = open ?? storedOpenIds

@@ -16,7 +16,7 @@ export function DatePickerShowcase() {
 
       <DatePicker
         entrance="none"
-        labels={{ ...copy.labels, placeholder: copy.showcasePlaceholder }}
+        words={{ placeholder: copy.showcasePlaceholder }}
         mode="date-time"
       />
     </ShowcaseSheet>

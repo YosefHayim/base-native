@@ -2,8 +2,8 @@ import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import {
   type ApprovalChange,
-  type ApprovalLabels,
   type ApprovalValue,
+  type ApprovalWords,
   describeChange,
   isNewValueInForce,
   RAIL_GAP,
@@ -28,7 +28,7 @@ interface HoldLineProps extends HoldPlace {
 interface ChangeRowProps extends HoldLineProps {
   change: ApprovalChange
   value: ApprovalValue
-  labels: ApprovalLabels
+  words: ApprovalWords
   markColor: string
 }
 
@@ -40,7 +40,7 @@ interface ChangeWordsProps {
 export function ChangeRow({
   change,
   value,
-  labels,
+  words,
   place,
   changeCount,
   progress,
@@ -101,9 +101,7 @@ export function ChangeRow({
 
         {/* Crossed-out words sound like any others, so a screen reader gets a
             sentence of its own, in the same place. */}
-        <Text style={looks.heardSentence}>
-          {describeChange(change, labels)}
-        </Text>
+        <Text style={looks.heardSentence}>{describeChange(change, words)}</Text>
       </View>
     </View>
   )

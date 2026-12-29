@@ -17,7 +17,7 @@ import { readBrandIconDefinition } from './brand-icon-registry'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { SharedWords } from './language'
+import type { SharedWords, SomeWords } from './language'
 import { DoneAnswer, FailureRing, FailureShake } from './social-button-answer'
 import type { LoadingPaint } from './social-button-light'
 import { readBrandLights } from './social-button-lights'
@@ -110,9 +110,7 @@ interface SocialButtonProps {
   size?: SocialButtonSize
   status?: SocialButtonStatus
   loadingEffect?: SocialButtonLoadingEffect
-  loadingLabel?: string
-  doneLabel?: string
-  failedLabel?: string
+  words?: SomeWords<SocialButtonWords>
   disabled?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
@@ -134,11 +132,9 @@ function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
 
 export function SocialButton({
   disabled: isDisabled = false,
-  doneLabel,
-  failedLabel,
+  words: ownWords,
   label,
   loadingEffect,
-  loadingLabel,
   onPress,
   platform,
   size = 'lg',
@@ -154,11 +150,7 @@ export function SocialButton({
   const isPressable = canPressAgain(status)
   const name = label ?? readBrandIconDefinition(platform).title
 
-  const spokenWords = useWords('socialButton', englishWords, {
-    finished: doneLabel,
-    failed: failedLabel,
-    loading: loadingLabel,
-  })
+  const spokenWords = useWords('socialButton', englishWords, ownWords)
   const statusWords = pickStatusWords(shownStatus, spokenWords)
 
   const side = readControlSide(size, design)
@@ -179,7 +171,11 @@ export function SocialButton({
 
   const [plateWidth, setPlateWidth] = useState(0)
   const [widths, setWidths] = useState(UNMEASURED_WIDTHS)
-  const words = { label: shownLabel, loadingLabel, failedLabel }
+  const words = {
+    label: shownLabel,
+    loadingLabel: ownWords?.loading,
+    failedLabel: ownWords?.failed,
+  }
   const shownWidth = pickShownWidth({ words, widths, shownStatus })
   const contentPlace = useContentPlace(shownWidth, widths.label)
   const besideWords = SOCIAL_ICON_SIDE + design.actionGap
@@ -263,7 +259,7 @@ export function SocialButton({
         <DoneAnswer
           ink={wordsColor}
           isShown={shownStatus == 'done'}
-          label={pickDoneWords(shownLabel, doneLabel)}
+          label={pickDoneWords(shownLabel, ownWords?.finished)}
         />
       </Pressable>
 

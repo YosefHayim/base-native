@@ -45,7 +45,7 @@ interface ConfettiProps {
   colors?: readonly string[]
   emoji?: readonly string[]
   origin?: ConfettiOrigin
-  onEnd?: () => void
+  onFinish?: () => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -103,20 +103,20 @@ export function Confetti({
   colors = FESTIVE_COLORS,
   emoji = NO_EMOJI,
   origin = LOW_MIDDLE,
-  onEnd,
+  onFinish,
   style,
 }: ConfettiProps) {
   const [showers, setShowers] = useState<readonly Shower[]>([])
   const stageRef = useRef<StageSize | null>(null)
   const waitingShowersRef = useRef(0)
   const nextShowerIdRef = useRef(1)
-  const onEndRef = useRef(onEnd)
+  const onFinishRef = useRef(onFinish)
 
   useLayoutEffect(
     function rememberOnEnd() {
-      onEndRef.current = onEnd
+      onFinishRef.current = onFinish
     },
-    [onEnd],
+    [onFinish],
   )
 
   const finishShower = useCallback(function finishShower(showerId: number) {
@@ -126,7 +126,7 @@ export function Confetti({
       })
     })
 
-    onEndRef.current?.()
+    onFinishRef.current?.()
   }, [])
 
   function startShower(stage: StageSize) {

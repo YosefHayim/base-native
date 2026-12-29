@@ -10,13 +10,17 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { StoryAvatar } from './story-viewer-face'
 import {
   isStorySeen,
   listStoriesWithSlides,
   type Story,
 } from './story-viewer-rules'
-import { englishStoryViewerWords } from './story-viewer-words'
+import {
+  englishStoryViewerWords,
+  type StoryViewerWords,
+} from './story-viewer-words'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -27,8 +31,7 @@ interface StoryRingsProps {
   seen?: readonly string[]
   onPress: (storyId: string) => void
   size?: StoryRingsSize
-  newLabel?: string
-  seenLabel?: string
+  words?: SomeWords<StoryViewerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -43,15 +46,11 @@ export function StoryRings({
   seen = NOTHING_SEEN,
   onPress,
   size = 'md',
-  newLabel,
-  seenLabel,
+  words: ownWords,
   style,
 }: StoryRingsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('storyViewer', englishStoryViewerWords, {
-    newStory: newLabel,
-    seenStory: seenLabel,
-  })
+  const words = useWords('storyViewer', englishStoryViewerWords, ownWords)
   const storiesWithSlides = listStoriesWithSlides(stories)
   const side = RING_SIDES[size]
 

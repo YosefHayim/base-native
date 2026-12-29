@@ -67,9 +67,8 @@ export function MentionInputShowcase() {
         maxLines={4}
         onSend={addComment}
         people={colleagues}
-        peopleLabel={copy.peopleLabel}
+        words={{ people: copy.peopleLabel, send: copy.sendLabel }}
         placeholder={copy.placeholder}
-        sendLabel={copy.sendLabel}
       />
     </ShowcaseSheet>
   )

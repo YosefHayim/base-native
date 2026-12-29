@@ -76,7 +76,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
         {isAnswered == false && (
           <TypingDots
             avatars={false}
-            describe={describeWriting}
+            words={{ oneIsWriting: describeWriting }}
             people={assistantWriting}
           />
         )}
@@ -126,8 +126,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
           maxLines={4}
           placeholder={words.placeholder}
           ref={fieldRef}
-          sendLabel={words.send}
-          stopLabel={words.stop}
+          words={{ send: words.send, stop: words.stop }}
           value={typedQuestion}
           onChangeText={setTypedQuestion}
           onSend={handleSend}

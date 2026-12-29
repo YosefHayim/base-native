@@ -9,7 +9,6 @@ import {
   LONGEST_VISIT_MILLISECONDS,
   listKeptByService,
   ONE_DAY,
-  openSettingsFromFooter,
   openSiteForVisitors,
   QUIET_MILLISECONDS,
   startVisit,

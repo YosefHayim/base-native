@@ -63,7 +63,7 @@ async function keepTheLessonInAnotherPlace({ canvas, userEvent }: PlayStep) {
 
   await expect(
     await canvas.findByRole('button', { name: '04:00' }),
-  ).toHaveAttribute('aria-selected', 'true')
+  ).toHaveAttribute('aria-pressed', 'true')
 }
 
 async function walkWithKeys({ canvas, userEvent }: PlayStep) {
@@ -144,7 +144,7 @@ function showSpan() {
 async function stayInTheSpan({ canvas, userEvent }: PlayStep) {
   await expect(
     await canvas.findByRole('button', { name: isTuesday }),
-  ).toHaveAttribute('aria-selected', 'true')
+  ).toHaveAttribute('aria-pressed', 'true')
 
   await userEvent.click(canvas.getByRole('button', { name: isWednesday }))
   await expect(

@@ -16,9 +16,9 @@ import { ChangeRow, HoldLine } from './approval-card-change-row'
 import { HoldButton, pickHoldColors } from './approval-card-hold-button'
 import {
   type ApprovalChange,
-  type ApprovalLabels,
   type ApprovalRisk,
   type ApprovalValue,
+  type ApprovalWords,
   countRiskBars,
   RAIL_GAP,
   RAIL_WIDTH,
@@ -26,13 +26,14 @@ import {
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
-export type { ApprovalChange, ApprovalLabels, ApprovalRisk, ApprovalValue }
+export type { ApprovalChange, ApprovalRisk, ApprovalValue, ApprovalWords }
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
@@ -41,7 +42,7 @@ declare module './language' {
   }
 }
 
-interface ApprovalCardWords extends ApprovalLabels {
+interface ApprovalCardWords extends ApprovalWords {
   lowRisk: string
   mediumRisk: string
   highRisk: string
@@ -74,7 +75,7 @@ interface ApprovalCardProps {
   defaultValue?: ApprovalValue
   onValueChange?: (value: ApprovalValue) => void
   timeLabel?: string
-  labels?: Partial<ApprovalLabels>
+  words?: SomeWords<ApprovalCardWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -94,7 +95,7 @@ export function ApprovalCard({
   defaultValue = 'waiting',
   onValueChange,
   timeLabel,
-  labels,
+  words: ownWords,
   style,
 }: ApprovalCardProps) {
   const design = useDesign()
@@ -107,7 +108,7 @@ export function ApprovalCard({
   const [buttonsWidth, setButtonsWidth] = useState(0)
 
   const shownValue = value ?? storedValue
-  const shownLabels = useWords('approvalCard', englishWords, labels)
+  const shownLabels = useWords('approvalCard', englishWords, ownWords)
   const riskLabel = ownRiskLabel ?? pickRiskWords(risk, shownLabels)
   const answerWords = pickAnswerWords(shownValue, shownLabels)
   const isWaiting = shownValue == 'waiting'
@@ -182,7 +183,7 @@ export function ApprovalCard({
         changeCount={changes.length}
         color={holdColors.plate}
         key={change.label}
-        labels={shownLabels}
+        words={shownLabels}
         markColor={holdColors.ink}
         place={place}
         progress={progress}
@@ -230,7 +231,7 @@ export function ApprovalCard({
               variant="outline"
             />
             <HoldButton
-              labels={shownLabels}
+              words={shownLabels}
               onApprove={handleApprove}
               progress={progress}
               question={question}
@@ -326,19 +327,19 @@ function pickRiskWords(risk: ApprovalRisk, words: ApprovalCardWords): string {
   }
 }
 
-function pickAnswerWords(value: ApprovalValue, labels: ApprovalLabels): string {
+function pickAnswerWords(value: ApprovalValue, words: ApprovalWords): string {
   switch (value) {
     case 'waiting':
       return ''
 
     case 'approved':
-      return labels.approved
+      return words.approved
 
     case 'declined':
-      return labels.declined
+      return words.declined
 
     case 'expired':
-      return labels.expired
+      return words.expired
   }
 }
 

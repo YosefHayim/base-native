@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-import { BrandIcon } from 'touchmade/brand-icon'
 
 import { statistics } from '@/statistics/statistics'
 
@@ -9,6 +8,7 @@ import { CopyCodeButton } from './copy-code-button'
 import { docsColors } from './docs-colors'
 import { type PackageManager, packageManagers } from './install-command'
 import { Segments } from './segments'
+import { WebsiteMark } from './website-mark'
 
 interface CommandLineProps {
   command: string
@@ -48,7 +48,7 @@ export function PackageManagers({ chosen, onChoose }: PackageManagersProps) {
     return {
       name,
       label: name,
-      sign: <BrandIcon name={name} width={signSides[name]} />,
+      sign: <WebsiteMark name={name} width={signSides[name]} />,
     }
   })
 

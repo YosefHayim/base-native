@@ -117,8 +117,8 @@
       "notes": "Shows the crop but lets nobody change it. Off by default."
     },
     {
-      "name": "labels",
-      "kind": "Partial<ImageCropperLabels>",
+      "name": "words",
+      "kind": "Partial<ImageCropperWords>",
       "notes": "What a screen reader says: photo, hint, zoom, turn, quarterTurn, reset, moveLeft, moveRight, moveUp and moveDown. English by default."
     },
     {

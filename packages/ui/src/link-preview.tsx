@@ -14,6 +14,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
@@ -30,11 +31,10 @@ interface LinkPreviewProps {
   // The address of a picture, or a picture the app draws itself.
   picture?: ReactNode
   layout?: LinkPreviewLayout
-  loading?: boolean
+  busy?: boolean
   onPress?: (url: string) => void
   onRemove?: () => void
-  removeLabel?: string
-  loadingLabel?: string
+  words?: SomeWords<LinkPreviewWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -63,26 +63,22 @@ export function LinkPreview({
   description,
   picture,
   layout = 'wide',
-  loading = false,
+  busy = false,
   onPress,
   onRemove,
-  removeLabel,
-  loadingLabel,
+  words: ownWords,
   style,
   entrance,
 }: LinkPreviewProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('linkPreview', englishWords, {
-    removePreview: removeLabel,
-    loadingPreview: loadingLabel,
-  })
+  const words = useWords('linkPreview', englishWords, ownWords)
   const design = useDesign()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
 
   const siteName = readSiteName(url)
   const isWide = layout == 'wide'
   const hasPicture =
-    loading == false && picture != null && picture != failedPicture
+    busy == false && picture != null && picture != failedPicture
   const isPressable = onPress != null || canOpenAddress(url)
 
   function forgetPicture() {
@@ -104,7 +100,7 @@ export function LinkPreview({
     spokenLabel = `${title}, ${siteName}`
   }
 
-  if (loading) {
+  if (busy) {
     spokenLabel = `${words.loadingPreview}, ${siteName}`
   }
 
@@ -122,7 +118,7 @@ export function LinkPreview({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="link"
-        accessibilityState={{ busy: loading }}
+        accessibilityState={{ busy: busy }}
         disabled={isPressable == false}
         style={looks.pressArea}
         {...(isPressable && press)}
@@ -146,15 +142,15 @@ export function LinkPreview({
               </Text>
             </View>
 
-            {loading && <LoadingLines />}
+            {busy && <LoadingLines />}
 
-            {loading == false && title != null && (
+            {busy == false && title != null && (
               <Text numberOfLines={2} style={looks.title}>
                 {title}
               </Text>
             )}
 
-            {loading == false && description != null && (
+            {busy == false && description != null && (
               <Text numberOfLines={pickMostLines(isWide)} style={looks.line}>
                 {description}
               </Text>

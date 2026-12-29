@@ -48,19 +48,9 @@
       "notes": "When the bar with previous, next and done shows. Default with-keyboard. while-typing also shows it for a real keyboard."
     },
     {
-      "name": "previousLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the arrow up. Default Previous field."
-    },
-    {
-      "name": "nextLabel",
-      "kind": "string",
-      "notes": "The same for the arrow down. Default Next field."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "The word that closes the keyboard. Default Done."
+      "name": "words",
+      "kind": "Partial<KeyboardFormWords>",
+      "notes": "Replace only the words you want: previousField, nextField and done. The others stay English."
     },
     {
       "name": "contentStyle",

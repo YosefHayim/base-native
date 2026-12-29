@@ -54,7 +54,7 @@ export function CountdownPreview() {
           <Countdown
             endsAt={weekendAway}
             entrance="none"
-            labels={copy.germanLabels}
+            words={copy.germanLabels}
             units={['days', 'hours']}
           />
         </SampleCase>

@@ -80,7 +80,7 @@ export function InviteScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           <View accessibilityLiveRegion="polite">
@@ -210,7 +210,7 @@ function CopyLine({
       </View>
 
       <CopyButton
-        copiedLabel={copiedLabel}
+        words={{ copied: copiedLabel }}
         entrance="none"
         label={copyLabel}
         size="lg"

@@ -117,8 +117,8 @@
       "notes": "The time beside the answer. By default the moment of the press."
     },
     {
-      "name": "labels",
-      "kind": "Partial<ApprovalLabels>",
+      "name": "words",
+      "kind": "Partial<ApprovalCardWords>",
       "notes": "Your own words: hold, pressAgain, hint, decline, approved, declined, expired, before and after. English by default."
     },
     {

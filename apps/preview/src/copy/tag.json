@@ -9,9 +9,9 @@
   "research": "Research",
   "plain": "Pinned",
   "dismissTitle": "Labels",
-  "dismissNote": "onClose adds the dismiss control. Leave it off for a plain label.",
+  "dismissNote": "onRemove adds the dismiss control. Leave it off for a plain label.",
   "closableName": "Closable",
-  "closableApi": "onClose",
+  "closableApi": "onRemove",
   "plainName": "Plain",
   "plainApi": "label",
   "installCommand": "npx touchmade add tag",
@@ -24,9 +24,14 @@
       "notes": "Words on the tag. Required."
     },
     {
-      "name": "onClose",
+      "name": "onRemove",
       "kind": "() => void",
       "notes": "Adds a remove button that runs this when pressed."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<TagWords>",
+      "notes": "Replace the word: removeTag."
     },
     {
       "name": "style",

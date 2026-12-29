@@ -67,7 +67,7 @@ function EmailPrompt() {
       disabled={address == ''}
       doneLabel={copy.emailDone.replace('{address}', address)}
       entrance="none"
-      failedLabel={failedLabel}
+      words={{ failed: failedLabel }}
       icon="mail"
       onAction={sendDates}
       title={copy.emailTitle}

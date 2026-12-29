@@ -31,7 +31,7 @@
   "phoneName": "Over the edge of a phone",
   "phoneApi": "bottomInset={34}",
   "hebrewName": "From right to left",
-  "hebrewApi": "labels={{…}}",
+  "hebrewApi": "words={{…}}",
   "hebrewWords": {
     "buy": "הוספה לסל",
     "added": "נוסף",
@@ -112,8 +112,8 @@
       "notes": "The language of the price, such as de-DE. The app or the phone decides by default."
     },
     {
-      "name": "labels",
-      "kind": "Partial<BuyBarLabels>",
+      "name": "words",
+      "kind": "Partial<BuyBarWords>",
       "notes": "Other words for buy, added, soldOut, tellMe, willTell, failed, cartHasAll, onlyLeft, limit, each and priceBefore."
     },
     {

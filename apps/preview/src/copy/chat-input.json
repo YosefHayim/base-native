@@ -139,24 +139,9 @@
       "notes": "Default Message. Name of the field for screen readers."
     },
     {
-      "name": "attachLabel",
-      "kind": "string",
-      "notes": "Default Attach a file. Name of the button for screen readers."
-    },
-    {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "Default Remove. Read aloud before the name of the file."
-    },
-    {
-      "name": "sendLabel",
-      "kind": "string",
-      "notes": "Default Send. Name of the button for screen readers."
-    },
-    {
-      "name": "stopLabel",
-      "kind": "string",
-      "notes": "Default Stop. Name of the button for screen readers."
+      "name": "words",
+      "kind": "Partial<ChatInputWords>",
+      "notes": "Replace only the words you want: attachFile, removeFile, send and stop. The others stay English."
     },
     {
       "name": "style",

@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChangedLine } from './compare-changes-line'
 import {
   type CompareChangesWords,
@@ -18,6 +17,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import {
   type ComparedLine,
@@ -42,7 +42,7 @@ interface CompareChangesProps {
   layout?: CompareChangesLayout
   // How many lines stay around a change. The others fold away.
   linesAround?: number
-  labels?: Partial<CompareChangesWords>
+  words?: SomeWords<CompareChangesWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -53,12 +53,12 @@ export function CompareChanges({
   after,
   layout = 'auto',
   linesAround = 2,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: CompareChangesProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('compareChanges', englishCompareChangesWords, labels)
+  const words = useWords('compareChanges', englishCompareChangesWords, ownWords)
   const [width, setWidth] = useState(0)
   // The first line of each stretch that was opened, so it stays open when the
   // phone is turned.

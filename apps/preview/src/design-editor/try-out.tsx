@@ -52,7 +52,11 @@ export function TryOut({ felt }: TryOutProps) {
 
         <View style={looks.row}>
           <Text style={looks.label}>{copy.reminders}</Text>
-          <Switch checked={isReminding} onCheckedChange={setIsReminding} />
+          <Switch
+            checked={isReminding}
+            label={copy.reminders}
+            onCheckedChange={setIsReminding}
+          />
         </View>
 
         <View style={looks.row}>

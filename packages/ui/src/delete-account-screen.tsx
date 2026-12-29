@@ -174,7 +174,7 @@ export function DeleteAccountScreen({
 
   return (
     <ScreenFrame
-      backLabel={words.back}
+      words={{ back: words.back }}
       footer={
         <>
           <View accessibilityLiveRegion="polite">

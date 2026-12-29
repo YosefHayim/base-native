@@ -102,7 +102,7 @@
       "notes": "Default false. Turns off every bubble."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<BubbleChoiceWords>",
       "notes": "Other words for the count and the refusal."
     },

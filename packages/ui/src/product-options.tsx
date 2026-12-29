@@ -70,7 +70,7 @@ interface ProductOptionsProps {
   ) => void
   // Adds "Tell me when it's back" to what is sold out.
   onTellMe?: (variant: ProductVariant) => void
-  labels?: SomeWords<ProductOptionsWords>
+  words?: SomeWords<ProductOptionsWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -86,12 +86,12 @@ export function ProductOptions({
   defaultValue = NOTHING_CHOSEN,
   onValueChange,
   onTellMe,
-  labels,
+  words: ownWords,
   style,
   entrance,
 }: ProductOptionsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('productOptions', englishProductOptionsWords, labels)
+  const words = useWords('productOptions', englishProductOptionsWords, ownWords)
   const locale = useLocale(ownLocale)
   const vibrate = useVibration()
   const [storedChoice, setStoredChoice] = useState(defaultValue)

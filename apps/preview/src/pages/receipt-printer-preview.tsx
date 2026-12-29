@@ -16,8 +16,7 @@ export function ReceiptPrinterPreview() {
           <ReceiptPrinter
             lines={TICKET_LINES}
             printing={false}
-            tearLabel={copy.shortTear}
-            tornLabel={copy.shortTorn}
+            words={{ tearOff: copy.shortTear, tornOff: copy.shortTorn }}
           />
         </SampleCase>
 

@@ -9,12 +9,12 @@ import type { SharedWords } from './language'
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    calendar: CalendarLabels
+    calendar: CalendarWords
   }
 }
 
 // Words that are only read aloud, except `today`, which is also on its button.
-export interface CalendarLabels extends Pick<SharedWords, 'today'> {
+export interface CalendarWords extends Pick<SharedWords, 'today'> {
   chooseMonth: string
   chooseYear: string
   backToDays: string
@@ -54,31 +54,31 @@ interface PageWords {
 
 export function readPageWords(
   view: CalendarView,
-  labels: CalendarLabels,
+  words: CalendarWords,
 ): PageWords {
   switch (view) {
     case 'days':
       return {
-        viewName: labels.days,
-        titleHint: labels.chooseMonth,
-        previousLabel: labels.previousMonth,
-        nextLabel: labels.nextMonth,
+        viewName: words.days,
+        titleHint: words.chooseMonth,
+        previousLabel: words.previousMonth,
+        nextLabel: words.nextMonth,
       }
 
     case 'months':
       return {
-        viewName: labels.months,
-        titleHint: labels.chooseYear,
-        previousLabel: labels.previousYear,
-        nextLabel: labels.nextYear,
+        viewName: words.months,
+        titleHint: words.chooseYear,
+        previousLabel: words.previousYear,
+        nextLabel: words.nextYear,
       }
 
     case 'years':
       return {
-        viewName: labels.years,
-        titleHint: labels.backToDays,
-        previousLabel: labels.previousYears,
-        nextLabel: labels.nextYears,
+        viewName: words.years,
+        titleHint: words.backToDays,
+        previousLabel: words.previousYears,
+        nextLabel: words.nextYears,
       }
   }
 }

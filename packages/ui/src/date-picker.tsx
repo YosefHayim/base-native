@@ -1,6 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+
 import { type ReactElement, useRef, useState } from 'react'
 import {
   Pressable,
@@ -11,39 +12,67 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import { Calendar, type CalendarLabels } from './calendar'
+import { Calendar, type CalendarWords } from './calendar'
 import { isPeriodAllowed } from './calendar-periods'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import { MomentFields } from './date-picker-moment'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords, SomeWords } from './language'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
-import type { Clock, TimePickerLabels } from './time-picker-words'
+import type { Clock, TimePickerWords } from './time-picker-words'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useWords } from './use-words'
 
 interface DateSpan {
   from: Date | null
   to: Date | null
 }
 
-interface DatePickerLabels {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    datePicker: DatePickerWords
+  }
+}
+
+export interface DatePickerWords extends Pick<SharedWords, 'today'> {
   openCalendar: string
   placeholder: string
   timeLabel: string
   startCaption: string
   endCaption: string
   emptyDay: string
-  today: string
   lastSevenDays: string
   lastThirtyDays: string
   presetCaption: string
   noPreset: string
-  time?: Partial<TimePickerLabels>
-  calendar?: Partial<CalendarLabels>
+}
+
+// The words of the calendar and the time inside it, for this picker alone.
+interface InnerWords {
+  time?: SomeWords<TimePickerWords>
+  calendar?: SomeWords<CalendarWords>
+}
+
+type AllWords = DatePickerWords & InnerWords
+
+const englishWords = {
+  openCalendar: 'Open calendar',
+  placeholder: 'Pick a day',
+  timeLabel: 'Time',
+  startCaption: 'Start',
+  endCaption: 'End',
+  emptyDay: 'No day yet',
+  lastSevenDays: 'Last 7 days',
+  lastThirtyDays: 'Last 30 days',
+  noPreset: 'None',
+  // Only heard, with a screen reader.
+  presetCaption: 'Chosen preset',
 }
 
 interface DateLimits {
@@ -76,7 +105,7 @@ interface SpanEdgeView {
 
 interface DateFieldColumnProps {
   isCalendarOpen: boolean
-  labels: DatePickerLabels
+  words: AllWords
   limits: DateLimits
   onDaySelect: (day: Date) => void
   onFieldPress: () => void
@@ -93,7 +122,7 @@ interface PresetButtonProps {
 
 interface PresetListProps {
   chosenPreset: string | null
-  labels: DatePickerLabels
+  words: AllWords
   limits: DateLimits
   onPresetPress: (presetLabel: string, dayCount: number) => void
 }
@@ -104,7 +133,7 @@ interface PresetSectionProps extends PresetListProps {
 
 interface RangeColumnProps {
   chosenPreset: string | null
-  labels: DatePickerLabels
+  words: AllWords
   limits: DateLimits
   onPresetPress: (presetLabel: string, dayCount: number) => void
   onSpanSelect: (span: DateSpan) => void
@@ -114,14 +143,14 @@ interface RangeColumnProps {
 
 interface MonthFrameProps {
   isCard: boolean
-  labels: DatePickerLabels
+  words: AllWords
   limits: DateLimits
   onDaySelect: (day: Date) => void
   pickedDay: Date | null
 }
 
 interface DatePickerProps extends DateLimits {
-  labels: DatePickerLabels
+  words?: SomeWords<DatePickerWords> & InnerWords
   mode?: DatePickerMode
   layout?: DatePickerLayout
   value?: Date | null
@@ -136,7 +165,7 @@ interface DatePickerProps extends DateLimits {
 
 function DateFieldColumn({
   isCalendarOpen,
-  labels,
+  words,
   limits,
   onDaySelect,
   onFieldPress,
@@ -147,14 +176,14 @@ function DateFieldColumn({
   const field = useRef<ViewInstance>(null)
   const locale = useLocale()
   const isDayMissing = pickedDay == null
-  const fieldText = readDayOrEmpty(pickedDay, labels.placeholder, locale)
+  const fieldText = readDayOrEmpty(pickedDay, words.placeholder, locale)
   const fieldInk = pickFieldInk(isDayMissing, looks)
 
   return (
     <View style={looks.column}>
       <View ref={field} collapsable={false} style={looks.fieldRow}>
         <Pressable
-          accessibilityLabel={nameWithChoice(labels.openCalendar, fieldText)}
+          accessibilityLabel={nameWithChoice(words.openCalendar, fieldText)}
           accessibilityRole="button"
           accessibilityState={{ expanded: isCalendarOpen }}
           onPress={onFieldPress}
@@ -174,7 +203,7 @@ function DateFieldColumn({
       >
         <Calendar
           {...limits}
-          labels={labels.calendar ?? {}}
+          words={words.calendar ?? {}}
           mode="single"
           onValueChange={onDaySelect}
           value={pickedDay}
@@ -216,7 +245,7 @@ function PresetButton({
 
 function PresetList({
   chosenPreset,
-  labels,
+  words,
   limits,
   onPresetPress,
 }: PresetListProps) {
@@ -226,9 +255,9 @@ function PresetList({
   const lastSevenDayCount = 7
   const lastThirtyDayCount = 30
   const presets: readonly DatePreset[] = [
-    { dayCount: todayDayCount, label: labels.today },
-    { dayCount: lastSevenDayCount, label: labels.lastSevenDays },
-    { dayCount: lastThirtyDayCount, label: labels.lastThirtyDays },
+    { dayCount: todayDayCount, label: words.today },
+    { dayCount: lastSevenDayCount, label: words.lastSevenDays },
+    { dayCount: lastThirtyDayCount, label: words.lastThirtyDays },
   ]
 
   function showPreset(preset: DatePreset) {
@@ -254,7 +283,7 @@ function PresetList({
 
 function PresetSection({
   chosenPreset,
-  labels,
+  words,
   limits,
   onPresetPress,
   showsPresets,
@@ -266,19 +295,19 @@ function PresetSection({
     return null
   }
 
-  const presetLabel = readChosenPresetLabel(chosenPreset, labels.noPreset)
+  const presetLabel = readChosenPresetLabel(chosenPreset, words.noPreset)
 
   return (
     <View style={looks.presetBlock}>
       <PresetList
         chosenPreset={chosenPreset}
-        labels={labels}
+        words={words}
         limits={limits}
         onPresetPress={onPresetPress}
       />
 
       <Text
-        accessibilityLabel={nameWithChoice(labels.presetCaption, presetLabel)}
+        accessibilityLabel={nameWithChoice(words.presetCaption, presetLabel)}
         accessibilityLiveRegion="polite"
         style={looks.presetCaption}
       >
@@ -290,7 +319,7 @@ function PresetSection({
 
 function RangeColumn({
   chosenPreset,
-  labels,
+  words,
   limits,
   onPresetPress,
   onSpanSelect,
@@ -300,11 +329,11 @@ function RangeColumn({
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const spanQuery = {
-    emptyDay: labels.emptyDay,
-    endCaption: labels.endCaption,
+    emptyDay: words.emptyDay,
+    endCaption: words.endCaption,
     locale,
     span: pickedSpan,
-    startCaption: labels.startCaption,
+    startCaption: words.startCaption,
   }
   const edges = readSpanEdges(spanQuery)
 
@@ -323,7 +352,7 @@ function RangeColumn({
 
       <PresetSection
         chosenPreset={chosenPreset}
-        labels={labels}
+        words={words}
         limits={limits}
         onPresetPress={onPresetPress}
         showsPresets={showsPresets}
@@ -332,7 +361,7 @@ function RangeColumn({
       <View style={looks.card}>
         <Calendar
           {...limits}
-          labels={labels.calendar ?? {}}
+          words={words.calendar ?? {}}
           mode="range"
           onValueChange={onSpanSelect}
           value={pickedSpan}
@@ -344,7 +373,7 @@ function RangeColumn({
 
 function MonthFrame({
   isCard,
-  labels,
+  words,
   limits,
   onDaySelect,
   pickedDay,
@@ -353,7 +382,7 @@ function MonthFrame({
   const month = (
     <Calendar
       {...limits}
-      labels={labels.calendar ?? {}}
+      words={words.calendar ?? {}}
       mode="single"
       onValueChange={onDaySelect}
       value={pickedDay}
@@ -370,7 +399,7 @@ function MonthFrame({
 }
 
 export function DatePicker({
-  labels,
+  words: ownWords = {},
   mode = 'date',
   layout = 'single',
   value,
@@ -384,6 +413,9 @@ export function DatePicker({
   ...limits
 }: DatePickerProps): ReactElement {
   const locale = useLocale()
+  const { calendar = {}, time = {} } = ownWords
+  const pickerWords = useWords('datePicker', englishWords, ownWords)
+  const words = { ...pickerWords, calendar, time }
   const [storedMoment, setStoredMoment] = useState(defaultValue)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [pickedSpan, setPickedSpan] = useState<DateSpan | null>(null)
@@ -428,7 +460,7 @@ export function DatePicker({
         <MomentFields
           clock={clock}
           dayLimits={limits}
-          labels={labels}
+          words={words}
           minuteStep={minuteStep}
           mode={mode}
           moment={pickedDay}
@@ -445,7 +477,7 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <DateFieldColumn
             isCalendarOpen={isCalendarOpen}
-            labels={labels}
+            words={words}
             limits={limits}
             onDaySelect={handleDaySelect}
             onFieldPress={handleFieldPress}
@@ -459,7 +491,7 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <RangeColumn
             chosenPreset={chosenPreset}
-            labels={labels}
+            words={words}
             limits={limits}
             onPresetPress={applyPreset}
             onSpanSelect={handleSpanSelect}
@@ -474,7 +506,7 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={false}
-            labels={labels}
+            words={words}
             limits={limits}
             onDaySelect={handleDaySelect}
             pickedDay={pickedDay}
@@ -487,7 +519,7 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={true}
-            labels={labels}
+            words={words}
             limits={limits}
             onDaySelect={handleDaySelect}
             pickedDay={pickedDay}
@@ -500,7 +532,7 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <RangeColumn
             chosenPreset={chosenPreset}
-            labels={labels}
+            words={words}
             limits={limits}
             onPresetPress={applyPreset}
             onSpanSelect={handleSpanSelect}

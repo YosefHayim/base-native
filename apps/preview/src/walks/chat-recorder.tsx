@@ -240,7 +240,14 @@ function AskingNote({ onClose }: AskingNoteProps) {
   }, [])
 
   if (isSlow == false) {
-    return <VoiceNote disabled={true} holdHint=" " levels={[]} seconds={0} />
+    return (
+      <VoiceNote
+        disabled={true}
+        words={{ holdHint: ' ' }}
+        levels={[]}
+        seconds={0}
+      />
+    )
   }
 
   return (

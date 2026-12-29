@@ -95,6 +95,11 @@
       "notes": "Optional. Called after the list starts to scroll."
     },
     {
+      "name": "MessageScrollerButton words",
+      "kind": "Partial<MessageScrollerWords>",
+      "notes": "Replace only the words you want: goToFirstMessage and goToLatestMessage. The others stay English."
+    },
+    {
       "name": "MessageScrollerButton style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Optional. Extra layout for the round button."

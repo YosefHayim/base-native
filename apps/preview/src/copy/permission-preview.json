@@ -120,65 +120,9 @@
       "notes": "The person said not now."
     },
     {
-      "name": "seesLabel",
-      "kind": "string",
-      "notes": "Heading of the first column. 'Sees' by default."
-    },
-    {
-      "name": "neverSeesLabel",
-      "kind": "string",
-      "notes": "Heading of the second column. 'Never sees' by default."
-    },
-    {
-      "name": "precisionLabel",
-      "kind": "string",
-      "notes": "Spoken name of the precision choice. 'How precise' by default."
-    },
-    {
-      "name": "approximateLabel",
-      "kind": "string",
-      "notes": "'Approximate' by default."
-    },
-    { "name": "exactLabel", "kind": "string", "notes": "'Exact' by default." },
-    {
-      "name": "approximateCaption",
-      "kind": "string",
-      "notes": "Under the map. 'The app sees this area, not where you stand in it.' by default."
-    },
-    {
-      "name": "exactCaption",
-      "kind": "string",
-      "notes": "Under the map. 'The app sees the exact spot where you stand.' by default."
-    },
-    {
-      "name": "frameLabel",
-      "kind": "string",
-      "notes": "Camera only. 'In the frame: the app sees it' by default."
-    },
-    {
-      "name": "outsideLabel",
-      "kind": "string",
-      "notes": "Camera only. 'Outside: it does not' by default."
-    },
-    {
-      "name": "hiddenLabel",
-      "kind": "string",
-      "notes": "Contacts only, after the count. 'others stay hidden' by default."
-    },
-    {
-      "name": "countLabel",
-      "kind": "string",
-      "notes": "Notifications only, after the count. 'notifications in a day' by default."
-    },
-    {
-      "name": "continueLabel",
-      "kind": "string",
-      "notes": "'Continue' by default."
-    },
-    {
-      "name": "declineLabel",
-      "kind": "string",
-      "notes": "'Not now' by default."
+      "name": "words",
+      "kind": "Partial<PermissionPreviewWords>",
+      "notes": "Replace only the words you want: sees, neverSees, precision, approximate, exact, approximateCaption, exactCaption, inFrame, outsideFrame, othersHidden, notificationsInADay, continue and notNow. The others stay English."
     },
     {
       "name": "style",

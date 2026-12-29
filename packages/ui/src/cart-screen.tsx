@@ -15,7 +15,7 @@ import { LoadingCartRows } from './cart-screen-loading'
 import { CartRow } from './cart-screen-row'
 import { CartSums } from './cart-screen-sums'
 import { type CartWords, englishCartScreenWords } from './cart-screen-words'
-import { CouponField, type CouponFieldLabels } from './coupon-field'
+import { CouponField, type CouponFieldWords } from './coupon-field'
 import type { Coupon } from './coupon-field-rules'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -310,7 +310,7 @@ export function CartScreen({
   let spokenWords = ''
   let offlineLine: string | undefined
   const couponSettings: { locale?: string; error?: string } = {}
-  const couponLabels: Partial<CouponFieldLabels> = {
+  const couponLabels: Partial<CouponFieldWords> = {
     add: words.addCoupon,
     apply: words.applyCoupon,
     removeCode(code: string) {
@@ -397,7 +397,7 @@ export function CartScreen({
               defaultOpen={defaultCoupon != null}
               entrance="none"
               label={words.coupon}
-              labels={couponLabels}
+              words={couponLabels}
               value={coupon}
               onCheck={checkCode}
               onValueChange={changeCoupon}

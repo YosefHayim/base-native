@@ -89,7 +89,6 @@ export const sheetPlayground = createPlayground({
     'SheetContent side',
     'SheetContent size',
     'SheetContent showCloseButton',
-    'SheetContent closeLabel',
     'SheetBody scrollable',
   ],
 })

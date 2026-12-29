@@ -64,7 +64,7 @@ export function AddressSearchShowcase() {
       {address != null && (
         <Button
           disabled={isFinished == false}
-          doneLabel={copy.delivered}
+          words={{ finished: copy.delivered }}
           entrance="none"
           label={deliverLabel}
           size="lg"

@@ -7,8 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
-import { AddressBookRow, type AddressBookRowLabels } from './address-book-row'
+import { AddressBookRow, type AddressBookRowWords } from './address-book-row'
 import {
   canSendTo,
   readDefaultAddress,
@@ -22,6 +21,7 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import type { SomeWords } from './language'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import { Text } from './text'
 import { useAddressBookNow, useDefaultAddress } from './use-default-address'
@@ -32,7 +32,7 @@ import { useWords } from './use-words'
 
 export type { SavedAddress } from './address-book-rules'
 
-export interface AddressBookLabels extends AddressBookRowLabels {
+export interface AddressBookWords extends AddressBookRowWords {
   // Over the addresses, unless they have their own label.
   sendTo: string
   add: string
@@ -47,7 +47,7 @@ export interface AddressBookLabels extends AddressBookRowLabels {
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
-    addressBook: AddressBookLabels
+    addressBook: AddressBookWords
   }
 }
 
@@ -66,7 +66,7 @@ interface AddressBookProps {
   onRemove?: (addressId: string) => Promise<void> | void
   undoSeconds?: number
   label?: string
-  labels?: Partial<AddressBookLabels>
+  words?: SomeWords<AddressBookWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -83,14 +83,14 @@ export function AddressBook({
   onRemove,
   undoSeconds = 8,
   label,
-  labels: ownLabels,
+  words: ownWords,
   style,
   entrance,
 }: AddressBookProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const labels = useWords('addressBook', englishWords, ownLabels)
-  const title = label ?? labels.sendTo
+  const words = useWords('addressBook', englishWords, ownWords)
+  const title = label ?? words.sendTo
 
   const [storedId, setStoredId] = useState(defaultValue)
   const [unfoldedId, setUnfoldedId] = useState<string | null>(null)
@@ -112,7 +112,7 @@ export function AddressBook({
     undoSeconds,
     onRemove: removeAddress,
     onFail: function sayFailure() {
-      setSpokenWords(labels.notRemoved)
+      setSpokenWords(words.notRemoved)
     },
   })
   const { removals, waitingIds } = removal
@@ -159,7 +159,7 @@ export function AddressBook({
 
   function makeDefault(address: SavedAddress) {
     setUnfoldedId(null)
-    setSpokenWords(labels.nextDefault(address.name))
+    setSpokenWords(words.nextDefault(address.name))
     changeDefault(address.id)
   }
 
@@ -209,7 +209,7 @@ export function AddressBook({
   }
 
   function describeRemoval(address: SavedAddress): string {
-    const removedWords = labels.removed(address.name)
+    const removedWords = words.removed(address.name)
     const presentAddresses = addresses.filter(function isPresent({ id }) {
       return id == address.id || removals[id] == null
     })
@@ -223,7 +223,7 @@ export function AddressBook({
       return removedWords
     }
 
-    return `${removedWords} ${labels.nextDefault(nextDefault.name)}`
+    return `${removedWords} ${words.nextDefault(nextDefault.name)}`
   }
 
   function showRow(address: SavedAddress) {
@@ -233,7 +233,7 @@ export function AddressBook({
       return (
         <SavedCardsRemovedRow
           milliseconds={removal.undoMilliseconds}
-          undoLabel={labels.undo}
+          undoLabel={words.undo}
           words={describeRemoval(address)}
           onHoldChange={function hold(isHeld) {
             removal.changeHold(id, isHeld)
@@ -257,7 +257,7 @@ export function AddressBook({
         isChosen={id == chosenId && usableIds.includes(id)}
         isDefault={isDefault}
         isUnfolded={id == unfoldedId}
-        labels={labels}
+        words={words}
         radioParts={readRadioParts(id)}
         onChoose={function choose() {
           if (areRowsStill()) {
@@ -303,7 +303,7 @@ export function AddressBook({
                 </CrossFade>
 
                 {address.id == removal.failedId && (
-                  <Text style={looks.failed}>{labels.notRemoved}</Text>
+                  <Text style={looks.failed}>{words.notRemoved}</Text>
                 )}
               </View>
             )
@@ -311,19 +311,19 @@ export function AddressBook({
         </View>
 
         {shownAddresses.length == 0 && (
-          <Text style={looks.empty}>{labels.empty}</Text>
+          <Text style={looks.empty}>{words.empty}</Text>
         )}
 
         {onAddPress != null && (
           <View style={looks.ruled}>
             <Pressable
-              accessibilityLabel={labels.add}
+              accessibilityLabel={words.add}
               accessibilityRole="button"
               style={pickAddLook}
               onPress={onAddPress}
             >
               <Icon color="foreground" height={20} name="plus" width={20} />
-              <Text style={looks.addLabel}>{labels.add}</Text>
+              <Text style={looks.addLabel}>{words.add}</Text>
             </Pressable>
           </View>
         )}

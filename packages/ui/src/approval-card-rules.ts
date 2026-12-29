@@ -7,7 +7,7 @@ export interface ApprovalChange {
   after?: string
 }
 
-export interface ApprovalLabels {
+export interface ApprovalWords {
   hold: string
   pressAgain: string
   hint: string
@@ -78,16 +78,16 @@ export function isNewValueInForce(value: ApprovalValue): boolean {
 
 export function describeChange(
   { label, before, after }: ApprovalChange,
-  labels: ApprovalLabels,
+  words: ApprovalWords,
 ): string {
   const parts = [label]
 
   if (before != null) {
-    parts.push(`${labels.before}: ${before}`)
+    parts.push(`${words.before}: ${before}`)
   }
 
   if (after != null) {
-    parts.push(`${labels.after}: ${after}`)
+    parts.push(`${words.after}: ${after}`)
   }
 
   return parts.join('. ')

@@ -3,7 +3,7 @@ import {
   type WheelChoice,
   type WheelColumn,
   WheelPicker,
-  type WheelPickerLabels,
+  type WheelPickerWords,
 } from 'touchmade/wheel-picker'
 import copy from '@/copy/wheel-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -90,7 +90,7 @@ const WHEEL_PICKER_SAMPLES: readonly WheelPickerSample[] = [
 ]
 
 function showWheelPickerSample(sample: WheelPickerSample) {
-  const labels: WheelPickerLabels = {
+  const words: WheelPickerWords = {
     cancel: copy.cancel,
     confirm: copy.confirm,
     title: sample.title,
@@ -108,7 +108,7 @@ function showWheelPickerSample(sample: WheelPickerSample) {
         defaultValue={sample.chosenIds}
         defaultOpen={true}
         entrance="none"
-        labels={labels}
+        words={words}
       />
     </SampleCase>
   )

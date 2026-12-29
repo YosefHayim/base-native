@@ -66,7 +66,7 @@ async function pressText({ canvas, canvasElement, userEvent }: PlayStep) {
 function showArrivingAnswer() {
   return (
     <StreamingText
-      onEnd={handleEnd}
+      onFinish={handleEnd}
       status="streaming"
       text={copy.showcaseAnswer}
       wordsPerSecond={2}

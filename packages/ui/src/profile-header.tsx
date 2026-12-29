@@ -14,6 +14,7 @@ import {
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import type { SomeWords } from './language'
 import { SharedCloseMenu } from './panel-menu'
 import { PanelRow } from './panel-row'
 import {
@@ -72,6 +73,7 @@ interface ProfileHeaderProps {
   // The card stays in its state until the app agreed.
   onValueChange?: (stateId: string) => ScreenAnswer | Promise<ScreenAnswer>
   actions?: readonly ProfileHeaderAction[]
+  words?: SomeWords<ProfileHeaderWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -115,10 +117,11 @@ export function ProfileHeader({
   defaultValue,
   onValueChange,
   actions = NO_ACTIONS,
+  words: ownWords,
   style,
   entrance,
 }: ProfileHeaderProps) {
-  const words = useWords('profileHeader', englishWords)
+  const words = useWords('profileHeader', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const [ownState, setOwnState] = useState(defaultValue)
   const [hasMoved, setHasMoved] = useState(false)

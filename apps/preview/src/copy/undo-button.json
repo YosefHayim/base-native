@@ -48,7 +48,7 @@
   "playgroundDone": "Sent",
   "installCommand": "npx touchmade add undo-button",
   "manualImport": "import { UndoButton } from 'touchmade/undo-button'",
-  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { UndoButton } from 'touchmade/undo-button'\n\nexport function SendInvoice() {\n  const [isSent, setIsSent] = useState(false)\n\n  function sendInvoice() {\n    setIsSent(true)\n  }\n\n  return (\n    <View>\n      <UndoButton\n        doneLabel=\"Sent\"\n        label=\"Send invoice\"\n        onCommit={sendInvoice}\n      />\n\n      {isSent && <Text>On its way to Halden Studio</Text>}\n    </View>\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { UndoButton } from 'touchmade/undo-button'\n\nexport function SendInvoice() {\n  const [isSent, setIsSent] = useState(false)\n\n  function sendInvoice() {\n    setIsSent(true)\n  }\n\n  return (\n    <View>\n      <UndoButton\n        words={{ jobDone: 'Sent' }}\n        label=\"Send invoice\"\n        onCommit={sendInvoice}\n      />\n\n      {isSent && <Text>On its way to Halden Studio</Text>}\n    </View>\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -68,7 +68,7 @@
     {
       "name": "counting",
       "kind": "boolean",
-      "notes": "Whether it counts down, when your app decides. After onCommit it shows doneLabel until your app sets this to false."
+      "notes": "Whether it counts down, when your app decides. After onCommit it shows the word jobDone until your app sets this to false."
     },
     {
       "name": "onCountingChange",
@@ -81,24 +81,9 @@
       "notes": "The time stands still, such as while a finger is on its row. After that it starts again in full."
     },
     {
-      "name": "undoLabel",
-      "kind": "string",
-      "notes": "The word during the countdown. Default Undo."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "Shows for a moment when it has run. Default Done."
-    },
-    {
-      "name": "startedLabel",
-      "kind": "string",
-      "notes": "What a screen reader says once when a press starts the countdown. Default \"5 seconds to undo\", with your seconds."
-    },
-    {
-      "name": "undoneLabel",
-      "kind": "string",
-      "notes": "What a screen reader says when a press took it back. Default Undone."
+      "name": "words",
+      "kind": "Partial<UndoButtonWords>",
+      "notes": "Replace only the words you want: undo, jobDone, secondsToUndo and undone. The others stay English."
     },
     {
       "name": "variant",

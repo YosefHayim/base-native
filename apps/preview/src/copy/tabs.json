@@ -186,9 +186,9 @@
       "notes": "Default false. A plain dot for something new, when there is no count."
     },
     {
-      "name": "TabsTrigger describeUnread",
-      "kind": "(count: number | null) => string",
-      "notes": "Words a screen reader says after the label. Default 3 unread, or new for the dot."
+      "name": "TabsTrigger words",
+      "kind": "Partial<UnreadCountWords>",
+      "notes": "Replace only the words you want: unread. The others stay English."
     },
     {
       "name": "TabsContent value",

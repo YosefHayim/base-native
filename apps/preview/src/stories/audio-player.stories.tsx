@@ -18,7 +18,7 @@ function TalkPlayer() {
       chapters={talkChapters}
       defaultPosition={748}
       levels={[0.2, 0.8, 0.4]}
-      positionLabel={copy.sampleLabel}
+      words={{ positionInRecording: copy.sampleLabel }}
       seconds={2556}
     />
   )
@@ -48,10 +48,10 @@ function showLoadingPlayer() {
   return (
     <AudioPlayer
       levels={[0.2, 0.8, 0.4]}
-      loading
+      busy
       playing
       position={10}
-      positionLabel={copy.sampleLabel}
+      words={{ positionInRecording: copy.sampleLabel }}
       seconds={60}
     />
   )
@@ -268,7 +268,7 @@ function showWideWave() {
       <AudioPlayer
         levels={[0.2, 0.8, 0.4]}
         onSeek={heardSeek}
-        positionLabel={copy.sampleLabel}
+        words={{ positionInRecording: copy.sampleLabel }}
         seconds={3000}
       />
     </View>
@@ -281,7 +281,7 @@ function showNarrowPlayer() {
       <AudioPlayer
         chapters={talkChapters}
         levels={[0.2, 0.8, 0.4]}
-        positionLabel={copy.sampleLabel}
+        words={{ positionInRecording: copy.sampleLabel }}
         seconds={3000}
         speed={1.25}
       />

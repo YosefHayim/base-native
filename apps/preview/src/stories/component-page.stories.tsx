@@ -138,7 +138,7 @@ async function trySettingFromTheApi({ canvas, userEvent }: PlayStep) {
   await userEvent.click(firstTry)
 
   await expect(
-    canvas.getByRole('complementary', { name: en.playgroundSettings }),
+    await canvas.findByRole('complementary', { name: en.playgroundSettings }),
   ).toBeInTheDocument()
 }
 

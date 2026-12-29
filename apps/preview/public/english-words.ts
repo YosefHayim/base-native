@@ -813,6 +813,19 @@ export const language = createLanguage({
       previousPage: 'Previous page',
       nextPage: 'Next page',
     },
+    datePicker: {
+      openCalendar: 'Open calendar',
+      placeholder: 'Pick a day',
+      timeLabel: 'Time',
+      startCaption: 'Start',
+      endCaption: 'End',
+      emptyDay: 'No day yet',
+      lastSevenDays: 'Last 7 days',
+      lastThirtyDays: 'Last 30 days',
+      noPreset: 'None',
+      // Only heard, with a screen reader.
+      presetCaption: 'Chosen preset',
+    },
     dayAgenda: {
       add: 'New event',
       // Only heard, with a screen reader.
@@ -1417,6 +1430,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       chooseAnother: 'Choose another photo',
       showOriginal: 'Show the photo as it was',
+    },
+    imageViewer: {
+      // Stands between two numbers, such as "1 of 3".
+      joinWord: 'of',
+      // Stands behind a number, such as "2×".
+      zoomMark: '×',
+      // Only heard, with a screen reader.
+      earlier: 'Previous',
+      later: 'Next',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
     },
     inboxScreen: {
       title: 'Messages',
@@ -3127,6 +3151,16 @@ export const language = createLanguage({
         return `${count} parts inside`
       },
     },
+    trendLine: {
+      // Only heard, with a screen reader.
+      up(change: string) {
+        return `up ${change}`
+      },
+      down(change: string) {
+        return `down ${change}`
+      },
+      unchanged: 'unchanged',
+    },
     twoFactorScreen: {
       title: 'Add a second step',
       line: 'Then a stolen password is not enough to get into {account}.',
@@ -3374,6 +3408,10 @@ export const language = createLanguage({
       open: 'Show me',
       opened: 'Seen',
       goOn: 'Continue',
+    },
+    wheelPicker: {
+      title: 'Choose',
+      confirm: 'Confirm',
     },
   },
 })

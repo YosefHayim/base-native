@@ -100,7 +100,7 @@ async function askAfterItWasDone(step: PlayStep) {
 }
 
 export const AsksAgainAfterItWasDone: Story = {
-  args: { doneLabel: copy.deleteDone, status: 'done' },
+  args: { words: { finished: copy.deleteDone }, status: 'done' },
   play: askAfterItWasDone,
 }
 

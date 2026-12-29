@@ -24,7 +24,7 @@ import { ScreenField } from './screen-field'
 import { Spinner } from './spinner'
 import { Text } from './text'
 
-export interface AddressSearchBoxLabels {
+export interface AddressSearchBoxWords {
   byHand: string
   clear: string
   searching: string
@@ -37,7 +37,7 @@ export interface AddressSearchBoxLabels {
 interface AddressSearchBoxProps {
   label: string
   placeholder: string
-  labels: AddressSearchBoxLabels
+  words: AddressSearchBoxWords
   startWords: string
   unitWords: readonly string[]
   attribution: ReactNode
@@ -52,7 +52,7 @@ type SearchStatus = 'idle' | 'searching' | 'found' | 'failed'
 export function AddressSearchBox({
   label,
   placeholder,
-  labels,
+  words,
   startWords,
   unitWords,
   attribution,
@@ -243,19 +243,19 @@ export function AddressSearchBox({
 
   function readSpokenStatus() {
     if (status == 'searching') {
-      return labels.searching
+      return words.searching
     }
 
     if (hasNoMatch) {
-      return labels.noMatch
+      return words.noMatch
     }
 
     if (status == 'failed') {
-      return labels.failed
+      return words.failed
     }
 
     if (status == 'found') {
-      return labels.found(suggestions.length)
+      return words.found(suggestions.length)
     }
 
     return ''
@@ -269,7 +269,7 @@ export function AddressSearchBox({
         autoCorrect={false}
         end={
           <SearchEnd
-            clearLabel={labels.clear}
+            clearLabel={words.clear}
             isEmpty={typedWords == ''}
             isSearching={status == 'searching'}
             onClear={clearWords}
@@ -288,14 +288,14 @@ export function AddressSearchBox({
       />
 
       <View style={[looks.results, isPanelOpen && looks.panel]}>
-        {hasNoMatch && <Text style={looks.note}>{labels.noMatch}</Text>}
+        {hasNoMatch && <Text style={looks.note}>{words.noMatch}</Text>}
 
         {status == 'failed' && (
           <View style={looks.failed}>
-            <Text style={looks.failedWords}>{labels.failed}</Text>
+            <Text style={looks.failedWords}>{words.failed}</Text>
             <Button
               entrance="none"
-              label={labels.tryAgain}
+              label={words.tryAgain}
               size="sm"
               variant="outline"
               onPress={tryAgain}
@@ -329,7 +329,7 @@ export function AddressSearchBox({
           iconName="edit"
           rowIndex={suggestions.length}
           search=""
-          title={labels.byHand}
+          title={words.byHand}
           onKeep={keepRow}
           onLeave={goToField}
           onMove={moveFromRow}

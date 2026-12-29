@@ -39,7 +39,7 @@ export function CascadePickerShowcase() {
         options={copy.places}
         placeholder={copy.placeholder}
         search
-        searchLabel={copy.searchLabel}
+        words={{ search: copy.searchLabel }}
         value={areaPath}
       />
 

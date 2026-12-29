@@ -17,7 +17,7 @@ export const undoButtonPlayground = createPlayground({
   start: (
     <UndoButton
       counting={false}
-      doneLabel={copy.playgroundDone}
+      words={{ jobDone: copy.playgroundDone }}
       label={copy.playgroundLabel}
       onCommit={changesSettingTo('label', copy.playgroundAgain, 'handleCommit')}
       onCountingChange={changesSetting('counting')}
