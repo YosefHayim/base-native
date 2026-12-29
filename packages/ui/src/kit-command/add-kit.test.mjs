@@ -202,6 +202,55 @@ describe('a new app from a code', function describeNewApp() {
     expect(readdirSync(appFolder)).toEqual(['note.txt'])
   })
 
+  test('goes on where an interrupted one stopped', function goOnLater() {
+    const words = [
+      'create',
+      'my-app',
+      '--kit',
+      writeCode(['button']),
+      '--no-install',
+    ]
+    const appFolder = join(workFolder, 'my-app')
+
+    runTouchmade(words)
+    rmSync(join(appFolder, 'package.json'))
+    rmSync(join(appFolder, 'kit/picked.ts'))
+
+    expect(runTouchmade(words).status).toBe(0)
+    expect(existsSync(join(appFolder, 'package.json'))).toBe(true)
+    expect(findBrokenImports(appFolder)).toEqual([])
+  })
+
+  test('takes a folder that only has git in it', function takeGitFolder() {
+    mkdirSync(join(workFolder, 'my-app/.git'), { recursive: true })
+    writeFileSync(join(workFolder, 'my-app/.git/HEAD'), 'main')
+
+    const { status } = runTouchmade([
+      'create',
+      'my-app',
+      '--kit',
+      writeCode(['button']),
+      '--no-install',
+    ])
+
+    expect(status).toBe(0)
+  })
+
+  test('says that a file has its name', function sayFile() {
+    writeFileSync(join(workFolder, 'my-app'), 'mine')
+
+    const { status, stderr } = runTouchmade([
+      'create',
+      'my-app',
+      '--kit',
+      writeCode(['button']),
+    ])
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('is a file')
+    expect(stderr).not.toContain('ENOTDIR')
+  })
+
   test('says how to go on with the package manager in use', function goOn() {
     const { stdout } = runTouchmade([
       'create',
@@ -308,12 +357,75 @@ describe('a kit in an app you already have', function describeExisting() {
 
     expect(readFileSync(cartData, 'utf8')).toBe('my server')
     expect(readFileSync(button, 'utf8')).toBe('my button')
-    expect(again.stdout).toContain('Kept 2 files')
+    expect(again.stdout).toContain('Kept 1 file')
     expect(again.stdout).toContain(cartData)
 
-    runTouchmade(['add', '--kit', shopCode, '--replace'], appFolder)
+    const replaced = runTouchmade(
+      ['add', '--kit', shopCode, '--replace'],
+      appFolder,
+    )
 
-    expect(readFileSync(cartData, 'utf8')).not.toBe('my server')
+    // The connection to a server is the work of a person, whatever the option.
+    expect(readFileSync(cartData, 'utf8')).toBe('my server')
+    expect(replaced.stdout).toContain(cartData)
+    expect(readFileSync(button, 'utf8')).not.toBe('my button')
+  })
+
+  test('joins the picks of an earlier kit', function joinPicks() {
+    runTouchmade([
+      'create',
+      'my-app',
+      '--kit',
+      writeCode(['cart-screen'], { brand: '#0f766e' }),
+      '--no-install',
+    ])
+
+    const appFolder = join(workFolder, 'my-app')
+    const cartData = join(appFolder, 'kit/data/cart-screen.ts')
+    const design = join(appFolder, 'kit/app-design.tsx')
+
+    writeFileSync(cartData, 'my server')
+
+    const { stdout } = runTouchmade(
+      ['add', '--kit', writeCode(['metric', 'search-screen'])],
+      appFolder,
+    )
+    const picked = readFileSync(join(appFolder, 'kit/picked.ts'), 'utf8')
+
+    expect(picked).toContain("{ name: 'metric', Piece: MetricPiece }")
+    expect(picked).toContain("name: 'search-screen'")
+    expect(picked).toContain("name: 'cart-screen'")
+    expect(readFileSync(cartData, 'utf8')).toBe('my server')
+    expect(findBrokenImports(appFolder)).toEqual([])
+
+    // The app keeps its own design and its own first screen.
+    expect(readFileSync(design, 'utf8')).toContain('#0f766e')
+    expect(stdout).toContain(design)
+    expect(stdout).not.toContain('--replace')
+    expect(existsSync(join(appFolder, 'app/kit'))).toBe(false)
+  })
+
+  test('names the lines for a list you changed yourself', function nameLines() {
+    const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
+    const pickedFile = join(appFolder, 'kit/picked.ts')
+
+    runTouchmade(['add', '--kit', shopCode], appFolder)
+
+    const myList = readFileSync(pickedFile, 'utf8').replace(
+      "title: 'Cart'",
+      "title: 'My basket'",
+    )
+
+    writeFileSync(pickedFile, myList)
+
+    const { stdout } = runTouchmade(
+      ['add', '--kit', writeCode(['metric']), '--replace'],
+      appFolder,
+    )
+
+    expect(readFileSync(pickedFile, 'utf8')).toBe(myList)
+    expect(stdout).toContain("import { MetricPiece } from './pieces/metric'")
+    expect(stdout).toContain("{ name: 'metric', Piece: MetricPiece },")
   })
 
   test('needs an app in the folder', function needApp() {

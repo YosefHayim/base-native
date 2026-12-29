@@ -1,7 +1,7 @@
 {
   "tab": "Your app",
   "startTitle": "Start with a set",
-  "startLine": "Or pick what you like below. Random gives five components that belong together, and colors for them.",
+  "startLine": "Then pick what you like below. Random gives five components that belong together, and colors for them.",
   "random": "Random",
   "sets": {
     "basics": "The basics",
@@ -16,6 +16,7 @@
   "unlock": "Unlock {title}",
   "remove": "Remove {title}",
   "removeAll": "Remove all",
+  "undo": "Undo",
   "takeTitle": "Take it with you",
   "takeLine": "The first command makes a new app. The second one adds the same picks to an app you have, and keeps every file you changed.",
   "newApp": "New app",
