@@ -35,24 +35,14 @@ function NumberedPages() {
     setCurrentPage(pageLabel)
   }
 
-  const viewport = useWindowDimensions()
-  let previousLabel = copy.previous
-  let nextLabel = copy.next
-
-  // The words do not fit beside the page numbers on a phone.
-  if (viewport.width < 480) {
-    previousLabel = ''
-    nextLabel = ''
-  }
-
   return (
     <PaginationNumbered
       currentLabel={currentPage}
       framed={false}
-      nextLabel={nextLabel}
+      nextLabel={copy.next}
       onPageChange={handlePagePress}
       pageLabels={NUMBERED_PAGE_LABELS}
-      previousLabel={previousLabel}
+      previousLabel={copy.previous}
       showBreak={true}
       style={looks.bar}
     />
@@ -127,6 +117,7 @@ function AdvancedPages() {
   let previousLabel = copy.previous
   let nextLabel = copy.next
 
+  // The words do not fit beside the page numbers on a phone.
   if (viewport.width < 480) {
     previousLabel = ''
     nextLabel = ''
