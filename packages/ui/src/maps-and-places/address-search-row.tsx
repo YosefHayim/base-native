@@ -1,0 +1,182 @@
+import type { ComponentRef } from 'react'
+import {
+  type NativeSyntheticEvent,
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  View,
+} from 'react-native'
+import type { Design } from '../design/design'
+import { prepareLooks, useLooks } from '../design/design-provider'
+import { drawInsideRing } from '../design/inside-ring'
+import { Text } from '../design/text'
+import { Spinner } from '../feedback/spinner'
+import { Icon, type IconName } from '../icons/icon'
+import { HighlightText } from '../words-and-labels/highlight-text'
+
+export type AddressRowElement = ComponentRef<typeof Pressable>
+
+interface AddressSearchRowProps {
+  title: string
+  description?: string | undefined
+  distance?: string | undefined
+  // The typed letters are marked in the title.
+  search: string
+  iconName: IconName
+  rowIndex: number
+  isBusy?: boolean
+  // It belongs to words that were changed meanwhile, so it can't be picked.
+  isOutdated?: boolean
+  onKeep: (rowIndex: number, row: AddressRowElement | null) => void
+  onMove: (rowIndex: number, step: 1 | -1) => void
+  onLeave: () => void
+  onPress: () => void
+}
+
+export function AddressSearchRow({
+  title,
+  description,
+  distance,
+  search,
+  iconName,
+  rowIndex,
+  isBusy = false,
+  isOutdated = false,
+  onKeep,
+  onMove,
+  onLeave,
+  onPress,
+}: AddressSearchRowProps) {
+  const looks = useLooks(describeLooks)
+  const spokenParts = [title]
+
+  if (description != null) {
+    spokenParts.push(description)
+  }
+
+  if (distance != null) {
+    spokenParts.push(distance)
+  }
+
+  function keep(row: AddressRowElement | null) {
+    onKeep(rowIndex, row)
+  }
+
+  function handleKeyDown(event: NativeSyntheticEvent<{ key: string }>) {
+    switch (event.nativeEvent.key) {
+      case 'ArrowDown':
+        event.preventDefault()
+        onMove(rowIndex, 1)
+        break
+
+      case 'ArrowUp':
+        event.preventDefault()
+        onMove(rowIndex, -1)
+        break
+
+      case 'Escape':
+        onLeave()
+        break
+    }
+  }
+
+  function pickRowLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.row,
+      rowIndex > 0 && looks.ruled,
+      isOutdated && looks.outdated,
+      pressed && looks.pressed,
+    ]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={spokenParts.join(', ')}
+      accessibilityRole="button"
+      accessibilityState={{ busy: isBusy, disabled: isOutdated }}
+      disabled={isOutdated}
+      ref={keep}
+      style={pickRowLook}
+      onKeyDown={handleKeyDown}
+      onPress={onPress}
+    >
+      <View style={looks.sign}>
+        {isBusy && <Spinner entrance="none" size="sm" />}
+        {isBusy == false && (
+          <Icon
+            color="mutedForeground"
+            height={18}
+            name={iconName}
+            width={18}
+          />
+        )}
+      </View>
+
+      <View style={looks.words}>
+        <HighlightText
+          search={search}
+          style={looks.title}
+          text={title}
+          variant="quiet"
+        />
+
+        {description != null && (
+          <Text style={looks.description}>{description}</Text>
+        )}
+      </View>
+
+      {distance != null && <Text style={looks.distance}>{distance}</Text>}
+    </Pressable>
+  )
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    row: {
+      minHeight: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 9,
+      ...drawInsideRing(design.radiusMedium, 3),
+    },
+    ruled: {
+      borderTopWidth: 1,
+      borderColor: design.border,
+    },
+    outdated: {
+      opacity: design.disabledOpacity,
+    },
+    pressed: {
+      backgroundColor: design.accent,
+    },
+    sign: {
+      width: 20,
+      alignItems: 'center',
+    },
+    words: {
+      flex: 1,
+      gap: 1,
+    },
+    title: {
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    description: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    distance: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 20,
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

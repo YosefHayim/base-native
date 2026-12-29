@@ -1,6 +1,6 @@
 import { expect, waitFor } from 'storybook/test'
 
-import { readContrast } from '../../../../packages/ui/src/brand-colors'
+import { readContrast } from '../../../../packages/ui/src/design/brand-colors'
 
 const TEXT_BOXES = [
   'textarea',

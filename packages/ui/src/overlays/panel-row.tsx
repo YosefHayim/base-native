@@ -1,0 +1,170 @@
+import {
+  Children,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type AccessibilityRole,
+  Platform,
+  Pressable,
+  type StyleProp,
+  type TextStyle,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+import { useLooks } from '../design/design-provider'
+import { Text } from '../design/text'
+import { useRowHeight } from '../hooks/use-row-height'
+import { sharedMarkedRow } from './floating-panel'
+import { nameRole } from './floating-panel-page'
+import { describePanelLooks } from './panel-looks'
+
+export type PanelRowRole =
+  'menuitem' | 'menuitemcheckbox' | 'menuitemradio' | 'option'
+
+interface PanelRowProps {
+  children: ReactNode
+  role: PanelRowRole
+  onPress: () => void
+  disabled?: boolean
+  isChosen?: boolean | 'mixed' | undefined
+  isInset?: boolean
+  // Opens more rows under itself.
+  isExpanded?: boolean
+  rowRef?: RefObject<ViewInstance | null>
+  style?: StyleProp<ViewStyle>
+}
+
+interface PanelWordsProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+// One row of a menu or a list. The mouse, the keys and a finger mark it alike.
+export function PanelRow({
+  children,
+  role,
+  onPress,
+  disabled = false,
+  isChosen,
+  isInset = false,
+  isExpanded,
+  rowRef,
+  style,
+}: PanelRowProps) {
+  const looks = useLooks(describePanelLooks)
+  const rowHeight = useRowHeight()
+  const ownRef = useRef<ViewInstance | null>(null)
+  const node = rowRef ?? ownRef
+  const rowId = useId()
+  const isMarked = useContext(sharedMarkedRow) == rowId
+  const [isFocused, setIsFocused] = useState(false)
+
+  useLayoutEffect(
+    function nameRowInBrowser() {
+      nameRole(node.current, role)
+    },
+    [node, role],
+  )
+
+  function pickRowLook({ pressed }: { pressed: boolean }) {
+    const isPointed = (pressed || isFocused || isMarked) && disabled == false
+
+    return [
+      looks.row,
+      { minHeight: rowHeight },
+      isInset && looks.inset,
+      isPointed && looks.rowPointed,
+      isMarked && looks.rowMarked,
+      disabled && looks.rowDisabled,
+      style,
+    ]
+  }
+
+  return (
+    <Pressable
+      accessibilityRole={pickPhoneRole(role)}
+      accessibilityState={{
+        disabled,
+        expanded: isExpanded,
+        ...describeChoice(role, isChosen),
+      }}
+      aria-expanded={isExpanded}
+      aria-haspopup={pickPopup(isExpanded)}
+      disabled={disabled}
+      nativeID={rowId}
+      onBlur={function dropMark() {
+        setIsFocused(false)
+      }}
+      onFocus={function takeMark() {
+        setIsFocused(true)
+      }}
+      onPress={onPress}
+      ref={node}
+      style={pickRowLook}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+// Plain words get the row's look. What the app drew itself stays as it is.
+export function PanelWords({ children, style }: PanelWordsProps) {
+  const looks = useLooks(describePanelLooks)
+
+  return Children.map(children, function showWord(child) {
+    if (typeof child != 'string') {
+      return child
+    }
+
+    if (child.trim() == '') {
+      return null
+    }
+
+    return <Text style={[looks.words, style]}>{child}</Text>
+  })
+}
+
+function pickPhoneRole(role: PanelRowRole): AccessibilityRole {
+  switch (role) {
+    case 'menuitem':
+      return 'menuitem'
+
+    case 'menuitemcheckbox':
+      return 'checkbox'
+
+    case 'menuitemradio':
+      return 'radio'
+
+    case 'option':
+      return 'button'
+  }
+}
+
+function describeChoice(
+  role: PanelRowRole,
+  isChosen: boolean | 'mixed' | undefined,
+) {
+  if (isChosen == null) {
+    return {}
+  }
+
+  if (role == 'option') {
+    return { selected: isChosen == true }
+  }
+
+  return { checked: isChosen }
+}
+
+function pickPopup(isExpanded: boolean | undefined) {
+  if (isExpanded == null || Platform.OS != 'web') {
+    return undefined
+  }
+
+  return 'menu'
+}

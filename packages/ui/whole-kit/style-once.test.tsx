@@ -1,13 +1,13 @@
 import { isValidElement, type ReactNode } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { ChartContainer } from '../src/chart'
-import { Checkbox } from '../src/checkbox'
-import { CodeBlock } from '../src/code-block'
-import { Field } from '../src/field'
-import { Form } from '../src/form'
-import { HoverCard } from '../src/hover-card'
-import { Table } from '../src/table'
+import { ChartContainer } from '../src/charts/chart'
+import { Checkbox } from '../src/choices/checkbox'
+import { Field } from '../src/fields/field'
+import { Form } from '../src/fields/form'
+import { Table } from '../src/lists-and-tables/table'
+import { HoverCard } from '../src/overlays/hover-card'
+import { CodeBlock } from '../src/words-and-labels/code-block'
 
 // The controls are called as plain functions, so React's hooks have no renderer.
 vi.mock('react', async function useStillHooks(importReact) {
