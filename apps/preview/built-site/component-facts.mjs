@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { listComponentFiles } from '../../../packages/ui/src/component-files.mjs'
 
-const ADD_COMMAND = 'npx touchmade add '
+export const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024
 
 const kitFolder = fileURLToPath(
