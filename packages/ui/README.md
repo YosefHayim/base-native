@@ -95,6 +95,7 @@ And 40 [moving illustrations](https://touchmade.dev/components/illustrations) fo
 ## Good to know
 
 - Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About four in five of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
+- Want a whole app at once? Pick components, screens and a design on [the Design page](https://touchmade.dev/design). It gives you one command: `npx touchmade create my-app --kit <code>` makes a new Expo app, and `npx touchmade add --kit <code>` adds the same picks to an app you have. Every screen reads its content from one file in `kit/data`. To connect your server, change only those.
 - `npx touchmade add button card` copies both, with the files they need. It keeps files you changed and lists them. `--replace` takes the new version instead.
 - Coming from version 3? [What changed](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what breaks and what to write instead.
 - Prefer to keep a control in the package? Import it: `import { Button } from 'touchmade/button'`. Then the design comes from `touchmade/design` and `touchmade/design-provider` too.

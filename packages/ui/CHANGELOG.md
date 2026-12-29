@@ -136,6 +136,13 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - For learning and sport: flashcards, interval timer
 - Whole screens: notifications, privacy choices, two-factor sign in
 
+### A whole app from your picks
+
+- Pick components, screens and a design on [the Design page](https://touchmade.dev/design), or press Random. The page writes all of it into one short code
+- `npx touchmade create my-app --kit <code>` makes a new Expo app with them, and it starts right away
+- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it
+- Every screen reads its content from one file in `kit/data`. To connect your server, change only those files
+
 ### New in the components you know
 
 - `npx touchmade add button card` copies both. In 3.0.0 it copied only the first and said nothing about the other

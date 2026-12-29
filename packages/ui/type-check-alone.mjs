@@ -12,7 +12,7 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parentPort, Worker, workerData } from 'node:worker_threads'
 
-import { listComponentFiles } from './src/add-component.mjs'
+import { listComponentFiles } from './src/component-files.mjs'
 
 const kitFolder = dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)

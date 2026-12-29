@@ -18,7 +18,7 @@ import {
   copyComponentFiles,
   listComponentFiles,
   pickComponentFile,
-} from './add-component.mjs'
+} from './component-files.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
 
