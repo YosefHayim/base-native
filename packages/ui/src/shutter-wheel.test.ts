@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readTurnOfValue } from './dial-turn'
+import { readTurnOfValue, readValueAtTurn } from './dial-turn'
 import {
   createWheelScale,
   listWheelMarks,
@@ -72,4 +72,5 @@ test('a wheel with one single value shows that value', () => {
   const single = createWheelScale({ min: 10, max: 10, step: 1 }, 2)
 
   expect(listWheelMarks(0, single)).toEqual([{ value: 10, angle: 0 }])
+  expect(readValueAtTurn(0, single)).toBe(10)
 })

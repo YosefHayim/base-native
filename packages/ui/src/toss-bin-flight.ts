@@ -81,6 +81,11 @@ export function goesIntoBin({ at, mouth, speed }: Release): boolean {
   return isAimedAtBin && throwSpeed * THROW_MILLISECONDS >= distance
 }
 
+// The bin is below the things, so a finger that goes up wants to read on.
+export function goesWithThePage(moved: Place): boolean {
+  return moved.y < 0 && Math.abs(moved.y) > Math.abs(moved.x)
+}
+
 // The other balls hold a ball back at first, and then it slips free.
 export function feelPull(movedUp: number): number {
   if (movedUp <= CAUGHT_FOR) {

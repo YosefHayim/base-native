@@ -1,15 +1,33 @@
 import copy from '@/copy/masonry.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MasonryPage } from '@/pages/masonry-page'
+import { masonryPlayground } from '@/docs/playgrounds/masonry'
+import { MasonryPreview } from '@/pages/masonry-preview'
+import { MasonryShowcase } from '@/pages/masonry-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Masonry',
+    copy.title,
     '/components/masonry',
     copy.description,
   )
 }
 
-export default function MasonryRoute() {
-  return <MasonryPage />
+export default function MasonryPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={masonryPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MasonryShowcase />}
+      title={copy.title}
+    >
+      <MasonryPreview />
+    </ComponentPage>
+  )
 }

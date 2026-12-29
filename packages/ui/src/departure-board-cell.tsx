@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import { pickNextLetter } from './departure-board-drum'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -116,9 +122,7 @@ function FallingFlap({
 }: FallingFlapProps) {
   const looks = useLooks(describeLooks)[size]
   const timeScale = useTimeScale()
-  const [fall] = useState(function createFall() {
-    return new Animated.Value(0)
-  })
+  const fall = useAnimatedValue(0)
 
   // A flap that is already falling keeps its letter when the text changes again.
   const [flap] = useState(function pickFlap() {

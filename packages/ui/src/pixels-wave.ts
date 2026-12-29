@@ -1,4 +1,5 @@
-import { clamp, readShare } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { readShare } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneScreen } from './theme-scene'
 
@@ -28,7 +29,7 @@ const PIXEL_STEPS = [1, 2, 4, 8]
 
 // From the smallest to the largest. About as many squares fit on every screen.
 export function listPixelSizes(width: number): number[] {
-  const smallest = clamp(Math.round(width / 360), 3, 6)
+  const smallest = keepBetween(Math.round(width / 360), 3, 6)
 
   return PIXEL_STEPS.map(function growPixel(step) {
     return smallest * step

@@ -1,7 +1,11 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
 import { BackHandler, Platform } from 'react-native'
 
-import { closeLastOpened, countOpening, joinBackOrder } from './back-order'
+import {
+  closeLastOpened,
+  countOpening,
+  joinBackButtonStack,
+} from './back-button-stack'
 
 // For what opens on the page itself. Without this, the back button of an
 // Android phone leaves the whole screen.
@@ -14,7 +18,7 @@ export function useBackButton(isOpen: boolean, onClose: () => void) {
         return
       }
 
-      const leaveBackOrder = joinBackOrder(function closeByBack() {
+      const leaveBackButtonStack = joinBackButtonStack(function closeByBack() {
         close()
       })
 
@@ -28,7 +32,7 @@ export function useBackButton(isOpen: boolean, onClose: () => void) {
 
       return function stopListening() {
         listener.remove()
-        leaveBackOrder()
+        leaveBackButtonStack()
       }
     },
     [isOpen],

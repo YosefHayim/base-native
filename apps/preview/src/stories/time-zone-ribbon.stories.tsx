@@ -5,6 +5,7 @@ import { TimeZoneRibbon } from 'touchmade/time-zone-ribbon'
 
 import copy from '@/copy/time-zone-ribbon.json'
 import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'
+import { wait, waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Time zone ribbon',
@@ -17,25 +18,10 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function waitForClock(finish) {
-    setTimeout(finish, milliseconds)
-  })
-}
-
 // Four hours on a ribbon where a day is 336 wide. It rests before it lets go, so
 // the ribbon is not thrown.
 async function dragFourHoursLeft({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const ribbon = canvas.getByRole('slider')
   const place = ribbon.getBoundingClientRect()

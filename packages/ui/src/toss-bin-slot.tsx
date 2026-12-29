@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ComponentRef, type ReactNode, useRef } from 'react'
 import {
   type GestureResponderEvent,
   type KeyDownEvent,
@@ -11,7 +11,7 @@ import {
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { neverScrolls } from './web-touches'
+import { useScrollsUnlessThrown } from './use-scrolls-unless-thrown'
 
 interface TossBinSlotProps {
   label: string
@@ -41,6 +41,9 @@ export function TossBinSlot({
   onPress,
 }: TossBinSlotProps) {
   const looks = useLooks(describeLooks)
+  const touchAreaRef = useRef<ComponentRef<typeof View>>(null)
+
+  useScrollsUnlessThrown(touchAreaRef)
 
   function takesTouch() {
     return disabled == false
@@ -89,6 +92,7 @@ export function TossBinSlot({
         onResponderTerminate={onLose}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponder={takesTouch}
+        ref={touchAreaRef}
         style={[looks.touchArea, disabled && looks.disabled]}
         tabIndex={pickTabIndex(disabled)}
         {...(Platform.OS == 'web' && { onClick: handleWebClick })}
@@ -131,7 +135,6 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusLarge,
       cursor: 'pointer',
       userSelect: 'none',
-      ...neverScrolls,
     },
     disabled: {
       cursor: 'auto',

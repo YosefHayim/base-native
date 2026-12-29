@@ -4,7 +4,7 @@ import { View } from 'react-native'
 
 import { readBlocks, switchTask } from './markdown-blocks'
 import { MarkdownBlocks } from './markdown-parts'
-import { type MarkdownSize, sharedReading } from './markdown-reading'
+import { type MarkdownSize, SharedReading } from './markdown-reading'
 import { useWords } from './use-words'
 
 export type { MarkdownSize } from './markdown-reading'
@@ -87,11 +87,11 @@ export function Markdown({
   )
 
   return (
-    <sharedReading.Provider value={reading}>
+    <SharedReading value={reading}>
       <View aria-busy={isStreaming} style={style}>
         <MarkdownBlocks blocks={blocks} isStillWriting={isStreaming} />
       </View>
-    </sharedReading.Provider>
+    </SharedReading>
   )
 }
 

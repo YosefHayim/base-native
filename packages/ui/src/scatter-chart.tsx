@@ -12,7 +12,6 @@ import {
   LevelLines,
   TickColumn,
   UprightLines,
-  useIsRightToLeft,
 } from './chart-axis'
 import { mixRangeScales, type RangeScale, writeRangeTick } from './chart-range'
 import type { FormatValue } from './chart-reading'
@@ -41,6 +40,7 @@ import { ScatterTouchArea } from './scatter-chart-touch'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { type GlideChange, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { ScatterGroup, ScatterPoint } from './scatter-chart-points'
@@ -178,7 +178,7 @@ function ScatterFrame({
   words,
 }: ScatterFrameProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [pressedName, setPressedName] = useState<string | null>(null)
 

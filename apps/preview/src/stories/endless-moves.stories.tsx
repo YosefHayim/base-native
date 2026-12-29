@@ -6,6 +6,7 @@ import { NoticeBar } from 'touchmade/notice-bar'
 import { ShimmerText } from 'touchmade/shimmer-text'
 import { Skeleton } from 'touchmade/skeleton'
 import { Spinner } from 'touchmade/spinner'
+import { wait } from '@/stories/wait'
 
 const WATCHED_MILLISECONDS = 500
 const WAITING_WORDS = 'Reading the invoices'
@@ -83,9 +84,7 @@ async function movesWithoutDrawingAgain({ canvas }: PlayStep) {
     watcher.observe(part, { attributes: true, subtree: true })
   }
 
-  await new Promise(function waitAMoment(finishWaiting) {
-    setTimeout(finishWaiting, WATCHED_MILLISECONDS)
-  })
+  await wait(WATCHED_MILLISECONDS)
 
   watcher.disconnect()
 

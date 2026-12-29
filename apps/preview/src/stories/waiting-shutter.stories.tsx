@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { Animated } from 'react-native'
+import { expect, fireEvent, fn, spyOn, waitFor } from 'storybook/test'
 import { WaitingShutter } from 'touchmade/waiting-shutter'
 
 import copy from '@/copy/waiting-shutter.json'
 import { LoopsFeed } from '@/pages/loops-feed'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const FIRST_VIDEO = 'Fox on the night bus'
 
@@ -34,7 +35,7 @@ async function dragShutter(words: HTMLElement, distance: number) {
 
   for (const share of [0.5, 1]) {
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(12)
+    await wait(12)
     fireEvent.mouseMove(words, {
       buttons: 1,
       clientX,
@@ -87,15 +88,63 @@ async function pullItDown({ args, canvas }: PlayStep) {
   await dragShutter(question, 12)
   await expect(args.onStatusChange).not.toHaveBeenCalled()
 
-  await waitMilliseconds(50)
+  await wait(50)
   await dragShutter(question, 90)
   await expect(args.onStatusChange).toHaveBeenLastCalledWith('shut')
 }
 
 async function stayShut({ args, canvas }: PlayStep) {
-  await waitMilliseconds(1300)
+  await wait(1300)
   await expect(args.onStatusChange).not.toHaveBeenCalled()
   await expect(isBehindClosedShutter(canvas.getByText(FIRST_VIDEO))).toBe(true)
+}
+
+// Holds the shutter on its way back, as on a phone: in a test every movement
+// would be over at once.
+function holdFallingShutter() {
+  spyOn(Animated, 'spring').mockImplementation(function holdSpring() {
+    function doNothing() {}
+
+    return { start: doNothing, stop: doNothing, reset: doNothing }
+  })
+}
+
+async function pressWhileItFallsBack({ args, canvas, userEvent }: PlayStep) {
+  holdFallingShutter()
+  await dragShutter(canvas.getByText('Do you still want Loops?'), 30)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Not now' }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Open after a wait' }),
+  )
+
+  await waitFor(
+    function opensAfterTheNewWait() {
+      expect(args.onStatusChange).toHaveBeenLastCalledWith('open')
+    },
+    { timeout: 6000 },
+  )
+}
+
+async function askOnlyOnce({ args }: PlayStep) {
+  await waitFor(
+    function asksToOpen() {
+      expect(args.onStatusChange).toHaveBeenCalledWith('open')
+    },
+    { timeout: 4000 },
+  )
+  await wait(300)
+  await expect(args.onStatusChange).toHaveBeenCalledTimes(1)
+}
+
+export const NotNowWhileItFallsBack: Story = {
+  args: { seconds: 2 },
+  play: pressWhileItFallsBack,
+}
+
+export const KeptShutByTheApp: Story = {
+  args: { seconds: 1, status: 'waiting' },
+  play: askOnlyOnce,
 }
 
 export const OpensAfterTheWait: Story = {

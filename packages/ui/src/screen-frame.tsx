@@ -15,16 +15,11 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { useSharedWords } from './use-words'
-
-// The parts of the phone that the camera and the home bar cover.
-export interface ScreenInsets {
-  top: number
-  bottom: number
-}
 
 interface ScreenFrameProps {
   // Without it, the screen draws its own title.
@@ -57,8 +52,6 @@ interface BackButtonProps {
   sign: 'back' | 'close'
   onPress: () => void
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function ScreenFrame({
   title,

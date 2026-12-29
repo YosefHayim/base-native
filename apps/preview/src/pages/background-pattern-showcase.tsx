@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import {
   BackgroundPattern,
   type BackgroundPatternVariant,
@@ -9,6 +9,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/background-pattern.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Paper {
   kind: BackgroundPatternVariant
@@ -54,7 +55,7 @@ export function BackgroundPatternShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View onLayout={rememberPageWidth} style={looks.page}>
         <BackgroundPattern
@@ -79,12 +80,6 @@ function pickVariant(isChosen: boolean): ButtonVariant {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   page: {
     height: PAGE_HEIGHT + PAGE_BORDER * 2,
     overflow: 'hidden',

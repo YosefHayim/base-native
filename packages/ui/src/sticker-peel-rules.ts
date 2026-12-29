@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type StickerPlace =
   | 'topLeft'
   | 'top'
@@ -226,8 +228,4 @@ function measureGap(from: Point, to: Point): number {
 
 function roundShare(share: number): number {
   return Math.round(share * 1000) / 1000
-}
-
-function keepBetween(amount: number, least: number, most: number): number {
-  return Math.min(Math.max(amount, least), most)
 }

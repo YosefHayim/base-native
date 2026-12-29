@@ -6,6 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { VideoTrimmer } from 'touchmade/video-trimmer'
 
 import { VideoTrimmerShowcase } from '@/pages/video-trimmer-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Video trimmer',
@@ -69,15 +70,6 @@ function showRightToLeft() {
       <ThirtySeconds />
     </DirectionProvider>
   )
-}
-
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 interface HandleDrag {

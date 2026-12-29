@@ -17,11 +17,12 @@ import type { ChipGroupWords } from './chip-group-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MovingMarker } from './moving-marker'
 import { ScrollFade, useScrollFade } from './scroll-fade'
 import { useMarkerChoices } from './use-marker-choices'
 import { useRadioKeys } from './use-radio-keys'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ChipLayoutProps {
   type: 'single' | 'multiple'
@@ -135,7 +136,7 @@ export function ChipRows({ visibleCount, words, ...group }: ChipRowsProps) {
 export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const readChipRole = useChipRoles(group)
   const track = useScrollFade('horizontal')

@@ -24,7 +24,10 @@ vi.mock('react-native', async function runOnAPhone(importOriginal) {
 
   return {
     ...reactNative,
-    Animated: { Value: RecordedValue, View: 'moving view' },
+    Animated: { View: 'moving view' },
+    useAnimatedValue: function recordMovements() {
+      return new RecordedValue()
+    },
     Platform: { OS: 'ios' },
   }
 })

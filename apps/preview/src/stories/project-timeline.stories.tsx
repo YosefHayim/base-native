@@ -10,6 +10,7 @@ import {
   shopTasks,
   shopToday,
 } from '@/pages/project-timeline-tasks'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Project timeline',
@@ -23,17 +24,6 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const WEEK_WIDTH = 98
-
-function waitForFrame() {
-  return new Promise(function resolveLater(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
-async function waitForDrawing() {
-  await waitForFrame()
-  await waitForFrame()
-}
 
 function describeDrag(target: HTMLElement, movedRight: number) {
   const place = target.getBoundingClientRect()
@@ -57,7 +47,7 @@ function describeDrag(target: HTMLElement, movedRight: number) {
 }
 
 async function movesATaskAndTheOnesBehindIt({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
   const paint = canvas.getByRole('button', { name: /^Paint the walls/ })
@@ -77,7 +67,7 @@ async function movesATaskAndTheOnesBehindIt({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const invitations = canvas.getByRole('button', { name: /^Invitations/ })
 
@@ -94,13 +84,13 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function changesTheZoom({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
   const widthInWeeks = floor.getBoundingClientRect().width
 
   await userEvent.click(canvas.getByRole('tab', { name: 'Days' }))
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(floor.getBoundingClientRect().width).toBeGreaterThan(
     widthInWeeks,
   )
@@ -111,7 +101,7 @@ function showEarlyTasks() {
 }
 
 async function saysWhatIsTooEarly({ canvas }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(canvas.getByText('5 days too early')).toBeVisible()
   await expect(
     canvas.getByRole('button', { name: /^Photos for the shop, / }),
@@ -123,7 +113,7 @@ function showReadOnly() {
 }
 
 async function staysWhereItIs({ canvas }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(
     canvas.queryByRole('button', { name: /^Mix the glaze/ }),
   ).toBeNull()
@@ -157,7 +147,7 @@ function showTimelineOfApp() {
 }
 
 async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
 

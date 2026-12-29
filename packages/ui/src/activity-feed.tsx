@@ -6,6 +6,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -434,9 +435,7 @@ function useOpenness(isOpen: boolean, isMeasured: boolean) {
   const timeScale = useTimeScale()
   const [followedOpen, setFollowedOpen] = useState(isOpen)
   const [isMoving, setIsMoving] = useState(false)
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openness = useAnimatedValue(Number(isOpen))
 
   if (followedOpen != isOpen) {
     setFollowedOpen(isOpen)

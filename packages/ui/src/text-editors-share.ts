@@ -40,10 +40,10 @@ interface EditorShare {
   onFocusChange: (isFocused: boolean) => void
 }
 
-export const editorShare = createContext<EditorShare | null>(null)
+export const EditorShareContext = createContext<EditorShare | null>(null)
 
 export function useEditorShare(): EditorShare {
-  const share = useContext(editorShare)
+  const share = useContext(EditorShareContext)
 
   if (share == null) {
     throw new Error('Text editor parts must sit inside TextEditor')

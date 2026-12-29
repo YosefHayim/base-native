@@ -10,6 +10,7 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -56,9 +57,7 @@ export function LoadingCover({
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const isVisible = useCoverVisible(busy, delay)
-  const [contentOpacity] = useState(function createContentOpacity() {
-    return new Animated.Value(1)
-  })
+  const contentOpacity = useAnimatedValue(1)
 
   // Nothing can be pressed from the first moment until the cover is gone.
   const isBlocked = busy || isVisible
@@ -129,9 +128,7 @@ export function LoadingCover({
 function CoverPlate({ label }: CoverPlateProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(0)
-  })
+  const arrival = useAnimatedValue(0)
 
   useEffect(
     function arrive() {

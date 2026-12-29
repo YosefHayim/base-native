@@ -1,8 +1,8 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import {
-  clamp,
   drawLine,
   drawOval,
   mix,
@@ -276,7 +276,7 @@ function drawSkin({ edge, shine }: Skin, radius: number): SceneShape[] {
       path: drawLine(shine),
       stroke: SHINE_COLOR,
       strokeWidth: LINE,
-      opacity: 0.75 * clamp((radius - 14) / 40, 0, 1),
+      opacity: 0.75 * keepBetween((radius - 14) / 40, 0, 1),
     },
   ]
 }
@@ -444,7 +444,7 @@ function pickJumperScale(screen: SceneScreen): number {
   const room = screen.button.y - SCENE_BUTTON_RADIUS
   const largest = JUMPER_SIZE_ON_PHONE * findDrawingSize(screen)
 
-  return clamp(room / (JUMPER_HEIGHT + 12), 1, largest)
+  return keepBetween(room / (JUMPER_HEIGHT + 12), 1, largest)
 }
 
 function drawJumper(

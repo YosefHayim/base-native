@@ -13,7 +13,7 @@ import {
   writePageChoices,
 } from './page-choices'
 
-const buttonPlayground = cataloguePlaygrounds['/components/button'] ?? null
+const buttonPlayground = cataloguePlaygrounds['/components/button']
 
 const playgrounds = Object.values(cataloguePlaygrounds).filter(
   function isThere(playground) {

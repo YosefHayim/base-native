@@ -8,6 +8,7 @@ import {
   failToSearch,
   searchExampleAddresses,
 } from '@/pages/address-search-service'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Address search',
@@ -111,12 +112,6 @@ async function pickSlowly() {
   await wait(HALF_A_SECOND)
 
   return { street: '12 Carter Street', city: 'Portland' }
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function answerWithoutAddress() {

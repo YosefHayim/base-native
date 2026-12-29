@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 import { MovingCircle } from './moving-drawing'
 
 export interface IntervalTimerArcProps {
@@ -21,9 +21,7 @@ export function IntervalTimerArc({
   milliseconds,
 }: IntervalTimerArcProps) {
   const length = 2 * Math.PI * radius
-  const [shownShare] = useState(function createShare() {
-    return new Animated.Value(share)
-  })
+  const shownShare = useAnimatedValue(share)
 
   useEffect(
     function moveToShare() {

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -31,15 +31,9 @@ export function useShutterMovement({
   const [firstGap] = useState(function readFirstGap() {
     return readRestingGap(status)
   })
-  const [gap] = useState(function createGap() {
-    return new Animated.Value(firstGap)
-  })
-  const [cover] = useState(function createCover() {
-    return new Animated.Value(readCoverOpacity(status))
-  })
-  const [signLean] = useState(function createSignLean() {
-    return new Animated.Value(0)
-  })
+  const gap = useAnimatedValue(firstGap)
+  const cover = useAnimatedValue(readCoverOpacity(status))
+  const signLean = useAnimatedValue(0)
   const shownStatus = useRef(status)
   const gapAtStart = useRef(firstGap)
 

@@ -2,6 +2,7 @@ import { layPanels, type SeenPoint } from './folded-paper-layers'
 import { type Paper, turnInRoom } from './folded-paper-motion'
 import { drawPlaneEdges } from './folded-paper-outline'
 import type { Corner, Panel, Place } from './folded-paper-sheet'
+import { keepBetween } from './keep-between'
 
 export interface PaintedLayer {
   // 0 is the brightest tone of its side.
@@ -176,7 +177,7 @@ function pickTone(points: readonly SeenCorner[]): number {
 
 // 0 is full light and just under 1 is the darkest.
 function pickShade(brightness: number): number {
-  return Math.min(0.999, Math.max(0, 0.96 - brightness))
+  return keepBetween(0.96 - brightness, 0, 0.999)
 }
 
 function measureTurn(

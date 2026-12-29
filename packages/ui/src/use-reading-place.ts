@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import {
-  Animated,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   type ScrollViewInstance,
+  useAnimatedValue,
   type ViewInstance,
 } from 'react-native'
 
@@ -58,9 +58,7 @@ export function useReadingPlace({
   const isFirstLayout = useRef(true)
 
   const [currentPartId, setCurrentPartId] = useState<string | null>(null)
-  const [readShare] = useState(function startUnread() {
-    return new Animated.Value(0)
-  })
+  const readShare = useAnimatedValue(0)
 
   function keepPart(partId: string, partView: ViewInstance | null) {
     // React also lets go of a part for a moment while it draws again, so its

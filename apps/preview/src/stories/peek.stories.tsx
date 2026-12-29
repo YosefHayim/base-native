@@ -7,6 +7,7 @@ import { Peek } from 'touchmade/peek'
 import copy from '@/copy/peek.json'
 import { PeekPreview } from '@/pages/peek-preview'
 import { PeekShowcase } from '@/pages/peek-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Peek',
@@ -181,12 +182,6 @@ async function expectUnreachable(canvas: PlayStep['canvas'], secret: string) {
       await expect(isInaccessible(drawnWord)).toBe(true)
     }
   }
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function waitForTimer(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 function showPreview() {

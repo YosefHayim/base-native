@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // All angles are degrees. An angle is clockwise from the top of the dial. A turn
 // is how far the knob stands from where its scale begins.
 export interface DialScale {
@@ -72,6 +74,12 @@ export function readTurnOfValue(value: number, scale: DialScale): number {
 
 export function readValueAtTurn(turn: number, scale: DialScale): number {
   const span = scale.max - scale.min
+
+  // One single value leaves nothing to turn.
+  if (scale.sweep == 0) {
+    return scale.min
+  }
+
   const value = scale.min + (turn / scale.sweep) * span
 
   return keepOnStep(value, scale)
@@ -203,8 +211,4 @@ function countDecimalsOf(amount: number): number {
   }
 
   return decimals.length
-}
-
-function keepBetween(amount: number, least: number, most: number): number {
-  return Math.min(Math.max(amount, least), most)
 }

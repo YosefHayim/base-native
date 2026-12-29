@@ -13,7 +13,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { ScreenFrame } from 'touchmade/screen-frame'
 
 import checkEmailCopy from '@/copy/check-email-screen.json'
-
+import { wait } from '@/stories/wait'
 import {
   listMomentsOfScreens,
   type ScreenMomentCase,
@@ -390,9 +390,7 @@ async function findTheMiddleAgain({ canvas }: PlayStep) {
 }
 
 async function waitForTheFirstLayout() {
-  await new Promise(function wait(goOn) {
-    setTimeout(goOn, 100)
-  })
+  await wait(100)
 }
 
 export const TurningThePhone: Story = {

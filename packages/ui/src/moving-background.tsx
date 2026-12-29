@@ -6,6 +6,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -428,9 +429,7 @@ interface Turning {
 // Rests where it is, and goes on from there instead of jumping to the start.
 function useTurn({ milliseconds, isMoving }: Turning): Animated.Value {
   const restingPlace = useRef(0)
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(0)
-  })
+  const turn = useAnimatedValue(0)
 
   useEffect(
     function keepTurning() {

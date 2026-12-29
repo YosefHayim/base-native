@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import {
   type Corona,
   createCorona,
@@ -29,11 +29,9 @@ interface Conversation {
 }
 
 function play(corona: Corona, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    moveCorona(corona, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    moveCorona(corona, { state, level, ...frame })
+  })
 }
 
 function countArches(corona: Corona): number {

@@ -43,13 +43,14 @@ import {
 } from './floating-toolbar-tool'
 import { Icon, type IconName } from './icon'
 import { drawInsideRing } from './inside-ring'
-import { MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MovingMarker } from './moving-marker'
 import { pickPhoneDirection } from './moving-number'
 import { nameWithChoice } from './spoken-name'
 import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useMarkerChoices } from './use-marker-choices'
 import { useMovingPose } from './use-moving-pose'
+import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength } from './use-selection-motion'
 import { useWords } from './use-words'
 
@@ -141,7 +142,7 @@ export function FloatingToolbar({
   })
   const vibrate = useVibration()
   const strength = useMarkerStrength()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const folding = useControlledOpen(folded, defaultFolded, onFoldedChange)
   const growing = useControlledOpen(open, defaultOpen, onOpenChange)
   const [roomWidth, setRoomWidth] = useState<number | null>(null)

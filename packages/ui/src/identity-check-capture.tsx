@@ -7,6 +7,7 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { Announcement } from './announcement'
@@ -41,7 +42,7 @@ import {
 } from './identity-check-screen-words'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import type { IdentityPictures } from './use-identity-pictures'
 import { usePictureTaking } from './use-picture-taking'
@@ -328,9 +329,7 @@ interface FlightProps {
 function Flight({ framed, finder, slot, children, onLand }: FlightProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   const start = {
     ...framed.frame,

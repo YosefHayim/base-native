@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/departure-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const boardColumns = [
   { title: copy.timeTitle, cells: 5 },
@@ -38,7 +39,7 @@ export function DepartureBoardShowcase() {
     <ShowcaseSheet>
       <View style={looks.heading}>
         <View style={looks.place}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcaseDay}</Text>
         </View>
         <Text style={looks.clock}>{shownUpdate.clock}</Text>
@@ -80,12 +81,6 @@ const looks = StyleSheet.create({
   },
   place: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

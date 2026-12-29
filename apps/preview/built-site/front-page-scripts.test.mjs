@@ -137,6 +137,10 @@ function describeLateScripts() {
 
       const stage = page.getByRole('dialog', { name })
       const slot = page.getByRole('button', { name: `Try ${name}` })
+
+      // A part far down the row wakes up when the page has time for it.
+      await slot.locator('[data-body]').waitFor({ state: 'attached' })
+
       const { place, part } = await slot.evaluate(readHeights)
 
       expect(await stage.count()).toBe(0)

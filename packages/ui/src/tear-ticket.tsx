@@ -10,7 +10,6 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
@@ -28,7 +27,6 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
   bendPoint,
@@ -50,6 +48,7 @@ import {
 } from './tear-ticket-paper'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
 
@@ -130,7 +129,7 @@ export function TearTicket({
     tearOffStub: tearLabel,
   })
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
   const [storedTorn, setStoredTorn] = useState(defaultTorn)
@@ -835,17 +834,6 @@ function pickPointerEvents(isReachable: boolean): 'none' | 'auto' {
 
 function keepTouch() {
   return false
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const FALL_RADIANS = 0.5

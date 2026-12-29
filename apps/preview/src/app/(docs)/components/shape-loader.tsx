@@ -1,15 +1,33 @@
 import copy from '@/copy/shape-loader.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ShapeLoaderPage } from '@/pages/shape-loader-page'
+import { shapeLoaderPlayground } from '@/docs/playgrounds/shape-loader'
+import { ShapeLoaderPreview } from '@/pages/shape-loader-preview'
+import { ShapeLoaderShowcase } from '@/pages/shape-loader-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Shape loader',
+    copy.title,
     '/components/shape-loader',
     copy.description,
   )
 }
 
-export default function ShapeLoaderRoute() {
-  return <ShapeLoaderPage />
+export default function ShapeLoaderPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={shapeLoaderPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ShapeLoaderShowcase />}
+      title={copy.title}
+    >
+      <ShapeLoaderPreview />
+    </ComponentPage>
+  )
 }

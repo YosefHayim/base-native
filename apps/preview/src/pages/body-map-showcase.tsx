@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/body-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function BodyMapShowcase() {
   const [pain, setPain] = useState<BodyMapValue>(PAIN_AT_START)
@@ -18,7 +19,7 @@ export function BodyMapShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -74,12 +75,6 @@ function writePain(pain: BodyMapValue): string {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

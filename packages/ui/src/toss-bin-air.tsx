@@ -1,8 +1,10 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
+import { keepsLeftOnLeft } from './keeps-left-on-left'
 import { PaperBall } from './toss-bin-drawing'
 import {
   BALL_SIDE,
@@ -11,6 +13,7 @@ import {
   readFlightPose,
 } from './toss-bin-flight'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface ThingSize {
   width: number
@@ -91,6 +94,7 @@ export function useAirThing(onLanded: (thing: AirThing) => void) {
 // The flat thing shrinks and pales while the ball of paper appears in its place.
 export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
   const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
   const { width, height } = air.size
 
   // A wide thing is squeezed from the sides first, so the ball that takes over
@@ -101,10 +105,11 @@ export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
   const ballScale = mix(BALL_START_SCALE, 1, pose.crumple)
 
   return (
-    <View pointerEvents="none" style={looks.wholeControl}>
+    <View pointerEvents="none" style={[looks.wholeControl, keepsLeftOnLeft()]}>
       <View
         style={[
           looks.thing,
+          pickReadingDirection(isRightToLeft),
           {
             width,
             height,
@@ -139,6 +144,15 @@ export function AirThingPicture({ air, pose, children }: AirThingPictureProps) {
   )
 }
 
+// What is written on the thing still reads the way of its language.
+function pickReadingDirection(isRightToLeft: boolean): ViewStyle | null {
+  if (Platform.OS == 'web' || isRightToLeft == false) {
+    return null
+  }
+
+  return { direction: 'rtl' }
+}
+
 const LIFTED_SCALE = 1.03
 const BALL_START_SCALE = 2
 
@@ -150,7 +164,7 @@ function mix(from: number, to: number, share: number): number {
 function readShareBetween(amount: number, start: number, end: number): number {
   const share = (amount - start) / (end - start)
 
-  return Math.min(Math.max(share, 0), 1)
+  return keepBetween(share, 0, 1)
 }
 
 function describeLooks(design: Design) {

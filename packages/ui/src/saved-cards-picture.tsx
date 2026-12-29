@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -21,9 +21,7 @@ export function SavedCardPicture({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(Number(isChosen))
-  })
+  const lift = useAnimatedValue(Number(isChosen))
 
   useEffect(
     function liftChosenCard() {

@@ -10,6 +10,7 @@ import {
 
 import copy from '@/copy/image-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const UNTOUCHED: PhotoAmounts = { light: 0, contrast: 0, color: 0, warmth: 0 }
 const PHOTOS_OF_THE_PHONE = [copy.forest, copy.valley, copy.shore]
@@ -87,7 +88,7 @@ interface EntryHeadingProps {
 function EntryHeading({ line }: EntryHeadingProps) {
   return (
     <View style={looks.heading}>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
       <Text style={looks.line}>{line}</Text>
     </View>
   )
@@ -96,12 +97,6 @@ function EntryHeading({ line }: EntryHeadingProps) {
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

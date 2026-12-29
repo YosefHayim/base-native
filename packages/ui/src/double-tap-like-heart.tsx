@@ -1,5 +1,5 @@
-import { useEffect, useEffectEvent, useState } from 'react'
-import { Animated, Easing, StyleSheet } from 'react-native'
+import { useEffect, useEffectEvent } from 'react'
+import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 
 import { FLIGHT_STOPS, type Place, planFlight } from './double-tap-like-taps'
@@ -36,12 +36,8 @@ export function FlyingHeart({
 }: FlyingHeartProps) {
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
-  const [pop] = useState(function createPop() {
-    return new Animated.Value(0)
-  })
-  const [flight] = useState(function createFlight() {
-    return new Animated.Value(0)
-  })
+  const pop = useAnimatedValue(0)
+  const flight = useAnimatedValue(0)
 
   const { id, from, goal, lean } = heart
   const tellLanded = useEffectEvent(onLanded)

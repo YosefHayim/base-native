@@ -14,6 +14,7 @@ import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/empty.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function EmptyShowcase() {
   const [hasExpense, setHasExpense] = useState(false)
@@ -28,7 +29,7 @@ export function EmptyShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       {hasExpense == false && (
         <Empty entrance="none">
@@ -72,12 +73,6 @@ export function EmptyShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   expense: {
     flexDirection: 'row',
     alignItems: 'center',

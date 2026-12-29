@@ -48,7 +48,7 @@ import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { ScreenRowArrow } from './screen-row'
 import { Skeleton } from './skeleton'
@@ -155,8 +155,6 @@ interface DashboardScreenProps {
   // The button on a screen without parts.
   onStart?: (() => void) | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const WIDTH_FOR_TWO_COLUMNS = 760
 
 export function DashboardScreen({

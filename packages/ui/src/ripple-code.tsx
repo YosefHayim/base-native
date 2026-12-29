@@ -6,6 +6,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -292,9 +293,7 @@ function useWater(timeScale: number) {
 // With less motion nothing travels. The code only gets paler for a moment.
 function useCalmAnswer() {
   const fadeScale = useFadeScale()
-  const [brightness] = useState(function createBrightness() {
-    return new Animated.Value(1)
-  })
+  const brightness = useAnimatedValue(1)
 
   function dim() {
     const useNativeDriver = canUseNativeDriver()

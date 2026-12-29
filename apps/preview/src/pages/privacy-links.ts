@@ -5,6 +5,13 @@ export const countingLinks: readonly LegalLink[] = [
   { label: "PostHog's privacy page", href: 'https://posthog.com/privacy' },
 ]
 
+export const pageTotalsLinks: readonly LegalLink[] = [
+  {
+    label: 'How Cloudflare counts',
+    href: 'https://developers.cloudflare.com/web-analytics/about/',
+  },
+]
+
 export const hostingLinks: readonly LegalLink[] = [
   {
     label: "GitHub's privacy page",

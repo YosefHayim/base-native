@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
@@ -24,10 +23,10 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface HoldButtonProps {
   // Everything the card asks, in one text that changes when the words do.
@@ -48,7 +47,7 @@ export function HoldButton({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
   const [width, setWidth] = useState(0)
@@ -301,17 +300,6 @@ function takeTouch() {
 // In a browser a long press asks for the touch too, and that is not scrolling.
 function giveTouchToScrolling() {
   return Platform.OS != 'web'
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

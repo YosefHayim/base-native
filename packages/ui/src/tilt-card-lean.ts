@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // How far the card leans, from -1 to 1. Across is to the right, down is to the
 // bottom, and 0 is flat.
 export interface Lean {
@@ -93,5 +95,5 @@ function turnShortWay(degrees: number): number {
 }
 
 function keepInside(share: number): number {
-  return Math.min(Math.max(share, -1), 1)
+  return keepBetween(share, -1, 1)
 }

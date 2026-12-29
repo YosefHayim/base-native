@@ -4,6 +4,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -37,9 +38,7 @@ export function UndoButtonLine({
   const isMotionReduced = useReducedMotion()
   const [width, setWidth] = useState(0)
   const [closedShare, setClosedShare] = useState(0)
-  const [closed] = useState(function createClosed() {
-    return new Animated.Value(0)
-  })
+  const closed = useAnimatedValue(0)
 
   useEffect(
     function followClosing() {

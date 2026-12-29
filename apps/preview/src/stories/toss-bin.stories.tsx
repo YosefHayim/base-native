@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { TossBin } from 'touchmade/toss-bin'
 
 import copy from '@/copy/toss-bin.json'
 import { TossBinPreview } from '@/pages/toss-bin-preview'
 import { TossBinShowcase } from '@/pages/toss-bin-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Toss bin',
@@ -22,9 +26,13 @@ interface Drag {
   down: number
   // Resting before the end means that only the place counts, not the speed.
   restsAtTheEnd: boolean
+  beforeLettingGo?: () => Promise<void>
 }
 
-async function drag(part: HTMLElement, { right, down, restsAtTheEnd }: Drag) {
+async function drag(
+  part: HTMLElement,
+  { right, down, restsAtTheEnd, beforeLettingGo }: Drag,
+) {
   const edges = part.getBoundingClientRect()
   const startX = edges.left + edges.width / 2
   const startY = edges.top + edges.height / 2
@@ -33,7 +41,7 @@ async function drag(part: HTMLElement, { right, down, restsAtTheEnd }: Drag) {
 
   for (const share of [0.25, 0.5, 0.75, 1]) {
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(12)
+    await wait(12)
     fireEvent.mouseMove(part, {
       buttons: 1,
       clientX: startX + right * share,
@@ -42,8 +50,10 @@ async function drag(part: HTMLElement, { right, down, restsAtTheEnd }: Drag) {
   }
 
   if (restsAtTheEnd) {
-    await waitMilliseconds(150)
+    await wait(150)
   }
+
+  await beforeLettingGo?.()
 
   fireEvent.mouseUp(part, { clientX: startX + right, clientY: startY + down })
 }
@@ -150,6 +160,146 @@ async function keepLockedThings({ canvas, userEvent }: PlayStep) {
 function showExamples() {
   return <TossBinPreview />
 }
+
+// An app that changes the bin itself, for example because another phone did.
+function BinOfAnApp() {
+  const [tossedIds, setTossedIds] = useState<readonly string[]>([])
+
+  function tossGymCode() {
+    setTossedIds(['gym'])
+  }
+
+  function bringAllBack() {
+    setTossedIds([])
+  }
+
+  return (
+    <View>
+      <TossBin
+        onTossedIdsChange={setTossedIds}
+        things={copy.showcase.things}
+        tossedIds={tossedIds}
+      />
+      <Button label="App tosses" onPress={tossGymCode} />
+      <Button label="App brings back" onPress={bringAllBack} />
+    </View>
+  )
+}
+
+function showBinOfAnApp() {
+  return <BinOfAnApp />
+}
+
+function findBin(canvas: PlayStep['canvas'], name: string) {
+  const bin = canvas.getAllByRole('button', { name }).at(-1)
+
+  if (bin == null) {
+    throw new Error('The bin is missing.')
+  }
+
+  return bin
+}
+
+async function tossTwiceAtOnce({ canvas }: PlayStep) {
+  const note = canvas.getByRole('button', { name: 'Toss Gym code' })
+  const noteEdges = note.getBoundingClientRect()
+  const binEdges = findBin(canvas, 'The bin is empty').getBoundingClientRect()
+
+  await drag(note, {
+    right:
+      binEdges.left +
+      binEdges.width / 2 -
+      (noteEdges.left + noteEdges.width / 2),
+    down: binEdges.top - noteEdges.top,
+    restsAtTheEnd: true,
+    async beforeLettingGo() {
+      canvas.getByRole('button', { name: 'App tosses' }).click()
+      await wait(50)
+    },
+  })
+
+  await wait(50)
+  await expect(canvas.getByText('1 in the bin')).toBeVisible()
+}
+
+async function emptyDuringAPull({ canvas }: PlayStep) {
+  canvas.getByRole('button', { name: 'App tosses' }).click()
+  await expect(await canvas.findByText('1 in the bin')).toBeVisible()
+
+  await drag(findBin(canvas, 'Take Gym code back out'), {
+    right: 0,
+    down: -90,
+    restsAtTheEnd: true,
+    async beforeLettingGo() {
+      canvas.getByRole('button', { name: 'App brings back' }).click()
+      await wait(50)
+    },
+  })
+
+  // Not a second time, as a paper that hangs in the air.
+  await expect(canvas.getAllByText('Gym code')).toHaveLength(1)
+  await expect(canvas.getByText('Gym code')).toBeVisible()
+}
+
+function touchAt(target: HTMLElement, down: number) {
+  const edges = target.getBoundingClientRect()
+  const touch = new Touch({
+    identifier: 1,
+    target,
+    clientX: edges.left + edges.width / 2,
+    clientY: edges.top + edges.height / 2 + down,
+  })
+
+  return { touches: [touch], changedTouches: [touch], cancelable: true }
+}
+
+async function cancelATouch({ canvas }: PlayStep) {
+  canvas.getByRole('button', { name: 'App tosses' }).click()
+  await expect(await canvas.findByText('1 in the bin')).toBeVisible()
+
+  const bin = findBin(canvas, 'Take Gym code back out')
+  const { changedTouches } = touchAt(bin, 0)
+
+  fireEvent.touchStart(bin, touchAt(bin, 0))
+  await wait(12)
+  fireEvent.touchCancel(bin, { touches: [], changedTouches })
+  await wait(50)
+
+  await expect(canvas.getByText('1 in the bin')).toBeVisible()
+}
+
+// The browser scrolls when nobody stops the first move of a finger.
+async function scrollOverTheThings({ canvas }: PlayStep) {
+  const note = canvas.getByRole('button', { name: 'Toss Gym code' })
+  const { changedTouches } = touchAt(note, 0)
+
+  await expect(getComputedStyle(note).touchAction).toBe('auto')
+
+  fireEvent.touchStart(note, touchAt(note, 0))
+  await expect(fireEvent.touchMove(note, touchAt(note, -12))).toBe(true)
+  fireEvent.touchCancel(note, { touches: [], changedTouches })
+
+  fireEvent.touchStart(note, touchAt(note, 0))
+  await expect(fireEvent.touchMove(note, touchAt(note, 12))).toBe(false)
+  fireEvent.touchCancel(note, { touches: [], changedTouches })
+}
+
+export const TossedByTheAppInTheHand: Story = {
+  render: showBinOfAnApp,
+  play: tossTwiceAtOnce,
+}
+
+export const EmptiedDuringAPull: Story = {
+  render: showBinOfAnApp,
+  play: emptyDuringAPull,
+}
+
+export const TouchThatIsCancelled: Story = {
+  render: showBinOfAnApp,
+  play: cancelATouch,
+}
+
+export const ScrolledOver: Story = { play: scrollOverTheThings }
 
 export const FlickedInAndPulledOut: Story = { play: flickInAndPullOut }
 

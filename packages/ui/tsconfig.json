@@ -20,7 +20,10 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
-    "customConditions": ["react-native"]
+    "customConditions": ["react-native"],
+    "paths": {
+      "touchmade/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }

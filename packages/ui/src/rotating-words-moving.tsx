@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { GLIDE, type WordLook, type WordMoveProps } from './rotating-words-move'
@@ -14,9 +14,7 @@ export function WordMove({
   style,
 }: WordMoveProps) {
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function moveOnce() {

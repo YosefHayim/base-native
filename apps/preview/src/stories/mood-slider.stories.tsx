@@ -5,6 +5,7 @@ import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 import { MoodSliderShowcase } from '@/pages/mood-slider-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Mood slider',
@@ -17,18 +18,9 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 // Takes the face in the middle and drags it past the right end.
 async function dragToTheRight({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const slider = canvas.getByRole('slider')
   const place = slider.getBoundingClientRect()
@@ -104,7 +96,7 @@ async function staysWhereItIs(step: PlayStep) {
 
 // A finger that lands beside the face and moves up wants to scroll the page.
 async function scrollingIsNoAnswer({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const slider = canvas.getByRole('slider')
   const place = slider.getBoundingClientRect()

@@ -1,5 +1,5 @@
-import { useEffect, useId, useState } from 'react'
-import { Animated, Easing, StyleSheet } from 'react-native'
+import { useEffect, useId } from 'react'
+import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native'
 import Svg, {
   Circle,
   ClipPath,
@@ -109,9 +109,7 @@ export function RoomLight({
   const drawingId = useId().replaceAll(':', '')
   const timeScale = useTimeScale()
   const strength = readStrength(level)
-  const [glow] = useState(function createGlow() {
-    return new Animated.Value(strength)
-  })
+  const glow = useAnimatedValue(strength)
 
   useEffect(
     function fadeLight() {

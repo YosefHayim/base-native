@@ -7,6 +7,7 @@ import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Task = (typeof copy.showcaseCards)[number]
 
@@ -24,7 +25,7 @@ export function KanbanBoardShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.quiet}>
           {`${doneTasks.length} ${copy.showcaseOf} ${tasks.length} ${copy.showcaseDone}`}
         </Text>
@@ -65,12 +66,6 @@ function drawTask(task: Task) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   quiet: {
     color: design.mutedForeground,

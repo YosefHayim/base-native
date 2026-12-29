@@ -1,15 +1,33 @@
 import copy from '@/copy/image-picker.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ImagePickerPage } from '@/pages/image-picker-page'
+import { imagePickerPlayground } from '@/docs/playgrounds/image-picker'
+import { ImagePickerPreview } from '@/pages/image-picker-preview'
+import { ImagePickerShowcase } from '@/pages/image-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Image picker',
+    copy.title,
     '/components/image-picker',
     copy.description,
   )
 }
 
-export default function ImagePickerRoute() {
-  return <ImagePickerPage />
+export default function ImagePickerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={imagePickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ImagePickerShowcase />}
+      title={copy.title}
+    >
+      <ImagePickerPreview />
+    </ComponentPage>
+  )
 }

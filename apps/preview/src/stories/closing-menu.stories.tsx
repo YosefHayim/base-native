@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from 'touchmade/dropdown-menu'
-
+import { wait } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
 const WORDS = { open: 'More', choice: 'Archive', beside: 'Save' }
@@ -66,9 +66,7 @@ function findPicture() {
 async function openMenu({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: WORDS.open }))
   await screen.findByRole('menuitem', { name: WORDS.choice })
-  await new Promise(function waitUntilGrown(resolve) {
-    setTimeout(resolve, 600)
-  })
+  await wait(600)
 }
 
 async function closeAndGoOn(step: PlayStep) {

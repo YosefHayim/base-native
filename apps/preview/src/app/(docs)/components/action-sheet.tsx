@@ -1,15 +1,33 @@
 import copy from '@/copy/action-sheet.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ActionSheetPage } from '@/pages/action-sheet-page'
+import { actionSheetPlayground } from '@/docs/playgrounds/action-sheet'
+import { ActionSheetPreview } from '@/pages/action-sheet-preview'
+import { ActionSheetShowcase } from '@/pages/action-sheet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Action sheet',
+    copy.title,
     '/components/action-sheet',
     copy.description,
   )
 }
 
-export default function ActionSheetRoute() {
-  return <ActionSheetPage />
+export default function ActionSheetPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={actionSheetPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ActionSheetShowcase />}
+      title={copy.title}
+    >
+      <ActionSheetPreview />
+    </ComponentPage>
+  )
 }

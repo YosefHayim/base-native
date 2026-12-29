@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 const SHORTEST_HOLD_MILLISECONDS = 350
 const SENTENCE_ENDS = ['.', '!', '?']
 
@@ -47,7 +49,7 @@ export function addHeardWords(textBefore: string, heardWords: string): string {
 }
 
 export function limitLevel(level: number): number {
-  return Math.min(Math.max(level, 0), 1)
+  return keepBetween(level, 0, 1)
 }
 
 function isSentenceStart(textBefore: string): boolean {

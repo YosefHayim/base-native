@@ -1,5 +1,11 @@
-import { useEffect, useEffectEvent, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { useEffect, useEffectEvent } from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 
 import { Button } from './button'
 import type { Design } from './design'
@@ -65,9 +71,7 @@ export function SavedCardsRemovedRow({
   const { isHeld, holdParts } = useUndoHold()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
-  const [timeLeft] = useState(function createTimeLeft() {
-    return new Animated.Value(1)
-  })
+  const timeLeft = useAnimatedValue(1)
 
   const tellHold = useEffectEvent(onHoldChange)
 

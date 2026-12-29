@@ -1,16 +1,16 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Badge } from 'touchmade/badge'
-import { design } from 'touchmade/design'
 import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function DetailListShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.top}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Badge entrance="none" variant="secondary">
           {copy.showcaseStatus}
         </Badge>
@@ -27,11 +27,5 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
 })

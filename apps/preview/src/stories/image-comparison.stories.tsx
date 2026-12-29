@@ -5,6 +5,7 @@ import { ImageComparison } from 'touchmade/image-comparison'
 
 import copy from '@/copy/image-comparison.json'
 import { RoomDrawing } from '@/pages/room-drawing'
+import { waitForFirstLayout } from '@/stories/wait'
 
 interface RoomComparisonProps {
   direction: 'ltr' | 'rtl'
@@ -39,18 +40,9 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-// The browser tells a control its width one frame after it is drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 // Takes the handle in the middle and moves it a quarter of the picture right.
 async function dragAQuarterRight({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const comparison = canvas.getByRole('slider')
   const place = comparison.getBoundingClientRect()

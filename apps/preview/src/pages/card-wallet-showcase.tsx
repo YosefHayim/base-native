@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/card-wallet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface CardColors {
   paper: string
@@ -62,7 +63,7 @@ function WalletNews({ openCardId }: WalletNewsProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={looks.news}>
-      <Text style={looks.newsTitle}>{news.title}</Text>
+      <ShowcaseTitle>{news.title}</ShowcaseTitle>
       <Text style={looks.newsDetail}>{news.detail}</Text>
     </View>
   )
@@ -256,12 +257,6 @@ export const everydayCards: readonly CardWalletCard[] = [
 const looks = StyleSheet.create({
   news: {
     gap: 4,
-  },
-  newsTitle: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   newsDetail: {
     color: design.mutedForeground,

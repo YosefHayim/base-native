@@ -14,7 +14,8 @@ import {
   type ReviewTopic,
 } from 'touchmade/review-summary'
 import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { Text } from 'touchmade/text'
 
 import { CartButton } from './shop-cart-button'

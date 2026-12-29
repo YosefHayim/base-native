@@ -1,5 +1,12 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import { Avatar, AvatarImage, pickAvatarSize } from './avatar'
 import { CallRings } from './call-rings'
 import {
@@ -45,9 +52,7 @@ export function ShrinkingRoom({
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(isSmall)
-  const [smallness] = useState(function createSmallness() {
-    return new Animated.Value(Number(isSmall))
-  })
+  const smallness = useAnimatedValue(Number(isSmall))
 
   if (isGone && isSmall == false) {
     setIsGone(false)
@@ -136,9 +141,7 @@ export function SpeakingFace({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [loudness] = useState(function createLoudness() {
-    return new Animated.Value(level)
-  })
+  const loudness = useAnimatedValue(level)
 
   useEffect(
     function followVoice() {

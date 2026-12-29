@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated } from 'react-native'
+import { Animated, useAnimatedValue } from 'react-native'
 
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -14,9 +14,7 @@ interface SprungNumber {
 export function useSprungNumber({ target, isHeld }: SprungNumber): number {
   const isMotionReduced = useReducedMotion()
   const [shownNumber, setShownNumber] = useState(target)
-  const [movingNumber] = useState(function createMovingNumber() {
-    return new Animated.Value(target)
-  })
+  const movingNumber = useAnimatedValue(target)
 
   useEffect(
     function followMovement() {

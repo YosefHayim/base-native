@@ -35,9 +35,9 @@ import {
 } from './moving-number-text'
 import { canUseNativeDriver } from './native-driver'
 import { readPoints } from './read-points'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type { NumberEffect } from './moving-number-piece'
 
@@ -152,7 +152,7 @@ function MovingText({
   ...textProps
 }: MovingTextProps) {
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const letters = useLetters({ style, ...textProps })
   const overlay = useRef<ComponentRef<typeof View>>(null)

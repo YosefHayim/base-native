@@ -1,15 +1,33 @@
 import copy from '@/copy/pie-chart.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { PieChartPage } from '@/pages/pie-chart-page'
+import { pieChartPlayground } from '@/docs/playgrounds/pie-chart'
+import { PieChartPreview } from '@/pages/pie-chart-preview'
+import { PieChartShowcase } from '@/pages/pie-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Pie chart',
+    copy.title,
     '/components/pie-chart',
     copy.description,
   )
 }
 
-export default function PieChartRoute() {
-  return <PieChartPage />
+export default function PieChartPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={pieChartPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PieChartShowcase />}
+      title={copy.title}
+    >
+      <PieChartPreview />
+    </ComponentPage>
+  )
 }

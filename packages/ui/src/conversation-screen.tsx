@@ -50,7 +50,7 @@ import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
@@ -137,8 +137,6 @@ interface ConversationScreenProps {
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const NO_NAMES: readonly string[] = []
 const NO_FILES: readonly ChatFile[] = []
 const POINT_MILLISECONDS = 1400

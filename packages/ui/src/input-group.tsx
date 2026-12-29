@@ -209,8 +209,8 @@ export function InputGroup({
 
   return (
     <Entrance preset={entrance} style={looks.fill}>
-      <InputGroupSlot.Provider value={shared}>
-        <InputGroupFieldHost.Provider value={keepField}>
+      <InputGroupSlot value={shared}>
+        <InputGroupFieldHost value={keepField}>
           <View
             accessibilityState={{ disabled }}
             role="group"
@@ -222,8 +222,8 @@ export function InputGroup({
             {buckets.inlineEnd}
             {buckets.blockEnd}
           </View>
-        </InputGroupFieldHost.Provider>
-      </InputGroupSlot.Provider>
+        </InputGroupFieldHost>
+      </InputGroupSlot>
     </Entrance>
   )
 }

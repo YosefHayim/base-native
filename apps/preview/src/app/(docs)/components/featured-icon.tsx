@@ -1,15 +1,33 @@
 import copy from '@/copy/featured-icon.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FeaturedIconPage } from '@/pages/featured-icon-page'
+import { featuredIconPlayground } from '@/docs/playgrounds/featured-icon'
+import { FeaturedIconPreview } from '@/pages/featured-icon-preview'
+import { FeaturedIconShowcase } from '@/pages/featured-icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Featured icon',
+    copy.title,
     '/components/featured-icon',
     copy.description,
   )
 }
 
-export default function FeaturedIconRoute() {
-  return <FeaturedIconPage />
+export default function FeaturedIconPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={featuredIconPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FeaturedIconShowcase />}
+      title={copy.title}
+    >
+      <FeaturedIconPreview />
+    </ComponentPage>
+  )
 }

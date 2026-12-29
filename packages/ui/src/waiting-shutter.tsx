@@ -97,6 +97,8 @@ export function WaitingShutter({
 
   const [ownStatus, setOwnStatus] = useState(defaultStatus)
   const [passedSeconds, setPassedSeconds] = useState(0)
+  // Stays true when the app is asked to open but keeps the shutter down.
+  const [isWaitOver, setIsWaitOver] = useState(false)
   const [height, setHeight] = useState(0)
   const [pullStart, setPullStart] = useState<number | null>(null)
 
@@ -107,13 +109,18 @@ export function WaitingShutter({
   const isOpen = shownStatus == 'open'
   const isWaiting = shownStatus == 'waiting'
   const secondsLeft = readSecondsLeft({ seconds, passedSeconds })
+  const isCounting =
+    isWaiting && isWaitOver == false && isHeld == false && isAppInFront
 
   if (seenStatus != shownStatus) {
     setSeenStatus(shownStatus)
+    // A shutter on its way back from a small pull may never get there.
+    setPullStart(null)
 
     // Every wait begins with all of its seconds, also when the app starts it.
     if (isWaiting) {
       setPassedSeconds(0)
+      setIsWaitOver(false)
     }
 
     // The sign keeps its words while it goes up with an opening shutter.
@@ -143,7 +150,7 @@ export function WaitingShutter({
   // The wait only counts while somebody can see it.
   useEffect(
     function countOneSecond() {
-      if (isWaiting == false || isHeld || isAppInFront == false) {
+      if (isCounting == false) {
         return
       }
 
@@ -152,6 +159,7 @@ export function WaitingShutter({
         setPassedSeconds(passedSeconds + 1)
 
         if (secondsLeft <= 1) {
+          setIsWaitOver(true)
           openAfterWait()
         }
       }, Math.min(secondsLeft, 1) * 1000)
@@ -160,7 +168,7 @@ export function WaitingShutter({
         clearTimeout(nextSecond)
       }
     },
-    [isAppInFront, isHeld, isWaiting, passedSeconds, secondsLeft],
+    [isCounting, passedSeconds, secondsLeft],
   )
 
   function shut() {

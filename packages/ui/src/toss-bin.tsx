@@ -7,6 +7,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -15,6 +16,8 @@ import { Announcement } from './announcement'
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { keepBetween } from './keep-between'
+import { keepsLeftOnLeft } from './keeps-left-on-left'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -112,6 +115,7 @@ interface FingerMove extends Place {
 interface Hold {
   startX: number
   startY: number
+  thingId: string
   hasMoved: boolean
   hasSlippedFree: boolean
   moves: readonly FingerMove[]
@@ -135,9 +139,7 @@ export function TossBin({
   const [ownTossedIds, setOwnTossedIds] = useState(defaultTossedIds)
   const [controlSize, setControlSize] = useState<ThingSize | null>(null)
   const [news, setNews] = useState('')
-  const [lean] = useState(function createLean() {
-    return new Animated.Value(0)
-  })
+  const lean = useAnimatedValue(0)
   const slots = useRef(new Map<string, SlotPlace>())
   const hold = useRef<Hold | null>(null)
 
@@ -152,6 +154,21 @@ export function TossBin({
   const topThing = tossedThings.at(-1)
   const binPlace = readBinPlace(controlSize)
   const mouth = { x: binPlace.x + BIN_WIDTH / 2, y: binPlace.y + MOUTH_TOP }
+
+  // The app tossed, emptied or removed what a hand still holds. Its own list
+  // counts, so the hand is empty now.
+  if (air != null && air.flight == null && isWhereItWas(air) == false) {
+    changeAir(null)
+  }
+
+  // Held from the bin it is still tossed, and held from the desk it is not.
+  function isWhereItWas(heldThing: AirThing) {
+    const isTossed = tossedThings.some(function isHeldThing({ id }) {
+      return id == heldThing.id
+    })
+
+    return isTossed == heldThing.isBehindFront
+  }
 
   function handleLanded(thing: AirThing) {
     if (thing.flight?.to.crumple == 1) {
@@ -267,16 +284,21 @@ export function TossBin({
     return { ...middle, crumple: 0, turn: 0 }
   }
 
-  function startHold(event: GestureResponderEvent) {
+  function startHold(thing: TossBinThing, event: GestureResponderEvent) {
     const { pageX, pageY } = event.nativeEvent
 
     hold.current = {
+      thingId: thing.id,
       startX: pageX,
       startY: pageY,
       hasMoved: false,
       hasSlippedFree: false,
       moves: [],
     }
+  }
+
+  function isStillHeld(thing: TossBinThing) {
+    return hold.current?.thingId == thing.id
   }
 
   // How far the finger is from where it began, once it really moves.
@@ -336,7 +358,7 @@ export function TossBin({
     }
 
     const speed = readSpeed(event.nativeEvent.timestamp)
-    const tilt = Math.max(Math.min(speed.x * 9, 14), -14)
+    const tilt = keepBetween(speed.x * 9, -14, 14)
 
     changeAir({
       id: thing.id,
@@ -393,10 +415,17 @@ export function TossBin({
     toss(thing, readFlatPoseOf(thing))
   }
 
+  function holdTopBall(event: GestureResponderEvent) {
+    if (topThing != null) {
+      startHold(topThing, event)
+    }
+  }
+
   function pullBall(event: GestureResponderEvent) {
     const moved = followFinger(event)
 
-    if (moved == null || topThing == null || hold.current == null) {
+    // The app may have changed the bin since the finger took hold.
+    if (moved == null || topThing == null || isStillHeld(topThing) == false) {
       return
     }
 
@@ -406,7 +435,7 @@ export function TossBin({
       return
     }
 
-    if (isFree(-moved.y) && hold.current.hasSlippedFree == false) {
+    if (isFree(-moved.y) && hold.current?.hasSlippedFree == false) {
       hold.current.hasSlippedFree = true
       vibrate('tick')
       swingBin(-0.4)
@@ -447,6 +476,20 @@ export function TossBin({
 
     if (isPulledOut(air.pose, mouth)) {
       takeBack(topThing, air.pose)
+      return
+    }
+
+    dropBall()
+  }
+
+  // The phone took the finger away. Nobody decided anything.
+  function loseBall() {
+    hold.current = null
+    dropBall()
+  }
+
+  function dropBall() {
+    if (topThing == null || air == null || air.id != topThing.id) {
       return
     }
 
@@ -560,6 +603,10 @@ export function TossBin({
             slots.current.set(thing.id, readSlotPlace(event))
           }
 
+          function holdThing(event: GestureResponderEvent) {
+            startHold(thing, event)
+          }
+
           function moveThing(event: GestureResponderEvent) {
             carryThing(thing, event)
           }
@@ -582,7 +629,7 @@ export function TossBin({
               isAway={isTossed || air?.id == thing.id}
               key={thing.id}
               label={label}
-              onHold={startHold}
+              onHold={holdThing}
               onLetGo={letGo}
               onLose={lose}
               onMeasure={measureSlot}
@@ -596,7 +643,7 @@ export function TossBin({
       </View>
 
       <View pointerEvents="none" style={looks.binPlace}>
-        <Animated.View style={[looks.bin, binSwing]}>
+        <Animated.View style={[looks.bin, keepsLeftOnLeft(), binSwing]}>
           <BinBack />
           {tossedThings.map(function showBall(thing, position) {
             const { x, y } = findBallPlace(position)
@@ -631,10 +678,10 @@ export function TossBin({
           accessible
           onAccessibilityAction={takeTopThingBack}
           onKeyDown={handleBinKeyDown}
-          onResponderGrant={startHold}
+          onResponderGrant={holdTopBall}
           onResponderMove={pullBall}
           onResponderRelease={letBallGo}
-          onResponderTerminate={letBallGo}
+          onResponderTerminate={loseBall}
           onResponderTerminationRequest={keepTouch}
           onStartShouldSetResponder={takesBinTouch}
           style={[looks.bin, looks.binTouch, disabled && looks.disabled]}

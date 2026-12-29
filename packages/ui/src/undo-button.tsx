@@ -7,6 +7,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -344,9 +345,7 @@ export function UndoButton({
 function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(Number(isShown))
-  })
+  const presence = useAnimatedValue(Number(isShown))
 
   useEffect(
     function swapFace() {
@@ -462,9 +461,7 @@ function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
 function useOpenness(phase: UndoButtonPhase) {
   const isOpen = phase == 'counting'
   const timeScale = useTimeScale()
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openness = useAnimatedValue(Number(isOpen))
 
   useEffect(
     function openOrFill() {

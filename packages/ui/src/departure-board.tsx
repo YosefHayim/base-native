@@ -1,5 +1,4 @@
 import {
-  I18nManager,
   Platform,
   type StyleProp,
   StyleSheet,
@@ -19,8 +18,8 @@ import {
 } from './departure-board-drum'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 
 export type { DepartureBoardSize }
 
@@ -167,7 +166,7 @@ function BoardRow({ columns, texts, position, size }: BoardRowProps) {
 
 function BoardWord({ column, text, rowPosition, size }: BoardWordProps) {
   const looks = useLooks(describeLooks)[size]
-  const isBoardRightToLeft = useIsRightToLeft()
+  const isBoardRightToLeft = useRightToLeft()
   const isTextRightToLeft = readsRightToLeft(text)
 
   const align = pickCellAlign({
@@ -257,16 +256,6 @@ function describeRow(
   }
 
   return words.join(', ')
-}
-
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 // Letters keep their own reading direction on every board. A phone reads it

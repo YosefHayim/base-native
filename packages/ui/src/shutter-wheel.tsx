@@ -8,6 +8,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -25,6 +26,8 @@ import {
   readValueAtTurn,
 } from './dial-turn'
 import { Icon, type IconName } from './icon'
+import { keepBetween } from './keep-between'
+import { keepsLeftOnLeft } from './keeps-left-on-left'
 import { canUseNativeDriver } from './native-driver'
 import {
   BUTTON_SHARE,
@@ -150,7 +153,7 @@ export function ShutterWheel({
     isHeld: heldTurn != null,
   })
   const shownPercent = useSprungNumber({
-    target: Math.min(Math.max(progress, 0), 1) * 100,
+    target: keepBetween(progress, 0, 1) * 100,
     isHeld: false,
   })
 
@@ -343,7 +346,13 @@ export function ShutterWheel({
             />
           </View>
 
-          <View style={[looks.layer, isRunning && looks.lockedMarks]}>
+          <View
+            style={[
+              looks.layer,
+              keepsLeftOnLeft(),
+              isRunning && looks.lockedMarks,
+            ]}
+          >
             {listWheelMarks(turn, scale).map(function showMark(mark) {
               return (
                 <EngravedMark
@@ -429,9 +438,7 @@ function ShutterButton({
 }: ShutterButtonProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [depth] = useState(function createDepth() {
-    return new Animated.Value(0)
-  })
+  const depth = useAnimatedValue(0)
 
   function moveTo(nextDepth: number) {
     if (timeScale == 0) {
