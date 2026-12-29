@@ -1,0 +1,53 @@
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
+
+import copy from '@/copy/whats-new-screen.json'
+import { ScreenPhone } from '@/docs/screen-phone'
+import { ExampleNews } from '@/pages/whats-new-screen-preview'
+
+export function WhatsNewScreenShowcase() {
+  return (
+    <ScreenPhone hint={copy.hint}>
+      <NewsWithPlaces />
+    </ScreenPhone>
+  )
+}
+
+// The news stay under the open place, so they remember what was seen.
+function NewsWithPlaces() {
+  const [openPlace, setOpenPlace] = useState<string | null>(null)
+
+  function closePlace() {
+    setOpenPlace(null)
+  }
+
+  return (
+    <View style={looks.whole}>
+      <ExampleNews onOpenPlace={setOpenPlace} />
+
+      {openPlace != null && (
+        <View style={looks.place}>
+          <ScreenFrame
+            footer={
+              <ScreenButton label={copy.backToNews} onPress={closePlace} />
+            }
+            line={copy.placeLine}
+            title={openPlace}
+            onBack={closePlace}
+          />
+        </View>
+      )}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  whole: {
+    flex: 1,
+  },
+  place: {
+    ...StyleSheet.absoluteFill,
+  },
+})

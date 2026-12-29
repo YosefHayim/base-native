@@ -28,9 +28,9 @@ import type { CanShowPicture } from './text-editors-pictures'
 import { TextEditorReading } from './text-editors-reading'
 import {
   type EditorLevel,
+  EditorShareContext,
   type EditorSize,
   type EditorToolbarMode,
-  editorShare,
   useEditorShare,
 } from './text-editors-share'
 import {
@@ -193,7 +193,7 @@ export function TextEditor({
   }
 
   return (
-    <editorShare.Provider
+    <EditorShareContext
       value={{
         labels: words,
         size,
@@ -230,7 +230,7 @@ export function TextEditor({
       >
         {children}
       </Entrance>
-    </editorShare.Provider>
+    </EditorShareContext>
   )
 }
 

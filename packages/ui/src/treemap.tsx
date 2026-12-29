@@ -11,7 +11,6 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { Button } from './button'
-import { useIsRightToLeft } from './chart-axis'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -38,6 +37,7 @@ import {
   writeTilePath,
 } from './treemap-areas'
 import { useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { TreemapPart } from './treemap-areas'
@@ -294,7 +294,7 @@ interface BackButtonProps {
 }
 
 function BackButton({ label, toName, onPress }: BackButtonProps) {
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   let arrow = <Icon height={18} name="chevron-left" width={18} />
 
   if (isRightToLeft) {
@@ -356,7 +356,7 @@ function TreemapMap({
 }: MapProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const tiles = listDrawnTiles({
     parts,
     room,

@@ -14,6 +14,7 @@ import {
 
 import copy from '@/copy/menubar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function MenubarShowcase() {
   const [isFinal, setIsFinal] = useState(false)
@@ -91,7 +92,7 @@ export function MenubarShowcase() {
 
         <View style={looks.page}>
           <Text style={looks.note}>{readStatus()}</Text>
-          <Text style={looks.heading}>{copy.showcaseHeading}</Text>
+          <ShowcaseTitle>{copy.showcaseHeading}</ShowcaseTitle>
           <Text style={pickBodyLook()}>{copy.showcaseBody}</Text>
           {showAttendance()}
         </View>
@@ -112,12 +113,6 @@ const looks = StyleSheet.create({
   },
   page: {
     gap: 10,
-  },
-  heading: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   body: {
     color: design.foreground,

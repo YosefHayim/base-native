@@ -3,13 +3,14 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { LeaderboardPodium } from './leaderboard-podium'
-import { LeaderboardRow, PlayerLine, useGlidingPlace } from './leaderboard-row'
+import { LeaderboardRow, PlayerLine } from './leaderboard-row'
 import {
   type LeaderboardPlayer,
   PODIUM_PLACES,
@@ -19,6 +20,7 @@ import {
 } from './leaderboard-rules'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
+import { useGlidingPlace } from './use-gliding-place'
 import { useWords } from './use-words'
 
 export type { LeaderboardPlayer, RankedPlayer } from './leaderboard-rules'
@@ -64,9 +66,7 @@ export function Leaderboard({
   const looks = useLooks(describeLooks)
   const words = useWords('leaderboard', englishWords, { you: ownLabel })
   const locale = useLocale()
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(0)
-  })
+  const scrolled = useAnimatedValue(0)
 
   const rankedPlayers = rankPlayers(players)
   let podiumCount = 0

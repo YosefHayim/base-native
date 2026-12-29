@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { useEffect, useRef } from 'react'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import {
   type GlowLightProps,
@@ -18,9 +18,7 @@ export function GlowLight({
   isPaused,
 }: GlowLightProps) {
   const passedShare = useRef(0)
-  const [clock] = useState(function createClock() {
-    return new Animated.Value(0)
-  })
+  const clock = useAnimatedValue(0)
 
   useEffect(
     function runAround() {

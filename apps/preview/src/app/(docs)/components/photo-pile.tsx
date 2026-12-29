@@ -1,15 +1,33 @@
 import copy from '@/copy/photo-pile.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { PhotoPilePage } from '@/pages/photo-pile-page'
+import { photoPilePlayground } from '@/docs/playgrounds/photo-pile'
+import { PhotoPilePreview } from '@/pages/photo-pile-preview'
+import { PhotoPileShowcase } from '@/pages/photo-pile-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Photo pile',
+    copy.title,
     '/components/photo-pile',
     copy.description,
   )
 }
 
-export default function PhotoPileRoute() {
-  return <PhotoPilePage />
+export default function PhotoPilePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={photoPilePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PhotoPileShowcase />}
+      title={copy.title}
+    >
+      <PhotoPilePreview />
+    </ComponentPage>
+  )
 }

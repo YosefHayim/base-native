@@ -6,6 +6,7 @@ import { Typewriter } from 'touchmade/typewriter'
 
 import copy from '@/copy/typewriter.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TypewriterShowcase() {
   const [topicIndex, setTopicIndex] = useState(0)
@@ -31,7 +32,7 @@ export function TypewriterShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.question}>
         <Text style={looks.questionText}>{topic.question}</Text>
@@ -53,12 +54,6 @@ export function TypewriterShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   question: {
     maxWidth: '86%',
     alignSelf: 'flex-end',

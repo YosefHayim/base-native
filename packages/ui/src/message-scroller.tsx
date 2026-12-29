@@ -266,11 +266,9 @@ export function MessageScrollerProvider({
   }
 
   return (
-    <SharedScroller.Provider value={share}>
-      <SharedScrollerHost.Provider value={scrollerRef}>
-        {children}
-      </SharedScrollerHost.Provider>
-    </SharedScroller.Provider>
+    <SharedScroller value={share}>
+      <SharedScrollerHost value={scrollerRef}>{children}</SharedScrollerHost>
+    </SharedScroller>
   )
 }
 

@@ -4,7 +4,6 @@ import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
 
 import en from '../en.json'
-import { catalogueEntries, pickLiveEntries } from './catalogue'
 import { pickComponentNeighbors } from './component-neighbors'
 import { docsColors } from './docs-colors'
 import { componentLinks, type DocsLink } from './docs-groups'
@@ -16,35 +15,27 @@ import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import { narrowestWindowWithRow } from './window-widths'
 
-const liveEntries = pickLiveEntries(catalogueEntries)
-
 export function SimilarComponents() {
   const pathname = usePathname()
-  const similarEntries = pickSimilarComponents(pathname).flatMap(
-    function findEntry(href) {
-      return liveEntries.filter(function hasHref(entry) {
-        return entry.href == href
-      })
-    },
-  )
+  const similarComponents = pickSimilarComponents(pathname)
 
   return (
     <View id="similar-components">
-      {similarEntries.map(function showEntry(entry) {
+      {similarComponents.map(function showComponent({ name, href }) {
         return (
           <HoverLink
-            key={entry.href}
-            accessibilityLabel={entry.name}
-            href={entry.href}
+            key={href}
+            accessibilityLabel={name}
+            href={href}
             hoveredStyle={null}
             style={looks.card}
           >
             <View inert={true}>
-              <GallerySample href={entry.href} />
+              <GallerySample href={href} />
             </View>
             <View style={looks.cardName}>
               <Text numberOfLines={1} style={looks.name}>
-                {entry.name}
+                {name}
               </Text>
               <Icon
                 color="mutedForeground"

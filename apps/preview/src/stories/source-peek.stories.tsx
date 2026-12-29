@@ -6,6 +6,7 @@ import { SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 import { SourcePeekShowcase } from '@/pages/source-peek-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Source peek',
@@ -178,9 +179,7 @@ function isUnderTheFinger(element: HTMLElement): boolean {
 }
 
 function waitLongerThanTheCardWould() {
-  return new Promise(function wait(finish) {
-    setTimeout(finish, 600)
-  })
+  return wait(600)
 }
 
 function TwoLines() {

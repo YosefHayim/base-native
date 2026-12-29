@@ -6,6 +6,7 @@ import { Leaderboard } from 'touchmade/leaderboard'
 
 import copy from '@/copy/leaderboard.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function LeaderboardShowcase() {
   const [rideCount, setRideCount] = useState(0)
@@ -37,7 +38,7 @@ export function LeaderboardShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.note}>{copy.showcaseNote}</Text>
       </View>
 
@@ -71,12 +72,6 @@ export function LeaderboardShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   note: {
     color: design.mutedForeground,

@@ -7,6 +7,7 @@ import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface LightRay {
   number: number
@@ -26,7 +27,7 @@ export function TearTicketShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.heading}</Text>
+        <ShowcaseTitle>{copy.showcase.heading}</ShowcaseTitle>
         <Text style={looks.quiet}>{copy.showcase.doors}</Text>
       </View>
 
@@ -151,12 +152,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   quiet: {
     color: design.mutedForeground,

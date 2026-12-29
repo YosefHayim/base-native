@@ -1,4 +1,4 @@
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 
 // Search results cut off a longer description.
 const LONGEST_DESCRIPTION = 160
@@ -70,6 +70,7 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     others: ['Calendar heatmap'],
   },
   '/components/tape-measure': { inTitle: 'Tape measure, ruler picker' },
+  '/components/weekly-hours': { inTitle: 'Weekly opening hours' },
   '/components/welcome-screen': { inTitle: 'Welcome, onboarding screen' },
 } satisfies Partial<Record<CatalogueHref, SearchedNames>>
 

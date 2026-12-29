@@ -1,7 +1,7 @@
 import { CAT_SIZE_ON_PHONE, type CatPose } from './cat-figure'
 import { type Figure, findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   followCurve,
   mix,
   mixPoints,
@@ -450,7 +450,7 @@ function standCat(seconds: number, moment: SceneMoment): Figure {
 
   return {
     // She steps aside first, so the button never hides her face.
-    x: mix(button.x, place.x, clamp(out * 1.3, 0, 1)),
+    x: mix(button.x, place.x, keepBetween(out * 1.3, 0, 1)),
     y: mix(button.y + 10, place.y, out) - readTrack(story.lift, seconds),
     size: mix(SIZE_IN_BUTTON, place.size, out),
     lean: readTrack(story.lean, seconds) * (1 - 2 * place.beside),
@@ -467,7 +467,7 @@ function findCatPlace(screen: SceneScreen): CatPlace {
   const roomForSun = 20
   const sizeWithRoom = (button.y - roomForSun) / (EARS_ABOVE_FEET + 12)
   const beside = smoothen(readShare(sizeWithRoom, 1, 0.85))
-  const sizeBehind = clamp(sizeWithRoom, 1, largestSize)
+  const sizeBehind = keepBetween(sizeWithRoom, 1, largestSize)
   const size = mix(sizeBehind, largestSize, beside)
   const feetWithRoom = roomForSun + (EARS_ABOVE_FEET + 12) * size
 
@@ -524,7 +524,7 @@ export function findFlyingSign(
     const fallen = readShare(seconds, SIGN_LEAVES, SIGN_IN_WATER)
 
     // On a wide screen it comes closer, or it would get lost.
-    const closer = 0.5 * clamp(moment.width / 390, 1, 2.4)
+    const closer = 0.5 * keepBetween(moment.width / 390, 1, 2.4)
     const pushedSign = findPushedSign(moment)
 
     return {

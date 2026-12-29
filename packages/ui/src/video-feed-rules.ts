@@ -1,4 +1,5 @@
 import { writeDuration } from './duration-text'
+import { keepBetween } from './keep-between'
 
 interface Scrub {
   startShare: number
@@ -49,7 +50,7 @@ export function readScrubShare({
 }
 
 export function keepShare(share: number): number {
-  return Math.min(Math.max(share, 0), 1)
+  return keepBetween(share, 0, 1)
 }
 
 export function writeClock(seconds: number): string {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { keepBetween } from './keep-between'
 
 // An id of a choice, the ids of many choices, typed words or a number.
 // Null is a question the person chose to skip.
@@ -158,7 +159,9 @@ export function keepInRange(
   wantedNumber: number,
   { smallest = 0, largest = 9999 }: NumberQuestion,
 ): number {
-  return Math.max(smallest, Math.min(wantedNumber, largest))
+  const most = Math.max(smallest, largest)
+
+  return keepBetween(wantedNumber, smallest, most)
 }
 
 // Reads what somebody types into a number: anything but a digit is left out.

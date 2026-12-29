@@ -8,10 +8,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { PlotSize } from './chart-scale'
 import { ChartShape } from './chart-shape'
@@ -37,6 +37,7 @@ import {
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -114,7 +115,7 @@ export function PriceRange({
     highestPrice: highestLabel,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const [storedRange, setStoredRange] = useState(defaultValue)
   const [railWidth, setRailWidth] = useState(0)
@@ -127,12 +128,8 @@ export function PriceRange({
   const lowestTarget = readPriceShare(lowest, scale)
   const highestTarget = readPriceShare(highest, scale)
 
-  const [lowestShare] = useState(function createLowestShare() {
-    return new Animated.Value(lowestTarget)
-  })
-  const [highestShare] = useState(function createHighestShare() {
-    return new Animated.Value(highestTarget)
-  })
+  const lowestShare = useAnimatedValue(lowestTarget)
+  const highestShare = useAnimatedValue(highestTarget)
 
   useEffect(
     function settleHandles() {
@@ -441,11 +438,9 @@ function RangeHandle({
   onStep,
 }: RangeHandleProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
-  const [size] = useState(function createSize() {
-    return new Animated.Value(1)
-  })
+  const size = useAnimatedValue(1)
 
   useEffect(
     function growUnderFinger() {

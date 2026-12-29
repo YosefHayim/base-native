@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -16,9 +16,7 @@ export function LocationPickerPin({ lifted }: LocationPickerPinProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(Number(lifted))
-  })
+  const lift = useAnimatedValue(Number(lifted))
 
   useEffect(
     function liftOrLand() {

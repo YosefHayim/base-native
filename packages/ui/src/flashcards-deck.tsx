@@ -28,7 +28,7 @@ import {
   readKnewFromSide,
 } from './flashcards-rules'
 import type { FlashcardsWords } from './flashcards-words'
-import { useIsRightToLeft } from './shared-direction'
+import { useRightToLeft } from './use-right-to-left'
 
 interface FlashcardsDeckProps {
   cards: readonly Flashcard[]
@@ -69,7 +69,7 @@ export function FlashcardsDeck({
   onUndo,
 }: FlashcardsDeckProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   // Only a movement needs the real width, so the cards don't wait for it.
   const [width, setWidth] = useState(USUAL_WIDTH)
   const [turnedKey, setTurnedKey] = useState<string | null>(null)

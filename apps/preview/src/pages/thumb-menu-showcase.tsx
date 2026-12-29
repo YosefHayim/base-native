@@ -7,6 +7,7 @@ import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type PictureId = 'tram' | 'river' | 'tiles' | 'hills' | 'night' | 'table'
 
@@ -147,7 +148,7 @@ export function ThumbMenuShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.grid}>
         {pictures.map(function showPicture(picture) {
@@ -223,12 +224,6 @@ function Picture({ picture, isKept }: PictureProps) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

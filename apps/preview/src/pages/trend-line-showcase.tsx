@@ -6,6 +6,7 @@ import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const days = copy.showcaseDays
 
@@ -27,7 +28,7 @@ export function TrendLineShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>
           {`${days[dayIndex]}. ${copy.showcaseLine}`}
         </Text>
@@ -83,12 +84,6 @@ function readGoodDirection(goodDirection: string) {
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

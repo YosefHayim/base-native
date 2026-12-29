@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { CallScreen, type CallStatus } from 'touchmade/call-screen'
 import type { CallKind } from 'touchmade/incoming-call-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 
 import {
   type Person,

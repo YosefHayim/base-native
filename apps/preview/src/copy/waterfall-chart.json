@@ -1,0 +1,103 @@
+{
+  "title": "Waterfall chart",
+  "description": "What made a balance rise and fall, step by step from the start to the end. The totals are counted for you.",
+  "money": "€{amount}",
+  "showcaseTitle": "Where the money went",
+  "showcaseSubtitle": "Studio account in April 2027",
+  "showcaseLabel": "Studio account in April 2027",
+  "showcaseEnd": "30 April",
+  "showcaseStart": { "name": "1 April", "amount": 6400 },
+  "showcaseSteps": [
+    { "name": "Classes", "change": 5200 },
+    { "name": "Shop", "change": 1350 },
+    { "name": "Rent", "change": -2800 },
+    { "name": "Teachers", "change": -3100 },
+    { "name": "Tax", "change": -940 }
+  ],
+  "sampleLabel": "Savings this month",
+  "sampleStart": { "name": "Before", "amount": 900 },
+  "sampleSteps": [
+    { "name": "Salary", "change": 2400 },
+    { "name": "Rent", "change": -1100 },
+    { "name": "Food", "change": -450 }
+  ],
+  "casesTitle": "Below zero, totals in between and colors",
+  "casesNote": "A balance may cross zero and come back. A total in between shows how far it is until there.",
+  "crossName": "Crossing zero",
+  "crossLine": "The thin line is zero. Before it the account is overdrawn.",
+  "crossLabel": "Account that was overdrawn",
+  "crossStart": { "name": "Monday", "amount": 320 },
+  "crossSteps": [
+    { "name": "Car repair", "change": -860 },
+    { "name": "Refund", "change": 140 },
+    { "name": "Salary", "change": 1900 }
+  ],
+  "totalName": "A total in between",
+  "totalApi": "{ name: 'Gross profit', total: true }",
+  "totalLabel": "Profit of the first quarter",
+  "totalEnd": "Net profit",
+  "totalSales": { "name": "Sales", "change": 48000 },
+  "totalGoods": { "name": "Goods", "change": -19000 },
+  "totalGross": "Gross profit",
+  "totalWages": { "name": "Wages", "change": -14500 },
+  "totalOther": { "name": "Other costs", "change": -6200 },
+  "colorsName": "Your own colors",
+  "colorsApi": "risingColor=\"#0f8a5f\" fallingColor=\"#d1435b\"",
+  "colorsLabel": "Members in May",
+  "colorsStart": { "name": "1 May", "amount": 1240 },
+  "colorsSteps": [
+    { "name": "Joined", "change": 310 },
+    { "name": "Came back", "change": 85 },
+    { "name": "Left", "change": -190 }
+  ],
+  "colorsEnd": "31 May",
+  "oneName": "One step",
+  "oneLine": "Without a start the balance begins at zero.",
+  "oneLabel": "First sale",
+  "oneSteps": [{ "name": "First sale", "change": 45 }],
+  "installCommand": "npx touchmade add waterfall-chart",
+  "manualImport": "import { WaterfallChart } from 'touchmade/waterfall-chart'",
+  "codeSample": "import { WaterfallChart } from 'touchmade/waterfall-chart'\n\nconst firstOfApril = { name: '1 April', amount: 6400 }\n\nconst april = [\n  { name: 'Classes', change: 5200 },\n  { name: 'Rent', change: -2800 },\n  { name: 'Teachers', change: -3100 },\n]\n\nfunction writeEuros(amount: number) {\n  return `€${amount}`\n}\n\nexport function StudioAccount() {\n  return (\n    <WaterfallChart\n      formatValue={writeEuros}\n      label=\"Studio account in April\"\n      start={firstOfApril}\n      steps={april}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the chart. Required."
+    },
+    {
+      "name": "steps",
+      "kind": "readonly WaterfallStep[]",
+      "notes": "The steps in order, each with a name and a change above or below zero. A step with total shows the balance so far. Required."
+    },
+    {
+      "name": "start",
+      "kind": "WaterfallStart",
+      "notes": "The name and the amount of the balance before the first step. It begins at zero without it."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes an amount. The chart adds the plus or minus of a step. Default is the plain number."
+    },
+    {
+      "name": "risingColor",
+      "kind": "string",
+      "notes": "Color of the steps that add something. Default is your main color, lightly filled."
+    },
+    {
+      "name": "fallingColor",
+      "kind": "string",
+      "notes": "Color of the steps that take something away. Default is your main color, as an outline."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<WaterfallWords>",
+      "notes": "Other words, such as the name of the last total."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

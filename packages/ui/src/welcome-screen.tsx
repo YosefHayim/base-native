@@ -10,6 +10,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -19,7 +20,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -51,8 +52,6 @@ declare module './language' {
     welcomeScreen: WelcomeWords
   }
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 interface WelcomeScreenProps {
   // One to four. Both buttons are there from the first one.
@@ -86,9 +85,7 @@ export function WelcomeScreen({
   const firstOffset = readPageOffset(0)
   const offsetPerPage = readPageOffset(1) - firstOffset
 
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(firstOffset)
-  })
+  const scrolled = useAnimatedValue(firstOffset)
 
   const turned = Animated.divide(
     Animated.subtract(scrolled, firstOffset),

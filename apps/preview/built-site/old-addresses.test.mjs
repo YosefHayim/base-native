@@ -6,6 +6,12 @@ const movedPages = [
   { oldName: 'sonner', newName: 'toast', title: 'Toast' },
   { oldName: 'bottom-sheet', newName: 'sheet', title: 'Sheet' },
   { oldName: 'drawer', newName: 'sheet', title: 'Sheet' },
+  {
+    oldName: 'card-header',
+    newName: 'profile-header',
+    title: 'Profile header',
+  },
+  { oldName: 'badge-group', newName: 'badge-link', title: 'Badge link' },
 ]
 
 let site

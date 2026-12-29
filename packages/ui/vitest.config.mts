@@ -18,8 +18,5 @@ export default defineConfig({
   },
   test: {
     setupFiles: ['./default-design.ts'],
-    deps: {
-      inline: ['react-native', 'react-native-svg'],
-    },
   },
 })

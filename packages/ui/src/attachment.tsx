@@ -110,9 +110,9 @@ export function Attachment({
 
   return (
     <Entrance preset={entrance}>
-      <sharedAttachment.Provider value={{ phase: status, size }}>
+      <SharedAttachment value={{ phase: status, size }}>
         <View style={attachmentLook}>{children}</View>
-      </sharedAttachment.Provider>
+      </SharedAttachment>
     </Entrance>
   )
 }
@@ -163,7 +163,7 @@ export function AttachmentContent({ children, style }: AttachmentContentProps) {
 
 export function AttachmentTitle({ children, style }: AttachmentTitleProps) {
   const looks = useLooks(describeLooks)
-  const attachmentShare = useContext(sharedAttachment)
+  const attachmentShare = useContext(SharedAttachment)
   const chosenTitleSize = pickAttachmentTextSize(attachmentShare.size, looks)
   const titleLook = [looks.title, chosenTitleSize, style]
   const titleLineCount = 1
@@ -180,7 +180,7 @@ export function AttachmentDescription({
   style,
 }: AttachmentDescriptionProps) {
   const looks = useLooks(describeLooks)
-  const attachmentShare = useContext(sharedAttachment)
+  const attachmentShare = useContext(SharedAttachment)
   const chosenColor = pickDescriptionColor(attachmentShare.phase, looks)
   const descriptionLook = [looks.description, chosenColor, style]
   const descriptionLineCount = 1
@@ -462,7 +462,7 @@ function pickDescriptionColor(
 }
 
 // A View does not pass the phase or the size down to its text.
-const sharedAttachment = createContext<AttachmentShare>({
+const SharedAttachment = createContext<AttachmentShare>({
   phase: 'done',
   size: 'md',
 })

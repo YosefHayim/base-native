@@ -5,6 +5,7 @@ import { PaginationNumbered } from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Order {
   name: string
@@ -24,19 +25,15 @@ export function PaginationShowcase() {
 
   const viewport = useWindowDimensions()
   let pagerLook = looks.pager
-  let previousLabel = copy.previous
-  let nextLabel = copy.next
 
   // Narrow screens show arrows only, which sit less far in than the words.
   if (viewport.width < 480) {
     pagerLook = looks.pagerNarrow
-    previousLabel = ''
-    nextLabel = ''
   }
 
   return (
     <View style={looks.sheet}>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.orders}>{shownOrders.map(showOrder)}</View>
 
@@ -44,10 +41,10 @@ export function PaginationShowcase() {
         <PaginationNumbered
           currentLabel={currentPage}
           framed={false}
-          nextLabel={nextLabel}
+          nextLabel={copy.next}
           onPageChange={setCurrentPage}
           pageLabels={copy.showcasePages}
-          previousLabel={previousLabel}
+          previousLabel={copy.previous}
           showBreak={false}
         />
       </View>
@@ -82,12 +79,6 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   pager: {
     marginHorizontal: -21,

@@ -5,6 +5,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -43,9 +44,7 @@ export function DigitReel({
   const [firstDigit] = useState(pickFirstDigit(digit, startsAtZero))
   const reelTarget = useRef(firstDigit)
   const isRolling = useRef(false)
-  const [reelPosition] = useState(function createReelPosition() {
-    return new Animated.Value(firstDigit)
-  })
+  const reelPosition = useAnimatedValue(firstDigit)
 
   useEffect(
     function rollToDigit() {

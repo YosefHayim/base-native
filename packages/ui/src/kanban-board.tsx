@@ -22,7 +22,6 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
@@ -74,6 +73,7 @@ import {
 import { useListScroll } from './reorder-list-scroll'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { KanbanCard, KanbanColumn, KanbanMove } from './kanban-board-rules'
@@ -160,7 +160,7 @@ export function KanbanBoard<Card extends KanbanCard>({
   })
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedCards, setStoredCards] = useState(defaultCards)
   const [heights, setHeights] = useState<CardHeights>(new Map())
   const [frameWidth, setFrameWidth] = useState(0)

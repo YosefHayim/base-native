@@ -1,15 +1,35 @@
 import copy from '@/copy/address-search.json'
+import placeCopy from '@/copy/my-place.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { AddressSearchPage } from '@/pages/address-search-page'
+import { addressSearchPlayground } from '@/docs/playgrounds/address-search'
+import { AddressSearchPreview } from '@/pages/address-search-preview'
+import { AddressSearchShowcase } from '@/pages/address-search-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Address search',
+    copy.title,
     '/components/address-search',
     copy.description,
   )
 }
 
-export default function AddressSearchRoute() {
-  return <AddressSearchPage />
+export default function AddressSearchPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={addressSearchPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
+      }}
+      showcase={<AddressSearchShowcase />}
+      title={copy.title}
+    >
+      <AddressSearchPreview />
+    </ComponentPage>
+  )
 }

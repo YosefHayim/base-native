@@ -6,6 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { SortableGrid, type SortableGridItem } from 'touchmade/sortable-grid'
 
 import { SortableGridShowcase } from '@/pages/sortable-grid-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Sortable grid',
@@ -64,15 +65,6 @@ function showRoomsRightToLeft() {
       <RoomPhotos />
     </DirectionProvider>
   )
-}
-
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 function readMiddle(element: HTMLElement) {

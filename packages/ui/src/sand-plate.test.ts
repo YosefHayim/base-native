@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import { readFigureHeight } from './sand-plate-figures'
 import { createSand, moveSand, type Sand } from './sand-plate-grains'
 import { drawSand, SHEET_SIDE } from './sand-plate-picture'
@@ -21,11 +21,9 @@ interface Conversation {
 }
 
 function play(sand: Sand, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    moveSand(sand, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    moveSand(sand, { state, level, ...frame })
+  })
 }
 
 function readShareOnStillLines(sand: Sand): number {

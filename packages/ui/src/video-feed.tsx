@@ -8,7 +8,6 @@ import {
 } from 'react'
 import {
   Animated,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
@@ -17,12 +16,12 @@ import {
   type ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
@@ -30,6 +29,7 @@ import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { ClipPage, type FeedClip } from './video-feed-clip'
 import { isNearClip, pickClipIndex } from './video-feed-rules'
@@ -128,7 +128,7 @@ export function VideoFeed<Clip extends FeedClip>({
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [storedPlaying, setStoredPlaying] = useState(defaultPlaying)
   const [size, setSize] = useState({ width: 0, height: height ?? FIRST_HEIGHT })
@@ -146,9 +146,7 @@ export function VideoFeed<Clip extends FeedClip>({
   const isPlaying = playing ?? storedPlaying
   const lastIndex = clips.length - 1
 
-  const [scroll] = useState(function createScroll() {
-    return new Animated.Value(shownIndex * size.height)
-  })
+  const scroll = useAnimatedValue(shownIndex * size.height)
 
   // The clip was changed by the app, or the feed got another height.
   useEffect(
@@ -385,17 +383,6 @@ function ArrowButton({ icon, label, disabled, onPress }: ArrowButtonProps) {
       <Icon color={design.viewerInk} height={18} name={icon} width={18} />
     </Pressable>
   )
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const FIRST_HEIGHT = 560

@@ -6,6 +6,7 @@ import { TypingDots } from 'touchmade/typing-dots'
 import copy from '@/copy/typing-dots.json'
 import { TypingDotsPreview } from '@/pages/typing-dots-preview'
 import { TypingDotsShowcase } from '@/pages/typing-dots-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Typing dots',
@@ -80,11 +81,7 @@ async function keepsItsWidth({ canvas }: PlayStep) {
   expect(dotsWidth).toBeGreaterThan(0)
 
   // The dots measure themselves one frame after they are drawn.
-  await new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
+  await waitForTwoFrames()
 
   expect(fold?.getBoundingClientRect().width).toBeCloseTo(dotsWidth, 0)
 }

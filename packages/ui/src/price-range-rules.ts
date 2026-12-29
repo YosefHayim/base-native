@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // The lowest price somebody pays, then the highest.
 export type PriceRangeValue = readonly [number, number]
 
@@ -30,7 +32,7 @@ interface TypedPrice {
 }
 
 export function clampPrice(price: number, { min, max }: PriceScale): number {
-  return Math.min(max, Math.max(min, price))
+  return keepBetween(price, min, max)
 }
 
 export function readPriceShare(price: number, scale: PriceScale): number {

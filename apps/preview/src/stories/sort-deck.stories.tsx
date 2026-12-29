@@ -3,6 +3,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/sort-deck.json'
 import { SortDeckShowcase } from '@/pages/sort-deck-showcase'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Sort deck',
@@ -42,16 +43,8 @@ async function throwAndUndo({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('6 left')).toBeVisible()
 }
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 async function dragTopCard({ canvas }: PlayStep, distance: number) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const card = canvas.getAllByText(right.slice(0), { exact: true })[0]
 
@@ -69,13 +62,13 @@ async function dragTopCard({ canvas }: PlayStep, distance: number) {
     clientX: startX,
     clientY: startY,
   })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseMove(card, {
     buttons: 1,
     clientX: endX,
     clientY: startY,
   })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseUp(card, { clientX: endX, clientY: startY })
 }
 
@@ -83,9 +76,7 @@ async function dragFarAndShort(step: PlayStep) {
   await dragTopCard(step, 20)
   await expect(step.canvas.getByText('6 left')).toBeVisible()
 
-  await new Promise(function afterSpringBack(resolve) {
-    setTimeout(resolve, 500)
-  })
+  await wait(500)
   await dragTopCard(step, 220)
 
   await waitFor(async function expectOneDecided() {

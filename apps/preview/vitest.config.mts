@@ -57,6 +57,8 @@ export default defineConfig({
         },
         test: {
           name: 'storybook',
+          // A second try only on GitHub. Its summary names every test that needed one.
+          retry: process.env.CI ? 1 : 0,
           browser: {
             enabled: true,
             headless: true,

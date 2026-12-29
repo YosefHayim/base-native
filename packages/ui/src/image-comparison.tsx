@@ -15,6 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import { keepBetween } from './keep-between'
 import { Text } from './text'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -384,7 +385,7 @@ function readFullWidth(percent: number): DimensionValue {
 export function keepInRange(percent: number): number {
   const roundedPercent = Math.round(percent * 10) / 10
 
-  return Math.min(100, Math.max(0, roundedPercent))
+  return keepBetween(roundedPercent, 0, 100)
 }
 
 export function dragHandle({

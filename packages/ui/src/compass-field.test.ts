@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-
+import { playFrames } from '../play-frames'
 import {
   createNeedleField,
   moveNeedles,
@@ -25,11 +25,9 @@ interface Conversation {
 }
 
 function play(field: NeedleField, { state, level, seconds }: Conversation) {
-  const step = 1 / 60
-
-  for (const frame of Array(Math.round(seconds / step)).keys()) {
-    moveNeedles(field, { state, level, seconds: frame * step, step })
-  }
+  playFrames(seconds, function moveOneFrame(frame) {
+    moveNeedles(field, { state, level, ...frame })
+  })
 }
 
 function countNeedlesPointingUp(field: NeedleField): number {

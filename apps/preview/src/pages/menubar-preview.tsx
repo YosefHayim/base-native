@@ -7,7 +7,6 @@ import {
   MenubarItem,
   MenubarLabel,
   MenubarMenu,
-  MenubarPortal,
   MenubarRadioGroup,
   MenubarRadioItem,
   MenubarSeparator,
@@ -51,51 +50,47 @@ export function MenubarPreview() {
             <MenubarMenu>
               <MenubarTrigger>{copy.file}</MenubarTrigger>
 
-              <MenubarPortal>
-                <MenubarContent>
-                  <MenubarGroup>
-                    <MenubarItem>
-                      {copy.newTab}
+              <MenubarContent>
+                <MenubarGroup>
+                  <MenubarItem>
+                    {copy.newTab}
 
-                      <MenubarShortcut>{copy.newTabShortcut}</MenubarShortcut>
-                    </MenubarItem>
+                    <MenubarShortcut>{copy.newTabShortcut}</MenubarShortcut>
+                  </MenubarItem>
 
-                    <MenubarCheckboxItem
-                      checked={isBookmarksShown}
-                      onCheckedChange={handleBookmarksChange}
-                    >
-                      {copy.showBookmarks}
-                    </MenubarCheckboxItem>
+                  <MenubarCheckboxItem
+                    checked={isBookmarksShown}
+                    onCheckedChange={handleBookmarksChange}
+                  >
+                    {copy.showBookmarks}
+                  </MenubarCheckboxItem>
 
-                    <MenubarSeparator />
+                  <MenubarSeparator />
 
-                    <MenubarLabel>{copy.accountLabel}</MenubarLabel>
+                  <MenubarLabel>{copy.accountLabel}</MenubarLabel>
 
-                    <MenubarSub>
-                      <MenubarSubTrigger>{copy.share}</MenubarSubTrigger>
+                  <MenubarSub>
+                    <MenubarSubTrigger>{copy.share}</MenubarSubTrigger>
 
-                      <MenubarSubContent>
-                        <MenubarItem>{copy.emailLink}</MenubarItem>
-                      </MenubarSubContent>
-                    </MenubarSub>
-                  </MenubarGroup>
-                </MenubarContent>
-              </MenubarPortal>
+                    <MenubarSubContent>
+                      <MenubarItem>{copy.emailLink}</MenubarItem>
+                    </MenubarSubContent>
+                  </MenubarSub>
+                </MenubarGroup>
+              </MenubarContent>
             </MenubarMenu>
 
             <MenubarMenu>
               <MenubarTrigger>{copy.view}</MenubarTrigger>
 
-              <MenubarPortal>
-                <MenubarContent>
-                  <MenubarRadioGroup
-                    value={pickedLayout}
-                    onValueChange={handleLayoutChange}
-                  >
-                    {LAYOUT_CHOICES.map(showLayoutChoice)}
-                  </MenubarRadioGroup>
-                </MenubarContent>
-              </MenubarPortal>
+              <MenubarContent>
+                <MenubarRadioGroup
+                  value={pickedLayout}
+                  onValueChange={handleLayoutChange}
+                >
+                  {LAYOUT_CHOICES.map(showLayoutChoice)}
+                </MenubarRadioGroup>
+              </MenubarContent>
             </MenubarMenu>
           </Menubar>
         </SampleCase>

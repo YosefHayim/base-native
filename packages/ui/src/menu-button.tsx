@@ -68,7 +68,7 @@ interface ItemFace {
   pressed: boolean
 }
 
-const sharedChooseRow = createContext(function runWithoutMenu(
+const SharedChooseRow = createContext(function runWithoutMenu(
   runRow: () => void,
 ) {
   runRow()
@@ -164,7 +164,7 @@ export function MenuButton({
       </Pressable>
 
       {needsWindow && (
-        <sharedChooseRow.Provider value={chooseRow}>
+        <SharedChooseRow value={chooseRow}>
           <MenuWindow
             bottomInset={bottomInset}
             buttonRef={buttonRef}
@@ -184,7 +184,7 @@ export function MenuButton({
           >
             {children}
           </MenuWindow>
-        </sharedChooseRow.Provider>
+        </SharedChooseRow>
       )}
     </Entrance>
   )
@@ -199,7 +199,7 @@ export function MenuButtonItem({
   style,
 }: MenuButtonItemProps) {
   const rowLooks = useLooks(describeRowLooks)
-  const chooseRow = useContext(sharedChooseRow)
+  const chooseRow = useContext(SharedChooseRow)
   let role: 'button' | 'link' = 'button'
 
   if (href != null) {

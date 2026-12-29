@@ -4,6 +4,7 @@ import {
   Platform,
   StyleSheet,
   type TextInputInstance,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -52,8 +53,8 @@ export function EmailCodeField({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [isFocused, setIsFocused] = useState(false)
-  const [closing] = useState(makeRestingValue)
-  const [shake] = useState(makeRestingValue)
+  const closing = useAnimatedValue(0)
+  const shake = useAnimatedValue(0)
 
   useEffect(
     function closeStrokes() {
@@ -158,10 +159,6 @@ function CodeDigit({ digit, isInUse, isNext, isWrong }: CodeDigitProps) {
       />
     </View>
   )
-}
-
-function makeRestingValue() {
-  return new Animated.Value(0)
 }
 
 // A code is read from the left in every language. A phone reads this from the

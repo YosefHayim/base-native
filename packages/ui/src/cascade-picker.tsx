@@ -10,6 +10,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputKeyPressEvent,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -583,12 +584,8 @@ function SlidingColumn({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(0)
-  })
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(1)
-  })
+  const shift = useAnimatedValue(0)
+  const opacity = useAnimatedValue(1)
   const lastStep = useRef(fromStep)
 
   useEffect(

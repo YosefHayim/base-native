@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -13,6 +13,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
@@ -142,12 +143,8 @@ export function SpeedDial({
   )
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const [reveal] = useState(function createReveal() {
-    return new Animated.Value(pickReveal(isOpen))
-  })
-  const [rise] = useState(function createRise() {
-    return new Animated.Value(pickRise(isOpen))
-  })
+  const reveal = useAnimatedValue(pickReveal(isOpen))
+  const rise = useAnimatedValue(pickRise(isOpen))
 
   useEffect(
     function playReveal() {
@@ -511,16 +508,6 @@ function pickRise(isOpen: boolean): number {
   }
 
   return RISE_DISTANCE
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

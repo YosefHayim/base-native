@@ -10,6 +10,7 @@ import {
   studioNow,
 } from '@/pages/event-calendar-events'
 import { EventCalendarShowcase } from '@/pages/event-calendar-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Event calendar',
@@ -21,17 +22,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
-
-function waitForFrame() {
-  return new Promise(function resolveLater(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
-async function waitForDrawing() {
-  await waitForFrame()
-  await waitForFrame()
-}
 
 function describeDragDown(target: HTMLElement, movedDown: number) {
   const place = target.getBoundingClientRect()
@@ -51,7 +41,7 @@ function describeDragDown(target: HTMLElement, movedDown: number) {
 }
 
 async function movesAnEvent({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const glazing = canvas.getByRole('button', { name: /^Glaze class/ })
 
@@ -63,7 +53,7 @@ async function movesAnEvent({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const lunch = canvas.getByRole('button', { name: /^Team lunch/ })
 
@@ -74,7 +64,7 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function hidesACalendar({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await userEvent.click(canvas.getByRole('checkbox', { name: 'School' }))
   await expect(
     canvas.queryByRole('button', { name: /^School trip/ }),
@@ -92,11 +82,11 @@ function showFamily() {
 }
 
 async function opensAFullDay({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await userEvent.click(
     canvas.getByRole('button', { name: /^\d more, Wednesday, March 17/ }),
   )
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   await expect(canvas.getByRole('tab', { name: 'Day' })).toHaveAttribute(
     'aria-selected',
@@ -122,7 +112,7 @@ function showReadOnly() {
 }
 
 async function staysWhereItIs({ canvas }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(canvas.queryByRole('button', { name: /^Dentist/ })).toBeNull()
 }
 
@@ -154,7 +144,7 @@ function showOnLockedPage() {
 }
 
 async function locksThePageOnlyWhileHeld({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const dentist = canvas.getByRole('button', { name: /^Dentist/ })
   const drag = describeDragDown(dentist, 32)
@@ -169,7 +159,7 @@ async function locksThePageOnlyWhileHeld({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Page is locked')).toBeVisible()
 
   canvas.getByRole('button', { name: 'Hide calendar' }).click()
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(canvas.queryByText('Page is locked')).toBeNull()
 }
 
@@ -217,7 +207,7 @@ function showCalendarOfApp() {
 }
 
 async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const dentist = canvas.getByRole('button', { name: /^Dentist/ })
   const wordsBefore = dentist.getAttribute('aria-label') ?? ''

@@ -14,6 +14,7 @@ import {
   exampleMessages,
   noa,
 } from '@/docs/conversation-example'
+import { wait, waitForFrame } from '@/stories/wait'
 
 const meta = {
   title: 'Conversation screen',
@@ -438,9 +439,7 @@ function turnWheelDown(scroller: HTMLElement, distance: number) {
 // Longer than the list waits before it checks whether it arrived. A new list
 // knows its own height by then too, and glides instead of jumping.
 async function waitUntilArrived() {
-  await new Promise(function wait(resolve) {
-    setTimeout(resolve, 600)
-  })
+  await wait(600)
 }
 
 async function scrollAwayFromQuote({ canvas }: PlayStep) {
@@ -886,12 +885,6 @@ function ignoreMessage() {}
 
 const LOOKED_AT_MILLISECONDS = 700
 
-function waitForNextFrame() {
-  return new Promise(function nextFrame(finish) {
-    requestAnimationFrame(finish)
-  })
-}
-
 // Everything new fits on the screen, so it opens at the newest message.
 async function openWithoutJump({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
@@ -902,7 +895,7 @@ async function openWithoutJump({ canvas, userEvent }: PlayStep) {
   const openedAt = performance.now()
 
   while (performance.now() - openedAt < LOOKED_AT_MILLISECONDS) {
-    await waitForNextFrame()
+    await waitForFrame()
 
     if (getComputedStyle(scroller).opacity == '1') {
       seenPlaces.add(Math.round(scroller.scrollTop))

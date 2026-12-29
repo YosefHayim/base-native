@@ -1,5 +1,12 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  Platform,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -120,9 +127,7 @@ export function useMovingNumber({
   useNativeDriver,
 }: MovingNumber) {
   const timeScale = useTimeScale()
-  const [movingNumber] = useState(function createMovingNumber() {
-    return new Animated.Value(start)
-  })
+  const movingNumber = useAnimatedValue(start)
 
   useEffect(
     function moveToTarget() {

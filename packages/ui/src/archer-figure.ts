@@ -1,6 +1,6 @@
+import { keepBetween } from './keep-between'
 import { type KidPlace, type KidStance, placeKid } from './kid-stance'
 import {
-  clamp,
   drawLine,
   mix,
   mixPoints,
@@ -128,7 +128,7 @@ function drawBow(
   { grip, nock, angle, drawn }: Bow,
   scale: number,
 ): SceneShape[] {
-  const bend = clamp(drawn, -0.3, 1)
+  const bend = keepBetween(drawn, -0.3, 1)
   const tipBack = -STRING_AT_REST - TIPS_COME_BACK * bend
   const tipAside = HALF_BOW - TIPS_COME_TOGETHER * bend
 
@@ -178,8 +178,8 @@ export function drawHeadband(
   const front = moveAlongAngle(middle, across, headRadius * 0.94)
 
   const left = {
-    x: clamp((headBefore.x - head.x) / scale, -9, 9),
-    y: clamp((headBefore.y - head.y) / scale, -9, 9),
+    x: keepBetween((headBefore.x - head.x) / scale, -9, 9),
+    y: keepBetween((headBefore.y - head.y) / scale, -9, 9),
   }
 
   function drawLooseEnd(order: number): string {

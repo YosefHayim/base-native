@@ -47,11 +47,6 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
-      "name": "MenubarPortal children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
       "name": "MenubarMenu children",
       "kind": "ReactNode",
       "notes": "What the control draws."

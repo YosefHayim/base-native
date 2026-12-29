@@ -1,12 +1,6 @@
+import { keepBetween } from './keep-between'
 import { type Eye, type PointInSpace, seePoint, toRadians } from './scene-depth'
-import {
-  clamp,
-  drawLine,
-  mix,
-  mixPoints,
-  readShare,
-  round,
-} from './scene-motion'
+import { drawLine, mix, mixPoints, readShare, round } from './scene-motion'
 import { type Box, drawPolygon, type Point } from './spread-outlines'
 import type { SceneGradient, SceneShape } from './theme-scene'
 
@@ -302,7 +296,7 @@ export function drawShadowOnPage(
 
   return layers.flatMap(function drawLayer(layer): SceneShape[] {
     const share = (layer + 0.5) / PAGE_SHADOW_LAYERS
-    const reach = clamp(mix(fullUntil, goneAt, share), 0, 1) * height
+    const reach = keepBetween(mix(fullUntil, goneAt, share), 0, 1) * height
 
     if (reach == 0) {
       return []
@@ -364,7 +358,7 @@ export function drawMovingHalf(
     freeEdge.y = crease.y
   }
 
-  const roundPart = clamp(ROUND_CREASE / length, 0.02, 0.3)
+  const roundPart = keepBetween(ROUND_CREASE / length, 0.02, 0.3)
   const bending = Math.sin(toRadians(angle))
   const face = drawOnView(view, faceCorners)
 

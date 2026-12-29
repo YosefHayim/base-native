@@ -5,7 +5,7 @@ import {
   useContext,
   useState,
 } from 'react'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import { NO_INSETS, type ScreenInsets } from 'touchmade/screen-insets'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import type { MovesLike } from '@/walks/screen-movements'
@@ -32,8 +32,6 @@ interface WalkPhoneProps {
   hint?: string
   showWalk: (settings: WalkSettings) => ReactNode
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 // A phone with a small living app on it. Whoever has walked away from its first
 // screen can start again.

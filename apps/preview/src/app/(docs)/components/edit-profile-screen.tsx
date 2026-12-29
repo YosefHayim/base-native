@@ -1,15 +1,37 @@
 import copy from '@/copy/edit-profile-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { EditProfileScreenPage } from '@/pages/edit-profile-screen-page'
+import { editProfileScreenPlayground } from '@/docs/playgrounds/edit-profile-screen'
+import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
+import { EditProfileScreenPreview } from '@/pages/edit-profile-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Edit profile screen',
+    copy.title,
     '/components/edit-profile-screen',
     copy.description,
   )
 }
 
-export default function EditProfileScreenRoute() {
-  return <EditProfileScreenPage />
+export default function EditProfileScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={editProfileScreenPlayground}
+      reference={{
+        apiRows: [
+          ...copy.api,
+          ...describeWords('EditProfileWords', copy.words),
+        ],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SettingsPhone startsAt="edit-profile" />}
+      title={copy.title}
+    >
+      <EditProfileScreenPreview />
+    </ComponentPage>
+  )
 }

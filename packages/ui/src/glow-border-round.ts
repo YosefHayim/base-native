@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useFadeScale } from './use-reduced-motion'
@@ -32,9 +32,7 @@ export function useGlow({ active, once, roundMilliseconds, onEnd }: GlowPlan) {
 
   const isShown = active && round.isOver == false
   const [isPresent, setIsPresent] = useState(isShown)
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(0)
-  })
+  const opacity = useAnimatedValue(0)
 
   if (isShown && isPresent == false) {
     setIsPresent(true)

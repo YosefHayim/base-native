@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -18,7 +19,6 @@ import {
   BUTTON_SIDE,
   findChapter,
   formatPlayTime,
-  keepBetween,
   needsLowerRow,
   PLAY_SIDE,
   pickNextSpeed,
@@ -36,6 +36,7 @@ import { englishAudioPlayerWords } from './audio-player-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -525,9 +526,7 @@ function SkipButton({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(0)
-  })
+  const turn = useAnimatedValue(0)
 
   let turnedDegrees = '50deg'
 

@@ -12,6 +12,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
@@ -74,13 +75,9 @@ export function ReorderRow({
   const hasFirstPlace = useRef(false)
   const [isOnTop, setIsOnTop] = useState(lifted)
 
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(0)
-  })
+  const lift = useAnimatedValue(0)
 
   // A row that was let go stays above the others until it has landed.
   if (lifted && isOnTop == false) {
@@ -169,6 +166,7 @@ export function ReorderRow({
           looks.card,
           layout == 'row' && grip != null && looks.wholeGrip,
           lifted && looks.liftedCard,
+          lifted && layout == 'row' && looks.liftedWholeRow,
         ]}
         {...(layout == 'row' && grip)}
       >
@@ -197,9 +195,7 @@ export function ReorderRow({
 export function ReorderGap({ top, height }: GapProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
   useEffect(
     function moveAlong() {
@@ -304,6 +300,10 @@ function describeLooks(design: Design) {
     },
     liftedCard: {
       borderColor: design.switchTrack,
+    },
+    // No dots change their color here, so the border shows which row waits.
+    liftedWholeRow: {
+      borderColor: design.primaryInk,
     },
     wholeGrip: {
       cursor: 'pointer',

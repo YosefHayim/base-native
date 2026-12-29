@@ -22,6 +22,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -58,7 +59,6 @@ import {
   readPanelPicture,
   type ShapeFrame,
 } from './growing-shape'
-import { useIsRightToLeft } from './moving-marker'
 import { canUseNativeDriver } from './native-driver'
 import type { PanelKeys, SidewaysStep } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
@@ -68,6 +68,7 @@ import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 import { WindowBackdrop } from './window-backdrop'
 import { useWindowTop, WindowTop } from './window-top'
@@ -185,7 +186,7 @@ function OpenPanel({
 }: OpenPanelProps) {
   const looks = useLooks(describeLooks)
   const { surface } = useLooks(describePanelLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const isLiquid = useSelectionMotion() == 'liquid'
   const strength = useMarkerStrength()
@@ -662,9 +663,7 @@ function OpenPanel({
         ref={cardNode}
         style={shownLooks.card}
       >
-        <sharedMarkedRow.Provider value={markedRow}>
-          {rows}
-        </sharedMarkedRow.Provider>
+        <SharedMarkedRow value={markedRow}>{rows}</SharedMarkedRow>
       </Animated.View>
     </View>
   )
@@ -759,7 +758,7 @@ function PressBeside({ standing, onPress }: PressBesideProps) {
 }
 
 // The row that the keys chose while the focus stays in a field.
-export const sharedMarkedRow = createContext<string | null>(null)
+export const SharedMarkedRow = createContext<string | null>(null)
 
 function isSameStanding(one: Standing, other: Standing): boolean {
   return (
@@ -874,9 +873,7 @@ const FADE_DISTANCE = 8
 function useClassicFade(isClassic: boolean, style: StyleProp<ViewStyle>) {
   const timeScale = useTimeScale()
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function fadeIn() {

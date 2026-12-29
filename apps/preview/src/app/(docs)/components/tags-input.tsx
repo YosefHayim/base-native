@@ -1,15 +1,33 @@
 import copy from '@/copy/tags-input.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { TagsInputPage } from '@/pages/tags-input-page'
+import { tagsInputPlayground } from '@/docs/playgrounds/tags-input'
+import { TagsInputPreview } from '@/pages/tags-input-preview'
+import { TagsInputShowcase } from '@/pages/tags-input-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Tags input',
+    copy.title,
     '/components/tags-input',
     copy.description,
   )
 }
 
-export default function TagsInputRoute() {
-  return <TagsInputPage />
+export default function TagsInputPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tagsInputPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TagsInputShowcase />}
+      title={copy.title}
+    >
+      <TagsInputPreview />
+    </ComponentPage>
+  )
 }

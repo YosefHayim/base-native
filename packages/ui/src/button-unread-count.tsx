@@ -1,25 +1,18 @@
 import {
   type ComponentRef,
-  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
-import {
-  I18nManager,
-  Platform,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import { ButtonCountDrop, type CountDropWay } from './button-count-drop'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { sharedDirection } from './shared-direction'
 import { UnreadCount } from './unread-count'
 import { hasRoomBeside, readCountOverhang } from './unread-count-room'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ButtonUnreadCountProps {
   count: number | null
@@ -89,7 +82,7 @@ export function ButtonUnreadCount({
   )
 
   const { width: screenWidth } = useWindowDimensions()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const button = useRef<ComponentRef<typeof View>>(null)
   const [hasRoom, setHasRoom] = useState(true)
   const overhang = readCountOverhang(count ?? 0)
@@ -184,17 +177,6 @@ function readArrivalMilliseconds(way: CountDropWay): number {
 }
 
 const DROP_MILLISECONDS = 420
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
