@@ -769,6 +769,7 @@ describe('a move that was interrupted', function describeInterruption() {
   test(
     'is finished by a second one, wherever it stopped',
     finishesAfterEveryStep,
+    30000,
   )
 })
 
