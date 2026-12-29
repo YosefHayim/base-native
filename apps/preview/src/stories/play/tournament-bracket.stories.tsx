@@ -1,8 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { DirectionProvider } from 'touchmade/direction'
+import {
+  type BracketRound,
+  TournamentBracket,
+} from 'touchmade/tournament-bracket'
 
+import {
+  finishedCup,
+  summerCup,
+} from '@/examples/play/tournament-bracket-example'
 import { TournamentBracketExamples } from '@/examples/play/tournament-bracket-examples'
 import { TournamentBracketShowcase } from '@/examples/play/tournament-bracket-showcase'
 
@@ -54,9 +64,67 @@ async function onlyTheOpenRoundIsHeard({ canvas }: PlayStep) {
   await waitFor(async function isMeasured() {
     await expect(canvas.getAllByRole('list')).toHaveLength(1)
   })
+  await waitFor(async function isSeen() {
+    await expect(
+      canvas.getByRole('list', { name: 'Quarter-finals' }),
+    ).toBeVisible()
+  })
+}
+
+// In a browser a swipe with a mouse ends with a click as well.
+async function swipesWithoutAPress({ canvas, userEvent }: PlayStep) {
+  const match = await canvas.findByRole('button', {
+    name: /^Harbor City against/,
+  })
+  const { left, top } = match.getBoundingClientRect()
+
+  function readSpot(moved: number) {
+    const across = left + 250 - moved
+    const down = top + 20
+
+    return { clientX: across, pageX: across, clientY: down, pageY: down }
+  }
+
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: match, coords: readSpot(0) },
+    { target: match, coords: readSpot(60) },
+    { target: match, coords: readSpot(220) },
+    { keys: '[/MouseLeft]', target: match, coords: readSpot(220) },
+  ])
+
+  await waitFor(async function isTurned() {
+    await expect(
+      canvas.getByRole('tab', { name: 'Semi-finals' }),
+    ).toHaveAttribute('aria-selected', 'true')
+  })
+  await expect(match).toHaveAccessibleName(/^Harbor City against/)
+}
+
+function LateMatches() {
+  const [rounds, setRounds] = useState<readonly BracketRound[]>([])
+
+  function load() {
+    setRounds([...finishedCup.slice(0, 1), ...summerCup.slice(1)])
+  }
+
+  return (
+    <View style={looks.phone}>
+      <TournamentBracket entrance="none" label="Late" rounds={rounds} />
+      <Button label="Load" onPress={load} />
+    </View>
+  )
+}
+
+function showLateMatches() {
+  return <LateMatches />
+}
+
+async function opensWhereItIsNow({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('No matches yet')).toBeInTheDocument()
+  await userEvent.click(canvas.getByRole('button', { name: 'Load' }))
   await expect(
-    canvas.getByRole('list', { name: 'Quarter-finals' }),
-  ).toBeVisible()
+    await canvas.findByRole('tab', { name: 'Semi-finals' }),
+  ).toHaveAttribute('aria-selected', 'true')
 }
 
 async function closesUpTheNextRound({ canvas, userEvent }: PlayStep) {
@@ -112,6 +180,13 @@ export const WinnersGoOn: Story = { play: winnersGoOn }
 export const WaitsForBothTeams: Story = { play: waitsForBothTeams }
 
 export const OnlyTheOpenRoundIsHeard: Story = { play: onlyTheOpenRoundIsHeard }
+
+export const SwipesWithoutAPress: Story = { play: swipesWithoutAPress }
+
+export const OpensWhereItIsNow: Story = {
+  render: showLateMatches,
+  play: opensWhereItIsNow,
+}
 
 export const ClosesUpTheNextRound: Story = { play: closesUpTheNextRound }
 

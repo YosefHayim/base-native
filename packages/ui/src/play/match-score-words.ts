@@ -113,6 +113,17 @@ export function writeStatus({
     return words.lastKnown
   }
 
+  // While they still take their kicks too: the clock has stopped by then.
+  if (
+    shootout != null &&
+    status != 'stopped' &&
+    readShownScore(match) != null
+  ) {
+    return words.shootout
+      .replace('{home}', writePoints(countKicks(shootout.home), locale))
+      .replace('{away}', writePoints(countKicks(shootout.away), locale))
+  }
+
   switch (status) {
     case 'scheduled':
       return start ?? words.noTime
@@ -124,12 +135,6 @@ export function writeStatus({
       return clock ?? words.break
 
     case 'finished':
-      if (shootout != null) {
-        return words.shootout
-          .replace('{home}', writePoints(countKicks(shootout.home), locale))
-          .replace('{away}', writePoints(countKicks(shootout.away), locale))
-      }
-
       return writeEnding(ending, words)
 
     case 'postponed':
@@ -168,6 +173,10 @@ function writeEnding(ending: Match['ending'], words: MatchScoreWords): string {
 
 // 1,204 runs in one country are 1.204 in another.
 export function writePoints(points: number, locale: string | undefined) {
+  if (Number.isFinite(points) == false) {
+    return '–'
+  }
+
   return points.toLocaleString(locale, { numberingSystem: 'latn' })
 }
 
@@ -234,7 +243,9 @@ export function writeSpokenMatch(matchToSay: MatchToSay): string {
   const spokenParts = [writeSpokenScore(matchToSay), writeStatus(matchToSay)]
   const winningSide = readWinner(match)
 
-  if (match.status == 'live' && match.clock != null && isConnected) {
+  const saysMoreThanLive = match.clock != null || match.shootout != null
+
+  if (match.status == 'live' && saysMoreThanLive && isConnected) {
     spokenParts.push(words.live)
   }
 
@@ -242,6 +253,11 @@ export function writeSpokenMatch(matchToSay: MatchToSay): string {
     const winner = readTeamName(match[winningSide], unknownTeams[winningSide])
 
     spokenParts.push(words.winner.replace('{team}', winner))
+  }
+
+  // Without a score the parts aren't drawn either.
+  if (readShownScore(match) == null) {
+    return spokenParts.join(', ')
   }
 
   for (const [place, part] of (match.parts ?? []).entries()) {

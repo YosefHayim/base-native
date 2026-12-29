@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { Text } from '../words-and-labels/text'
-import { LINE_HEIGHT, PART_WIDTH, PartPoints } from './match-score-lines'
+import { LINE_HEIGHT, PartPoints } from './match-score-lines'
 import { type Match, type MatchTeam, readShownScore } from './match-score-rules'
 import { type MatchScoreWords, readPartLabel } from './match-score-words'
 
@@ -164,7 +164,7 @@ function describeLooks(design: Design) {
       justifyContent: 'flex-end',
     },
     column: {
-      minWidth: PART_WIDTH,
+      minWidth: 26,
       alignItems: 'center',
     },
     line: {

@@ -6,6 +6,7 @@ import {
   type Match,
   pickScoreSize,
   pickTeamInk,
+  readPartWidth,
   readScoringSide,
   readShownScore,
   readTeamColor,
@@ -101,6 +102,15 @@ describe('the score', function describeScore() {
     ).toEqual({ home: 0, away: 0 })
   })
 
+  it('is not a number that is none', function notANumber() {
+    const score = { home: Number.NaN, away: 0 }
+
+    expect(readShownScore(createMatch({ status: 'live', score }))).toBeNull()
+    expect(
+      readShownScore(createMatch({ score: { home: 0, away: Number.NaN } })),
+    ).toBeNull()
+  })
+
   it('stays when a match was stopped', function stopped() {
     expect(readShownScore(createMatch({ status: 'stopped' }))).toEqual({
       home: 2,
@@ -139,6 +149,11 @@ describe('the score', function describeScore() {
         createMatch({ parts: Array.from({ length: 9 }, () => set) }),
       ),
     ).toHaveLength(0)
+  })
+
+  it('gives both teams of a set the same room', function partWidth() {
+    expect(readPartWidth({ home: 6, away: 3 })).toBe(18)
+    expect(readPartWidth({ home: 128, away: 98 })).toBe(27)
   })
 
   it('counts only the kicks that went in', function kicks() {
@@ -224,6 +239,38 @@ describe('the state of a match', function describeState() {
         match: createMatch({ status: 'scheduled', away: null, score: null }),
       }),
     ).toBe('Harbor City against To be decided, Time not set')
+  })
+
+  it('says only the parts that are drawn', function drawnParts() {
+    const parts = [{ home: 0, away: 0 }]
+    const said = {
+      words: englishMatchScoreWords,
+      locale: 'en-US',
+      unknownTeams: { home: '', away: '' },
+      isConnected: true,
+    }
+
+    expect(
+      writeSpokenMatch({
+        ...said,
+        match: createMatch({ status: 'cancelled', parts }),
+      }),
+    ).toBe('Harbor City against Kestrels, Cancelled')
+    expect(writeSpokenMatch({ ...said, match: createMatch({ parts }) })).toBe(
+      'Harbor City 2, Kestrels 1, Finished, Harbor City won, 1, 0 to 0',
+    )
+  })
+
+  it('counts the penalties while they are taken', function livePenalties() {
+    const match = createMatch({
+      status: 'live',
+      score: { home: 1, away: 1 },
+      shootout: { home: [true, true], away: [false] },
+    })
+
+    expect(writeStatusOf(match)).toBe('2–0 on penalties')
+    expect(writeStatusOf(match, false)).toBe('Last known score')
+    expect(writeStatusOf({ ...match, status: 'stopped' })).toBe('Stopped')
   })
 })
 

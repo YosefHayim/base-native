@@ -83,6 +83,14 @@ export function readShownScore({ status, score }: Match): MatchPoints | null {
     return null
   }
 
+  // A feed that sends "-" for no score easily becomes a number that is none.
+  if (
+    Number.isFinite(score.home) == false ||
+    Number.isFinite(score.away) == false
+  ) {
+    return null
+  }
+
   return score
 }
 
@@ -170,6 +178,15 @@ export function readScoringSide(
   }
 
   return null
+}
+
+const DIGIT_WIDTH = 9
+
+// Both teams get the same width, so their points stay below each other.
+export function readPartWidth({ home, away }: MatchPart): number {
+  const digits = Math.max(String(home).length, String(away).length, 2)
+
+  return digits * DIGIT_WIDTH
 }
 
 // "Harbor City" is HC, and "Kestrels" is KE.

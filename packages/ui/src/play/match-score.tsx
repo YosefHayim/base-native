@@ -4,6 +4,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -17,7 +18,7 @@ import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
-import { PART_WIDTH, TeamBadge, TeamLines } from './match-score-lines'
+import { TeamBadge, TeamLines } from './match-score-lines'
 import { MatchParts, ShootoutKicks } from './match-score-parts'
 import { ScoredRing } from './match-score-ring'
 import {
@@ -26,6 +27,7 @@ import {
   type MatchPoints,
   type MatchSide,
   pickScoreSize,
+  readPartWidth,
   readScoringSide,
   readShownScore,
   readWinner,
@@ -245,6 +247,7 @@ const NARROW_CARD = 300
 // What a badge, the gaps and a name of ten letters need in a row.
 const NARROW_LINE = 124
 const ROW_STATUS_WIDTH = 90
+const PART_GAP = 8
 
 function ScoreCard({ lastScore, ...face }: ScoreCardProps) {
   const looks = useLooks(describeLooks)
@@ -295,8 +298,13 @@ function ScoreRow({ unknownTeams, ...face }: ScoreRowProps) {
   const looks = useLooks(describeLooks)
   const { match, locale } = face
   const [width, setWidth] = useState(0)
-  const lineRoom =
-    width - ROW_STATUS_WIDTH - listPartsInRow(match).length * PART_WIDTH
+  const { fontScale } = useWindowDimensions()
+  let lineRoom = width - ROW_STATUS_WIDTH
+
+  for (const part of listPartsInRow(match)) {
+    lineRoom -= PART_GAP + readPartWidth(part) * Math.max(1, fontScale)
+  }
+
   const isNarrow = width > 0 && lineRoom < NARROW_LINE
 
   function rememberWidth(event: LayoutChangeEvent) {

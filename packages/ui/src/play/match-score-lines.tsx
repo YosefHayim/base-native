@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Icon } from '../icons/icon'
@@ -11,6 +11,7 @@ import {
   type MatchSide,
   type MatchTeam,
   pickTeamInk,
+  readPartWidth,
   readShownScore,
   readTeamColor,
   readTeamLetters,
@@ -196,6 +197,8 @@ interface PartPointsProps {
 // its points beside the set.
 export function PartPoints({ part, side, locale }: PartPointsProps) {
   const looks = useLooks(describeLooks)
+  const { fontScale } = useWindowDimensions()
+  const width = readPartWidth(part) * Math.max(1, fontScale)
   let otherSide: MatchSide = 'home'
 
   if (side == 'home') {
@@ -207,8 +210,11 @@ export function PartPoints({ part, side, locale }: PartPointsProps) {
     part.tieBreak != null && part.tieBreak[side] < part.tieBreak[otherSide]
 
   return (
-    <View style={looks.part}>
-      <Text style={[looks.partPoints, isAhead && looks.strong]}>
+    <View style={[looks.part, { width }]}>
+      <Text
+        numberOfLines={1}
+        style={[looks.partPoints, isAhead && looks.strong]}
+      >
         {writePoints(part[side], locale)}
       </Text>
       {hasLostTieBreak && (
@@ -221,7 +227,6 @@ export function PartPoints({ part, side, locale }: PartPointsProps) {
 }
 
 export const LINE_HEIGHT = 28
-export const PART_WIDTH = 26
 const LINE_BADGE_SIDE = 20
 const LETTER_SHARE = 0.36
 
@@ -293,7 +298,6 @@ function describeLooks(design: Design) {
       fontWeight: '700',
     },
     part: {
-      width: PART_WIDTH - 8,
       flexDirection: 'row',
       justifyContent: 'center',
     },

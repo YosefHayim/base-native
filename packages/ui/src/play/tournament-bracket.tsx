@@ -3,6 +3,7 @@ import {
   Animated,
   type LayoutChangeEvent,
   type PanResponderGestureState,
+  Platform,
   type StyleProp,
   StyleSheet,
   useWindowDimensions,
@@ -132,11 +133,19 @@ export function TournamentBracket({
     [passedRounds],
   )
 
-  const [askedRound, changeRound] = useOwnValue(
+  const [ownRound, changeRound] = useOwnValue<number | null, number>(
     passedRound,
-    defaultRound ?? findCurrentRound(rounds),
+    defaultRound ?? null,
     onRoundChange,
   )
+  const [startRound, setStartRound] = useState<number | null>(null)
+  const askedRound = ownRound ?? startRound ?? findCurrentRound(rounds)
+
+  // Matches can come later than the page. From then on only a person turns the
+  // rounds, or the last result of a round would take it away from them.
+  if (startRound == null && rounds.length > 0) {
+    setStartRound(askedRound)
+  }
 
   const { columnWidth, wholeRounds } = readColumns(
     frameWidth ?? USUAL_FRAME_WIDTH,
@@ -151,6 +160,7 @@ export function TournamentBracket({
   // Which round stands at the start: 0.5 is halfway to the second one.
   const place = useAnimatedValue(openRound)
   const swipeStart = useRef(openRound)
+  const isSwiping = useRef(false)
 
   let forward = -1
 
@@ -186,6 +196,12 @@ export function TournamentBracket({
 
   function readMiddle(round: number, match: number, open: number): number {
     return readMatchMiddle({ rounds, round, match, openRound: open })
+  }
+
+  let handlePress: ((matchId: string) => void) | undefined
+
+  if (onMatchPress != null) {
+    handlePress = pressMatch
   }
 
   let height = readHeight(openRound)
@@ -256,6 +272,7 @@ export function TournamentBracket({
 
   function startSwipe() {
     swipeStart.current = openRound
+    isSwiping.current = true
     setIsPulled(true)
   }
 
@@ -269,8 +286,25 @@ export function TournamentBracket({
     )
   }
 
-  function finishSwipe({ dx, vx }: PanResponderGestureState) {
+  function forgetSwipe() {
+    isSwiping.current = false
+  }
+
+  function letGo() {
+    // A mouse also clicks as it lets go, before this timer runs.
+    setTimeout(forgetSwipe, 0)
     setIsPulled(false)
+  }
+
+  function pressMatch(matchId: string) {
+    // The end of a swipe is not a press.
+    if (isSwiping.current == false) {
+      onMatchPress?.(matchId)
+    }
+  }
+
+  function finishSwipe({ dx, vx }: PanResponderGestureState) {
+    letGo()
     turnTo(
       readSwipedCard({
         startNumber: swipeStart.current,
@@ -282,7 +316,7 @@ export function TournamentBracket({
   }
 
   function cancelSwipe() {
-    setIsPulled(false)
+    letGo()
     turnTo(openRound)
   }
 
@@ -355,7 +389,7 @@ export function TournamentBracket({
         })}
         width={matchWidth}
         words={matchWords}
-        onPress={onMatchPress}
+        onPress={handlePress}
       />
     )
   }
@@ -469,7 +503,7 @@ export function TournamentBracket({
             }}
             width={matchWidth}
             words={matchWords}
-            onPress={onMatchPress}
+            onPress={handlePress}
           />
         )}
       </View>
@@ -513,7 +547,8 @@ export function TournamentBracket({
             style={[looks.track, { transform: [{ translateX: across }] }]}
           >
             {wholeRounds > 1 && (
-              <View aria-hidden={true} style={looks.names}>
+              // In a browser the list itself has the name of its round.
+              <View aria-hidden={Platform.OS == 'web'} style={looks.names}>
                 {rounds.map(function nameRound(round, number) {
                   return (
                     <Text

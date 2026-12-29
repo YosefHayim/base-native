@@ -1,9 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
+import { MatchScore } from 'touchmade/match-score'
 
 import copy from '@/copy/match-score.json'
+import {
+  liveMatch,
+  penaltiesMatch,
+  postponedMatch,
+  quartersMatch,
+  setsMatch,
+} from '@/examples/play/match-score-example'
 import { MatchScoreExamples } from '@/examples/play/match-score-examples'
 import { MatchScoreShowcase } from '@/examples/play/match-score-showcase'
 
@@ -53,9 +61,11 @@ async function homeIsAtTheRight({ canvas }: PlayStep) {
 }
 
 async function staysInside({ canvas }: PlayStep) {
-  for (const card of canvas.getAllByRole('img')) {
-    await expect(card.scrollWidth).toBeLessThanOrEqual(card.clientWidth)
-  }
+  await waitFor(async function isMeasured() {
+    for (const score of canvas.getAllByRole('img')) {
+      await expect(score.scrollWidth).toBeLessThanOrEqual(score.clientWidth)
+    }
+  })
 }
 
 async function saysEveryState({ canvas }: PlayStep) {
@@ -66,6 +76,14 @@ async function saysEveryState({ canvas }: PlayStep) {
   ).toBeVisible()
 }
 
+const matches = [
+  liveMatch,
+  penaltiesMatch,
+  setsMatch,
+  quartersMatch,
+  postponedMatch,
+]
+
 function showPreview() {
   return <MatchScoreExamples />
 }
@@ -73,7 +91,14 @@ function showPreview() {
 function showOnANarrowPhone() {
   return (
     <View style={looks.narrowPhone}>
-      <MatchScoreExamples />
+      {matches.map(function drawBothWays(match) {
+        return (
+          <View key={match.id} style={looks.bothWays}>
+            <MatchScore entrance="none" match={match} />
+            <MatchScore entrance="none" layout="row" match={match} />
+          </View>
+        )
+      })}
     </View>
   )
 }
@@ -107,6 +132,10 @@ export const EveryState: Story = {
 
 const looks = StyleSheet.create({
   narrowPhone: {
-    width: 320,
+    width: 288,
+    gap: 12,
+  },
+  bothWays: {
+    gap: 12,
   },
 })
