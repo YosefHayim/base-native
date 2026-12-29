@@ -1,6 +1,10 @@
 import type { ComponentType, PropsWithChildren } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { GestureResponderEvent, ViewProps } from 'react-native'
+import {
+  type GestureResponderEvent,
+  StyleSheet,
+  type ViewProps,
+} from 'react-native'
 import { beforeAll, describe, expect, test, vi } from 'vitest'
 
 import { cataloguePlaygrounds } from './catalogue-playgrounds'
@@ -55,6 +59,20 @@ const WIDE_PICTURES = [
   '/components/tide-chart',
   '/components/image-comparison',
   '/components/story-viewer',
+  '/components/audio-player',
+  '/components/bill-splitter',
+  '/components/camera-capture',
+  '/components/feedback-screen',
+  '/components/image-cropper',
+  '/components/image-picker',
+  '/components/mood-slider',
+  '/components/price-range',
+  '/components/price-tug',
+  '/components/radio-tuner',
+  '/components/rating',
+  '/components/tape-measure',
+  '/components/video-trimmer',
+  '/components/voice-note',
 ]
 
 // The page scrolls until the hold is long enough. Then the list takes the
@@ -68,6 +86,13 @@ const HELD_BEFORE_THE_DRAG = [
   '/components/reorder-list',
   '/components/day-agenda',
   '/components/task-to-hour',
+]
+
+// A finger pulls a map or a small sticker up and down too. Only in a browser it
+// scrolls the page, until a second finger comes or the first one has rested.
+const MOVES_EVERY_WAY_ON_A_PHONE = [
+  '/components/places-map',
+  '/components/sticker-peel',
 ]
 
 const PRESSED_OR_HELD_STILL = [
@@ -154,6 +179,18 @@ function keepsFinger(view: ViewProps) {
   return answer === true
 }
 
+// The page scrolls under a finger that moves up or down here, in a browser.
+function letsTheBrowserScroll(view: ViewProps) {
+  const look = StyleSheet.flatten(view.style) ?? {}
+
+  return 'touchAction' in look && look.touchAction == 'pan-y'
+}
+
+// It doesn't wait until the finger has moved sideways.
+function takesFingerAtOnce(view: ViewProps) {
+  return view.onStartShouldSetResponder?.(placeFinger(100, 100)) == true
+}
+
 function refusesToGiveFingerBack(view: ViewProps) {
   return view.onResponderTerminationRequest?.(placeFinger(100, 100)) == false
 }
@@ -178,14 +215,34 @@ describe('a finger on a control in a scrolling page on Android', function descri
     )
   })
 
+  test('scrolls the page wherever a browser scrolls it too', function scrollsAsInABrowser() {
+    const contradictingControls = hrefs.filter(
+      function keepsWhatItGivesAway(href) {
+        const wideViews = viewsOfPages
+          .get(href)
+          ?.filter(isDragged)
+          .filter(takesFingerAtOnce)
+          .filter(letsTheBrowserScroll)
+
+        return wideViews?.some(keepsFinger)
+      },
+    )
+
+    expect(contradictingControls).toEqual(MOVES_EVERY_WAY_ON_A_PHONE)
+  })
+
   test.each([...WIDE_PICTURES, ...HELD_BEFORE_THE_DRAG])(
     '%s has a frame that keeps the finger once it is dragged',
     function keepsDraggedFinger(href) {
       const views = viewsOfPages.get(href) ?? []
-      const viewsThatRefuse = views.filter(refusesToGiveFingerBack)
+      const framesThatRefuse = views
+        .filter(refusesToGiveFingerBack)
+        .filter(function takesFingerLater(view) {
+          return view.onStartShouldSetResponder == null
+        })
 
-      expect(viewsThatRefuse.length).toBeGreaterThan(0)
-      expect(viewsThatRefuse.every(keepsFinger)).toBe(true)
+      expect(framesThatRefuse.length).toBeGreaterThan(0)
+      expect(framesThatRefuse.every(keepsFinger)).toBe(true)
     },
   )
 

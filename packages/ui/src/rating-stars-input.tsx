@@ -11,7 +11,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
-import { KEEP_FINGER } from './keep-finger'
 import { canUseNativeDriver } from './native-driver'
 import {
   keepRatingInRange,
@@ -23,6 +22,7 @@ import {
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
 import { useReducedMotion } from './use-reduced-motion'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { scrollsUpAndDown } from './web-touches'
 
 interface RatingInputProps {
@@ -102,8 +102,6 @@ export function RatingInput({
     slide.current = { startX: locationX, startPageX: pageX, hasMoved: false }
     setHoveredRating(null)
     setSlidRating(readRatingAt(locationX))
-
-    return KEEP_FINGER
   }
 
   function readSlidRating(event: GestureResponderEvent) {
@@ -144,10 +142,13 @@ export function RatingInput({
     setSlidRating(null)
   }
 
-  // A list that scrolls may take the finger until it slides sideways.
-  function canScrollingTakeOver() {
-    return slide.current?.hasMoved != true
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTouch,
+    onStart: startSlide,
+    onMove: followSlide,
+    onEnd: finishSlide,
+    onLose: forgetSlide,
+  })
 
   function followMouse(event: PointerEvent) {
     const { offsetX, pointerType } = event.nativeEvent
@@ -193,43 +194,40 @@ export function RatingInput({
 
   // The stars ignore touches, so a touch is measured from the control's edge.
   return (
-    <View
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={{
-        min: 0,
-        max: 5,
-        now: rating,
-        text: describeValue(rating),
-      }}
-      accessible={true}
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      onPointerLeave={forgetMouse}
-      onPointerMove={followMouse}
-      onResponderGrant={startSlide}
-      onResponderMove={followSlide}
-      onResponderRelease={finishSlide}
-      onResponderTerminate={forgetSlide}
-      onResponderTerminationRequest={canScrollingTakeOver}
-      onStartShouldSetResponder={canTouch}
-      style={[looks.row, { gap: starGap }, disabled && looks.disabled]}
-      tabIndex={pickTabIndex(disabled)}
-    >
-      {STAR_INDEXES.map(function showStar(starIndex) {
-        return (
-          <SwellingStar
-            color={color}
-            fill={readStarFill(shownRating, starIndex)}
-            isRightToLeft={isRightToLeft}
-            isUnderFinger={starIndex == starUnderFinger}
-            key={starIndex}
-            side={starSide}
-          />
-        )
-      })}
+    <View {...frameTouches}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessibilityValue={{
+          min: 0,
+          max: 5,
+          now: rating,
+          text: describeValue(rating),
+        }}
+        accessible={true}
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        onPointerLeave={forgetMouse}
+        onPointerMove={followMouse}
+        style={[looks.row, { gap: starGap }, disabled && looks.disabled]}
+        tabIndex={pickTabIndex(disabled)}
+      >
+        {STAR_INDEXES.map(function showStar(starIndex) {
+          return (
+            <SwellingStar
+              color={color}
+              fill={readStarFill(shownRating, starIndex)}
+              isRightToLeft={isRightToLeft}
+              isUnderFinger={starIndex == starUnderFinger}
+              key={starIndex}
+              side={starSide}
+            />
+          )
+        })}
+      </View>
     </View>
   )
 }

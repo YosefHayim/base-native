@@ -27,7 +27,6 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { keepBetween } from './keep-between'
-import { KEEP_FINGER } from './keep-finger'
 import {
   type BarSizes,
   countBars,
@@ -37,6 +36,7 @@ import {
 } from './sharp-bars'
 import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { scrollsUpAndDown } from './web-touches'
 
 export interface Scrub {
@@ -154,8 +154,6 @@ export function AudioPlayerWave({
       lastPlace: locationX,
       isScrubbing: false,
     }
-
-    return KEEP_FINGER
   }
 
   function startScrubbing(place: number) {
@@ -262,13 +260,17 @@ export function AudioPlayerWave({
     onScrub(null)
   }
 
-  function mayLoseFinger() {
-    return hold.current == null || hold.current.isScrubbing == false
-  }
-
   function canTakeTouch() {
     return disabled == false && width > 0
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: takeHold,
+    onMove: followFinger,
+    onEnd: letGo,
+    onLose: forgetHold,
+  })
 
   function rememberWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
@@ -320,66 +322,62 @@ export function AudioPlayerWave({
   }
 
   return (
-    <View
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessible={true}
-      aria-valuemax={Math.round(seconds)}
-      aria-valuemin={0}
-      aria-valuenow={Math.round(position)}
-      aria-valuetext={valueText}
-      onAccessibilityAction={seekByScreenReader}
-      onBlur={hideFocus}
-      onFocus={showFocus}
-      onKeyDown={seekByKey}
-      onLayout={rememberWidth}
-      onMoveShouldSetResponder={canTakeTouch}
-      onResponderGrant={takeHold}
-      onResponderMove={followFinger}
-      onResponderRelease={letGo}
-      onResponderTerminate={forgetHold}
-      onResponderTerminationRequest={mayLoseFinger}
-      onStartShouldSetResponder={canTakeTouch}
-      style={[looks.track, isFocused && looks.focused]}
-      tabIndex={0}
-    >
-      <View aria-hidden={true} pointerEvents="none" style={looks.drawing}>
-        <WaveBars
-          barWidth={sizes.barWidth}
-          color={design.switchTrack}
-          outline={outline}
-          width={width}
-        />
-
-        <View style={[looks.played, { width: playedWidth }]}>
+    <View {...frameTouches}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessible={true}
+        aria-valuemax={Math.round(seconds)}
+        aria-valuemin={0}
+        aria-valuenow={Math.round(position)}
+        aria-valuetext={valueText}
+        onAccessibilityAction={seekByScreenReader}
+        onBlur={hideFocus}
+        onFocus={showFocus}
+        onKeyDown={seekByKey}
+        onLayout={rememberWidth}
+        style={[looks.track, isFocused && looks.focused]}
+        tabIndex={0}
+      >
+        <View aria-hidden={true} pointerEvents="none" style={looks.drawing}>
           <WaveBars
             barWidth={sizes.barWidth}
-            color={design.primary}
+            color={design.switchTrack}
             outline={outline}
             width={width}
           />
-        </View>
 
-        {width > 0 && (
-          <View
-            style={[
-              looks.head,
-              scrub != null && looks.heldHead,
-              { start: playedWidth },
-            ]}
-          />
-        )}
-
-        {chapters.map(function markChapter(chapter) {
-          return (
-            <ChapterMark
-              key={chapter.id}
-              place={findChapterPlace(chapter, view, width)}
+          <View style={[looks.played, { width: playedWidth }]}>
+            <WaveBars
+              barWidth={sizes.barWidth}
+              color={design.primary}
+              outline={outline}
+              width={width}
             />
-          )
-        })}
+          </View>
+
+          {width > 0 && (
+            <View
+              style={[
+                looks.head,
+                scrub != null && looks.heldHead,
+                { start: playedWidth },
+              ]}
+            />
+          )}
+
+          {chapters.map(function markChapter(chapter) {
+            return (
+              <ChapterMark
+                key={chapter.id}
+                place={findChapterPlace(chapter, view, width)}
+              />
+            )
+          })}
+        </View>
       </View>
     </View>
   )

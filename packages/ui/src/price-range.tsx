@@ -18,7 +18,6 @@ import { ChartShape } from './chart-shape'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { PriceField } from './price-range-fields'
 import {
@@ -41,6 +40,7 @@ import { glideEase } from './use-glide'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -220,9 +220,6 @@ export function PriceRange({
     }
 
     setHeldPart(part)
-    follow(event)
-
-    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {
@@ -248,6 +245,12 @@ export function PriceRange({
     changeRange(settleRange(start, movedPrice, scale))
   }
 
+  // A press never moved, so only here its handle comes to the finger.
+  function finish(event: GestureResponderEvent) {
+    follow(event)
+    letGo()
+  }
+
   function letGo() {
     fingerStart.current = null
     setHeldPart(null)
@@ -256,6 +259,14 @@ export function PriceRange({
   function canTakeTouch() {
     return disabled == false && railWidth > 0
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: grab,
+    onMove: follow,
+    onEnd: finish,
+    onLose: letGo,
+  })
 
   function stepHandle(handle: PriceHandle, steps: number) {
     let price = highest
@@ -330,73 +341,69 @@ export function PriceRange({
         )}
       </View>
 
-      <View
-        onLayout={measureRail}
-        onMoveShouldSetResponder={canTakeTouch}
-        onResponderGrant={grab}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onResponderTerminate={letGo}
-        onResponderTerminationRequest={keepTouch}
-        onStartShouldSetResponder={canTakeTouch}
-        style={[looks.touchArea, disabled && looks.disabled]}
-      >
-        {railWidth > 0 && (
-          <>
-            <View style={looks.plot}>
-              <View style={looks.otherBars}>{bars}</View>
-              <View style={looks.rail} />
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          onLayout={measureRail}
+          style={[looks.touchArea, disabled && looks.disabled]}
+        >
+          {railWidth > 0 && (
+            <>
+              <View style={looks.plot}>
+                <View style={looks.otherBars}>{bars}</View>
+                <View style={looks.rail} />
 
-              <Animated.View
-                style={[
-                  looks.chosenPart,
-                  {
-                    width: chosenWidth,
-                    transform: [{ translateX: chosenStart }],
-                  },
-                ]}
-              >
                 <Animated.View
                   style={[
-                    looks.chosenBars,
+                    looks.chosenPart,
                     {
-                      width: railWidth,
-                      transform: [{ translateX: barsStart }],
+                      width: chosenWidth,
+                      transform: [{ translateX: chosenStart }],
                     },
                   ]}
                 >
-                  {bars}
+                  <Animated.View
+                    style={[
+                      looks.chosenBars,
+                      {
+                        width: railWidth,
+                        transform: [{ translateX: barsStart }],
+                      },
+                    ]}
+                  >
+                    {bars}
+                  </Animated.View>
+
+                  <View style={looks.chosenRail} />
                 </Animated.View>
+              </View>
 
-                <View style={looks.chosenRail} />
-              </Animated.View>
-            </View>
+              <RangeHandle
+                disabled={disabled}
+                handle="lowest"
+                held={heldPart == 'lowest' || heldPart == 'both'}
+                label={words.lowestPrice}
+                limits={[min, highest]}
+                onStep={stepHandle}
+                place={chosenStart}
+                price={lowest}
+                spokenPrice={formatValue(lowest)}
+              />
 
-            <RangeHandle
-              disabled={disabled}
-              handle="lowest"
-              held={heldPart == 'lowest' || heldPart == 'both'}
-              label={words.lowestPrice}
-              limits={[min, highest]}
-              onStep={stepHandle}
-              place={chosenStart}
-              price={lowest}
-              spokenPrice={formatValue(lowest)}
-            />
-
-            <RangeHandle
-              disabled={disabled}
-              handle="highest"
-              held={heldPart == 'highest' || heldPart == 'both'}
-              label={words.highestPrice}
-              limits={[lowest, max]}
-              onStep={stepHandle}
-              place={placeOnRail(highestShare)}
-              price={highest}
-              spokenPrice={writeHighest()}
-            />
-          </>
-        )}
+              <RangeHandle
+                disabled={disabled}
+                handle="highest"
+                held={heldPart == 'highest' || heldPart == 'both'}
+                label={words.highestPrice}
+                limits={[lowest, max]}
+                onStep={stepHandle}
+                place={placeOnRail(highestShare)}
+                price={highest}
+                spokenPrice={writeHighest()}
+              />
+            </>
+          )}
+        </View>
       </View>
 
       <View style={looks.fields}>
@@ -571,10 +578,6 @@ function readKeySteps(key: string, isRightToLeft: boolean): number {
   }
 
   return 0
-}
-
-function keepTouch() {
-  return false
 }
 
 function describeLooks(design: Design) {

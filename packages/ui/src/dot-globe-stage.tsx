@@ -316,6 +316,7 @@ export function DotGlobeStage({
   }
 
   const { pictureTouches, frameTouches } = useSidewaysDrag({
+    hearsEveryMove: true,
     canStart: takesFinger,
     onStart: startDrag,
     onMove: followDrag,

@@ -21,7 +21,6 @@ import {
   useVibration,
 } from './design-provider'
 import { drawInsideRing } from './inside-ring'
-import { KEEP_FINGER } from './keep-finger'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -37,6 +36,7 @@ import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -285,8 +285,6 @@ export function TapeMeasure({
       setPosition(stoppedAt)
     })
     setMotion('pulled')
-
-    return KEEP_FINGER
   }
 
   function pull(event: GestureResponderEvent) {
@@ -344,6 +342,15 @@ export function TapeMeasure({
   function arrive() {
     setMotion('settled')
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    alsoGoesUpOrDown: isVertical,
+    canStart: canPull,
+    onStart: grab,
+    onMove: pull,
+    onEnd: release,
+    onLose: takeBack,
+  })
 
   function moveTo(target: number) {
     if (disabled) {
@@ -444,36 +451,33 @@ export function TapeMeasure({
         </View>
       </View>
 
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityValue={describeForScreenReader()}
-        accessible={true}
-        aria-disabled={disabled}
-        aria-label={words.length}
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        onResponderGrant={grab}
-        onResponderMove={pull}
-        onResponderRelease={release}
-        onResponderTerminate={takeBack}
-        onResponderTerminationRequest={keepTouch}
-        onStartShouldSetResponder={canPull}
-        role="slider"
-        style={[looks.stage, isVertical && looks.uprightStage]}
-        tabIndex={0}
-      >
-        <View aria-hidden={true} style={looks.drawing}>
-          <TapeDrawing
-            accent={design.primary}
-            formatTick={formatTick}
-            isRightToLeft={isRightToLeft}
-            layout={layout}
-            length={length}
-            majorEvery={majorEvery}
-            position={position}
-            step={step}
-          />
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityValue={describeForScreenReader()}
+          accessible={true}
+          aria-disabled={disabled}
+          aria-label={words.length}
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          role="slider"
+          style={[looks.stage, isVertical && looks.uprightStage]}
+          tabIndex={0}
+        >
+          <View aria-hidden={true} style={looks.drawing}>
+            <TapeDrawing
+              accent={design.primary}
+              formatTick={formatTick}
+              isRightToLeft={isRightToLeft}
+              layout={layout}
+              length={length}
+              majorEvery={majorEvery}
+              position={position}
+              step={step}
+            />
+          </View>
         </View>
       </View>
     </View>
@@ -495,10 +499,6 @@ function glide({ tape, target, timeScale, whenThere }: Glide) {
       whenThere?.()
     }
   })
-}
-
-function keepTouch() {
-  return false
 }
 
 function describeLooks(design: Design) {

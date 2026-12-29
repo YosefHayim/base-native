@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type { GestureResponderEvent } from 'react-native'
-import { KEEP_FINGER } from './keep-finger'
 import { keepOnRope } from './price-tug-prices'
 import {
   readPlaceAtShare,
   readShareOfWidth,
   resistPull,
 } from './price-tug-rope'
+import { useSidewaysDrag } from './use-sideways-drag'
 
 interface Grip {
   startX: number
@@ -50,8 +50,6 @@ export function useKnotGrip({
       pulledDown: 0,
       hasMoved: false,
     })
-
-    return KEEP_FINGER
   }
 
   function pullKnot(event: GestureResponderEvent) {
@@ -89,10 +87,6 @@ export function useKnotGrip({
     setGrip(null)
   }
 
-  function keepGrip() {
-    return false
-  }
-
   function readPulledPlace(startPlace: number, movedRight: number) {
     const ropeLength = (readShareOfWidth(1) - readShareOfWidth(0)) * width
     const movedPlace = movedRight / ropeLength
@@ -114,16 +108,15 @@ export function useKnotGrip({
     return keepOnRope(readPlaceAtShare(share))
   }
 
-  const touches = {
-    onStartShouldSetResponder: canGrab,
-    onResponderGrant: grabKnot,
-    onResponderMove: pullKnot,
-    onResponderRelease: letGo,
-    onResponderTerminate: loseGrip,
-    onResponderTerminationRequest: keepGrip,
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canGrab,
+    onStart: grabKnot,
+    onMove: pullKnot,
+    onEnd: letGo,
+    onLose: loseGrip,
+  })
 
-  return { grip, touches }
+  return { grip, pictureTouches, frameTouches }
 }
 
 const SHORTEST_PULL = 4
