@@ -285,6 +285,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/marker',
       '/components/credit-card',
       '/components/qr-code',
+      '/components/ripple-code',
       '/components/code-block',
       '/components/kbd',
       '/components/peek',

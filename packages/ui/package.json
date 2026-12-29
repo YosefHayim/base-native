@@ -273,6 +273,7 @@
     "./play-button": "./src/play-button.tsx",
     "./rating-badge": "./src/rating-badge.tsx",
     "./qr-code": "./src/qr-code.tsx",
+    "./ripple-code": "./src/ripple-code.tsx",
     "./rating-stars": "./src/rating-stars.tsx",
     "./shimmer-text": "./src/shimmer-text.tsx",
     "./social-button": "./src/social-button.tsx",

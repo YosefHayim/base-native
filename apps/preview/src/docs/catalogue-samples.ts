@@ -232,6 +232,7 @@ import { ReorderListSample } from './samples/reorder-list-sample'
 import { ReplyActionsSample } from './samples/reply-actions-sample'
 import { ResizableSample } from './samples/resizable-sample'
 import { ReviewSummarySample } from './samples/review-summary-sample'
+import { RippleCodeSample } from './samples/ripple-code-sample'
 import { RotatingWordsSample } from './samples/rotating-words-sample'
 import { RunSplitsSample } from './samples/run-splits-sample'
 import { SandPlateSample } from './samples/sand-plate-sample'
@@ -571,6 +572,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/progress-steps': ProgressStepsSample,
   '/components/pull-to-refresh': PullToRefreshSample,
   '/components/qr-code': QrCodeSample,
+  '/components/ripple-code': RippleCodeSample,
   '/components/questionnaire': QuestionnaireSample,
   '/components/radar-chart': RadarChartSample,
   '/components/radio-group': RadioGroupSample,

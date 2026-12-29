@@ -776,6 +776,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/qr-code'() {
     return (await import('./samples/qr-code-sample')).QrCodeSample
   },
+  async '/components/ripple-code'() {
+    return (await import('./samples/ripple-code-sample')).RippleCodeSample
+  },
   async '/components/questionnaire'() {
     return (await import('./samples/questionnaire-sample')).QuestionnaireSample
   },

@@ -230,6 +230,7 @@ import { reorderListPlayground } from './playgrounds/reorder-list'
 import { replyActionsPlayground } from './playgrounds/reply-actions'
 import { resizablePlayground } from './playgrounds/resizable'
 import { reviewSummaryPlayground } from './playgrounds/review-summary'
+import { rippleCodePlayground } from './playgrounds/ripple-code'
 import { rotatingWordsPlayground } from './playgrounds/rotating-words'
 import { runSplitsPlayground } from './playgrounds/run-splits'
 import { sandPlatePlayground } from './playgrounds/sand-plate'
@@ -550,6 +551,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/progress-steps': progressStepsPlayground,
   '/components/pull-to-refresh': pullToRefreshPlayground,
   '/components/qr-code': qrCodePlayground,
+  '/components/ripple-code': rippleCodePlayground,
   '/components/questionnaire': questionnairePlayground,
   '/components/radar-chart': radarChartPlayground,
   '/components/radio-group': radioGroupPlayground,

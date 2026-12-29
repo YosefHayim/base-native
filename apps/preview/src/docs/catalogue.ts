@@ -231,6 +231,7 @@ export type CatalogueHref =
   | '/components/pull-to-refresh'
   | '/components/questionnaire'
   | '/components/qr-code'
+  | '/components/ripple-code'
   | '/components/radio-group'
   | '/components/rating'
   | '/components/resizable'
@@ -600,6 +601,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Pull to refresh', '/components/pull-to-refresh'),
   createLiveCard('Questionnaire', '/components/questionnaire'),
   createLiveCard('QR code', '/components/qr-code'),
+  createLiveCard('Ripple code', '/components/ripple-code'),
   createLiveCard('Radio group', '/components/radio-group'),
   createLiveCard('Rating', '/components/rating'),
   createLiveCard('Resizable', '/components/resizable'),

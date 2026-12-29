@@ -601,6 +601,19 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: shimmer,
   },
+  // The corner of a code, and the rings of a drop that fell beside it.
+  'ripple-code': {
+    still: [
+      box({ x: 3.5, y: 3.5, width: 8, height: 8, corner: 2 }),
+      dot(7.5, 7.5),
+    ],
+    moving: [
+      dot(18.5, 18.5),
+      line('M13 18.5a5.5 5.5 0 0 1 5.5-5.5'),
+      line('M8 18.5A10.5 10.5 0 0 1 18.500 8'),
+    ],
+    movement: growFrom({ x: 18.5, y: 18.5 }, 0.5),
+  },
   'sticker-peel': {
     still: [line('M12 3.5a8.5 8.5 0 1 0 8.5 8.5')],
     moving: [line('M12 3.5c0 5 3.5 8.5 8.5 8.5z')],

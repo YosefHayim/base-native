@@ -179,6 +179,25 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2600 },
   ],
+  'ripple-code': [
+    { wait: 500 },
+    {
+      pull: 'Entry code for Ines Okafor',
+      through: [
+        { x: 0.3, y: 0.35 },
+        { x: 0.32, y: 0.36 },
+      ],
+    },
+    { wait: 1700 },
+    {
+      pull: 'Entry code for Ines Okafor',
+      through: [
+        { x: 0.15, y: 0.75 },
+        { x: 0.85, y: 0.6 },
+      ],
+    },
+    { wait: 2000 },
+  ],
   'scratch-card': [
     { wait: 600 },
     {
