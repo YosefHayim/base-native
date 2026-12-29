@@ -1,15 +1,33 @@
 import copy from '@/copy/file-browser.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FileBrowserPage } from '@/pages/file-browser-page'
+import { fileBrowserPlayground } from '@/docs/playgrounds/file-browser'
+import { FileBrowserPreview } from '@/pages/file-browser-preview'
+import { FileBrowserShowcase } from '@/pages/file-browser-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'File browser',
+    copy.title,
     '/components/file-browser',
     copy.description,
   )
 }
 
-export default function FileBrowserRoute() {
-  return <FileBrowserPage />
+export default function FileBrowserPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={fileBrowserPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FileBrowserShowcase />}
+      title={copy.title}
+    >
+      <FileBrowserPreview />
+    </ComponentPage>
+  )
 }

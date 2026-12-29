@@ -1,11 +1,29 @@
 import copy from '@/copy/flag.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FlagPage } from '@/pages/flag-page'
+import { flagPlayground } from '@/docs/playgrounds/flag'
+import { FlagPreview } from '@/pages/flag-preview'
+import { FlagShowcase } from '@/pages/flag-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Flag', '/components/flag', copy.description)
+  return writeControlMetadata(copy.title, '/components/flag', copy.description)
 }
 
-export default function FlagRoute() {
-  return <FlagPage />
+export default function FlagPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={flagPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FlagShowcase />}
+      title={copy.title}
+    >
+      <FlagPreview />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,34 @@
 import copy from '@/copy/search-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SearchScreenPage } from '@/pages/search-screen-page'
+import { searchScreenPlayground } from '@/docs/playgrounds/search-screen'
+import { describeWords } from '@/docs/screen-words'
+import { SearchScreenPreview } from '@/pages/search-screen-preview'
+import { SearchScreenShowcase } from '@/pages/search-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Search screen',
+    copy.title,
     '/components/search-screen',
     copy.description,
   )
 }
 
-export default function SearchScreenRoute() {
-  return <SearchScreenPage />
+export default function SearchScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={searchScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('SearchWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SearchScreenShowcase />}
+      title={copy.title}
+    >
+      <SearchScreenPreview />
+    </ComponentPage>
+  )
 }

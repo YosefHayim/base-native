@@ -1,15 +1,33 @@
 import copy from '@/copy/mention-input.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MentionInputPage } from '@/pages/mention-input-page'
+import { mentionInputPlayground } from '@/docs/playgrounds/mention-input'
+import { MentionInputPreview } from '@/pages/mention-input-preview'
+import { MentionInputShowcase } from '@/pages/mention-input-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Mention input',
+    copy.title,
     '/components/mention-input',
     copy.description,
   )
 }
 
-export default function MentionInputRoute() {
-  return <MentionInputPage />
+export default function MentionInputPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={mentionInputPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MentionInputShowcase />}
+      title={copy.title}
+    >
+      <MentionInputPreview />
+    </ComponentPage>
+  )
 }

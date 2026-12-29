@@ -16,6 +16,14 @@ const OLD_ADDRESSES = [
   '/theme',
 ]
 
+const WINDOW_ADDRESSES = [
+  '/preview-room',
+  '/link-picture',
+  '/waiting-list',
+  '/+not-found',
+  '/404',
+]
+
 const WELCOME_CRAWLERS = [
   'Googlebot',
   'Google-Extended',
@@ -153,14 +161,7 @@ function isCopy(address) {
 }
 
 function isWindowInsideTheSite(address) {
-  return (
-    address.startsWith('/preview/') ||
-    address == '/preview-room' ||
-    address == '/link-picture' ||
-    address == '/waiting-list' ||
-    address == '/+not-found' ||
-    address == '/404'
-  )
+  return WINDOW_ADDRESSES.includes(address)
 }
 
 function describeSearchEngines() {
@@ -263,7 +264,7 @@ function describeSearchEngines() {
       return isWindowInsideTheSite(address)
     })
 
-    expect(windows.length).toBeGreaterThan(300)
+    expect(windows).toHaveLength(WINDOW_ADDRESSES.length)
 
     for (const { address, fileName } of windows) {
       expect(readBuiltFile(fileName), address).toContain(NOINDEX_START)

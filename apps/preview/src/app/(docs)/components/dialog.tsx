@@ -1,11 +1,33 @@
 import copy from '@/copy/dialog.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DialogPage } from '@/pages/dialog-page'
+import { dialogPlayground } from '@/docs/playgrounds/dialog'
+import { DialogPreview } from '@/pages/dialog-preview'
+import { DialogShowcase } from '@/pages/dialog-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Dialog', '/components/dialog', copy.description)
+  return writeControlMetadata(
+    copy.title,
+    '/components/dialog',
+    copy.description,
+  )
 }
 
-export default function DialogRoute() {
-  return <DialogPage />
+export default function DialogPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={dialogPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DialogShowcase />}
+      title={copy.title}
+    >
+      <DialogPreview startsOpen={false} />
+    </ComponentPage>
+  )
 }

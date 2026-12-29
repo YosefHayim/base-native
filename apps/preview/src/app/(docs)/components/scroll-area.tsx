@@ -1,15 +1,33 @@
 import copy from '@/copy/scroll-area.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ScrollAreaPage } from '@/pages/scroll-area-page'
+import { scrollAreaPlayground } from '@/docs/playgrounds/scroll-area'
+import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
+import { ScrollAreaShowcase } from '@/pages/scroll-area-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Scroll area',
+    copy.title,
     '/components/scroll-area',
     copy.description,
   )
 }
 
-export default function ScrollAreaRoute() {
-  return <ScrollAreaPage />
+export default function ScrollAreaPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={scrollAreaPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ScrollAreaShowcase />}
+      title={copy.title}
+    >
+      <ScrollAreaPreview />
+    </ComponentPage>
+  )
 }

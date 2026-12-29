@@ -1,15 +1,37 @@
 import copy from '@/copy/ask-permission-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { AskPermissionScreenPage } from '@/pages/ask-permission-screen-page'
+import { askPermissionScreenPlayground } from '@/docs/playgrounds/ask-permission-screen'
+import { describeWords } from '@/docs/screen-words'
+import { AskPermissionScreenPreview } from '@/pages/ask-permission-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Ask permission screen',
+    copy.title,
     '/components/ask-permission-screen',
     copy.description,
   )
 }
 
-export default function AskPermissionScreenRoute() {
-  return <AskPermissionScreenPage />
+export default function AskPermissionScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={askPermissionScreenPlayground}
+      reference={{
+        apiRows: [
+          ...copy.api,
+          ...describeWords('AskPermissionWords', copy.words),
+        ],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AccountPhone startsAt="notifications" />}
+      title={copy.title}
+    >
+      <AskPermissionScreenPreview />
+    </ComponentPage>
+  )
 }
