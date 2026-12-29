@@ -268,6 +268,25 @@ async function cancelATouch({ canvas }: PlayStep) {
   await expect(canvas.getByText('1 in the bin')).toBeVisible()
 }
 
+// On a slow phone a flick is over before the screen is drawn again. So nothing
+// waits here between the first touch and the last.
+async function flickFasterThanTheScreen({ canvas }: PlayStep) {
+  const note = canvas.getByRole('button', { name: 'Toss Gym code' })
+  const { changedTouches } = touchAt(note, 80)
+  const touches: [string, TouchEventInit][] = [
+    ['touchstart', touchAt(note, 0)],
+    ['touchmove', touchAt(note, 40)],
+    ['touchmove', touchAt(note, 80)],
+    ['touchend', { touches: [], changedTouches }],
+  ]
+
+  for (const [name, places] of touches) {
+    note.dispatchEvent(new TouchEvent(name, { ...places, bubbles: true }))
+  }
+
+  await expect(await canvas.findByText('1 in the bin')).toBeVisible()
+}
+
 // The browser scrolls when nobody stops the first move of a finger.
 async function scrollOverTheThings({ canvas }: PlayStep) {
   const note = canvas.getByRole('button', { name: 'Toss Gym code' })
@@ -302,6 +321,10 @@ export const TouchThatIsCancelled: Story = {
 export const ScrolledOver: Story = { play: scrollOverTheThings }
 
 export const FlickedInAndPulledOut: Story = { play: flickInAndPullOut }
+
+export const FlickedFasterThanTheScreen: Story = {
+  play: flickFasterThanTheScreen,
+}
 
 export const Missed: Story = { play: missTheBin }
 

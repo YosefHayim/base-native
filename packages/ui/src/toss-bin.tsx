@@ -121,6 +121,9 @@ interface Hold {
   hasMoved: boolean
   hasSlippedFree: boolean
   moves: readonly FingerMove[]
+  // Where the finger carried it last. A quick flick is over before the screen
+  // is drawn again, so the drawn place can still be missing.
+  carried: AirThing | null
 }
 
 export function TossBin({
@@ -294,7 +297,16 @@ export function TossBin({
       hasMoved: false,
       hasSlippedFree: false,
       moves: [],
+      carried: null,
     }
+  }
+
+  function carry(carried: AirThing) {
+    if (hold.current != null) {
+      hold.current.carried = carried
+    }
+
+    changeAir(carried)
   }
 
   function isStillHeld(thing: TossBinThing) {
@@ -360,7 +372,7 @@ export function TossBin({
     const speed = readSpeed(event.nativeEvent.timestamp)
     const tilt = keepBetween(speed.x * 9, -14, 14)
 
-    changeAir({
+    carry({
       id: thing.id,
       size: slot,
       pose: {
@@ -376,6 +388,7 @@ export function TossBin({
 
   function letThingGo(thing: TossBinThing, event: GestureResponderEvent) {
     const isPress = hold.current?.hasMoved == false
+    const carried = hold.current?.carried
     const speed = readSpeed(event.nativeEvent.timestamp)
 
     hold.current = null
@@ -385,24 +398,26 @@ export function TossBin({
       return
     }
 
-    if (air == null || air.id != thing.id || air.flight != null) {
+    if (carried == null || tossedThings.includes(thing)) {
       return
     }
 
-    if (goesIntoBin({ at: air.pose, mouth, speed })) {
-      toss(thing, air.pose)
+    if (goesIntoBin({ at: carried.pose, mouth, speed })) {
+      toss(thing, carried.pose)
       return
     }
 
-    flyToSlot(thing, air.pose, 0)
+    flyToSlot(thing, carried.pose, 0)
   }
 
   // The phone took the finger away, for example for a call.
   function loseThing(thing: TossBinThing) {
+    const carried = hold.current?.carried
+
     hold.current = null
 
-    if (air?.id == thing.id && air.flight == null) {
-      flyToSlot(thing, air.pose, 0)
+    if (carried != null && tossedThings.includes(thing) == false) {
+      flyToSlot(thing, carried.pose, 0)
     }
   }
 
@@ -453,7 +468,7 @@ export function TossBin({
     const place = { ...heldPlace, y: Math.min(heldPlace.y, ballPose.y) }
     const crumple = readCrumpleInHand(place, mouth)
 
-    changeAir({
+    carry({
       id: topThing.id,
       size: slot,
       pose: { ...place, crumple, turn: ballPose.turn * crumple },
@@ -464,6 +479,7 @@ export function TossBin({
 
   function letBallGo() {
     const isPress = hold.current?.hasMoved == false
+    const carried = hold.current?.carried
 
     hold.current = null
 
@@ -472,33 +488,38 @@ export function TossBin({
       return
     }
 
-    if (topThing == null || air == null || air.id != topThing.id) {
+    if (topThing == null || carried?.id != topThing.id) {
       return
     }
 
-    if (isPulledOut(air.pose, mouth)) {
-      takeBack(topThing, air.pose)
+    if (isPulledOut(carried.pose, mouth)) {
+      takeBack(topThing, carried.pose)
       return
     }
 
-    dropBall()
+    dropBall(carried)
   }
 
   // The phone took the finger away. Nobody decided anything.
   function loseBall() {
+    const carried = hold.current?.carried
+
     hold.current = null
-    dropBall()
+
+    if (carried != null) {
+      dropBall(carried)
+    }
   }
 
-  function dropBall() {
-    if (topThing == null || air == null || air.id != topThing.id) {
+  function dropBall(carried: AirThing) {
+    if (topThing?.id != carried.id) {
       return
     }
 
     changeAir({
-      ...air,
+      ...carried,
       flight: {
-        from: air.pose,
+        from: carried.pose,
         to: readBallPoseOf(topThing),
         height: 0,
         milliseconds: 260,
