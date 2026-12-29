@@ -1,0 +1,95 @@
+{
+  "title": "Waiting shutter",
+  "description": "A distracting app opens behind a slowly lifting shutter, so there is time to think again.",
+  "showcase": {
+    "name": "Loops",
+    "again": "Close the shutter",
+    "posts": [
+      { "id": "fox", "title": "Fox on the night bus", "views": "1.2M views" },
+      { "id": "cake", "title": "Cake that fell twice", "views": "840K views" },
+      { "id": "roof", "title": "Rain on a tin roof", "views": "96K views" },
+      { "id": "dive", "title": "Dive from the old pier", "views": "3.4M views" }
+    ]
+  },
+  "useTitle": "Use",
+  "useNote": "Wait until it opens, press Not now, or pull the shutter down yourself.",
+  "secondsName": "A longer wait",
+  "secondsApi": "seconds={30}",
+  "ownName": "Your own words",
+  "ownApi": "labels={{ question, notNow, waitAgain }}",
+  "ownWords": {
+    "question": "Third time today. Still want it?",
+    "notNow": "Leave it",
+    "waitAgain": "Let me in slowly"
+  },
+  "stateTitle": "State",
+  "stateNote": "The shutter keeps its status, or your app does with status.",
+  "shutName": "Shut",
+  "shutApi": "defaultStatus=\"shut\"",
+  "openName": "Open",
+  "openApi": "defaultStatus=\"open\"",
+  "appName": "Shut by your app",
+  "appApi": "status={status}\nonStatusChange={setStatus}",
+  "appShut": "Shut it",
+  "appOpen": "Open it now",
+  "longName": "Very long names",
+  "longApi": "name={longName}",
+  "longAppName": "Donaudampfschifffahrtsgesellschaft Live and Everything Else",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">\nlabels={{ question, opensIn, notNow }}",
+  "rtlAppName": "לופים",
+  "rtlQuestion": "עדיין רוצים לפתוח את",
+  "rtlOpensIn": "נפתח בעוד",
+  "rtlSeconds": "שניות",
+  "rtlNotNow": "לא עכשיו",
+  "rtlPullHint": "או למשוך את התריס למטה",
+  "rtlStaysClosed": "נשאר סגור:",
+  "rtlPushHint": "או לדחוף את התריס למעלה",
+  "rtlClosedNote": "קחו את הזמן",
+  "rtlWaitAgain": "לפתוח אחרי המתנה",
+  "installCommand": "npx touchmade add waiting-shutter",
+  "manualImport": "import { WaitingShutter } from 'touchmade/waiting-shutter'",
+  "codeSample": "import { Text } from 'touchmade/text'\nimport { WaitingShutter } from 'touchmade/waiting-shutter'\n\nexport function VideosAfterAWait() {\n  return (\n    <WaitingShutter name=\"Loops\" seconds={10}>\n      <Text>The videos</Text>\n    </WaitingShutter>\n  )\n}",
+  "api": [
+    {
+      "name": "name",
+      "kind": "string",
+      "notes": "What waits behind the shutter, such as an app or a feed. Required."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The thing itself. It can't be pressed or heard until the shutter is open. Required."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the shutter takes to open. It only counts while the app is in front. Default 10."
+    },
+    {
+      "name": "status",
+      "kind": "waiting | open | shut",
+      "notes": "Where the shutter is, when your app keeps it."
+    },
+    {
+      "name": "defaultStatus",
+      "kind": "waiting | open | shut",
+      "notes": "Where it starts, when the shutter keeps it. Default waiting."
+    },
+    {
+      "name": "onStatusChange",
+      "kind": "(status: WaitingShutterStatus) => void",
+      "notes": "Runs when the wait is over, when somebody shuts it, and when they start a new wait."
+    },
+    {
+      "name": "labels",
+      "kind": "object",
+      "notes": "Your own words: question, opensIn, notNow, pullHint, pushHint, staysClosed, closedNote, waitAgain and openNews. The ones you leave out follow the language of the app."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a height. It is at least 340 high."
+    }
+  ]
+}

@@ -248,6 +248,7 @@ import { ReorderListSample } from './samples/reorder-list-sample'
 import { ReplyActionsSample } from './samples/reply-actions-sample'
 import { ResizableSample } from './samples/resizable-sample'
 import { ReviewSummarySample } from './samples/review-summary-sample'
+import { RippleCodeSample } from './samples/ripple-code-sample'
 import { RotatingWordsSample } from './samples/rotating-words-sample'
 import { RunSplitsSample } from './samples/run-splits-sample'
 import { SandPlateSample } from './samples/sand-plate-sample'
@@ -274,6 +275,7 @@ import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
 import { ShowMoreSample } from './samples/show-more-sample'
 import { ShredderSample } from './samples/shredder-sample'
+import { ShutterWheelSample } from './samples/shutter-wheel-sample'
 import { SidebarSample } from './samples/sidebar-sample'
 import { SignInScreenSample } from './samples/sign-in-screen-sample'
 import { SignUpScreenSample } from './samples/sign-up-screen-sample'
@@ -323,6 +325,7 @@ import { ToastSample } from './samples/toast-sample'
 import { ToggleGroupSample } from './samples/toggle-group-sample'
 import { ToggleSample } from './samples/toggle-sample'
 import { TooltipSample } from './samples/tooltip-sample'
+import { TossBinSample } from './samples/toss-bin-sample'
 import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { TreemapSample } from './samples/treemap-sample'
@@ -339,6 +342,7 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaitingShutterSample } from './samples/waiting-shutter-sample'
 import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
@@ -512,6 +516,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/floor-plan': FloorPlanSample,
   '/components/breath-pacer': BreathPacerSample,
   '/components/candle-timer': CandleTimerSample,
+  '/components/waiting-shutter': WaitingShutterSample,
   '/components/developing-photo': DevelopingPhotoSample,
   '/components/sticker-peel': StickerPeelSample,
   '/components/choice-card': ChoiceCardSample,
@@ -537,12 +542,14 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/offline-outbox': OfflineOutboxSample,
   '/components/permission-preview': PermissionPreviewSample,
   '/components/sort-deck': SortDeckSample,
+  '/components/toss-bin': TossBinSample,
   '/components/receipt-printer': ReceiptPrinterSample,
   '/components/photo-pile': PhotoPileSample,
   '/components/journey-line': JourneyLineSample,
   '/components/voice-note': VoiceNoteSample,
   '/components/memory-shelf': MemoryShelfSample,
   '/components/dial': DialSample,
+  '/components/shutter-wheel': ShutterWheelSample,
   '/components/mood-slider': MoodSliderSample,
   '/components/bill-splitter': BillSplitterSample,
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
@@ -614,6 +621,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/progress-steps': ProgressStepsSample,
   '/components/pull-to-refresh': PullToRefreshSample,
   '/components/qr-code': QrCodeSample,
+  '/components/ripple-code': RippleCodeSample,
   '/components/questionnaire': QuestionnaireSample,
   '/components/radar-chart': RadarChartSample,
   '/components/radio-group': RadioGroupSample,

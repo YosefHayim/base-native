@@ -1,0 +1,164 @@
+import type { ReactNode } from 'react'
+import {
+  type GestureResponderEvent,
+  type KeyDownEvent,
+  type LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  View,
+} from 'react-native'
+
+import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
+import { neverScrolls } from './web-touches'
+
+interface TossBinSlotProps {
+  label: string
+  // Away means in a hand, on its way or in the bin. Its place stays free.
+  isAway: boolean
+  disabled: boolean
+  children: ReactNode
+  onMeasure: (event: LayoutChangeEvent) => void
+  onHold: (event: GestureResponderEvent) => void
+  onMove: (event: GestureResponderEvent) => void
+  onLetGo: (event: GestureResponderEvent) => void
+  onLose: () => void
+  onPress: () => void
+}
+
+// The place of one thing on the desk. An empty place brings its thing back.
+export function TossBinSlot({
+  label,
+  isAway,
+  disabled,
+  children,
+  onMeasure,
+  onHold,
+  onMove,
+  onLetGo,
+  onLose,
+  onPress,
+}: TossBinSlotProps) {
+  const looks = useLooks(describeLooks)
+
+  function takesTouch() {
+    return disabled == false
+  }
+
+  function pressUnlessDisabled() {
+    if (disabled == false) {
+      onPress()
+    }
+  }
+
+  function handleKeyDown(event: KeyDownEvent) {
+    const { key, repeat } = event.nativeEvent
+
+    if (key != 'Enter' && key != ' ') {
+      return
+    }
+
+    // The space bar would also scroll the page.
+    event.preventDefault()
+
+    if (repeat != true) {
+      pressUnlessDisabled()
+    }
+  }
+
+  function handleWebClick(event: GestureResponderEvent) {
+    if (isScreenReaderClick(event.nativeEvent)) {
+      pressUnlessDisabled()
+    }
+  }
+
+  return (
+    <View onLayout={onMeasure} style={looks.cell}>
+      <View
+        accessibilityActions={[{ name: 'activate', label }]}
+        accessibilityLabel={label}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        accessible
+        onAccessibilityAction={pressUnlessDisabled}
+        onKeyDown={handleKeyDown}
+        onResponderGrant={onHold}
+        onResponderMove={onMove}
+        onResponderRelease={onLetGo}
+        onResponderTerminate={onLose}
+        onResponderTerminationRequest={keepTouch}
+        onStartShouldSetResponder={takesTouch}
+        style={[looks.touchArea, disabled && looks.disabled]}
+        tabIndex={pickTabIndex(disabled)}
+        {...(Platform.OS == 'web' && { onClick: handleWebClick })}
+      >
+        {isAway && <View style={looks.freePlace} />}
+
+        <View
+          aria-hidden={isAway}
+          pointerEvents="none"
+          style={[looks.thing, isAway && looks.awayThing]}
+        >
+          {children}
+        </View>
+      </View>
+    </View>
+  )
+}
+
+function keepTouch() {
+  return false
+}
+
+function pickTabIndex(disabled: boolean) {
+  if (disabled) {
+    return -1
+  }
+
+  return 0
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    cell: {
+      width: '50%',
+      padding: CELL_GAP / 2,
+    },
+    touchArea: {
+      flexGrow: 1,
+      minHeight: 56,
+      borderRadius: design.radiusLarge,
+      cursor: 'pointer',
+      userSelect: 'none',
+      ...neverScrolls,
+    },
+    disabled: {
+      cursor: 'auto',
+      opacity: design.disabledOpacity,
+    },
+    thing: {
+      flexGrow: 1,
+    },
+    awayThing: {
+      opacity: 0,
+    },
+    freePlace: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      borderWidth: 1,
+      borderStyle: 'dashed',
+      borderColor: design.switchTrack,
+      borderRadius: design.radiusLarge,
+    },
+  })
+
+  return looks
+}
+
+export const CELL_GAP = 8
+
+prepareLooks(describeLooks)

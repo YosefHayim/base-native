@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  Animated,
   type GestureResponderEvent,
   type KeyDownEvent,
   Platform,
@@ -27,7 +26,7 @@ import {
 } from './dial-turn'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import { useReducedMotion } from './use-reduced-motion'
+import { useSprungNumber } from './use-sprung-number'
 import { neverScrolls } from './web-touches'
 
 export type DialSize = 'sm' | 'md' | 'lg'
@@ -54,11 +53,6 @@ interface KnobDrag {
   centerY: number
   fingerAngle: number
   turn: number
-}
-
-interface SprungNumber {
-  target: number
-  isHeld: boolean
 }
 
 export function Dial({
@@ -301,50 +295,6 @@ export function Dial({
   )
 }
 
-// The drawing needs the number itself, so the movement is read on every frame.
-function useSprungNumber({ target, isHeld }: SprungNumber): number {
-  const isMotionReduced = useReducedMotion()
-  const [shownNumber, setShownNumber] = useState(target)
-  const [movingNumber] = useState(function createMovingNumber() {
-    return new Animated.Value(target)
-  })
-
-  useEffect(
-    function followMovement() {
-      const listener = movingNumber.addListener(function showNumber(moved) {
-        setShownNumber(moved.value)
-      })
-
-      return function stopFollowing() {
-        movingNumber.removeListener(listener)
-      }
-    },
-    [movingNumber],
-  )
-
-  useEffect(
-    function moveToTarget() {
-      if (isMotionReduced) {
-        movingNumber.setValue(target)
-        return
-      }
-
-      const movement = Animated.spring(movingNumber, {
-        ...pickSpring(isHeld),
-        toValue: target,
-        restDisplacementThreshold: 0.01,
-        restSpeedThreshold: 0.01,
-        useNativeDriver: false,
-      })
-
-      movement.start()
-    },
-    [isHeld, isMotionReduced, movingNumber, target],
-  )
-
-  return shownNumber
-}
-
 const SIDES = { sm: 160, md: 216, lg: 280 }
 const NUMBER_SHARE = 0.2
 const UNIT_SHARE = 0.08
@@ -352,14 +302,6 @@ const STILL_RADIUS = 12
 const RESTING_SWELL = 0.6
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
-
-function pickSpring(isHeld: boolean) {
-  if (isHeld) {
-    return { stiffness: 1400, damping: 72, mass: 1 }
-  }
-
-  return { stiffness: 260, damping: 24, mass: 1 }
-}
 
 // A sign such as ° stays on the number, a word such as min stands apart.
 function joinSpokenWords(words: string, unit: string): string {

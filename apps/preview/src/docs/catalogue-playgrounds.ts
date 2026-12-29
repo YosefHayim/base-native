@@ -246,6 +246,7 @@ import { reorderListPlayground } from './playgrounds/reorder-list'
 import { replyActionsPlayground } from './playgrounds/reply-actions'
 import { resizablePlayground } from './playgrounds/resizable'
 import { reviewSummaryPlayground } from './playgrounds/review-summary'
+import { rippleCodePlayground } from './playgrounds/ripple-code'
 import { rotatingWordsPlayground } from './playgrounds/rotating-words'
 import { runSplitsPlayground } from './playgrounds/run-splits'
 import { sandPlatePlayground } from './playgrounds/sand-plate'
@@ -272,6 +273,7 @@ import { sheetPlayground } from './playgrounds/sheet'
 import { shimmerTextPlayground } from './playgrounds/shimmer-text'
 import { showMorePlayground } from './playgrounds/show-more'
 import { shredderPlayground } from './playgrounds/shredder'
+import { shutterWheelPlayground } from './playgrounds/shutter-wheel'
 import { sidebarPlayground } from './playgrounds/sidebar'
 import { signInScreenPlayground } from './playgrounds/sign-in-screen'
 import { signUpScreenPlayground } from './playgrounds/sign-up-screen'
@@ -321,6 +323,7 @@ import { toastPlayground } from './playgrounds/toast'
 import { togglePlayground } from './playgrounds/toggle'
 import { toggleGroupPlayground } from './playgrounds/toggle-group'
 import { tooltipPlayground } from './playgrounds/tooltip'
+import { tossBinPlayground } from './playgrounds/toss-bin'
 import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
 import { treemapPlayground } from './playgrounds/treemap'
@@ -337,6 +340,7 @@ import { videoPlayerPlayground } from './playgrounds/video-player'
 import { videoTrimmerPlayground } from './playgrounds/video-trimmer'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
+import { waitingShutterPlayground } from './playgrounds/waiting-shutter'
 import { waterfallChartPlayground } from './playgrounds/waterfall-chart'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
@@ -375,6 +379,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/button-group': buttonGroupPlayground,
   '/components/calendar': calendarPlayground,
   '/components/candle-timer': candleTimerPlayground,
+  '/components/waiting-shutter': waitingShutterPlayground,
   '/components/card': cardPlayground,
   '/components/profile-header': profileHeaderPlayground,
   '/components/card-wallet': cardWalletPlayground,
@@ -404,6 +409,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/departure-board': departureBoardPlayground,
   '/components/developing-photo': developingPhotoPlayground,
   '/components/dial': dialPlayground,
+  '/components/shutter-wheel': shutterWheelPlayground,
   '/components/dialog': dialogPlayground,
   '/components/direction': directionPlayground,
   '/components/dot': dotPlayground,
@@ -592,6 +598,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/progress-steps': progressStepsPlayground,
   '/components/pull-to-refresh': pullToRefreshPlayground,
   '/components/qr-code': qrCodePlayground,
+  '/components/ripple-code': rippleCodePlayground,
   '/components/questionnaire': questionnairePlayground,
   '/components/radar-chart': radarChartPlayground,
   '/components/radio-group': radioGroupPlayground,
@@ -655,6 +662,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/slider': sliderPlayground,
   '/components/social-button': socialButtonPlayground,
   '/components/sort-deck': sortDeckPlayground,
+  '/components/toss-bin': tossBinPlayground,
   '/components/data-table': dataTablePlayground,
   '/components/source-peek': sourcePeekPlayground,
   '/components/speed-dial': speedDialPlayground,
