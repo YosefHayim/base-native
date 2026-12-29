@@ -51,9 +51,7 @@ function OutlineToggle() {
 }
 
 function showToggleControl(kind: ToggleKind) {
-  const isControlled = kind == 'controlled'
-
-  if (isControlled) {
+  if (kind == 'controlled') {
     return <ControlledToggle />
   }
 

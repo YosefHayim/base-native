@@ -175,9 +175,8 @@ function CodeTextLines({ lineNumbers, lines, startLine }: CodeTextLinesProps) {
   function showCodeLine(line: string, offset: number) {
     const lineNumber = startLine + offset
     const lineKey = createLineKey(lineNumber, line)
-    const isNumbered = lineNumbers
 
-    if (isNumbered) {
+    if (lineNumbers) {
       return (
         <NumberedLine key={lineKey} lineNumber={lineNumber}>
           <CodeBlockLine>{line}</CodeBlockLine>
@@ -197,9 +196,8 @@ function NodeLines({ children, startLine }: NodeLinesProps) {
   function showNodeLine(child: ReactNode, offset: number) {
     const lineNumber = startLine + offset
     const lineKey = String(lineNumber)
-    const isStringLine = typeof child == 'string'
 
-    if (isStringLine) {
+    if (typeof child == 'string') {
       return (
         <NumberedLine key={lineKey} lineNumber={lineNumber}>
           <CodeBlockLine>{child}</CodeBlockLine>
@@ -223,9 +221,8 @@ function CodeBlockLines({
   startLine,
 }: CodeBlockLinesProps) {
   const codeLines = readCodeLines(children)
-  const hasCodeLines = codeLines != null
 
-  if (hasCodeLines) {
+  if (codeLines != null) {
     return (
       <CodeTextLines
         lineNumbers={lineNumbers}
@@ -235,9 +232,7 @@ function CodeBlockLines({
     )
   }
 
-  const isNumbered = lineNumbers
-
-  if (isNumbered) {
+  if (lineNumbers) {
     return <NodeLines startLine={startLine}>{children}</NodeLines>
   }
 
@@ -264,9 +259,8 @@ function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
 
 function CopyFace({ label, isCopied }: CopyFaceProps) {
   const looks = useLooks(describeLooks)
-  const isMarkCopied = isCopied
 
-  if (isMarkCopied) {
+  if (isCopied) {
     return (
       <View style={looks.copiedFace}>
         <CheckMark />
@@ -338,9 +332,7 @@ export function CodeBlockCopyButton({
 
   useEffect(
     function holdCopiedMark() {
-      const isStillIdle = isCopied == false
-
-      if (isStillIdle) {
+      if (isCopied == false) {
         return
       }
 
@@ -722,9 +714,7 @@ function pickCodeFace(
 }
 
 function listCodeLines(code: string): string[] {
-  const hasTrailingBreak = code.endsWith('\n')
-
-  if (hasTrailingBreak) {
+  if (code.endsWith('\n')) {
     const trailingBreakLength = 1
     const endIndex = code.length - trailingBreakLength
     const withoutTrailingBreak = code.slice(0, endIndex)
@@ -736,9 +726,7 @@ function listCodeLines(code: string): string[] {
 }
 
 function readCodeLines(children: ReactNode): string[] | null {
-  const isStringCode = typeof children == 'string'
-
-  if (isStringCode) {
+  if (typeof children == 'string') {
     return listCodeLines(children)
   }
 
@@ -746,34 +734,25 @@ function readCodeLines(children: ReactNode): string[] | null {
 }
 
 function isLineEmpty(children: ReactNode): boolean {
-  const isMissing = children == null
-
-  if (isMissing) {
+  if (children == null) {
     return true
   }
 
-  const isBlank = children == ''
-
-  if (isBlank) {
+  if (children == '') {
     return true
   }
 
-  const isList = Array.isArray(children)
-
-  if (isList == false) {
+  if (Array.isArray(children) == false) {
     return false
   }
 
   const listedChildren = Children.toArray(children)
-  const isListEmpty = listedChildren.length == 0
 
-  return isListEmpty
+  return listedChildren.length == 0
 }
 
 function pickShownLine(children: ReactNode, isEmpty: boolean): ReactNode {
-  const isLineBlank = isEmpty
-
-  if (isLineBlank) {
+  if (isEmpty) {
     // A blank line keeps a glyph so the row does not collapse.
     return ' '
   }
@@ -790,9 +769,7 @@ function pickShownCopyLabel(
   idleLabel: string,
   copiedLabel: string,
 ): string {
-  const isMarkCopied = isCopied
-
-  if (isMarkCopied) {
+  if (isCopied) {
     return copiedLabel
   }
 

@@ -84,9 +84,7 @@ function AlertActionButton({
   onPress,
   variant,
 }: AlertActionButtonProps) {
-  const isPressMissing = onPress == null
-
-  if (isPressMissing) {
+  if (onPress == null) {
     return <Button label={label} size="sm" variant={variant} />
   }
 
@@ -114,21 +112,15 @@ function createAlertActions(
   }: AlertActionFields,
   looks: Looks,
 ) {
-  const isStacked = layout == 'stacked'
-
-  if (isStacked) {
+  if (layout == 'stacked') {
     return null
   }
 
-  const isConfirmMissing = confirmLabel == null
-
-  if (isConfirmMissing) {
+  if (confirmLabel == null) {
     return null
   }
 
-  const isDismissMissing = dismissLabel == null
-
-  if (isDismissMissing) {
+  if (dismissLabel == null) {
     return null
   }
 
@@ -383,9 +375,7 @@ function readActionsLook(
   layout: AlertLayout,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isFloating = layout == 'floating'
-
-  if (isFloating) {
+  if (layout == 'floating') {
     return [looks.actions, looks.floatingActions]
   }
 

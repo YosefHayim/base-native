@@ -14,7 +14,6 @@ export function AddressBookShowcase() {
   ])
   const [addressId, setAddressId] = useState<string | null>(home.id)
   const [defaultId, setDefaultId] = useState<string | null>(home.id)
-  const hasParents = addresses.includes(parents)
 
   function addParents() {
     setAddresses([...addresses, parents])
@@ -33,7 +32,7 @@ export function AddressBookShowcase() {
 
   let addAddress: { onAddPress?: () => void } = { onAddPress: addParents }
 
-  if (hasParents) {
+  if (addresses.includes(parents)) {
     addAddress = {}
   }
 

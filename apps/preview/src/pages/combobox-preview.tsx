@@ -52,9 +52,7 @@ function FruitCombobox({
   onFruitChange,
   pickedFruit,
 }: FruitComboboxProps) {
-  const isNothingPicked = pickedFruit == null
-
-  if (isNothingPicked) {
+  if (pickedFruit == null) {
     return (
       <Combobox entrance="none" onValueChange={onFruitChange}>
         {children}
@@ -104,9 +102,7 @@ function FilterFields() {
 }
 
 function ChosenChip({ pickedFruit }: ChosenChipProps) {
-  const isNothingPicked = pickedFruit == null
-
-  if (isNothingPicked) {
+  if (pickedFruit == null) {
     return null
   }
 

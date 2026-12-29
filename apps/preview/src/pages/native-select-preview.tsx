@@ -38,21 +38,15 @@ function readNativeSelectTile(
   invalid: boolean,
   size: NativeSelectSize,
 ): NativeSelectTileCopy {
-  const isDisabled = disabled
-
-  if (isDisabled) {
+  if (disabled) {
     return { api: copy.disabledApi, name: copy.disabledName }
   }
 
-  const isInvalid = invalid
-
-  if (isInvalid) {
+  if (invalid) {
     return { api: copy.invalidApi, name: copy.invalidName }
   }
 
-  const isSmall = size == 'sm'
-
-  if (isSmall) {
+  if (size == 'sm') {
     return { api: copy.smallApi, name: copy.smallName }
   }
 

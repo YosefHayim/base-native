@@ -30,10 +30,9 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
       }
 
       const pages = { light, dark }
-      const isRightToLeft = direction == 'rtl'
 
       function drawMoment(moment: EffectMoment) {
-        drawEffect({ pages, spread, moment, isRightToLeft })
+        drawEffect({ pages, spread, moment, isRightToLeft: direction == 'rtl' })
       }
 
       if (isMotionReduced) {

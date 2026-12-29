@@ -90,7 +90,6 @@ function FreeTimesPicture() {
   return (
     <View style={looks.times}>
       {shownTimes.map(function showTime(time) {
-        const isTaken = takenTimes.includes(time)
         const isChosen = time == chosenTime
 
         return (
@@ -98,7 +97,7 @@ function FreeTimesPicture() {
             <Text
               style={[
                 looks.timeWords,
-                isTaken && looks.takenWords,
+                takenTimes.includes(time) && looks.takenWords,
                 isChosen && looks.chosenWords,
               ]}
             >

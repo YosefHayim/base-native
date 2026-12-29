@@ -207,9 +207,7 @@ export function AttachmentAction({
   const looks = useLooks(describeLooks)
 
   function handleActionPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -245,9 +243,7 @@ export function AttachmentTrigger({
   const looks = useLooks(describeLooks)
 
   function handleTriggerPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 

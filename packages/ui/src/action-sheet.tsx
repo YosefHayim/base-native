@@ -140,9 +140,7 @@ export function ActionSheetTrigger({
     openFlags.changeOpen(true)
   }
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return (
       <Pressable
         accessibilityLabel={label}
@@ -228,9 +226,8 @@ function useSlidingPanel(isOpen: boolean) {
   const fade = useAnimatedValue(0)
   const [isMounted, setIsMounted] = useState(false)
   const isOpenRef = useRef(isOpen)
-  const isReadyToMount = shouldMountActionSheet(isOpen, isMounted)
 
-  if (isReadyToMount) {
+  if (shouldMountActionSheet(isOpen, isMounted)) {
     setIsMounted(true)
   }
 
@@ -245,18 +242,14 @@ function useSlidingPanel(isOpen: boolean) {
           return
         }
 
-        const isStillOpen = isOpenRef.current
-
-        if (isStillOpen) {
+        if (isOpenRef.current) {
           return
         }
 
         setIsMounted(false)
       }
 
-      const isOpening = isOpen
-
-      if (isOpening) {
+      if (isOpen) {
         Animated.timing(fade, {
           toValue: 1,
           duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
@@ -393,11 +386,8 @@ interface ActionSheetHeadingProps {
 
 function ActionSheetHeading({ title, description }: ActionSheetHeadingProps) {
   const looks = useLooks(describeLooks)
-  const isTitleMissing = title == null
-  const isDescriptionMissing = description == null
-  const hasNoHeading = isTitleMissing && isDescriptionMissing
 
-  if (hasNoHeading) {
+  if (title == null && description == null) {
     return null
   }
 
@@ -416,7 +406,6 @@ interface ActionSheetHeadingTitleProps {
 function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
   const looks = useLooks(describeLooks)
   const { nameSheet } = useActionSheetOpen()
-  const isTitleMissing = title == null
 
   useEffect(
     function nameSheetAfterTitle() {
@@ -433,7 +422,7 @@ function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
     [title, nameSheet],
   )
 
-  if (isTitleMissing) {
+  if (title == null) {
     return null
   }
 
@@ -452,9 +441,8 @@ function ActionSheetHeadingDescription({
   description,
 }: ActionSheetHeadingDescriptionProps) {
   const looks = useLooks(describeLooks)
-  const isDescriptionMissing = description == null
 
-  if (isDescriptionMissing) {
+  if (description == null) {
     return null
   }
 
@@ -481,9 +469,7 @@ export function ActionSheetChoice({
   const labelLook = pickChoiceLabelLook(variant, looks)
 
   function runChoicePress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -493,28 +479,22 @@ export function ActionSheetChoice({
   function handleChoicePress() {
     const press = pickChoicePress(isDisabled)
     const decision = pickActionSheetPress(press)
-    const isRunningChoice = decision.runsChoice
-    const isClosing = decision.closesPanel
 
-    if (isRunningChoice) {
+    if (decision.runsChoice) {
       runChoicePress()
     }
 
-    if (isClosing) {
+    if (decision.closesPanel) {
       openFlags.changeOpen(false)
     }
   }
 
   function pickChoiceFace({ pressed }: PressableStateCallbackType) {
-    const isBlocked = isDisabled
-
-    if (isBlocked) {
+    if (isDisabled) {
       return [looks.choice, looks.choiceDisabled, style]
     }
 
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.choice, looks.pressedPlate, style]
     }
 
@@ -546,9 +526,8 @@ export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
 
   function handleCancelPress() {
     const decision = pickActionSheetPress('cancel')
-    const isClosing = decision.closesPanel
 
-    if (isClosing == false) {
+    if (decision.closesPanel == false) {
       return
     }
 
@@ -556,9 +535,7 @@ export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
   }
 
   function pickCancelFace({ pressed }: PressableStateCallbackType) {
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.cancel, looks.pressedPlate, style]
     }
 
@@ -712,15 +689,11 @@ function pickChoiceLabelLook(tone: ActionSheetVariant, looks: Looks) {
 }
 
 function shouldMountActionSheet(isOpen: boolean, isMounted: boolean) {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
+  if (isOpen == false) {
     return false
   }
 
-  const isAlreadyMounted = isMounted
-
-  if (isAlreadyMounted) {
+  if (isMounted) {
     return false
   }
 
@@ -729,9 +702,8 @@ function shouldMountActionSheet(isOpen: boolean, isMounted: boolean) {
 
 function useActionSheetOpen(): ActionSheetOpen {
   const openFlags = useContext(SharedActionSheetOpen)
-  const isMissingOpen = openFlags == null
 
-  if (isMissingOpen) {
+  if (openFlags == null) {
     throw new Error('Action sheet parts must sit inside ActionSheet')
   }
 

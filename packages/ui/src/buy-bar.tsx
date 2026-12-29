@@ -247,7 +247,6 @@ export function BuyBar({
     words,
     canTell,
   })
-  const isProblem = moment == 'failed'
   const isWaitingForStock = willBeTold && answer == 'soldOut'
   let handlePress = handleBuy
   let spokenNews = ''
@@ -307,7 +306,9 @@ export function BuyBar({
                 )}
               </View>
 
-              <Text style={[looks.caption, isProblem && looks.problem]}>
+              <Text
+                style={[looks.caption, moment == 'failed' && looks.problem]}
+              >
                 {caption}
               </Text>
             </View>

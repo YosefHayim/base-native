@@ -354,9 +354,7 @@ export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
 }
 
 function ChoiceLabel({ children, labelLook }: ChoiceLabelProps) {
-  const isStringLabel = typeof children == 'string'
-
-  if (isStringLabel == false) {
+  if (typeof children != 'string') {
     return children
   }
 
@@ -381,9 +379,7 @@ function ClosingPressable({
   const choiceLook = [looks.choice, height, plate, extraLook]
 
   function handleChoicePress() {
-    const isPressGiven = onPress != null
-
-    if (isPressGiven) {
+    if (onPress != null) {
       onPress()
     }
 
@@ -686,9 +682,7 @@ function pickChoiceHeight(
 function useAlertDialogOpen(): AlertDialogOpen {
   const openFlags = useContext(SharedAlertDialogOpen)
 
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
+  if (openFlags == null) {
     throw new Error('Alert dialog parts must sit inside AlertDialog')
   }
 

@@ -81,9 +81,7 @@ interface BubbleReactionsProps {
 }
 
 function BubbleText({ children, labelLook }: BubbleTextProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={labelLook}>{children}</Text>
   }
 

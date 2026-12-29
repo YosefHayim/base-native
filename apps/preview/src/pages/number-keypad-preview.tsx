@@ -119,10 +119,11 @@ function CodeDots({ digitCount }: CodeDotsProps) {
       style={looks.dots}
     >
       {[1, 2, 3, 4].map(function showDot(place) {
-        const isFilled = place <= digitCount
-
         return (
-          <View key={place} style={[looks.dot, isFilled && looks.filledDot]} />
+          <View
+            key={place}
+            style={[looks.dot, place <= digitCount && looks.filledDot]}
+          />
         )
       })}
     </View>

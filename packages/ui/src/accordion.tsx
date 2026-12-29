@@ -91,12 +91,11 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
   useEffect(
     function turnChevron() {
       const nextTurn = pickChevronTurn(isOpen)
-      const isNativeDriver = canUseNativeDriver()
 
       const spin = Animated.timing(turn, {
         toValue: nextTurn,
         duration: CHEVRON_TURN_MILLISECONDS * timeScale,
-        useNativeDriver: isNativeDriver,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       spin.start()
@@ -131,8 +130,6 @@ export function Accordion(accordionProps: AccordionProps) {
 
   const passedKeys = readPassedOpenKeys(accordionProps)
   const [openKeys, setOpenKeys] = useOwnValue(passedKeys, readStartingKeys)
-  const isAccordionDisabled = accordionProps.disabled == true
-  const isCollapsible = readIsCollapsible(accordionProps)
 
   function applyOpenKeys(nextOpenKeys: readonly string[]) {
     setOpenKeys(nextOpenKeys)
@@ -141,8 +138,8 @@ export function Accordion(accordionProps: AccordionProps) {
 
   const accordionOpen: AccordionOpen = {
     applyOpenKeys,
-    isAccordionDisabled,
-    isCollapsible,
+    isAccordionDisabled: accordionProps.disabled == true,
+    isCollapsible: readIsCollapsible(accordionProps),
     openKeys,
     type: accordionProps.type,
   }
@@ -188,9 +185,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
   )
 
   function handleTriggerPress() {
-    const isPressBlocked = isBlocked
-
-    if (isPressBlocked) {
+    if (isBlocked) {
       return
     }
 
@@ -231,9 +226,8 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
 
 function AccordionPanelBody({ children }: AccordionContentProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.panelText}>{children}</Text>
   }
 
@@ -248,22 +242,16 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const fadeScale = useFadeScale()
   const opacity = useAnimatedValue(Number(isOpen))
   const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
-    const isClosed = isOpen == false
-
-    return isClosed
+    return isOpen == false
   })
 
   useEffect(
     function fadePanel() {
-      const isOpening = isOpen
-
-      if (isOpening) {
-        const isNativeDriver = canUseNativeDriver()
-
+      if (isOpen) {
         const opening = Animated.timing(opacity, {
           toValue: 1,
           duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
-          useNativeDriver: isNativeDriver,
+          useNativeDriver: canUseNativeDriver(),
         })
 
         opening.start(function markExpanded(done) {
@@ -277,12 +265,10 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
         return
       }
 
-      const isNativeDriver = canUseNativeDriver()
-
       const closing = Animated.timing(opacity, {
         toValue: 0,
         duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
-        useNativeDriver: isNativeDriver,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       closing.start(function hidePanel(done) {
@@ -396,9 +382,7 @@ function pickNextMultipleOpenKeys(
 }
 
 export function pickChevronTurn(isOpen: boolean): number {
-  const isOpened = isOpen
-
-  if (isOpened) {
+  if (isOpen) {
     return 1
   }
 
@@ -406,9 +390,7 @@ export function pickChevronTurn(isOpen: boolean): number {
 }
 
 function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {
-  const isShown = isOpen
-
-  if (isShown) {
+  if (isOpen) {
     return looks.panel
   }
 
@@ -427,10 +409,8 @@ export function pickNextAccordionValue(
   type: AccordionSelection,
   collapsible: boolean,
 ): readonly string[] {
-  const isMultiple = type == 'multiple'
-
   // Multiple ignores collapsible, so this returns before that flag is read.
-  if (isMultiple) {
+  if (type == 'multiple') {
     return pickNextMultipleOpenKeys(current, itemValue)
   }
 
@@ -440,9 +420,7 @@ export function pickNextAccordionValue(
 function readInitialSingleKeys(
   defaultValue: string | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -452,9 +430,7 @@ function readInitialSingleKeys(
 function readInitialMultipleKeys(
   defaultValue: readonly string[] | undefined,
 ): readonly string[] {
-  const isMissingDefault = defaultValue == null
-
-  if (isMissingDefault) {
+  if (defaultValue == null) {
     return []
   }
 
@@ -490,9 +466,7 @@ function readPassedOpenKeys(
 }
 
 function readSingleCollapsible(collapsible: boolean | undefined): boolean {
-  const isMissingCollapsible = collapsible == null
-
-  if (isMissingCollapsible) {
+  if (collapsible == null) {
     return false
   }
 
@@ -520,9 +494,7 @@ function publishSingleKey(
   onValueChange: ((selected: string) => void) | undefined,
   nextOpenKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -535,9 +507,7 @@ function publishMultipleKeys(
   onValueChange: ((selected: string[]) => void) | undefined,
   nextOpenKeys: readonly string[],
 ) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
+  if (onValueChange == null) {
     return
   }
 
@@ -564,9 +534,7 @@ function publishOpenKeys(
 function useAccordionOpen(): AccordionOpen {
   const accordionOpen = useContext(SharedAccordionOpen)
 
-  const isAccordionMissing = accordionOpen == null
-
-  if (isAccordionMissing) {
+  if (accordionOpen == null) {
     throw new Error('Accordion parts need to sit inside Accordion')
   }
 
@@ -576,9 +544,7 @@ function useAccordionOpen(): AccordionOpen {
 function useAccordionSection(): AccordionSection {
   const section = useContext(SharedAccordionSection)
 
-  const isSectionMissing = section == null
-
-  if (isSectionMissing) {
+  if (section == null) {
     throw new Error('Accordion parts need to sit inside AccordionItem')
   }
 
@@ -589,9 +555,7 @@ function isTriggerBlocked(
   isAccordionDisabled: boolean,
   isSectionDisabled: boolean,
 ): boolean {
-  const isAccordionBlocked = isAccordionDisabled
-
-  if (isAccordionBlocked) {
+  if (isAccordionDisabled) {
     return true
   }
 
@@ -603,9 +567,7 @@ function pickTriggerLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ) {
-  const isPressBlocked = isBlocked
-
-  if (isPressBlocked) {
+  if (isBlocked) {
     return [looks.trigger, looks.disabled, style]
   }
 

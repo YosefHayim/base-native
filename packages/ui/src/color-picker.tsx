@@ -174,9 +174,7 @@ export function ColorPickerHueSlider({
   function handleHueChange(nextThumbs: readonly number[]) {
     const nextHue = nextThumbs[0]
 
-    const isHueMissing = nextHue == null
-
-    if (isHueMissing) {
+    if (nextHue == null) {
       return
     }
 
@@ -209,9 +207,7 @@ export function ColorPickerAlphaSlider({
   function handleAlphaChange(nextThumbs: readonly number[]) {
     const nextPercent = nextThumbs[0]
 
-    const isPercentMissing = nextPercent == null
-
-    if (isPercentMissing) {
+    if (nextPercent == null) {
       return
     }
 
@@ -282,9 +278,7 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   const share = useColorPicker()
   const colorText = formatColor(share.channels, share.colorFormat)
 
-  const isMissingText = colorText == null
-
-  if (isMissingText) {
+  if (colorText == null) {
     throw new Error('color text is missing')
   }
 
@@ -431,9 +425,7 @@ type Looks = ReturnType<typeof describeLooks>
 function useColorPicker(): ColorPickerShare {
   const share = useContext(SharedColorPicker)
 
-  const isMissingShare = share == null
-
-  if (isMissingShare) {
+  if (share == null) {
     throw new Error('color picker parts must sit inside ColorPicker')
   }
 
@@ -450,9 +442,7 @@ function readStartingSwatch(
 
   const starting = swatches.find(hasStartingName)
 
-  const isMissing = starting == null
-
-  if (isMissing) {
+  if (starting == null) {
     throw new Error('color picker is missing its starting swatch')
   }
 
@@ -483,9 +473,7 @@ function isSameColor(swatch: ColorSwatch, channels: ColorChannels) {
 function readFieldColor(channels: ColorChannels): string {
   const filled = formatColor(channels, 'hex')
 
-  const isMissingFill = filled == null
-
-  if (isMissingFill) {
+  if (filled == null) {
     throw new Error('hex color is missing')
   }
 
@@ -517,9 +505,7 @@ function pickFormatLook(
   isSelected: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isMarked = isSelected
-
-  if (isMarked) {
+  if (isSelected) {
     return looks.formatSelected
   }
 
@@ -530,9 +516,7 @@ function pickFormatText(
   isSelected: boolean,
   looks: Looks,
 ): StyleProp<TextStyle> {
-  const isMarked = isSelected
-
-  if (isMarked) {
+  if (isSelected) {
     return looks.formatTextSelected
   }
 
@@ -570,9 +554,7 @@ function readHexPair(channel: number): string {
   const pair = byte.toString(16).toUpperCase()
   const hexPairLength = 2
 
-  const isShort = pair.length < hexPairLength
-
-  if (isShort) {
+  if (pair.length < hexPairLength) {
     return `0${pair}`
   }
 
@@ -629,21 +611,15 @@ export function formatColor(
   channels: ColorChannels,
   format: string,
 ): string | null {
-  const isHex = format == 'hex'
-
-  if (isHex) {
+  if (format == 'hex') {
     return readHexColor(channels)
   }
 
-  const isRgb = format == 'rgb'
-
-  if (isRgb) {
+  if (format == 'rgb') {
     return readRgbColor(channels)
   }
 
-  const isHsl = format == 'hsl'
-
-  if (isHsl) {
+  if (format == 'hsl') {
     return readHslColor(channels)
   }
 
@@ -663,33 +639,23 @@ function readSectorRgb(
   chroma: number,
   second: number,
 ): RgbChannels {
-  const isSectorZero = sector == 0
-
-  if (isSectorZero) {
+  if (sector == 0) {
     return { red: chroma, green: second, blue: 0 }
   }
 
-  const isSectorOne = sector == 1
-
-  if (isSectorOne) {
+  if (sector == 1) {
     return { red: second, green: chroma, blue: 0 }
   }
 
-  const isSectorTwo = sector == 2
-
-  if (isSectorTwo) {
+  if (sector == 2) {
     return { red: 0, green: chroma, blue: second }
   }
 
-  const isSectorThree = sector == 3
-
-  if (isSectorThree) {
+  if (sector == 3) {
     return { red: 0, green: second, blue: chroma }
   }
 
-  const isSectorFour = sector == 4
-
-  if (isSectorFour) {
+  if (sector == 4) {
     return { red: second, green: 0, blue: chroma }
   }
 

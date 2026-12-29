@@ -93,7 +93,6 @@ export function Phones({
     wordsHeight: Math.max(0, wordsBesideHeight - phonesTop),
   })
 
-  const isSliding = rowWidth > room.width
   let slotWidth = room.width
 
   if (choice == 'both') {
@@ -178,7 +177,7 @@ export function Phones({
             height: phonesHeight + phoneRoom.seenShadowHeight,
             marginBottom: -phoneRoom.seenShadowHeight,
           },
-          isSliding && looks.slidingRow,
+          rowWidth > room.width && looks.slidingRow,
         ]}
         {...(isWaiting && { testID: 'waiting-phones' })}
       >

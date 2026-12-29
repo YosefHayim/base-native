@@ -18,9 +18,7 @@ interface MarkerSampleProps {
 }
 
 function MarkerSample({ label, variant }: MarkerSampleProps) {
-  const isDefault = variant == 'default'
-
-  if (isDefault) {
+  if (variant == 'default') {
     return (
       <Marker entrance="none">
         <MarkerIcon>

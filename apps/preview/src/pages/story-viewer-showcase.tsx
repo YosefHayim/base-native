@@ -16,8 +16,6 @@ export function StoryViewerShowcase() {
   const [isOpen, setIsOpen] = useState(false)
   const [seen, setSeen] = useState<readonly string[]>(['wheel', 'shelf'])
 
-  const isEverythingSeen = seen.length == SLIDE_COUNT
-
   function openStory(pressedId: string) {
     setStoryId(pressedId)
     setIsOpen(true)
@@ -38,7 +36,7 @@ export function StoryViewerShowcase() {
   }
 
   function pickWatchLabel() {
-    if (isEverythingSeen) {
+    if (seen.length == SLIDE_COUNT) {
       return copy.showcaseAgain
     }
 

@@ -45,9 +45,7 @@ function pickLineAlign(direction: Direction): StyleProp<TextStyle> {
 }
 
 function pickChoiceLook(isPicked: boolean) {
-  const isChoicePicked = isPicked
-
-  if (isChoicePicked) {
+  if (isPicked) {
     return [looks.choice, looks.choicePicked]
   }
 
@@ -55,9 +53,7 @@ function pickChoiceLook(isPicked: boolean) {
 }
 
 function pickChoiceLabelLook(isPicked: boolean) {
-  const isChoicePicked = isPicked
-
-  if (isChoicePicked) {
+  if (isPicked) {
     return looks.choiceLabelPicked
   }
 

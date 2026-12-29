@@ -52,9 +52,7 @@ const BADGE_CASES: readonly BadgeCase[] = [
 ]
 
 function BadgeSample({ kind }: BadgeSampleProps) {
-  const isLight = kind == LIGHT_BADGE
-
-  if (isLight) {
+  if (kind == LIGHT_BADGE) {
     return (
       <View style={looks.darkPlate}>
         <RatingBadge

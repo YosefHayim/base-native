@@ -426,9 +426,7 @@ export function Button({
 
     takeBack()
 
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
@@ -524,15 +522,11 @@ export function Button({
       return [looks.label, chosenLook.label, looks.drainedLabel]
     }
 
-    const isLinkPressed = pressed
-
-    if (isLinkPressed == false) {
+    if (pressed == false) {
       return [looks.label, chosenLook.label]
     }
 
-    const isLink = variant == 'link'
-
-    if (isLink == false) {
+    if (variant != 'link') {
       return [looks.label, chosenLook.label]
     }
 

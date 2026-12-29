@@ -124,9 +124,7 @@ interface PressedTipProps {
 }
 
 function PressedTip({ pressedBar }: PressedTipProps) {
-  const isThereNoBar = pressedBar == null
-
-  if (isThereNoBar) {
+  if (pressedBar == null) {
     return null
   }
 

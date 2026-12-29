@@ -43,11 +43,10 @@ export function WeekStripShowcase() {
   }
 
   function showClass(studioClass: StudioClass) {
-    const isBooked = bookedIds.includes(studioClass.id)
     let buttonLabel = copy.showcaseBook
     let buttonVariant: ButtonVariant = 'outline'
 
-    if (isBooked) {
+    if (bookedIds.includes(studioClass.id)) {
       buttonLabel = copy.showcaseBooked
       buttonVariant = 'primary'
     }

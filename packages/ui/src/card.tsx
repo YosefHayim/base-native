@@ -95,9 +95,7 @@ export function CardAction({ children, style }: CardActionProps) {
 }
 
 export function CardContent({ children, style }: CardContentProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View>{children}</View>
   }
 

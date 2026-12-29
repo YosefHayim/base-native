@@ -539,7 +539,6 @@ function turnIntoLight(
 function drawArrowInTheAir(shot: Shot, arrow: ArrowPlace): SceneShape[] {
   const { seconds, story, light, curve, moment } = shot
   const { scale } = findStand(moment)
-  const isInTarget = seconds >= story.hitsAt
   const flown = readFlight(seconds, story)
   const trailEnd = readFlight(seconds - 0.15, story)
 
@@ -556,7 +555,11 @@ function drawArrowInTheAir(shot: Shot, arrow: ArrowPlace): SceneShape[] {
 
   if (arrow.scale > 0.05) {
     shapes.push(
-      ...drawArrow(arrow, { light, glowing: 1, isTipInTarget: isInTarget }),
+      ...drawArrow(arrow, {
+        light,
+        glowing: 1,
+        isTipInTarget: seconds >= story.hitsAt,
+      }),
     )
   }
 

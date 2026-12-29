@@ -29,9 +29,7 @@ const MENU_CHOICES: readonly MenuChoice[] = [
 ]
 
 function showMenuChoice(choice: MenuChoice) {
-  const isDestructive = choice.variant == 'destructive'
-
-  if (isDestructive) {
+  if (choice.variant == 'destructive') {
     return (
       <DropdownMenuItem key={choice.key} variant="destructive">
         {choice.label}

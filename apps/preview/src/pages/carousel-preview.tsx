@@ -160,9 +160,7 @@ function pickDirectionLooks(orientation: CarouselSampleOrientation) {
 }
 
 function showSampleCaption(caption: string, showsCaption: boolean) {
-  const isCaptionHidden = showsCaption == false
-
-  if (isCaptionHidden) {
+  if (showsCaption == false) {
     return null
   }
 
@@ -180,9 +178,7 @@ function pickSampleLook(fillsTile: boolean) {
 }
 
 function showDotRow(isShown: boolean) {
-  const isHidden = isShown == false
-
-  if (isHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -199,7 +195,6 @@ export function CarouselSample({
   showsDots = false,
   visibleCount = 1,
 }: CarouselSampleProps) {
-  const isDotRowShown = showsDots == true
   const shownCaption = showSampleCaption(caption, showsCaption)
   const sampleLook = pickSampleLook(fillsTile)
   const directionLooks = pickDirectionLooks(orientation)
@@ -219,7 +214,7 @@ export function CarouselSample({
           </CarouselContent>
         </View>
 
-        {showDotRow(isDotRowShown)}
+        {showDotRow(showsDots == true)}
 
         <View style={directionLooks.controls}>
           <CarouselPrevious

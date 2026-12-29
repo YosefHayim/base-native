@@ -63,7 +63,6 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   })
 
   const currentTitle = findGroupTitle(pathname)
-  const isFiltering = filterText != ''
   const shownGroups = filterGroups(filterText)
 
   useEmptySearchCount(shownGroups.length == 0)
@@ -88,7 +87,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   )
 
   function isGroupOpen(title: string) {
-    if (isFiltering) {
+    if (filterText != '') {
       return true
     }
 

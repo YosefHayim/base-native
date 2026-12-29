@@ -96,9 +96,7 @@ function ActionAlert({ sample }: AlertSampleProps) {
     setIsShown(false)
   }
 
-  const isHidden = isShown == false
-
-  if (isHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -118,9 +116,7 @@ function ActionAlert({ sample }: AlertSampleProps) {
 }
 
 function showAlertControl(sample: AlertCase) {
-  const isStacked = sample.layout == 'stacked'
-
-  if (isStacked) {
+  if (sample.layout == 'stacked') {
     return <StackedAlert sample={sample} />
   }
 

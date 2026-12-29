@@ -90,11 +90,9 @@ export function ImageViewerPreview() {
   }
 
   function showThumbnail(picture: ViewerPicture, place: number) {
-    const isCurrent = isFrameOpen && place == framePlace
-
     return (
       <ThumbnailPress
-        isCurrent={isCurrent}
+        isCurrent={isFrameOpen && place == framePlace}
         key={picture.label}
         onOpenPicture={handleOpenPicture}
         picture={picture}

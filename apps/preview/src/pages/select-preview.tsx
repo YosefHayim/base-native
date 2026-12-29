@@ -119,9 +119,7 @@ export function SelectPreview({
     setPickedFruit(selected)
   }
 
-  const isNothingPicked = pickedFruit == null
-
-  if (isNothingPicked) {
+  if (pickedFruit == null) {
     return (
       <Select entrance={NO_ENTRANCE} onValueChange={handleFruitChange}>
         <FruitFields fruits={fruits} position={position} size={size} />

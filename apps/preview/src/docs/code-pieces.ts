@@ -16,15 +16,11 @@ interface Walk {
 }
 
 function isBetween(code: number, start: number, end: number) {
-  const isBelow = code < start
-
-  if (isBelow) {
+  if (code < start) {
     return false
   }
 
-  const isAbove = code > end
-
-  if (isAbove) {
+  if (code > end) {
     return false
   }
 
@@ -32,21 +28,15 @@ function isBetween(code: number, start: number, end: number) {
 }
 
 function isQuote(char: string) {
-  const isSingle = char == "'"
-
-  if (isSingle) {
+  if (char == "'") {
     return true
   }
 
-  const isDouble = char == '"'
-
-  if (isDouble) {
+  if (char == '"') {
     return true
   }
 
-  const isBacktick = char == '`'
-
-  if (isBacktick) {
+  if (char == '`') {
     return true
   }
 
@@ -54,9 +44,7 @@ function isQuote(char: string) {
 }
 
 function isWordChar(char: string) {
-  const isEmpty = char == ''
-
-  if (isEmpty) {
+  if (char == '') {
     return false
   }
 
@@ -79,15 +67,11 @@ function isWordChar(char: string) {
     return true
   }
 
-  const isUnderscore = char == '_'
-
-  return isUnderscore
+  return char == '_'
 }
 
 function isWordEnd(char: string) {
-  const isStillWord = isWordChar(char)
-
-  return isStillWord == false
+  return isWordChar(char) == false
 }
 
 function isKeyword(word: string) {
@@ -103,16 +87,14 @@ function isKeyword(word: string) {
     'interface',
     'as',
   ]
-  const isReserved = keywords.includes(word)
 
-  return isReserved
+  return keywords.includes(word)
 }
 
 function isCapitalWord(word: string) {
   const first = word[0]
-  const isMissing = first == null
 
-  if (isMissing) {
+  if (first == null) {
     return false
   }
 
@@ -123,9 +105,8 @@ function isCapitalWord(word: string) {
 
 function isTagOpen(sample: string, index: number) {
   const next = sample[index + 1] ?? ''
-  const isSlash = next == '/'
 
-  if (isSlash) {
+  if (next == '/') {
     return true
   }
 
@@ -143,15 +124,11 @@ function pickNameTone(isPascal: boolean): CodeTone {
 }
 
 function pickWordTone(word: string, place: CodePlace): CodeTone {
-  const isText = place == 'text'
-
-  if (isText) {
+  if (place == 'text') {
     return 'plain'
   }
 
-  const isReserved = isKeyword(word)
-
-  if (isReserved) {
+  if (isKeyword(word)) {
     return 'keyword'
   }
 
@@ -202,9 +179,7 @@ function placeAfterClose(
     return place
   }
 
-  const wasTag = place == 'tag'
-
-  if (wasTag) {
+  if (place == 'tag') {
     return 'text'
   }
 
@@ -213,15 +188,12 @@ function placeAfterClose(
 
 function nextPlace(place: CodePlace, sample: string, index: number): CodePlace {
   const char = sample[index] ?? ''
-  const isOpenChar = char == '<'
 
-  if (isOpenChar) {
+  if (char == '<') {
     return placeAfterOpen(place, sample, index)
   }
 
-  const isCloseChar = char == '>'
-
-  if (isCloseChar) {
+  if (char == '>') {
     return placeAfterClose(place, sample, index)
   }
 
@@ -231,16 +203,13 @@ function nextPlace(place: CodePlace, sample: string, index: number): CodePlace {
 function appendPiece(walk: Walk, tone: CodeTone, letters: string) {
   const lastIndex = walk.pieces.length - 1
   const last = walk.pieces[lastIndex]
-  const isMissing = last == null
 
-  if (isMissing) {
+  if (last == null) {
     walk.pieces.push({ start: walk.index, tone, letters })
     return
   }
 
-  const isSameTone = last.tone == tone
-
-  if (isSameTone) {
+  if (last.tone == tone) {
     const joined = last.letters + letters
     const start = last.start
     const nextPiece: CodePiece = { start, tone, letters: joined }
@@ -258,15 +227,12 @@ function readQuote(sample: string, index: number): string {
 
   while (end < sample.length) {
     const char = sample[end] ?? ''
-    const isSameQuote = char == quote
 
-    if (isSameQuote) {
+    if (char == quote) {
       return sample.slice(index, end + 1)
     }
 
-    const isEscape = char == '\\'
-
-    if (isEscape) {
+    if (char == '\\') {
       end += 2
       continue
     }
@@ -360,9 +326,7 @@ function scanSample(sample: string): CodePiece[] {
 }
 
 function readPlainSample(sample: string): CodePiece[] {
-  const isEmpty = sample == ''
-
-  if (isEmpty) {
+  if (sample == '') {
     return []
   }
 
@@ -372,9 +336,8 @@ function readPlainSample(sample: string): CodePiece[] {
 export function readCodePieces(sample: string): CodePiece[] {
   const pieces = scanSample(sample)
   const highlighted = pieces.find(isHighlightedTone)
-  const isPlainSample = highlighted == null
 
-  if (isPlainSample) {
+  if (highlighted == null) {
     return readPlainSample(sample)
   }
 

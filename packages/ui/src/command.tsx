@@ -176,9 +176,8 @@ function CommandDialogClose({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const words = useSharedWords(passedWords)
-  const isCloseHidden = isShown == false
 
-  if (isCloseHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -309,13 +308,8 @@ export function CommandList({ children, style }: CommandListProps) {
 export function CommandEmpty({ children, style }: CommandEmptyProps) {
   const looks = useLooks(describeLooks)
   const shared = useCommandShared()
-  const isEmptyShown = shouldShowCommandEmpty(
-    shared.notedCommands,
-    shared.query,
-  )
-  const isEmptyHidden = isEmptyShown == false
 
-  if (isEmptyHidden) {
+  if (shouldShowCommandEmpty(shared.notedCommands, shared.query) == false) {
     return null
   }
 
@@ -330,9 +324,8 @@ export function CommandGroup({ children, style }: CommandGroupProps) {
 
 function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
   const looks = useLooks(describeLooks)
-  const isLabel = typeof children == 'string'
 
-  if (isLabel) {
+  if (typeof children == 'string') {
     return <Text style={looks.choiceWords}>{children}</Text>
   }
 
@@ -374,15 +367,11 @@ export function CommandItem({
   )
 
   function handleChoicePress() {
-    const isDisabledChoice = disabled
-
-    if (isDisabledChoice) {
+    if (disabled) {
       return
     }
 
-    const isMissingSelect = onPress == null
-
-    if (isMissingSelect) {
+    if (onPress == null) {
       return
     }
 
@@ -390,31 +379,22 @@ export function CommandItem({
   }
 
   function pickChoiceLook({ pressed }: CommandChoiceFace) {
-    const isDisabledChoice = disabled
-
-    if (isDisabledChoice) {
+    if (disabled) {
       return [looks.choice, looks.disabledPlate, style]
     }
 
-    const isCurrentChoice = isHighlighted
-
-    if (isCurrentChoice) {
+    if (isHighlighted) {
       return [looks.choice, looks.choiceHighlighted, looks.choiceMarked, style]
     }
 
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed) {
       return [looks.choice, looks.choiceHighlighted, style]
     }
 
     return [looks.choice, style]
   }
 
-  const isKept = commandLabelContainsQuery(commandLabel, query)
-  const isHidden = isKept == false
-
-  if (isHidden) {
+  if (commandLabelContainsQuery(commandLabel, query) == false) {
     return null
   }
 
@@ -563,9 +543,7 @@ function commandLabelContainsQuery(
   commandLabel: string,
   query: string,
 ): boolean {
-  const isQueryEmpty = query == ''
-
-  if (isQueryEmpty) {
+  if (query == '') {
     return true
   }
 
@@ -584,9 +562,8 @@ function findNotedCommand(
   }
 
   const found = notedCommands.find(sameCommand)
-  const isMissing = found == null
 
-  if (isMissing) {
+  if (found == null) {
     return null
   }
 
@@ -602,9 +579,8 @@ function dropNotedCommand(
   }
 
   const kept = notedCommands.filter(keepOther)
-  const isSameLength = kept.length == notedCommands.length
 
-  if (isSameLength) {
+  if (kept.length == notedCommands.length) {
     return notedCommands
   }
 
@@ -616,9 +592,7 @@ function swapNotedCommand(
   noted: NotedCommand,
 ): NotedCommand[] {
   function swapOne(existing: NotedCommand) {
-    const isSame = existing.commandId == noted.commandId
-
-    if (isSame) {
+    if (existing.commandId == noted.commandId) {
       return noted
     }
 
@@ -633,15 +607,12 @@ function replaceNotedCommand(
   noted: NotedCommand,
 ): readonly NotedCommand[] {
   const previous = findNotedCommand(notedCommands, noted.commandId)
-  const isNew = previous == null
 
-  if (isNew) {
+  if (previous == null) {
     return [...notedCommands, noted]
   }
 
-  const isSameLabel = previous.commandLabel == noted.commandLabel
-
-  if (isSameLabel == false) {
+  if (previous.commandLabel != noted.commandLabel) {
     return swapNotedCommand(notedCommands, noted)
   }
 
@@ -665,9 +636,8 @@ function hasKeptCommand(
   }
 
   const kept = notedCommands.filter(keepNoted)
-  const isNoneKept = kept.length == 0
 
-  if (isNoneKept) {
+  if (kept.length == 0) {
     return false
   }
 
@@ -675,15 +645,11 @@ function hasKeptCommand(
 }
 
 function isHighlightCandidate(noted: NotedCommand, query: string): boolean {
-  const isKept = commandLabelContainsQuery(noted.commandLabel, query)
-
-  if (isKept == false) {
+  if (commandLabelContainsQuery(noted.commandLabel, query) == false) {
     return false
   }
 
-  const isDisabledChoice = noted.isDisabled
-
-  if (isDisabledChoice) {
+  if (noted.isDisabled) {
     return false
   }
 
@@ -710,9 +676,8 @@ function readHighlightedCommandId(
   }
 
   const firstCandidate = candidates[0]
-  const isNone = firstCandidate == null
 
-  if (isNone) {
+  if (firstCandidate == null) {
     return null
   }
 
@@ -723,15 +688,11 @@ function shouldShowCommandEmpty(
   notedCommands: readonly NotedCommand[],
   query: string,
 ): boolean {
-  const isQueryEmpty = query == ''
-
-  if (isQueryEmpty) {
+  if (query == '') {
     return false
   }
 
-  const isAnyKept = hasKeptCommand(notedCommands, query)
-
-  if (isAnyKept) {
+  if (hasKeptCommand(notedCommands, query)) {
     return false
   }
 
@@ -753,9 +714,8 @@ function createCommandWriters(setters: CommandSetters): CommandWriters {
       notedCommandList.current,
       noted,
     )
-    const isUnchanged = nextNotedCommands == notedCommandList.current
 
-    if (isUnchanged) {
+    if (nextNotedCommands == notedCommandList.current) {
       return
     }
 
@@ -768,9 +728,8 @@ function createCommandWriters(setters: CommandSetters): CommandWriters {
       notedCommandList.current,
       commandId,
     )
-    const isUnchanged = nextNotedCommands == notedCommandList.current
 
-    if (isUnchanged) {
+    if (nextNotedCommands == notedCommandList.current) {
       return
     }
 
@@ -787,9 +746,8 @@ function createCommandWriters(setters: CommandSetters): CommandWriters {
 
 function useCommandShared(): CommandShared {
   const shared = useContext(SharedCommand)
-  const isMissingCommand = shared == null
 
-  if (isMissingCommand) {
+  if (shared == null) {
     throw new Error('Command parts must sit inside Command')
   }
 
