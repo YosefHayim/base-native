@@ -336,7 +336,6 @@ export function ColorPickerSwatches({
   )
 }
 
-const frameBorderWidth = 1
 const fieldHeight = 96
 const pickerWidth = 320
 
@@ -353,13 +352,13 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      borderWidth: frameBorderWidth,
+      borderWidth: 1,
     },
     field: {
       alignSelf: 'stretch',
       height: fieldHeight,
       borderRadius: design.radiusLarge,
-      borderWidth: frameBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
     },
     sliderBlock: {
@@ -377,7 +376,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.buttonPaddingSmall,
       paddingVertical: design.captionGap,
       borderRadius: design.radiusMedium,
-      borderWidth: frameBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
     },
     formatSelected: {
@@ -486,7 +485,7 @@ function pickSwatchFrame(isChosen: boolean, design: Design): ViewStyle {
   // The ring sits outside the swatch, so it also shows around a black one.
   if (isChosen) {
     return {
-      borderWidth: frameBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       outlineStyle: 'solid',
       outlineWidth: chosenRingWidth,
@@ -496,7 +495,7 @@ function pickSwatchFrame(isChosen: boolean, design: Design): ViewStyle {
   }
 
   return {
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
   }
 }

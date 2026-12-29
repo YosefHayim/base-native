@@ -423,8 +423,6 @@ export function CommandSeparator({ style }: CommandSeparatorProps) {
   return <View style={[looks.separator, style]} />
 }
 
-const HAIRLINE_WIDTH = 1
-
 const listMaxHeight = 300
 
 function describeLooks(design: Design) {
@@ -433,7 +431,7 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
       width: '100%',
       overflow: 'hidden',
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusPanel,
       backgroundColor: design.background,
@@ -453,7 +451,7 @@ function describeLooks(design: Design) {
       maxWidth: design.dialogMaxWidth,
       gap: design.dialogGap,
       padding: design.dialogPadding,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusLarge,
       backgroundColor: design.card,
@@ -530,7 +528,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     separator: {
-      height: HAIRLINE_WIDTH,
+      height: 1,
       marginHorizontal: -design.captionGap,
       backgroundColor: design.border,
     },

@@ -71,15 +71,13 @@ export function StillNote({ children }: StillPartProps) {
   return <Text style={looks.note}>{children}</Text>
 }
 
-const borderWidth = 1
-
 const looks = StyleSheet.create({
   card: {
     alignSelf: 'stretch',
     gap: design.dialogGap,
     padding: design.dialogPadding,
     borderRadius: design.radiusLarge,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     backgroundColor: design.card,
   },
@@ -95,7 +93,7 @@ const looks = StyleSheet.create({
   menu: {
     padding: design.captionGap,
     borderRadius: design.radiusPanel,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     backgroundColor: design.background,
     boxShadow: design.panelShadow,
@@ -103,7 +101,7 @@ const looks = StyleSheet.create({
   list: {
     padding: design.captionGap,
     borderRadius: design.radiusPanel,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     backgroundColor: design.background,
   },

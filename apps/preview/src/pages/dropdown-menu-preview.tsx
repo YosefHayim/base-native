@@ -13,8 +13,6 @@ import {
 import copy from '@/copy/dropdown-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const triggerBorderWidth = 1
-
 type MenuChoiceVariant = 'default' | 'destructive'
 
 interface MenuChoice {
@@ -86,7 +84,7 @@ const looks = StyleSheet.create({
     backgroundColor: design.background,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
   },
   triggerLabel: {
     color: design.foreground,

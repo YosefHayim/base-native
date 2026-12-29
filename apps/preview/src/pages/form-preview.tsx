@@ -14,7 +14,6 @@ import copy from '@/copy/form.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const FULL_WIDTH = '100%'
-const inputBorderWidth = 1
 
 function EmailInput() {
   const fieldShare = useFormField()
@@ -65,7 +64,7 @@ const looks = StyleSheet.create({
     width: FULL_WIDTH,
     paddingHorizontal: design.fieldPaddingHorizontal,
     borderRadius: design.radiusMedium,
-    borderWidth: inputBorderWidth,
+    borderWidth: 1,
     borderColor: design.destructive,
     backgroundColor: design.background,
     color: design.foreground,

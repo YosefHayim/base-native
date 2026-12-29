@@ -339,10 +339,8 @@ export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
 
 const CIRCLE_DIVISOR = 2
 
-const imageLayer = 1
 const ringLayer = 2
 const badgeLayer = 3
-const hiddenOpacity = 0
 
 function describeLooks(design: Design) {
   const defaultAvatarPixels = pickAvatarSize('md', design)
@@ -381,12 +379,12 @@ function describeLooks(design: Design) {
     },
     image: {
       ...StyleSheet.absoluteFill,
-      zIndex: imageLayer,
+      zIndex: 1,
       overflow: 'hidden',
       borderRadius: avatarRadius,
     },
     imageHidden: {
-      opacity: hiddenOpacity,
+      opacity: 0,
     },
     fallback: {
       ...StyleSheet.absoluteFill,

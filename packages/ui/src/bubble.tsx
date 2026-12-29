@@ -148,7 +148,6 @@ export function BubbleReactions({
 }
 
 const bubbleMaxWidth = '80%'
-const outlineBorderWidth = 1
 const reactionAboveMessage = 1
 
 // The reaction hangs three quarters of its own height past the bubble edge.
@@ -217,7 +216,7 @@ function describeLooks(design: Design) {
     outlinePlate: {
       backgroundColor: design.background,
       borderColor: design.border,
-      borderWidth: outlineBorderWidth,
+      borderWidth: 1,
     },
     outlineLabel: {
       color: design.foreground,

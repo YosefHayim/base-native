@@ -262,14 +262,13 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
   }
 
   const isPaged = shared.visibleCount == 1
-  const contentLook = pickContentLook(isPaged, looks)
   const snapInterval = readSnapInterval(shared.stepLength, isPaged)
   const scrollEventThrottle = 16
 
   return (
     <ScrollView
       ref={scrollerRef}
-      contentContainerStyle={contentLook}
+      contentContainerStyle={isPaged == false && looks.peekTrack}
       horizontal={shared.orientation == 'horizontal'}
       pagingEnabled={isPaged}
       scrollEventThrottle={scrollEventThrottle}
@@ -434,7 +433,6 @@ export function CarouselNext({ children, label, style }: CarouselControlProps) {
   )
 }
 
-const controlBorderWidth = 1
 const dotSide = 8
 
 function describeLooks(design: Design) {
@@ -455,7 +453,7 @@ function describeLooks(design: Design) {
       width: design.controlHeight,
       height: design.controlHeight,
       borderRadius: design.radiusMedium,
-      borderWidth: controlBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
     },
@@ -650,17 +648,6 @@ function createSlideSize(
   })
 
   return slideLook.plate
-}
-
-function pickContentLook(
-  isPaged: boolean,
-  looks: Looks,
-): StyleProp<ViewStyle> | undefined {
-  if (isPaged) {
-    return undefined
-  }
-
-  return looks.peekTrack
 }
 
 function readSnapInterval(

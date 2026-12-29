@@ -40,8 +40,6 @@ export function ResizableSample() {
   )
 }
 
-const frameBorderWidth = 1
-
 // The preview frame: 320 wide and 176 tall.
 const resizableSampleWidth = 320
 const resizableSampleHeight = 176
@@ -51,7 +49,7 @@ const looks = StyleSheet.create({
     width: resizableSampleWidth,
     height: resizableSampleHeight,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },

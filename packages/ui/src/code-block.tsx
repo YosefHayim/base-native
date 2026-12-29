@@ -141,10 +141,8 @@ function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
   const staysOnOneLine = isWrapped == false
 
   if (staysOnOneLine) {
-    const singleLineCount = 1
-
     return (
-      <Text numberOfLines={singleLineCount} style={style}>
+      <Text numberOfLines={1} style={style}>
         {children}
       </Text>
     )
@@ -303,11 +301,10 @@ export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
 
 export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
   const looks = useLooks(describeLooks)
-  const titleLineCount = 1
   const titleLook = [looks.title, style]
 
   return (
-    <Text numberOfLines={titleLineCount} style={titleLook}>
+    <Text numberOfLines={1} style={titleLook}>
       {children}
     </Text>
   )
@@ -444,8 +441,6 @@ const nowrapWidthCap = 100000
 // On web a one-line text drops the spaces that indent the code.
 const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
 
-const codeBorderWidth = 1
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
@@ -455,7 +450,7 @@ function describeLooks(design: Design) {
       flexDirection: 'column',
       width: '100%',
       overflow: 'hidden',
-      borderWidth: codeBorderWidth,
+      borderWidth: 1,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
     },
@@ -471,7 +466,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.captionGap,
-      borderBottomWidth: codeBorderWidth,
+      borderBottomWidth: 1,
       borderBottomColor: design.border,
     },
     title: {
@@ -523,7 +518,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.captionGap,
-      borderTopWidth: codeBorderWidth,
+      borderTopWidth: 1,
       borderTopColor: design.border,
     },
     numberedLine: {

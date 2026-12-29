@@ -229,10 +229,9 @@ export function AlertTitle({ children, style }: AlertTextProps) {
   const variant = useContext(SharedAlertVariant)
   const chosenLook = pickAlertLook(variant, looks)
   const alertTitleLook = [looks.title, chosenLook.title, style]
-  const titleLineCount = 1
 
   return (
-    <Text numberOfLines={titleLineCount} style={alertTitleLook}>
+    <Text numberOfLines={1} style={alertTitleLook}>
       {children}
     </Text>
   )
@@ -251,8 +250,6 @@ export function AlertDescription({ children, style }: AlertTextProps) {
   return <Text style={alertDescriptionLook}>{children}</Text>
 }
 
-const alertBorderWidth = 1
-const alertTextFlex = 1
 const alertLineHeight = 20
 
 function describeLooks(design: Design) {
@@ -265,7 +262,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
       paddingHorizontal: design.buttonPaddingHorizontal,
       paddingVertical: design.buttonPaddingSmall,
-      borderWidth: alertBorderWidth,
+      borderWidth: 1,
       borderRadius: design.radiusNotice,
     },
     defaultPlate: {
@@ -290,8 +287,8 @@ function describeLooks(design: Design) {
       gap: design.dialogGap,
     },
     words: {
-      flexGrow: alertTextFlex,
-      flexShrink: alertTextFlex,
+      flexGrow: 1,
+      flexShrink: 1,
       gap: 2,
     },
     actions: {

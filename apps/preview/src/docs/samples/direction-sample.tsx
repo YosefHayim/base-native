@@ -14,8 +14,6 @@ export function DirectionSample() {
   )
 }
 
-const frameBorderWidth = 1
-
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
@@ -23,7 +21,7 @@ const looks = StyleSheet.create({
   frame: {
     width: '100%',
     paddingVertical: design.buttonPaddingSmall,
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },

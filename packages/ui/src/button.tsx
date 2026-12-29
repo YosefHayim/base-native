@@ -941,7 +941,6 @@ const ICON_SIZES: readonly ButtonSize[] = [
   'icon-sm',
   'icon-lg',
 ]
-const ICON_PADDING = 0
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
 function readTouchMargin(buttonHeight: number) {
@@ -979,22 +978,22 @@ function describeLooks(design: Design) {
     sizeIconExtraSmall: {
       width: design.controlHeightExtraSmall,
       height: design.controlHeightExtraSmall,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIconSmall: {
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIcon: {
       width: design.controlHeight,
       height: design.controlHeight,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     sizeIconLarge: {
       width: design.controlHeightLarge,
       height: design.controlHeightLarge,
-      paddingHorizontal: ICON_PADDING,
+      paddingHorizontal: 0,
     },
     primaryPlate: {
       backgroundColor: design.primary,

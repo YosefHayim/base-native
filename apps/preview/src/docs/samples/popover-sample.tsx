@@ -20,7 +20,6 @@ export function PopoverSample() {
 
 const title = 'Dimensions'
 const note = 'Set the width and height of the layer.'
-const borderWidth = 1
 
 const looks = StyleSheet.create({
   stack: {
@@ -32,7 +31,7 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     gap: design.captionGap,
     padding: design.buttonPaddingHorizontal,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.card,

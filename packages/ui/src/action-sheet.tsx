@@ -36,7 +36,6 @@ const ACTION_SHEET_MOTION_MILLISECONDS = 200
 const PANEL_TRAVEL = 280
 const DOCKED_FRAME_WIDTH = 280
 const DOCKED_FRAME_HEIGHT = 400
-const PANEL_LAYER = 1
 const CHOICE_MIN_HEIGHT = 52
 
 export type ActionSheetPress = 'cancel' | 'enabled' | 'disabled'
@@ -572,7 +571,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.scrim,
     },
     panel: {
-      zIndex: PANEL_LAYER,
+      zIndex: 1,
       position: 'absolute',
       bottom: 0,
       start: 0,

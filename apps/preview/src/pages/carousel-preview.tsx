@@ -63,7 +63,6 @@ const CAROUSEL_CASES: readonly CarouselCase[] = [
 
 const sampleWidth = 280
 const slideFrameHeight = 176
-const frameBorderWidth = 1
 
 const looks = StyleSheet.create({
   sample: {
@@ -78,7 +77,7 @@ const looks = StyleSheet.create({
     fontSize: design.labelSize,
   },
   frame: {
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.secondary,
@@ -93,7 +92,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     margin: design.actionGap,
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.background,

@@ -19,8 +19,6 @@ export function ScrollAreaSample() {
   )
 }
 
-const frameBorderWidth = 1
-
 // The preview frame: 240 wide and 176 tall.
 const scrollSampleWidth = 240
 const scrollSampleHeight = 176
@@ -30,7 +28,7 @@ const looks = StyleSheet.create({
     width: scrollSampleWidth,
     height: scrollSampleHeight,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },

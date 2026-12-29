@@ -318,7 +318,6 @@ const MARK_SIZE = 8
 
 const chartHeight = 200
 const indicatorLineWidth = 2
-const tooltipBorderWidth = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -333,7 +332,7 @@ function describeLooks(design: Design) {
       alignSelf: 'flex-start',
       gap: design.captionGap,
       padding: design.captionGap,
-      borderWidth: tooltipBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,

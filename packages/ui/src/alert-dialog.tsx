@@ -435,12 +435,9 @@ export function AlertDialogCancel({
   )
 }
 
-const HAIRLINE_BORDER_WIDTH = 1
 const MEDIA_SIDE = 64
 const smallContentMaxWidth = 320
 const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
 const DESCRIPTION_LINE_HEIGHT = 21
 
 function describeLooks(design: Design) {
@@ -462,7 +459,7 @@ function describeLooks(design: Design) {
       width: '100%',
       gap: design.dialogGap,
       padding: design.dialogPadding,
-      borderWidth: HAIRLINE_BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusExtraLarge,
       backgroundColor: design.background,
@@ -478,8 +475,8 @@ function describeLooks(design: Design) {
     contentHorizontal: {
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: tightEdge,
-      padding: tightEdge,
+      gap: 0,
+      padding: 0,
       overflow: 'hidden',
     },
     plate: {
@@ -487,7 +484,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.secondary,
     },
     side: {
-      flex: sideFill,
+      flex: 1,
       gap: design.dialogGap,
       padding: design.dialogPadding,
     },
@@ -537,7 +534,7 @@ function describeLooks(design: Design) {
     },
     choiceOutline: {
       backgroundColor: design.transparent,
-      borderWidth: HAIRLINE_BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
     },
     choiceSecondary: {

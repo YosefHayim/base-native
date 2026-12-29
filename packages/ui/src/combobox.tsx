@@ -447,9 +447,7 @@ export function ComboboxInput({
   const design = useDesign()
   const { inputRef, ...shared } = useComboboxShared()
   const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
-  const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
-  const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
   const words = useWords('combobox', englishWords, passedWords)
 
   function handleTypedChangeEvent(typed: string) {
@@ -490,9 +488,9 @@ export function ComboboxInput({
     <View
       style={[
         looks.field,
-        buttonEndLook,
+        (showTrigger || showClear) && looks.fieldEndingInButton,
         pickFocusLook(shared, looks),
-        blockedLook,
+        isBlocked && looks.disabled,
         style,
       ]}
     >
@@ -874,7 +872,6 @@ export function ComboboxTrigger({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()
-  const blockedLook = pickBlockedLook(shared.isParentDisabled, looks)
 
   function handleTriggerPressEvent() {
     shared.changeOpen(shared.isOpen == false)
@@ -889,7 +886,7 @@ export function ComboboxTrigger({
         expanded: shared.isOpen,
       }}
       disabled={shared.isParentDisabled}
-      style={[looks.field, blockedLook, style]}
+      style={[looks.field, shared.isParentDisabled && looks.disabled, style]}
       onPress={handleTriggerPressEvent}
     >
       {children}
@@ -908,9 +905,6 @@ export function ComboboxValue({ children, style }: ComboboxValueProps) {
 
   return <Text style={[looks.pickedWords, style]}>{shared.pickedLabel}</Text>
 }
-const FIELD_CHROME = 0
-const FILL_FLEX = 1
-const HAIRLINE_WIDTH = 1
 const CHEVRON_SIZE = 16
 const TALLEST_LIST_UNDER_FIELD = 240
 const BLUR_AFTER_TOUCH_MILLISECONDS = 500
@@ -943,7 +937,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: design.actionGap,
       minHeight: design.controlHeight,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
@@ -964,11 +958,11 @@ function describeLooks(design: Design) {
         (design.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
     },
     query: {
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
-      margin: FIELD_CHROME,
-      padding: FIELD_CHROME,
-      outlineWidth: FIELD_CHROME,
+      flexGrow: 1,
+      flexShrink: 1,
+      margin: 0,
+      padding: 0,
+      outlineWidth: 0,
       color: design.foreground,
       fontSize: design.labelSize,
     },
@@ -998,7 +992,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: design.actionGap,
       minHeight: design.controlHeight,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
@@ -1019,25 +1013,25 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     chipsQuery: {
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       minWidth: design.controlHeightLarge,
-      margin: FIELD_CHROME,
-      padding: FIELD_CHROME,
-      outlineWidth: FIELD_CHROME,
+      margin: 0,
+      padding: 0,
+      outlineWidth: 0,
       color: design.foreground,
       fontSize: design.labelSize,
     },
     pickedWords: {
       color: design.foreground,
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       fontSize: design.labelSize,
     },
     hintWords: {
       color: design.mutedForeground,
-      flexGrow: FILL_FLEX,
-      flexShrink: FILL_FLEX,
+      flexGrow: 1,
+      flexShrink: 1,
       fontSize: design.labelSize,
     },
   })
@@ -1201,22 +1195,6 @@ function publishPicked(
   tellPicked(picked)
 }
 
-function pickBlockedLook(isBlocked: boolean, looks: Looks) {
-  if (isBlocked) {
-    return looks.disabled
-  }
-
-  return null
-}
-
-function pickButtonEndLook(endsInButton: boolean, looks: Looks) {
-  if (endsInButton) {
-    return looks.fieldEndingInButton
-  }
-
-  return null
-}
-
 function useComboboxShared(): ComboboxShared {
   const shared = useContext(SharedCombobox)
 
@@ -1228,8 +1206,7 @@ function useComboboxShared(): ComboboxShared {
 }
 
 export function useComboboxAnchor() {
-  const anchorStartsAt = 0
-  const [anchor] = useState({ current: anchorStartsAt })
+  const [anchor] = useState({ current: 0 })
 
   return anchor
 }
