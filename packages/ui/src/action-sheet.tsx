@@ -114,9 +114,9 @@ export function ActionSheet({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <sharedActionSheetOpen.Provider value={openFlags}>
+      <SharedActionSheetOpen value={openFlags}>
         {children}
-      </sharedActionSheetOpen.Provider>
+      </SharedActionSheetOpen>
     </Entrance>
   )
 }
@@ -730,7 +730,7 @@ function shouldMountActionSheet(isOpen: boolean, isMounted: boolean) {
 }
 
 function useActionSheetOpen(): ActionSheetOpen {
-  const openFlags = useContext(sharedActionSheetOpen)
+  const openFlags = useContext(SharedActionSheetOpen)
   const isMissingOpen = openFlags == null
 
   if (isMissingOpen) {
@@ -741,6 +741,6 @@ function useActionSheetOpen(): ActionSheetOpen {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedActionSheetOpen = createContext<ActionSheetOpen | null>(null)
+const SharedActionSheetOpen = createContext<ActionSheetOpen | null>(null)
 
 prepareLooks(describeLooks)

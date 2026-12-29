@@ -376,9 +376,9 @@ export function SidebarProvider({
   }
 
   return (
-    <sharedSidebar.Provider value={sidebar}>
+    <SharedSidebar value={sidebar}>
       <View style={[looks.provider, style]}>{children}</View>
-    </sharedSidebar.Provider>
+    </SharedSidebar>
   )
 }
 
@@ -1447,7 +1447,7 @@ function pickMenuActionPlace(inRow: boolean, looks: Looks): MenuActionPlace {
 }
 
 export function useSidebar(): SidebarShared {
-  const sidebar = useContext(sharedSidebar)
+  const sidebar = useContext(SharedSidebar)
 
   const isMissingSidebar = sidebar == null
 
@@ -1459,7 +1459,7 @@ export function useSidebar(): SidebarShared {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedSidebar = createContext<SidebarShared | null>(null)
+const SharedSidebar = createContext<SidebarShared | null>(null)
 const noRailMarks: readonly SidebarRailMark[] = []
 
 prepareLooks(describeLooks)

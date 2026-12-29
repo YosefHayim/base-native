@@ -194,11 +194,9 @@ export function MenuRadioGroup({
   }
 
   return (
-    <sharedChoice.Provider
-      value={{ shownChoice: value ?? storedChoice, pickChoice }}
-    >
+    <SharedChoice value={{ shownChoice: value ?? storedChoice, pickChoice }}>
       <MenuGroup style={style}>{children}</MenuGroup>
-    </sharedChoice.Provider>
+    </SharedChoice>
   )
 }
 
@@ -209,7 +207,7 @@ export function MenuRadioItem({
   style,
 }: MenuRadioItemProps) {
   const looks = useLooks(describePanelLooks)
-  const choice = useContext(sharedChoice)
+  const choice = useContext(SharedChoice)
 
   if (choice == null) {
     throw new Error('A radio item of a menu must sit inside its radio group')
@@ -262,9 +260,9 @@ export function MenuSub({
   const submenu = useControlledOpen(open, defaultOpen, onOpenChange)
 
   return (
-    <sharedSubmenu.Provider value={submenu}>
+    <SharedSubmenu value={submenu}>
       <View style={[looks.group, style]}>{children}</View>
-    </sharedSubmenu.Provider>
+    </SharedSubmenu>
   )
 }
 
@@ -311,7 +309,7 @@ export function MenuSubContent({ children, style }: MenuSubContentProps) {
 }
 
 function useSubmenu(): OpenSubmenu {
-  const submenu = useContext(sharedSubmenu)
+  const submenu = useContext(SharedSubmenu)
 
   if (submenu == null) {
     throw new Error('The parts of a submenu must sit inside it')
@@ -321,7 +319,7 @@ function useSubmenu(): OpenSubmenu {
 }
 
 function useCloseMenu(): () => void {
-  const closeMenu = useContext(sharedCloseMenu)
+  const closeMenu = useContext(SharedCloseMenu)
 
   if (closeMenu == null) {
     throw new Error('A menu item must sit inside its menu')
@@ -330,6 +328,6 @@ function useCloseMenu(): () => void {
   return closeMenu
 }
 
-const sharedSubmenu = createContext<OpenSubmenu | null>(null)
-const sharedChoice = createContext<MenuChoice | null>(null)
-export const sharedCloseMenu = createContext<(() => void) | null>(null)
+const SharedSubmenu = createContext<OpenSubmenu | null>(null)
+const SharedChoice = createContext<MenuChoice | null>(null)
+export const SharedCloseMenu = createContext<(() => void) | null>(null)

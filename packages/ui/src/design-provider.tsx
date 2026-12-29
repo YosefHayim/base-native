@@ -29,11 +29,11 @@ interface DesignProviderProps {
 
 type DescribeLooks<Looks> = (design: Design) => Looks
 
-const sharedAppDesign = createContext<AppDesign>(defaultDesign)
-const sharedDesign = createContext<Design>(defaultDesign.page)
-const sharedColorMode = createContext<ColorMode | null>(null)
-const sharedLanguage = createContext<Language>(defaultLanguage)
-const sharedVibrate = createContext<Vibrate | null>(null)
+const SharedAppDesign = createContext<AppDesign>(defaultDesign)
+const SharedDesign = createContext<Design>(defaultDesign.page)
+const SharedColorMode = createContext<ColorMode | null>(null)
+const SharedLanguage = createContext<Language>(defaultLanguage)
+const SharedVibrate = createContext<Vibrate | null>(null)
 
 // How the app looks and moves, what it says and what it feels like. A provider
 // inside another one takes over everything it doesn't say itself.
@@ -44,12 +44,12 @@ export function DesignProvider({
   language: ownLanguage,
   vibrate: ownVibrate,
 }: DesignProviderProps) {
-  const outerVibrate = useContext(sharedVibrate)
+  const outerVibrate = useContext(SharedVibrate)
   const appDesign = useJoinedDesign(ownDesign)
   const colorMode = useJoinedColorMode(ownColorMode)
   const language = useJoinedLanguage(ownLanguage)
 
-  const isOutermost = useContext(sharedColorMode) == null
+  const isOutermost = useContext(SharedColorMode) == null
   const hasOwnLook = isOutermost || ownDesign != null || ownColorMode != null
   const outerShownDesign = useDesign()
   const isDeviceDark = useIsDeviceDark()
@@ -61,31 +61,31 @@ export function DesignProvider({
   }
 
   return (
-    <sharedAppDesign.Provider value={appDesign}>
-      <sharedColorMode.Provider value={colorMode}>
-        <sharedDesign.Provider value={shownDesign}>
-          <sharedLanguage.Provider value={language}>
-            <sharedVibrate.Provider value={ownVibrate ?? outerVibrate}>
+    <SharedAppDesign value={appDesign}>
+      <SharedColorMode value={colorMode}>
+        <SharedDesign value={shownDesign}>
+          <SharedLanguage value={language}>
+            <SharedVibrate value={ownVibrate ?? outerVibrate}>
               {isOutermost && (
                 <DesignColorSheet colorMode={colorMode} design={appDesign} />
               )}
               {children}
-            </sharedVibrate.Provider>
-          </sharedLanguage.Provider>
-        </sharedDesign.Provider>
-      </sharedColorMode.Provider>
-    </sharedAppDesign.Provider>
+            </SharedVibrate>
+          </SharedLanguage>
+        </SharedDesign>
+      </SharedColorMode>
+    </SharedAppDesign>
   )
 }
 
 // The words of the controls, and how dates and numbers are written.
 export function useLanguage(): Language {
-  return useContext(sharedLanguage)
+  return useContext(SharedLanguage)
 }
 
 // Lets the person feel what happened, if the app connected a vibration.
 export function useVibration(): Vibrate {
-  const vibrate = useContext(sharedVibrate)
+  const vibrate = useContext(SharedVibrate)
 
   return useCallback(
     function vibrateOnce(feeling: Feeling) {
@@ -96,7 +96,7 @@ export function useVibration(): Vibrate {
 }
 
 function useJoinedDesign(ownDesign: AppDesign | undefined): AppDesign {
-  const outerDesign = useContext(sharedAppDesign)
+  const outerDesign = useContext(SharedAppDesign)
 
   if (ownDesign == null) {
     return outerDesign
@@ -106,7 +106,7 @@ function useJoinedDesign(ownDesign: AppDesign | undefined): AppDesign {
 }
 
 function useJoinedLanguage(ownLanguage: Language | undefined): Language {
-  const outerLanguage = useContext(sharedLanguage)
+  const outerLanguage = useContext(SharedLanguage)
 
   return useMemo(
     function pickLanguage() {
@@ -122,11 +122,11 @@ function useJoinedLanguage(ownLanguage: Language | undefined): Language {
 
 // Both looks of the design, for a control that shows the one that comes next.
 export function useAppDesign(): AppDesign {
-  return useContext(sharedAppDesign)
+  return useContext(SharedAppDesign)
 }
 
 function useJoinedColorMode(ownColorMode: ColorMode | undefined): ColorMode {
-  const outerColorMode = useContext(sharedColorMode)
+  const outerColorMode = useContext(SharedColorMode)
 
   if (ownColorMode != null) {
     return ownColorMode
@@ -185,7 +185,7 @@ function isServerDark(): boolean {
 }
 
 export function useDesign(): Design {
-  return useContext(sharedDesign)
+  return useContext(SharedDesign)
 }
 
 export function useLooks<Looks>(describeLooks: DescribeLooks<Looks>): Looks {

@@ -252,7 +252,7 @@ export function Select({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <sharedSelect.Provider value={shared}>{children}</sharedSelect.Provider>
+      <SharedSelect value={shared}>{children}</SharedSelect>
     </Entrance>
   )
 }
@@ -464,9 +464,7 @@ export function SelectContent({
         scrollEventThrottle={16}
         style={looks.scroller}
       >
-        <sharedScrolling.Provider value={{ claimEdge }}>
-          {children}
-        </sharedScrolling.Provider>
+        <SharedScrolling value={{ claimEdge }}>{children}</SharedScrolling>
       </ScrollView>
 
       {listOverflows && claimedEdges.includes('down') && (
@@ -618,7 +616,7 @@ export function SelectScrollDownButton({
 }
 
 function useClaimedEdge(edge: ScrollEdge) {
-  const scrolling = useContext(sharedScrolling)
+  const scrolling = useContext(SharedScrolling)
   const claim = useEffectEvent(function claim() {
     return scrolling?.claimEdge(edge)
   })
@@ -717,7 +715,7 @@ function readChoiceLabel(children: ReactNode): string | null {
 }
 
 function useSelect(): SelectShared {
-  const select = useContext(sharedSelect)
+  const select = useContext(SharedSelect)
 
   if (select == null) {
     throw new Error('Select parts must sit inside Select')
@@ -727,7 +725,7 @@ function useSelect(): SelectShared {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedSelect = createContext<SelectShared | null>(null)
-const sharedScrolling = createContext<SelectScrolling | null>(null)
+const SharedSelect = createContext<SelectShared | null>(null)
+const SharedScrolling = createContext<SelectScrolling | null>(null)
 
 prepareLooks(describeLooks)

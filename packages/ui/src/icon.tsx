@@ -5,7 +5,7 @@ import { type ColorToken, readDesignColor } from './design'
 import { useDesign } from './design-provider'
 import { type IconName, readIconDefinition } from './icon-registry'
 import type { IconShape } from './icon-shapes'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 
 export type { IconGroup, IconName } from './icon-registry'
 export { listIconGroups, listIconNames } from './icon-registry'
@@ -146,7 +146,7 @@ export function Icon({
 
 // A phone follows its own language, the web follows the DirectionProvider.
 function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
+  const direction = useContext(SharedDirection)
 
   if (Platform.OS == 'web') {
     return direction == 'rtl'

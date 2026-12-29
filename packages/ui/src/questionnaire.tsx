@@ -169,9 +169,9 @@ function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   return {
     nextIndex: followingIndex,
     stamped: (
-      <QuestionnaireStepSlot.Provider key={stepIndex} value={stepIndex}>
+      <QuestionnaireStepSlot key={stepIndex} value={stepIndex}>
         {node}
-      </QuestionnaireStepSlot.Provider>
+      </QuestionnaireStepSlot>
     ),
   }
 }
@@ -311,9 +311,9 @@ export function Questionnaire({ children, style }: QuestionnaireProps) {
   }
 
   return (
-    <QuestionnaireShareSlot.Provider value={share}>
+    <QuestionnaireShareSlot value={share}>
       <View style={[looks.root, style]}>{stampedNodes}</View>
-    </QuestionnaireShareSlot.Provider>
+    </QuestionnaireShareSlot>
   )
 }
 
@@ -398,11 +398,11 @@ export function QuestionnaireChoices({
   const looks = useLooks(describeLooks)
 
   return (
-    <ChoicesAnswerSlot.Provider value={{ value, defaultValue, onValueChange }}>
+    <ChoicesAnswerSlot value={{ value, defaultValue, onValueChange }}>
       <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
         {children}
       </View>
-    </ChoicesAnswerSlot.Provider>
+    </ChoicesAnswerSlot>
   )
 }
 

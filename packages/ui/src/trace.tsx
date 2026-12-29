@@ -116,9 +116,9 @@ export function TraceLine({ children, status, style }: TraceLineProps) {
   const shownChild = showTraceLineChild(children, ink, looks)
 
   return (
-    <sharedTraceStatus.Provider value={status}>
+    <SharedTraceStatus value={status}>
       <View style={[looks.line, style]}>{shownChild}</View>
-    </sharedTraceStatus.Provider>
+    </SharedTraceStatus>
   )
 }
 
@@ -134,7 +134,7 @@ function showTraceIconChild(children: ReactNode, ink: TraceInk, looks: Looks) {
 
 export function TraceIcon({ children, style }: TraceIconProps) {
   const looks = useLooks(describeLooks)
-  const status = useContext(sharedTraceStatus)
+  const status = useContext(SharedTraceStatus)
   const ink = pickTraceLineInk(status, looks)
   const shownChild = showTraceIconChild(children, ink, looks)
 
@@ -152,7 +152,7 @@ export function TraceIcon({ children, style }: TraceIconProps) {
 
 export function TraceTitle({ children, style }: TraceTitleProps) {
   const looks = useLooks(describeLooks)
-  const status = useContext(sharedTraceStatus)
+  const status = useContext(SharedTraceStatus)
   const ink = pickTraceLineInk(status, looks)
   const titleLineCount = 1
 
@@ -199,7 +199,7 @@ export function TraceCollapsible({
   }
 
   return (
-    <sharedTraceOpen.Provider value={openFlags}>
+    <SharedTraceOpen value={openFlags}>
       <Collapsible
         defaultOpen={defaultOpen}
         disabled={disabled}
@@ -209,7 +209,7 @@ export function TraceCollapsible({
       >
         {children}
       </Collapsible>
-    </sharedTraceOpen.Provider>
+    </SharedTraceOpen>
   )
 }
 
@@ -394,7 +394,7 @@ function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
 }
 
 function useTraceOpen(): TraceOpenFlags {
-  const openFlags = useContext(sharedTraceOpen)
+  const openFlags = useContext(SharedTraceOpen)
 
   const isMissingOpen = openFlags == null
 
@@ -410,8 +410,8 @@ const MARK_TURNED = 1
 
 // A View does not pass color down to its text, so the line shares its status
 // and each part picks the ink of the design that is shown now.
-const sharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
+const SharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
 
-const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)
+const SharedTraceOpen = createContext<TraceOpenFlags | null>(null)
 
 prepareLooks(describeLooks)

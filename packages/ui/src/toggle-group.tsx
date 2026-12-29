@@ -15,7 +15,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
-import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
+import { SharedToggleFillContext, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useSelectionMotion } from './use-selection-motion'
 import { scrollsUpAndDown } from './web-touches'
@@ -119,9 +119,9 @@ function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
     const childKey = readChildKey(child, index)
 
     return (
-      <sharedTogglePlace.Provider key={childKey} value={place}>
+      <SharedTogglePlace key={childKey} value={place}>
         {child}
-      </sharedTogglePlace.Provider>
+      </SharedTogglePlace>
     )
   }
 
@@ -188,7 +188,7 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   // reports a new size. Drawn anew, they are all measured again.
   return (
     <Entrance preset={entrance}>
-      <sharedToggleGroup.Provider value={share}>
+      <SharedToggleGroup value={share}>
         <View
           accessibilityLabel={groupProps.label}
           key={String(isRightToLeft)}
@@ -212,7 +212,7 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
 
           {placedChildren}
         </View>
-      </sharedToggleGroup.Provider>
+      </SharedToggleGroup>
     </Entrance>
   )
 }
@@ -267,7 +267,7 @@ export function ToggleGroupItem({
 }: ToggleGroupItemProps) {
   const looks = useLooks(describeLooks)
   const share = useToggleGroupShare()
-  const place = useContext(sharedTogglePlace)
+  const place = useContext(SharedTogglePlace)
   const chosenVariant = pickChoiceVariant(share.variant, variant)
   const chosenSize = pickChoiceSize(share.size, size)
 
@@ -340,7 +340,7 @@ function TravelStop({
   })
 
   return (
-    <sharedToggleFill.Provider
+    <SharedToggleFillContext
       value={{ isTravelling: isFillTravelling, onPressIn, onPressOut }}
     >
       <View
@@ -349,7 +349,7 @@ function TravelStop({
       >
         {children}
       </View>
-    </sharedToggleFill.Provider>
+    </SharedToggleFillContext>
   )
 }
 
@@ -872,7 +872,7 @@ function readChoiceLook(
 }
 
 function useToggleGroupShare(): ToggleGroupShare {
-  const share = useContext(sharedToggleGroup)
+  const share = useContext(SharedToggleGroup)
 
   const isShareMissing = share == null
 
@@ -883,7 +883,7 @@ function useToggleGroupShare(): ToggleGroupShare {
   return share
 }
 
-const sharedToggleGroup = createContext<ToggleGroupShare | null>(null)
-const sharedTogglePlace = createContext<TogglePlace>('separate')
+const SharedToggleGroup = createContext<ToggleGroupShare | null>(null)
+const SharedTogglePlace = createContext<TogglePlace>('separate')
 
 prepareLooks(describeLooks)
