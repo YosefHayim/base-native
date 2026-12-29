@@ -12,6 +12,7 @@ import { Seller } from '@/legal/seller'
 import { SUPPORT_PAGE } from '@/support/support-page'
 
 import {
+  assistantLinks,
   countingLinks,
   hostingLinks,
   pictureLinks,
@@ -22,7 +23,7 @@ import {
 // sends data changes privacy.json in the same step.
 export function PrivacyScreen() {
   const { responsible, counting, keeping, waitingList } = copy
-  const { hosting, pictures, rights } = copy
+  const { assistant, hosting, pictures, rights } = copy
 
   return (
     <LegalPage copy={copy}>
@@ -46,6 +47,11 @@ export function PrivacyScreen() {
 
       <LegalSection line={waitingList.line} title={waitingList.title}>
         <LegalPoints points={waitingList.points} />
+      </LegalSection>
+
+      <LegalSection line={assistant.line} title={assistant.title}>
+        <LegalPoints points={assistant.points} />
+        <LegalLinks links={assistantLinks} />
       </LegalSection>
 
       <LegalSection line={hosting.line} title={hosting.title}>
