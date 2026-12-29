@@ -43,6 +43,13 @@ async function answerForms(page, status) {
       return
     }
 
+    // Every page asks once whether the assistant is on. That is no form.
+    if (request.method() == 'GET') {
+      await route.fulfill({ status: 404, headers: ownWebsite })
+
+      return
+    }
+
     sentForms.push(request.postDataJSON())
     await route.fulfill({ status, headers: ownWebsite })
   })

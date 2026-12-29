@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { design } from 'touchmade/design'
 
+import { WebsiteAssistant } from '@/assistant/website-assistant'
 import { WebsiteConsent } from '@/consent/website-consent'
 import { installCursors } from '@/docs/cursors'
 import { DocsShell } from '@/docs/docs-shell'
@@ -27,6 +28,7 @@ export default function DocsLayout() {
         <Slot />
       </DocsShell>
       <WebsiteOffer />
+      <WebsiteAssistant />
     </SafeAreaView>
   )
 }
