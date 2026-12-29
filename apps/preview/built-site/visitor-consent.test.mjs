@@ -458,7 +458,7 @@ describe('counting visitors', { timeout: LONGEST_VISIT_MILLISECONDS }, () => {
   test('after a No nothing is sent and nobody is asked again', async () => {
     await startVisit({ supportAddress: TEST_SUPPORT_ADDRESS })
     await findInBanner('No').click()
-    await findBanner().getByText('Fine, nothing is counted').waitFor()
+    await findBanner().getByText('Fine, we keep no note').waitFor()
     await waitUntilBannerIsGone()
     await copyCommand()
     await visit.page.reload()
