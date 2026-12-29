@@ -5,7 +5,7 @@ Every component follows them. `components/ui/design.ts` holds the full list of c
 ## The look
 
 ```tsx
-import { createDesign } from './components/ui/design'
+import { createDesign } from '@/components/ui/design'
 
 const design = createDesign({
   brand: '#0f766e',
@@ -42,7 +42,7 @@ When pages are built ahead of time (Expo Router with static output, Next.js), ca
 Your own sentences are translated the way the app already does it. The few words that a component says by itself go here:
 
 ```tsx
-import { createLanguage } from './components/ui/language'
+import { createLanguage } from '@/components/ui/language'
 
 const german = createLanguage({
   locale: 'de-DE',
@@ -62,7 +62,7 @@ Without this nothing vibrates. Install `expo-haptics`, then hand the function ov
 
 ```tsx
 import * as Haptics from 'expo-haptics'
-import type { Feeling } from './components/ui/vibration'
+import type { Feeling } from '@/components/ui/vibration'
 
 function vibrate(feeling: Feeling) {
   switch (feeling) {

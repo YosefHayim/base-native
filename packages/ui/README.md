@@ -95,12 +95,12 @@ And 40 [moving illustrations](https://touchmade.dev/components/illustrations) fo
 ## Use it with an AI agent
 
 ```bash
-npx skills add YosefHayim/touchmade
+npx skills add touchmade/touchmade
 ```
 
-Run this in your app. It teaches Claude Code, Cursor, Codex and other agents to find the right control, add it and build a screen from it. Then say what you need, such as "Build a screen where a customer books a haircut". The agent uses the skill by itself.
+Run this next to the `package.json` of your app. It teaches Claude Code, Cursor, Codex and other agents to find the right control, add it and build a screen from it. Then say what you need, such as "Build a screen where a customer books a haircut". The agent uses the skill by itself.
 
-What it learns is in [skills/touchmade](https://github.com/YosefHayim/touchmade/tree/main/skills/touchmade).
+What it learns is in [skills/touchmade](https://github.com/touchmade/touchmade/tree/main/skills/touchmade), and prompts that were tried are on [the website](https://touchmade.dev/with-ai).
 
 ## Good to know
 

@@ -6,7 +6,7 @@ It fills its parent, draws its own title and scrolls by itself. Don't put it in 
 
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { SuccessScreen } from './components/ui/success-screen'
+import { SuccessScreen } from '@/components/ui/success-screen'
 
 interface BookedPageProps {
   onDone: () => void
@@ -38,11 +38,11 @@ import {
   View,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Button } from './components/ui/button'
-import type { Design } from './components/ui/design'
-import { useLooks } from './components/ui/design-provider'
-import { Text } from './components/ui/text'
-import { TextField } from './components/ui/text-field'
+import { Button } from '@/components/ui/button'
+import type { Design } from '@/components/ui/design'
+import { useLooks } from '@/components/ui/design-provider'
+import { Text } from '@/components/ui/text'
+import { TextField } from '@/components/ui/text-field'
 
 interface NamePageProps {
   onSave: (name: string) => void
@@ -66,7 +66,7 @@ export function NamePage({ onSave }: NamePageProps) {
         contentContainerStyle={looks.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text accessibilityRole="header" style={looks.title}>
+        <Text role="heading" style={looks.title}>
           Your name
         </Text>
         <TextField
@@ -82,6 +82,7 @@ export function NamePage({ onSave }: NamePageProps) {
           disabled={name == ''}
           label="Save"
           size="lg"
+          style={looks.mainButton}
           onPress={saveName}
         />
       </View>
@@ -113,6 +114,11 @@ function describeLooks(design: Design) {
       borderTopWidth: 1,
       borderTopColor: design.border,
     },
+    mainButton: {
+      width: '100%',
+      maxWidth: 520,
+      alignSelf: 'center',
+    },
   })
 }
 ```
@@ -128,29 +134,26 @@ function describeLooks(design: Design) {
 - **One main button** on a screen. The others are `outline`, `secondary` or `ghost`.
 - **Every request** has a waiting, a failed and an empty state.
 - **Keyboard:** `keyboardShouldPersistTaps="handled"` on a `ScrollView` with fields, or the first press on a button only closes the keyboard. A long form goes into a `keyboard-form`.
-- **Screen readers:** fill in every `label`, also where it isn't shown. A title of your own has `accessibilityRole="header"`.
+- **Screen readers:** fill in every `label`, also where it isn't shown. A title of your own has `role="heading"`.
 - **Less motion:** the components follow the phone. For a movement of your own, ask `useReducedMotion()` from `components/ui/use-reduced-motion`.
 - **Dates and money:** write them with `Intl` and the language of the app. Prices are whole cents where the text of a component says so.
 - **A date for a component**, such as `minDate`, is a `Date` in the time of the phone, not a text.
 
 ## Right to left
 
-Use `start` and `end`, never `left` and `right`: `paddingStart`, `marginEnd`, `borderStartWidth`. A phone in Hebrew or Arabic turns the app around by itself. The web needs the `direction` component inside the `DesignProvider`. Give it the height of the window, or the page shrinks to its content:
+Use `start` and `end`, never `left` and `right`: `paddingStart`, `marginEnd`, `borderStartWidth`. A phone in Hebrew or Arabic turns the app around by itself. An iPhone only does it for a language that is in `supportedLocales` of the `expo-localization` plugin. The web needs the `direction` component inside the `DesignProvider`. Give it `flex: 1`, or the page shrinks to its content:
 
 ```tsx
 import type { ReactNode } from 'react'
-import { useWindowDimensions } from 'react-native'
-import { DirectionProvider } from './components/ui/direction'
+import { DirectionProvider } from '@/components/ui/direction'
 
 interface HebrewAppProps {
   children: ReactNode
 }
 
 export function HebrewApp({ children }: HebrewAppProps) {
-  const { height } = useWindowDimensions()
-
   return (
-    <DirectionProvider direction="rtl" entrance="none" style={{ height }}>
+    <DirectionProvider direction="rtl" entrance="none" style={{ flex: 1 }}>
       {children}
     </DirectionProvider>
   )

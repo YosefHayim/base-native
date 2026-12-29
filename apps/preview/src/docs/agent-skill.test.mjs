@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import { expect, test } from 'vitest'
 
-import copy from '../copy/getting-started.json'
+import copy from '../copy/with-ai.json'
 import { componentGroups } from './component-groups'
 import { githubUrl, siteUrl } from './docs-urls'
 
@@ -11,8 +11,8 @@ const projectFolder = fileURLToPath(new URL('../../../../', import.meta.url))
 const skillFolder = `${projectFolder}skills/touchmade/`
 const kitFolder = `${projectFolder}packages/ui/src/`
 
-const ADDRESS_START = 'https://yosefhayim.github.io/'
-const IMPORT_START = "from './components/ui/"
+const ADDRESS_START = 'https://touchmade.dev/'
+const IMPORT_START = "from '@/components/ui/"
 const ADD_COMMAND = 'npx touchmade add '
 const COPIES_FOLDER = 'components/ui/'
 const ORIGINALS_FOLDER = 'node_modules/touchmade/src/'
@@ -30,15 +30,14 @@ const skillTexts = readdirSync(skillFolder, { recursive: true })
 
 const mainText = readFileSync(`${skillFolder}SKILL.md`, 'utf8')
 const readme = readFileSync(`${projectFolder}README.md`, 'utf8')
+const kitPackage = JSON.parse(
+  readFileSync(`${projectFolder}packages/ui/package.json`, 'utf8'),
+)
 
 const pageAddresses = componentGroups.flatMap(function listPages({ hrefs }) {
   return hrefs.map(function writeAddress(href) {
     return `${siteUrl}${href}.md`
   })
-})
-
-const componentNames = componentGroups.flatMap(function listNames({ hrefs }) {
-  return hrefs.map(readName)
 })
 
 function readName(href) {
@@ -99,7 +98,9 @@ test('an agent can load the skill', function canLoad() {
 })
 
 test('every file the skill sends an agent to is there', function hasItsFiles() {
-  const linkedFiles = listAfter('](', [')'])
+  const linkedFiles = listAfter('](', [')']).filter(function isFile(link) {
+    return link.startsWith('https://') == false
+  })
 
   const missingFiles = linkedFiles.filter(function isMissing(fileName) {
     return existsSync(`${skillFolder}${fileName}`) == false
@@ -127,15 +128,27 @@ test('every address in the skill is a page of the website', function hasPages() 
   expect(unknownAddresses).toEqual([])
 })
 
-test('every add command in the skill adds a component', function canAdd() {
-  const addedNames = listAfter(ADD_COMMAND, ['\n', '`', ' '])
+test('every add command in the skill names files of the kit', function canAdd() {
+  const addedNames = listAfter(ADD_COMMAND, ['\n', '`'])
+    .flatMap(function listNames(names) {
+      return names.split(' ')
+    })
+    .filter(function isName(word) {
+      return word != '--replace'
+    })
 
   const unknownNames = addedNames.filter(function isUnknown(name) {
-    return componentNames.includes(name) == false
+    return findKitFile(name) == null
   })
 
-  expect(addedNames).toContain('week-strip')
+  expect(addedNames).toContain('time-slots')
   expect(unknownNames).toEqual([])
+})
+
+test('the skill is written for the main version of today', function isUpToDate() {
+  const [mainVersion] = kitPackage.version.split('.')
+
+  expect(mainText).toContain(`written for version ${mainVersion}.`)
 })
 
 test('every copied file the skill names is in the kit', function areInKit() {
@@ -167,21 +180,25 @@ test('every import in the skill is exported by its file', function canImport() {
 
   const missingImports = importLines.filter(function isMissing(line) {
     const [, afterBrace] = line.split('{ ')
-    const [importedName] = afterBrace.split(' }')
+    const [importedNames] = afterBrace.split(' }')
     const [, afterStart] = line.split(IMPORT_START)
     const [fileName] = afterStart.split("'")
     const source = readFileSync(`${kitFolder}${findKitFile(fileName)}`, 'utf8')
 
-    const isExported = [
-      `export function ${importedName}(`,
-      `export function ${importedName}<`,
-      `export type ${importedName} `,
-      `export interface ${importedName} `,
-    ].some(function isInFile(start) {
-      return source.includes(start)
-    })
+    const areExported = importedNames
+      .split(', ')
+      .every(function isExported(importedName) {
+        return [
+          `export function ${importedName}(`,
+          `export function ${importedName}<`,
+          `export type ${importedName} `,
+          `export interface ${importedName} `,
+        ].some(function isInFile(start) {
+          return source.includes(start)
+        })
+      })
 
-    return isExported == false
+    return areExported == false
   })
 
   expect(importLines.length).toBeGreaterThan(5)
@@ -216,6 +233,6 @@ test('every group and component to start with exists', function canStart() {
 test('the website and the README add the skill from this repository', function saysHow() {
   const repository = githubUrl.replace('https://github.com/', '')
 
-  expect(copy.agentCommand).toBe(`npx skills add ${repository}`)
-  expect(readme).toContain(copy.agentCommand)
+  expect(copy.skill.command).toBe(`npx skills add ${repository}`)
+  expect(readme).toContain(copy.skill.command)
 })

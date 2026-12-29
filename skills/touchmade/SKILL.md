@@ -18,58 +18,61 @@ If the app already uses another component library, ask the user before you add t
 Skip what is already there.
 
 1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
-2. Install the package and what the components need, with the package manager of the app:
+2. Install the package and what the components draw with, with the package manager of the app:
 
    ```sh
    npm install touchmade
-   npx expo install react-native-svg react-native-safe-area-context
+   npx expo install react-native-svg
    ```
 
-   An app for the web also needs `npx expo install react-dom react-native-web`.
-3. In `app.json`, set `"userInterfaceStyle": "automatic"`. With `"light"`, which some templates have, a phone never turns dark. Android also needs `npx expo install expo-system-ui`.
-4. Copy [assets/touchmade-types.d.ts](assets/touchmade-types.d.ts) into the root of the app. Without it, some components of version 3.0.0 have type errors about `dir`, `inert` or `touchAction`.
-5. Add the first component (part 3). It brings `design.ts` and `design-provider.tsx`.
-6. Put one provider around the whole app: in `App.tsx`, or in the root `_layout.tsx` with Expo Router.
+   This skill is written for version 4. Version 3 lacks some components of the list, and copies only the first one you name. If the app has version 3, ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
+3. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
+4. Find the folder of the code. The files land in `components/ui/` **of the folder you are in**. In a new Expo app that is `src`, because `@/` means `src` there, so `cd src` before every `touchmade add`. Without a `src` folder, stay next to `package.json`. In a monorepo, go into the app.
+5. Add the first components (part 3). They bring `design.ts` and `design-provider.tsx`.
+6. Put one provider around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it, and put the provider around it:
 
    ```tsx
-   import { SafeAreaProvider } from 'react-native-safe-area-context'
-   import { createDesign } from './components/ui/design'
-   import { DesignProvider } from './components/ui/design-provider'
+   import { Stack } from 'expo-router'
+   import { createDesign } from '@/components/ui/design'
+   import { DesignProvider, prepareDesign } from '@/components/ui/design-provider'
 
    const design = createDesign({ brand: '#0f766e', corners: 'round' })
 
-   export default function App() {
+   prepareDesign(design)
+
+   export default function RootLayout() {
      return (
-       <SafeAreaProvider>
-         <DesignProvider colorMode="system" design={design}>
-           <Home />
-         </DesignProvider>
-       </SafeAreaProvider>
+       <DesignProvider colorMode="system" design={design}>
+         <Stack screenOptions={{ headerShown: false }} />
+       </DesignProvider>
      )
    }
    ```
 
-   `createDesign` stays outside the component. Take the brand color from the app or the user. All other settings: [references/app-settings.md](references/app-settings.md).
+   `createDesign` stays outside the component. `prepareDesign` is for web pages that are built ahead, and does nothing on a phone. Take the brand color from the app or the user. All other settings: [references/app-settings.md](references/app-settings.md).
+
+   Without Expo Router, `App.tsx` also needs the `SafeAreaProvider` of `react-native-safe-area-context` around everything.
 
 ## 2. Find the component before you write one
 
 1. Read the list. It has one line per component, in groups:
 
    ```sh
-   curl -s https://yosefhayim.github.io/touchmade/llms.txt
+   curl -s https://touchmade.dev/llms.txt
    ```
 
 2. Read the whole group **Screens** first. A screen that is close enough saves the most work: its sentences can be changed, and most screens bring their waiting and failed states. A shop's `checkout-screen` can take the payment for a haircut.
 3. For the rest, read the group that fits. Don't only search for one word: a line describes what a component does, and may not have your word in it.
-4. Read the text of every component you will use, at its address in the list, such as `https://yosefhayim.github.io/touchmade/components/button.md`. It has an example and every prop. What it leaves open, the copied file answers.
+4. Read the text of every component you will use, at its address in the list, such as `https://touchmade.dev/components/button.md`. It has an example and every prop. When it and the copied file say different things, the copied file is right.
 5. Only when nothing fits, build it from smaller Touchmade components, with the colors and sizes of `useDesign()`.
 
 | Need                                                                               | Group                 | Start with                                             |
 | ---------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------ |
 | A whole page: sign in, settings, inbox, cart, paying, "it worked", "no connection" | Screens               |                                                        |
 | One of a few things that have a name and a line                                    | Forms                 | `choice-card`, `radio-group`                           |
-| One of a few short words, such as free hours                                       | Actions               | `toggle-group`                                         |
-| A day, a time, a period                                                            | Forms                 | `week-strip`, `calendar`, `date-picker`, `time-picker` |
+| One or several of a few short words                                                | Forms                 | `chip-group`                                           |
+| A free time to book                                                                | Forms                 | `time-slots`                                           |
+| Any day, time or period                                                            | Forms                 | `week-strip`, `calendar`, `date-picker`, `time-picker` |
 | Something on top of the page                                                       | Overlays              | `sheet`, `alert-dialog`                                |
 | Waiting, empty, failed, saved                                                      | Feedback              | `skeleton`, `empty`, `toast`                           |
 | Lists, facts, numbers, charts                                                      | Data                  | `section-list`, `detail-list`, `chart`                 |
@@ -77,16 +80,19 @@ Skip what is already there.
 | Somebody's picture, icons, drawings                                                | Data, Icons and media | `avatar`, `icon`, `illustrations`                      |
 | A moment to remember                                                               | Play, Motion          | `tear-ticket`, `entrance`                              |
 
-## 3. Add it
+## 3. Add them
+
+Name everything the screen needs in one command:
 
 ```sh
-npx touchmade add week-strip
+npx touchmade add time-slots choice-card button text
 ```
 
-- The name is the last part of the address, `week-strip`, not the title, "Week strip". `unknown component` means the name is wrong, or the installed package is older than the website.
-- The files land in `components/ui/` **of the folder you are in**, together with every file they need. If the app keeps its code in `src`, run it there, always in the same folder.
-- A file that is already there stays as it is.
-- Import from the copied file. The examples on the website say `touchmade/week-strip`. In the app it is `./components/ui/week-strip`.
+- A name is the last part of the address, `time-slots`, not the title, "Time slots". One wrong name, and nothing is copied. The answer shows the closest names.
+- Every file they need comes along.
+- A file that is already there and differs stays as it is, and is listed under `Kept`. Don't add `--replace` before you know why it differs.
+- **A new Expo app has a `components/ui/collapsible.tsx` of its own.** `collapsible` and `trace` need the one of Touchmade. Move Expo's file to `components/collapsible.tsx`, correct its import in `explore.tsx`, and run the command again.
+- Import from the copied file. The examples on the website say `touchmade/time-slots`. In the app it is `@/components/ui/time-slots`, or a relative path when the app has no `@/`.
 
 ## 4. Change how it looks
 
@@ -114,20 +120,20 @@ The text of the component has the exact props and an example. Ask the user befor
 
 ## 7. Common mistakes
 
-- **Type errors about `dir`, `inert` or `touchAction` inside `components/ui/`:** the types are missing. Part 1, step 4.
+- **An import with `@/` doesn't find a copied file:** the command ran next to `src`. Delete the `components` folder it made there, and run it inside `src`.
+- **Type errors inside `components/ui/`:** old and new files are mixed, or another file has the name of a component. Look at what the command lists under `Kept`. Don't repair the copied file.
 - **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
-- **A page stays light on a phone:** `import { design }` is always the light look. Use `useDesign()` inside a component. Or `app.json` still says `"light"`.
-- **The last choices of a `toggle-group` are cut off:** it doesn't wrap by itself. Give it `spacing={8}` and `style={{ flexWrap: 'wrap' }}`.
+- **A page stays light in the dark:** its styles use `design` imported from `design.ts`, or a fixed color. Use `useLooks` or `useDesign()` inside the component.
+- **The last choices of a `toggle-group` are cut off:** it doesn't wrap. Use a `chip-group`.
 - **The main button of a whole screen isn't at the bottom:** the screen is inside a `ScrollView`. Take it out.
 - **The title is under the camera:** the screen has no `insets`.
 - **A haircut is called "1 thing":** a reused screen still has its usual words. Read all its `words` in the text, and change every one that doesn't fit.
-- **Your changes are gone after an update:** `--replace` also takes shared files. See [references/change-a-copy.md](references/change-a-copy.md).
 - **`npx expo install` stops with `EALLOWSCRIPTS`:** a setting of npm 12. Run `./node_modules/.bin/expo install` with the same names.
 
 ## 8. Check the result
 
-1. `npx tsc --noEmit` has no errors.
+1. `npx tsc --noEmit` has no errors. If only `global.css` or `.module.css` aren't found, the app was never started: `npx expo customize tsconfig.json` writes the missing types.
 2. `npx expo export -p web` works, if the app runs on the web.
 3. Look at every screen, light and dark, 390 wide and 320 wide. Nothing is cut off, and every text can be read.
 4. Press through it: nothing chosen yet, the request that fails, the way back.

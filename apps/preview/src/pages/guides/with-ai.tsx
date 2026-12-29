@@ -1,6 +1,7 @@
 import copy from '@/copy/with-ai.json'
 import { writeWithComponentCount } from '@/docs/catalogue'
-import { siteUrl } from '@/docs/docs-urls'
+import { CommandLine } from '@/docs/command-line'
+import { githubUrl, siteUrl } from '@/docs/docs-urls'
 import { GuidePage } from '@/docs/guide/guide-page'
 import {
   GuideLink,
@@ -12,6 +13,7 @@ import {
 import { NamedFacts } from './named-facts'
 
 const sections = [
+  { id: 'skill', title: copy.skill.title },
   { id: 'known-screens', title: copy.known.title },
   { id: 'unknown-names', title: copy.unknown.title },
   { id: 'stuck', title: copy.stuck.title },
@@ -26,6 +28,17 @@ export function WithAiGuide() {
       sections={sections}
       title={copy.title}
     >
+      <GuideSection id="skill" title={copy.skill.title}>
+        <GuideText lines={[copy.skill.line]} />
+        <CommandLine command={copy.skill.command} />
+        <GuideText lines={copy.skill.after} />
+        <GuidePrompt words={copy.skill.prompt} />
+        <GuideLink
+          href={`${githubUrl}/tree/main/skills/touchmade`}
+          label={copy.skill.link}
+        />
+      </GuideSection>
+
       <GuideSection id="known-screens" title={copy.known.title}>
         <GuideText lines={[copy.known.line]} />
         <GuidePrompt words={copy.known.prompt} />
