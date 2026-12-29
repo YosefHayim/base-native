@@ -1,4 +1,5 @@
-import { clamp, readShare, scatter } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { readShare, scatter } from './scene-motion'
 import type { Box } from './spread-outlines'
 import type { PageName, PageTile, SceneScreen } from './theme-scene'
 import { moveAround, STAYS_IN_PLACE } from './tile-moves'
@@ -42,7 +43,7 @@ export const BOARD_SECONDS =
   BOARD_STARTS + ROWS_SECONDS + ROW_SECONDS + LATEST_START + FLAP_SECONDS
 
 export function measureBoard({ width, height }: SceneScreen): BoardSize {
-  const columns = Math.round(width / clamp(width / 26, 30, 52))
+  const columns = Math.round(width / keepBetween(width / 26, 30, 52))
   const flapWidth = width / columns
   const rows = Math.round(height / (flapWidth * 1.3))
 

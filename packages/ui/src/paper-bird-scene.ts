@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import {
   foldPaper,
   layPageFlat,
@@ -8,7 +9,6 @@ import { tilePainter } from './page-tiles'
 import { drawBird } from './paper-bird'
 import { makePlayable } from './playable-scene'
 import {
-  clamp,
   followCurve,
   mix,
   readShare,
@@ -261,7 +261,7 @@ function readPaperSize(seconds: number, screen: SceneScreen): number {
 // Flying
 
 function measureBird({ width, height }: SceneScreen): number {
-  return clamp(Math.min(width, height) * 0.6, 220, 480)
+  return keepBetween(Math.min(width, height) * 0.6, 220, 480)
 }
 
 // Away from the button, so that it never flies through it.

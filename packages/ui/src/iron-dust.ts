@@ -1,11 +1,5 @@
-import {
-  clamp,
-  mix,
-  mixPoints,
-  readShare,
-  round,
-  scatter,
-} from './scene-motion'
+import { keepBetween } from './keep-between'
+import { mix, mixPoints, readShare, round, scatter } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneScreen } from './theme-scene'
 
@@ -90,7 +84,7 @@ const LONGEST_NEEDLE = 17
 
 // Fewer on a phone, where they would cover everything.
 function countNeedles({ width, height }: SceneScreen): number {
-  return Math.round(clamp((width * height) / 700, 420, 1700))
+  return Math.round(keepBetween((width * height) / 700, 420, 1700))
 }
 
 // The mass isn't solid at its edge. Needles stand out of it everywhere.

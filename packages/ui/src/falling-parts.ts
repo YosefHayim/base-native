@@ -1,4 +1,5 @@
-import { clamp, mix, readShare, readTrack, scatter } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { mix, readShare, readTrack, scatter } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { LoosePart, SceneScreen, TileMove } from './theme-scene'
 import { moveAround } from './tile-moves'
@@ -41,7 +42,7 @@ export function findRisingEdge(
 }
 
 export function findSecondOfEdge(y: number, { height }: SceneScreen): number {
-  const share = clamp(1 - y / height, 0, 1)
+  const share = keepBetween(1 - y / height, 0, 1)
 
   return NEW_THEME_RISES_AT + RISE_SECONDS * share
 }
@@ -126,7 +127,7 @@ function createPile({ width, height }: SceneScreen) {
   }
 
   function findColumn(x: number): number {
-    return clamp(Math.round(x / COLUMN_WIDTH), 0, heights.length - 1)
+    return keepBetween(Math.round(x / COLUMN_WIDTH), 0, heights.length - 1)
   }
 
   // A letter rolls down the side of the pile until it finds a flat place.
@@ -170,7 +171,7 @@ function createPile({ width, height }: SceneScreen) {
       const column = rollDown(findColumn(box.left + box.width / 2 + drift))
       const thickness = Math.max(Math.min(box.width, box.height) * 0.75, 3)
       const halfWidth = Math.max(box.width, box.height * 0.6) / 2
-      const x = clamp(column * COLUMN_WIDTH, halfWidth, width - halfWidth)
+      const x = keepBetween(column * COLUMN_WIDTH, halfWidth, width - halfWidth)
       const ground = readHeight(findColumn(x))
 
       // They lie loosely in each other, so the pile grows by less than a letter.
@@ -185,7 +186,10 @@ function createPile({ width, height }: SceneScreen) {
 
     addCard({ box }: LoosePart, order: number): RestingLook {
       const x = box.left + box.width / 2
-      const thickness = Math.min(clamp(box.height * 0.14, 5, 34), box.height)
+      const thickness = Math.min(
+        keepBetween(box.height * 0.14, 5, 34),
+        box.height,
+      )
 
       raise(x, box.width / 2, thickness * 0.4)
 

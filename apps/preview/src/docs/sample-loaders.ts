@@ -520,6 +520,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/candle-timer'() {
     return (await import('./samples/candle-timer-sample')).CandleTimerSample
   },
+  async '/components/waiting-shutter'() {
+    return (await import('./samples/waiting-shutter-sample'))
+      .WaitingShutterSample
+  },
   async '/components/developing-photo'() {
     return (await import('./samples/developing-photo-sample'))
       .DevelopingPhotoSample
@@ -594,6 +598,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/sort-deck'() {
     return (await import('./samples/sort-deck-sample')).SortDeckSample
   },
+  async '/components/toss-bin'() {
+    return (await import('./samples/toss-bin-sample')).TossBinSample
+  },
   async '/components/receipt-printer'() {
     return (await import('./samples/receipt-printer-sample'))
       .ReceiptPrinterSample
@@ -612,6 +619,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/dial'() {
     return (await import('./samples/dial-sample')).DialSample
+  },
+  async '/components/shutter-wheel'() {
+    return (await import('./samples/shutter-wheel-sample')).ShutterWheelSample
   },
   async '/components/mood-slider'() {
     return (await import('./samples/mood-slider-sample')).MoodSliderSample
@@ -855,6 +865,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/qr-code'() {
     return (await import('./samples/qr-code-sample')).QrCodeSample
+  },
+  async '/components/ripple-code'() {
+    return (await import('./samples/ripple-code-sample')).RippleCodeSample
   },
   async '/components/questionnaire'() {
     return (await import('./samples/questionnaire-sample')).QuestionnaireSample

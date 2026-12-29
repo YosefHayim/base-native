@@ -648,6 +648,16 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: tearOff(14, { x: 1 }),
     isInFront: true,
   },
+  'toss-bin': {
+    still: [
+      line(
+        'M4.5 11h15l-1.75 9.25a1.25 1.25 0 0 1-1.25 1H7.5a1.25 1.25 0 0 1-1.25-1z',
+      ),
+      line('M9.5 14.5l.5 3.5M14.5 14.5L14 18'),
+    ],
+    moving: [line('M10 3l3.5-.5L15.500 5l-1 3h-4L8.750 5.750z')],
+    movement: arriveFrom({ y: -3 }),
+  },
   'receipt-printer': {
     still: [
       line(
@@ -685,6 +695,16 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: growFrom({ x: 12, y: 9.5 }),
   },
+  // Slats that roll up in a doorway.
+  'waiting-shutter': {
+    still: [
+      line(
+        'M3.500 21.250V4A1.250 1.250 0 0 1 4.750 2.750h14.500A1.250 1.250 0 0 1 20.500 4v17.250',
+      ),
+    ],
+    moving: [line('M6.750 7h10.500M6.750 10.500h10.500M6.750 14h10.500')],
+    movement: slide({ y: -2 }),
+  },
   'developing-photo': {
     still: [box({ x: 4, y: 2.75, width: 16, height: 18.5, corner: 2.5 })],
     moving: [
@@ -692,6 +712,30 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
       line('M7.25 14.5l4-4 2.5 2.500 1-1 2 2'),
     ],
     movement: shimmer,
+  },
+  // A start button in the middle of a wheel with a grip.
+  'shutter-wheel': {
+    still: [line('M10.250 9.250l4.750 2.750-4.750 2.750z')],
+    moving: [
+      circle(12, 12, 6.75),
+      line(
+        'M12 2.500v1.500M12 20v1.500M2.500 12h1.500M20 12h1.500M5.300 5.300l1.050 1.050M17.650 17.650l1.050 1.050M18.700 5.300l-1.050 1.050M6.350 17.650l-1.050 1.050',
+      ),
+    ],
+    movement: turn(45, MIDDLE),
+  },
+  // The corner of a code, and the rings of a drop that fell beside it.
+  'ripple-code': {
+    still: [
+      box({ x: 3.5, y: 3.5, width: 8, height: 8, corner: 2 }),
+      dot(7.5, 7.5),
+    ],
+    moving: [
+      dot(18.5, 18.5),
+      line('M13 18.5a5.5 5.5 0 0 1 5.5-5.5'),
+      line('M8 18.5A10.5 10.5 0 0 1 18.500 8'),
+    ],
+    movement: growFrom({ x: 18.5, y: 18.5 }, 0.5),
   },
   'punch-card': {
     still: [
