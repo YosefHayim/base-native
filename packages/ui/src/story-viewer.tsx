@@ -63,6 +63,7 @@ import {
   useTimeScale,
 } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useSidewaysDrag } from './use-sideways-drag'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 import { WindowTop } from './window-top'
@@ -452,10 +453,6 @@ function StoryStage({
     cardRef.current?.measureInWindow(function rememberLeft(left) {
       cardLeft.current = left
     })
-
-    // Inside a page, a finger that moves down still scrolls it. On the whole
-    // screen there is no page, and the finger pulls the story away.
-    return stage == 'screen'
   }
 
   function followTouch(event: GestureResponderEvent) {
@@ -570,9 +567,15 @@ function StoryStage({
     setIsSettling(touch == 'turn' && isMotionReduced == false)
   }
 
-  function mayTakeTouchAway() {
-    return stage == 'frame' && touch == 'press'
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // On the whole screen a finger pulls the story away. In a page it scrolls.
+    alsoGoesUpOrDown: stage == 'screen',
+    canStart: takeTouch,
+    onStart: startTouch,
+    onMove: followTouch,
+    onEnd: endTouch,
+    onLose: dropTouch,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const { key } = event.nativeEvent
@@ -698,17 +701,13 @@ function StoryStage({
             ],
           },
         ]}
+        {...frameTouches}
       >
         <View
           onLayout={rememberCard}
-          onResponderGrant={startTouch}
-          onResponderMove={followTouch}
-          onResponderRelease={endTouch}
-          onResponderTerminate={dropTouch}
-          onResponderTerminationRequest={mayTakeTouchAway}
-          onStartShouldSetResponder={takeTouch}
           ref={cardRef}
           style={[looks.touch, stage == 'screen' && looks.wholeTouch]}
+          {...pictureTouches}
         >
           {shownPlaces.map(function showFace(story) {
             const storyPlace = stories.indexOf(story)

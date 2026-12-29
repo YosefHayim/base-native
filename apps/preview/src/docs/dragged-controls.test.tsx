@@ -1,0 +1,217 @@
+import type { ComponentType, PropsWithChildren } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { GestureResponderEvent, ViewProps } from 'react-native'
+import { beforeAll, describe, expect, test, vi } from 'vitest'
+
+import { cataloguePlaygrounds } from './catalogue-playgrounds'
+import { catalogueSamples } from './catalogue-samples'
+
+const drawnViews = vi.hoisted(function prepareList(): ViewProps[] {
+  return []
+})
+
+// Android asks a view one time, when the finger comes to it, whether the page
+// may still scroll. So every view of a control is kept here, to ask it too.
+vi.mock('react-native', async function noteEveryView(readReactNative) {
+  const reactNative = await readReactNative<typeof import('react-native')>()
+
+  function NotedView(props: ViewProps) {
+    drawnViews.push(props)
+
+    return <reactNative.View {...props} />
+  }
+
+  function NotedAnimatedView(props: ViewProps) {
+    drawnViews.push(props)
+
+    return <reactNative.Animated.View {...props} />
+  }
+
+  return {
+    ...reactNative,
+    View: NotedView,
+    Animated: { ...reactNative.Animated, View: NotedAnimatedView },
+  }
+})
+
+vi.mock('./component-page', function replacePage() {
+  return {
+    ComponentPage: function ComponentPage({ children }: PropsWithChildren) {
+      return children
+    },
+  }
+})
+
+const LOADING_MILLISECONDS = 120_000
+
+// The page scrolls up and down, and a finger that moves sideways stays.
+const WIDE_PICTURES = [
+  '/components/dot-globe',
+  '/components/run-splits',
+  '/components/flashcards',
+  '/components/turning-medal',
+  '/components/time-zone-ribbon',
+  '/components/sun-path',
+  '/components/tide-chart',
+  '/components/image-comparison',
+  '/components/story-viewer',
+]
+
+// The page scrolls until the hold is long enough. Then the list takes the
+// finger over, and keeps it.
+const HELD_BEFORE_THE_DRAG = [
+  '/components/kanban-board',
+  '/components/event-calendar',
+  '/components/project-timeline',
+  '/components/sortable-grid',
+  '/components/shredder',
+  '/components/reorder-list',
+  '/components/day-agenda',
+  '/components/task-to-hour',
+]
+
+const PRESSED_OR_HELD_STILL = [
+  '/components/confirm-slider',
+  '/components/pill-pack',
+  '/components/approval-card',
+  '/components/ripple-code',
+]
+
+// They only take a finger that comes to their handle, or that already moved.
+const TAKES_NO_FINGER_HERE = ['/components/mini-player', '/components/day-ring']
+
+const controlsThatLetThePageScroll = [
+  ...WIDE_PICTURES,
+  ...HELD_BEFORE_THE_DRAG,
+  ...PRESSED_OR_HELD_STILL,
+  ...TAKES_NO_FINGER_HERE,
+]
+
+const hrefs = Object.keys(catalogueSamples) as (keyof typeof catalogueSamples)[]
+const viewsOfPages = new Map<string, ViewProps[]>()
+
+async function drawPage(href: (typeof hrefs)[number]) {
+  const slug = href.replace('/components/', '')
+  const { default: PageExamples }: { default: ComponentType } = await import(
+    `../app/(docs)/components/${slug}.tsx`
+  )
+  const Sample = catalogueSamples[href]
+
+  drawnViews.length = 0
+
+  renderToStaticMarkup(
+    <>
+      <PageExamples />
+      <Sample />
+      {cataloguePlaygrounds[href]?.start}
+    </>,
+  )
+
+  return [...drawnViews]
+}
+
+function placeFinger(pageX: number, pageY: number) {
+  const touch = {
+    identifier: 0,
+    locationX: pageX,
+    locationY: pageY,
+    pageX,
+    pageY,
+    timestamp: 1000,
+  }
+  const event = {
+    currentTarget: null,
+    nativeEvent: { ...touch, touches: [touch], changedTouches: [touch] },
+    persist() {},
+    preventDefault() {},
+    stopPropagation() {},
+    touchHistory: {
+      indexOfSingleActiveTouch: 0,
+      mostRecentTimeStamp: 1000,
+      numberActiveTouches: 1,
+      touchBank: [
+        {
+          touchActive: true,
+          currentPageX: pageX,
+          currentPageY: pageY,
+          currentTimeStamp: 1000,
+        },
+      ],
+    },
+  }
+
+  return event as unknown as GestureResponderEvent
+}
+
+function isDragged(view: ViewProps) {
+  return view.onResponderMove != null
+}
+
+// Android only listens to true itself, and not to no answer at all.
+function keepsFinger(view: ViewProps) {
+  const answer: unknown = view.onResponderGrant?.(placeFinger(100, 100))
+
+  return answer === true
+}
+
+function refusesToGiveFingerBack(view: ViewProps) {
+  return view.onResponderTerminationRequest?.(placeFinger(100, 100)) == false
+}
+
+beforeAll(async function drawEveryPage() {
+  for (const href of hrefs) {
+    viewsOfPages.set(href, await drawPage(href))
+  }
+}, LOADING_MILLISECONDS)
+
+// A new control is asked by itself, because every control has a page.
+describe('a finger on a control in a scrolling page on Android', function describeFinger() {
+  test('stays with every control you drag, except with the named ones', function staysWithControl() {
+    const scrollingControls = hrefs.filter(function letsPageScroll(href) {
+      const draggedViews = viewsOfPages.get(href)?.filter(isDragged) ?? []
+
+      return draggedViews.every(keepsFinger) == false
+    })
+
+    expect(scrollingControls.sort()).toEqual(
+      controlsThatLetThePageScroll.sort(),
+    )
+  })
+
+  test.each([...WIDE_PICTURES, ...HELD_BEFORE_THE_DRAG])(
+    '%s has a frame that keeps the finger once it is dragged',
+    function keepsDraggedFinger(href) {
+      const views = viewsOfPages.get(href) ?? []
+      const viewsThatRefuse = views.filter(refusesToGiveFingerBack)
+
+      expect(viewsThatRefuse.length).toBeGreaterThan(0)
+      expect(viewsThatRefuse.every(keepsFinger)).toBe(true)
+    },
+  )
+
+  test.each(WIDE_PICTURES)(
+    '%s keeps a finger that moves sideways, and no other',
+    function keepsSidewaysFinger(href) {
+      const draggedViews = viewsOfPages.get(href)?.filter(isDragged) ?? []
+
+      for (const view of draggedViews) {
+        view.onResponderGrant?.(placeFinger(100, 100))
+      }
+
+      const frames = draggedViews.filter(function takesOver(view) {
+        return view.onMoveShouldSetResponderCapture != null
+      })
+
+      const framesAfterMoveDown = frames.filter(function takesFinger(view) {
+        return view.onMoveShouldSetResponderCapture?.(placeFinger(104, 130))
+      })
+      const framesAfterSlantedMove = frames.filter(function takesFinger(view) {
+        return view.onMoveShouldSetResponderCapture?.(placeFinger(130, 120))
+      })
+
+      expect(framesAfterMoveDown).toEqual([])
+      expect(framesAfterSlantedMove.length).toBeGreaterThan(0)
+      expect(framesAfterSlantedMove.every(keepsFinger)).toBe(true)
+    },
+  )
+})

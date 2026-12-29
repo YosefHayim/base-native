@@ -190,7 +190,7 @@ export function SortDeckCard({
 
   const { pictureTouches, frameTouches } = useSidewaysDrag({
     // Without an up side, a finger moving up or down is scrolling the page.
-    alsoGoesUp: sides.up != null,
+    alsoGoesUpOrDown: sides.up != null,
     canStart: canTake,
     onStart: takeHold,
     onMove: follow,

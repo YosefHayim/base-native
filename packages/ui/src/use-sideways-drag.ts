@@ -4,8 +4,8 @@ import type { GestureResponderEvent } from 'react-native'
 import { keepFinger } from './keep-finger'
 
 interface SidewaysDrag {
-  // It can be pulled up as well, so the page never gets the finger.
-  alsoGoesUp?: boolean
+  // It can be pulled up or down as well, so the page never gets the finger.
+  alsoGoesUpOrDown?: boolean
   canStart: () => boolean
   onStart: (event: GestureResponderEvent) => void
   onMove: (event: GestureResponderEvent) => void
@@ -26,7 +26,7 @@ const SIDEWAYS_START = 4
 // comes to a view. So the picture lets the page scroll at first, and once the
 // finger moves sideways, the frame around the picture takes it over and keeps it.
 export function useSidewaysDrag({
-  alsoGoesUp = false,
+  alsoGoesUpOrDown = false,
   canStart,
   onStart,
   onMove,
@@ -43,7 +43,11 @@ export function useSidewaysDrag({
     isWithFrame.current = false
     onStart(event)
 
-    return alsoGoesUp
+    return alsoGoesUpOrDown
+  }
+
+  function mayGiveFingerAway() {
+    return alsoGoesUpOrDown == false || isWithFrame.current
   }
 
   function takeSidewaysFinger(event: GestureResponderEvent) {
@@ -85,8 +89,7 @@ export function useSidewaysDrag({
     onResponderMove: onMove,
     onResponderRelease: endDrag,
     onResponderTerminate: leavePicture,
-    // The frame asks as well, and it always gets the finger.
-    onResponderTerminationRequest: giveFingerAway,
+    onResponderTerminationRequest: mayGiveFingerAway,
     onStartShouldSetResponder: canStart,
   }
 
@@ -100,10 +103,6 @@ export function useSidewaysDrag({
   }
 
   return { pictureTouches, frameTouches }
-}
-
-function giveFingerAway() {
-  return true
 }
 
 function refuseToGive() {
