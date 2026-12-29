@@ -18,6 +18,9 @@ const kindsOfPages = [
   '/components/icon',
 ]
 
+// A browser scrolls smoothly, so the page moves a moment after the key.
+const TIME_TO_SCROLL = 300
+
 let site
 
 async function openSite() {
@@ -162,6 +165,7 @@ function describeSlowPhone() {
       const placeBefore = await page.evaluate(readScrollPlaces)
 
       await page.keyboard.press(keyName)
+      await page.waitForTimeout(TIME_TO_SCROLL)
       expect(await page.evaluate(readScrollPlaces)).toEqual(placeBefore)
       letScriptsCome()
       await page.getByRole('dialog', { name: 'Switch' }).waitFor()
