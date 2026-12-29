@@ -1,10 +1,10 @@
 import { createLateParts } from '@/docs/window/late-parts'
-import type { ComponentListProps } from './component-list'
 import type { DocsFooterProps } from './docs-footer'
+import type { WebsiteListProps } from './website-list'
 
 // What stands around the page and is not needed first. On a phone the list is a
 // closed drawer, and the footer is always below the window.
-export const websiteLists = createLateParts<'list', ComponentListProps>(
+export const websiteLists = createLateParts<'list', WebsiteListProps>(
   async function loadList() {
     const { WebsiteList } = await import('./website-list')
 

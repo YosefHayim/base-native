@@ -1,7 +1,7 @@
 import type { Href } from 'expo-router'
 import { type RouteNode, useRouteNode } from 'expo-router/build/Route'
 import { createContext, useCallback, useContext, useRef } from 'react'
-import { loadPageParts } from '@/docs/component-page/late-page-sections'
+import { preparePageParts } from '@/docs/component-page/late-page-sections'
 
 declare global {
   interface Navigator {
@@ -36,7 +36,7 @@ export function usePreparePage(): PreparePage {
       }
 
       if (String(href).startsWith('/components/')) {
-        loadPageParts()
+        preparePageParts()
       }
 
       // A page that is lost here is asked for again when it is opened.

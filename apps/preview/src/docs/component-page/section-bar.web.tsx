@@ -23,6 +23,7 @@ import {
 import en from '@/en.json'
 import type { PageSection, SectionBarProps } from './section-bar'
 import { glideToSection, SCROLLER_ID } from './section-glide'
+import { useWasBuiltAhead } from './stage/use-was-built-ahead'
 
 const LINKS_ID = 'section-links'
 
@@ -154,6 +155,7 @@ function SectionLink({
 }
 
 export function useCurrentSection(sections: readonly PageSection[]) {
+  const wasBuiltAhead = useWasBuiltAhead()
   const [currentId, setCurrentId] = useState(sections[0]?.id ?? '')
   // While the page glides, the marker is already on its way to the same place.
   const isGliding = useRef(false)
@@ -198,13 +200,18 @@ export function useCurrentSection(sections: readonly PageSection[]) {
     [sections],
   )
 
-  useEffect(function openLinkedSection() {
-    const linkedId = window.location.hash.slice(1)
+  // A built page follows its link by itself, long before the bar is awake. Later
+  // it would pull back somebody who has scrolled on.
+  useEffect(
+    function openLinkedSection() {
+      const linkedId = window.location.hash.slice(1)
 
-    if (linkedId != '' && isReaderElsewhere(linkedId) == false) {
-      document.getElementById(linkedId)?.scrollIntoView()
-    }
-  }, [])
+      if (linkedId != '' && wasBuiltAhead == false) {
+        document.getElementById(linkedId)?.scrollIntoView()
+      }
+    },
+    [wasBuiltAhead],
+  )
 
   useEffect(
     function openWithNumberKeys() {
@@ -226,19 +233,6 @@ export function useCurrentSection(sections: readonly PageSection[]) {
   )
 
   return { currentId, goTo }
-}
-
-// The bar wakes up late. Until then the browser has followed the link, and
-// somebody may have scrolled on to another place.
-function isReaderElsewhere(linkedId: string) {
-  const scroller = document.getElementById(SCROLLER_ID)
-  const section = document.getElementById(linkedId)
-
-  if (scroller == null || section == null || scroller.scrollTop == 0) {
-    return false
-  }
-
-  return Math.abs(section.getBoundingClientRect().top) > window.innerHeight
 }
 
 function findCurrentSection(sections: readonly PageSection[]) {

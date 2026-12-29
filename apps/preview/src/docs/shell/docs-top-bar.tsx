@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { usePathname, useRouter } from 'expo-router'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
@@ -88,6 +88,8 @@ export function DocsTopBar({
 
 function SearchButton() {
   const router = useRouter()
+  const pathname = usePathname()
+  const lastPathname = useRef(pathname)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const { Part: ComponentSearch, openWithPart } = usePartBehindButton(
     componentSearches,
@@ -103,7 +105,8 @@ function SearchButton() {
   async function handleOpen() {
     const isOpened = await openWithPart(openSearch)
 
-    if (isOpened == false) {
+    // Somebody who went on to another page doesn't wait for it any more.
+    if (isOpened == false && lastPathname.current == pathname) {
       router.push('/components')
     }
   }
@@ -111,6 +114,13 @@ function SearchButton() {
   function handleClose() {
     setIsSearchOpen(false)
   }
+
+  useEffect(
+    function rememberPage() {
+      lastPathname.current = pathname
+    },
+    [pathname],
+  )
 
   const openFromKeyboard = useEffectEvent(handleOpen)
 

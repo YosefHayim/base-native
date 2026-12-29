@@ -77,24 +77,6 @@ function useArrivalSoon<Name extends string, Props extends object>({
   return isScriptThere
 }
 
-// For what stands around a part. True in the built page, which has every part.
-export function useIsPartThere<Name extends string, Props extends object>(
-  parts: LateParts<Name, Props>,
-  name: Name,
-) {
-  return useSyncExternalStore(
-    parts.followArrivals,
-    function isThere() {
-      return parts.find(name) != null
-    },
-    isThereInBuiltPage,
-  )
-}
-
-function isThereInBuiltPage() {
-  return true
-}
-
 interface SleepingPartProps<Name extends string, Props extends object>
   extends Omit<WakingPartProps<Name, Props>, 'partProps'> {
   propsStore: PropsStore<Props>

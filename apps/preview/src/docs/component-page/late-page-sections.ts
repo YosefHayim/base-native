@@ -31,11 +31,20 @@ export const pageSections = createLateParts<'sections', PageSectionsProps>(
   },
 )
 
-// All at once, before anybody draws them.
-export function loadPageParts() {
-  pageFacts.loadAhead('facts')
-  pageBars.loadAhead('bar')
-  pageSections.loadAhead('sections')
+// All at once, before anybody draws them. A part that is lost here is asked for
+// again when the page is drawn.
+export async function preparePageParts() {
+  try {
+    await Promise.all([
+      pageFacts.load('facts'),
+      pageBars.load('bar'),
+      pageSections.load('sections'),
+    ])
+  } catch {
+    pageFacts.forgetLost()
+    pageBars.forgetLost()
+    pageSections.forgetLost()
+  }
 }
 
 // A page that the build drew is there already, and its parts wake up one after
@@ -46,10 +55,12 @@ export function useWholePage(wasBuiltAhead: boolean) {
     return
   }
 
-  loadPageParts()
+  const facts = pageFacts.load('facts')
+  const bar = pageBars.load('bar')
+  const sections = pageSections.load('sections')
 
   // Each of them every time, see usePartOnceThere.
-  use(pageFacts.load('facts'))
-  use(pageBars.load('bar'))
-  use(pageSections.load('sections'))
+  use(facts)
+  use(bar)
+  use(sections)
 }

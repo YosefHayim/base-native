@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router'
 import { type ReactNode, useEffect, useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { loadPageParts } from '@/docs/component-page/late-page-sections'
+import { preparePageParts } from '@/docs/component-page/late-page-sections'
 import { SCROLLER_ID } from '@/docs/component-page/section-glide'
 import { useIsInPreviewRoom } from '@/docs/list-preview/is-in-preview-room'
 import { PreviewRoom } from '@/docs/list-preview/late-preview-room'
@@ -10,7 +10,7 @@ import { NewsBar } from '@/docs/news/news-bar'
 import { PageTurnLayer, usePageTurn } from '@/docs/page-turn/use-page-turn'
 import { docsColors } from '@/docs/theme/docs-colors'
 import { DEVICE_PAGE, useIsInDevice } from '@/docs/window/device-page'
-import { useIsPartThere, WakingPart } from '@/docs/window/waking-part'
+import { WakingPart } from '@/docs/window/waking-part'
 import { WindowBox } from '@/docs/window/window-box'
 import type { WindowLook } from '@/docs/window/window-look'
 import {
@@ -56,6 +56,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
   const pathname = usePathname()
   const { isPageLoading, isPageLost, reportNews, tryAgain } = usePageArrival()
   const preparePage = usePreparePage()
+  const [isListAwake, setIsListAwake] = useState(false)
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
 
   const openedLink = docsLinks.find(function leadsHere(link) {
@@ -82,16 +83,15 @@ function WebsiteFrame({ children }: DocsShellProps) {
   useEffect(
     function loadPartsBesidePage() {
       if (isComponentPage) {
-        loadPageParts()
+        preparePageParts()
       }
     },
     [isComponentPage],
   )
 
-  const isListThere = useIsPartThere(websiteLists, 'list')
   // A list that still sleeps can't close itself. On a wide page it would lie
   // over the page as the column that it was on the page before.
-  const isListHidden = isWidePage && isListThere == false
+  const isListHidden = isWidePage && isListAwake == false
 
   function handleMenuToggle() {
     if (isMenuOpen) {
@@ -173,7 +173,11 @@ function WebsiteFrame({ children }: DocsShellProps) {
             >
               <WakingPart
                 name="list"
-                partProps={{ isDrawer: isWidePage, isDrawerOpen: isMenuOpen }}
+                partProps={{
+                  isDrawer: isWidePage,
+                  isDrawerOpen: isMenuOpen,
+                  onAwakeChange: setIsListAwake,
+                }}
                 parts={websiteLists}
                 placeId="docs-list"
               />

@@ -76,6 +76,27 @@ function isAwake(selector) {
   )
 }
 
+// Runs in the page, and looks at every picture of it.
+function watchList() {
+  window.wasListSeen = false
+
+  function look() {
+    const list = document.querySelector('#docs-list')
+
+    if (list?.checkVisibility({ visibilityProperty: true })) {
+      window.wasListSeen = true
+    }
+
+    requestAnimationFrame(look)
+  }
+
+  look()
+}
+
+function readSeenList() {
+  return window.wasListSeen
+}
+
 function readPlace(scroller) {
   return scroller.scrollTop
 }
@@ -332,9 +353,12 @@ function describeWakingParts() {
     await page.locator('#rows-scene').waitFor()
     expect(await list.isVisible()).toBe(false)
 
+    // Also not in the moment between its script and its waking up.
+    await page.evaluate(watchList)
     letThemCome()
     await waitUntilAwake(page, '#docs-list')
     expect(await list.isVisible()).toBe(false)
+    expect(await page.evaluate(readSeenList)).toBe(false)
     await page
       .getByRole('button', { name: 'Open the list of components' })
       .click()
@@ -366,7 +390,7 @@ function describeWakingParts() {
 
     await waitUntilAwake(page, '#component-content')
     await page.locator('#docs-scroller').evaluate(function goUp(scroller) {
-      scroller.scrollTop = 50
+      scroller.scrollTop = 0
     })
     letThemCome()
     await waitUntilAwake(page, '#section-bar')
