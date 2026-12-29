@@ -180,12 +180,15 @@ function drawStillHalves(
   { place, front, back, fallen }: TurningFlap,
   board: BoardSize,
 ): PageTile[] {
+  let shadowBelow = 0
+
+  if (fallen > 0.4) {
+    shadowBelow = 0.25
+  }
+
   return [
     drawHalf({ place, face: back, half: 'upper', shade: 0.15 }, board),
-    drawHalf(
-      { place, face: front, half: 'lower', shade: Number(fallen > 0.4) * 0.25 },
-      board,
-    ),
+    drawHalf({ place, face: front, half: 'lower', shade: shadowBelow }, board),
   ]
 }
 
