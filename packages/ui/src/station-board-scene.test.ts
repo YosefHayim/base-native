@@ -63,7 +63,7 @@ describe.each(SCREENS)(
       expect(lastBottom).toBeGreaterThan(screen.height * 0.8)
     })
 
-    test('the first row turns first, and the last row long after it', function startsAtTop() {
+    test('the flaps at the top turn first', function startsAtTop() {
       const { flapHeight } = measureBoard(screen)
       const firstMoments = FRAMES.map(function readFrame(frame) {
         return showFrame(screen, frame).tiles
