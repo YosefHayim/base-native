@@ -65,7 +65,7 @@ Update **all** components of the app together. They share files, and a mix of ol
    npx touchmade add button card --overwrite
    ```
 
-7. Put the app's changes back into each file from step 3:
+7. Put the app's changes back into each file from step 3. Is a file not in the new version, because its component got another name? Then leave it for step 9:
 
    ```sh
    git merge-file button.mine.tsx button.old.tsx src/components/ui/buttons/button.tsx
