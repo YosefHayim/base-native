@@ -42,4 +42,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview build:site
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts front-page-forward --retry=0 -t 'the question about counting'
+        run: pnpm exec vitest run --config built-site/vitest.config.mts marker first-moment waking-parts --retry=0

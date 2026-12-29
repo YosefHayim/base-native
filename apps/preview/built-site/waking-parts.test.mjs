@@ -4,11 +4,15 @@ import { openBuiltSite } from './open-built-site.mjs'
 
 const PATH = '/components/button'
 const LIST_SCRIPT = '**/website-list-*'
+const SECTIONS_SCRIPT = '**/page-sections-*'
 // The list, the footer, the bar of the sections, and the sections.
 const LATE_SCRIPTS = '**/{website-list,docs-footer,page-bar,page-sections}-*'
 
 const phone = { width: 390, height: 844 }
 const laptop = { width: 1440, height: 900 }
+
+// Longer than a page needs on a computer that has everything.
+const TIME_FOR_ONE_PAGE = 1000
 
 let site
 
@@ -21,7 +25,7 @@ async function closeSite() {
 }
 
 // The page itself loads, and these scripts wait until the test lets them come.
-async function openWithLateScripts({ viewport, scripts }) {
+async function openWithLateScripts({ viewport, scripts, path = PATH }) {
   const page = await site.browser.newPage({ viewport })
   let letThemCome
 
@@ -33,7 +37,7 @@ async function openWithLateScripts({ viewport, scripts }) {
     await theyMayCome
     await route.continue()
   })
-  await page.goto(`${site.address}${PATH}`, { waitUntil: 'commit' })
+  await page.goto(`${site.address}${path}`, { waitUntil: 'commit' })
   await waitUntilAwake(page, '#docs-top-bar')
 
   return { page, letThemCome }
@@ -49,6 +53,10 @@ function isAwake(selector) {
       return name.startsWith('__react')
     })
   )
+}
+
+function readPlace(scroller) {
+  return scroller.scrollTop
 }
 
 function waitUntilAwake(page, selector) {
@@ -225,6 +233,117 @@ function describeWakingParts() {
     await page.locator('#docs-search').click()
     letThemCome()
     await page.locator('#docs-found').waitFor()
+    await page.close()
+  }, 30_000)
+
+  // Nothing of it was built into the page that somebody comes from.
+  test('a component that is opened from another page comes with all its parts at once', async function arrivesWhole() {
+    const { page, letThemCome } = await openWithLateScripts({
+      viewport: laptop,
+      scripts: SECTIONS_SCRIPT,
+      path: '/getting-started',
+    })
+
+    await waitUntilAwake(page, '#docs-list')
+    await page.locator(`#docs-list a[href="${PATH}"]`).click()
+    await page.waitForURL(`**${PATH}`)
+    await page.waitForTimeout(TIME_FOR_ONE_PAGE)
+    expect(await page.locator('#stage-title').count()).toBe(0)
+
+    letThemCome()
+    await page.locator('#stage-title').waitFor()
+
+    for (const part of [
+      '#facts-in-heading',
+      '#section-bar',
+      '#api-reference',
+    ]) {
+      expect(await page.locator(part).count(), part).toBe(1)
+    }
+
+    await page.close()
+  }, 30_000)
+
+  test('a component that lost its sections on the way says so, and offers another try', async function saysThatItIsLost() {
+    const page = await site.browser.newPage({ viewport: laptop })
+    let isLineGone = true
+
+    await page.route(SECTIONS_SCRIPT, async function loseAtFirst(route) {
+      if (isLineGone) {
+        await route.abort()
+
+        return
+      }
+
+      await route.continue()
+    })
+    await page.goto(`${site.address}/getting-started`)
+    await waitUntilAwake(page, '#docs-list')
+    await page.locator(`#docs-list a[href="${PATH}"]`).click()
+
+    const message = page.locator('#page-wait').getByRole('alert')
+
+    await message.waitFor()
+    isLineGone = false
+    await message.getByRole('button').click()
+    await page.locator('#api-reference').waitFor({ state: 'attached' })
+    expect(await message.count()).toBe(0)
+    await page.close()
+  }, 30_000)
+
+  test('a list that still sleeps never lies over the front page', async function staysAway() {
+    const { page, letThemCome } = await openWithLateScripts({
+      viewport: laptop,
+      scripts: LIST_SCRIPT,
+    })
+    const list = page.locator('#docs-list')
+
+    expect(await list.isVisible()).toBe(true)
+    await page.locator('#docs-top-bar a[href="/"]').click()
+    await page.locator('#rows-scene').waitFor()
+    expect(await list.isVisible()).toBe(false)
+
+    letThemCome()
+    await waitUntilAwake(page, '#docs-list')
+    expect(await list.isVisible()).toBe(false)
+    await page
+      .getByRole('button', { name: 'Open the list of components' })
+      .click()
+    await list.waitFor({ state: 'visible' })
+    await page.close()
+  }, 30_000)
+
+  test('without its search, the search button leads to the list of all components', async function leadsToTheList() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await page.route('**/component-search-*', function lose(route) {
+      return route.abort()
+    })
+    await page.goto(`${site.address}${PATH}`)
+    await waitUntilAwake(page, '#docs-top-bar')
+    await page.locator('#docs-search').click()
+    await page.waitForURL('**/components')
+    await page.close()
+  }, 30_000)
+
+  test('a reader who scrolled away from a linked section is not pulled back', async function letsReaderGo() {
+    const { page, letThemCome } = await openWithLateScripts({
+      viewport: laptop,
+      scripts: '**/page-bar-*',
+      path: `${PATH}#api-reference`,
+    })
+
+    await waitUntilAwake(page, '#component-content')
+    await page.locator('#docs-scroller').evaluate(function goUp(scroller) {
+      scroller.scrollTop = 50
+    })
+    letThemCome()
+    await waitUntilAwake(page, '#section-bar')
+    await page.waitForTimeout(TIME_FOR_ONE_PAGE)
+
+    const place = await page.locator('#docs-scroller').evaluate(readPlace)
+
+    expect(place).toBeLessThan(100)
     await page.close()
   }, 30_000)
 }

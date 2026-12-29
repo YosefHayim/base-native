@@ -427,7 +427,13 @@ describe('a part in the middle of the front page', function describeForwardPart(
         .focus()
       say('has focus')
       await page.keyboard.press('Enter')
+<<<<<<< HEAD
       say('pressed')
+=======
+      await page
+        .getByRole('dialog', { name: 'Order tracking screen' })
+        .waitFor()
+>>>>>>> 725-ready-on-a-slow-phone
       await page.locator('#root [inert] #rows-scene').waitFor()
       say('locked')
       await waitForWholePart(page)

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
@@ -86,6 +87,7 @@ export function DocsTopBar({
 }
 
 function SearchButton() {
+  const router = useRouter()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const { Part: ComponentSearch, openWithPart } = usePartBehindButton(
     componentSearches,
@@ -96,8 +98,14 @@ function SearchButton() {
     setIsSearchOpen(true)
   }
 
-  function handleOpen() {
-    openWithPart(openSearch)
+  // Without the search, the page of all components has a list with a filter. If
+  // that is lost too, the page says so and offers another try.
+  async function handleOpen() {
+    const isOpened = await openWithPart(openSearch)
+
+    if (isOpened == false) {
+      router.push('/components')
+    }
   }
 
   function handleClose() {
