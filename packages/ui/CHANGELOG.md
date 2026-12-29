@@ -425,6 +425,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - A slider reaches its highest value, and its two ends never cross
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
+- In the browser of an Expo 58 app, a screen reader says what is chosen, open, busy or set, such as the open tab and the value of a slider
 - The first press in a chat works while the keyboard is open
 - In a browser, the Tab key and a screen reader go through the conversation screen from the oldest message to the newest. They went the other way round
 - On an iPhone, somebody who starts writing no longer appears out of sight under the newest message of the conversation screen

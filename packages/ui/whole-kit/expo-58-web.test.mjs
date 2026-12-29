@@ -10,6 +10,11 @@ import { kitFiles } from './kit-files.mjs'
 // Milliseconds. It takes a few seconds, and more on a busy computer.
 const READS_EVERY_FILE_WITHIN = 60_000
 
+// It never reads these two, so a screen reader wouldn't hear what is chosen, open
+// or set. The aria- props, such as aria-selected, are read everywhere. It also
+// ignores accessibilityHint, but React Native has no aria- prop for a hint.
+const IGNORED_BY_EXPO_58 = ['accessibilityState', 'accessibilityValue']
+
 const require = createRequire(import.meta.url)
 
 function parseCode(fileName, source) {
@@ -71,3 +76,15 @@ test(
   },
   READS_EVERY_FILE_WITHIN,
 )
+
+test('a screen reader hears every state in the browser of an Expo 58 app', function saysStatesInExpo58() {
+  const silent = kitFiles.flatMap(function listSilentProps({ path, source }) {
+    return IGNORED_BY_EXPO_58.filter(function isUsed(prop) {
+      return source.includes(prop)
+    }).map(function writeSilentProp(prop) {
+      return `${path}: ${prop}`
+    })
+  })
+
+  expect(silent).toEqual([])
+})

@@ -92,6 +92,51 @@ async function movesWhenPressed({ expect }) {
   await page.close()
 }
 
+// The first control with this role in a showcase, before anybody touches it.
+const SPOKEN_STATES = [
+  ['navigation', '#tabs', 'tab', 'aria-selected', 'true'],
+  ['choices', '#switch', 'switch', 'aria-checked', 'true'],
+  ['choices', '#checkbox', 'checkbox', 'aria-checked', 'mixed'],
+  ['overlays', '#dropdown-menu', 'button', 'aria-expanded', 'false'],
+  ['sliders', '#slider', 'slider', 'aria-valuenow', '100'],
+  ['sliders', '#slider', 'slider', 'aria-valuetext', '€ 100'],
+]
+
+async function saysState(
+  [folder, showcase, role, attribute, spokenState],
+  { expect },
+) {
+  const { page } = await openFolder(folder)
+  const control = page.locator(showcase).getByRole(role).first()
+
+  expect(await control.getAttribute(attribute)).toBe(spokenState)
+  await page.close()
+}
+
+async function saysNewState({ expect }) {
+  const { page } = await openFolder('navigation')
+  const lastTab = page.locator('#tabs').getByRole('tab').last()
+
+  expect(await lastTab.getAttribute('aria-selected')).toBe('false')
+
+  await lastTab.click()
+
+  await expect
+    .poll(function readChosen() {
+      return lastTab.getAttribute('aria-selected')
+    })
+    .toBe('true')
+  await page.close()
+}
+
+async function saysDisabled({ expect }) {
+  const { page } = await openFolder('choices')
+  const lockedSwitch = page.locator('#switch').getByRole('switch').last()
+
+  expect(await lockedSwitch.isDisabled()).toBe(true)
+  await page.close()
+}
+
 describe('a new Expo app in the browser', function describeNewApp() {
   beforeAll(openApp)
   afterAll(closeApp)
@@ -101,4 +146,10 @@ describe('a new Expo app in the browser', function describeNewApp() {
     showsEveryComponent,
   )
   test.concurrent('a switch moves when it is pressed', movesWhenPressed)
+  test.concurrent.for(SPOKEN_STATES)(
+    'a screen reader hears in %s, %s: %s, %s=%s',
+    saysState,
+  )
+  test.concurrent('a screen reader hears which tab was opened', saysNewState)
+  test.concurrent('a screen reader hears a locked switch', saysDisabled)
 })
