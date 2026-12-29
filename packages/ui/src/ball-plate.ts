@@ -1,12 +1,6 @@
+import { keepBetween } from './keep-between'
 import { followKeys, type MotionKeys } from './scene-keys'
-import {
-  clamp,
-  mix,
-  mixPoints,
-  readShare,
-  shake,
-  smoothen,
-} from './scene-motion'
+import { mix, mixPoints, readShare, shake, smoothen } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { PageBoard, PageName, SceneScreen } from './theme-scene'
 
@@ -93,7 +87,7 @@ function pickTippingEdge({
 
 // 1 on a phone, and up to 2.1 on a large screen, so the ball stays heavy there.
 function measureSize({ width, height }: SceneScreen): number {
-  return clamp(Math.sqrt(width * height) / 480, 1, 2.1)
+  return keepBetween(Math.sqrt(width * height) / 480, 1, 2.1)
 }
 
 // The plate
@@ -424,7 +418,7 @@ function rollAroundEdge(moment: BallMoment, aboveFace: number) {
     case 'left':
       return {
         page,
-        spot: { x: clamp(spot.x, 0, width), y: spot.y },
+        spot: { x: keepBetween(spot.x, 0, width), y: spot.y },
         middle: { x: -beyond, y: edgeSpot.y, depth },
       }
   }

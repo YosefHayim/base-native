@@ -1,4 +1,5 @@
 import type { Direction } from './direction'
+import { keepBetween } from './keep-between'
 
 interface TwoPrices {
   yourPrice: number
@@ -35,7 +36,7 @@ export function readPlace({ price, yourPrice, theirPrice }: PriceSpot): number {
 }
 
 export function keepOnRope(place: number): number {
-  return Math.min(1, Math.max(0, place))
+  return keepBetween(place, 0, 1)
 }
 
 export function readPriceAtPlace(spot: RopeSpot): number {

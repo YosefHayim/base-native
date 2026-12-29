@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { keepBetween } from './keep-between'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
@@ -627,7 +628,7 @@ function keepTouch() {
 }
 
 function keepInRange(mood: number): number {
-  return Math.min(Math.max(mood, 0), 100)
+  return keepBetween(mood, 0, 100)
 }
 
 // Both ends can always be reached, also when the steps do not fit in 100.

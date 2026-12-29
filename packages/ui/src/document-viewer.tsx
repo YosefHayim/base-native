@@ -22,7 +22,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -59,6 +58,7 @@ import {
   englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
@@ -869,7 +869,7 @@ function settle(scale: Animated.Value, settleScale: number) {
 }
 
 function readFitWidth(deskWidth: number): number {
-  return Math.min(Math.max(deskWidth - LEAST_SIDE_ROOM * 2, 1), WIDEST_PAGE)
+  return keepBetween(deskWidth - LEAST_SIDE_ROOM * 2, 1, WIDEST_PAGE)
 }
 
 function readPageTop(

@@ -14,11 +14,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type AudioChapter,
   formatPlayTime,
-  keepBetween,
   moveByFinger,
   pickMostZoom,
   pickWaveView,
@@ -28,6 +26,7 @@ import {
 } from './audio-player-rules'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
 import {
   type BarSizes,
   countBars,

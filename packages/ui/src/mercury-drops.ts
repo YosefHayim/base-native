@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import {
   type Drop,
   drawMetal,
@@ -412,7 +413,7 @@ function measureNearness(
 }
 
 function limitShare(share: number): number {
-  return Math.min(1, Math.max(0, share))
+  return keepBetween(share, 0, 1)
 }
 
 function smoothShare(share: number): number {

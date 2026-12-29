@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // The outline of one soft body: where it gives way, how it holds on to another
 // body with a neck, and what is left of a torn neck. Only numbers and paths, so
 // buttons and toasts draw the same liquid.
@@ -104,7 +106,7 @@ const NECK_OVERLAP = 6
 const TIP_OVERLAP = 4
 
 export function keepShare(share: number): number {
-  return Math.min(Math.max(share, 0), 1)
+  return keepBetween(share, 0, 1)
 }
 
 export function readFade(at: number, startsAt: number, endsAt: number): number {

@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -30,7 +31,6 @@ import {
   CANCEL_DISTANCE,
   formatSeconds,
   type HoldMove,
-  keepBetween,
   keepTrimInside,
   LOCK_DISTANCE,
   readHoldEnd,

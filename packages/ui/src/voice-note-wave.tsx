@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
 import {
   countBars,
   pickBarSizes,
@@ -21,7 +22,7 @@ import {
 import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
-import { fitLevels, keepBetween, readLatestLevels } from './voice-note-rules'
+import { fitLevels, readLatestLevels } from './voice-note-rules'
 import { scrollsUpAndDown } from './web-touches'
 
 interface VoiceNoteWaveProps {

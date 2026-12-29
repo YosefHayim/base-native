@@ -1,6 +1,6 @@
+import { keepBetween } from './keep-between'
 import { type KidPlace, type KidStance, placeKid } from './kid-stance'
 import {
-  clamp,
   drawLine,
   drawOval,
   mixPoints,
@@ -94,7 +94,7 @@ function drawScarf({ wind, wavePhase }: Ninja, kid: StickPose): SceneShape[] {
   const across = lean + Math.PI / 2
   const left = moveAlongAngle(neck, across, -2 * scale)
   const right = moveAlongAngle(neck, across, 2 * scale)
-  const side = clamp(wind.x / 8, -1, 1)
+  const side = keepBetween(wind.x / 8, -1, 1)
 
   return [
     drawTail({
@@ -136,7 +136,7 @@ export function drawSlit(
   { middle, reach, glance }: Slit,
   open: number,
 ): SceneShape {
-  const looksTo = clamp(glance, -1, 1) * reach * 0.5
+  const looksTo = keepBetween(glance, -1, 1) * reach * 0.5
   const place = { x: middle.x + looksTo, y: middle.y }
 
   return {

@@ -1,4 +1,5 @@
 import type { Direction } from './direction'
+import { keepBetween } from './keep-between'
 
 export interface SunPathMark {
   minute: number
@@ -62,7 +63,7 @@ const SPOT_FADE_DISTANCE = 4
 export function keepInDay(minute: number): number {
   const wholeMinute = Math.round(minute)
 
-  return Math.min(LAST_MINUTE, Math.max(0, wholeMinute))
+  return keepBetween(wholeMinute, 0, LAST_MINUTE)
 }
 
 export function writeTime(minute: number): string {
@@ -145,7 +146,7 @@ export function measureSpotOpacity(
 }
 
 function keepBetweenZeroAndOne(opacity: number): number {
-  return Math.min(1, Math.max(0, opacity))
+  return keepBetween(opacity, 0, 1)
 }
 
 export function dragSun({

@@ -1,4 +1,5 @@
 import { drawOnEveryPage } from './figure-on-pages'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import {
   type Cut,
@@ -27,7 +28,6 @@ import {
 } from './samurai-story'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import {
-  clamp,
   drawLine,
   drawOval,
   mix,
@@ -398,7 +398,9 @@ function readBandShare(seconds: number, { promise }: PlacedSceneMoment) {
   const tiedOn = readShare(seconds, 0, 0.07)
   const takenAlong = readShare(seconds, 0.08, 0.2)
 
-  return Math.max(clamp(promise.spring, 0, 1.2), tiedOn) * (1 - takenAlong)
+  return (
+    Math.max(keepBetween(promise.spring, 0, 1.2), tiedOn) * (1 - takenAlong)
+  )
 }
 
 // While he waits, the button already wears the headband.
@@ -431,7 +433,7 @@ function drawBandOnButton(
   seconds: number,
   moment: PlacedSceneMoment,
 ): SceneShape[] {
-  const share = clamp(readBandShare(seconds, moment), 0, 1)
+  const share = keepBetween(readBandShare(seconds, moment), 0, 1)
 
   if (share <= 0.02) {
     return []

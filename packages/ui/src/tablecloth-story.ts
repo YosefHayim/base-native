@@ -1,7 +1,7 @@
+import { keepBetween } from './keep-between'
 import { type KidStance, readStance, type StanceStory } from './kid-stance'
 import type { HatPlace, Magician } from './magician-figure'
 import {
-  clamp,
   mix,
   mixPoints,
   readShare,
@@ -293,7 +293,7 @@ export function pickTableclothStory(isGettingDark: boolean): TableclothStory {
 
 // He stands at the left, and the tower at the right of him.
 export function findTable({ width, height }: SceneScreen) {
-  const scale = clamp(Math.min(width, height) / 125, 2.4, 6)
+  const scale = keepBetween(Math.min(width, height) / 125, 2.4, 6)
   const x = Math.round(width * 0.33)
 
   return {

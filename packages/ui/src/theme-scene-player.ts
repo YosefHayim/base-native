@@ -1,4 +1,5 @@
-import { clamp, mix, mixPoints } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { mix, mixPoints } from './scene-motion'
 import type { Point } from './spread-outlines'
 import {
   drawScene,
@@ -255,8 +256,8 @@ export function createScenePlayer({
 
   function followFinger(passed: number, { width, height }: SceneScreen) {
     const frames = passed * 60
-    const y = clamp(pullPlace.finger.y, 0, height)
-    const x = clamp(pullPlace.finger.x, 12, width - 12)
+    const y = keepBetween(pullPlace.finger.y, 0, height)
+    const x = keepBetween(pullPlace.finger.x, 12, width - 12)
     const newSpeed = (y - pullPlace.y) * 60
 
     pullPlace = {
@@ -349,7 +350,7 @@ export function createScenePlayer({
     switch (mode) {
       case 'opening':
       case 'pressed': {
-        const time = clamp(seconds / readSceneSeconds(), 0, 1)
+        const time = keepBetween(seconds / readSceneSeconds(), 0, 1)
 
         return { ...moment, action: { kind: 'pressed', time } }
       }

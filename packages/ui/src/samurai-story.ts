@@ -1,7 +1,7 @@
+import { keepBetween } from './keep-between'
 import { type KidStance, readStance, type StanceStory } from './kid-stance'
 import { type Samurai, SHEATH_ANGLE } from './samurai-figure'
 import {
-  clamp,
   mix,
   mixPoints,
   readShare,
@@ -348,7 +348,7 @@ export function findStage({ width, height }: SceneScreen) {
   return {
     x: Math.round(width * 0.42),
     ground: height * 0.64,
-    scale: clamp(Math.min(width, height) / 125, 2.3, 6),
+    scale: keepBetween(Math.min(width, height) / 125, 2.3, 6),
   }
 }
 
