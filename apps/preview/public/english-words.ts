@@ -1898,6 +1898,29 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       copyCode: 'Copy code',
     },
+    matchScore: {
+      unknownTeam: 'To be decided',
+      live: 'Live',
+      // The connection is lost, so the score may be old.
+      lastKnown: 'Last known score',
+      break: 'Break',
+      finished: 'Finished',
+      extraTime: 'After extra time',
+      walkover: 'Walkover',
+      retired: 'Retired',
+      shootout: '{home}–{away} on penalties',
+      postponed: 'Postponed',
+      newTime: 'Postponed to {time}',
+      cancelled: 'Cancelled',
+      stopped: 'Stopped',
+      bye: 'Goes on without a game',
+      noTime: 'Time not set',
+      // Only heard, with a screen reader.
+      teams: '{home} against {away}',
+      teamWithScore: '{team} {points}',
+      part: '{part}, {home} to {away}',
+      winner: '{team} won',
+    },
     memoryShelf: {
       pauseAll: 'Pause all',
       resumeAll: 'Use again',
@@ -2970,6 +2993,40 @@ export const language = createLanguage({
       signed: 'signed',
       notSigned: 'not signed',
     },
+    sizeGuide: {
+      // Above the column with the names of the sizes.
+      size: 'Size',
+      centimeters: 'cm',
+      inches: 'in',
+      // In a sentence.
+      centimetersInFull: 'cm',
+      inchesInFull: 'inches',
+      noMeasures: 'Find your size',
+      noMeasuresLine: 'Type one measure or more to get a suggestion.',
+      // Suggestions, never a promise. Nobody knows the cut from two numbers.
+      fits: '{size} is the closest match',
+      fitsLine: 'Your measures are in the range of {size}. The cut can differ.',
+      between: 'Between {closer} and {looser}',
+      betweenLine: '{closer} sits closer and {looser} sits looser.',
+      mixed: '{largest} has room for all of them',
+      mixedLine: 'Your measures are in sizes {smallest} to {largest}.',
+      outside: 'No size for this measure',
+      startsAt: '{measure} starts at {limit} {unit} here. Yours is {amount}.',
+      endsAt: '{measure} ends at {limit} {unit} here. Yours is {amount}.',
+      otherUnit: 'Did you mean {unit}?',
+      otherUnitLine:
+        '{amount} {unit} would fit this table and {amount} {typedUnit} would not.',
+      showCentimeters: 'Change to cm',
+      showInches: 'Change to inches',
+      choose: 'Choose {size}',
+      chosen: '{size} chosen',
+      notAvailable: '{size} not available',
+      noSizes: 'No sizes in this table yet',
+      // Only heard, with a screen reader.
+      unit: 'Unit',
+      spokenRange: '{measure} {from} to {to} {unit}',
+      suggested: 'suggested',
+    },
     socialButton: {
       // Only heard, with a screen reader.
       finished: 'Done',
@@ -3335,6 +3392,16 @@ export const language = createLanguage({
       backNews(name: string) {
         return `${name} is back`
       },
+    },
+    tournamentBracket: {
+      final: 'Final',
+      semiFinals: 'Semi-finals',
+      quarterFinals: 'Quarter-finals',
+      roundOf: 'Round of {count}',
+      thirdPlace: 'Third place',
+      // Who can still get this place, such as "HAR or KES".
+      eitherTeam: '{home} or {away}',
+      noMatches: 'No matches yet',
     },
     treemap: {
       tooSmall: 'Too small for a name',

@@ -1,7 +1,7 @@
 {
   "name": "touchmade",
   "version": "4.0.0",
-  "description": "Component library for React Native and Expo. 359 components, from buttons to whole app screens, that you copy into your app and change as you like.",
+  "description": "Component library for React Native and Expo. 362 components, from buttons to whole app screens, that you copy into your app and change as you like.",
   "keywords": [
     "react-native",
     "expo",
@@ -116,6 +116,8 @@
     "./run-splits": "./src/maps-and-places/run-splits.tsx",
     "./poll": "./src/choices/poll.tsx",
     "./leaderboard": "./src/play/leaderboard.tsx",
+    "./match-score": "./src/play/match-score.tsx",
+    "./tournament-bracket": "./src/play/tournament-bracket.tsx",
     "./kanban-board": "./src/lists-and-tables/kanban-board.tsx",
     "./lesson-path": "./src/play/lesson-path.tsx",
     "./price-range": "./src/sliders/price-range.tsx",
@@ -190,6 +192,7 @@
     "./goal-bar": "./src/charts/goal-bar.tsx",
     "./treemap": "./src/charts/treemap.tsx",
     "./product-options": "./src/shop/product-options.tsx",
+    "./size-guide": "./src/shop/size-guide.tsx",
     "./review-summary": "./src/shop/review-summary.tsx",
     "./model-selector": "./src/ai/model-selector.tsx",
     "./flashcards": "./src/play/flashcards.tsx",

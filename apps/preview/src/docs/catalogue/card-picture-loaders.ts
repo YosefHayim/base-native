@@ -384,6 +384,15 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (await import('@/docs/card-pictures/play/leaderboard-card-picture'))
       .LeaderboardCardPicture
   },
+  async '/components/match-score'() {
+    return (await import('@/docs/card-pictures/play/match-score-card-picture'))
+      .MatchScoreCardPicture
+  },
+  async '/components/tournament-bracket'() {
+    return (
+      await import('@/docs/card-pictures/play/tournament-bracket-card-picture')
+    ).TournamentBracketCardPicture
+  },
   async '/components/kanban-board'() {
     return (
       await import(
@@ -773,6 +782,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     return (
       await import('@/docs/card-pictures/shop/product-options-card-picture')
     ).ProductOptionsCardPicture
+  },
+  async '/components/size-guide'() {
+    return (await import('@/docs/card-pictures/shop/size-guide-card-picture'))
+      .SizeGuideCardPicture
   },
   async '/components/review-summary'() {
     return (

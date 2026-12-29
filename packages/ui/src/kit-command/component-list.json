@@ -889,6 +889,13 @@
     "page": "https://touchmade.dev/components/product-options"
   },
   {
+    "name": "size-guide",
+    "title": "Size guide",
+    "group": "Forms",
+    "description": "A size table in cm and inches that suggests a size from somebody's own measures. It names both sizes when a measure lies between two.",
+    "page": "https://touchmade.dev/components/size-guide"
+  },
+  {
     "name": "tabs",
     "title": "Tabs",
     "group": "Navigation",
@@ -1384,6 +1391,20 @@
     "group": "Play",
     "description": "Who leads, who moved up, and where you are. Your own row never leaves the screen.",
     "page": "https://touchmade.dev/components/leaderboard"
+  },
+  {
+    "name": "match-score",
+    "title": "Match score",
+    "group": "Play",
+    "description": "The score of one match, live or over. It knows extra time, penalties, sets, postponed games, and what to say when the connection is lost.",
+    "page": "https://touchmade.dev/components/match-score"
+  },
+  {
+    "name": "tournament-bracket",
+    "title": "Tournament bracket",
+    "group": "Play",
+    "description": "A knockout tournament for 3 to 64 teams. Swipe from round to round, and the matches close up so nobody scrolls through empty space.",
+    "page": "https://touchmade.dev/components/tournament-bracket"
   },
   {
     "name": "lesson-path",

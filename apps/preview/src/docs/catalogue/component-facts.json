@@ -1045,6 +1045,12 @@
       "needsSvg": false,
       "sourceFile": "layout/masonry.tsx"
     },
+    "npx touchmade add match-score": {
+      "files": 39,
+      "kilobytes": 159,
+      "needsSvg": true,
+      "sourceFile": "play/match-score.tsx"
+    },
     "npx touchmade add memory-shelf": {
       "files": 26,
       "kilobytes": 98,
@@ -1711,6 +1717,12 @@
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
     },
+    "npx touchmade add size-guide": {
+      "files": 98,
+      "kilobytes": 410,
+      "needsSvg": true,
+      "sourceFile": "shop/size-guide.tsx"
+    },
     "npx touchmade add skeleton": {
       "files": 23,
       "kilobytes": 79,
@@ -2004,6 +2016,12 @@
       "kilobytes": 148,
       "needsSvg": true,
       "sourceFile": "play/toss-bin.tsx"
+    },
+    "npx touchmade add tournament-bracket": {
+      "files": 72,
+      "kilobytes": 285,
+      "needsSvg": true,
+      "sourceFile": "play/tournament-bracket.tsx"
     },
     "npx touchmade add trace": {
       "files": 29,

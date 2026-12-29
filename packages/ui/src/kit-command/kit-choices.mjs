@@ -488,4 +488,7 @@ export const kitChoices = [
   'station-board-scene',
   'paper-bird-scene',
   'falling-letters-scene',
+  'size-guide',
+  'match-score',
+  'tournament-bracket',
 ]
