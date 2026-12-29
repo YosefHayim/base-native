@@ -139,6 +139,100 @@ async function turnByHand({ canvas, args }: PlayStep) {
   await expect(await canvas.findByText('The roastery')).toBeVisible()
 }
 
+async function addSecondFinger(step: PlayStep) {
+  const globe = step.canvas.getByRole('application')
+  const { clientX, clientY } = findMiddle(globe)
+
+  function createFinger(identifier: number, right: number) {
+    return new Touch({
+      identifier,
+      target: globe,
+      clientX: clientX + right,
+      clientY,
+      pageX: clientX + right + window.scrollX,
+      pageY: clientY + window.scrollY,
+    })
+  }
+
+  function touchWith(touches: Touch[], changedTouches = touches) {
+    return { touches, targetTouches: touches, changedTouches }
+  }
+
+  const first = createFinger(0, 0)
+  const second = createFinger(1, 120)
+
+  fireEvent.touchStart(globe, touchWith([first]))
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.touchMove(globe, touchWith([createFinger(0, 20)]))
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.touchMove(globe, touchWith([first]))
+
+  // It lands and both go up together, so the globe stays where it was.
+  fireEvent.touchStart(globe, touchWith([first, second], [second]))
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.touchMove(globe, touchWith([first, second], [second]))
+  await wait(BETWEEN_MOVES_MILLISECONDS)
+  fireEvent.touchMove(globe, touchWith([first, second], [second]))
+  fireEvent.touchEnd(globe, touchWith([], [first, second]))
+
+  await openLisbon(step)
+}
+
+export const SecondFingerNeverMakesItJump: Story = {
+  play: addSecondFinger,
+}
+
+async function moveTwoFingers(step: PlayStep) {
+  const globe = step.canvas.getByRole('application')
+  const { clientX, clientY } = findMiddle(globe)
+
+  async function moveBy(right: number, changedIndex: number) {
+    const touches = [0, 120].map(function createFinger(place, identifier) {
+      return new Touch({
+        identifier,
+        target: globe,
+        clientX: clientX + place + right,
+        clientY,
+        pageX: clientX + place + right + window.scrollX,
+        pageY: clientY + window.scrollY,
+      })
+    })
+
+    await wait(BETWEEN_MOVES_MILLISECONDS)
+    fireEvent.touchMove(globe, {
+      touches,
+      targetTouches: touches,
+      changedTouches: touches.slice(changedIndex),
+    })
+
+    return touches
+  }
+
+  const touches = await moveBy(0, 0)
+
+  // A browser names whichever finger moved, and here they take turns.
+  fireEvent.touchStart(globe, {
+    touches,
+    targetTouches: touches,
+    changedTouches: touches,
+  })
+  await moveBy(20, 0)
+  await moveBy(0, 1)
+  await moveBy(0, 0)
+  await moveBy(0, 1)
+  fireEvent.touchEnd(globe, {
+    touches: [],
+    targetTouches: [],
+    changedTouches: touches,
+  })
+
+  await openLisbon(step)
+}
+
+export const TwoFingersTurnItAsOne: Story = {
+  play: moveTwoFingers,
+}
+
 export const FingerTurnsTheGlobe: Story = {
   play: turnByHand,
 }

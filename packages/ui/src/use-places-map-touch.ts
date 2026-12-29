@@ -183,7 +183,11 @@ export function usePlacesMapTouch({
       return
     }
 
-    start.hasMoved = true
+    // New places may have moved the map under a finger that rested.
+    if (start.hasMoved == false) {
+      start.camera = hold()
+      start.hasMoved = true
+    }
 
     if (isPageFinger.current) {
       onPageFinger()
