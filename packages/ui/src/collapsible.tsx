@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -9,6 +9,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useOwnValue } from './use-own-value'
 
 interface CollapsibleOpen {
   isOpen: boolean
@@ -47,8 +48,7 @@ export function Collapsible({
   entrance,
 }: CollapsibleProps) {
   const looks = useLooks(describeLooks)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
+  const [isOpen, setIsOpen] = useOwnValue(open, defaultOpen, onOpenChange)
 
   function changeOpen(nextOpen: boolean) {
     const isPressBlocked = disabled
@@ -57,19 +57,7 @@ export function Collapsible({
       return
     }
 
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
+    setIsOpen(nextOpen)
   }
 
   const openFlags: CollapsibleOpen = {
@@ -173,16 +161,6 @@ function describeLooks(design: Design) {
 }
 
 type Looks = ReturnType<typeof describeLooks>
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
 
 function useCollapsibleOpen(): CollapsibleOpen {
   const openFlags = useContext(SharedCollapsibleOpen)

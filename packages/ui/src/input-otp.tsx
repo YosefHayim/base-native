@@ -10,6 +10,7 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {
@@ -83,7 +84,7 @@ interface InputOTPSeparatorProps {
 export function InputOTP({
   label,
   maxLength,
-  value: passedCode,
+  value,
   onChangeText,
   disabled = false,
   invalid = false,
@@ -95,10 +96,9 @@ export function InputOTP({
 }: InputOTPProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const [keptCode, setKeptCode] = useState('')
+  const [shownCode, changeCode] = useOwnValue(value, '', onChangeText)
   const [isFocused, setIsFocused] = useState(false)
 
-  const shownCode = passedCode ?? keptCode
   const isFieldDisabled = disabled
   const isFieldInvalid = invalid
   const isFieldSuccess = success
@@ -118,19 +118,7 @@ export function InputOTP({
   function handleCodeChangeEvent(typed: string) {
     const nextCode = clipTypedCode(typed, maxLength)
 
-    const isUncontrolled = passedCode == null
-
-    if (isUncontrolled) {
-      setKeptCode(nextCode)
-    }
-
-    const isChangeMissing = onChangeText == null
-
-    if (isChangeMissing) {
-      return
-    }
-
-    onChangeText(nextCode)
+    changeCode(nextCode)
   }
 
   const shared: CodeFieldShared = {

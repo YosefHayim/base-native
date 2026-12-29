@@ -84,7 +84,7 @@ interface SliderSession {
   disabled: boolean
   isControlled: boolean
   onValueChange: ((nextThumbs: readonly number[]) => void) | null
-  writeHeldThumbs: (nextThumbs: readonly number[]) => void
+  keepOwnThumbs: (nextThumbs: readonly number[]) => void
 }
 
 interface SliderPointer {
@@ -183,7 +183,7 @@ export function Slider({
   const draggedThumbIndex = useRef<number | null>(null)
   const session = useRef<SliderSession | null>(null)
 
-  function createHeldThumbs(): readonly number[] {
+  function createOwnThumbs(): readonly number[] {
     const passedDefault = defaultValue ?? null
     const startingThumbs = readSliderThumbs(null, passedDefault, min, max)
 
@@ -195,7 +195,7 @@ export function Slider({
   // Stays unknown for the classic slider, whose thumb jumps under the finger.
   const [trackLength, setTrackLength] = useState<number | null>(null)
   const [heldThumbIndex, setHeldThumbIndex] = useState<number | null>(null)
-  const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
+  const [ownThumbs, setOwnThumbs] = useState(createOwnThumbs)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
@@ -310,7 +310,7 @@ export function Slider({
   }, [])
 
   const passedThumbs = value ?? null
-  const shownThumbs = readShownThumbs(passedThumbs, heldThumbs)
+  const shownThumbs = readShownThumbs(passedThumbs, ownThumbs)
   const changeThumbs = onValueChange ?? null
   const isControlled = passedThumbs != null
 
@@ -326,7 +326,7 @@ export function Slider({
         disabled,
         isControlled,
         onValueChange: changeThumbs,
-        writeHeldThumbs: setHeldThumbs,
+        keepOwnThumbs: setOwnThumbs,
       }
     },
     [
@@ -1134,7 +1134,7 @@ function readPointer(event: GestureResponderEvent): SliderPointer {
 
 function readShownThumbs(
   passedThumbs: readonly number[] | null,
-  heldThumbs: readonly number[],
+  ownThumbs: readonly number[],
 ): readonly number[] {
   const isControlled = passedThumbs != null
 
@@ -1142,7 +1142,7 @@ function readShownThumbs(
     return passedThumbs
   }
 
-  return heldThumbs
+  return ownThumbs
 }
 
 function emitThumbs(
@@ -1180,7 +1180,7 @@ function publishThumbs(
     return
   }
 
-  sliderSession.writeHeldThumbs(nextThumbs)
+  sliderSession.keepOwnThumbs(nextThumbs)
   emitThumbs(sliderSession, nextThumbs)
 }
 

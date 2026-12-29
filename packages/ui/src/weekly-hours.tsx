@@ -6,6 +6,7 @@ import { prepareLooks, useLanguage, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { WeekStart } from './language'
 import { type Clock, useTimeFormat } from './time-picker-words'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { WeeklyHoursDay } from './weekly-hours-day'
 import { useWeekMoment } from './weekly-hours-now'
@@ -60,7 +61,11 @@ export function WeeklyHours({
   style,
   entrance,
 }: WeeklyHoursProps) {
-  const [storedHours, setStoredHours] = useState(defaultValue)
+  const [weekHours, changeWeekHours] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   // What a day had before it closed, so it gets it back when it opens again.
   const [hoursBefore, setHoursBefore] = useState<WeekHours>({})
   const [expandedDay, setExpandedDay] = useState<WeekDay | null>(null)
@@ -72,13 +77,11 @@ export function WeeklyHours({
   const words = useWords('weeklyHours', englishWeeklyHoursWords, labels)
   const moment = useWeekMoment(now)
 
-  const weekHours = value ?? storedHours
   const days = listDaysFrom(weekStartsOn ?? language.weekStartsOn)
 
   function changeWeek(nextWeekHours: WeekHours) {
-    setStoredHours(nextWeekHours)
     setNews('')
-    onValueChange?.(nextWeekHours)
+    changeWeekHours(nextWeekHours)
   }
 
   function openDay(day: WeekDay) {

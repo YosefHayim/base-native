@@ -33,6 +33,7 @@ import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
@@ -157,7 +158,7 @@ export function WeekStrip({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
-  const [storedDay, setStoredDay] = useState(defaultValue)
+  const [chosenDay, setChosenDay] = useOwnValue(value, defaultValue)
   const [browsed, setBrowsed] = useState<Browsed | null>(null)
   const [width, setWidth] = useState(0)
   // The server has no today, so the first picture never reads the clock.
@@ -167,12 +168,6 @@ export function WeekStrip({
 
   if (todayKey != '') {
     today = new Date(`${todayKey}T00:00`)
-  }
-
-  let chosenDay = storedDay
-
-  if (value !== undefined) {
-    chosenDay = value
   }
 
   let chosenKey = ''
@@ -270,7 +265,7 @@ export function WeekStrip({
 
   function chooseDay(day: Date) {
     setBrowsed(null)
-    setStoredDay(day)
+    setChosenDay(day)
 
     if (readDayKey(day) != chosenKey) {
       vibrate('tick')

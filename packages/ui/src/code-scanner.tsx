@@ -34,6 +34,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -110,10 +111,13 @@ export function CodeScanner({
 }: CodeScannerProps) {
   const looks = useLooks(describeLooks)
   const [size, setSize] = useState<ViewSize | null>(null)
-  const [storedTorch, setStoredTorch] = useState(defaultTorch)
+  const [isTorchOn, changeTorchOn] = useOwnValue(
+    torch,
+    defaultTorch,
+    onTorchChange,
+  )
   const codeInSight = useCodeInSight(code, status)
 
-  const isTorchOn = torch ?? storedTorch
   const words = useWords('codeScanner', englishWords, {
     scannerName: label,
     searching: searchingLabel,
@@ -135,8 +139,7 @@ export function CodeScanner({
   }
 
   function switchTorch() {
-    setStoredTorch(isTorchOn == false)
-    onTorchChange?.(isTorchOn == false)
+    changeTorchOn(isTorchOn == false)
   }
 
   return (

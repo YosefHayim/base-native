@@ -32,6 +32,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { keepBetween } from './keep-between'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import {
   keepRecentMoves,
@@ -128,26 +129,19 @@ export function WheelPicker({
   style,
 }: WheelPickerProps) {
   const looks = useLooks(describeLooks)
-  const passedChosen = value ?? null
   const passedDefaultChosen = defaultValue ?? null
-  const passedOpen = open ?? null
-  const confirmPick = onConfirm ?? null
   const cancelPick = onCancel ?? null
-  const changeOpen = onOpenChange ?? null
-  const [heldOpen, setHeldOpen] = useState(function createHeldOpen() {
-    return defaultOpen
-  })
-  const [heldIds, setHeldIds] = useState(function createHeldIds() {
-    return pickInitialIds(columns, passedDefaultChosen)
-  })
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
+  const [settledIds, settleIds] = useOwnValue(
+    value,
+    function pickStartingIds() {
+      return pickInitialIds(columns, passedDefaultChosen)
+    },
+    onConfirm,
+  )
   const [draftIndexes, setDraftIndexes] = useState(
     function createDraftIndexes() {
-      const startingIds = pickSettledIds(
-        passedChosen,
-        pickInitialIds(columns, passedDefaultChosen),
-      )
-
-      return pickColumnIndexes(columns, startingIds)
+      return pickColumnIndexes(columns, settledIds)
     },
   )
 
@@ -155,39 +149,22 @@ export function WheelPicker({
   const [measuredWidth, setMeasuredWidth] = useState<number | null>(null)
   const toolbarWidth = measuredWidth ?? appWindow.width
 
-  const isOpen = pickShownOpen(passedOpen, heldOpen)
-
   function measureToolbar(event: LayoutChangeEvent) {
     setMeasuredWidth(event.nativeEvent.layout.width)
   }
 
   function closePicker() {
-    const isControlled = passedOpen != null
-
-    if (isControlled == false) {
-      setHeldOpen(false)
-    }
-
-    if (changeOpen != null) {
-      changeOpen(false)
-    }
+    changeOpen(false)
   }
 
   function handleConfirmPress() {
     const nextIds = pickIdsAtIndexes(columns, draftIndexes)
 
-    setHeldIds(nextIds)
-
-    if (confirmPick != null) {
-      confirmPick(nextIds)
-    }
-
+    settleIds(nextIds)
     closePicker()
   }
 
   function handleCancelPress() {
-    const settledIds = pickSettledIds(passedChosen, heldIds)
-
     setDraftIndexes(pickColumnIndexes(columns, settledIds))
 
     if (cancelPick != null) {
@@ -763,29 +740,6 @@ function rollLane(laneLive: WheelLaneSession, milliseconds: number) {
 
   laneLive.drag.snap = snap
   snap.start()
-}
-
-function pickShownOpen(passedOpen: boolean | null, heldOpen: boolean): boolean {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return heldOpen
-}
-
-function pickSettledIds(
-  chosenIds: readonly string[] | null,
-  heldIds: readonly string[],
-): readonly string[] {
-  const hasChosen = chosenIds != null
-
-  if (hasChosen) {
-    return chosenIds
-  }
-
-  return heldIds
 }
 
 function pickInitialIds(

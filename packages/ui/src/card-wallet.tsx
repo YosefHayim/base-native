@@ -25,6 +25,7 @@ import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
@@ -97,8 +98,7 @@ export function CardWallet({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
-  const [storedCardId, setStoredCardId] = useState(defaultValue)
-  const openCardId = pickOpenCard(value, storedCardId)
+  const [openCardId, openCard] = useOwnValue(value, defaultValue, onValueChange)
   const isWalletOpen = openCardId != null
 
   // The card that is out, on its way out, or on its way back.
@@ -141,14 +141,6 @@ export function CardWallet({
     },
     [isMotionReduced, openCardId, openness, raisedCardId, timeScale],
   )
-
-  function openCard(nextCardId: string | null) {
-    setStoredCardId(nextCardId)
-
-    if (onValueChange != null) {
-      onValueChange(nextCardId)
-    }
-  }
 
   function putCardBack() {
     openCard(null)
@@ -444,19 +436,6 @@ function moveWithSpring(
     mass: 1,
     useNativeDriver: canUseNativeDriver(),
   })
-}
-
-// null is the app's own answer: no card is out. Only a missing value leaves the
-// choice to the wallet, so this needs the strict comparison.
-function pickOpenCard(
-  heldCardId: string | null | undefined,
-  storedCardId: string | null,
-): string | null {
-  if (heldCardId === undefined) {
-    return storedCardId
-  }
-
-  return heldCardId
 }
 
 // The mouse button that ends a pull would also press the card, so the card

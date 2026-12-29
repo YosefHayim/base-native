@@ -36,6 +36,7 @@ import {
 import { Text } from './text'
 import { mixAmounts, useGlide } from './use-glide'
 import { useGlidingPlace } from './use-gliding-place'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { RankedListRow } from './ranked-list-rules'
@@ -121,7 +122,11 @@ export function RankedList({
   const looks = useLooks(describeLooks)
   const words = useWords('rankedList', englishWords, ownWords)
   const locale = useLocale()
-  const [storedName, setStoredName] = useState(defaultValue)
+  const [currentName, changeCurrentName] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [showsAll, setShowsAll] = useState(false)
   const [width, setWidth] = useState(0)
 
@@ -136,7 +141,7 @@ export function RankedList({
 
   // Also a row that waits behind the button has its details below.
   const chosenRow = placedRows.find(function isChosen({ name }) {
-    return name == (value ?? storedName)
+    return name == currentName
   })
 
   const shownRow = chosenRow ?? placedRows[0]
@@ -219,8 +224,7 @@ export function RankedList({
       >
         {visibleRows.map(function showRow(row, index) {
           function chooseRow() {
-            setStoredName(row.name)
-            onValueChange?.(row.name)
+            changeCurrentName(row.name)
           }
 
           return (

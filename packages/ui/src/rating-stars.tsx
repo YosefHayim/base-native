@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -10,6 +9,7 @@ import {
   STAR_INDEXES,
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -61,16 +61,10 @@ export function RatingStars({
   })
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
-  const [storedRating, setStoredRating] = useState(defaultValue)
+  const [rating, rate] = useOwnValue(value, defaultValue, onValueChange)
 
-  const rating = value ?? storedRating
   const side = readRatingSide(size)
   const ink = color ?? design.foreground
-
-  function rate(nextRating: number) {
-    setStoredRating(nextRating)
-    onValueChange?.(nextRating)
-  }
 
   if (onValueChange != null) {
     return (

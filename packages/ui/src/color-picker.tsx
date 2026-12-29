@@ -13,6 +13,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 
 export interface ColorSwatch extends ColorChannels {
   name: string
@@ -110,13 +111,12 @@ export function ColorPicker({
     return readChannelsFromSwatch(starting)
   }
 
-  const [storedChannels, setStoredChannels] = useState(createStartingChannels)
-  const channels = value ?? storedChannels
+  const [channels, changeChannels] = useOwnValue(
+    value,
+    createStartingChannels,
+    onValueChange,
+  )
   const [colorFormat, setColorFormat] = useState<ColorFormat>('hex')
-  function changeChannels(nextChannels: ColorChannels) {
-    setStoredChannels(nextChannels)
-    onValueChange?.(nextChannels)
-  }
 
   function chooseSwatch(swatch: ColorSwatch) {
     changeChannels(readChannelsFromSwatch(swatch))

@@ -21,6 +21,7 @@ import {
   walkPack,
 } from './pill-pack-rules'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -101,13 +102,16 @@ export function PillPack({
     putBack: putBackLabel,
   })
   const isRightToLeft = useRightToLeft()
-  const [storedIds, setStoredIds] = useState(defaultValue)
+  const [takenIds, changeTaken] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [walkedId, setWalkedId] = useState<string>()
   const [justTakenId, setJustTakenId] = useState<string>()
   const [isUndoFocused, setIsUndoFocused] = useState(false)
   const blisterViews = useRef(new Map<string, ComponentRef<typeof View>>())
 
-  const takenIds = value ?? storedIds
   const rows = listPackRows(doses, columns)
   const domeWidth = DOME_WIDTHS[size]
   const packWidth = columns * (domeWidth + DOME_GAP) + PACK_PADDING * 2
@@ -140,11 +144,6 @@ export function PillPack({
     },
     [justTakenId, isUndoFocused, undoSeconds],
   )
-
-  function changeTaken(nextIds: string[]) {
-    setStoredIds(nextIds)
-    onValueChange?.(nextIds)
-  }
 
   function takeDose(id: string) {
     if (undoSeconds > 0) {

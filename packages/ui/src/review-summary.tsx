@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -36,6 +35,7 @@ import {
   type ReviewSummaryWords,
 } from './review-summary-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { Review } from './review-summary-review'
@@ -86,9 +86,8 @@ export function ReviewSummary({
   const looks = useLooks(describeLooks)
   const words = useWords('reviewSummary', englishReviewSummaryWords, labels)
   const locale = useLocale(ownLocale)
-  const [storedFilter, setStoredFilter] = useState(defaultValue)
+  const [filter, changeFilter] = useOwnValue(value, defaultValue, onValueChange)
 
-  const filter = value ?? storedFilter
   const { total, average } = sumReviews(counts)
   const numbers = new Intl.NumberFormat(locale, { numberingSystem: 'latn' })
   const averageNumbers = new Intl.NumberFormat(locale, {
@@ -97,11 +96,6 @@ export function ReviewSummary({
     numberingSystem: 'latn',
   })
   const starColor = color ?? design.foreground
-
-  function changeFilter(nextFilter: ReviewFilter) {
-    setStoredFilter(nextFilter)
-    onValueChange?.(nextFilter)
-  }
 
   function writeCount(count: number) {
     return numbers.format(count)

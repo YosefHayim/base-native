@@ -33,6 +33,7 @@ import { canUseNativeDriver } from './native-driver'
 import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRowHeight } from './use-row-height'
 import { useWords } from './use-words'
@@ -141,7 +142,11 @@ export function CascadePicker({
   const rowHeight = useRowHeight()
   const looks = useLooks(describeLooks)
 
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [chosenIds, changeChosenIds] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [browsedStep, setBrowsedStep] = useState<number>()
   const [query, setQuery] = useState('')
   const [width, setWidth] = useState(0)
@@ -154,7 +159,6 @@ export function CascadePicker({
   // The step the person just moved to: its row gets the focus once it is there.
   const stepToFocus = useRef<number | null>(null)
 
-  const chosenIds = value || storedValue
   const tree = { options: options || [], loaded }
   const path = findPath(tree, chosenIds)
   const openStep = findOpenStep(path)
@@ -284,11 +288,10 @@ export function CascadePicker({
       return option.id
     })
 
-    setStoredValue(ids)
     setHasChosen(true)
     setBrowsedStep(undefined)
     setQuery('')
-    onValueChange?.(ids)
+    changeChosenIds(ids)
 
     const nextStep = findOpenStep(nextPath)
     stepToFocus.current = nextStep

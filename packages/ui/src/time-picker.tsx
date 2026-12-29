@@ -19,6 +19,7 @@ import {
   type TimePickerLabels,
   useTimeFormat,
 } from './time-picker-words'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 interface TimePickerProps {
@@ -58,14 +59,18 @@ export function TimePicker({
   const looks = useLooks(describeLooks)
   const format = useTimeFormat(clock)
   const field = useRef<ViewInstance>(null)
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [currentValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isOpen, setIsOpen] = useState(false)
 
   const words = useWords('timePicker', englishTimePickerWords, {
     title: label,
     ...labels,
   })
-  const time = readChosenTime(pickValue(value, storedValue))
+  const time = readChosenTime(currentValue)
 
   const limits = {
     minuteStep,
@@ -84,8 +89,7 @@ export function TimePicker({
       nextValue = writeClockTime(nextTime)
     }
 
-    setStoredValue(nextValue)
-    onValueChange?.(nextValue)
+    changeValue(nextValue)
   }
 
   function toggleWheels() {
@@ -130,17 +134,6 @@ export function TimePicker({
       />
     </Entrance>
   )
-}
-
-function pickValue(
-  value: string | null | undefined,
-  storedValue: string | null,
-): string | null {
-  if (value === undefined) {
-    return storedValue
-  }
-
-  return value
 }
 
 function readChosenTime(clockTime: string | null | undefined): number | null {

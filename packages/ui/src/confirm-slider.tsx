@@ -25,6 +25,7 @@ import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -121,14 +122,13 @@ export function ConfirmSlider({
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
-  const [storedConfirmed, setStoredConfirmed] = useState(false)
+  const [isConfirmed, setIsConfirmed] = useOwnValue(confirmed, false)
   const [plateWidth, setPlateWidth] = useState(0)
   const press = useRef({ pageX: 0, pageY: 0, hasMoved: false, answers: false })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
   const [heldLabel, setHeldLabel] = useState<string | null>(null)
 
-  const isConfirmed = confirmed ?? storedConfirmed
   const isAtEnd = busy || isConfirmed
   const isLocked = disabled || isAtEnd
   const isSlide = gesture == 'slide'
@@ -231,7 +231,7 @@ export function ConfirmSlider({
     // One question takes one answer, also when the app refuses it.
     question.takeBack()
     vibrate('success')
-    setStoredConfirmed(true)
+    setIsConfirmed(true)
     letGo()
     onConfirm()
   }

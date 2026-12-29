@@ -17,6 +17,7 @@ import { MarkerPlate, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import { SharedToggleFillContext, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { scrollsUpAndDown } from './web-touches'
@@ -133,12 +134,15 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   const looks = useLooks(describeLooks)
   const entrance = groupProps.entrance
 
-  function createStoredKeys() {
+  function readStartingKeys() {
     return readInitialKeys(groupProps)
   }
 
-  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
-  const selectedKeys = readShownKeys(groupProps, storedKeys)
+  const passedKeys = readPassedKeys(groupProps)
+  const [selectedKeys, setSelectedKeys] = useOwnValue(
+    passedKeys,
+    readStartingKeys,
+  )
   const isGroupDisabled = groupProps.disabled == true
 
   const variant = groupProps.variant ?? 'default'
@@ -149,12 +153,8 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
 
   function pressChoice(choice: string) {
     const nextKeys = pickNextKeys(groupProps.type, selectedKeys, choice)
-    const isUncontrolled = groupProps.value == null
 
-    if (isUncontrolled) {
-      setStoredKeys(nextKeys)
-    }
-
+    setSelectedKeys(nextKeys)
     publishKeys(groupProps, nextKeys)
   }
 
@@ -503,65 +503,19 @@ function readInitialKeys(groupProps: ToggleGroupProps): readonly string[] {
   }
 }
 
-function readControlledSingleKeys(
-  selected: string | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selected == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  const isCleared = selected == ''
-
-  if (isCleared) {
-    return []
-  }
-
-  return [selected]
-}
-
-function readControlledMultipleKeys(
-  selectedKeys: readonly string[] | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selectedKeys == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  return selectedKeys
-}
-
-function pickShownKeys(
-  controlledKeys: readonly string[] | null,
-  storedKeys: readonly string[],
-): readonly string[] {
-  const isUncontrolled = controlledKeys == null
-
-  if (isUncontrolled) {
-    return storedKeys
-  }
-
-  return controlledKeys
-}
-
-function readShownKeys(
+function readPassedKeys(
   groupProps: ToggleGroupProps,
-  storedKeys: readonly string[],
-): readonly string[] {
+): readonly string[] | undefined {
+  if (groupProps.value == null) {
+    return undefined
+  }
+
   switch (groupProps.type) {
-    case 'single': {
-      const controlledKeys = readControlledSingleKeys(groupProps.value)
+    case 'single':
+      return readInitialSingleKey(groupProps.value)
 
-      return pickShownKeys(controlledKeys, storedKeys)
-    }
-
-    case 'multiple': {
-      const controlledKeys = readControlledMultipleKeys(groupProps.value)
-
-      return pickShownKeys(controlledKeys, storedKeys)
-    }
+    case 'multiple':
+      return groupProps.value
   }
 }
 

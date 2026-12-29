@@ -27,6 +27,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -107,7 +108,11 @@ export function FunnelChart({
   entrance,
 }: FunnelChartProps) {
   const looks = useLooks(describeLooks)
-  const [storedName, setStoredName] = useState(defaultValue)
+  const [wantedName, changeWantedName] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const measuredSteps = measureSteps(steps)
   const biggestDrop = findBiggestDrop(measuredSteps)
   const shownStep = pickShownStep()
@@ -120,8 +125,6 @@ export function FunnelChart({
 
   // Nobody has to look for the weak spot: it is open from the start.
   function pickShownStep() {
-    const wantedName = value ?? storedName
-
     const wantedStep = measuredSteps.find(function isWanted(step) {
       return step.name == wantedName
     })
@@ -156,8 +159,7 @@ export function FunnelChart({
           }
 
           function chooseStep() {
-            setStoredName(step.name)
-            onValueChange?.(step.name)
+            changeWantedName(step.name)
           }
 
           return (

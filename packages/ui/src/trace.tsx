@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import {
   Animated,
   type StyleProp,
@@ -25,6 +19,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
@@ -180,32 +175,15 @@ export function TraceCollapsible({
   style,
 }: TraceCollapsibleProps) {
   const looks = useLooks(describeLooks)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readShownOpen(open, storedOpen)
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const openFlags: TraceOpenFlags = { isOpen }
-
-  function publishOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
 
   return (
     <SharedTraceOpen value={openFlags}>
       <Collapsible
         defaultOpen={defaultOpen}
         disabled={disabled}
-        onOpenChange={publishOpen}
+        onOpenChange={changeOpen}
         open={isOpen}
         style={[looks.traceCollapsible, style]}
       >
@@ -376,16 +354,6 @@ function pickTraceLineInk(
     case undefined:
       return looks.quietInk
   }
-}
-
-function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
 }
 
 function useTraceOpen(): TraceOpenFlags {

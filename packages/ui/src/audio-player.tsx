@@ -39,6 +39,7 @@ import { Icon } from './icon'
 import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -158,15 +159,17 @@ export function AudioPlayer({
 
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const [ownPlaying, setOwnPlaying] = useState(false)
-  const [ownSpeed, setOwnSpeed] = useState(1)
+  const [isPlaying, changePlaying] = useOwnValue(
+    playing,
+    false,
+    onPlayingChange,
+  )
+  const [currentSpeed, setCurrentSpeed] = useOwnValue(speed, 1, onSpeedChange)
   const [scrub, setScrub] = useState<Scrub | null>(null)
   const [showsChapters, setShowsChapters] = useState(false)
   const [width, setWidth] = useState(0)
   const { fontScale } = useWindowDimensions()
 
-  const isPlaying = playing ?? ownPlaying
-  const currentSpeed = speed ?? ownSpeed
   const isHeard = isPlaying && loading == false
 
   const { shown, moveTo } = usePlayingPosition({
@@ -188,14 +191,6 @@ export function AudioPlayer({
     position: shownPosition,
     speed: currentSpeed,
   })
-
-  function changePlaying(next: boolean) {
-    setOwnPlaying(next)
-
-    if (onPlayingChange != null) {
-      onPlayingChange(next)
-    }
-  }
 
   function seek(wanted: number) {
     const next = keepBetween(wanted, 0, seconds)
@@ -220,11 +215,7 @@ export function AudioPlayer({
   function changeSpeed() {
     const next = pickNextSpeed(speeds, currentSpeed)
 
-    setOwnSpeed(next)
-
-    if (onSpeedChange != null) {
-      onSpeedChange(next)
-    }
+    setCurrentSpeed(next)
   }
 
   function skipBack() {

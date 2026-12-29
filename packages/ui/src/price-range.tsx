@@ -36,6 +36,7 @@ import {
 } from './price-range-rules'
 import { Text } from './text'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -117,12 +118,11 @@ export function PriceRange({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
-  const [storedRange, setStoredRange] = useState(defaultValue)
+  const [range, setRange] = useOwnValue(value, defaultValue, onValueChange)
   const [railWidth, setRailWidth] = useState(0)
   const [heldPart, setHeldPart] = useState<GrabbedPart | null>(null)
   const fingerStart = useRef<FingerStart | null>(null)
 
-  const range = value ?? storedRange
   const [lowest, highest] = range
   const scale = { min, max, step }
   const lowestTarget = readPriceShare(lowest, scale)
@@ -169,8 +169,7 @@ export function PriceRange({
       return
     }
 
-    setStoredRange(nextRange)
-    onValueChange?.(nextRange)
+    setRange(nextRange)
   }
 
   function readMovedPrice(event: GestureResponderEvent, start: FingerStart) {

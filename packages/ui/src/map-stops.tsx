@@ -26,6 +26,7 @@ import { englishMapStopsWords, type MapStopsWords } from './map-stops-words'
 import { ReorderList } from './reorder-list'
 import type { ReorderMove } from './reorder-list-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { MapStop, PlannedStop } from './map-stops-times'
@@ -86,41 +87,27 @@ export function MapStops({
   entrance,
 }: MapStopsProps) {
   const looks = useLooks(describeLooks)
-  const [storedStops, setStoredStops] = useState(defaultStops)
-  const [storedValue, setStoredValue] = useState(defaultValue)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const [givenStops, changeStops] = useOwnValue(
+    stops,
+    defaultStops,
+    onStopsChange,
+  )
+  const [chosenId, choose] = useOwnValue(value, defaultValue, onValueChange)
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const [carriedOrder, setCarriedOrder] = useState(NO_ORDER)
   const [height, setHeight] = useState(DEFAULT_HEIGHT)
 
   const words = useWords('mapStops', englishMapStopsWords, labels)
   const describeMove = labels?.describeMove
-  const givenStops = stops ?? storedStops
-  const isOpen = open ?? storedOpen
   const plannedStops = planStops({
     stops: orderStops(givenStops, carriedOrder),
     startsAt,
     readTravelMinutes,
   })
 
-  let chosenId = storedValue
-
-  if (value !== undefined) {
-    chosenId = value
-  }
-
   const chosenStop = plannedStops.find(function isChosen(planned) {
     return planned.stop.id == chosenId
   })
-
-  function changeStops(nextStops: MapStop[]) {
-    setStoredStops(nextStops)
-    onStopsChange?.(nextStops)
-  }
-
-  function choose(id: string | null) {
-    setStoredValue(id)
-    onValueChange?.(id)
-  }
 
   function chooseOrClear(id: string) {
     if (id == chosenId) {
@@ -129,11 +116,6 @@ export function MapStops({
     }
 
     choose(id)
-  }
-
-  function changeOpen(nextOpen: boolean) {
-    setStoredOpen(nextOpen)
-    onOpenChange?.(nextOpen)
   }
 
   function forgetOrder(isLifted: boolean) {

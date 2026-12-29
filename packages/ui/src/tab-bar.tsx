@@ -23,6 +23,7 @@ import {
   readUnreadLabel,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
@@ -86,7 +87,7 @@ interface IndicatorShift {
 
 export function TabBar({
   tabs,
-  value: passedName,
+  value,
   defaultValue,
   onValueChange,
   describeUnread,
@@ -101,24 +102,12 @@ export function TabBar({
   const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   const startingName = readStartingName(defaultValue)
-  const [keptName, setKeptName] = useState(startingName)
+  const [requestedName, chooseTab] = useOwnValue(
+    value,
+    startingName,
+    onValueChange,
+  )
   const [frames, setFrames] = useState<readonly TabBarFrame[]>([])
-
-  function chooseTab(nextName: string) {
-    const isKeptHere = passedName == null
-
-    if (isKeptHere) {
-      setKeptName(nextName)
-    }
-
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(nextName)
-  }
 
   function rememberTabFrame(nextFrame: TabBarFrame) {
     function keepFrames(currentFrames: readonly TabBarFrame[]) {
@@ -128,7 +117,6 @@ export function TabBar({
     setFrames(keepFrames)
   }
 
-  const requestedName = readRequestedName(passedName, keptName)
   const activeName = readActiveTabName(tabs, requestedName)
   const activeFrame = findTabBarFrame(frames, activeName)
   const isLiquid = selectionMotion == 'liquid'
@@ -343,19 +331,6 @@ function readStartingName(
   }
 
   return defaultActiveName
-}
-
-function readRequestedName(
-  passedName: string | undefined,
-  keptName: string | null,
-): string | null {
-  const isUncontrolled = passedName == null
-
-  if (isUncontrolled) {
-    return keptName
-  }
-
-  return passedName
 }
 
 function readActiveTabName(

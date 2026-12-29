@@ -25,6 +25,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type {
@@ -137,20 +138,13 @@ export function AddressSearch({
   ]
   const fields = ownFields ?? translatedFields
 
-  const [storedAddress, setStoredAddress] = useState(defaultValue)
+  const [address, changeAddress] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [startPart, setStartPart] = useState<AddressPart | null>(null)
   const [startWords, setStartWords] = useState('')
-
-  let address = storedAddress
-
-  if (value !== undefined) {
-    address = value
-  }
-
-  function changeAddress(nextAddress: Address | null) {
-    setStoredAddress(nextAddress)
-    onValueChange?.(nextAddress)
-  }
 
   // No service knows the apartment, so the caret usually waits there.
   function openFoundAddress(foundAddress: Address) {

@@ -63,6 +63,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -296,17 +297,21 @@ function CalendarPages({
   const isTodayAllowed = isPeriodAllowed('days', today, limits)
   const allLabels = useWords('calendar', englishCalendarWords, labels)
 
-  const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
-    if (defaultMonth != null) {
-      return readMonthStart(defaultMonth)
-    }
+  const [currentMonth, changeMonth] = useOwnValue(
+    month,
+    function readFirstMonth() {
+      if (defaultMonth != null) {
+        return readMonthStart(defaultMonth)
+      }
 
-    const nearestDay = keepInsideLimits(today, limits)
+      const nearestDay = keepInsideLimits(today, limits)
 
-    return readOpeningMonth(selectedDay, selectedSpan, nearestDay)
-  })
+      return readOpeningMonth(selectedDay, selectedSpan, nearestDay)
+    },
+    onMonthChange,
+  )
 
-  const daysMonth = readMonthStart(month ?? heldMonth)
+  const daysMonth = readMonthStart(currentMonth)
 
   // Looking around in months and years leaves the month of the days alone.
   const [browsedPage, setBrowsedPage] = useState<CalendarPage | null>(
@@ -363,8 +368,7 @@ function CalendarPages({
       return
     }
 
-    setHeldMonth(nextPage.month)
-    onMonthChange?.(nextPage.month)
+    changeMonth(nextPage.month)
   }
 
   function backToDays() {

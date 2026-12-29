@@ -31,6 +31,7 @@ import {
   useRopePose,
 } from './price-tug-rope'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -121,20 +122,23 @@ export function PriceTug({
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURING)
-  const [heldPrice, setHeldPrice] = useState(function pickFirstPrice() {
-    return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
-  })
+  const [wantedPrice, setWantedPrice] = useOwnValue(
+    value,
+    function pickFirstPrice() {
+      return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
+    },
+  )
 
-  const priceKnownToApp = useRef(heldPrice)
+  const priceKnownToApp = useRef(wantedPrice)
 
   const price = keepBetweenPrices({
-    price: value ?? heldPrice,
+    price: wantedPrice,
     yourPrice,
     theirPrice,
   })
 
-  if (value == null && heldPrice != price) {
-    setHeldPrice(price)
+  if (wantedPrice != price) {
+    setWantedPrice(price)
   }
 
   function formatPrice(amount: number): string {
@@ -194,7 +198,7 @@ export function PriceTug({
     }
 
     priceKnownToApp.current = nextPrice
-    setHeldPrice(nextPrice)
+    setWantedPrice(nextPrice)
     onValueChange?.(nextPrice)
   }
 

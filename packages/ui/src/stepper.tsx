@@ -19,6 +19,7 @@ import {
 } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -99,7 +100,7 @@ export function Stepper({
   const numberEffect = useNumberEffect(ownNumberEffect)
   const words = useWords('stepper', englishWords)
 
-  function createHeldAmount() {
+  function readStartingAmount() {
     const isDefaultMissing = defaultValue == null
 
     if (isDefaultMissing) {
@@ -109,7 +110,12 @@ export function Stepper({
     return clampStepperAmount(defaultValue, min, max, step)
   }
 
-  const [heldAmount, setHeldAmount] = useState(createHeldAmount)
+  const [currentAmount, setCurrentAmount] = useOwnValue(
+    value,
+    readStartingAmount,
+    onValueChange,
+  )
+  const shownAmount = clampStepperAmount(currentAmount, min, max, step)
   const [typedAmount, setTypedAmount] = useState<string | null>(null)
   const [isAmountFocused, setIsAmountFocused] = useState(false)
   const amountOpacity = useAnimatedValue(1)
@@ -124,18 +130,6 @@ export function Stepper({
 
     return readTypedStepperAmount(typedAmount)
   }
-
-  function readShownAmount(): number {
-    const isControlled = value != null
-
-    if (isControlled) {
-      return clampStepperAmount(value, min, max, step)
-    }
-
-    return clampStepperAmount(heldAmount, min, max, step)
-  }
-
-  const shownAmount = readShownAmount()
 
   function readBoundAmount(): number {
     const draftAmount = readDraftAmount()
@@ -180,19 +174,7 @@ export function Stepper({
       return
     }
 
-    const isControlled = value != null
-
-    if (isControlled == false) {
-      setHeldAmount(nextAmount)
-    }
-
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(nextAmount)
+    setCurrentAmount(nextAmount)
   }
 
   function moveAmount(direction: AmountStep['direction']): boolean {

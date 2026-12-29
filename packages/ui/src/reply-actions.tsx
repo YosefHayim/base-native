@@ -19,6 +19,7 @@ import { canUseNativeDriver } from './native-driver'
 import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
 import { type ReplyVote, Thumb } from './reply-actions-thumb'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -123,12 +124,11 @@ export function ReplyActions({
     words.tooLong,
     words.somethingElse,
   ]
-  const [ownVote, setOwnVote] = useState(defaultVote)
+  const [shownVote, setShownVote] = useOwnValue(vote, defaultVote, onVoteChange)
   const [reasonStep, setReasonStep] = useState<ReasonStep>('closed')
   const [isAnswered, setIsAnswered] = useState(false)
   const [isTouched, setIsTouched] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
-  const shownVote = pickVote(vote, ownVote)
   const isAskingWhy = shownVote == 'bad' && reasonStep != 'closed'
   const isNeeded = isQuiet == false || isTouched || hasFocus || isAskingWhy
   const ink = useInk(isNeeded || shownVote != null)
@@ -153,8 +153,7 @@ export function ReplyActions({
   function changeVote(pressedVote: ReplyVote) {
     const nextVote = pickNextVote(shownVote, pressedVote)
 
-    setOwnVote(nextVote)
-    onVoteChange?.(nextVote)
+    setShownVote(nextVote)
 
     if (nextVote == 'bad' && offeredReasons.length > 0) {
       setIsAnswered(false)
@@ -356,17 +355,6 @@ function pickInk(isNeeded: boolean): number {
   }
 
   return QUIET_INK
-}
-
-function pickVote(
-  vote: ReplyVote | null | undefined,
-  ownVote: ReplyVote | null,
-): ReplyVote | null {
-  if (vote === undefined) {
-    return ownVote
-  }
-
-  return vote
 }
 
 // The same thumb again takes the vote back.

@@ -22,6 +22,7 @@ import {
   type SortDeckSides,
 } from './sort-deck-rules'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { SortDeckDecision, SortDeckSide, SortDeckSides }
@@ -96,12 +97,15 @@ export function SortDeck({
     cardsLeft: countLabel,
   })
 
-  const [storedDecisions, setStoredDecisions] = useState(defaultValue)
+  const [decisions, changeDecisions] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [flights, setFlights] = useState<SortDeckDecision[]>([])
   const [returning, setReturning] = useState<SortDeckDecision>()
   const [width, setWidth] = useState(0)
 
-  const decisions = value ?? storedDecisions
   const waitingItems = listWaitingItems(items, decisions)
   const topItem = waitingItems[0]
   const lastDecision = findLastUndoable(items, decisions)
@@ -116,11 +120,6 @@ export function SortDeck({
   useEffect(function acceptTheNextAction() {
     hasActed.current = false
   })
-
-  function changeDecisions(nextDecisions: SortDeckDecision[]) {
-    setStoredDecisions(nextDecisions)
-    onValueChange?.(nextDecisions)
-  }
 
   function decide(side: SortDeckSide) {
     if (canDecide == false || hasActed.current || sides[side] == null) {

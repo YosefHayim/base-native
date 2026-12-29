@@ -39,6 +39,7 @@ import { ScreenFrame } from './screen-frame'
 import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
+import { useOwnValue } from './use-own-value'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -85,7 +86,7 @@ interface CartScreenProps {
 const NO_ITEMS: readonly CartItem[] = []
 
 export function CartScreen({
-  items: heldItems,
+  items: passedItems,
   defaultItems = NO_ITEMS,
   onItemsChange,
   currency,
@@ -108,8 +109,11 @@ export function CartScreen({
   const words = useWords('cartScreen', englishCartScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
-  const [ownItems, setOwnItems] = useState(defaultItems)
-  const items = heldItems ?? ownItems
+  const [items, setItems] = useOwnValue(
+    passedItems,
+    defaultItems,
+    onItemsChange,
+  )
   const [removedItems, setRemovedItems] = useState<readonly CartItem[]>([])
   const [order, setOrder] = useState<readonly string[]>([])
   const [spokenChange, setSpokenChange] = useState('')
@@ -175,8 +179,7 @@ export function CartScreen({
 
   function changeItems(nextItems: CartItem[]) {
     clearProblem()
-    setOwnItems(nextItems)
-    onItemsChange?.(nextItems)
+    setItems(nextItems)
   }
 
   function changeQuantity(item: CartItem, quantity: number) {

@@ -17,6 +17,7 @@ import { ChosenChips } from './multi-select-chips'
 import { type MultiSelectLabels, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -69,11 +70,14 @@ export function MultiSelect({
   const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const field = useRef<ViewInstance>(null)
-  const [storedValues, setStoredValues] = useState(defaultValue)
+  const [chosenValues, changeValues] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isOpen, setIsOpen] = useState(false)
 
   const words = useWords('multiSelect', englishWords, labels)
-  const chosenValues = value ?? storedValues
   const chosenOptions = listChosenOptions(chosenValues, options)
   const hasRoomForAll = limit == null || limit >= options.length
 
@@ -82,11 +86,6 @@ export function MultiSelect({
       return option.label
     })
     .join(', ')
-
-  function changeValues(nextValues: readonly string[]) {
-    setStoredValues(nextValues)
-    onValueChange?.(nextValues)
-  }
 
   function removeValue(removedValue: string) {
     changeValues(

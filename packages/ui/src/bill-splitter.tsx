@@ -50,6 +50,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -161,14 +162,17 @@ export function BillSplitter({
   const direction = useDirection()
   const timeScale = useTimeScale()
 
-  const [storedShares, setStoredShares] = useState(defaultValue)
+  const [wantedShares, changeWantedShares] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [barWidth, setBarWidth] = useState(USUAL_BAR_WIDTH)
   const [liftedBorder, setLiftedBorder] = useState<number | null>(null)
   const [isHolding, setIsHolding] = useState(false)
   const heldBorder = useRef<HeldBorder | null>(null)
   const hold = useAnimatedValue(0)
 
-  const wantedShares = value ?? storedShares
   const shares = useMemo(
     function readShares() {
       return fitShares(wantedShares, total, people)
@@ -250,8 +254,7 @@ export function BillSplitter({
     }
 
     sharesKnownToApp.current = nextSharesById
-    setStoredShares(nextSharesById)
-    onValueChange?.(nextSharesById)
+    changeWantedShares(nextSharesById)
   }
 
   function splitTheSame() {

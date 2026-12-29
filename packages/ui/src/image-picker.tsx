@@ -33,6 +33,7 @@ import { PhotoStrip, SpreadingBand } from './image-picker-strip'
 import { PhotoTools } from './image-picker-tools'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -125,14 +126,18 @@ export function ImagePicker({
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 
-  const [storedAmounts, setStoredAmounts] = useState(defaultValue)
+  const [currentAmounts, changeAmounts] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [tool, setTool] = useState<PhotoTool | null>(defaultTool ?? null)
   const [isStripOpen, setIsStripOpen] = useState(defaultTool != null)
   const [isOriginalShown, setIsOriginalShown] = useState(false)
   const [photoWidth, setPhotoWidth] = useState(0)
   const [failedSource, setFailedSource] = useState<string | null>(null)
 
-  const amounts = fillAmounts(value ?? storedAmounts)
+  const amounts = fillAmounts(currentAmounts)
   const sourceName = JSON.stringify(source)
   const hasFailed = source != null && failedSource == sourceName
 
@@ -161,8 +166,7 @@ export function ImagePicker({
 
     const nextAmounts = { ...amounts, [tool]: amount }
 
-    setStoredAmounts(nextAmounts)
-    onValueChange?.(nextAmounts)
+    changeAmounts(nextAmounts)
   }
 
   function pickBand(amount: number) {

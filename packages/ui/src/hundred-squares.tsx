@@ -30,6 +30,7 @@ import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { ScatterTouchArea } from './scatter-chart-touch'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -118,7 +119,11 @@ export function HundredSquares({
   const words = useWords('hundredSquares', englishWords, ownWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
-  const [storedName, setStoredName] = useState(defaultValue)
+  const [chosenName, changeChosenName] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [touchedName, setTouchedName] = useState<string | null>(null)
 
   const countedParts = countParts({
@@ -126,11 +131,6 @@ export function HundredSquares({
     mostParts,
     writeOthers: words.others,
   })
-  let chosenName = storedName
-
-  if (value !== undefined) {
-    chosenName = value
-  }
 
   const shownName = touchedName ?? chosenName
   const isWide = width >= NARROWEST_ROW
@@ -228,8 +228,7 @@ export function HundredSquares({
                   nextName = null
                 }
 
-                setStoredName(nextName)
-                onValueChange?.(nextName)
+                changeChosenName(nextName)
               }
 
               return (

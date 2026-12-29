@@ -17,6 +17,7 @@ import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -123,21 +124,15 @@ export function TagsInput({
   const labelId = useId()
   const field = useRef<TextInputInstance>(null)
   const lastBackspaceAt = useRef(0)
-  const [storedTags, setStoredTags] = useState(defaultValue)
+  const [tags, changeTags] = useOwnValue(value, defaultValue, onValueChange)
   const [typedText, setTypedText] = useState('')
   const [isFocused, setIsFocused] = useState(false)
   const [isLastTagSelected, setIsLastTagSelected] = useState(false)
   const [doubledTag, setDoubledTag] = useState<string | null>(null)
   const [message, setMessage] = useState('')
 
-  const tags = value ?? storedTags
   const lastTag = tags.at(-1)
   const selectedTag = pickSelectedTag(isLastTagSelected, lastTag)
-
-  function changeTags(nextTags: readonly string[]) {
-    setStoredTags(nextTags)
-    onValueChange?.(nextTags)
-  }
 
   function clearNotes() {
     setIsLastTagSelected(false)

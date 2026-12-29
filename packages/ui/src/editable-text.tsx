@@ -17,6 +17,7 @@ import { readTextToSave } from './editable-text-rules'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export interface EditableTextLabels {
@@ -72,14 +73,13 @@ export function EditableText({
   const design = useDesign()
   const field = useRef<TextInputInstance>(null)
   const isGoingBack = useRef(false)
-  const [storedText, setStoredText] = useState(defaultValue)
+  const [savedText, setSavedText] = useOwnValue(value, defaultValue)
   const [typedText, setTypedText] = useState<string | null>(null)
   const [isEditing, setIsEditing] = useState(false)
   const [saveState, setSaveState] = useState<SaveState>('resting')
   const [reason, setReason] = useState('')
 
   const words = useWords('editableText', englishWords, labels)
-  const savedText = value ?? storedText
   const shownText = typedText ?? savedText
   const isSaving = saveState == 'saving'
   const lettersLook = [looks.letters, textStyle]
@@ -105,7 +105,7 @@ export function EditableText({
     const saving = onSave?.(textToSave)
 
     if (saving instanceof Promise == false) {
-      setStoredText(textToSave)
+      setSavedText(textToSave)
       setTypedText(null)
       setSaveState('saved')
       return
@@ -116,7 +116,7 @@ export function EditableText({
 
     try {
       await saving
-      setStoredText(textToSave)
+      setSavedText(textToSave)
       setTypedText(null)
       setSaveState('saved')
     } catch (error) {

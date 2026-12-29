@@ -41,6 +41,7 @@ import { focusFirstButton } from './undo-focus'
 import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -120,7 +121,11 @@ export function SplitView({
     onOpenChange,
   )
   const [viewWidth, setViewWidth] = useState(NOT_MEASURED)
-  const [storedListWidth, setStoredListWidth] = useState(defaultListWidth)
+  const [settledListWidth, changeListWidth] = useOwnValue(
+    listWidth,
+    defaultListWidth,
+    onListWidthChange,
+  )
   const [movedListWidth, setMovedListWidth] = useState<number | null>(null)
 
   const viewId = `split-view-${useId().replaceAll(':', '')}`
@@ -128,7 +133,7 @@ export function SplitView({
   const isMeasured = viewWidth != NOT_MEASURED
   const isSplit = isMeasured && hasRoomForBoth(limits)
   const isStacked = isMeasured && isSplit == false
-  const wantedListWidth = movedListWidth ?? listWidth ?? storedListWidth
+  const wantedListWidth = movedListWidth ?? settledListWidth
   const shownListWidth = limitListWidth(wantedListWidth, limits)
 
   const shownDetail = useLastDetail(detail, isOpen)
@@ -147,8 +152,7 @@ export function SplitView({
 
   function settleListWidth(nextWidth: number) {
     setMovedListWidth(null)
-    setStoredListWidth(nextWidth)
-    onListWidthChange?.(nextWidth)
+    changeListWidth(nextWidth)
   }
 
   function pickListPlace() {

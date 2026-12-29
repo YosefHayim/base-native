@@ -63,6 +63,7 @@ import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -126,12 +127,12 @@ export function DocumentViewer({
   page,
   defaultPage = 1,
   onPageChange,
-  zoom: givenZoom,
+  zoom: passedZoom,
   defaultZoom = 1,
   onZoomChange,
   maxZoom = 4,
   defaultSmallPages = false,
-  search: givenSearch,
+  search: passedSearch,
   defaultSearch = '',
   onSearchChange,
   hits = NO_HITS,
@@ -172,19 +173,26 @@ export function DocumentViewer({
   // The page somebody has scrolled to. Until then it is the asked one.
   const [readPage, setReadPage] = useState<number | null>(null)
   const [isOpened, setIsOpened] = useState(false)
-  const [ownZoom, setOwnZoom] = useState(defaultZoom)
-  const [ownSearch, setOwnSearch] = useState(defaultSearch)
+  const [currentZoom, setCurrentZoom] = useOwnValue(
+    passedZoom,
+    defaultZoom,
+    onZoomChange,
+  )
+  const [search, setSearch] = useOwnValue(
+    passedSearch,
+    defaultSearch,
+    onSearchChange,
+  )
   const [hasSmallPages, setHasSmallPages] = useState(defaultSmallPages)
   const [isSearchOpen, setIsSearchOpen] = useState(
-    (givenSearch ?? defaultSearch) != '',
+    (passedSearch ?? defaultSearch) != '',
   )
   const [wasPressedOpen, setWasPressedOpen] = useState(false)
   const [searchStart, setSearchStart] = useState(page ?? defaultPage)
   const [chosenHitId, setChosenHitId] = useState<string | null>(null)
   const [isFlying, setIsFlying] = useState(false)
 
-  const zoom = limitZoom(givenZoom ?? ownZoom, maxZoom)
-  const search = givenSearch ?? ownSearch
+  const zoom = limitZoom(currentZoom, maxZoom)
   const fitWidth = readFitWidth(desk.width)
   const layout = useMemo(
     function layOut() {
@@ -385,8 +393,7 @@ export function DocumentViewer({
       prepareStand({ zoom: allowedZoom, width: fitWidth, focus })
     }
 
-    setOwnZoom(allowedZoom)
-    onZoomChange?.(allowedZoom)
+    setCurrentZoom(allowedZoom)
   }
 
   function zoomIn() {
@@ -607,9 +614,8 @@ export function DocumentViewer({
   }
 
   function changeSearch(nextSearch: string) {
-    setOwnSearch(nextSearch)
     setChosenHitId(null)
-    onSearchChange?.(nextSearch)
+    setSearch(nextSearch)
   }
 
   function turnSearch() {

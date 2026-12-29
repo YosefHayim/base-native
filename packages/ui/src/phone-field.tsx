@@ -29,6 +29,7 @@ import {
   writePhoneValue,
 } from './phone-field-rules'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 interface PhoneFieldWords {
@@ -105,16 +106,17 @@ export function PhoneField({
   const inputRef = useRef<TextInputInstance>(null)
   const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [currentValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [chosenCode, setChosenCode] = useState(defaultCountry)
   const [unfinishedCode, setUnfinishedCode] = useState('')
   const [isFocused, setIsFocused] = useState(false)
   const [isListOpen, setIsListOpen] = useState(false)
 
-  const phone = readPhoneValue(
-    value ?? storedValue,
-    findPhoneCountry(chosenCode),
-  )
+  const phone = readPhoneValue(currentValue, findPhoneCountry(chosenCode))
   const shownCountries = useMemo(
     function nameCountries() {
       return listShownCountries(countries, countryNames)
@@ -151,8 +153,7 @@ export function PhoneField({
       return
     }
 
-    setStoredValue(nextValue)
-    onValueChange?.(nextValue)
+    changeValue(nextValue)
   }
 
   function handleType(event: TextInputChangeEvent) {

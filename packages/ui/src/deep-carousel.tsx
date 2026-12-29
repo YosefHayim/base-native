@@ -31,6 +31,7 @@ import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -72,14 +73,18 @@ export function DeepCarousel({
   const vibrate = useVibration()
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
-  const [storedNumber, setStoredNumber] = useState(defaultValue)
+  const [currentNumber, changeNumber] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [frameWidth, setFrameWidth] = useState<number | null>(null)
   const [frontName, setFrontName] = useState('')
   const [hasTurned, setHasTurned] = useState(false)
 
   const cards = Children.toArray(children)
   const cardCount = cards.length
-  const frontNumber = keepInCards(value ?? storedNumber, cardCount)
+  const frontNumber = keepInCards(currentNumber, cardCount)
   const place = useAnimatedValue(frontNumber)
   const [nearestNumber, setNearestNumber] = useState(frontNumber)
   const swipeStart = useRef(frontNumber)
@@ -111,8 +116,7 @@ export function DeepCarousel({
 
     vibrate('tick')
     setHasTurned(true)
-    setStoredNumber(cardNumber)
-    onValueChange?.(cardNumber)
+    changeNumber(cardNumber)
 
     // An app that keeps its own value may also keep the card it had.
     if (value != null) {

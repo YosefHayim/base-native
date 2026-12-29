@@ -52,6 +52,7 @@ import {
 } from './unread-count-words'
 import { useKeyboardTop } from './use-keyboard-top'
 import { useMovingPose } from './use-moving-pose'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
@@ -191,13 +192,12 @@ function PlacedBubble({
   const keyboardTop = useKeyboardTop()
   const bubbleSide = SIDES[size]
 
-  const [storedPlace, setStoredPlace] = useState(defaultValue)
+  const [place, changePlace] = useOwnValue(value, defaultValue, onValueChange)
   const [heldCorner, setHeldCorner] = useState<BubblePoint | null>(null)
   const [isLeaving, setIsLeaving] = useState(false)
   const finger = useRef<Finger | null>(null)
   const wasDragged = useRef(false)
 
-  const place = value ?? storedPlace
   const freeRoom = { layer, bubbleSide, insets }
   const room = readBubbleRoom({ ...freeRoom, keyboardTop: null })
   const roomNow = readBubbleRoom({
@@ -304,14 +304,6 @@ function PlacedBubble({
     },
     [isOnTarget],
   )
-
-  function changePlace(nextPlace: BubblePlace) {
-    if (value == null) {
-      setStoredPlace(nextPlace)
-    }
-
-    onValueChange?.(nextPlace)
-  }
 
   function rememberTouch({ nativeEvent }: GestureResponderEvent) {
     const { pageX, pageY, timestamp } = nativeEvent

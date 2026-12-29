@@ -27,6 +27,7 @@ import { opensPanel } from './panel-keys'
 import { PanelRow } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 
 export type NativeSelectSize = 'sm' | 'md'
 
@@ -134,7 +135,7 @@ export function NativeSelectOptGroup({
 
 export function NativeSelect({
   label,
-  value: controlledChoice,
+  value,
   defaultValue,
   onValueChange,
   size = 'md',
@@ -148,29 +149,15 @@ export function NativeSelect({
   const design = useDesign()
   const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
-  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
-
-  const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
+  const [selectedChoice, choose] = useOwnValue(
+    value,
+    defaultValue ?? null,
+    onValueChange,
+  )
   const chosenLabel = readChosenLabel(children, selectedChoice)
   const sizeLook = pickSizeLook(size, looks)
   const borderLook = pickBorderLook(invalid, looks)
   const blockedLook = pickBlockedLook(disabled, looks)
-
-  function choose(choice: string) {
-    const isUncontrolled = controlledChoice == null
-
-    if (isUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const isThereNoListener = onValueChange == null
-
-    if (isThereNoListener) {
-      return
-    }
-
-    onValueChange(choice)
-  }
 
   function closeList() {
     setIsListOpen(false)
@@ -338,19 +325,6 @@ function pickSelectedLook(isSelected: boolean, looks: Looks) {
   }
 
   return null
-}
-
-function readSelectedChoice(
-  passedChoice: string | undefined,
-  keptChoice: string | null,
-): string | null {
-  const isControlled = passedChoice != null
-
-  if (isControlled) {
-    return passedChoice
-  }
-
-  return keptChoice
 }
 
 function readIsOptionBlocked(

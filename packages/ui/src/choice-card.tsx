@@ -1,10 +1,4 @@
-import {
-  type ComponentRef,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react'
 import {
   Animated,
   type NativeSyntheticEvent,
@@ -27,6 +21,7 @@ import {
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface Choice {
@@ -73,15 +68,8 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const cards = useRef(new Map<string, CardElement>())
-  const [ownIds, setOwnIds] = useState(function readStartIds() {
-    return listIds(props.defaultValue)
-  })
-
-  let chosenIds = ownIds
-
-  if (props.value != null) {
-    chosenIds = listIds(props.value)
-  }
+  const [choice, setChoice] = useOwnValue(props.value, props.defaultValue)
+  const chosenIds = listIds(choice)
 
   const openChoices = choices.filter(function isOpen(choice) {
     return !choice.disabled
@@ -101,7 +89,7 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
       const nextIds = toggleChoice({ choices, chosenIds, pressedId: chosenId })
 
       vibrate('tick')
-      setOwnIds(nextIds)
+      setChoice(nextIds)
       props.onValueChange?.(nextIds)
       return
     }
@@ -111,7 +99,7 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
     }
 
     vibrate('tick')
-    setOwnIds([chosenId])
+    setChoice(chosenId)
     props.onValueChange?.(chosenId)
   }
 

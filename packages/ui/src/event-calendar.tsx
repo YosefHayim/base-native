@@ -44,6 +44,7 @@ import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
 import { MovedNotice } from './moved-notice'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { addDays, listWeekDays, startOfWeek } from './week-strip-days'
@@ -120,10 +121,14 @@ export function EventCalendar({
   const hintId = useId()
 
   const [ownEvents, setOwnEvents] = useState(defaultEvents)
-  const [ownView, setOwnView] = useState(defaultView)
-  const [ownDate, setOwnDate] = useState(function readFirstDate() {
-    return pickFirstDate(defaultDate, now, events ?? defaultEvents)
-  })
+  const [shownView, changeView] = useOwnValue(view, defaultView, onViewChange)
+  const [shownDate, changeDate] = useOwnValue(
+    date,
+    function readFirstDate() {
+      return pickFirstDate(defaultDate, now, events ?? defaultEvents)
+    },
+    onDateChange,
+  )
   const [stepped, setStepped] = useState({ id: '', count: 0 })
   const [lastChange, setLastChange] = useState<LastChange | null>(null)
   const [hiddenNames, setHiddenNames] = useState<readonly string[]>([])
@@ -134,8 +139,6 @@ export function EventCalendar({
   const shownEvents = allEvents.filter(function isShownEvent({ calendar }) {
     return calendar == null || hiddenNames.includes(calendar.name) == false
   })
-  const shownView = view ?? ownView
-  const shownDate = date ?? ownDate
   const allLabels = useWords('eventCalendar', englishEventCalendarWords, labels)
   const writer = createCalendarWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
@@ -268,17 +271,15 @@ export function EventCalendar({
   }
 
   function goToDate(nextDate: Date) {
-    setOwnDate(nextDate)
     setLastChange(null)
     setStepped({ id: '', count: 0 })
-    onDateChange?.(nextDate)
+    changeDate(nextDate)
   }
 
   function chooseView(nextView: EventCalendarView) {
-    setOwnView(nextView)
     setLastChange(null)
     setStepped({ id: '', count: 0 })
-    onViewChange?.(nextView)
+    changeView(nextView)
   }
 
   function chooseTab(name: string) {

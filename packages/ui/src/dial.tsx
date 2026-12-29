@@ -28,6 +28,7 @@ import {
 } from './dial-turn'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { neverScrolls } from './web-touches'
 
@@ -80,13 +81,16 @@ export function Dial({
 }: DialProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const [ownValue, setOwnValue] = useState(defaultValue ?? min)
+  const [shownValue, setShownValue] = useOwnValue(
+    value,
+    defaultValue ?? min,
+    onValueChange,
+  )
   const [heldTurn, setHeldTurn] = useState<number | null>(null)
   const drag = useRef<KnobDrag | null>(null)
 
   const scale = { min, max, step, sweep }
   const side = SIDES[size]
-  const shownValue = value ?? ownValue
   const isHeld = heldTurn != null
 
   const turn = useSprungNumber({ target: readTargetTurn(), isHeld })
@@ -134,8 +138,7 @@ export function Dial({
     }
 
     vibrate('tick')
-    setOwnValue(nextValue)
-    onValueChange?.(nextValue)
+    setShownValue(nextValue)
   }
 
   function canTakeTouch() {

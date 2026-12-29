@@ -118,25 +118,25 @@ export function TapeMeasure({
   const isVertical = layout == 'vertical'
 
   const [storedValue, setStoredValue] = useState(defaultValue ?? min)
-  const held = settleOnStep(value ?? storedValue, scale)
-  const [position, setPosition] = useState(held)
+  const settledValue = settleOnStep(value ?? storedValue, scale)
+  const [position, setPosition] = useState(settledValue)
   const [motion, setMotion] = useState<TapeMotion>('still')
   const [width, setWidth] = useState(320)
 
-  const tape = useAnimatedValue(held)
+  const tape = useAnimatedValue(settledValue)
 
-  const reported = useRef(held)
+  const reported = useRef(settledValue)
   const shownStep = useRef(step)
   const drag = useRef({
     step,
-    startPosition: held,
+    startPosition: settledValue,
     startPixel: 0,
     lastPixel: 0,
     lastTime: 0,
     speed: 0,
   })
 
-  let shownValue = held
+  let shownValue = settledValue
 
   if (motion != 'still') {
     shownValue = settleOnStep(position, scale)
@@ -195,19 +195,19 @@ export function TapeMeasure({
       // the old one is dropped.
       if (shownStep.current != step) {
         shownStep.current = step
-        reported.current = held
+        reported.current = settledValue
         tape.stopAnimation()
-        tape.setValue(held)
+        tape.setValue(settledValue)
         setMotion('still')
         return
       }
 
       if (motion == 'still') {
-        reported.current = held
-        glide({ tape, target: held, timeScale })
+        reported.current = settledValue
+        glide({ tape, target: settledValue, timeScale })
       }
     },
-    [held, step, motion, tape, timeScale],
+    [settledValue, step, motion, tape, timeScale],
   )
 
   const asked = value ?? storedValue
@@ -216,23 +216,23 @@ export function TapeMeasure({
   // New limits or a new step can move the measure. The app has to hear where.
   useEffect(
     function tellMovedValue() {
-      if (asked == held) {
+      if (asked == settledValue) {
         toldMove.current = ''
         return
       }
 
-      const move = `${asked}>${held}`
+      const move = `${asked}>${settledValue}`
 
       if (motion != 'still' || toldMove.current == move) {
         return
       }
 
       toldMove.current = move
-      reported.current = held
-      setStoredValue(held)
-      onValueChange?.(held)
+      reported.current = settledValue
+      setStoredValue(settledValue)
+      onValueChange?.(settledValue)
     },
-    [asked, held, motion, onValueChange],
+    [asked, settledValue, motion, onValueChange],
   )
 
   // Pixels counted away from the case, which is the way that pulls the tape out.
@@ -263,7 +263,7 @@ export function TapeMeasure({
 
     drag.current = {
       step,
-      startPosition: held,
+      startPosition: settledValue,
       startPixel: pixel,
       lastPixel: pixel,
       lastTime: event.nativeEvent.timestamp,
@@ -341,7 +341,7 @@ export function TapeMeasure({
     tape.stopAnimation()
     setMotion('still')
 
-    if (target == held) {
+    if (target == settledValue) {
       return
     }
 

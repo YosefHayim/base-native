@@ -25,6 +25,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -98,10 +99,13 @@ export function BreathPacer({
 }: BreathPacerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [isStartedByPress, setIsStartedByPress] = useState(defaultRunning)
+  const [isRunning, changeRunning] = useOwnValue(
+    running,
+    defaultRunning,
+    onRunningChange,
+  )
   const [isPressed, setIsPressed] = useState(false)
 
-  const isRunning = running ?? isStartedByPress
   const words = useWords('breathPacer', englishWords, {
     ...phaseLabels,
     start: startLabel,
@@ -133,14 +137,6 @@ export function BreathPacer({
     },
     [parts, place],
   )
-
-  function changeRunning(isNowRunning: boolean) {
-    setIsStartedByPress(isNowRunning)
-
-    if (onRunningChange != null) {
-      onRunningChange(isNowRunning)
-    }
-  }
 
   function tellRoundEnd(finishedRounds: number) {
     if (onRoundEnd != null) {

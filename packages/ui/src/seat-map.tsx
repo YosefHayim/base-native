@@ -30,6 +30,7 @@ import {
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
 import { englishSeatMapWords, writeAfter } from './seat-map-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -138,7 +139,7 @@ export function SeatMap({
     noMoreSeats: fullLabel,
     noRoomTogether: noRoomLabel,
   })
-  const [storedIds, setStoredIds] = useState(defaultValue)
+  const [askedIds, setAskedIds] = useOwnValue(value, defaultValue)
   const [windowWidth, setWindowWidth] = useState(0)
   const [zoom, setZoom] = useState(1)
   const [wantedShift, setWantedShift] = useState({ left: 0, top: 0 })
@@ -156,7 +157,6 @@ export function SeatMap({
   })
   const shouldFocus = useRef(false)
 
-  const askedIds = value ?? storedIds
   const chosenIds = keepFreeIds(rows, askedIds)
   const plan = placeSeats(rows, layout)
 
@@ -184,9 +184,7 @@ export function SeatMap({
   if (hasLostSeats && loss?.key != lossKey) {
     setLoss({ key: lossKey, keptIds: chosenIds })
 
-    if (value == null) {
-      setStoredIds(chosenIds)
-    }
+    setAskedIds(chosenIds)
   }
 
   const latestValueChange = useRef(onValueChange)
@@ -257,7 +255,7 @@ export function SeatMap({
       return
     }
 
-    setStoredIds(answer.chosenIds)
+    setAskedIds(answer.chosenIds)
     onValueChange?.(answer.chosenIds)
   }
 

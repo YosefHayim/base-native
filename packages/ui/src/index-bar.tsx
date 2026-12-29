@@ -20,6 +20,7 @@ import { IndexBarRail } from './index-bar-rail'
 import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -109,7 +110,7 @@ export function IndexBar({
   const railHeightRef = useRef(0)
   const seenLetter = useRef<string | null>(null)
 
-  function createHeldLetter(): string | null {
+  function readStartingLetter(): string | null {
     const hasDefault = defaultValue != null
 
     if (hasDefault) {
@@ -120,7 +121,11 @@ export function IndexBar({
   }
 
   const fadeScale = useFadeScale()
-  const [heldLetter, setHeldLetter] = useState(createHeldLetter)
+  const [currentLetter, changeLetter] = useOwnValue(
+    value,
+    readStartingLetter,
+    onValueChange,
+  )
   const listOpacity = useAnimatedValue(1)
   const [railPan, setRailPan] = useState<ReturnType<
     typeof PanResponder.create
@@ -179,7 +184,7 @@ export function IndexBar({
     )
   }, [])
   const letters = readGroupLetters(groups)
-  const shownLetter = readShownLetter(value, heldLetter, groups)
+  const shownLetter = currentLetter ?? readFirstLetter(groups)
   const orderedGroups = readOrderedGroups(groups, shownLetter)
 
   function markLetter(letter: string) {
@@ -187,19 +192,7 @@ export function IndexBar({
       vibrate('tick')
     }
 
-    const isUncontrolled = value == null
-
-    if (isUncontrolled) {
-      setHeldLetter(letter)
-    }
-
-    const isMissingListener = onValueChange == null
-
-    if (isMissingListener) {
-      return
-    }
-
-    onValueChange(letter)
+    changeLetter(letter)
   }
 
   useLayoutEffect(function rememberRailSession() {
@@ -546,26 +539,6 @@ function readFirstLetter(groups: readonly IndexBarGroup[]): string | null {
   }
 
   return firstGroup.letter
-}
-
-function readShownLetter(
-  markedLetter: string | undefined,
-  heldLetter: string | null,
-  groups: readonly IndexBarGroup[],
-): string | null {
-  const isControlled = markedLetter != null
-
-  if (isControlled) {
-    return markedLetter
-  }
-
-  const hasHeld = heldLetter != null
-
-  if (hasHeld) {
-    return heldLetter
-  }
-
-  return readFirstLetter(groups)
 }
 
 function readOrderedGroups(

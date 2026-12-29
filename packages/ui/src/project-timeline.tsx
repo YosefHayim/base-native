@@ -84,6 +84,7 @@ import {
 } from './project-timeline-words'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -153,12 +154,11 @@ export function ProjectTimeline({
   const isMotionReduced = useReducedMotion()
   const hintId = useId()
 
-  const [ownTasks, setOwnTasks] = useState(defaultTasks)
-  const [ownZoom, setOwnZoom] = useState(defaultZoom)
+  const [allTasks, saveTasks] = useOwnValue(tasks, defaultTasks, onTasksChange)
+  const [shownZoom, changeZoom] = useOwnValue(zoom, defaultZoom, onZoomChange)
   const [width, setWidth] = useState(0)
   const [windowWidth, setWindowWidth] = useState(0)
   const [lastChange, setLastChange] = useState<LastChange | null>(null)
-  const allTasks = tasks ?? ownTasks
   // The time shown stays while tasks move, or the ground would slip away.
   const [firstRange] = useState(function readFirstRange() {
     return readRange(allTasks)
@@ -170,7 +170,6 @@ export function ProjectTimeline({
   const middleDayRef = useRef<number | null>(null)
   const scrolled = useAnimatedValue(0)
 
-  const shownZoom = zoom ?? ownZoom
   const allLabels = useWords(
     'projectTimeline',
     englishProjectTimelineWords,
@@ -294,11 +293,6 @@ export function ProjectTimeline({
     })
   }
 
-  function saveTasks(nextTasks: readonly TimelineTask[]) {
-    setOwnTasks(nextTasks)
-    onTasksChange?.(nextTasks)
-  }
-
   function changeTask(id: string, move: TaskMove) {
     const after = changeOne(id, move)
     const isChanged = after.some(function isMoved(task, position) {
@@ -352,8 +346,7 @@ export function ProjectTimeline({
 
   function chooseZoom(name: string) {
     if (name == 'days' || name == 'weeks' || name == 'months') {
-      setOwnZoom(name)
-      onZoomChange?.(name)
+      changeZoom(name)
     }
   }
 

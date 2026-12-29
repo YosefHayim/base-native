@@ -29,6 +29,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -102,11 +103,14 @@ export function ApprovalCard({
   const locale = useLocale()
   const timeScale = useTimeScale()
 
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [pressTime, setPressTime] = useState('')
   const [buttonsWidth, setButtonsWidth] = useState(0)
 
-  const shownValue = value ?? storedValue
   const shownLabels = useWords('approvalCard', englishWords, labels)
   const riskLabel = ownRiskLabel ?? pickRiskWords(risk, shownLabels)
   const answerWords = pickAnswerWords(shownValue, shownLabels)
@@ -159,12 +163,9 @@ export function ApprovalCard({
   }
 
   function answer(nextValue: ApprovalValue) {
-    setStoredValue(nextValue)
     setPressTime(readClock(locale))
 
-    if (onValueChange != null) {
-      onValueChange(nextValue)
-    }
+    changeValue(nextValue)
   }
 
   function handleApprove() {

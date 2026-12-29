@@ -29,6 +29,7 @@ import { MovingNumber } from './moving-number'
 import { ScreenButton } from './screen-button'
 import { Stepper } from './stepper'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export interface BuyBarLabels {
@@ -95,7 +96,7 @@ export function BuyBar({
   currency,
   onBuy,
   onTellMe,
-  amount: ownAmount,
+  amount: passedAmount,
   defaultAmount = 1,
   onAmountChange,
   inStock,
@@ -114,7 +115,11 @@ export function BuyBar({
   const keyboardTop = useKeyboardTop()
   const frameRef = useRef<ViewInstance>(null)
 
-  const [storedAmount, setStoredAmount] = useState(defaultAmount)
+  const [currentAmount, setCurrentAmount] = useOwnValue(
+    passedAmount,
+    defaultAmount,
+    onAmountChange,
+  )
   const [moment, setMoment] = useState<BuyMoment>('idle')
   const [willBeTold, setWillBeTold] = useState(false)
   const [frameBottom, setFrameBottom] = useState(0)
@@ -124,7 +129,7 @@ export function BuyBar({
   const stock = { inStock, limitPerCustomer, amountInCart }
   const answer = readBuyAnswer(stock)
   const mostAmount = readMostAmount(stock)
-  const amount = keepBuyableAmount(ownAmount ?? storedAmount, mostAmount)
+  const amount = keepBuyableAmount(currentAmount, mostAmount)
   const oldPrice = readOldPrice(price, priceBefore)
   const isOpen = answer == 'open'
   const canTell = onTellMe != null
@@ -149,8 +154,7 @@ export function BuyBar({
 
   function changeAmount(nextAmount: number) {
     setMoment('idle')
-    setStoredAmount(nextAmount)
-    onAmountChange?.(nextAmount)
+    setCurrentAmount(nextAmount)
   }
 
   async function run(job: () => Promise<void> | void) {

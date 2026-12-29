@@ -38,6 +38,7 @@ import {
   type PickedAddress,
   useFoundAddress,
 } from './use-found-address'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { MapPoint } from './location-picker-points'
@@ -92,13 +93,11 @@ export function LocationPicker({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const words = useWords('locationPicker', englishLocationPickerWords, labels)
-  const [storedPoint, setStoredPoint] = useState(defaultValue)
+  const [point, goTo] = useOwnValue(value, defaultValue, onValueChange)
   const [isMoving, setIsMoving] = useState(false)
   const [myPlace, setMyPlace] = useState<MyPlace>('unknown')
 
   const moveCount = useRef(0)
-
-  const point = value ?? storedPoint
 
   // By a finger, by the keys, or by the app after a search.
   // biome-ignore lint/correctness/useExhaustiveDependencies: every new place counts
@@ -123,11 +122,6 @@ export function LocationPicker({
     }
 
     return children({ point, onMoveStart: lift, onMoveEnd: land })
-  }
-
-  function goTo(nextPoint: MapPoint) {
-    setStoredPoint(nextPoint)
-    onValueChange?.(nextPoint)
   }
 
   function lift() {

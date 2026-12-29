@@ -33,6 +33,7 @@ import {
 import { Text, TextInput } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useFieldFocus } from './use-field-focus'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useShare } from './use-spring'
 import { useWords } from './use-words'
@@ -128,8 +129,7 @@ export function SectionHeader({
     onSearchOpenChange,
   )
 
-  const [ownText, setOwnText] = useState('')
-  const text = searchText ?? ownText
+  const [text, changeText] = useOwnValue(searchText, '', onSearchTextChange)
   const hasSearch = onSearchTextChange != null
   // A search that hides part of the list never hides itself, also when the app
   // brings it back from the last visit.
@@ -197,11 +197,6 @@ export function SectionHeader({
     },
     [isOpen],
   )
-
-  function changeText(nextText: string) {
-    setOwnText(nextText)
-    onSearchTextChange?.(nextText)
-  }
 
   // Emptied by hand, the field stays for the next word.
   function typeText(nextText: string) {

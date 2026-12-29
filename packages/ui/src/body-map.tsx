@@ -33,6 +33,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -111,12 +112,14 @@ export function BodyMap({
   const rightLabel = words.rightLetter
   const levelLabels = ownLevelLabels ?? listLevelNames(levels, words)
   const looks = useLooks(describeLooks)
-  const [ownValue, setOwnValue] = useState(defaultValue)
-  const [ownSide, setOwnSide] = useState(defaultSide)
+  const [shownValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [shownSide, changeSide] = useOwnValue(side, defaultSide, onSideChange)
   const [touchedAreaId, setTouchedAreaId] = useState<BodyAreaId>()
   const [focusedAreaId, setFocusedAreaId] = useState<BodyAreaId>()
-  const shownValue = value ?? ownValue
-  const shownSide = side ?? ownSide
   const turn = useTurn(shownSide)
   const height = FIGURE_HEIGHTS[size]
   const figureSize = { height, width: height * WIDTH_PER_HEIGHT }
@@ -124,22 +127,15 @@ export function BodyMap({
   function markArea(areaId: BodyAreaId) {
     const nextValue = raiseLevel({ value: shownValue, areaId, levels })
 
-    setOwnValue(nextValue)
-
-    if (onValueChange != null) {
-      onValueChange(nextValue)
-    }
+    changeValue(nextValue)
   }
 
   function turnBody() {
     const nextSide = pickOtherSide(shownSide)
 
     setFocusedAreaId(undefined)
-    setOwnSide(nextSide)
 
-    if (onSideChange != null) {
-      onSideChange(nextSide)
-    }
+    changeSide(nextSide)
   }
 
   function findTouchedArea(event: GestureResponderEvent) {

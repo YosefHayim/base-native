@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useRef } from 'react'
 import {
   type AccessibilityActionEvent,
   type DimensionValue,
@@ -17,6 +17,7 @@ import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { keepBetween } from './keep-between'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { scrollsUpAndDown } from './web-touches'
 
 interface ImageComparisonProps {
@@ -68,11 +69,15 @@ export function ImageComparison({
 }: ImageComparisonProps) {
   const looks = useLooks(describeLooks)
   const direction = useDirection()
-  const [heldPercent, setHeldPercent] = useState(defaultValue)
+  const [currentPercent, setCurrentPercent] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const width = useRef(0)
   const drag = useRef<ComparisonDrag | null>(null)
 
-  const percent = keepInRange(value ?? heldPercent)
+  const percent = keepInRange(currentPercent)
   const spokenPercent = Math.round(percent)
 
   function changePercent(nextPercent: number) {
@@ -82,8 +87,7 @@ export function ImageComparison({
       return
     }
 
-    setHeldPercent(keptPercent)
-    onValueChange?.(keptPercent)
+    setCurrentPercent(keptPercent)
   }
 
   function rememberWidth(event: LayoutChangeEvent) {

@@ -1,4 +1,4 @@
-import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
+import { type ComponentRef, type ReactNode, useRef } from 'react'
 import {
   type AccessibilityActionEvent,
   type KeyDownEvent,
@@ -14,6 +14,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -115,17 +116,15 @@ export function NumberKeypad({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const keypadRef = useRef<ComponentRef<typeof View>>(null)
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
 
-  const shownValue = value ?? storedValue
   const hasDecimals = kind == 'amount' && extraKey == null
   const rowLooks = [looks.row, isRightToLeft && looks.rowKeptLeftToRight]
   const digitLooks = [looks.digit, pickDigitSize(size, looks)]
-
-  function changeValue(nextValue: string) {
-    setStoredValue(nextValue)
-    onValueChange?.(nextValue)
-  }
 
   function pressKey(key: string) {
     const nextValue = typeOnKeypad(shownValue, key, {

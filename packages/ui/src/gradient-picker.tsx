@@ -42,6 +42,7 @@ import { Bead, BeadThread, type PulledBead } from './gradient-picker-thread'
 import { Icon } from './icon'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type {
@@ -144,10 +145,13 @@ export function GradientPicker({
   const words = useWords('gradientPicker', englishWords, labels)
   const vibrate = useVibration()
 
-  const [storedGradient, setStoredGradient] = useState(function createFirst() {
-    return defaultValue ?? createGradient(colors)
-  })
-  const gradient = value ?? storedGradient
+  const [gradient, setGradient] = useOwnValue(
+    value,
+    function createFirst() {
+      return defaultValue ?? createGradient(colors)
+    },
+    onValueChange,
+  )
   const [chosenId, setChosenId] = useState(gradient.beads[0]?.id ?? '')
   const [held, setHeld] = useState<HeldBead | null>(null)
   const [lastPulledId, setLastPulledId] = useState('')
@@ -184,8 +188,7 @@ export function GradientPicker({
       return
     }
 
-    setStoredGradient(nextGradient)
-    onValueChange?.(nextGradient)
+    setGradient(nextGradient)
   }
 
   function changeBeads(beads: readonly GradientBead[]) {

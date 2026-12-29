@@ -22,6 +22,7 @@ import {
 import { Icon } from './icon'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { mixAmounts, useGlide } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { Flashcard } from './flashcards-card'
@@ -64,14 +65,17 @@ export function Flashcards({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const words = useWords('flashcards', englishFlashcardsWords, labels)
-  const [storedAnswers, setStoredAnswers] = useState(defaultValue)
+  const [answers, changeAnswers] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [returning, setReturning] = useState<FlashcardAnswer>()
   // Only the hard cards, after somebody chose to practice them again.
   const [practicedIds, setPracticedIds] = useState<readonly string[] | null>(
     null,
   )
 
-  const answers = value ?? storedAnswers
   const practicedCards = cards.filter(function isPracticed(card) {
     return practicedIds == null || practicedIds.includes(card.id)
   })
@@ -84,11 +88,6 @@ export function Flashcards({
   const canUndo =
     disabled == false &&
     dropLastAnswer(cardIds, answers).length < answers.length
-
-  function changeAnswers(nextAnswers: readonly FlashcardAnswer[]) {
-    setStoredAnswers(nextAnswers)
-    onValueChange?.(nextAnswers)
-  }
 
   function answer(id: string, knew: boolean) {
     const nextAnswers = [...answers, { id, knew }]

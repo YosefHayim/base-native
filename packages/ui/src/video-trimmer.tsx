@@ -20,6 +20,7 @@ import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton } from './play-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { FILM_HEIGHT, Film, writePercent } from './video-trimmer-film'
 import { FilmHandle, HANDLE_WIDTH, Playhead } from './video-trimmer-handle'
@@ -114,21 +115,28 @@ export function VideoTrimmer({
   const words = useWords('videoTrimmer', englishVideoTrimmerWords, labels)
   const vibrate = useVibration()
 
-  const [storedRange, setStoredRange] = useState(defaultValue)
-  const [storedPosition, setStoredPosition] = useState<number | null>(null)
-  const [storedPlaying, setStoredPlaying] = useState(false)
+  const [currentRange, changeRange] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [currentPosition, goTo] = useOwnValue(position, null, onPositionChange)
+  const [isPlaying, changePlaying] = useOwnValue(
+    playing,
+    false,
+    onPlayingChange,
+  )
   const [filmWidth, setFilmWidth] = useState(0)
   const [heldPart, setHeldPart] = useState<HeldPart | null>(null)
   const [chosenHandle, setChosenHandle] = useState<TrimHandle>('start')
   const drag = useRef<FilmDrag | null>(null)
 
   const limits = { duration, frameRate, minLength, maxLength }
-  const givenRange = value ?? storedRange ?? { start: 0, end: duration }
+  const givenRange = currentRange ?? { start: 0, end: duration }
   const range = fitRange(givenRange, limits)
-  const isPlaying = playing ?? storedPlaying
   const isLengthKnown = duration > 0
   const isLocked = disabled || isLengthKnown == false
-  const knownPosition = position ?? storedPosition ?? range.start
+  const knownPosition = currentPosition ?? range.start
   const shownPosition = keepInRange(knownPosition, range)
   const oneFrame = 1 / frameRate
 
@@ -148,16 +156,6 @@ export function VideoTrimmer({
     },
     [isCut, range.start, range.end],
   )
-
-  function changePlaying(nextPlaying: boolean) {
-    setStoredPlaying(nextPlaying)
-    onPlayingChange?.(nextPlaying)
-  }
-
-  function goTo(seconds: number) {
-    setStoredPosition(seconds)
-    onPositionChange?.(seconds)
-  }
 
   const isBefore = knownPosition < range.start - oneFrame
   const isAtEnd = knownPosition >= range.end - ROUNDING_ROOM
@@ -219,8 +217,7 @@ export function VideoTrimmer({
     }
 
     if (isSameRange(range, nextRange) == false) {
-      setStoredRange(nextRange)
-      onValueChange?.(nextRange)
+      changeRange(nextRange)
     }
 
     return stop

@@ -14,6 +14,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
 
@@ -98,22 +99,20 @@ export function SignaturePad({
     signed: signedLabel,
     notSigned: unsignedLabel,
   })
-  const [heldStrokes, setHeldStrokes] = useState(defaultValue)
+  const [strokes, changeStrokes] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [strokeInHand, setStrokeInHand] = useState<SignatureStroke>([])
   // The finger moves faster than the screen is drawn again, so every point goes
   // here first.
   const pointsInHand = useRef<SignaturePoint[]>([])
   const padSize = useRef<PadSize>({ width: 0, height: 0 })
 
-  const strokes = value ?? heldStrokes
   const isSigning = strokeInHand.length > 0
   const isEmpty = strokes.length == 0 && isSigning == false
   const isErasingBlocked = disabled || strokes.length == 0
-
-  function changeStrokes(nextStrokes: readonly SignatureStroke[]) {
-    setHeldStrokes(nextStrokes)
-    onValueChange?.(nextStrokes)
-  }
 
   function rememberPadSize(event: LayoutChangeEvent) {
     padSize.current = event.nativeEvent.layout

@@ -18,6 +18,7 @@ import { keepBetween } from './keep-between'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -107,12 +108,16 @@ export function MoodSlider({
     usual.great,
   ]
 
-  const [heldMood, setHeldMood] = useState(defaultValue)
+  const [currentMood, setCurrentMood] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isDragging, setIsDragging] = useState(false)
   const width = useRef(0)
   const drag = useRef<MoodDrag | null>(null)
 
-  const chosenMood = settleMood(value ?? heldMood, step)
+  const chosenMood = settleMood(currentMood, step)
   const motion = useFaceMotion(chosenMood, isDragging)
 
   const ballSide = BALL_SIDES[size]
@@ -137,8 +142,7 @@ export function MoodSlider({
     }
 
     vibrate('tick')
-    setHeldMood(settledMood)
-    onValueChange?.(settledMood)
+    setCurrentMood(settledMood)
   }
 
   function rememberWidth(event: LayoutChangeEvent) {

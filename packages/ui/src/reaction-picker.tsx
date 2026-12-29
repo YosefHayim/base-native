@@ -48,6 +48,7 @@ import {
   readStyleLeft,
   watchHeldClicks,
 } from './thumb-menu-page'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -121,7 +122,7 @@ export function ReactionPicker({
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
-  const [storedCounts, setStoredCounts] = useState(defaultValue)
+  const [counts, setCounts] = useOwnValue(value, defaultValue)
   const [picker, setPicker] = useState<OpenPicker | null>(null)
   const [highlightedSlot, setHighlightedSlot] = useState<number | null>(null)
   const [isFingerDown, setIsFingerDown] = useState(false)
@@ -137,7 +138,6 @@ export function ReactionPicker({
   const openedByThisPress = useRef(false)
   const isDimPressed = useRef(false)
 
-  const counts = value ?? storedCounts
   const mostChoices = Math.floor((screen.width - 28) / SLOT_SIZE) - 1
   const offeredReactions = reactions ?? listUsualReactions(words)
   const choices = offeredReactions.slice(0, mostChoices)
@@ -238,7 +238,7 @@ export function ReactionPicker({
   function give(emoji: string) {
     const nextCounts = giveReaction(counts, emoji)
 
-    setStoredCounts(nextCounts)
+    setCounts(nextCounts)
     onValueChange?.(nextCounts, emoji)
   }
 

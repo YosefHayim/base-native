@@ -61,6 +61,7 @@ import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -135,13 +136,13 @@ export function GroupedBars({
   const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
-  const [storedSpan, setStoredSpan] = useState(defaultSpan)
+  const [currentSpan, changeSpan] = useOwnValue(span, defaultSpan, onSpanChange)
   const shownWords = useWords('groupedBars', englishWords, words)
   const isStacked = layout == 'stacked'
   const labels = listLabels(series)
   const amounts = listAmounts(series)
   const slotCount = labels.length
-  const shownSpan = keepSpan(span ?? storedSpan, slotCount)
+  const shownSpan = keepSpan(currentSpan, slotCount)
   const shownWindow = toWindow(shownSpan)
 
   const shownSeries = series.map(function keepShown({ name, color, readings }) {
@@ -189,14 +190,6 @@ export function GroupedBars({
     label,
     writeSlot,
   })
-
-  function changeSpan(nextSpan: BarsSpan) {
-    setStoredSpan(nextSpan)
-
-    if (onSpanChange != null) {
-      onSpanChange(nextSpan)
-    }
-  }
 
   function measureWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)

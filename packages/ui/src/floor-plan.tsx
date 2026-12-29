@@ -26,6 +26,7 @@ import {
 } from './floor-plan-geometry'
 import { PlanTables } from './floor-plan-tables'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 // React Native's View types omit dir. React Native Web forwards it to the element.
@@ -144,16 +145,13 @@ export function FloorPlan({
     light: formatLight,
   })
   const looks = useLooks(describeLooks)
-  const [heldLights, setHeldLights] = useState(defaultValue)
-  const [heldChoice, setHeldChoice] = useState(defaultSelected)
+  const [lights, changeLights] = useOwnValue(value, defaultValue, onValueChange)
+  const [chosenId, changeChosenId] = useOwnValue(
+    selected,
+    defaultSelected,
+    onSelectedChange,
+  )
   const [levelsBeforeOff, setLevelsBeforeOff] = useState<FloorLights>({})
-
-  const lights = value ?? heldLights
-  let chosenId = heldChoice
-
-  if (selected !== undefined) {
-    chosenId = selected
-  }
 
   const drawnRooms = rooms.filter(function hasOutline(room) {
     return room.points.length > 2
@@ -175,8 +173,7 @@ export function FloorPlan({
       return
     }
 
-    setHeldChoice(id)
-    onSelectedChange?.(id)
+    changeChosenId(id)
   }
 
   function turnLight(roomId: string) {
@@ -191,8 +188,7 @@ export function FloorPlan({
 
     const nextLights = { ...lights, [roomId]: nextLevel }
 
-    setHeldLights(nextLights)
-    onValueChange?.(nextLights)
+    changeLights(nextLights)
   }
 
   function chooseOrClear(id: string) {

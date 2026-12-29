@@ -4,7 +4,6 @@ import {
   type RefObject,
   useEffect,
   useRef,
-  useState,
 } from 'react'
 import {
   AccessibilityInfo,
@@ -21,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 import type { VoiceOrbState } from './voice-orb-motion'
@@ -108,19 +108,18 @@ export function VoiceDrawingFrame({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const area = useRef<ComponentRef<typeof View>>(null)
-  const [storedState, setStoredState] = useState(defaultState)
-  const shownState = state ?? storedState
+  const [shownState, changeState] = useOwnValue(
+    state,
+    defaultState,
+    onStateChange,
+  )
   const side = DRAWING_SIDES[size]
   const pressSize = useAnimatedValue(1)
 
   function handlePress() {
     const nextState = pickStateAfterPress(shownState)
 
-    setStoredState(nextState)
-
-    if (onStateChange != null) {
-      onStateChange(nextState)
-    }
+    changeState(nextState)
   }
 
   function shrink() {

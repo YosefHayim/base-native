@@ -33,6 +33,7 @@ import {
 } from './envelope-timeline'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -107,9 +108,8 @@ export function Envelope({
   const closeLabel = words.putBack
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [isOpenByPress, setIsOpenByPress] = useState(defaultOpen)
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
-  const isOpen = open ?? isOpenByPress
 
   const openingTime = useAnimatedValue(Number(isOpen))
 
@@ -138,11 +138,7 @@ export function Envelope({
   function handlePress() {
     const isNowOpen = isOpen == false
 
-    setIsOpenByPress(isNowOpen)
-
-    if (onOpenChange != null) {
-      onOpenChange(isNowOpen)
-    }
+    changeOpen(isNowOpen)
   }
 
   function movePressDepth(depth: number) {

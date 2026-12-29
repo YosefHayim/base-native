@@ -33,6 +33,7 @@ import {
   type TimeZoneCity,
   writeTime,
 } from './time-zone-ribbon-hours'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -141,11 +142,14 @@ export function TimeZoneRibbon({
   const direction = useReadingDirection()
   const isMotionReduced = useReducedMotion()
 
-  const [heldValue, setHeldValue] = useState(defaultValue)
+  const [value, setValue] = useOwnValue(
+    passedValue,
+    defaultValue,
+    onValueChange,
+  )
   const [isDragging, setIsDragging] = useState(false)
   const [width, setWidth] = useState(0)
 
-  const value = passedValue ?? heldValue
   const latestValue = useRef(value)
   const drag = useRef<RibbonDrag | null>(null)
   const minutesAtLine = useAnimatedValue(value)
@@ -188,8 +192,7 @@ export function TimeZoneRibbon({
     }
 
     latestValue.current = nextValue
-    setHeldValue(nextValue)
-    onValueChange?.(nextValue)
+    setValue(nextValue)
   }
 
   function canDrag() {

@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   type TextStyle,
@@ -12,6 +12,7 @@ import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 
 type MenuChecked = boolean | 'indeterminate'
 
@@ -186,15 +187,10 @@ export function MenuRadioGroup({
   children,
   style,
 }: MenuRadioGroupProps) {
-  const [storedChoice, setStoredChoice] = useState<string | null>(null)
-
-  function pickChoice(choice: string) {
-    setStoredChoice(choice)
-    onValueChange?.(choice)
-  }
+  const [currentChoice, pickChoice] = useOwnValue(value, null, onValueChange)
 
   return (
-    <SharedChoice value={{ shownChoice: value ?? storedChoice, pickChoice }}>
+    <SharedChoice value={{ shownChoice: currentChoice, pickChoice }}>
       <MenuGroup style={style}>{children}</MenuGroup>
     </SharedChoice>
   )

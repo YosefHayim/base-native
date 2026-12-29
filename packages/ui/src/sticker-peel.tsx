@@ -34,6 +34,7 @@ import {
   type StickerDrop,
 } from './sticker-peel-sticker'
 import { englishStickerPeelWords, listPlaceWords } from './sticker-peel-words'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { PlacedSticker, StickerPlace } from './sticker-peel-rules'
@@ -122,7 +123,11 @@ export function StickerPeel({
   })
   const placeWords = listPlaceWords(words)
 
-  const [storedPlaced, setStoredPlaced] = useState(defaultPlaced)
+  const [shownPlaced, changePlaced] = useOwnValue(
+    placed,
+    defaultPlaced,
+    onPlacedChange,
+  )
   const [raised, setRaised] = useState<RaisedSticker>()
   const [arrival, setArrival] = useState<StickerArrival>()
   const [isAimedAtTarget, setIsAimedAtTarget] = useState(false)
@@ -132,7 +137,6 @@ export function StickerPeel({
   const sheetFrame = useRef<Frame>(NO_FRAME)
   const slotFrames = useRef(new Map<string, Frame>())
 
-  const shownPlaced = placed ?? storedPlaced
   const isFull = shownPlaced.length >= max
 
   const waitingStickers = stickers.filter(function isOnSheet(sticker) {
@@ -156,11 +160,6 @@ export function StickerPeel({
     })
 
     return sticker?.label ?? ''
-  }
-
-  function changePlaced(nextPlaced: PlacedSticker[]) {
-    setStoredPlaced(nextPlaced)
-    onPlacedChange?.(nextPlaced)
   }
 
   function describePlaced(sticker: PlacedSticker) {

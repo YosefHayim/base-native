@@ -39,6 +39,7 @@ import {
 } from './search-screen-words'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import {
   type SearchCall,
   useSearchAnswers,
@@ -86,7 +87,7 @@ const MOST_COMPLETIONS = 3
 export function SearchScreen({
   onSearch,
   onOpen,
-  recent: heldRecent,
+  recent: passedRecent,
   defaultRecent = [],
   onRecentChange,
   ideas = [],
@@ -105,11 +106,14 @@ export function SearchScreen({
   const words = useWords('searchScreen', englishSearchScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const [typed, setTyped] = useState(defaultSearch)
-  const [ownRecent, setOwnRecent] = useState(defaultRecent)
+  const [recent, keepRecent] = useOwnValue(
+    passedRecent,
+    defaultRecent,
+    onRecentChange,
+  )
   // Offered until a search is chosen.
   const [showsCompletions, setShowsCompletions] = useState(false)
   const page = useRef<ScrollViewInstance>(null)
-  const recent = heldRecent ?? ownRecent
   const { question, answered, isAnswered, hasFailed, askWhileTyping, askNow } =
     useSearchAnswers({ defaultSearch, defaultFilterIds, offline, onSearch })
 
@@ -126,11 +130,6 @@ export function SearchScreen({
     },
     [answered],
   )
-
-  function keepRecent(nextRecent: string[]) {
-    setOwnRecent(nextRecent)
-    onRecentChange?.(nextRecent)
-  }
 
   function type(nextTyped: string) {
     setTyped(nextTyped)

@@ -47,6 +47,7 @@ import {
   writePath,
 } from './tear-ticket-paper'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -132,8 +133,7 @@ export function TearTicket({
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
-  const [storedTorn, setStoredTorn] = useState(defaultTorn)
-  const isTorn = torn ?? storedTorn
+  const [isTorn, changeTorn] = useOwnValue(torn, defaultTorn, onTornChange)
 
   const [motion] = useState(function createTicketMotion() {
     return createMotion(isTorn)
@@ -216,11 +216,8 @@ export function TearTicket({
     }
 
     vibrate('success')
-    setStoredTorn(true)
 
-    if (onTornChange != null) {
-      onTornChange(true)
-    }
+    changeTorn(true)
   }
 
   function canTakeTouch() {

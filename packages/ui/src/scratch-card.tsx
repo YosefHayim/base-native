@@ -42,6 +42,7 @@ import {
   type ScratchCardSize,
   type ScratchPoint,
 } from './scratch-card-grid'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
@@ -111,10 +112,9 @@ export function ScratchCard({
   })
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const [storedRevealed, setStoredRevealed] = useState(defaultRevealed)
+  const [isRevealed, setIsRevealed] = useOwnValue(revealed, defaultRevealed)
   const contentPlace = useRef<ComponentRef<typeof View>>(null)
   const hasPressedButton = useRef(false)
-  const isRevealed = revealed ?? storedRevealed
 
   // The button goes away with the cover, so the keyboard and the screen reader
   // move on to what was under it.
@@ -131,7 +131,7 @@ export function ScratchCard({
 
   function reveal() {
     vibrate('success')
-    setStoredRevealed(true)
+    setIsRevealed(true)
     onReveal?.()
   }
 

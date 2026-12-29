@@ -39,6 +39,7 @@ import {
 } from './notification-stack-swipe'
 import { Text } from './text'
 import { glideEase } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -138,13 +139,13 @@ export function NotificationStack({
   const timeScale = useTimeScale()
   const firstCard = useRef<ComponentRef<typeof Pressable>>(null)
   const [pressCount, setPressCount] = useState(0)
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const [wantsOpen, setWantsOpen] = useOwnValue(open, defaultOpen)
   const [hasChanged, setHasChanged] = useState(false)
   const pileShift = useAnimatedValue(0)
 
   const count = notifications.length
   const isPile = count > 1
-  const isOpen = isPile && (open ?? storedOpen)
+  const isOpen = isPile && wantsOpen
   const cardHeight = CARD_HEIGHT * Math.max(1, fontScale)
   const height = readStackHeight({ count, isOpen, cardHeight })
   const listedNames = notifications.map(readName)
@@ -199,7 +200,7 @@ export function NotificationStack({
 
   function changeOpen(nextOpen: boolean) {
     setPressCount(pressCount + 1)
-    setStoredOpen(nextOpen)
+    setWantsOpen(nextOpen)
     onOpenChange?.(nextOpen)
   }
 
@@ -212,7 +213,7 @@ export function NotificationStack({
   }
 
   function removeAll() {
-    setStoredOpen(false)
+    setWantsOpen(false)
     onRemove?.(listedNames)
   }
 

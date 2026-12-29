@@ -35,6 +35,7 @@ import type { SharedWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -122,18 +123,12 @@ export function FeatureTour({
     defaultOpen,
     onOpenChange,
   )
-  const [heldStep, setHeldStep] = useState(defaultStep)
+  const [place, changeStep] = useOwnValue(step, defaultStep, onStepChange)
   const isMotionReduced = useReducedMotion()
   const isOnScreen = useIsOnScreen()
 
-  const place = step ?? heldStep
   const shownStep = steps[place]
   const isLastStep = place == steps.length - 1
-
-  function changeStep(nextStep: number) {
-    setHeldStep(nextStep)
-    onStepChange?.(nextStep)
-  }
 
   // The next time it opens, the tour starts from the beginning.
   function closeTour() {

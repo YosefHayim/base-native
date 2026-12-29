@@ -27,6 +27,7 @@ import type { Direction } from './direction'
 import { SharedDirection } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -129,7 +130,11 @@ export function ConfidenceText({
     dimWhatIsSure: filterLabel,
   })
   const [lines, setLines] = useState<readonly TextLine[]>([])
-  const [storedOpenPart, setStoredOpenPart] = useState(defaultOpenPart)
+  const [openPartIndex, changeOpenPart] = useOwnValue(
+    openPart,
+    defaultOpenPart,
+    onOpenPartChange,
+  )
   const { isOpen: isDimmed, changeOpen: changeDimmed } = useControlledOpen(
     dimmed,
     defaultDimmed,
@@ -137,7 +142,6 @@ export function ConfidenceText({
   )
   const dimming = useMovingNumber(Number(isDimmed), DIM_MILLISECONDS)
 
-  const openPartIndex = pickOpenPart(openPart, storedOpenPart)
   const shownPart = findMarkedPart(parts, openPartIndex)
   const hasMarkedPart = parts.some(isMarked)
   const wholeText = parts.map(readText).join('')
@@ -151,14 +155,6 @@ export function ConfidenceText({
 
   function rememberLines(event: TextLayoutEvent) {
     setLines(event.nativeEvent.lines)
-  }
-
-  function changeOpenPart(nextPartIndex: number | null) {
-    setStoredOpenPart(nextPartIndex)
-
-    if (onOpenPartChange != null) {
-      onOpenPartChange(nextPartIndex)
-    }
   }
 
   function toggleDimmed() {
@@ -484,18 +480,6 @@ function pickTextSize(size: ConfidenceTextSize, looks: Looks) {
     case 'lg':
       return looks.textLarge
   }
-}
-
-// null is an answer of the app too: it holds the note closed.
-function pickOpenPart(
-  heldPart: number | null | undefined,
-  storedPart: number | null,
-): number | null {
-  if (heldPart === undefined) {
-    return storedPart
-  }
-
-  return heldPart
 }
 
 function findMarkedPart(
