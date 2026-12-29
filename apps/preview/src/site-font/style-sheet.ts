@@ -1,13 +1,17 @@
-import arabicMedium from '../../assets/fonts/plex-arabic-medium.woff2'
-import arabicRegular from '../../assets/fonts/plex-arabic-regular.woff2'
-import arabicSemibold from '../../assets/fonts/plex-arabic-semibold.woff2'
-import hebrewMedium from '../../assets/fonts/plex-hebrew-medium.woff2'
-import hebrewRegular from '../../assets/fonts/plex-hebrew-regular.woff2'
-import hebrewSemibold from '../../assets/fonts/plex-hebrew-semibold.woff2'
-import latinLetters from '../../assets/fonts/plex-sans.woff2'
+import arabicBold from '../../assets/fonts/site-arabic-bold.woff2'
+import arabicMedium from '../../assets/fonts/site-arabic-medium.woff2'
+import arabicRegular from '../../assets/fonts/site-arabic-regular.woff2'
+import arabicSemibold from '../../assets/fonts/site-arabic-semibold.woff2'
+import hebrewBold from '../../assets/fonts/site-hebrew-bold.woff2'
+import hebrewMedium from '../../assets/fonts/site-hebrew-medium.woff2'
+import hebrewRegular from '../../assets/fonts/site-hebrew-regular.woff2'
+import hebrewSemibold from '../../assets/fonts/site-hebrew-semibold.woff2'
+import latinLetters from '../../assets/fonts/site-latin.woff2'
+import latinBold from '../../assets/fonts/site-latin-bold.woff2'
 
-// The font of the whole website: IBM Plex Sans with its Hebrew and Arabic. This
-// is the one place to change it. The kit keeps the font of the phone.
+// The font of the whole website: IBM Plex Sans with its Hebrew and Arabic, cut
+// down to our letters. This is the one place to change it. The kit keeps the
+// font of the phone.
 
 // Every page shows English letters at once, so this file starts to load first.
 export const firstFontFile = latinLetters
@@ -28,19 +32,26 @@ interface FontFace {
   letters: string
 }
 
-// A browser loads a file only when the page shows one of its letters. It joins
-// scripts of the same weight only, so English is listed for each weight too.
+// A browser loads a file only when the page shows one of its letters in that
+// weight. It joins scripts of the same weight only, so English is listed for
+// each weight too.
 const fontFaces: FontFace[] = [
   { file: latinLetters, weight: 400, letters: LATIN },
   { file: latinLetters, weight: 500, letters: LATIN },
   { file: latinLetters, weight: 600, letters: LATIN },
+  { file: latinBold, weight: 700, letters: LATIN },
   { file: hebrewRegular, weight: 400, letters: HEBREW },
   { file: hebrewMedium, weight: 500, letters: HEBREW },
   { file: hebrewSemibold, weight: 600, letters: HEBREW },
+  { file: hebrewBold, weight: 700, letters: HEBREW },
   { file: arabicRegular, weight: 400, letters: ARABIC },
   { file: arabicMedium, weight: 500, letters: ARABIC },
   { file: arabicSemibold, weight: 600, letters: ARABIC },
+  { file: arabicBold, weight: 700, letters: ARABIC },
 ]
+
+// An app shown on a device of the page keeps the titles of the kit.
+const SITE_TITLES = ':is(h1,h2):not([data-testid=app-screen] *)'
 
 export function createFontStyleSheet(): string {
   const loadedFaces = fontFaces.map(function writeFace({
@@ -56,8 +67,8 @@ export function createFontStyleSheet(): string {
     // Arial is exactly as wide, so nothing moves once the letters have loaded.
     `@font-face{font-family:"Site stand-in";src:local("Arial"),local("Liberation Sans");${LINE_SPACE}}`,
     ':root{--site-font:"Site","Site stand-in",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--site-title-weight:400}',
-    ':is(h1,h2){font-weight:var(--site-title-weight)!important;letter-spacing:-.032em!important}',
+    `${SITE_TITLES}{font-weight:var(--site-title-weight)!important;letter-spacing:-.032em!important}`,
     // Arabic letters are joined, and Hebrew ones already stand close.
-    ':is(h1,h2):dir(rtl){letter-spacing:0!important}',
+    `${SITE_TITLES}:dir(rtl){letter-spacing:0!important}`,
   ].join('')
 }
