@@ -121,6 +121,7 @@ import { helpScreenPlayground } from './playgrounds/help-screen'
 import { highlightTextPlayground } from './playgrounds/highlight-text'
 import { hintPlayground } from './playgrounds/hint'
 import { hoverCardPlayground } from './playgrounds/hover-card'
+import { hundredSquaresPlayground } from './playgrounds/hundred-squares'
 import { iconPlayground } from './playgrounds/icon'
 import { identityCheckScreenPlayground } from './playgrounds/identity-check-screen'
 import { illustrationsPlayground } from './playgrounds/illustrations'
@@ -172,6 +173,7 @@ import { miniPlayerPlayground } from './playgrounds/mini-player'
 import { mobileAppStoreButtonsPlayground } from './playgrounds/mobile-app-store-buttons'
 import { modelSelectorPlayground } from './playgrounds/model-selector'
 import { moneyFieldPlayground } from './playgrounds/money-field'
+import { moneyFlowPlayground } from './playgrounds/money-flow'
 import { monthPickerPlayground } from './playgrounds/month-picker'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
 import { morphButtonPlayground } from './playgrounds/morph-button'
@@ -225,6 +227,7 @@ import { questionsScreenPlayground } from './playgrounds/questions-screen'
 import { radarChartPlayground } from './playgrounds/radar-chart'
 import { radioGroupPlayground } from './playgrounds/radio-group'
 import { radioTunerPlayground } from './playgrounds/radio-tuner'
+import { rankedListPlayground } from './playgrounds/ranked-list'
 import { ratingPlayground } from './playgrounds/rating'
 import { reactionPickerPlayground } from './playgrounds/reaction-picker'
 import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
@@ -426,6 +429,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/price-range': priceRangePlayground,
   '/components/trend-line': trendLinePlayground,
   '/components/funnel-chart': funnelChartPlayground,
+  '/components/money-flow': moneyFlowPlayground,
+  '/components/hundred-squares': hundredSquaresPlayground,
+  '/components/ranked-list': rankedListPlayground,
   '/components/plan-comparison': planComparisonPlayground,
   '/components/notification-stack': notificationStackPlayground,
   '/components/glass': glassPlayground,

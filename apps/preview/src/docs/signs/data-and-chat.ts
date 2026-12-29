@@ -236,6 +236,31 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: wave,
   },
+  'money-flow': {
+    still: [line('M3.5 4v5.5M3.5 14.5V20M20.5 8v8')],
+    moving: [
+      line('M3.5 4c8.5 0 8.5 4 17 4M3.5 9.5c8.5 0 8.5 2.5 17 2.5'),
+      line('M3.5 14.5c8.5 0 8.5-2.5 17-2.5M3.5 20c8.5 0 8.5-4 17-4'),
+    ],
+    movement: draw,
+  },
+  'hundred-squares': {
+    still: [
+      box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 }),
+      line('M9.25 3.5v17M14.75 3.5v17M3.5 9.25h17M3.5 14.75h17'),
+    ],
+    moving: [dot(6.4, 6.4), dot(12, 6.4), dot(17.6, 6.4), dot(6.4, 12)],
+    movement: wave,
+  },
+  'ranked-list': {
+    still: [line('M3.5 4v16')],
+    moving: [
+      box({ x: 6.5, y: 4, width: 14.5, height: 4, corner: 1.75 }),
+      box({ x: 6.5, y: 10, width: 9.5, height: 4, corner: 1.75 }),
+      box({ x: 6.5, y: 16, width: 5, height: 4, corner: 1.75 }),
+    ],
+    movement: wave,
+  },
   'plan-comparison': {
     still: [
       box({ x: 3, y: 4, width: 8, height: 16, corner: 2.5 }),

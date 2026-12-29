@@ -73,6 +73,9 @@ export type CatalogueHref =
   | '/components/price-range'
   | '/components/trend-line'
   | '/components/funnel-chart'
+  | '/components/money-flow'
+  | '/components/hundred-squares'
+  | '/components/ranked-list'
   | '/components/plan-comparison'
   | '/components/notification-stack'
   | '/components/glass'
@@ -445,6 +448,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Price range', '/components/price-range'),
   createLiveCard('Trend line', '/components/trend-line'),
   createLiveCard('Funnel chart', '/components/funnel-chart'),
+  createLiveCard('Money flow', '/components/money-flow'),
+  createLiveCard('Hundred squares', '/components/hundred-squares'),
+  createLiveCard('Ranked list', '/components/ranked-list'),
   createLiveCard('Plan comparison', '/components/plan-comparison'),
   createLiveCard('Notification stack', '/components/notification-stack'),
   createLiveCard('Glass', '/components/glass'),
