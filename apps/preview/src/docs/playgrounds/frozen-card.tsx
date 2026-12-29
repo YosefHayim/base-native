@@ -29,5 +29,5 @@ export const frozenCardPlayground = createPlayground({
       />
     </FrozenCard>
   ),
-  leavesOut: ['defaultFrozen'],
+  leavesOut: ['defaultFrozen', 'cornerRadius'],
 })

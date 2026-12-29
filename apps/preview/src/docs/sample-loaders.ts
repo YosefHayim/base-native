@@ -443,6 +443,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/shredder'() {
     return (await import('./samples/shredder-sample')).ShredderSample
   },
+  async '/components/turning-medal'() {
+    return (await import('./samples/turning-medal-sample')).TurningMedalSample
+  },
   async '/components/location-picker'() {
     return (await import('./samples/location-picker-sample'))
       .LocationPickerSample

@@ -78,7 +78,8 @@ export function cutStrips(documentWidth: number): Strip[] {
         width,
         drift: fromMiddle * 1.1 + uneven * 4,
         degrees: -fromMiddle * 0.25 + uneven * 3.4,
-        fallsAt: ((stripNumber * 5) % STRIP_COUNT) * (MOST_FALL_DELAY / 12),
+        fallsAt:
+          (((stripNumber * 5) % STRIP_COUNT) / STRIP_COUNT) * MOST_FALL_DELAY,
       }
     },
   )

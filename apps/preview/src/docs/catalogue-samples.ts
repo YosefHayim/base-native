@@ -312,6 +312,7 @@ import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { TreemapSample } from './samples/treemap-sample'
 import { TrendLineSample } from './samples/trend-line-sample'
+import { TurningMedalSample } from './samples/turning-medal-sample'
 import { TwoFactorScreenSample } from './samples/two-factor-screen-sample'
 import { TypewriterSample } from './samples/typewriter-sample'
 import { TypingDotsSample } from './samples/typing-dots-sample'
@@ -469,6 +470,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/interval-timer': IntervalTimerSample,
   '/components/frozen-card': FrozenCardSample,
   '/components/shredder': ShredderSample,
+  '/components/turning-medal': TurningMedalSample,
   '/components/location-picker': LocationPickerSample,
   '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,

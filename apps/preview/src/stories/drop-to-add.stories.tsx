@@ -111,6 +111,8 @@ async function dropBetweenRows({ canvas }: PlayStep) {
 async function putPlusBack({ canvas }: PlayStep) {
   const plus = canvas.getByRole('button', { name: 'Add a row' })
 
+  const restingTop = plus.getBoundingClientRect().top
+
   fireEvent.mouseDown(plus, { buttons: 1, clientX: 300, clientY: 300 })
   fireEvent.mouseMove(plus, { buttons: 1, clientX: 300, clientY: 280 })
   await waitMilliseconds(16)
@@ -118,7 +120,9 @@ async function putPlusBack({ canvas }: PlayStep) {
   await waitMilliseconds(16)
   fireEvent.mouseUp(plus, { clientX: 300, clientY: 296 })
 
-  await waitMilliseconds(400)
+  await waitFor(function restsAgain() {
+    expect(plus.getBoundingClientRect().top).toBeCloseTo(restingTop, 0)
+  })
   await expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
 }
 
@@ -138,9 +142,13 @@ async function addWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 
 async function changeMind({ canvas, userEvent }: PlayStep) {
   canvas.getByRole('button', { name: 'Add a row' }).focus()
-  await userEvent.keyboard('{Enter}{ArrowUp}{Escape}')
+  await userEvent.keyboard('{Enter}{ArrowUp}')
+  await canvas.findByText('Place 3 of 4')
+  await userEvent.keyboard('{Escape}')
 
-  await waitMilliseconds(400)
+  await waitFor(function isCalledOff() {
+    expect(canvas.queryByText('Place 3 of 4')).toBeNull()
+  })
   await expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
 }
 

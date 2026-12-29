@@ -222,6 +222,18 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2200 },
   ],
+  'turning-medal': [
+    { wait: 600 },
+    {
+      pull: 'Your first marathon',
+      through: [
+        { x: 0.2, y: 0.5 },
+        { x: 0.45, y: 0.5 },
+        { x: 0.9, y: 0.5 },
+      ],
+    },
+    { wait: 2600 },
+  ],
   shredder: [
     { wait: 700 },
     {

@@ -792,6 +792,21 @@ export const language = createLanguage({
       like: 'Like',
       unlike: 'Unlike',
     },
+    dropToAdd: {
+      hint: 'Drag the plus to where it belongs',
+      placeHint: 'Press a row to add above it, or the plus to add here',
+      empty: 'Nothing here yet',
+      // Only heard, with a screen reader.
+      add: 'Add a row',
+      moveUp: 'One place up',
+      moveDown: 'One place down',
+      describePlace({ position, count }) {
+        return `Place ${position} of ${count}`
+      },
+      describeAdded({ position, count }) {
+        return `Added at place ${position} of ${count}`
+      },
+    },
     editProfileScreen: {
       title: 'Edit profile',
       line: 'This is what others see',
@@ -1054,6 +1069,13 @@ export const language = createLanguage({
       emailMissing: 'Type your email first',
       emailIncomplete: 'This email isn’t complete, like name@example.com',
       failed: 'That didn’t go through. Check your connection and try again.',
+    },
+    frozenCard: {
+      freeze: 'Freeze card',
+      thaw: 'Unfreeze card',
+      // Only heard, with a screen reader.
+      frozen: 'Frozen',
+      thawed: 'No longer frozen',
     },
     funnelChart: {
       ofEveryone: 'of everyone',
@@ -2527,6 +2549,14 @@ export const language = createLanguage({
       showMore: 'Show more',
       showLess: 'Show less',
     },
+    shredder: {
+      hint: 'Pull it into the slot',
+      letGoToKeep: 'Let go to take it back',
+      letGoToShred: 'Let go to shred it',
+      takeOut: 'Take it out',
+      shred: 'Shred',
+      shredded: 'Shredded',
+    },
     sidebar: {
       // Only heard, with a screen reader.
       toggleSidebar: 'Toggle sidebar',
@@ -2668,6 +2698,12 @@ export const language = createLanguage({
         return `${amount} free without it`
       },
       freeLabel: 'Free',
+    },
+    stepTray: {
+      // Only heard, with a screen reader.
+      describeStep({ position, count }) {
+        return `Step ${position} of ${count}`
+      },
     },
     stepper: {
       // Only heard, with a screen reader.
@@ -2862,6 +2898,10 @@ export const language = createLanguage({
       partsInside(count: number) {
         return `${count} parts inside`
       },
+    },
+    turningMedal: {
+      // Only heard, with a screen reader.
+      turn: 'Turn the medal over',
     },
     twoFactorScreen: {
       title: 'Add a second step',

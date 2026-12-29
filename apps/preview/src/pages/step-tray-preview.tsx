@@ -8,12 +8,12 @@ import copy from '@/copy/step-tray.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const dangerSteps: readonly StepTrayStep[] = copy.dangerSteps.map(
-  function nameTone(step) {
-    if (step.tone == null) {
-      return { ...step, tone: 'primary' }
+  function nameVariant(step) {
+    if (step.variant == null) {
+      return { ...step, variant: 'primary' }
     }
 
-    return { ...step, tone: 'destructive' }
+    return { ...step, variant: 'destructive' }
   },
 )
 

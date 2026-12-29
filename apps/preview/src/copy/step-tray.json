@@ -54,7 +54,7 @@
   "windowApi": "layout=\"window\"",
   "windowTrigger": "Pause deliveries",
   "dangerName": "Destructive end",
-  "dangerApi": "tone: 'destructive'",
+  "dangerApi": "variant: 'destructive'",
   "dangerSteps": [
     {
       "id": "check",
@@ -67,7 +67,7 @@
       "title": "This cannot be undone",
       "description": "All 214 photos leave everybody's phone.",
       "buttonLabel": "Close the album",
-      "tone": "destructive"
+      "variant": "destructive"
     }
   ],
   "longName": "Long words",
@@ -131,7 +131,7 @@
     {
       "name": "steps",
       "kind": "StepTrayStep[]",
-      "notes": "Each step has an id, a title and a buttonLabel. A description, content, tone, ready and waiting are up to you. Required."
+      "notes": "Each step has an id, a title and a buttonLabel. A description, content, variant, ready and waiting are up to you. Required."
     },
     {
       "name": "step",

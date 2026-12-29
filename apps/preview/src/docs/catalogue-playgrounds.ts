@@ -310,6 +310,7 @@ import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
 import { treemapPlayground } from './playgrounds/treemap'
 import { trendLinePlayground } from './playgrounds/trend-line'
+import { turningMedalPlayground } from './playgrounds/turning-medal'
 import { twoFactorScreenPlayground } from './playgrounds/two-factor-screen'
 import { typewriterPlayground } from './playgrounds/typewriter'
 import { typingDotsPlayground } from './playgrounds/typing-dots'
@@ -488,6 +489,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/interval-timer': intervalTimerPlayground,
   '/components/frozen-card': frozenCardPlayground,
   '/components/shredder': shredderPlayground,
+  '/components/turning-medal': turningMedalPlayground,
   '/components/location-picker': locationPickerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,

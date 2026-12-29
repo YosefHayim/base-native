@@ -26,7 +26,7 @@ export interface StepTrayStep {
   // Between the words and the button. The tray becomes as high as this needs.
   content?: ReactNode
   buttonLabel: string
-  tone?: 'primary' | 'destructive'
+  variant?: 'primary' | 'destructive'
   // Off while something is missing, such as an amount.
   ready?: boolean
   // On while the app is still working on this step.
@@ -165,7 +165,7 @@ export function StepTrayCard({
           onPress={onNext}
           size="lg"
           status={pickStatus(step)}
-          variant={step.tone ?? 'primary'}
+          variant={step.variant ?? 'primary'}
         />
       </CrossFade>
     </View>

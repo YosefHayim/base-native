@@ -386,6 +386,11 @@
       "kilobytes": 112,
       "needsSvg": true
     },
+    "npx touchmade add drop-to-add": {
+      "files": 37,
+      "kilobytes": 160,
+      "needsSvg": true
+    },
     "npx touchmade add dropdown-menu": {
       "files": 51,
       "kilobytes": 204,
@@ -535,6 +540,11 @@
       "files": 20,
       "kilobytes": 74,
       "needsSvg": false
+    },
+    "npx touchmade add frozen-card": {
+      "files": 58,
+      "kilobytes": 249,
+      "needsSvg": true
     },
     "npx touchmade add funnel-chart": {
       "files": 33,
@@ -1281,6 +1291,11 @@
       "kilobytes": 103,
       "needsSvg": true
     },
+    "npx touchmade add shredder": {
+      "files": 56,
+      "kilobytes": 262,
+      "needsSvg": true
+    },
     "npx touchmade add sidebar": {
       "files": 39,
       "kilobytes": 172,
@@ -1355,6 +1370,11 @@
       "files": 30,
       "kilobytes": 117,
       "needsSvg": false
+    },
+    "npx touchmade add step-tray": {
+      "files": 75,
+      "kilobytes": 294,
+      "needsSvg": true
     },
     "npx touchmade add stepper": {
       "files": 22,
@@ -1534,6 +1554,11 @@
     "npx touchmade add trend-line": {
       "files": 35,
       "kilobytes": 134,
+      "needsSvg": true
+    },
+    "npx touchmade add turning-medal": {
+      "files": 36,
+      "kilobytes": 154,
       "needsSvg": true
     },
     "npx touchmade add two-factor-screen": {

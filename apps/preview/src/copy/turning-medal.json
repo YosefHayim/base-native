@@ -1,0 +1,110 @@
+{
+  "title": "Turning medal",
+  "description": "A medal with weight. Push it and it spins, slows down and lies on one side. The record and the day are engraved on the back.",
+  "showcase": {
+    "heading": "Your first marathon",
+    "line": "42.2 km through Rotterdam in the rain",
+    "record": "3:41:08",
+    "date": "11 April 2027"
+  },
+  "gold": "#dba63f",
+  "silver": "#c3c8ce",
+  "bronze": "#b0713d",
+  "metalsTitle": "Metals",
+  "metalsNote": "Without a metal the medal takes the main color of your design.",
+  "designName": "Your design",
+  "designApi": "icon=\"trophy\"",
+  "swimLabel": "Fastest swim",
+  "swimRecord": "1:12.4",
+  "swimDate": "2 June 2027",
+  "goldName": "Gold",
+  "goldApi": "metal=\"#dba63f\"",
+  "silverName": "Silver",
+  "silverApi": "metal=\"#c3c8ce\"",
+  "silverLabel": "100 rides",
+  "silverRecord": "2,914 km",
+  "silverDate": "30 August 2027",
+  "bronzeName": "Bronze",
+  "bronzeApi": "metal=\"#b0713d\"",
+  "bronzeLabel": "Seven early mornings",
+  "bronzeRecord": "05:48",
+  "bronzeDate": "9 March 2027",
+  "stateTitle": "State",
+  "stateNote": "Arrow keys turn it left and right, and Enter turns it over.",
+  "backName": "Back first",
+  "backApi": "defaultSide=\"back\"",
+  "longName": "Long record",
+  "longApi": "record=\"1,248,300 steps\"",
+  "longLabel": "Most steps in a month",
+  "longRecord": "1,248,300 steps",
+  "longDate": "September and October 2027",
+  "smallName": "Small",
+  "smallApi": "size={96}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add turning-medal",
+  "manualImport": "import { TurningMedal } from 'touchmade/turning-medal'",
+  "codeSample": "import { TurningMedal } from 'touchmade/turning-medal'\n\nexport function MarathonMedal() {\n  return (\n    <TurningMedal\n      date=\"11 April 2027\"\n      icon=\"trophy\"\n      label=\"First marathon\"\n      metal=\"#dba63f\"\n      record=\"3:41:08\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "icon",
+      "kind": "IconName",
+      "notes": "The picture on the front. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the medal is for. A screen reader says it. Required."
+    },
+    {
+      "name": "record",
+      "kind": "string",
+      "notes": "Engraved large on the back. A longer one gets smaller letters and is never cut. Required."
+    },
+    {
+      "name": "date",
+      "kind": "string",
+      "notes": "Engraved below the record. Required."
+    },
+    {
+      "name": "metal",
+      "kind": "string",
+      "notes": "The metal, as a hex color. Default is the main color of your design."
+    },
+    {
+      "name": "size",
+      "kind": "number",
+      "notes": "The width of the medal. Default 180."
+    },
+    {
+      "name": "side",
+      "kind": "'front' | 'back'",
+      "notes": "The side that looks at the reader, when your app keeps it."
+    },
+    {
+      "name": "defaultSide",
+      "kind": "'front' | 'back'",
+      "notes": "The side at the start, when the medal keeps it. Default front."
+    },
+    {
+      "name": "onSideChange",
+      "kind": "(side: 'front' | 'back') => void",
+      "notes": "Runs when the medal will come to rest on its other side."
+    },
+    {
+      "name": "turnLabel",
+      "kind": "string",
+      "notes": "What a screen reader says a press does. Default Turn the medal over."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the medal still. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

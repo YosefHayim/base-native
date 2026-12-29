@@ -7,6 +7,7 @@ import Svg, {
   G,
   LinearGradient,
   Path,
+  RadialGradient,
   Rect,
   Stop,
 } from 'react-native-svg'
@@ -15,6 +16,11 @@ interface MetalProps {
   size: number
   degrees: number
   metal: string
+}
+
+interface GroundShadowProps {
+  size: number
+  widthShare: number
 }
 
 // How far the face stands from the middle of the medal, and how wide it looks.
@@ -138,6 +144,31 @@ export function Metal({ size, degrees, metal }: MetalProps) {
           strokeWidth={size * 0.014}
         />
       </G>
+    </Svg>
+  )
+}
+
+// On the ground below, as wide as the medal looks from here.
+export function GroundShadow({ size, widthShare }: GroundShadowProps) {
+  const shadowId = `turning-medal-shadow-${useId().replaceAll(':', '')}`
+  const height = size * 0.07
+  const across = size * (0.05 + widthShare * 0.32)
+
+  return (
+    <Svg height={height} viewBox={`0 0 ${size} ${height}`} width={size}>
+      <Defs>
+        <RadialGradient id={shadowId}>
+          <Stop offset={0} stopColor={SHADE} stopOpacity={0.3} />
+          <Stop offset={1} stopColor={SHADE} stopOpacity={0} />
+        </RadialGradient>
+      </Defs>
+      <Ellipse
+        cx={size / 2}
+        cy={height / 2}
+        fill={`url(#${shadowId})`}
+        rx={across}
+        ry={height / 2}
+      />
     </Svg>
   )
 }

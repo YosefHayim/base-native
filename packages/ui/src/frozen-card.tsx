@@ -29,8 +29,8 @@ const englishWords = {
   freeze: 'Freeze card',
   thaw: 'Unfreeze card',
   // Only heard, with a screen reader.
-  isFrozen: 'Frozen',
-  isThawed: 'No longer frozen',
+  frozen: 'Frozen',
+  thawed: 'No longer frozen',
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -130,12 +130,12 @@ export function FrozenCard({
 
     if (nextFrozen) {
       vibrate('tick')
-      setAnnouncement(words.isFrozen)
+      setAnnouncement(words.frozen)
       return
     }
 
     vibrate('success')
-    setAnnouncement(words.isThawed)
+    setAnnouncement(words.thawed)
   }
 
   function toggleFrozen() {
@@ -236,7 +236,7 @@ export function FrozenCard({
 
   if (isFrozen) {
     buttonLabel = words.thaw
-    spokenCard = `${label}, ${words.isFrozen}`
+    spokenCard = `${label}, ${words.frozen}`
   }
 
   return (

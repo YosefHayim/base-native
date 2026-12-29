@@ -8,7 +8,7 @@ import {
 } from './turning-medal-rules'
 
 function land(at: number, speed: number) {
-  return pickLandingHalfTurns({ turn: { at, speed }, halfTurnsBefore: 0 })
+  return pickLandingHalfTurns({ at, speed })
 }
 
 describe('letting go of the medal', () => {

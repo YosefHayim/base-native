@@ -648,6 +648,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M12 8.25v7.5M8.75 10.125l6.5 3.75M15.25 10.125l-6.5 3.75')],
     movement: draw,
   },
+  'turning-medal': {
+    still: [circle(12, 12, 8.75)],
+    moving: [line('M12 7.25v9.5M9 9.500v5M15 9.500v5')],
+    movement: slide({ x: 2.5, y: 0 }),
+  },
   shredder: {
     still: [line('M2.75 11.5h18.5'), line('M6.5 11.5V3.25h11v8.25')],
     moving: [
