@@ -1403,7 +1403,7 @@
     },
     "npx touchmade add shutter-wheel": {
       "files": 34,
-      "kilobytes": 124,
+      "kilobytes": 125,
       "needsSvg": true
     },
     "npx touchmade add sidebar": {
