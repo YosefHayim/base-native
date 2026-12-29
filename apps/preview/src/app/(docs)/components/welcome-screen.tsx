@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { welcomeScreenPlayground } from '@/docs/playgrounds/welcome-screen'
 import { describeWords } from '@/docs/screen-words'
-import { WelcomeScreenPreview } from '@/pages/welcome-screen-preview'
+import { WelcomeScreenExamples } from '@/pages/welcome-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function WelcomeScreenPage() {
       showcase={<AccountPhone startsAt="welcome" />}
       title={copy.title}
     >
-      <WelcomeScreenPreview />
+      <WelcomeScreenExamples />
     </ComponentPage>
   )
 }

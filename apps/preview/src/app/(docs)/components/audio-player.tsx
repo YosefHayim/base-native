@@ -2,7 +2,7 @@ import copy from '@/copy/audio-player.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { audioPlayerPlayground } from '@/docs/playgrounds/audio-player'
-import { AudioPlayerPreview } from '@/pages/audio-player-preview'
+import { AudioPlayerExamples } from '@/pages/audio-player-examples'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AudioPlayerPage() {
       showcase={<AudioPlayerShowcase />}
       title={copy.title}
     >
-      <AudioPlayerPreview />
+      <AudioPlayerExamples />
     </ComponentPage>
   )
 }

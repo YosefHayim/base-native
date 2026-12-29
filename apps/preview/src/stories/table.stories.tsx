@@ -17,7 +17,10 @@ import {
 } from 'touchmade/table'
 
 import copy from '@/copy/table.json'
-import { TableEmptyPreview, TableSelectionPreview } from '@/pages/table-preview'
+import {
+  TableEmptyExample,
+  TableSelectionExample,
+} from '@/pages/table-examples'
 
 interface InvoiceLine {
   invoice: string
@@ -440,7 +443,7 @@ function showCard() {
 }
 
 function showSelection() {
-  return <TableSelectionPreview />
+  return <TableSelectionExample />
 }
 
 function showSorted() {
@@ -456,7 +459,7 @@ function showProgress() {
 }
 
 function showEmptySearch() {
-  return <TableEmptyPreview />
+  return <TableEmptyExample />
 }
 
 function showFailed() {

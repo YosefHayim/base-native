@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { QrCodePreview } from '@/pages/qr-code-preview'
+import { QrCodeExamples } from '@/pages/qr-code-examples'
 
 const meta = {
   title: 'QR code',
-  component: QrCodePreview,
-} satisfies Meta<typeof QrCodePreview>
+  component: QrCodeExamples,
+} satisfies Meta<typeof QrCodeExamples>
 
 export default meta
 

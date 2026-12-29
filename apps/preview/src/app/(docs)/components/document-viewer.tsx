@@ -2,7 +2,7 @@ import copy from '@/copy/document-viewer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { documentViewerPlayground } from '@/docs/playgrounds/document-viewer'
-import { DocumentViewerPreview } from '@/pages/document-viewer-preview'
+import { DocumentViewerExamples } from '@/pages/document-viewer-examples'
 import { DocumentViewerShowcase } from '@/pages/document-viewer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DocumentViewerPage() {
       showcase={<DocumentViewerShowcase />}
       title={copy.title}
     >
-      <DocumentViewerPreview />
+      <DocumentViewerExamples />
     </ComponentPage>
   )
 }

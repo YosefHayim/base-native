@@ -2,7 +2,7 @@ import copy from '@/copy/shimmer-text.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { shimmerTextPlayground } from '@/docs/playgrounds/shimmer-text'
-import { ShimmerTextPreview } from '@/pages/shimmer-text-preview'
+import { ShimmerTextExamples } from '@/pages/shimmer-text-examples'
 import { ShimmerTextShowcase } from '@/pages/shimmer-text-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ShimmerTextPage() {
       showcase={<ShimmerTextShowcase />}
       title={copy.title}
     >
-      <ShimmerTextPreview />
+      <ShimmerTextExamples />
     </ComponentPage>
   )
 }

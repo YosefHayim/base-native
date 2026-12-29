@@ -2,7 +2,7 @@ import copy from '@/copy/glass.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { glassPlayground } from '@/docs/playgrounds/glass'
-import { GlassPreview } from '@/pages/glass-preview'
+import { GlassExamples } from '@/pages/glass-examples'
 import { GlassShowcase } from '@/pages/glass-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function GlassPage() {
       showcase={<GlassShowcase />}
       title={copy.title}
     >
-      <GlassPreview />
+      <GlassExamples />
     </ComponentPage>
   )
 }

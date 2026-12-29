@@ -21,8 +21,8 @@ import {
   IconToastPlate,
   ImageToastPlate,
   ProgressToastPlate,
-  WaitingSample,
-} from '@/pages/toast-preview'
+  WaitingExample,
+} from '@/pages/toast-examples'
 import { ToastShowcase } from '@/pages/toast-showcase'
 import { AppWithMotion } from '@/stories/app-with-motion'
 import { dragSlowly } from '@/stories/drag'
@@ -687,6 +687,6 @@ export const ArrivesInItsPlaceWhenItsButtonIsGone: Story = {
 }
 
 export const FailsThenTriesAgain: Story = {
-  render: WaitingSample,
+  render: WaitingExample,
   play: failThenTryAgain,
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/link-preview.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { linkPreviewPlayground } from '@/docs/playgrounds/link-preview'
-import { LinkPreviewPreview } from '@/pages/link-preview-preview'
+import { LinkPreviewExamples } from '@/pages/link-preview-examples'
 import { LinkPreviewShowcase } from '@/pages/link-preview-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LinkPreviewPage() {
       showcase={<LinkPreviewShowcase />}
       title={copy.title}
     >
-      <LinkPreviewPreview />
+      <LinkPreviewExamples />
     </ComponentPage>
   )
 }

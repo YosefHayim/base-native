@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/tilt-card.json'
-import { TiltCardPreview } from '@/pages/tilt-card-preview'
+import { TiltCardExamples } from '@/pages/tilt-card-examples'
 import { TiltCardShowcase } from '@/pages/tilt-card-showcase'
 
 const meta = {
@@ -65,7 +65,7 @@ function readTurn(insideCard: HTMLElement): number {
 }
 
 function showPreview() {
-  return <TiltCardPreview />
+  return <TiltCardExamples />
 }
 
 export const Pressed: Story = {

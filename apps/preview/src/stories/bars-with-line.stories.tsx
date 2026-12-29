@@ -4,13 +4,13 @@ import { BarsWithLine } from 'touchmade/bars-with-line'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/bars-with-line.json'
-import { BarsWithLinePreview } from '@/pages/bars-with-line-preview'
+import { BarsWithLineExamples } from '@/pages/bars-with-line-examples'
 import { BarsWithLineShowcase } from '@/pages/bars-with-line-showcase'
 
 const meta = {
   title: 'Bars with a line',
-  component: BarsWithLinePreview,
-} satisfies Meta<typeof BarsWithLinePreview>
+  component: BarsWithLineExamples,
+} satisfies Meta<typeof BarsWithLineExamples>
 
 export default meta
 

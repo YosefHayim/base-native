@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/radio-group.json'
-import { RadioGroupPreview } from '@/pages/radio-group-preview'
+import { RadioGroupExamples } from '@/pages/radio-group-examples'
 
 const meta = {
   title: 'Radio group',
-  component: RadioGroupPreview,
+  component: RadioGroupExamples,
   args: {
     orientation: 'vertical',
   },
-} satisfies Meta<typeof RadioGroupPreview>
+} satisfies Meta<typeof RadioGroupExamples>
 
 export default meta
 

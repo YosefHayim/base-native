@@ -2,7 +2,7 @@ import copy from '@/copy/context-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { contextMenuPlayground } from '@/docs/playgrounds/context-menu'
-import { ContextMenuPreview } from '@/pages/context-menu-preview'
+import { ContextMenuExamples } from '@/pages/context-menu-examples'
 import { ContextMenuShowcase } from '@/pages/context-menu-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ContextMenuPage() {
       showcase={<ContextMenuShowcase />}
       title={copy.title}
     >
-      <ContextMenuPreview />
+      <ContextMenuExamples />
     </ComponentPage>
   )
 }

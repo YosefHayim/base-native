@@ -2,7 +2,7 @@ import copy from '@/copy/show-more.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { showMorePlayground } from '@/docs/playgrounds/show-more'
-import { ShowMorePreview } from '@/pages/show-more-preview'
+import { ShowMoreExamples } from '@/pages/show-more-examples'
 import { ShowMoreShowcase } from '@/pages/show-more-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ShowMorePage() {
       showcase={<ShowMoreShowcase />}
       title={copy.title}
     >
-      <ShowMorePreview />
+      <ShowMoreExamples />
     </ComponentPage>
   )
 }

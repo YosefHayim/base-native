@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { problemScreenPlayground } from '@/docs/playgrounds/problem-screen'
 import { describeWords } from '@/docs/screen-words'
-import { ProblemScreenPreview } from '@/pages/problem-screen-preview'
+import { ProblemScreenExamples } from '@/pages/problem-screen-examples'
 import { ProblemScreenShowcase } from '@/pages/problem-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function ProblemScreenPage() {
       showcase={<ProblemScreenShowcase />}
       title={copy.title}
     >
-      <ProblemScreenPreview />
+      <ProblemScreenExamples />
     </ComponentPage>
   )
 }

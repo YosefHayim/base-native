@@ -2,7 +2,7 @@ import copy from '@/copy/mercury.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { mercuryPlayground } from '@/docs/playgrounds/mercury'
-import { MercuryPreview } from '@/pages/mercury-preview'
+import { MercuryExamples } from '@/pages/mercury-examples'
 import { MercuryShowcase } from '@/pages/mercury-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MercuryPage() {
       showcase={<MercuryShowcase />}
       title={copy.title}
     >
-      <MercuryPreview />
+      <MercuryExamples />
     </ComponentPage>
   )
 }

@@ -3,13 +3,13 @@ import { expect, waitFor } from 'storybook/test'
 import { ScatterChart } from 'touchmade/scatter-chart'
 
 import copy from '@/copy/scatter-chart.json'
-import { ScatterChartPreview } from '@/pages/scatter-chart-preview'
+import { ScatterChartExamples } from '@/pages/scatter-chart-examples'
 import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
 
 const meta = {
   title: 'Scatter chart',
-  component: ScatterChartPreview,
-} satisfies Meta<typeof ScatterChartPreview>
+  component: ScatterChartExamples,
+} satisfies Meta<typeof ScatterChartExamples>
 
 export default meta
 

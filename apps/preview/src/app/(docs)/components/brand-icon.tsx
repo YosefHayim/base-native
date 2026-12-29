@@ -2,7 +2,7 @@ import copy from '@/copy/brand-icon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { brandIconPlayground } from '@/docs/playgrounds/brand-icon'
-import { BrandIconPreview } from '@/pages/brand-icon-preview'
+import { BrandIconExamples } from '@/pages/brand-icon-examples'
 import { BrandIconShowcase } from '@/pages/brand-icon-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BrandIconPage() {
       showcase={<BrandIconShowcase />}
       title={copy.title}
     >
-      <BrandIconPreview />
+      <BrandIconExamples />
     </ComponentPage>
   )
 }

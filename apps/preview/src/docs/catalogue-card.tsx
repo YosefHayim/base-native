@@ -3,7 +3,7 @@ import { design } from 'touchmade/design'
 
 import type { CatalogueEntry } from './component-groups'
 import { docsColors } from './docs-colors'
-import { GallerySample } from './gallery-sample'
+import { GalleryCardPicture } from './gallery-card-picture'
 import { HoverLink } from './hover-link'
 
 interface CatalogueCardProps {
@@ -24,7 +24,7 @@ export function CatalogueCard({
       hoveredStyle={looks.hoveredCard}
       style={looks.card}
     >
-      <GallerySample
+      <GalleryCardPicture
         href={entry.href}
         isFarDown={isFarDown}
         isShownFirst={isShownFirst}

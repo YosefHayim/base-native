@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { checkEmailScreenPlayground } from '@/docs/playgrounds/check-email-screen'
 import { describeWords } from '@/docs/screen-words'
-import { CheckEmailScreenPreview } from '@/pages/check-email-screen-preview'
+import { CheckEmailScreenExamples } from '@/pages/check-email-screen-examples'
 import { CheckEmailScreenShowcase } from '@/pages/check-email-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function CheckEmailScreenPage() {
       showcase={<CheckEmailScreenShowcase />}
       title={copy.title}
     >
-      <CheckEmailScreenPreview />
+      <CheckEmailScreenExamples />
     </ComponentPage>
   )
 }

@@ -7,7 +7,7 @@ import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
-import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
+import { ToggleGroupExamples } from '@/pages/toggle-group-examples'
 import { wait } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
@@ -64,8 +64,8 @@ function showSpacedGroup() {
 
 const meta = {
   title: 'Toggle group',
-  component: ToggleGroupPreview,
-} satisfies Meta<typeof ToggleGroupPreview>
+  component: ToggleGroupExamples,
+} satisfies Meta<typeof ToggleGroupExamples>
 
 export default meta
 

@@ -28,7 +28,7 @@ const WATCHED_PARTS = [
   '#section-bar',
   '#stage-middle',
   '#stage-phones [data-testid=stage-phone]:not([inert]) [data-testid=device]',
-  '#examples [data-testid=sample-well]',
+  '#examples [data-testid=example-well]',
   '#api-reference',
   '#similar',
 ]

@@ -5,7 +5,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 
 import copy from '@/copy/confirm-slider.json'
-import { ConfirmSliderPreview } from '@/pages/confirm-slider-preview'
+import { ConfirmSliderExamples } from '@/pages/confirm-slider-examples'
 import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
 import { wait } from '@/stories/wait'
 
@@ -40,7 +40,7 @@ async function payByHoldingEnter({ canvas, userEvent }: PlayStep) {
 }
 
 function showExamples() {
-  return <ConfirmSliderPreview />
+  return <ConfirmSliderExamples />
 }
 
 async function deleteAlbum({ canvas, userEvent }: PlayStep) {

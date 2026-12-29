@@ -8,8 +8,8 @@ import {
 } from 'touchmade/developing-photo'
 
 import copy from '@/copy/developing-photo.json'
+import { DevelopingPhotoExamples } from '@/pages/developing-photo-examples'
 import { LighthousePicture } from '@/pages/developing-photo-lighthouse'
-import { DevelopingPhotoPreview } from '@/pages/developing-photo-preview'
 import { DevelopingPhotoShowcase } from '@/pages/developing-photo-showcase'
 
 const meta = {
@@ -279,7 +279,7 @@ export const BrokenPhotoOffersAnotherTry: Story = {
 
 export const FailedPictureComesBack: Story = {
   render: function renderPreview() {
-    return <DevelopingPhotoPreview />
+    return <DevelopingPhotoExamples />
   },
   play: bringBackFailedPicture,
 }

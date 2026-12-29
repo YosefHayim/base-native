@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
-import { MoneyFlowPreview } from '@/pages/money-flow-preview'
+import { MoneyFlowExamples } from '@/pages/money-flow-examples'
 import { MoneyFlowShowcase } from '@/pages/money-flow-showcase'
 
 const meta = {
@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function ExamplesStory() {
-  return <MoneyFlowPreview />
+  return <MoneyFlowExamples />
 }
 
 async function readRent({ canvas, userEvent }: PlayStep) {

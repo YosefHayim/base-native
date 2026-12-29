@@ -4,7 +4,7 @@ import { expect, waitFor } from 'storybook/test'
 import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
-import { LoadingCoverPreview } from '@/pages/loading-cover-preview'
+import { LoadingCoverExamples } from '@/pages/loading-cover-examples'
 import { LoadingCoverShowcase } from '@/pages/loading-cover-showcase'
 
 const meta = {
@@ -21,7 +21,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const ANSWER_TIME = { timeout: 5000 }
 
 function showPreview() {
-  return <LoadingCoverPreview />
+  return <LoadingCoverExamples />
 }
 
 async function changeFlight({ canvas, canvasElement, userEvent }: PlayStep) {

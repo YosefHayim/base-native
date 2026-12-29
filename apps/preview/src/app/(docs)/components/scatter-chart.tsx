@@ -2,7 +2,7 @@ import copy from '@/copy/scatter-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { scatterChartPlayground } from '@/docs/playgrounds/scatter-chart'
-import { ScatterChartPreview } from '@/pages/scatter-chart-preview'
+import { ScatterChartExamples } from '@/pages/scatter-chart-examples'
 import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ScatterChartPage() {
       showcase={<ScatterChartShowcase />}
       title={copy.title}
     >
-      <ScatterChartPreview />
+      <ScatterChartExamples />
     </ComponentPage>
   )
 }

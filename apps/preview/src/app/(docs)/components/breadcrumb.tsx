@@ -2,7 +2,7 @@ import copy from '@/copy/breadcrumb.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { breadcrumbPlayground } from '@/docs/playgrounds/breadcrumb'
-import { BreadcrumbPreview } from '@/pages/breadcrumb-preview'
+import { BreadcrumbExamples } from '@/pages/breadcrumb-examples'
 import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BreadcrumbPage() {
       showcase={<BreadcrumbShowcase />}
       title={copy.title}
     >
-      <BreadcrumbPreview />
+      <BreadcrumbExamples />
     </ComponentPage>
   )
 }

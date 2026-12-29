@@ -2,7 +2,7 @@ import copy from '@/copy/split-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { splitButtonPlayground } from '@/docs/playgrounds/split-button'
-import { SplitButtonPreview } from '@/pages/split-button-preview'
+import { SplitButtonExamples } from '@/pages/split-button-examples'
 import { SplitButtonShowcase } from '@/pages/split-button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SplitButtonPage() {
       showcase={<SplitButtonShowcase />}
       title={copy.title}
     >
-      <SplitButtonPreview />
+      <SplitButtonExamples />
     </ComponentPage>
   )
 }

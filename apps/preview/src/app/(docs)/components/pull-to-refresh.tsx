@@ -2,7 +2,7 @@ import copy from '@/copy/pull-to-refresh.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { pullToRefreshPlayground } from '@/docs/playgrounds/pull-to-refresh'
-import { PullToRefreshPreview } from '@/pages/pull-to-refresh-preview'
+import { PullToRefreshExamples } from '@/pages/pull-to-refresh-examples'
 import { PullToRefreshShowcase } from '@/pages/pull-to-refresh-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PullToRefreshPage() {
       }}
       title={copy.title}
     >
-      <PullToRefreshPreview />
+      <PullToRefreshExamples />
     </ComponentPage>
   )
 }

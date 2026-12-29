@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/shimmer-text.json'
-import { ShimmerTextPreview } from '@/pages/shimmer-text-preview'
+import { ShimmerTextExamples } from '@/pages/shimmer-text-examples'
 
 const meta = {
   title: 'Shimmer text',
-  component: ShimmerTextPreview,
-} satisfies Meta<typeof ShimmerTextPreview>
+  component: ShimmerTextExamples,
+} satisfies Meta<typeof ShimmerTextExamples>
 
 export default meta
 

@@ -4,12 +4,12 @@ import { expect } from 'storybook/test'
 import { DesignProvider } from 'touchmade/design-provider'
 import { FileIcon } from 'touchmade/file-icon'
 
-import { FileIconPreview } from '@/pages/file-icon-preview'
+import { FileIconExamples } from '@/pages/file-icon-examples'
 
 const meta = {
   title: 'File icon',
-  component: FileIconPreview,
-} satisfies Meta<typeof FileIconPreview>
+  component: FileIconExamples,
+} satisfies Meta<typeof FileIconExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/money-flow.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { moneyFlowPlayground } from '@/docs/playgrounds/money-flow'
-import { MoneyFlowPreview } from '@/pages/money-flow-preview'
+import { MoneyFlowExamples } from '@/pages/money-flow-examples'
 import { MoneyFlowShowcase } from '@/pages/money-flow-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MoneyFlowPage() {
       showcase={<MoneyFlowShowcase />}
       title={copy.title}
     >
-      <MoneyFlowPreview />
+      <MoneyFlowExamples />
     </ComponentPage>
   )
 }

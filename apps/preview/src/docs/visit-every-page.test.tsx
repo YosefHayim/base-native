@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import datePickerCopy from '@/copy/date-picker.json'
 
-import { catalogueSamples } from './catalogue-samples'
+import { catalogueCardPictures } from './catalogue-card-pictures'
 
 interface Visit {
   zone: string
@@ -46,8 +46,10 @@ vi.mock('./component-page', function replacePage() {
 const LOADING_MILLISECONDS = 120_000
 const LIMITED_PICKER = 'a date picker with a last day'
 
-// Every control has a sample, so a new one is tested by itself.
-const hrefs = Object.keys(catalogueSamples) as (keyof typeof catalogueSamples)[]
+// Every control has a card picture, so a new one is tested by itself.
+const hrefs = Object.keys(
+  catalogueCardPictures,
+) as (keyof typeof catalogueCardPictures)[]
 const visitedPages = new Map<Visit, DrawnPages>()
 
 const RealDateFormat = Intl.DateTimeFormat
@@ -96,7 +98,9 @@ async function drawAllPages(visit: Visit): Promise<DrawnPages> {
 
   const { DatePicker } = await import('touchmade/date-picker')
   const { DirectionProvider } = await import('touchmade/direction')
-  const { catalogueSamples: samples } = await import('./catalogue-samples')
+  const { catalogueCardPictures: samples } = await import(
+    './catalogue-card-pictures'
+  )
   const { cataloguePlaygrounds: playgrounds } = await import(
     './catalogue-playgrounds'
   )

@@ -2,7 +2,7 @@ import copy from '@/copy/prompt-suggestions.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { promptSuggestionsPlayground } from '@/docs/playgrounds/prompt-suggestions'
-import { PromptSuggestionsPreview } from '@/pages/prompt-suggestions-preview'
+import { PromptSuggestionsExamples } from '@/pages/prompt-suggestions-examples'
 import { PromptSuggestionsShowcase } from '@/pages/prompt-suggestions-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PromptSuggestionsPage() {
       showcase={<PromptSuggestionsShowcase />}
       title={copy.title}
     >
-      <PromptSuggestionsPreview />
+      <PromptSuggestionsExamples />
     </ComponentPage>
   )
 }

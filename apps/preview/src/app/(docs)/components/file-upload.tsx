@@ -2,7 +2,7 @@ import copy from '@/copy/file-upload.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { fileUploadPlayground } from '@/docs/playgrounds/file-upload'
-import { FileUploadPreview } from '@/pages/file-upload-preview'
+import { FileUploadExamples } from '@/pages/file-upload-examples'
 import { FileUploadShowcase } from '@/pages/file-upload-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FileUploadPage() {
       showcase={<FileUploadShowcase />}
       title={copy.title}
     >
-      <FileUploadPreview />
+      <FileUploadExamples />
     </ComponentPage>
   )
 }

@@ -4,13 +4,13 @@ import { expect, userEvent, within } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/chip-group.json'
-import { ChipGroupPreview } from '@/pages/chip-group-preview'
+import { ChipGroupExamples } from '@/pages/chip-group-examples'
 import { ChipGroupShowcase } from '@/pages/chip-group-showcase'
 
 const meta = {
   title: 'Chip group',
-  component: ChipGroupPreview,
-} satisfies Meta<typeof ChipGroupPreview>
+  component: ChipGroupExamples,
+} satisfies Meta<typeof ChipGroupExamples>
 
 export default meta
 

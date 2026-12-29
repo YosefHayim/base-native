@@ -2,7 +2,7 @@ import copy from '@/copy/confidence-text.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { confidenceTextPlayground } from '@/docs/playgrounds/confidence-text'
-import { ConfidenceTextPreview } from '@/pages/confidence-text-preview'
+import { ConfidenceTextExamples } from '@/pages/confidence-text-examples'
 import { ConfidenceTextShowcase } from '@/pages/confidence-text-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ConfidenceTextPage() {
       showcase={<ConfidenceTextShowcase />}
       title={copy.title}
     >
-      <ConfidenceTextPreview />
+      <ConfidenceTextExamples />
     </ComponentPage>
   )
 }

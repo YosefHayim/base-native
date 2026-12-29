@@ -2,7 +2,7 @@ import copy from '@/copy/dropdown-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dropdownMenuPlayground } from '@/docs/playgrounds/dropdown-menu'
-import { DropdownMenuPreview } from '@/pages/dropdown-menu-preview'
+import { DropdownMenuExamples } from '@/pages/dropdown-menu-examples'
 import { DropdownMenuShowcase } from '@/pages/dropdown-menu-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DropdownMenuPage() {
       showcase={<DropdownMenuShowcase />}
       title={copy.title}
     >
-      <DropdownMenuPreview />
+      <DropdownMenuExamples />
     </ComponentPage>
   )
 }

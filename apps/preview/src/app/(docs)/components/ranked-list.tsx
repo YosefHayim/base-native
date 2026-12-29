@@ -2,7 +2,7 @@ import copy from '@/copy/ranked-list.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { rankedListPlayground } from '@/docs/playgrounds/ranked-list'
-import { RankedListPreview } from '@/pages/ranked-list-preview'
+import { RankedListExamples } from '@/pages/ranked-list-examples'
 import { RankedListShowcase } from '@/pages/ranked-list-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RankedListPage() {
       showcase={<RankedListShowcase />}
       title={copy.title}
     >
-      <RankedListPreview />
+      <RankedListExamples />
     </ComponentPage>
   )
 }

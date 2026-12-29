@@ -2,7 +2,7 @@ import copy from '@/copy/message-scroller.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { messageScrollerPlayground } from '@/docs/playgrounds/message-scroller'
-import { MessageScrollerPreview } from '@/pages/message-scroller-preview'
+import { MessageScrollerExamples } from '@/pages/message-scroller-examples'
 import { MessageScrollerShowcase } from '@/pages/message-scroller-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MessageScrollerPage() {
       showcase={<MessageScrollerShowcase />}
       title={copy.title}
     >
-      <MessageScrollerPreview />
+      <MessageScrollerExamples />
     </ComponentPage>
   )
 }

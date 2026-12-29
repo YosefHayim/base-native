@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/parallax-header.json'
-import { ParallaxHeaderPreview } from '@/pages/parallax-header-preview'
+import { ParallaxHeaderExamples } from '@/pages/parallax-header-examples'
 import { ParallaxHeaderShowcase } from '@/pages/parallax-header-showcase'
 
 const meta = {
@@ -81,7 +81,7 @@ export const TitleLandsInTheBar: Story = {
 }
 
 export const YourOwnListDrivesTheHeader: Story = {
-  render: ParallaxHeaderPreview,
+  render: ParallaxHeaderExamples,
   play: scrollALongList,
 }
 

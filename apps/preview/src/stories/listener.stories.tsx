@@ -4,7 +4,7 @@ import { expect, fireEvent } from 'storybook/test'
 import { Listener } from 'touchmade/listener'
 
 import copy from '@/copy/listener.json'
-import { ListenerPreview } from '@/pages/listener-preview'
+import { ListenerExamples } from '@/pages/listener-examples'
 import { ListenerShowcase } from '@/pages/listener-showcase'
 import {
   stopsWithTheKeyboard,
@@ -59,7 +59,7 @@ async function lookAcrossTheRoom({ canvas, canvasElement }: PlayStep) {
 }
 
 function showPreview() {
-  return <ListenerPreview />
+  return <ListenerExamples />
 }
 
 function showInRoom() {

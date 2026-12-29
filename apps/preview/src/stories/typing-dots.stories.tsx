@@ -4,7 +4,7 @@ import { expect, waitFor } from 'storybook/test'
 import { TypingDots } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
-import { TypingDotsPreview } from '@/pages/typing-dots-preview'
+import { TypingDotsExamples } from '@/pages/typing-dots-examples'
 import { TypingDotsShowcase } from '@/pages/typing-dots-showcase'
 import { waitForTwoFrames } from '@/stories/wait'
 
@@ -52,7 +52,7 @@ async function stopWriting({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <TypingDotsPreview />
+  return <TypingDotsExamples />
 }
 
 const DAAN = [{ name: 'Daan' }]

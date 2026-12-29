@@ -2,7 +2,7 @@ import copy from '@/copy/live-pill.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { livePillPlayground } from '@/docs/playgrounds/live-pill'
-import { LivePillPreview } from '@/pages/live-pill-preview'
+import { LivePillExamples } from '@/pages/live-pill-examples'
 import { LivePillShowcase } from '@/pages/live-pill-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LivePillPage() {
       showcase={<LivePillShowcase />}
       title={copy.title}
     >
-      <LivePillPreview />
+      <LivePillExamples />
     </ComponentPage>
   )
 }

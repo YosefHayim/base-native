@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { PullToRefreshPreview } from '@/pages/pull-to-refresh-preview'
+import { PullToRefreshExamples } from '@/pages/pull-to-refresh-examples'
 
 const meta = {
   title: 'Pull to refresh',
-  component: PullToRefreshPreview,
-} satisfies Meta<typeof PullToRefreshPreview>
+  component: PullToRefreshExamples,
+} satisfies Meta<typeof PullToRefreshExamples>
 
 export default meta
 

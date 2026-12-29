@@ -2,7 +2,7 @@ import copy from '@/copy/voice-note.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { voiceNotePlayground } from '@/docs/playgrounds/voice-note'
-import { VoiceNotePreview } from '@/pages/voice-note-preview'
+import { VoiceNoteExamples } from '@/pages/voice-note-examples'
 import { VoiceNoteShowcase } from '@/pages/voice-note-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function VoiceNotePage() {
       showcase={<VoiceNoteShowcase />}
       title={copy.title}
     >
-      <VoiceNotePreview />
+      <VoiceNoteExamples />
     </ComponentPage>
   )
 }

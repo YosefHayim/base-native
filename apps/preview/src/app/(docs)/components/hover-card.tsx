@@ -2,7 +2,7 @@ import copy from '@/copy/hover-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { hoverCardPlayground } from '@/docs/playgrounds/hover-card'
-import { HoverCardPreview } from '@/pages/hover-card-preview'
+import { HoverCardExamples } from '@/pages/hover-card-examples'
 import { HoverCardShowcase } from '@/pages/hover-card-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function HoverCardPage() {
       showcase={<HoverCardShowcase />}
       title={copy.title}
     >
-      <HoverCardPreview />
+      <HoverCardExamples />
     </ComponentPage>
   )
 }

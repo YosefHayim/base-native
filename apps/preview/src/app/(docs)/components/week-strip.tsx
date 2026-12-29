@@ -2,7 +2,7 @@ import copy from '@/copy/week-strip.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { weekStripPlayground } from '@/docs/playgrounds/week-strip'
-import { WeekStripPreview } from '@/pages/week-strip-preview'
+import { WeekStripExamples } from '@/pages/week-strip-examples'
 import { WeekStripShowcase } from '@/pages/week-strip-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function WeekStripPage() {
       showcase={<WeekStripShowcase />}
       title={copy.title}
     >
-      <WeekStripPreview />
+      <WeekStripExamples />
     </ComponentPage>
   )
 }

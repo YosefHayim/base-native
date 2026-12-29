@@ -2,7 +2,7 @@ import copy from '@/copy/section-list.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sectionListPlayground } from '@/docs/playgrounds/section-list'
-import { SectionListPreview } from '@/pages/section-list-preview'
+import { SectionListExamples } from '@/pages/section-list-examples'
 import { SectionListShowcase } from '@/pages/section-list-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SectionListPage() {
       showcase={<SectionListShowcase />}
       title={copy.title}
     >
-      <SectionListPreview />
+      <SectionListExamples />
     </ComponentPage>
   )
 }

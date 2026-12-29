@@ -2,7 +2,7 @@ import copy from '@/copy/flock.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { flockPlayground } from '@/docs/playgrounds/flock'
-import { FlockPreview } from '@/pages/flock-preview'
+import { FlockExamples } from '@/pages/flock-examples'
 import { FlockShowcase } from '@/pages/flock-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function FlockPage() {
       showcase={<FlockShowcase />}
       title={copy.title}
     >
-      <FlockPreview />
+      <FlockExamples />
     </ComponentPage>
   )
 }

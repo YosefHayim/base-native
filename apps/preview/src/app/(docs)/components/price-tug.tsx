@@ -2,7 +2,7 @@ import copy from '@/copy/price-tug.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { priceTugPlayground } from '@/docs/playgrounds/price-tug'
-import { PriceTugPreview } from '@/pages/price-tug-preview'
+import { PriceTugExamples } from '@/pages/price-tug-examples'
 import { PriceTugShowcase } from '@/pages/price-tug-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PriceTugPage() {
       showcase={<PriceTugShowcase />}
       title={copy.title}
     >
-      <PriceTugPreview />
+      <PriceTugExamples />
     </ComponentPage>
   )
 }

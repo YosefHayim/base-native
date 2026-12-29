@@ -2,7 +2,7 @@ import copy from '@/copy/live-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { liveChartPlayground } from '@/docs/playgrounds/live-chart'
-import { LiveChartPreview } from '@/pages/live-chart-preview'
+import { LiveChartExamples } from '@/pages/live-chart-examples'
 import { LiveChartShowcase } from '@/pages/live-chart-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LiveChartPage() {
       showcase={<LiveChartShowcase />}
       title={copy.title}
     >
-      <LiveChartPreview />
+      <LiveChartExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/progress.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { progressPlayground } from '@/docs/playgrounds/progress'
-import { ProgressPreview } from '@/pages/progress-preview'
+import { ProgressExamples } from '@/pages/progress-examples'
 import { ProgressShowcase } from '@/pages/progress-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ProgressPage() {
       }}
       title={copy.title}
     >
-      <ProgressPreview />
+      <ProgressExamples />
     </ComponentPage>
   )
 }

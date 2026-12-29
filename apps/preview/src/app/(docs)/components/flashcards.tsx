@@ -2,7 +2,7 @@ import copy from '@/copy/flashcards.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { flashcardsPlayground } from '@/docs/playgrounds/flashcards'
-import { FlashcardsPreview } from '@/pages/flashcards-preview'
+import { FlashcardsExamples } from '@/pages/flashcards-examples'
 import { FlashcardsShowcase } from '@/pages/flashcards-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FlashcardsPage() {
       showcase={<FlashcardsShowcase />}
       title={copy.title}
     >
-      <FlashcardsPreview />
+      <FlashcardsExamples />
     </ComponentPage>
   )
 }

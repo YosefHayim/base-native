@@ -2,7 +2,7 @@ import copy from '@/copy/pagination.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { paginationPlayground } from '@/docs/playgrounds/pagination'
-import { PaginationPreview } from '@/pages/pagination-preview'
+import { PaginationExamples } from '@/pages/pagination-examples'
 import { PaginationShowcase } from '@/pages/pagination-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PaginationPage() {
       showcase={<PaginationShowcase />}
       title={copy.title}
     >
-      <PaginationPreview />
+      <PaginationExamples />
     </ComponentPage>
   )
 }

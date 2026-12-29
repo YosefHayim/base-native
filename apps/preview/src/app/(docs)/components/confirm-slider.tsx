@@ -2,7 +2,7 @@ import copy from '@/copy/confirm-slider.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { confirmSliderPlayground } from '@/docs/playgrounds/confirm-slider'
-import { ConfirmSliderPreview } from '@/pages/confirm-slider-preview'
+import { ConfirmSliderExamples } from '@/pages/confirm-slider-examples'
 import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function ConfirmSliderPage() {
       showcase={<ConfirmSliderShowcase />}
       title={copy.title}
     >
-      <ConfirmSliderPreview />
+      <ConfirmSliderExamples />
     </ComponentPage>
   )
 }

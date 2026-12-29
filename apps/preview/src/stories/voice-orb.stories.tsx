@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
 import copy from '@/copy/voice-orb.json'
-import { VoiceOrbPreview } from '@/pages/voice-orb-preview'
+import { VoiceOrbExamples } from '@/pages/voice-orb-examples'
 import { VoiceOrbShowcase } from '@/pages/voice-orb-showcase'
 import {
   listenAndRestByItself,
@@ -25,7 +25,7 @@ async function hearTheFirstWords(step: PlayStep) {
 }
 
 function showPreview() {
-  return <VoiceOrbPreview />
+  return <VoiceOrbExamples />
 }
 
 export const WordsFollowTheVoice: Story = {

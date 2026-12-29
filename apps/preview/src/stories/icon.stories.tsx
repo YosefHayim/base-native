@@ -5,7 +5,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { Icon, type IconName, listIconNames } from 'touchmade/icon'
 
 import copy from '@/copy/icon.json'
-import { IconPreview } from '@/pages/icon-preview'
+import { IconExamples } from '@/pages/icon-examples'
 import { IconShowcase } from '@/pages/icon-showcase'
 
 const meta = {
@@ -160,7 +160,7 @@ async function turnOnlyIconsThatFollowReading({ canvas }: PlayStep) {
 }
 
 export const Examples: Story = {
-  render: IconPreview,
+  render: IconExamples,
 }
 
 export const EveryLineIsEquallyThick: Story = {

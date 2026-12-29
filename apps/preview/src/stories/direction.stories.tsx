@@ -4,12 +4,12 @@ import { expect } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { Text } from 'touchmade/text'
 
-import { DirectionPreview } from '@/pages/direction-preview'
+import { DirectionExamples } from '@/pages/direction-examples'
 
 const meta = {
   title: 'Direction',
-  component: DirectionPreview,
-} satisfies Meta<typeof DirectionPreview>
+  component: DirectionExamples,
+} satisfies Meta<typeof DirectionExamples>
 
 export default meta
 

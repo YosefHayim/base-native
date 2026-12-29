@@ -2,7 +2,7 @@ import copy from '@/copy/card-wallet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { cardWalletPlayground } from '@/docs/playgrounds/card-wallet'
-import { CardWalletPreview } from '@/pages/card-wallet-preview'
+import { CardWalletExamples } from '@/pages/card-wallet-examples'
 import { CardWalletShowcase } from '@/pages/card-wallet-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CardWalletPage() {
       showcase={<CardWalletShowcase />}
       title={copy.title}
     >
-      <CardWalletPreview />
+      <CardWalletExamples />
     </ComponentPage>
   )
 }

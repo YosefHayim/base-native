@@ -2,7 +2,7 @@ import copy from '@/copy/card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { cardPlayground } from '@/docs/playgrounds/card'
-import { CardPreview } from '@/pages/card-preview'
+import { CardExamples } from '@/pages/card-examples'
 import { CardShowcase } from '@/pages/card-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function CardPage() {
       showcase={<CardShowcase />}
       title={copy.title}
     >
-      <CardPreview />
+      <CardExamples />
     </ComponentPage>
   )
 }

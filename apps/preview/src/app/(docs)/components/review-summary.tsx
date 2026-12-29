@@ -2,7 +2,7 @@ import copy from '@/copy/review-summary.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { reviewSummaryPlayground } from '@/docs/playgrounds/review-summary'
-import { ReviewSummaryPreview } from '@/pages/review-summary-preview'
+import { ReviewSummaryExamples } from '@/pages/review-summary-examples'
 import { ReviewSummaryShowcase } from '@/pages/review-summary-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ReviewSummaryPage() {
       showcase={<ReviewSummaryShowcase />}
       title={copy.title}
     >
-      <ReviewSummaryPreview />
+      <ReviewSummaryExamples />
     </ComponentPage>
   )
 }

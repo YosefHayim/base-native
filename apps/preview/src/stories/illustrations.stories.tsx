@@ -7,7 +7,7 @@ import { Illustration, IllustrationIcon } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 import { allScenes, readSceneTitle } from '@/docs/illustration-scenes'
-import { IllustrationsPreview } from '@/pages/illustrations-preview'
+import { IllustrationsExamples } from '@/pages/illustrations-examples'
 import { IllustrationsShowcase } from '@/pages/illustrations-showcase'
 
 interface StoryProps {
@@ -242,7 +242,7 @@ async function staysInItsFrame({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <IllustrationsPreview />
+  return <IllustrationsExamples />
 }
 
 function showCardWithPicture({ onOpen }: StoryProps) {

@@ -3,7 +3,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { BreathPacer } from 'touchmade/breath-pacer'
 
 import copy from '@/copy/breath-pacer.json'
-import { BreathPacerPreview } from '@/pages/breath-pacer-preview'
+import { BreathPacerExamples } from '@/pages/breath-pacer-examples'
 import { BreathPacerShowcase } from '@/pages/breath-pacer-showcase'
 import { wait } from '@/stories/wait'
 
@@ -54,7 +54,7 @@ function showQuiet() {
 }
 
 function showPreview() {
-  return <BreathPacerPreview />
+  return <BreathPacerExamples />
 }
 
 function forgetCalls() {

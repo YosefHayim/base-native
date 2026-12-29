@@ -3,7 +3,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { BuyBar } from 'touchmade/buy-bar'
 
 import copy from '@/copy/buy-bar.json'
-import { BuyBarPreview } from '@/pages/buy-bar-preview'
+import { BuyBarExamples } from '@/pages/buy-bar-examples'
 
 const meta = {
   title: 'Buy bar',
@@ -109,6 +109,6 @@ export const CartHasAll: Story = {
 
 export const EveryState: Story = {
   render: function showEveryState() {
-    return <BuyBarPreview />
+    return <BuyBarExamples />
   },
 }

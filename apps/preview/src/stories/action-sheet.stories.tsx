@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { ActionSheetPreview } from '@/pages/action-sheet-preview'
+import { ActionSheetExamples } from '@/pages/action-sheet-examples'
 
 const meta = {
   title: 'Action sheet',
-  component: ActionSheetPreview,
-} satisfies Meta<typeof ActionSheetPreview>
+  component: ActionSheetExamples,
+} satisfies Meta<typeof ActionSheetExamples>
 
 export default meta
 

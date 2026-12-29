@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/file-browser.json'
-import { FileBrowserPreview } from '@/pages/file-browser-preview'
+import { FileBrowserExamples } from '@/pages/file-browser-examples'
 import { FileBrowserShowcase } from '@/pages/file-browser-showcase'
 
 const meta = {
@@ -18,7 +18,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 type Canvas = PlayStep['canvas']
 
 function showExamples() {
-  return <FileBrowserPreview />
+  return <FileBrowserExamples />
 }
 
 function startsWith(words: string) {

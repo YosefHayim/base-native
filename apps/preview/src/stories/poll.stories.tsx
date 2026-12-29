@@ -3,7 +3,7 @@ import { expect, within } from 'storybook/test'
 import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
-import { PollPreview } from '@/pages/poll-preview'
+import { PollExamples } from '@/pages/poll-examples'
 import { PollShowcase } from '@/pages/poll-showcase'
 
 const meta = {
@@ -89,7 +89,7 @@ async function closesByItself({ canvas }: PlayStep) {
 }
 
 function showExamples() {
-  return <PollPreview />
+  return <PollExamples />
 }
 
 function showLastSecond() {

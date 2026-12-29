@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { helpScreenPlayground } from '@/docs/playgrounds/help-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { HelpScreenPreview } from '@/pages/help-screen-preview'
+import { HelpScreenExamples } from '@/pages/help-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function HelpScreenPage() {
       showcase={<SettingsPhone startsAt="help" />}
       title={copy.title}
     >
-      <HelpScreenPreview />
+      <HelpScreenExamples />
     </ComponentPage>
   )
 }

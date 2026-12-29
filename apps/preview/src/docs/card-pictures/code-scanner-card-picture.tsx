@@ -1,0 +1,29 @@
+import { StyleSheet } from 'react-native'
+import { CodeScanner } from 'touchmade/code-scanner'
+
+import copy from '@/copy/code-scanner.json'
+import { CodeScannerScene, findSceneCode } from '@/pages/code-scanner-scene'
+
+const CARD_PICTURE_WIDTH = 150
+
+export function CodeScannerCardPicture() {
+  return (
+    <CodeScanner
+      code={findSceneCode(CARD_PICTURE_WIDTH)}
+      entrance="none"
+      foundLabel={copy.sampleFound}
+      label={copy.sampleLabel}
+      status="found"
+      style={looks.scanner}
+    >
+      <CodeScannerScene lit ticket={copy.showcaseGuest} />
+    </CodeScanner>
+  )
+}
+
+const looks = StyleSheet.create({
+  scanner: {
+    width: CARD_PICTURE_WIDTH,
+    alignSelf: 'center',
+  },
+})

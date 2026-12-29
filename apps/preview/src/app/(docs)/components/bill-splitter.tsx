@@ -2,7 +2,7 @@ import copy from '@/copy/bill-splitter.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { billSplitterPlayground } from '@/docs/playgrounds/bill-splitter'
-import { BillSplitterPreview } from '@/pages/bill-splitter-preview'
+import { BillSplitterExamples } from '@/pages/bill-splitter-examples'
 import { BillSplitterShowcase } from '@/pages/bill-splitter-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BillSplitterPage() {
       showcase={<BillSplitterShowcase />}
       title={copy.title}
     >
-      <BillSplitterPreview />
+      <BillSplitterExamples />
     </ComponentPage>
   )
 }

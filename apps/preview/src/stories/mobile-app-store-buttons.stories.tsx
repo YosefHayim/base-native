@@ -3,13 +3,13 @@ import { expect } from 'storybook/test'
 import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
-import { MobileAppStoreButtonsPreview } from '@/pages/mobile-app-store-buttons-preview'
+import { MobileAppStoreButtonsExamples } from '@/pages/mobile-app-store-buttons-examples'
 import { MobileAppStoreButtonsShowcase } from '@/pages/mobile-app-store-buttons-showcase'
 
 const meta = {
   title: 'Mobile app store buttons',
-  component: MobileAppStoreButtonsPreview,
-} satisfies Meta<typeof MobileAppStoreButtonsPreview>
+  component: MobileAppStoreButtonsExamples,
+} satisfies Meta<typeof MobileAppStoreButtonsExamples>
 
 export default meta
 

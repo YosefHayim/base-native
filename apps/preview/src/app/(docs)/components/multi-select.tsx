@@ -2,7 +2,7 @@ import copy from '@/copy/multi-select.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { multiSelectPlayground } from '@/docs/playgrounds/multi-select'
-import { MultiSelectPreview } from '@/pages/multi-select-preview'
+import { MultiSelectExamples } from '@/pages/multi-select-examples'
 import { MultiSelectShowcase } from '@/pages/multi-select-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MultiSelectPage() {
       showcase={<MultiSelectShowcase />}
       title={copy.title}
     >
-      <MultiSelectPreview />
+      <MultiSelectExamples />
     </ComponentPage>
   )
 }

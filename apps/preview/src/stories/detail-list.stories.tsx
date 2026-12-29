@@ -3,12 +3,12 @@ import { expect, spyOn } from 'storybook/test'
 import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
-import { DetailListPreview } from '@/pages/detail-list-preview'
+import { DetailListExamples } from '@/pages/detail-list-examples'
 
 const meta = {
   title: 'Detail list',
-  component: DetailListPreview,
-} satisfies Meta<typeof DetailListPreview>
+  component: DetailListExamples,
+} satisfies Meta<typeof DetailListExamples>
 
 export default meta
 

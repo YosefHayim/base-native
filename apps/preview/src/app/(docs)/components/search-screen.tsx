@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { searchScreenPlayground } from '@/docs/playgrounds/search-screen'
 import { describeWords } from '@/docs/screen-words'
-import { SearchScreenPreview } from '@/pages/search-screen-preview'
+import { SearchScreenExamples } from '@/pages/search-screen-examples'
 import { SearchScreenShowcase } from '@/pages/search-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function SearchScreenPage() {
       showcase={<SearchScreenShowcase />}
       title={copy.title}
     >
-      <SearchScreenPreview />
+      <SearchScreenExamples />
     </ComponentPage>
   )
 }

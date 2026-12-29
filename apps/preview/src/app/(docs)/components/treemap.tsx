@@ -2,7 +2,7 @@ import copy from '@/copy/treemap.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { treemapPlayground } from '@/docs/playgrounds/treemap'
-import { TreemapPreview } from '@/pages/treemap-preview'
+import { TreemapExamples } from '@/pages/treemap-examples'
 import { TreemapShowcase } from '@/pages/treemap-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TreemapPage() {
       showcase={<TreemapShowcase />}
       title={copy.title}
     >
-      <TreemapPreview />
+      <TreemapExamples />
     </ComponentPage>
   )
 }

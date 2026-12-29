@@ -2,7 +2,7 @@ import copy from '@/copy/alert-dialog.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { alertDialogPlayground } from '@/docs/playgrounds/alert-dialog'
-import { AlertDialogPreview } from '@/pages/alert-dialog-preview'
+import { AlertDialogExamples } from '@/pages/alert-dialog-examples'
 import { AlertDialogShowcase } from '@/pages/alert-dialog-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AlertDialogPage() {
       showcase={<AlertDialogShowcase />}
       title={copy.title}
     >
-      <AlertDialogPreview layout="horizontal" />
+      <AlertDialogExamples layout="horizontal" />
     </ComponentPage>
   )
 }

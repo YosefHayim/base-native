@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { TagPreview } from '@/pages/tag-preview'
+import { TagExamples } from '@/pages/tag-examples'
 
 const meta = {
   title: 'Tag',
-  component: TagPreview,
-} satisfies Meta<typeof TagPreview>
+  component: TagExamples,
+} satisfies Meta<typeof TagExamples>
 
 export default meta
 

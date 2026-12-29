@@ -2,7 +2,7 @@ import copy from '@/copy/field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { fieldPlayground } from '@/docs/playgrounds/field'
-import { FieldPreview } from '@/pages/field-preview'
+import { FieldExamples } from '@/pages/field-examples'
 import { FieldShowcase } from '@/pages/field-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function FieldPage() {
       showcase={<FieldShowcase />}
       title={copy.title}
     >
-      <FieldPreview />
+      <FieldExamples />
     </ComponentPage>
   )
 }

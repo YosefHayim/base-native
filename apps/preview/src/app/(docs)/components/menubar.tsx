@@ -2,7 +2,7 @@ import copy from '@/copy/menubar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { menubarPlayground } from '@/docs/playgrounds/menubar'
-import { MenubarPreview } from '@/pages/menubar-preview'
+import { MenubarExamples } from '@/pages/menubar-examples'
 import { MenubarShowcase } from '@/pages/menubar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MenubarPage() {
       showcase={<MenubarShowcase />}
       title={copy.title}
     >
-      <MenubarPreview />
+      <MenubarExamples />
     </ComponentPage>
   )
 }

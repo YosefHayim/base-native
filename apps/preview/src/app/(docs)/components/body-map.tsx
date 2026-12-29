@@ -2,7 +2,7 @@ import copy from '@/copy/body-map.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { bodyMapPlayground } from '@/docs/playgrounds/body-map'
-import { BodyMapPreview } from '@/pages/body-map-preview'
+import { BodyMapExamples } from '@/pages/body-map-examples'
 import { BodyMapShowcase } from '@/pages/body-map-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function BodyMapPage() {
       showcase={<BodyMapShowcase />}
       title={copy.title}
     >
-      <BodyMapPreview />
+      <BodyMapExamples />
     </ComponentPage>
   )
 }

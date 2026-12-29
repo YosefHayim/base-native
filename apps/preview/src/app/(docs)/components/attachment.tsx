@@ -2,7 +2,7 @@ import copy from '@/copy/attachment.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { attachmentPlayground } from '@/docs/playgrounds/attachment'
-import { AttachmentPreview } from '@/pages/attachment-preview'
+import { AttachmentExamples } from '@/pages/attachment-examples'
 import { AttachmentShowcase } from '@/pages/attachment-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AttachmentPage() {
       showcase={<AttachmentShowcase />}
       title={copy.title}
     >
-      <AttachmentPreview />
+      <AttachmentExamples />
     </ComponentPage>
   )
 }

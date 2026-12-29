@@ -133,18 +133,18 @@ const barRules = [
   '#docs-scroller{overscroll-behavior:none}',
 ]
 
-// The tiles of the examples, for every window. See sample-cell-width.ts.
+// The tiles of the examples, for every window. See example-cell-width.ts.
 const sampleRules = [
-  '[data-testid^=sample-cell-]{width:100%}',
-  '[data-testid=sample-cell-gallery]{width:50%}',
-  '@media (width >= 640px){[data-testid=sample-cell-third],[data-testid=sample-cell-gallery]{width:33.333%}[data-testid=sample-cell-half],[data-testid=sample-cell-quarter]{width:50%}}',
-  '@media (width >= 1240px){[data-testid=sample-cell-quarter]{width:25%}}',
+  '[data-testid^=example-cell-]{width:100%}',
+  '[data-testid=example-cell-gallery]{width:50%}',
+  '@media (width >= 640px){[data-testid=example-cell-third],[data-testid=example-cell-gallery]{width:33.333%}[data-testid=example-cell-half],[data-testid=example-cell-quarter]{width:50%}}',
+  '@media (width >= 1240px){[data-testid=example-cell-quarter]{width:25%}}',
 ]
 
 const pageEndRules = [
   '@media (width >= 960px){#installation{flex:5 1 0}#usage{flex:6 1 0}}',
   // Every example stands on a small stage of its own.
-  '#examples [data-testid=sample-well]{background:radial-gradient(70% 90% at 50% 20%,var(--docs-exampleLight),transparent 78%),var(--docs-exampleWall)}',
+  '#examples [data-testid=example-well]{background:radial-gradient(70% 90% at 50% 20%,var(--docs-exampleLight),transparent 78%),var(--docs-exampleWall)}',
   // The question stands beside its answer, on the column of the setting names.
   '@media (width >= 960px){#answers [data-testid=answer]{display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);column-gap:20px}}',
   '#answers [data-testid=answer-words]{text-wrap:pretty}',

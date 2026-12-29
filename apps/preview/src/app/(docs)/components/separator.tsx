@@ -2,7 +2,7 @@ import copy from '@/copy/separator.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { separatorPlayground } from '@/docs/playgrounds/separator'
-import { SeparatorPreview } from '@/pages/separator-preview'
+import { SeparatorExamples } from '@/pages/separator-examples'
 import { SeparatorShowcase } from '@/pages/separator-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SeparatorPage() {
       showcase={<SeparatorShowcase />}
       title={copy.title}
     >
-      <SeparatorPreview />
+      <SeparatorExamples />
     </ComponentPage>
   )
 }

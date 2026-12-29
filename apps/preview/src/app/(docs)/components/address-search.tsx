@@ -3,7 +3,7 @@ import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { addressSearchPlayground } from '@/docs/playgrounds/address-search'
-import { AddressSearchPreview } from '@/pages/address-search-preview'
+import { AddressSearchExamples } from '@/pages/address-search-examples'
 import { AddressSearchShowcase } from '@/pages/address-search-showcase'
 
 export function generateMetadata() {
@@ -29,7 +29,7 @@ export default function AddressSearchPage() {
       showcase={<AddressSearchShowcase />}
       title={copy.title}
     >
-      <AddressSearchPreview />
+      <AddressSearchExamples />
     </ComponentPage>
   )
 }

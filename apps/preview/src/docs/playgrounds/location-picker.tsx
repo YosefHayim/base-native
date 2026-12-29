@@ -5,7 +5,7 @@ import copy from '@/copy/location-picker.json'
 import {
   failToFindAddress,
   findNoAddress,
-} from '@/pages/location-picker-preview'
+} from '@/pages/location-picker-examples'
 
 import { waitLikeANetwork } from '../example-app'
 import { createPlayground, runsLine } from '../playground-section/playground'

@@ -4,7 +4,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
-import { ThinkingTrailPreview } from '@/pages/thinking-trail-preview'
+import { ThinkingTrailExamples } from '@/pages/thinking-trail-examples'
 import { ThinkingTrailShowcase } from '@/pages/thinking-trail-showcase'
 
 const meta = {
@@ -127,7 +127,7 @@ function showRightToLeft() {
 }
 
 function showPreview() {
-  return <ThinkingTrailPreview />
+  return <ThinkingTrailExamples />
 }
 
 export const FoldsWhenDoneAndOpensAgain: Story = {

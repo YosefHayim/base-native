@@ -10,7 +10,7 @@ import {
 } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
-import { CommentThreadPreview } from '@/pages/comment-thread-preview'
+import { CommentThreadExamples } from '@/pages/comment-thread-examples'
 import { CommentThreadShowcase } from '@/pages/comment-thread-showcase'
 import { wait } from '@/stories/wait'
 
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function showExamples() {
-  return <CommentThreadPreview />
+  return <CommentThreadExamples />
 }
 
 async function answerAndResolve({ canvas, userEvent }: PlayStep) {

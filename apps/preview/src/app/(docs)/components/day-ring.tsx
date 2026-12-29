@@ -2,7 +2,7 @@ import copy from '@/copy/day-ring.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dayRingPlayground } from '@/docs/playgrounds/day-ring'
-import { DayRingPreview } from '@/pages/day-ring-preview'
+import { DayRingExamples } from '@/pages/day-ring-examples'
 import { DayRingShowcase } from '@/pages/day-ring-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DayRingPage() {
       showcase={<DayRingShowcase />}
       title={copy.title}
     >
-      <DayRingPreview />
+      <DayRingExamples />
     </ComponentPage>
   )
 }

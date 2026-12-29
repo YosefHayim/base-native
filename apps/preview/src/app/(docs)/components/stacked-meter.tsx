@@ -2,7 +2,7 @@ import copy from '@/copy/stacked-meter.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { stackedMeterPlayground } from '@/docs/playgrounds/stacked-meter'
-import { StackedMeterPreview } from '@/pages/stacked-meter-preview'
+import { StackedMeterExamples } from '@/pages/stacked-meter-examples'
 import { StackedMeterShowcase } from '@/pages/stacked-meter-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function StackedMeterPage() {
       showcase={<StackedMeterShowcase />}
       title={copy.title}
     >
-      <StackedMeterPreview />
+      <StackedMeterExamples />
     </ComponentPage>
   )
 }

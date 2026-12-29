@@ -2,7 +2,7 @@ import copy from '@/copy/inline-cta.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { inlineCtaPlayground } from '@/docs/playgrounds/inline-cta'
-import { InlineCtaPreview } from '@/pages/inline-cta-preview'
+import { InlineCtaExamples } from '@/pages/inline-cta-examples'
 import { InlineCtaShowcase } from '@/pages/inline-cta-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function InlineCtaPage() {
       showcase={<InlineCtaShowcase />}
       title={copy.title}
     >
-      <InlineCtaPreview />
+      <InlineCtaExamples />
     </ComponentPage>
   )
 }

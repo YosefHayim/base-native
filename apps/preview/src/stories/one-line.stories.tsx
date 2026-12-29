@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/one-line.json'
-import { OneLinePreview } from '@/pages/one-line-preview'
+import { OneLineExamples } from '@/pages/one-line-examples'
 import { OneLineShowcase } from '@/pages/one-line-showcase'
 import {
   listenAndRestByItself,
@@ -37,7 +37,7 @@ async function writeTheCard(step: PlayStep) {
 }
 
 function showPreview() {
-  return <OneLinePreview />
+  return <OneLineExamples />
 }
 
 export const WritesTheCard: Story = {

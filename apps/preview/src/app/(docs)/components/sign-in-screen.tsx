@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { signInScreenPlayground } from '@/docs/playgrounds/sign-in-screen'
 import { describeWords } from '@/docs/screen-words'
-import { SignInScreenPreview } from '@/pages/sign-in-screen-preview'
+import { SignInScreenExamples } from '@/pages/sign-in-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function SignInScreenPage() {
       showcase={<AccountPhone startsAt="sign-in" />}
       title={copy.title}
     >
-      <SignInScreenPreview />
+      <SignInScreenExamples />
     </ComponentPage>
   )
 }

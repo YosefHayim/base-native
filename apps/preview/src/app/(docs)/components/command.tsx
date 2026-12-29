@@ -2,7 +2,7 @@ import copy from '@/copy/command.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { commandPlayground } from '@/docs/playgrounds/command'
-import { CommandPreview } from '@/pages/command-preview'
+import { CommandExamples } from '@/pages/command-examples'
 import { CommandShowcase } from '@/pages/command-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CommandPage() {
       showcase={<CommandShowcase />}
       title={copy.title}
     >
-      <CommandPreview />
+      <CommandExamples />
     </ComponentPage>
   )
 }

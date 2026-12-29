@@ -5,7 +5,7 @@ import { OrderSummary } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
 import { checkPotteryCode } from '@/pages/coupon-field-shop'
-import { OrderSummaryPreview } from '@/pages/order-summary-preview'
+import { OrderSummaryExamples } from '@/pages/order-summary-examples'
 import { potteryLines } from '@/pages/order-summary-products'
 import { OrderSummaryShowcase } from '@/pages/order-summary-showcase'
 
@@ -110,7 +110,7 @@ function showWithOwnCoupon() {
 }
 
 function showPreview() {
-  return <OrderSummaryPreview />
+  return <OrderSummaryExamples />
 }
 
 export const TotalFollowsTheOrder: Story = {

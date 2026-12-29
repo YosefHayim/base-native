@@ -2,7 +2,7 @@ import copy from '@/copy/one-line.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { oneLinePlayground } from '@/docs/playgrounds/one-line'
-import { OneLinePreview } from '@/pages/one-line-preview'
+import { OneLineExamples } from '@/pages/one-line-examples'
 import { OneLineShowcase } from '@/pages/one-line-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function OneLinePage() {
       showcase={<OneLineShowcase />}
       title={copy.title}
     >
-      <OneLinePreview />
+      <OneLineExamples />
     </ComponentPage>
   )
 }

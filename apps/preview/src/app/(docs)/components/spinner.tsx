@@ -2,7 +2,7 @@ import copy from '@/copy/spinner.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { spinnerPlayground } from '@/docs/playgrounds/spinner'
-import { SpinnerPreview } from '@/pages/spinner-preview'
+import { SpinnerExamples } from '@/pages/spinner-examples'
 import { SpinnerShowcase } from '@/pages/spinner-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SpinnerPage() {
       }}
       title={copy.title}
     >
-      <SpinnerPreview />
+      <SpinnerExamples />
     </ComponentPage>
   )
 }

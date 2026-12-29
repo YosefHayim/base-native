@@ -2,7 +2,7 @@ import copy from '@/copy/metric.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { metricPlayground } from '@/docs/playgrounds/metric'
-import { MetricPreview } from '@/pages/metric-preview'
+import { MetricExamples } from '@/pages/metric-examples'
 import { MetricShowcase } from '@/pages/metric-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MetricPage() {
       showcase={<MetricShowcase />}
       title={copy.title}
     >
-      <MetricPreview />
+      <MetricExamples />
     </ComponentPage>
   )
 }

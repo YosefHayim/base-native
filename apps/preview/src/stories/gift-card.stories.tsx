@@ -3,7 +3,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { GiftCard } from 'touchmade/gift-card'
 
 import copy from '@/copy/gift-card.json'
-import { GiftCardPreview } from '@/pages/gift-card-preview'
+import { GiftCardExamples } from '@/pages/gift-card-examples'
 
 const meta = {
   title: 'Gift card',
@@ -72,6 +72,6 @@ export const Ended: Story = {
 
 export const EveryState: Story = {
   render: function showEveryState() {
-    return <GiftCardPreview />
+    return <GiftCardExamples />
   },
 }

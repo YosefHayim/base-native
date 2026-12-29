@@ -6,16 +6,16 @@ import { Command, CommandInput } from 'touchmade/command'
 import copy from '@/copy/command.json'
 import {
   ChangeReservation,
-  CommandPreview,
+  CommandExamples,
   FindAnything,
   SayWhatIsWrong,
-} from '@/pages/command-preview'
+} from '@/pages/command-examples'
 import { CommandShowcase } from '@/pages/command-showcase'
 
 const meta = {
   title: 'Command',
-  component: CommandPreview,
-} satisfies Meta<typeof CommandPreview>
+  component: CommandExamples,
+} satisfies Meta<typeof CommandExamples>
 
 export default meta
 

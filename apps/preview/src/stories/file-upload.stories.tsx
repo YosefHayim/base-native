@@ -10,7 +10,7 @@ import {
   ProgressBarUpload,
   ProgressFillUpload,
   TooLargeUpload,
-} from '@/pages/file-upload-preview'
+} from '@/pages/file-upload-examples'
 
 const notesByteCount = 24_000
 const photoByteCount = 1_800_000

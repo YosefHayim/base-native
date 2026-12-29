@@ -4,5 +4,5 @@
 import 'touchmade/cross-fade'
 import './docs/component-page'
 import './docs/docs-shell'
-import './docs/sample-case'
+import './docs/example-case'
 import 'expo-router/entry'

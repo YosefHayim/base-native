@@ -2,7 +2,7 @@ import copy from '@/copy/action-sheet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { actionSheetPlayground } from '@/docs/playgrounds/action-sheet'
-import { ActionSheetPreview } from '@/pages/action-sheet-preview'
+import { ActionSheetExamples } from '@/pages/action-sheet-examples'
 import { ActionSheetShowcase } from '@/pages/action-sheet-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ActionSheetPage() {
       showcase={<ActionSheetShowcase />}
       title={copy.title}
     >
-      <ActionSheetPreview />
+      <ActionSheetExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/departure-board.json'
-import { DepartureBoardPreview } from '@/pages/departure-board-preview'
+import { DepartureBoardExamples } from '@/pages/departure-board-examples'
 import { DepartureBoardShowcase } from '@/pages/departure-board-showcase'
 
 const meta = {
@@ -66,7 +66,7 @@ async function readTheTimeFromTheLeft({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <DepartureBoardPreview />
+  return <DepartureBoardExamples />
 }
 
 export const RowsReadOutLoud: Story = {

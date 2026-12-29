@@ -2,7 +2,7 @@ import copy from '@/copy/number-ticker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { numberTickerPlayground } from '@/docs/playgrounds/number-ticker'
-import { NumberTickerPreview } from '@/pages/number-ticker-preview'
+import { NumberTickerExamples } from '@/pages/number-ticker-examples'
 import { NumberTickerShowcase } from '@/pages/number-ticker-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function NumberTickerPage() {
       showcase={<NumberTickerShowcase />}
       title={copy.title}
     >
-      <NumberTickerPreview />
+      <NumberTickerExamples />
     </ComponentPage>
   )
 }

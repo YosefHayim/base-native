@@ -2,7 +2,7 @@ import copy from '@/copy/trend-line.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { trendLinePlayground } from '@/docs/playgrounds/trend-line'
-import { TrendLinePreview } from '@/pages/trend-line-preview'
+import { TrendLineExamples } from '@/pages/trend-line-examples'
 import { TrendLineShowcase } from '@/pages/trend-line-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TrendLinePage() {
       showcase={<TrendLineShowcase />}
       title={copy.title}
     >
-      <TrendLinePreview />
+      <TrendLineExamples />
     </ComponentPage>
   )
 }

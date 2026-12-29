@@ -10,12 +10,12 @@ import {
 } from 'touchmade/resizable'
 
 import copy from '@/copy/resizable.json'
-import { ResizablePreview } from '@/pages/resizable-preview'
+import { ResizableExamples } from '@/pages/resizable-examples'
 
 const meta = {
   title: 'Resizable',
-  component: ResizablePreview,
-} satisfies Meta<typeof ResizablePreview>
+  component: ResizableExamples,
+} satisfies Meta<typeof ResizableExamples>
 
 export default meta
 

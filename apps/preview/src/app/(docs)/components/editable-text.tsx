@@ -2,7 +2,7 @@ import copy from '@/copy/editable-text.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { editableTextPlayground } from '@/docs/playgrounds/editable-text'
-import { EditableTextPreview } from '@/pages/editable-text-preview'
+import { EditableTextExamples } from '@/pages/editable-text-examples'
 import { EditableTextShowcase } from '@/pages/editable-text-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function EditableTextPage() {
       showcase={<EditableTextShowcase />}
       title={copy.title}
     >
-      <EditableTextPreview />
+      <EditableTextExamples />
     </ComponentPage>
   )
 }

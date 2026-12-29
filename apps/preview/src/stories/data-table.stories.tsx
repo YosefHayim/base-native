@@ -12,9 +12,8 @@ import {
 import { DesignProvider } from 'touchmade/design-provider'
 import { createLanguage } from 'touchmade/language'
 import type { ListFooterStatus } from 'touchmade/list-footer'
-
+import { DataTableExamples } from '@/pages/data-table-examples'
 import { INVOICE_COLUMNS, INVOICES } from '@/pages/data-table-invoices'
-import { DataTablePreview } from '@/pages/data-table-preview'
 import { DataTableShowcase } from '@/pages/data-table-showcase'
 import { wait } from '@/stories/wait'
 
@@ -663,7 +662,7 @@ export const AsksAgainAfterASort: Story = {
 }
 
 export const KeepsANewSort: Story = {
-  render: DataTablePreview,
+  render: DataTableExamples,
   play: keepsANewSortFromTheSecondPage,
 }
 
@@ -692,7 +691,7 @@ export const FilteredDate: Story = {
 }
 
 export const NewestAnswer: Story = {
-  render: DataTablePreview,
+  render: DataTableExamples,
   play: keepsTheNewestAnswer,
 }
 
@@ -707,6 +706,6 @@ export const WorksWithKeys: Story = { play: worksWithoutAMouse }
 export const ChangesColumns: Story = { play: hidesAndWidensAColumn }
 
 export const PagesAndEndless: Story = {
-  render: DataTablePreview,
+  render: DataTableExamples,
   play: turnsPagesAndLoadsMore,
 }

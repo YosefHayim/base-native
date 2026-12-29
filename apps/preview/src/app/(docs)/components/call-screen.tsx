@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { callScreenPlayground } from '@/docs/playgrounds/call-screen'
 import { describeWords } from '@/docs/screen-words'
-import { CallScreenPreview } from '@/pages/call-screen-preview'
+import { CallScreenExamples } from '@/pages/call-screen-examples'
 import { CallScreenShowcase } from '@/pages/call-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function CallScreenPage() {
       showcase={<CallScreenShowcase />}
       title={copy.title}
     >
-      <CallScreenPreview />
+      <CallScreenExamples />
     </ComponentPage>
   )
 }

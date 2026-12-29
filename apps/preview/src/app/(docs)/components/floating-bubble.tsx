@@ -2,7 +2,7 @@ import copy from '@/copy/floating-bubble.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { floatingBubblePlayground } from '@/docs/playgrounds/floating-bubble'
-import { FloatingBubblePreview } from '@/pages/floating-bubble-preview'
+import { FloatingBubbleExamples } from '@/pages/floating-bubble-examples'
 import { FloatingBubbleShowcase } from '@/pages/floating-bubble-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FloatingBubblePage() {
       showcase={<FloatingBubbleShowcase />}
       title={copy.title}
     >
-      <FloatingBubblePreview />
+      <FloatingBubbleExamples />
     </ComponentPage>
   )
 }

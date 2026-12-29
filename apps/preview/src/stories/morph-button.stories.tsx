@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/morph-button.json'
-import { MorphButtonPreview } from '@/pages/morph-button-preview'
+import { MorphButtonExamples } from '@/pages/morph-button-examples'
 import { MorphButtonShowcase } from '@/pages/morph-button-showcase'
 
 const words = copy.showcase
@@ -95,6 +95,6 @@ export const Question: Story = { play: thinkAgainThenEmpty }
 
 export const Examples: Story = {
   render: function renderExamples() {
-    return <MorphButtonPreview />
+    return <MorphButtonExamples />
   },
 }

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { Slider } from 'touchmade/slider'
 import type { VoiceOrb } from 'touchmade/voice-orb'
 
-import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { ExampleBoard, ExampleCase, ExampleGroup } from '@/docs/example-case'
 import { installThemeColors } from '@/docs/theme-document'
 
 installThemeColors()
@@ -42,43 +42,47 @@ export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
   }, [])
 
   return (
-    <SampleBoard>
-      <SampleGroup note={copy.statesNote} title={copy.statesTitle}>
-        <SampleCase api={copy.idleApi} name={copy.idleName} span="quarter">
+    <ExampleBoard>
+      <ExampleGroup note={copy.statesNote} title={copy.statesTitle}>
+        <ExampleCase api={copy.idleApi} name={copy.idleName} span="quarter">
           <Drawing />
-        </SampleCase>
+        </ExampleCase>
 
-        <SampleCase
+        <ExampleCase
           api={copy.listeningApi}
           name={copy.listeningName}
           span="quarter"
         >
           <Drawing defaultState="listening" level={STEADY_VOICE} />
-        </SampleCase>
+        </ExampleCase>
 
-        <SampleCase
+        <ExampleCase
           api={copy.thinkingApi}
           name={copy.thinkingName}
           span="quarter"
         >
           <Drawing defaultState="thinking" />
-        </SampleCase>
+        </ExampleCase>
 
-        <SampleCase
+        <ExampleCase
           api={copy.speakingApi}
           name={copy.speakingName}
           span="quarter"
         >
           <Drawing defaultState="speaking" level={STEADY_VOICE} />
-        </SampleCase>
-      </SampleGroup>
+        </ExampleCase>
+      </ExampleGroup>
 
-      <SampleGroup note={copy.voiceNote} title={copy.voiceTitle}>
-        <SampleCase api={copy.loudnessApi} name={copy.loudnessName} span="full">
+      <ExampleGroup note={copy.voiceNote} title={copy.voiceTitle}>
+        <ExampleCase
+          api={copy.loudnessApi}
+          name={copy.loudnessName}
+          span="full"
+        >
           <LoudnessCase Drawing={Drawing} label={copy.loudnessName} />
-        </SampleCase>
+        </ExampleCase>
 
-        <SampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
+        <ExampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
           <View style={looks.sizes}>
             <Drawing
               defaultState="listening"
@@ -99,9 +103,9 @@ export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
               size="lg"
             />
           </View>
-        </SampleCase>
-      </SampleGroup>
-    </SampleBoard>
+        </ExampleCase>
+      </ExampleGroup>
+    </ExampleBoard>
   )
 }
 

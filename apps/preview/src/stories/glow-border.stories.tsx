@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/glow-border.json'
-import { GlowBorderPreview } from '@/pages/glow-border-preview'
+import { GlowBorderExamples } from '@/pages/glow-border-examples'
 import { GlowBorderShowcase } from '@/pages/glow-border-showcase'
 
 const meta = {
@@ -74,7 +74,7 @@ function countLights(canvasElement: HTMLElement): number {
 }
 
 function showPreview() {
-  return <GlowBorderPreview />
+  return <GlowBorderExamples />
 }
 
 export const StillUsable: Story = {

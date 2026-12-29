@@ -2,7 +2,7 @@ import copy from '@/copy/photo-pile.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { photoPilePlayground } from '@/docs/playgrounds/photo-pile'
-import { PhotoPilePreview } from '@/pages/photo-pile-preview'
+import { PhotoPileExamples } from '@/pages/photo-pile-examples'
 import { PhotoPileShowcase } from '@/pages/photo-pile-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PhotoPilePage() {
       showcase={<PhotoPileShowcase />}
       title={copy.title}
     >
-      <PhotoPilePreview />
+      <PhotoPileExamples />
     </ComponentPage>
   )
 }

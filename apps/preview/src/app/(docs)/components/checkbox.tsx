@@ -2,7 +2,7 @@ import copy from '@/copy/checkbox.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { checkboxPlayground } from '@/docs/playgrounds/checkbox'
-import { CheckboxPreview } from '@/pages/checkbox-preview'
+import { CheckboxExamples } from '@/pages/checkbox-examples'
 import { CheckboxShowcase } from '@/pages/checkbox-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CheckboxPage() {
       showcase={<CheckboxShowcase />}
       title={copy.title}
     >
-      <CheckboxPreview />
+      <CheckboxExamples />
     </ComponentPage>
   )
 }

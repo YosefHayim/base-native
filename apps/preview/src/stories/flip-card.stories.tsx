@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/flip-card.json'
-import { FlipCardPreview } from '@/pages/flip-card-preview'
+import { FlipCardExamples } from '@/pages/flip-card-examples'
 import { FlipCardShowcase } from '@/pages/flip-card-showcase'
 
 const meta = {
@@ -66,7 +66,7 @@ async function findButtonUnderTheFinger({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <FlipCardPreview />
+  return <FlipCardExamples />
 }
 
 export const LearningWords: Story = {

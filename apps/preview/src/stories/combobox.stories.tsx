@@ -10,13 +10,13 @@ import {
 import { type Direction, DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/combobox.json'
-import { ComboboxPreview } from '@/pages/combobox-preview'
+import { ComboboxExamples } from '@/pages/combobox-examples'
 import { ComboboxShowcase } from '@/pages/combobox-showcase'
 
 const meta = {
   title: 'Combobox',
-  component: ComboboxPreview,
-} satisfies Meta<typeof ComboboxPreview>
+  component: ComboboxExamples,
+} satisfies Meta<typeof ComboboxExamples>
 
 export default meta
 

@@ -15,7 +15,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'
 
 import copy from '@/copy/menu-button.json'
-import { MenuButtonPreview } from '@/pages/menu-button-preview'
+import { MenuButtonExamples } from '@/pages/menu-button-examples'
 import { wait } from '@/stories/wait'
 
 const chooseBook = fn()
@@ -28,8 +28,8 @@ const ANOTHER_LOOK = 150
 
 const meta = {
   title: 'Menu button',
-  component: MenuButtonPreview,
-} satisfies Meta<typeof MenuButtonPreview>
+  component: MenuButtonExamples,
+} satisfies Meta<typeof MenuButtonExamples>
 
 export default meta
 

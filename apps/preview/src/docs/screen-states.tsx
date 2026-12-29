@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react'
 
 import en from '@/en.json'
-
+import { LateCardPicture } from './card-pictures/late-card-picture'
+import { ExampleBoard, ExampleCase, ExampleGroup } from './example-case'
 import { PhoneStage } from './phone-stage'
 import { PlayedScreen, type ScreenStep } from './played-screen'
-import { SampleBoard, SampleCase, SampleGroup } from './sample-case'
-import { LateSample } from './samples/late-sample'
 
 interface ScreenStatesProps {
   children: ReactNode
@@ -28,11 +27,11 @@ const NO_STEPS: readonly ScreenStep[] = []
 // The moments of one screen beside each other, each on a smaller phone.
 export function ScreenStates({ children }: ScreenStatesProps) {
   return (
-    <SampleBoard>
-      <SampleGroup note={en.screenStatesNote} title={en.screenStatesTitle}>
+    <ExampleBoard>
+      <ExampleGroup note={en.screenStatesNote} title={en.screenStatesTitle}>
         {children}
-      </SampleGroup>
-    </SampleBoard>
+      </ExampleGroup>
+    </ExampleBoard>
   )
 }
 
@@ -45,17 +44,17 @@ export function ScreenState({
   children,
 }: ScreenStateProps) {
   return (
-    <SampleCase line={line} name={name} span="half">
+    <ExampleCase line={line} name={name} span="half">
       <PhoneStage
         device="iphone"
         hasLightSigns={hasLightSigns}
         isFull={isFull}
         width={SMALL_PHONE_WIDTH}
       >
-        <LateSample>
+        <LateCardPicture>
           <PlayedScreen steps={steps}>{children}</PlayedScreen>
-        </LateSample>
+        </LateCardPicture>
       </PhoneStage>
-    </SampleCase>
+    </ExampleCase>
   )
 }

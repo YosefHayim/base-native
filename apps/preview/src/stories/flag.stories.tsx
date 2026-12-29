@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { FlagPreview } from '@/pages/flag-preview'
+import { FlagExamples } from '@/pages/flag-examples'
 
 const meta = {
   title: 'Flag',
-  component: FlagPreview,
-} satisfies Meta<typeof FlagPreview>
+  component: FlagExamples,
+} satisfies Meta<typeof FlagExamples>
 
 export default meta
 

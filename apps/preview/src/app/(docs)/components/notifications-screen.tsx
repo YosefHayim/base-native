@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { notificationsScreenPlayground } from '@/docs/playgrounds/notifications-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { NotificationsScreenPreview } from '@/pages/notifications-screen-preview'
+import { NotificationsScreenExamples } from '@/pages/notifications-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function NotificationsScreenPage() {
       showcase={<SettingsPhone startsAt="notifications" />}
       title={copy.title}
     >
-      <NotificationsScreenPreview />
+      <NotificationsScreenExamples />
     </ComponentPage>
   )
 }

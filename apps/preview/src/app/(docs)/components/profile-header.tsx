@@ -2,7 +2,7 @@ import copy from '@/copy/profile-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { profileHeaderPlayground } from '@/docs/playgrounds/profile-header'
-import { ProfileHeaderPreview } from '@/pages/profile-header-preview'
+import { ProfileHeaderExamples } from '@/pages/profile-header-examples'
 import { ProfileHeaderShowcase } from '@/pages/profile-header-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ProfileHeaderPage() {
       showcase={<ProfileHeaderShowcase />}
       title={copy.title}
     >
-      <ProfileHeaderPreview />
+      <ProfileHeaderExamples />
     </ComponentPage>
   )
 }

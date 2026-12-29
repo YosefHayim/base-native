@@ -2,7 +2,7 @@ import copy from '@/copy/utility-buttons.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { utilityButtonsPlayground } from '@/docs/playgrounds/utility-buttons'
-import { UtilityButtonsPreview } from '@/pages/utility-buttons-preview'
+import { UtilityButtonsExamples } from '@/pages/utility-buttons-examples'
 import { UtilityButtonsShowcase } from '@/pages/utility-buttons-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function UtilityButtonsPage() {
       showcase={<UtilityButtonsShowcase />}
       title={copy.title}
     >
-      <UtilityButtonsPreview />
+      <UtilityButtonsExamples />
     </ComponentPage>
   )
 }

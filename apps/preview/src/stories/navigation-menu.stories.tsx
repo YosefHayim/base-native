@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
 import copy from '@/copy/navigation-menu.json'
-import { NavigationMenuSample } from '@/pages/navigation-menu-preview'
+import { NavigationMenuExample } from '@/pages/navigation-menu-examples'
 
 const meta = {
   title: 'Navigation menu',
-  component: NavigationMenuSample,
+  component: NavigationMenuExample,
   args: {
     caption: copy.sharedPanel,
     isSharedPanel: true,
   },
-} satisfies Meta<typeof NavigationMenuSample>
+} satisfies Meta<typeof NavigationMenuExample>
 
 export default meta
 

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { ImageViewerPreview } from '@/pages/image-viewer-preview'
+import { ImageViewerExamples } from '@/pages/image-viewer-examples'
 
 const meta = {
   title: 'Image viewer',
-  component: ImageViewerPreview,
-} satisfies Meta<typeof ImageViewerPreview>
+  component: ImageViewerExamples,
+} satisfies Meta<typeof ImageViewerExamples>
 
 export default meta
 

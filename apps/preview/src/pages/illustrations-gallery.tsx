@@ -5,6 +5,7 @@ import { Illustration } from 'touchmade/illustration'
 import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/illustrations.json'
+import { ExampleCase, ExampleGroup } from '@/docs/example-case'
 import {
   findScenes,
   readSceneTitle,
@@ -14,7 +15,6 @@ import {
   writeSceneCode,
   writeSceneSubject,
 } from '@/docs/illustration-scenes'
-import { SampleCase, SampleGroup } from '@/docs/sample-case'
 
 export function IllustrationsGallery() {
   const [typedText, setTypedText] = useState('')
@@ -54,11 +54,11 @@ interface SceneGroupSectionProps {
 
 function SceneGroupSection({ group }: SceneGroupSectionProps) {
   return (
-    <SampleGroup note={group.note} title={group.title}>
+    <ExampleGroup note={group.note} title={group.title}>
       {group.scenes.map(function insertScene(scene) {
         return <SceneCase key={scene.name} scene={scene} />
       })}
-    </SampleGroup>
+    </ExampleGroup>
   )
 }
 
@@ -70,14 +70,14 @@ function SceneCase({ scene }: SceneCaseProps) {
   const title = readSceneTitle(scene)
 
   return (
-    <SampleCase
+    <ExampleCase
       api={writeSceneSubject(scene)}
       codeToCopy={writeSceneCode(scene)}
       name={title}
       span="gallery"
     >
       <Illustration entrance="none" label={title} subject={scene.subject} />
-    </SampleCase>
+    </ExampleCase>
   )
 }
 

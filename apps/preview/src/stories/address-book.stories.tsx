@@ -3,8 +3,8 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { AddressBook } from 'touchmade/address-book'
 
 import copy from '@/copy/address-book.json'
+import { AddressBookExamples } from '@/pages/address-book-examples'
 import { cabin, home, office, parents } from '@/pages/address-book-places'
-import { AddressBookPreview } from '@/pages/address-book-preview'
 import { wait, waitForFrame } from '@/stories/wait'
 
 const meta = {
@@ -231,6 +231,6 @@ export const MakeDefault: Story = { play: makeOfficeTheDefault }
 
 export const EveryState: Story = {
   render: function showEveryState() {
-    return <AddressBookPreview />
+    return <AddressBookExamples />
   },
 }

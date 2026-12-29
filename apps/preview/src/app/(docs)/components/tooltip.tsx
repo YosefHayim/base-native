@@ -2,7 +2,7 @@ import copy from '@/copy/tooltip.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tooltipPlayground } from '@/docs/playgrounds/tooltip'
-import { TooltipPreview } from '@/pages/tooltip-preview'
+import { TooltipExamples } from '@/pages/tooltip-examples'
 import { TooltipShowcase } from '@/pages/tooltip-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TooltipPage() {
       showcase={<TooltipShowcase />}
       title={copy.title}
     >
-      <TooltipPreview />
+      <TooltipExamples />
     </ComponentPage>
   )
 }

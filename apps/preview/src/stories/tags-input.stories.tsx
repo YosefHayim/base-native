@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 import { TagsInput } from 'touchmade/tags-input'
 
-import { TagsInputPreview } from '@/pages/tags-input-preview'
+import { TagsInputExamples } from '@/pages/tags-input-examples'
 
 const meta = {
   title: 'Tags input',
-  component: TagsInputPreview,
-} satisfies Meta<typeof TagsInputPreview>
+  component: TagsInputExamples,
+} satisfies Meta<typeof TagsInputExamples>
 
 export default meta
 

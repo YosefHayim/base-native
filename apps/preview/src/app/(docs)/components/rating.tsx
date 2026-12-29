@@ -2,7 +2,7 @@ import copy from '@/copy/rating.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { ratingPlayground } from '@/docs/playgrounds/rating'
-import { RatingPreview } from '@/pages/rating-preview'
+import { RatingExamples } from '@/pages/rating-examples'
 import { RatingShowcase } from '@/pages/rating-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RatingPage() {
       showcase={<RatingShowcase />}
       title={copy.title}
     >
-      <RatingPreview />
+      <RatingExamples />
     </ComponentPage>
   )
 }

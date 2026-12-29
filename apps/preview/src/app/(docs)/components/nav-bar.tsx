@@ -2,7 +2,7 @@ import copy from '@/copy/nav-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { navBarPlayground } from '@/docs/playgrounds/nav-bar'
-import { NavBarPreview } from '@/pages/nav-bar-preview'
+import { NavBarExamples } from '@/pages/nav-bar-examples'
 import { NavBarShowcase } from '@/pages/nav-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NavBarPage() {
       showcase={<NavBarShowcase />}
       title={copy.title}
     >
-      <NavBarPreview />
+      <NavBarExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/folded-paper.json'
-import { FoldedPaperPreview } from '@/pages/folded-paper-preview'
+import { FoldedPaperExamples } from '@/pages/folded-paper-examples'
 import { FoldedPaperShowcase } from '@/pages/folded-paper-showcase'
 import {
   listenAndRestByItself,
@@ -39,7 +39,7 @@ async function askAboutTheParty(step: PlayStep) {
 }
 
 function showPreview() {
-  return <FoldedPaperPreview />
+  return <FoldedPaperExamples />
 }
 
 export const AsksAboutTheParty: Story = {

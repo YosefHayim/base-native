@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/scratch-card.json'
-import { ScratchCardPreview } from '@/pages/scratch-card-preview'
+import { ScratchCardExamples } from '@/pages/scratch-card-examples'
 import { ScratchCardShowcase } from '@/pages/scratch-card-showcase'
 import { waitForFrame } from '@/stories/wait'
 
@@ -97,7 +97,7 @@ async function coverThePinAgain({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <ScratchCardPreview />
+  return <ScratchCardExamples />
 }
 
 export const Scratched: Story = { play: scratchUntilTheGiftShows }

@@ -2,7 +2,7 @@ import copy from '@/copy/empty.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { emptyPlayground } from '@/docs/playgrounds/empty'
-import { EmptyPreview } from '@/pages/empty-preview'
+import { EmptyExamples } from '@/pages/empty-examples'
 import { EmptyShowcase } from '@/pages/empty-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function EmptyPage() {
       }}
       title={copy.title}
     >
-      <EmptyPreview />
+      <EmptyExamples />
     </ComponentPage>
   )
 }

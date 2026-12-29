@@ -1,18 +1,17 @@
 import type { ComponentType } from 'react'
-
+import { ActionSheetCardPicture } from '../card-pictures/action-sheet-card-picture'
+import { AudioPlayerCardPicture } from '../card-pictures/audio-player-card-picture'
+import { ConfirmSliderCardPicture } from '../card-pictures/confirm-slider-card-picture'
+import { FlipCardCardPicture } from '../card-pictures/flip-card-card-picture'
+import { LiveChartCardPicture } from '../card-pictures/live-chart-card-picture'
+import { MoodSliderCardPicture } from '../card-pictures/mood-slider-card-picture'
+import { PaywallScreenCardPicture } from '../card-pictures/paywall-screen-card-picture'
+import { ScratchCardCardPicture } from '../card-pictures/scratch-card-card-picture'
+import { SwipeActionCardPicture } from '../card-pictures/swipe-action-card-picture'
+import { TabBarCardPicture } from '../card-pictures/tab-bar-card-picture'
+import { VoiceOrbCardPicture } from '../card-pictures/voice-orb-card-picture'
+import { WaveProgressCardPicture } from '../card-pictures/wave-progress-card-picture'
 import type { CatalogueHref } from '../component-groups'
-import { ActionSheetSample } from '../samples/action-sheet-sample'
-import { AudioPlayerSample } from '../samples/audio-player-sample'
-import { ConfirmSliderSample } from '../samples/confirm-slider-sample'
-import { FlipCardSample } from '../samples/flip-card-sample'
-import { LiveChartSample } from '../samples/live-chart-sample'
-import { MoodSliderSample } from '../samples/mood-slider-sample'
-import { PaywallScreenSample } from '../samples/paywall-screen-sample'
-import { ScratchCardSample } from '../samples/scratch-card-sample'
-import { SwipeActionSample } from '../samples/swipe-action-sample'
-import { TabBarSample } from '../samples/tab-bar-sample'
-import { VoiceOrbSample } from '../samples/voice-orb-sample'
-import { WaveProgressSample } from '../samples/wave-progress-sample'
 
 interface GroupPreview {
   href: CatalogueHref
@@ -23,23 +22,29 @@ interface GroupPreview {
 export const groupPreviews: Readonly<Record<string, GroupPreview>> = {
   screens: {
     href: '/components/paywall-screen',
-    Sample: PaywallScreenSample,
+    Sample: PaywallScreenCardPicture,
   },
   actions: {
     href: '/components/confirm-slider',
-    Sample: ConfirmSliderSample,
+    Sample: ConfirmSliderCardPicture,
   },
-  forms: { href: '/components/mood-slider', Sample: MoodSliderSample },
-  navigation: { href: '/components/tab-bar', Sample: TabBarSample },
-  overlays: { href: '/components/action-sheet', Sample: ActionSheetSample },
-  feedback: { href: '/components/wave-progress', Sample: WaveProgressSample },
-  play: { href: '/components/scratch-card', Sample: ScratchCardSample },
-  motion: { href: '/components/flip-card', Sample: FlipCardSample },
-  data: { href: '/components/live-chart', Sample: LiveChartSample },
-  layout: { href: '/components/swipe-action', Sample: SwipeActionSample },
-  chat: { href: '/components/voice-orb', Sample: VoiceOrbSample },
+  forms: { href: '/components/mood-slider', Sample: MoodSliderCardPicture },
+  navigation: { href: '/components/tab-bar', Sample: TabBarCardPicture },
+  overlays: {
+    href: '/components/action-sheet',
+    Sample: ActionSheetCardPicture,
+  },
+  feedback: {
+    href: '/components/wave-progress',
+    Sample: WaveProgressCardPicture,
+  },
+  play: { href: '/components/scratch-card', Sample: ScratchCardCardPicture },
+  motion: { href: '/components/flip-card', Sample: FlipCardCardPicture },
+  data: { href: '/components/live-chart', Sample: LiveChartCardPicture },
+  layout: { href: '/components/swipe-action', Sample: SwipeActionCardPicture },
+  chat: { href: '/components/voice-orb', Sample: VoiceOrbCardPicture },
   'icons-and-media': {
     href: '/components/audio-player',
-    Sample: AudioPlayerSample,
+    Sample: AudioPlayerCardPicture,
   },
 }

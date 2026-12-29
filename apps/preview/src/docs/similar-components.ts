@@ -2,7 +2,7 @@ import { type ComponentGroup, componentGroups } from './component-groups'
 
 const MOST_SIMILAR = 4
 
-// Its sample is open from the start, and floats over the stage above.
+// Its card picture is open from the start, and floats over the stage above.
 const FLOATING_SAMPLE = '/components/hover-card'
 
 // The next components of the same group, and from its start after the last one.

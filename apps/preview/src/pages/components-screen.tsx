@@ -10,9 +10,9 @@ import {
   type ComponentGroup,
   componentGroups,
 } from '@/docs/component-groups'
-import { useSamplesTogether } from '@/docs/gallery-sample'
+import { useCardPicturesTogether } from '@/docs/gallery-card-picture'
 import { PageTitle } from '@/docs/page-title'
-import { useReportLostSamples } from '@/docs/use-report-lost-samples'
+import { useReportLostCardPictures } from '@/docs/use-report-lost-card-pictures'
 import en from '@/en.json'
 
 // As many as the largest window shows before anybody scrolls.
@@ -30,13 +30,13 @@ export function ComponentsScreen() {
   const { '#': linkedId = '' } = useLocalSearchParams<{ '#'?: string }>()
   const entriesShownFirst = listEntriesShownFirst(linkedId)
 
-  useSamplesTogether(
+  useCardPicturesTogether(
     entriesShownFirst.map(function readHref(entry) {
       return entry.href
     }),
   )
 
-  useReportLostSamples()
+  useReportLostCardPictures()
 
   useEffect(
     function scrollToLinkedGroup() {

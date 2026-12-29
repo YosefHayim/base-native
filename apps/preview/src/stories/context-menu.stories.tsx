@@ -21,7 +21,7 @@ import {
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/context-menu.json'
-import { ContextMenuPreview } from '@/pages/context-menu-preview'
+import { ContextMenuExamples } from '@/pages/context-menu-examples'
 import { wait } from '@/stories/wait'
 
 const MENU_CHOICES = [copy.smallChoice, copy.largeChoice] as const
@@ -120,8 +120,8 @@ function showVariants() {
 
 const meta = {
   title: 'Context menu',
-  component: ContextMenuPreview,
-} satisfies Meta<typeof ContextMenuPreview>
+  component: ContextMenuExamples,
+} satisfies Meta<typeof ContextMenuExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/sand-plate.json'
-import { SandPlatePreview } from '@/pages/sand-plate-preview'
+import { SandPlateExamples } from '@/pages/sand-plate-examples'
 import { SandPlateShowcase } from '@/pages/sand-plate-showcase'
 import {
   listenAndRestByItself,
@@ -40,7 +40,7 @@ async function askForTheNote(step: PlayStep) {
 }
 
 function showPreview() {
-  return <SandPlatePreview />
+  return <SandPlateExamples />
 }
 
 export const AsksForTheNote: Story = {

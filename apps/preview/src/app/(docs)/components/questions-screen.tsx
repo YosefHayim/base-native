@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { questionsScreenPlayground } from '@/docs/playgrounds/questions-screen'
 import { describeWords } from '@/docs/screen-words'
-import { QuestionsScreenPreview } from '@/pages/questions-screen-preview'
+import { QuestionsScreenExamples } from '@/pages/questions-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function QuestionsScreenPage() {
       showcase={<AccountPhone startsAt="questions" />}
       title={copy.title}
     >
-      <QuestionsScreenPreview />
+      <QuestionsScreenExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/pie-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { pieChartPlayground } from '@/docs/playgrounds/pie-chart'
-import { PieChartPreview } from '@/pages/pie-chart-preview'
+import { PieChartExamples } from '@/pages/pie-chart-examples'
 import { PieChartShowcase } from '@/pages/pie-chart-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PieChartPage() {
       showcase={<PieChartShowcase />}
       title={copy.title}
     >
-      <PieChartPreview />
+      <PieChartExamples />
     </ComponentPage>
   )
 }

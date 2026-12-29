@@ -2,7 +2,7 @@ import copy from '@/copy/tilt-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tiltCardPlayground } from '@/docs/playgrounds/tilt-card'
-import { TiltCardPreview } from '@/pages/tilt-card-preview'
+import { TiltCardExamples } from '@/pages/tilt-card-examples'
 import { TiltCardShowcase } from '@/pages/tilt-card-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TiltCardPage() {
       showcase={<TiltCardShowcase />}
       title={copy.title}
     >
-      <TiltCardPreview />
+      <TiltCardExamples />
     </ComponentPage>
   )
 }

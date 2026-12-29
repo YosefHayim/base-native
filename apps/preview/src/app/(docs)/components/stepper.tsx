@@ -2,7 +2,7 @@ import copy from '@/copy/stepper.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { stepperPlayground } from '@/docs/playgrounds/stepper'
-import { StepperPreview } from '@/pages/stepper-preview'
+import { StepperExamples } from '@/pages/stepper-examples'
 import { StepperShowcase } from '@/pages/stepper-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function StepperPage() {
       showcase={<StepperShowcase />}
       title={copy.title}
     >
-      <StepperPreview />
+      <StepperExamples />
     </ComponentPage>
   )
 }

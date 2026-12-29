@@ -2,7 +2,7 @@ import copy from '@/copy/date-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { datePickerPlayground } from '@/docs/playgrounds/date-picker'
-import { DatePickerPreview } from '@/pages/date-picker-preview'
+import { DatePickerExamples } from '@/pages/date-picker-examples'
 import { DatePickerShowcase } from '@/pages/date-picker-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function DatePickerPage() {
       showcase={<DatePickerShowcase />}
       title={copy.title}
     >
-      <DatePickerPreview />
+      <DatePickerExamples />
     </ComponentPage>
   )
 }

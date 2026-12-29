@@ -3,7 +3,7 @@ import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { locationPickerPlayground } from '@/docs/playgrounds/location-picker'
-import { LocationPickerPreview } from '@/pages/location-picker-preview'
+import { LocationPickerExamples } from '@/pages/location-picker-examples'
 import { LocationPickerShowcase } from '@/pages/location-picker-showcase'
 
 export function generateMetadata() {
@@ -29,7 +29,7 @@ export default function LocationPickerPage() {
       showcase={<LocationPickerShowcase />}
       title={copy.title}
     >
-      <LocationPickerPreview />
+      <LocationPickerExamples />
     </ComponentPage>
   )
 }

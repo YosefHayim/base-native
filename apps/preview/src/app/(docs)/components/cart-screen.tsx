@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { cartScreenPlayground } from '@/docs/playgrounds/cart-screen'
 import { describeWords } from '@/docs/screen-words'
 import { ShopPhone } from '@/docs/shop-phone'
-import { CartScreenPreview } from '@/pages/cart-screen-preview'
+import { CartScreenExamples } from '@/pages/cart-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function CartScreenPage() {
       showcase={<ShopPhone startsAt="cart" />}
       title={copy.title}
     >
-      <CartScreenPreview />
+      <CartScreenExamples />
     </ComponentPage>
   )
 }

@@ -3,7 +3,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/floating-toolbar.json'
-import { FloatingToolbarPreview } from '@/pages/floating-toolbar-preview'
+import { FloatingToolbarExamples } from '@/pages/floating-toolbar-examples'
 import { FloatingToolbarShowcase } from '@/pages/floating-toolbar-showcase'
 
 const words = copy.showcase
@@ -131,6 +131,6 @@ export const Folding: Story = { play: readOn }
 
 export const Examples: Story = {
   render: function renderExamples() {
-    return <FloatingToolbarPreview />
+    return <FloatingToolbarExamples />
   },
 }

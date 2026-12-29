@@ -2,7 +2,7 @@ import copy from '@/copy/mood-slider.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { moodSliderPlayground } from '@/docs/playgrounds/mood-slider'
-import { MoodSliderPreview } from '@/pages/mood-slider-preview'
+import { MoodSliderExamples } from '@/pages/mood-slider-examples'
 import { MoodSliderShowcase } from '@/pages/mood-slider-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MoodSliderPage() {
       showcase={<MoodSliderShowcase />}
       title={copy.title}
     >
-      <MoodSliderPreview />
+      <MoodSliderExamples />
     </ComponentPage>
   )
 }

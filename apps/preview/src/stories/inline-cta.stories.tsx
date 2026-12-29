@@ -6,7 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
-import { InlineCtaPreview } from '@/pages/inline-cta-preview'
+import { InlineCtaExamples } from '@/pages/inline-cta-examples'
 
 // The app holds the answer, and counts what it is told.
 function TicketReminder() {
@@ -178,17 +178,17 @@ const LONG_WAIT = { timeout: 4000 }
 export const AskAndTakeBack: Story = { play: askAndTakeBackWithKeys }
 
 export const FailsAndTriesAgain: Story = {
-  render: InlineCtaPreview,
+  render: InlineCtaExamples,
   play: tryAgainAfterAFailure,
 }
 
 export const NeedsANameFirst: Story = {
-  render: InlineCtaPreview,
+  render: InlineCtaExamples,
   play: nameTheGuestFirst,
 }
 
 export const WrongAddressThenSent: Story = {
-  render: InlineCtaPreview,
+  render: InlineCtaExamples,
   play: correctTheAddressAndSend,
 }
 

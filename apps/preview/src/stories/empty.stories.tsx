@@ -20,7 +20,7 @@ import {
   FeaturedIconEmpty,
   FileIconEmpty,
   IllustrationEmpty,
-} from '@/pages/empty-preview'
+} from '@/pages/empty-examples'
 
 function EmptyStory() {
   return (

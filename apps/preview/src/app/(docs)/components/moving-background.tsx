@@ -2,7 +2,7 @@ import copy from '@/copy/moving-background.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { movingBackgroundPlayground } from '@/docs/playgrounds/moving-background'
-import { MovingBackgroundPreview } from '@/pages/moving-background-preview'
+import { MovingBackgroundExamples } from '@/pages/moving-background-examples'
 import { MovingBackgroundShowcase } from '@/pages/moving-background-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MovingBackgroundPage() {
       showcase={<MovingBackgroundShowcase />}
       title={copy.title}
     >
-      <MovingBackgroundPreview />
+      <MovingBackgroundExamples />
     </ComponentPage>
   )
 }

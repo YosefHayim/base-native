@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { NoticeBarPreview } from '@/pages/notice-bar-preview'
+import { NoticeBarExamples } from '@/pages/notice-bar-examples'
 
 const meta = {
   title: 'Notice bar',
-  component: NoticeBarPreview,
-} satisfies Meta<typeof NoticeBarPreview>
+  component: NoticeBarExamples,
+} satisfies Meta<typeof NoticeBarExamples>
 
 export default meta
 

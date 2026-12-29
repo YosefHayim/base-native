@@ -2,7 +2,7 @@ import copy from '@/copy/month-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { monthPickerPlayground } from '@/docs/playgrounds/month-picker'
-import { MonthPickerPreview } from '@/pages/month-picker-preview'
+import { MonthPickerExamples } from '@/pages/month-picker-examples'
 import { MonthPickerShowcase } from '@/pages/month-picker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MonthPickerPage() {
       showcase={<MonthPickerShowcase />}
       title={copy.title}
     >
-      <MonthPickerPreview />
+      <MonthPickerExamples />
     </ComponentPage>
   )
 }

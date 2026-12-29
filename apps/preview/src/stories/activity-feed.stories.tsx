@@ -4,7 +4,7 @@ import { ActivityFeed } from 'touchmade/activity-feed'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/activity-feed.json'
-import { ActivityFeedPreview } from '@/pages/activity-feed-preview'
+import { ActivityFeedExamples } from '@/pages/activity-feed-examples'
 import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
 
 const meta = {
@@ -98,12 +98,12 @@ export const ReadTheHistory: Story = { play: readTheHistory }
 export const SomebodyChangesIt: Story = { play: addAChange }
 
 export const GoToTheThing: Story = {
-  render: ActivityFeedPreview,
+  render: ActivityFeedExamples,
   play: goToTheTiles,
 }
 
 export const FileInTheNewsOpens: Story = {
-  render: ActivityFeedPreview,
+  render: ActivityFeedExamples,
   play: openTheFile,
 }
 

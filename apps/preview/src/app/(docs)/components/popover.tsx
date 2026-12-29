@@ -2,7 +2,7 @@ import copy from '@/copy/popover.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { popoverPlayground } from '@/docs/playgrounds/popover'
-import { PopoverPreview } from '@/pages/popover-preview'
+import { PopoverExamples } from '@/pages/popover-examples'
 import { PopoverShowcase } from '@/pages/popover-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PopoverPage() {
       showcase={<PopoverShowcase />}
       title={copy.title}
     >
-      <PopoverPreview />
+      <PopoverExamples />
     </ComponentPage>
   )
 }

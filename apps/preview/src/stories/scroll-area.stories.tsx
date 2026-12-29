@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { ScrollBar } from 'touchmade/scroll-area'
 
-import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
+import { ScrollAreaExamples } from '@/pages/scroll-area-examples'
 
 const barSlotHeight = 176
 const barSlotWidth = 240
@@ -38,8 +38,8 @@ function showHorizontalBar() {
 
 const meta = {
   title: 'Scroll area',
-  component: ScrollAreaPreview,
-} satisfies Meta<typeof ScrollAreaPreview>
+  component: ScrollAreaExamples,
+} satisfies Meta<typeof ScrollAreaExamples>
 
 export default meta
 

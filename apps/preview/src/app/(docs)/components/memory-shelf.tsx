@@ -2,7 +2,7 @@ import copy from '@/copy/memory-shelf.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { memoryShelfPlayground } from '@/docs/playgrounds/memory-shelf'
-import { MemoryShelfPreview } from '@/pages/memory-shelf-preview'
+import { MemoryShelfExamples } from '@/pages/memory-shelf-examples'
 import { MemoryShelfShowcase } from '@/pages/memory-shelf-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MemoryShelfPage() {
       showcase={<MemoryShelfShowcase />}
       title={copy.title}
     >
-      <MemoryShelfPreview />
+      <MemoryShelfExamples />
     </ComponentPage>
   )
 }

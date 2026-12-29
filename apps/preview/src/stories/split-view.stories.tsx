@@ -4,13 +4,13 @@ import { Button, StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { SplitView } from 'touchmade/split-view'
+import { SplitViewExamples } from '@/pages/split-view-examples'
 import { Plants } from '@/pages/split-view-plants'
-import { SplitViewPreview } from '@/pages/split-view-preview'
 
 const meta = {
   title: 'Split view',
-  component: SplitViewPreview,
-} satisfies Meta<typeof SplitViewPreview>
+  component: SplitViewExamples,
+} satisfies Meta<typeof SplitViewExamples>
 
 export default meta
 

@@ -15,7 +15,7 @@ import {
 import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/sheet.json'
-import { SheetPreview } from '@/pages/sheet-preview'
+import { SheetExamples } from '@/pages/sheet-examples'
 import { SheetShowcase } from '@/pages/sheet-showcase'
 import { dragSlowly } from '@/stories/drag'
 import { wait } from '@/stories/wait'
@@ -442,7 +442,7 @@ async function dragUpFromTheTop(step: PlayStep) {
 }
 
 export const TopSheetIsDraggedUp: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: dragUpFromTheTop,
 }
 
@@ -488,32 +488,32 @@ export const StopKeptByTheApp: Story = {
 }
 
 export const RaisedByAButton: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: raiseFromTheFooter,
 }
 
 export const RightClosesByTheCross: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: closeByTheCross,
 }
 
 export const BottomClosesByTheDimArea: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: closeByTheDimArea,
 }
 
 export const FooterButton: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: changeAndCloseByTheFooter,
 }
 
 export const LeftClosesByAChoice: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: closeByAChoice,
 }
 
 export const SideSheetIsDraggedToItsSide: Story = {
-  render: SheetPreview,
+  render: SheetExamples,
   play: dragToItsOwnSide,
 }
 

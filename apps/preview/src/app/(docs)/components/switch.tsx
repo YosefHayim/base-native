@@ -2,7 +2,7 @@ import copy from '@/copy/switch.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { switchPlayground } from '@/docs/playgrounds/switch'
-import { SwitchPreview } from '@/pages/switch-preview'
+import { SwitchExamples } from '@/pages/switch-examples'
 import { SwitchShowcase } from '@/pages/switch-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SwitchPage() {
       showcase={<SwitchShowcase />}
       title={copy.title}
     >
-      <SwitchPreview />
+      <SwitchExamples />
     </ComponentPage>
   )
 }

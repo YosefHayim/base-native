@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { twoFactorScreenPlayground } from '@/docs/playgrounds/two-factor-screen'
 import { describeWords } from '@/docs/screen-words'
-import { TwoFactorScreenPreview } from '@/pages/two-factor-screen-preview'
+import { TwoFactorScreenExamples } from '@/pages/two-factor-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function TwoFactorScreenPage() {
       showcase={<AccountPhone startsAt="two-factor" />}
       title={copy.title}
     >
-      <TwoFactorScreenPreview />
+      <TwoFactorScreenExamples />
     </ComponentPage>
   )
 }

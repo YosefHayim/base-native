@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
-import { BodyMapPreview } from '@/pages/body-map-preview'
+import { BodyMapExamples } from '@/pages/body-map-examples'
 import { BodyMapShowcase } from '@/pages/body-map-showcase'
 
 const meta = {
@@ -85,7 +85,7 @@ async function readOnly({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <BodyMapPreview />
+  return <BodyMapExamples />
 }
 
 export const MarkedByKeyboard: Story = {

@@ -2,7 +2,7 @@ import copy from '@/copy/envelope.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { envelopePlayground } from '@/docs/playgrounds/envelope'
-import { EnvelopePreview } from '@/pages/envelope-preview'
+import { EnvelopeExamples } from '@/pages/envelope-examples'
 import { EnvelopeShowcase } from '@/pages/envelope-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function EnvelopePage() {
       showcase={<EnvelopeShowcase />}
       title={copy.title}
     >
-      <EnvelopePreview />
+      <EnvelopeExamples />
     </ComponentPage>
   )
 }

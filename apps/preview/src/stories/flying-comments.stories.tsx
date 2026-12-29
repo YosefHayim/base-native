@@ -7,14 +7,14 @@ import { DirectionProvider } from 'touchmade/direction'
 import { FlyingComments } from 'touchmade/flying-comments'
 
 import copy from '@/copy/flying-comments.json'
-import { FlyingCommentsPreview } from '@/pages/flying-comments-preview'
+import { FlyingCommentsExamples } from '@/pages/flying-comments-examples'
 import { FlyingCommentsShowcase } from '@/pages/flying-comments-showcase'
 import { Sunset } from '@/pages/flying-comments-sunset'
 
 const meta = {
   title: 'Flying comments',
-  component: FlyingCommentsPreview,
-} satisfies Meta<typeof FlyingCommentsPreview>
+  component: FlyingCommentsExamples,
+} satisfies Meta<typeof FlyingCommentsExamples>
 
 export default meta
 

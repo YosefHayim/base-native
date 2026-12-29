@@ -27,12 +27,12 @@ import {
   TooltipTrigger,
 } from 'touchmade/tooltip'
 
-import { AlertDialogSample } from '@/docs/samples/alert-dialog-sample'
-import { CommandSample } from '@/docs/samples/command-sample'
-import { ContextMenuSample } from '@/docs/samples/context-menu-sample'
-import { DialogSample } from '@/docs/samples/dialog-sample'
-import { DropdownMenuSample } from '@/docs/samples/dropdown-menu-sample'
-import { TooltipSample } from '@/docs/samples/tooltip-sample'
+import { AlertDialogCardPicture } from '@/docs/card-pictures/alert-dialog-card-picture'
+import { CommandCardPicture } from '@/docs/card-pictures/command-card-picture'
+import { ContextMenuCardPicture } from '@/docs/card-pictures/context-menu-card-picture'
+import { DialogCardPicture } from '@/docs/card-pictures/dialog-card-picture'
+import { DropdownMenuCardPicture } from '@/docs/card-pictures/dropdown-menu-card-picture'
+import { TooltipCardPicture } from '@/docs/card-pictures/tooltip-card-picture'
 
 const REAL_WORDS = 'The real one'
 
@@ -56,7 +56,7 @@ function SideBySide({ control }: SideBySideProps) {
     <View style={looks.pair}>
       {control == 'tooltip' && (
         <>
-          <TooltipSample />
+          <TooltipCardPicture />
           <TooltipProvider>
             <Tooltip defaultOpen entrance="none">
               <TooltipTrigger label="Trigger">
@@ -69,7 +69,7 @@ function SideBySide({ control }: SideBySideProps) {
       )}
       {control == 'dropdownMenu' && (
         <>
-          <DropdownMenuSample />
+          <DropdownMenuCardPicture />
           <DropdownMenu defaultOpen entrance="none">
             <DropdownMenuTrigger label="Trigger">
               <Text>Trigger</Text>
@@ -82,7 +82,7 @@ function SideBySide({ control }: SideBySideProps) {
       )}
       {control == 'contextMenu' && (
         <>
-          <ContextMenuSample />
+          <ContextMenuCardPicture />
           <ContextMenu defaultOpen entrance="none">
             <ContextMenuTrigger>
               <Text>Trigger</Text>
@@ -95,7 +95,7 @@ function SideBySide({ control }: SideBySideProps) {
       )}
       {control == 'command' && (
         <>
-          <CommandSample />
+          <CommandCardPicture />
           <Command entrance="none">
             <CommandList>
               <Text>{REAL_WORDS}</Text>
@@ -105,7 +105,7 @@ function SideBySide({ control }: SideBySideProps) {
       )}
       {control == 'dialog' && (
         <>
-          <DialogSample />
+          <DialogCardPicture />
           <Dialog
             closeLabel="Close"
             description="Words of the real one"
@@ -120,7 +120,7 @@ function SideBySide({ control }: SideBySideProps) {
       )}
       {control == 'alertDialog' && (
         <>
-          <AlertDialogSample />
+          <AlertDialogCardPicture />
           <AlertDialog defaultOpen>
             <AlertDialogContent>
               <AlertDialogTitle>{REAL_WORDS}</AlertDialogTitle>

@@ -6,7 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { PageHeader } from 'touchmade/page-header'
 
 import copy from '@/copy/page-header.json'
-import { PageHeaderPreview } from '@/pages/page-header-preview'
+import { PageHeaderExamples } from '@/pages/page-header-examples'
 import { PageHeaderShowcase } from '@/pages/page-header-showcase'
 
 const meta = {
@@ -180,7 +180,7 @@ export const PictureLandsInTheBar: Story = {
 }
 
 export const YourOwnListFillsTheBar: Story = {
-  render: PageHeaderPreview,
+  render: PageHeaderExamples,
   play: longListFillsTheBar,
 }
 

@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/form.json'
-import { FormPreview } from '@/pages/form-preview'
+import { FormExamples } from '@/pages/form-examples'
 
 const meta = {
   title: 'Form',
-  component: FormPreview,
-} satisfies Meta<typeof FormPreview>
+  component: FormExamples,
+} satisfies Meta<typeof FormExamples>
 
 export default meta
 

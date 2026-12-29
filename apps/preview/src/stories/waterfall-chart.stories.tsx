@@ -4,7 +4,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { WaterfallChart } from 'touchmade/waterfall-chart'
 
 import copy from '@/copy/waterfall-chart.json'
-import { WaterfallChartPreview } from '@/pages/waterfall-chart-preview'
+import { WaterfallChartExamples } from '@/pages/waterfall-chart-examples'
 import {
   WaterfallChartShowcase,
   writeEuros,
@@ -12,8 +12,8 @@ import {
 
 const meta = {
   title: 'Waterfall chart',
-  component: WaterfallChartPreview,
-} satisfies Meta<typeof WaterfallChartPreview>
+  component: WaterfallChartExamples,
+} satisfies Meta<typeof WaterfallChartExamples>
 
 export default meta
 

@@ -3,7 +3,7 @@ import { Image, StyleSheet } from 'react-native'
 
 import copy from '@/copy/article-screen.json'
 import { ScreenPhone } from '@/docs/screen-phone'
-import { ExampleArticle } from '@/pages/article-screen-preview'
+import { ExampleArticle } from '@/pages/article-screen-examples'
 
 export function ArticleScreenShowcase() {
   return (

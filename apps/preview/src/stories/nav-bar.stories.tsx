@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/nav-bar.json'
-import { LargeTitlePage, NavBarPreview } from '@/pages/nav-bar-preview'
+import { LargeTitlePage, NavBarExamples } from '@/pages/nav-bar-examples'
 
 const meta = {
   title: 'Nav bar',
-  component: NavBarPreview,
-} satisfies Meta<typeof NavBarPreview>
+  component: NavBarExamples,
+} satisfies Meta<typeof NavBarExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/address-book.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { addressBookPlayground } from '@/docs/playgrounds/address-book'
-import { AddressBookPreview } from '@/pages/address-book-preview'
+import { AddressBookExamples } from '@/pages/address-book-examples'
 import { AddressBookShowcase } from '@/pages/address-book-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AddressBookPage() {
       showcase={<AddressBookShowcase />}
       title={copy.title}
     >
-      <AddressBookPreview />
+      <AddressBookExamples />
     </ComponentPage>
   )
 }

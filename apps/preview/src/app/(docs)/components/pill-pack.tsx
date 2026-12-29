@@ -2,7 +2,7 @@ import copy from '@/copy/pill-pack.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { pillPackPlayground } from '@/docs/playgrounds/pill-pack'
-import { PillPackPreview } from '@/pages/pill-pack-preview'
+import { PillPackExamples } from '@/pages/pill-pack-examples'
 import { PillPackShowcase } from '@/pages/pill-pack-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PillPackPage() {
       showcase={<PillPackShowcase />}
       title={copy.title}
     >
-      <PillPackPreview />
+      <PillPackExamples />
     </ComponentPage>
   )
 }

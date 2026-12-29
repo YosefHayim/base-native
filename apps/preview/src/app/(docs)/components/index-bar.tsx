@@ -2,7 +2,7 @@ import copy from '@/copy/index-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { indexBarPlayground } from '@/docs/playgrounds/index-bar'
-import { IndexBarPreview } from '@/pages/index-bar-preview'
+import { IndexBarExamples } from '@/pages/index-bar-examples'
 import { IndexBarShowcase } from '@/pages/index-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function IndexBarPage() {
       showcase={<IndexBarShowcase />}
       title={copy.title}
     >
-      <IndexBarPreview />
+      <IndexBarExamples />
     </ComponentPage>
   )
 }

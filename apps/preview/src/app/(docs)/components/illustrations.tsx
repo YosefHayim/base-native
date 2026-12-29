@@ -2,7 +2,7 @@ import copy from '@/copy/illustrations.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { illustrationsPlayground } from '@/docs/playgrounds/illustrations'
-import { IllustrationsPreview } from '@/pages/illustrations-preview'
+import { IllustrationsExamples } from '@/pages/illustrations-examples'
 import { IllustrationsShowcase } from '@/pages/illustrations-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function IllustrationsPage() {
       showcase={<IllustrationsShowcase />}
       title={copy.title}
     >
-      <IllustrationsPreview />
+      <IllustrationsExamples />
     </ComponentPage>
   )
 }

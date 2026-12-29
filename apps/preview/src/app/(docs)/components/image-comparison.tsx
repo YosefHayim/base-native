@@ -2,7 +2,7 @@ import copy from '@/copy/image-comparison.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { imageComparisonPlayground } from '@/docs/playgrounds/image-comparison'
-import { ImageComparisonPreview } from '@/pages/image-comparison-preview'
+import { ImageComparisonExamples } from '@/pages/image-comparison-examples'
 import { ImageComparisonShowcase } from '@/pages/image-comparison-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function ImageComparisonPage() {
       showcase={<ImageComparisonShowcase />}
       title={copy.title}
     >
-      <ImageComparisonPreview />
+      <ImageComparisonExamples />
     </ComponentPage>
   )
 }

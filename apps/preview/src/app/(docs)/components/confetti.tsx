@@ -1,7 +1,7 @@
 import copy from '@/copy/confetti.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ConfettiPreview } from '@/pages/confetti-preview'
+import { ConfettiExamples } from '@/pages/confetti-examples'
 import { ConfettiShowcase } from '@/pages/confetti-showcase'
 
 export function generateMetadata() {
@@ -26,7 +26,7 @@ export default function ConfettiPage() {
       showcase={<ConfettiShowcase />}
       title={copy.title}
     >
-      <ConfettiPreview />
+      <ConfettiExamples />
     </ComponentPage>
   )
 }

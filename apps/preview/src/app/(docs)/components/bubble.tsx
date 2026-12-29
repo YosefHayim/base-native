@@ -2,7 +2,7 @@ import copy from '@/copy/bubble.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { bubblePlayground } from '@/docs/playgrounds/bubble'
-import { BubblePreview } from '@/pages/bubble-preview'
+import { BubbleExamples } from '@/pages/bubble-examples'
 import { BubbleShowcase } from '@/pages/bubble-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BubblePage() {
       showcase={<BubbleShowcase />}
       title={copy.title}
     >
-      <BubblePreview />
+      <BubbleExamples />
     </ComponentPage>
   )
 }

@@ -5,7 +5,7 @@ import { expect, screen, waitFor } from 'storybook/test'
 import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
-import { KanbanBoardPreview } from '@/pages/kanban-board-preview'
+import { KanbanBoardExamples } from '@/pages/kanban-board-examples'
 import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
 import { waitForFirstLayout } from '@/stories/wait'
 
@@ -149,7 +149,7 @@ async function shortTapOpensTheCard({ canvas, userEvent }: PlayStep) {
 }
 
 function showExamples() {
-  return <KanbanBoardPreview />
+  return <KanbanBoardExamples />
 }
 
 const styles = StyleSheet.create({

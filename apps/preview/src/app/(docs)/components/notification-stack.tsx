@@ -2,7 +2,7 @@ import copy from '@/copy/notification-stack.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { notificationStackPlayground } from '@/docs/playgrounds/notification-stack'
-import { NotificationStackPreview } from '@/pages/notification-stack-preview'
+import { NotificationStackExamples } from '@/pages/notification-stack-examples'
 import { NotificationStackShowcase } from '@/pages/notification-stack-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NotificationStackPage() {
       showcase={<NotificationStackShowcase />}
       title={copy.title}
     >
-      <NotificationStackPreview />
+      <NotificationStackExamples />
     </ComponentPage>
   )
 }

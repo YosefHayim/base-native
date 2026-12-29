@@ -5,7 +5,7 @@ import { ArticleScreen } from 'touchmade/article-screen'
 import { Avatar } from 'touchmade/avatar'
 
 import copy from '@/copy/article-screen.json'
-import { readArticleParts } from '@/pages/article-screen-preview'
+import { readArticleParts } from '@/pages/article-screen-examples'
 
 const openNext = fn()
 

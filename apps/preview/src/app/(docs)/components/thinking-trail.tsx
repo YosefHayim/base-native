@@ -2,7 +2,7 @@ import copy from '@/copy/thinking-trail.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { thinkingTrailPlayground } from '@/docs/playgrounds/thinking-trail'
-import { ThinkingTrailPreview } from '@/pages/thinking-trail-preview'
+import { ThinkingTrailExamples } from '@/pages/thinking-trail-examples'
 import { ThinkingTrailShowcase } from '@/pages/thinking-trail-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ThinkingTrailPage() {
       showcase={<ThinkingTrailShowcase />}
       title={copy.title}
     >
-      <ThinkingTrailPreview />
+      <ThinkingTrailExamples />
     </ComponentPage>
   )
 }

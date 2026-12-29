@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/swipe-reply.json'
-import { SwipeReplyPreview } from '@/pages/swipe-reply-preview'
+import { SwipeReplyExamples } from '@/pages/swipe-reply-examples'
 import { SwipeReplyShowcase } from '@/pages/swipe-reply-showcase'
 
 const meta = {
@@ -66,7 +66,7 @@ async function answerByKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <SwipeReplyPreview />
+  return <SwipeReplyExamples />
 }
 
 export const PulledFarEnough: Story = {

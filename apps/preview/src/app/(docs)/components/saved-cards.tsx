@@ -2,7 +2,7 @@ import copy from '@/copy/saved-cards.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { savedCardsPlayground } from '@/docs/playgrounds/saved-cards'
-import { SavedCardsPreview } from '@/pages/saved-cards-preview'
+import { SavedCardsExamples } from '@/pages/saved-cards-examples'
 import { SavedCardsShowcase } from '@/pages/saved-cards-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SavedCardsPage() {
       showcase={<SavedCardsShowcase />}
       title={copy.title}
     >
-      <SavedCardsPreview />
+      <SavedCardsExamples />
     </ComponentPage>
   )
 }

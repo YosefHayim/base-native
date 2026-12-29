@@ -2,7 +2,7 @@ import copy from '@/copy/sand-plate.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sandPlatePlayground } from '@/docs/playgrounds/sand-plate'
-import { SandPlatePreview } from '@/pages/sand-plate-preview'
+import { SandPlateExamples } from '@/pages/sand-plate-examples'
 import { SandPlateShowcase } from '@/pages/sand-plate-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SandPlatePage() {
       showcase={<SandPlateShowcase />}
       title={copy.title}
     >
-      <SandPlatePreview />
+      <SandPlateExamples />
     </ComponentPage>
   )
 }

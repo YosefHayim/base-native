@@ -6,7 +6,7 @@ import { ApprovalCard, type ApprovalValue } from 'touchmade/approval-card'
 import { Button } from 'touchmade/button'
 
 import copy from '@/copy/approval-card.json'
-import { ApprovalCardPreview } from '@/pages/approval-card-preview'
+import { ApprovalCardExamples } from '@/pages/approval-card-examples'
 import { ApprovalCardShowcase } from '@/pages/approval-card-showcase'
 import { wait } from '@/stories/wait'
 
@@ -308,7 +308,7 @@ async function takeOverDuringHold(step: PlayStep) {
 }
 
 function showPreview() {
-  return <ApprovalCardPreview />
+  return <ApprovalCardExamples />
 }
 
 export const HeldLongEnough: Story = { play: letGoThenHold }

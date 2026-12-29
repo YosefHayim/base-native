@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
-import { HundredSquaresPreview } from '@/pages/hundred-squares-preview'
+import { HundredSquaresExamples } from '@/pages/hundred-squares-examples'
 import { HundredSquaresShowcase } from '@/pages/hundred-squares-showcase'
 
 const meta = {
@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function ExamplesStory() {
-  return <HundredSquaresPreview />
+  return <HundredSquaresExamples />
 }
 
 async function hearTheTinyShare({ canvas }: PlayStep) {

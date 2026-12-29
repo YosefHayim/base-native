@@ -2,7 +2,7 @@ import copy from '@/copy/story-viewer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { storyViewerPlayground } from '@/docs/playgrounds/story-viewer'
-import { StoryViewerPreview } from '@/pages/story-viewer-preview'
+import { StoryViewerExamples } from '@/pages/story-viewer-examples'
 import { StoryViewerShowcase } from '@/pages/story-viewer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function StoryViewerPage() {
       showcase={<StoryViewerShowcase />}
       title={copy.title}
     >
-      <StoryViewerPreview />
+      <StoryViewerExamples />
     </ComponentPage>
   )
 }

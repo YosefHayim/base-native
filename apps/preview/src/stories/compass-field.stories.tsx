@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/compass-field.json'
-import { CompassFieldPreview } from '@/pages/compass-field-preview'
+import { CompassFieldExamples } from '@/pages/compass-field-examples'
 import { CompassFieldShowcase } from '@/pages/compass-field-showcase'
 import {
   listenAndRestByItself,
@@ -37,7 +37,7 @@ async function askForTheWay(step: PlayStep) {
 }
 
 function showPreview() {
-  return <CompassFieldPreview />
+  return <CompassFieldExamples />
 }
 
 export const AsksForTheWay: Story = {

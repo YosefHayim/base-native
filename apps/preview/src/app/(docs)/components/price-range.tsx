@@ -2,7 +2,7 @@ import copy from '@/copy/price-range.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { priceRangePlayground } from '@/docs/playgrounds/price-range'
-import { PriceRangePreview } from '@/pages/price-range-preview'
+import { PriceRangeExamples } from '@/pages/price-range-examples'
 import { PriceRangeShowcase } from '@/pages/price-range-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function PriceRangePage() {
       showcase={<PriceRangeShowcase />}
       title={copy.title}
     >
-      <PriceRangePreview />
+      <PriceRangeExamples />
     </ComponentPage>
   )
 }

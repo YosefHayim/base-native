@@ -2,7 +2,7 @@ import copy from '@/copy/camera-capture.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { cameraCapturePlayground } from '@/docs/playgrounds/camera-capture'
-import { CameraCapturePreview } from '@/pages/camera-capture-preview'
+import { CameraCaptureExamples } from '@/pages/camera-capture-examples'
 import { CameraCaptureShowcase } from '@/pages/camera-capture-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CameraCapturePage() {
       showcase={<CameraCaptureShowcase />}
       title={copy.title}
     >
-      <CameraCapturePreview />
+      <CameraCaptureExamples />
     </ComponentPage>
   )
 }

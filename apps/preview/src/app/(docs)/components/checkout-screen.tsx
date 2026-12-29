@@ -5,7 +5,7 @@ import { checkoutScreenPlayground } from '@/docs/playgrounds/checkout-screen'
 import { describeWords } from '@/docs/screen-words'
 import { ShopPhone } from '@/docs/shop-phone'
 import { CheckoutPaymentTable } from '@/pages/checkout-payment-table'
-import { CheckoutScreenPreview } from '@/pages/checkout-screen-preview'
+import { CheckoutScreenExamples } from '@/pages/checkout-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function CheckoutScreenPage() {
       showcase={<ShopPhone startsAt="checkout" />}
       title={copy.title}
     >
-      <CheckoutScreenPreview />
+      <CheckoutScreenExamples />
       <CheckoutPaymentTable />
     </ComponentPage>
   )

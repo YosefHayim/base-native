@@ -2,7 +2,7 @@ import copy from '@/copy/floor-plan.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { floorPlanPlayground } from '@/docs/playgrounds/floor-plan'
-import { FloorPlanPreview } from '@/pages/floor-plan-preview'
+import { FloorPlanExamples } from '@/pages/floor-plan-examples'
 import { FloorPlanShowcase } from '@/pages/floor-plan-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FloorPlanPage() {
       showcase={<FloorPlanShowcase />}
       title={copy.title}
     >
-      <FloorPlanPreview />
+      <FloorPlanExamples />
     </ComponentPage>
   )
 }

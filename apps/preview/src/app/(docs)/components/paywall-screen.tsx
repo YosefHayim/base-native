@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { paywallScreenPlayground } from '@/docs/playgrounds/paywall-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { PaywallScreenPreview } from '@/pages/paywall-screen-preview'
+import { PaywallScreenExamples } from '@/pages/paywall-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function PaywallScreenPage() {
       showcase={<SettingsPhone startsAt="paywall" />}
       title={copy.title}
     >
-      <PaywallScreenPreview />
+      <PaywallScreenExamples />
     </ComponentPage>
   )
 }

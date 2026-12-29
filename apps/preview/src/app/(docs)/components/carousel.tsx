@@ -2,7 +2,7 @@ import copy from '@/copy/carousel.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { carouselPlayground } from '@/docs/playgrounds/carousel'
-import { CarouselPreview } from '@/pages/carousel-preview'
+import { CarouselExamples } from '@/pages/carousel-examples'
 import { CarouselShowcase } from '@/pages/carousel-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CarouselPage() {
       showcase={<CarouselShowcase />}
       title={copy.title}
     >
-      <CarouselPreview />
+      <CarouselExamples />
     </ComponentPage>
   )
 }

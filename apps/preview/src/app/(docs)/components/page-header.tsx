@@ -2,7 +2,7 @@ import copy from '@/copy/page-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { pageHeaderPlayground } from '@/docs/playgrounds/page-header'
-import { PageHeaderPreview } from '@/pages/page-header-preview'
+import { PageHeaderExamples } from '@/pages/page-header-examples'
 import { PageHeaderShowcase } from '@/pages/page-header-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PageHeaderPage() {
       showcase={<PageHeaderShowcase />}
       title={copy.title}
     >
-      <PageHeaderPreview />
+      <PageHeaderExamples />
     </ComponentPage>
   )
 }

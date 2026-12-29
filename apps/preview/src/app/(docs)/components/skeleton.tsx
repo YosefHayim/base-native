@@ -2,7 +2,7 @@ import copy from '@/copy/skeleton.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { skeletonPlayground } from '@/docs/playgrounds/skeleton'
-import { SkeletonPreview } from '@/pages/skeleton-preview'
+import { SkeletonExamples } from '@/pages/skeleton-examples'
 import { SkeletonShowcase } from '@/pages/skeleton-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SkeletonPage() {
       }}
       title={copy.title}
     >
-      <SkeletonPreview />
+      <SkeletonExamples />
     </ComponentPage>
   )
 }

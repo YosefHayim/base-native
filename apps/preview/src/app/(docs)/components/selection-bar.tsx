@@ -2,7 +2,7 @@ import copy from '@/copy/selection-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { selectionBarPlayground } from '@/docs/playgrounds/selection-bar'
-import { SelectionBarPreview } from '@/pages/selection-bar-preview'
+import { SelectionBarExamples } from '@/pages/selection-bar-examples'
 import { SelectionBarShowcase } from '@/pages/selection-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SelectionBarPage() {
       showcase={<SelectionBarShowcase />}
       title={copy.title}
     >
-      <SelectionBarPreview />
+      <SelectionBarExamples />
     </ComponentPage>
   )
 }

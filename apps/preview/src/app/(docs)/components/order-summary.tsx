@@ -2,7 +2,7 @@ import copy from '@/copy/order-summary.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { orderSummaryPlayground } from '@/docs/playgrounds/order-summary'
-import { OrderSummaryPreview } from '@/pages/order-summary-preview'
+import { OrderSummaryExamples } from '@/pages/order-summary-examples'
 import { OrderSummaryShowcase } from '@/pages/order-summary-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function OrderSummaryPage() {
       showcase={<OrderSummaryShowcase />}
       title={copy.title}
     >
-      <OrderSummaryPreview />
+      <OrderSummaryExamples />
     </ComponentPage>
   )
 }

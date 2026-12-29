@@ -4,12 +4,12 @@ import { expect, waitFor } from 'storybook/test'
 import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
-import { ShowMorePreview } from '@/pages/show-more-preview'
+import { ShowMoreExamples } from '@/pages/show-more-examples'
 
 const meta = {
   title: 'Show more',
-  component: ShowMorePreview,
-} satisfies Meta<typeof ShowMorePreview>
+  component: ShowMoreExamples,
+} satisfies Meta<typeof ShowMoreExamples>
 
 export default meta
 

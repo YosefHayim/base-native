@@ -2,7 +2,7 @@ import copy from '@/copy/mobile-app-store-buttons.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { mobileAppStoreButtonsPlayground } from '@/docs/playgrounds/mobile-app-store-buttons'
-import { MobileAppStoreButtonsPreview } from '@/pages/mobile-app-store-buttons-preview'
+import { MobileAppStoreButtonsExamples } from '@/pages/mobile-app-store-buttons-examples'
 import { MobileAppStoreButtonsShowcase } from '@/pages/mobile-app-store-buttons-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MobileAppStoreButtonsPage() {
       showcase={<MobileAppStoreButtonsShowcase />}
       title={copy.title}
     >
-      <MobileAppStoreButtonsPreview />
+      <MobileAppStoreButtonsExamples />
     </ComponentPage>
   )
 }

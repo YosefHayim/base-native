@@ -4,9 +4,9 @@ import {
 } from 'expo-router/html'
 import type { ReactNode } from 'react'
 
-import { catalogueSamples } from '@/docs/catalogue-samples'
+import { catalogueCardPictures } from '@/docs/catalogue-card-pictures'
 import { siteUrl } from '@/docs/docs-urls'
-import { loadedSamples } from '@/docs/loaded-samples'
+import { loadedCardPictures } from '@/docs/loaded-card-pictures'
 import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
 import {
@@ -22,7 +22,7 @@ import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
 // Only the build reads this file, so no visitor loads all of them.
-loadedSamples.addAll(catalogueSamples)
+loadedCardPictures.addAll(catalogueCardPictures)
 loadedRowParts.addAll(builtRowParts)
 loadedScreens.addAll(builtScreens)
 

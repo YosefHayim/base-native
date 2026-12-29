@@ -4,13 +4,13 @@ import { DirectionProvider } from 'touchmade/direction'
 import { GoalBar } from 'touchmade/goal-bar'
 
 import copy from '@/copy/goal-bar.json'
-import { GoalBarPreview } from '@/pages/goal-bar-preview'
+import { GoalBarExamples } from '@/pages/goal-bar-examples'
 import { GoalBarShowcase } from '@/pages/goal-bar-showcase'
 
 const meta = {
   title: 'Goal bar',
-  component: GoalBarPreview,
-} satisfies Meta<typeof GoalBarPreview>
+  component: GoalBarExamples,
+} satisfies Meta<typeof GoalBarExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/language-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { languagePickerPlayground } from '@/docs/playgrounds/language-picker'
-import { LanguagePickerPreview } from '@/pages/language-picker-preview'
+import { LanguagePickerExamples } from '@/pages/language-picker-examples'
 import { LanguagePickerShowcase } from '@/pages/language-picker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LanguagePickerPage() {
       showcase={<LanguagePickerShowcase />}
       title={copy.title}
     >
-      <LanguagePickerPreview />
+      <LanguagePickerExamples />
     </ComponentPage>
   )
 }

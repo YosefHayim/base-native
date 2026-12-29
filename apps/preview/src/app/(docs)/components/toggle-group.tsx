@@ -2,7 +2,7 @@ import copy from '@/copy/toggle-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { toggleGroupPlayground } from '@/docs/playgrounds/toggle-group'
-import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
+import { ToggleGroupExamples } from '@/pages/toggle-group-examples'
 import { ToggleGroupShowcase } from '@/pages/toggle-group-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ToggleGroupPage() {
       showcase={<ToggleGroupShowcase />}
       title={copy.title}
     >
-      <ToggleGroupPreview />
+      <ToggleGroupExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/streak-map.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { streakMapPlayground } from '@/docs/playgrounds/streak-map'
-import { StreakMapPreview } from '@/pages/streak-map-preview'
+import { StreakMapExamples } from '@/pages/streak-map-examples'
 import { StreakMapShowcase } from '@/pages/streak-map-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function StreakMapPage() {
       showcase={<StreakMapShowcase />}
       title={copy.title}
     >
-      <StreakMapPreview />
+      <StreakMapExamples />
     </ComponentPage>
   )
 }

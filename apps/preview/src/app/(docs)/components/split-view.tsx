@@ -2,7 +2,7 @@ import copy from '@/copy/split-view.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { splitViewPlayground } from '@/docs/playgrounds/split-view'
-import { SplitViewPreview } from '@/pages/split-view-preview'
+import { SplitViewExamples } from '@/pages/split-view-examples'
 import { SplitViewShowcase } from '@/pages/split-view-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SplitViewPage() {
       showcase={<SplitViewShowcase />}
       title={copy.title}
     >
-      <SplitViewPreview />
+      <SplitViewExamples />
     </ComponentPage>
   )
 }

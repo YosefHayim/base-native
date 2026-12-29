@@ -2,7 +2,7 @@ import copy from '@/copy/listener.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { listenerPlayground } from '@/docs/playgrounds/listener'
-import { ListenerPreview } from '@/pages/listener-preview'
+import { ListenerExamples } from '@/pages/listener-examples'
 import { ListenerShowcase } from '@/pages/listener-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ListenerPage() {
       showcase={<ListenerShowcase />}
       title={copy.title}
     >
-      <ListenerPreview />
+      <ListenerExamples />
     </ComponentPage>
   )
 }

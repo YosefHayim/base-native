@@ -2,7 +2,7 @@ import copy from '@/copy/tab-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tabBarPlayground } from '@/docs/playgrounds/tab-bar'
-import { TabBarPreview } from '@/pages/tab-bar-preview'
+import { TabBarExamples } from '@/pages/tab-bar-examples'
 import { TabBarShowcase } from '@/pages/tab-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TabBarPage() {
       showcase={<TabBarShowcase />}
       title={copy.title}
     >
-      <TabBarPreview />
+      <TabBarExamples />
     </ComponentPage>
   )
 }

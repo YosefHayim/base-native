@@ -2,7 +2,7 @@ import copy from '@/copy/loading-cover.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { loadingCoverPlayground } from '@/docs/playgrounds/loading-cover'
-import { LoadingCoverPreview } from '@/pages/loading-cover-preview'
+import { LoadingCoverExamples } from '@/pages/loading-cover-examples'
 import { LoadingCoverShowcase } from '@/pages/loading-cover-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LoadingCoverPage() {
       showcase={<LoadingCoverShowcase />}
       title={copy.title}
     >
-      <LoadingCoverPreview />
+      <LoadingCoverExamples />
     </ComponentPage>
   )
 }

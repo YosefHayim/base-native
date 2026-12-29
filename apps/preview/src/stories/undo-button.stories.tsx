@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
-import { UndoButtonPreview } from '@/pages/undo-button-preview'
+import { UndoButtonExamples } from '@/pages/undo-button-examples'
 import { UndoButtonShowcase } from '@/pages/undo-button-showcase'
 import { wait } from '@/stories/wait'
 
@@ -202,7 +202,7 @@ function showPhotoScreen() {
 }
 
 function showExamples() {
-  return <UndoButtonPreview />
+  return <UndoButtonExamples />
 }
 
 const LONG_WAIT = { timeout: 8000 }

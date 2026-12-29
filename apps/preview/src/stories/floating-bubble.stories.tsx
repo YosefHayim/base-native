@@ -3,7 +3,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/floating-bubble.json'
-import { FloatingBubblePreview } from '@/pages/floating-bubble-preview'
+import { FloatingBubbleExamples } from '@/pages/floating-bubble-examples'
 import { FloatingBubbleShowcase } from '@/pages/floating-bubble-showcase'
 import { waitForTwoFrames } from '@/stories/wait'
 
@@ -148,6 +148,6 @@ export const Keyboard: Story = { play: moveWithTheKeyboard }
 
 export const Examples: Story = {
   render: function renderExamples() {
-    return <FloatingBubblePreview />
+    return <FloatingBubbleExamples />
   },
 }

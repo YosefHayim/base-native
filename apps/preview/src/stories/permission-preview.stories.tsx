@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/permission-preview.json'
-import { PermissionPreviewPreview } from '@/pages/permission-preview-preview'
+import { PermissionPreviewExamples } from '@/pages/permission-preview-examples'
 import { PermissionPreviewShowcase } from '@/pages/permission-preview-showcase'
 
 const meta = {
@@ -63,7 +63,7 @@ async function keepOtherNamesHidden({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <PermissionPreviewPreview />
+  return <PermissionPreviewExamples />
 }
 
 export const ExactShowsMore: Story = {

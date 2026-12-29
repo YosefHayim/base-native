@@ -2,7 +2,7 @@ import copy from '@/copy/entrance.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { entrancePlayground } from '@/docs/playgrounds/entrance'
-import { EntrancePreview } from '@/pages/entrance-preview'
+import { EntranceExamples } from '@/pages/entrance-examples'
 import { EntranceShowcase } from '@/pages/entrance-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function EntrancePage() {
       showcase={<EntranceShowcase />}
       title={copy.title}
     >
-      <EntrancePreview />
+      <EntranceExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/folded-paper.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { foldedPaperPlayground } from '@/docs/playgrounds/folded-paper'
-import { FoldedPaperPreview } from '@/pages/folded-paper-preview'
+import { FoldedPaperExamples } from '@/pages/folded-paper-examples'
 import { FoldedPaperShowcase } from '@/pages/folded-paper-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FoldedPaperPage() {
       showcase={<FoldedPaperShowcase />}
       title={copy.title}
     >
-      <FoldedPaperPreview />
+      <FoldedPaperExamples />
     </ComponentPage>
   )
 }

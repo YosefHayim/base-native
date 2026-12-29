@@ -7,7 +7,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
-import { PriceTugPreview } from '@/pages/price-tug-preview'
+import { PriceTugExamples } from '@/pages/price-tug-examples'
 import { PriceTugShowcase } from '@/pages/price-tug-showcase'
 import { waitForFirstLayout } from '@/stories/wait'
 
@@ -166,7 +166,7 @@ function showPriceOutsideTheLimits() {
 }
 
 function showExamples() {
-  return <PriceTugPreview />
+  return <PriceTugExamples />
 }
 
 function showRightToLeft() {

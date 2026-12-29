@@ -2,7 +2,7 @@ import copy from '@/copy/flying-comments.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { flyingCommentsPlayground } from '@/docs/playgrounds/flying-comments'
-import { FlyingCommentsPreview } from '@/pages/flying-comments-preview'
+import { FlyingCommentsExamples } from '@/pages/flying-comments-examples'
 import { FlyingCommentsShowcase } from '@/pages/flying-comments-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FlyingCommentsPage() {
       showcase={<FlyingCommentsShowcase />}
       title={copy.title}
     >
-      <FlyingCommentsPreview />
+      <FlyingCommentsExamples />
     </ComponentPage>
   )
 }

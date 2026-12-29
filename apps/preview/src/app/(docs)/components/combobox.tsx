@@ -2,7 +2,7 @@ import copy from '@/copy/combobox.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { comboboxPlayground } from '@/docs/playgrounds/combobox'
-import { ComboboxPreview } from '@/pages/combobox-preview'
+import { ComboboxExamples } from '@/pages/combobox-examples'
 import { ComboboxShowcase } from '@/pages/combobox-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ComboboxPage() {
       showcase={<ComboboxShowcase />}
       title={copy.title}
     >
-      <ComboboxPreview />
+      <ComboboxExamples />
     </ComponentPage>
   )
 }

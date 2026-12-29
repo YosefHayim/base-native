@@ -2,7 +2,7 @@ import copy from '@/copy/breath-pacer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { breathPacerPlayground } from '@/docs/playgrounds/breath-pacer'
-import { BreathPacerPreview } from '@/pages/breath-pacer-preview'
+import { BreathPacerExamples } from '@/pages/breath-pacer-examples'
 import { BreathPacerShowcase } from '@/pages/breath-pacer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BreathPacerPage() {
       showcase={<BreathPacerShowcase />}
       title={copy.title}
     >
-      <BreathPacerPreview />
+      <BreathPacerExamples />
     </ComponentPage>
   )
 }

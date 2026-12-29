@@ -2,7 +2,7 @@ import copy from '@/copy/radio-tuner.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { radioTunerPlayground } from '@/docs/playgrounds/radio-tuner'
-import { RadioTunerPreview } from '@/pages/radio-tuner-preview'
+import { RadioTunerExamples } from '@/pages/radio-tuner-examples'
 import { RadioTunerShowcase } from '@/pages/radio-tuner-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RadioTunerPage() {
       showcase={<RadioTunerShowcase />}
       title={copy.title}
     >
-      <RadioTunerPreview />
+      <RadioTunerExamples />
     </ComponentPage>
   )
 }

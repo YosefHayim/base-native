@@ -3,13 +3,13 @@ import { expect, waitFor } from 'storybook/test'
 import { Treemap } from 'touchmade/treemap'
 
 import copy from '@/copy/treemap.json'
-import { TreemapPreview } from '@/pages/treemap-preview'
+import { TreemapExamples } from '@/pages/treemap-examples'
 import { TreemapShowcase } from '@/pages/treemap-showcase'
 
 const meta = {
   title: 'Treemap',
-  component: TreemapPreview,
-} satisfies Meta<typeof TreemapPreview>
+  component: TreemapExamples,
+} satisfies Meta<typeof TreemapExamples>
 
 export default meta
 

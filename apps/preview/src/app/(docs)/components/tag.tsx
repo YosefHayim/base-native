@@ -2,7 +2,7 @@ import copy from '@/copy/tag.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tagPlayground } from '@/docs/playgrounds/tag'
-import { TagPreview } from '@/pages/tag-preview'
+import { TagExamples } from '@/pages/tag-examples'
 import { TagShowcase } from '@/pages/tag-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function TagPage() {
       showcase={<TagShowcase />}
       title={copy.title}
     >
-      <TagPreview />
+      <TagExamples />
     </ComponentPage>
   )
 }

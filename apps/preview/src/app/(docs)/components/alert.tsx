@@ -2,7 +2,7 @@ import copy from '@/copy/alert.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { alertPlayground } from '@/docs/playgrounds/alert'
-import { AlertPreview } from '@/pages/alert-preview'
+import { AlertExamples } from '@/pages/alert-examples'
 import { AlertShowcase } from '@/pages/alert-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function AlertPage() {
       }}
       title={copy.title}
     >
-      <AlertPreview />
+      <AlertExamples />
     </ComponentPage>
   )
 }

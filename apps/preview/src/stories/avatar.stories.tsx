@@ -5,13 +5,13 @@ import { expect, waitFor } from 'storybook/test'
 import { Avatar, AvatarFallback, AvatarImage } from 'touchmade/avatar'
 
 import copy from '@/copy/avatar.json'
-import { AvatarPreview } from '@/pages/avatar-preview'
+import { AvatarExamples } from '@/pages/avatar-examples'
 import { AvatarShowcase } from '@/pages/avatar-showcase'
 
 const meta = {
   title: 'Avatar',
-  component: AvatarPreview,
-} satisfies Meta<typeof AvatarPreview>
+  component: AvatarExamples,
+} satisfies Meta<typeof AvatarExamples>
 
 export default meta
 

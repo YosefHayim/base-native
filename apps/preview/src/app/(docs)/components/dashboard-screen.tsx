@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dashboardScreenPlayground } from '@/docs/playgrounds/dashboard-screen'
 import { describeWords } from '@/docs/screen-words'
-import { DashboardScreenPreview } from '@/pages/dashboard-screen-preview'
+import { DashboardScreenExamples } from '@/pages/dashboard-screen-examples'
 import { DashboardScreenShowcase } from '@/pages/dashboard-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function DashboardScreenPage() {
       showcase={<DashboardScreenShowcase />}
       title={copy.title}
     >
-      <DashboardScreenPreview />
+      <DashboardScreenExamples />
     </ComponentPage>
   )
 }

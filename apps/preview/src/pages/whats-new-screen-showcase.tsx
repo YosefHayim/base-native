@@ -5,7 +5,7 @@ import { ScreenFrame } from 'touchmade/screen-frame'
 
 import copy from '@/copy/whats-new-screen.json'
 import { ScreenPhone } from '@/docs/screen-phone'
-import { ExampleNews } from '@/pages/whats-new-screen-preview'
+import { ExampleNews } from '@/pages/whats-new-screen-examples'
 
 export function WhatsNewScreenShowcase() {
   return (

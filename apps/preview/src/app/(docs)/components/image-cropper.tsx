@@ -2,7 +2,7 @@ import copy from '@/copy/image-cropper.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { imageCropperPlayground } from '@/docs/playgrounds/image-cropper'
-import { ImageCropperPreview } from '@/pages/image-cropper-preview'
+import { ImageCropperExamples } from '@/pages/image-cropper-examples'
 import { ImageCropperShowcase } from '@/pages/image-cropper-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ImageCropperPage() {
       showcase={<ImageCropperShowcase />}
       title={copy.title}
     >
-      <ImageCropperPreview />
+      <ImageCropperExamples />
     </ComponentPage>
   )
 }

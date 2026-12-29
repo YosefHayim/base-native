@@ -2,7 +2,7 @@ import copy from '@/copy/peek.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { peekPlayground } from '@/docs/playgrounds/peek'
-import { PeekPreview } from '@/pages/peek-preview'
+import { PeekExamples } from '@/pages/peek-examples'
 import { PeekShowcase } from '@/pages/peek-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function PeekPage() {
       showcase={<PeekShowcase />}
       title={copy.title}
     >
-      <PeekPreview />
+      <PeekExamples />
     </ComponentPage>
   )
 }

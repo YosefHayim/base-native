@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/habit-garden.json'
-import { HabitGardenPreview } from '@/pages/habit-garden-preview'
+import { HabitGardenExamples } from '@/pages/habit-garden-examples'
 import { HabitGardenShowcase } from '@/pages/habit-garden-showcase'
 
 const meta = {
@@ -67,7 +67,7 @@ async function pressPlants({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <HabitGardenPreview />
+  return <HabitGardenExamples />
 }
 
 export const KeepingToday: Story = {

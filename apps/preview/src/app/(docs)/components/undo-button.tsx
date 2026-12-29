@@ -2,7 +2,7 @@ import copy from '@/copy/undo-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { undoButtonPlayground } from '@/docs/playgrounds/undo-button'
-import { UndoButtonPreview } from '@/pages/undo-button-preview'
+import { UndoButtonExamples } from '@/pages/undo-button-examples'
 import { UndoButtonShowcase } from '@/pages/undo-button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function UndoButtonPage() {
       showcase={<UndoButtonShowcase />}
       title={copy.title}
     >
-      <UndoButtonPreview />
+      <UndoButtonExamples />
     </ComponentPage>
   )
 }

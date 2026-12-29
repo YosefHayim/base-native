@@ -8,7 +8,7 @@ import { pickComponentNeighbors } from './component-neighbors'
 import { docsColors } from './docs-colors'
 import { componentLinks, type DocsLink } from './docs-groups'
 import { githubUrl } from './docs-urls'
-import { GallerySample } from './gallery-sample'
+import { GalleryCardPicture } from './gallery-card-picture'
 import { HoverLink } from './hover-link'
 import { pickSimilarComponents } from './similar-components'
 import { WindowBox } from './window-box'
@@ -31,7 +31,7 @@ export function SimilarComponents() {
             style={looks.card}
           >
             <View inert={true}>
-              <GallerySample href={href} />
+              <GalleryCardPicture href={href} />
             </View>
             <View style={looks.cardName}>
               <Text numberOfLines={1} style={looks.name}>

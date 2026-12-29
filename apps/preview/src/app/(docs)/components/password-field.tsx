@@ -2,7 +2,7 @@ import copy from '@/copy/password-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { passwordFieldPlayground } from '@/docs/playgrounds/password-field'
-import { PasswordFieldPreview } from '@/pages/password-field-preview'
+import { PasswordFieldExamples } from '@/pages/password-field-examples'
 import { PasswordFieldShowcase } from '@/pages/password-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PasswordFieldPage() {
       showcase={<PasswordFieldShowcase />}
       title={copy.title}
     >
-      <PasswordFieldPreview />
+      <PasswordFieldExamples />
     </ComponentPage>
   )
 }

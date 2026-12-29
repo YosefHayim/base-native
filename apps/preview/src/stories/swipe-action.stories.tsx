@@ -6,14 +6,14 @@ import { DirectionProvider } from 'touchmade/direction'
 import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
-import { SwipeActionPreview } from '@/pages/swipe-action-preview'
+import { SwipeActionExamples } from '@/pages/swipe-action-examples'
 import { dragSlowly } from '@/stories/drag'
 import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Swipe action',
-  component: SwipeActionPreview,
-} satisfies Meta<typeof SwipeActionPreview>
+  component: SwipeActionExamples,
+} satisfies Meta<typeof SwipeActionExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/weekly-hours.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { weeklyHoursPlayground } from '@/docs/playgrounds/weekly-hours'
-import { WeeklyHoursPreview } from '@/pages/weekly-hours-preview'
+import { WeeklyHoursExamples } from '@/pages/weekly-hours-examples'
 import { WeeklyHoursShowcase } from '@/pages/weekly-hours-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function WeeklyHoursPage() {
       showcase={<WeeklyHoursShowcase />}
       title={copy.title}
     >
-      <WeeklyHoursPreview />
+      <WeeklyHoursExamples />
     </ComponentPage>
   )
 }

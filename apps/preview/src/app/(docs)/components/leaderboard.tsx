@@ -2,7 +2,7 @@ import copy from '@/copy/leaderboard.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { leaderboardPlayground } from '@/docs/playgrounds/leaderboard'
-import { LeaderboardPreview } from '@/pages/leaderboard-preview'
+import { LeaderboardExamples } from '@/pages/leaderboard-examples'
 import { LeaderboardShowcase } from '@/pages/leaderboard-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function LeaderboardPage() {
       showcase={<LeaderboardShowcase />}
       title={copy.title}
     >
-      <LeaderboardPreview />
+      <LeaderboardExamples />
     </ComponentPage>
   )
 }

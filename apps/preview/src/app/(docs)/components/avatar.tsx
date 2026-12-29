@@ -2,7 +2,7 @@ import copy from '@/copy/avatar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { avatarPlayground } from '@/docs/playgrounds/avatar'
-import { AvatarPreview } from '@/pages/avatar-preview'
+import { AvatarExamples } from '@/pages/avatar-examples'
 import { AvatarShowcase } from '@/pages/avatar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AvatarPage() {
       showcase={<AvatarShowcase />}
       title={copy.title}
     >
-      <AvatarPreview />
+      <AvatarExamples />
     </ComponentPage>
   )
 }

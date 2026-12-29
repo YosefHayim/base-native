@@ -2,7 +2,7 @@ import copy from '@/copy/detail-list.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { detailListPlayground } from '@/docs/playgrounds/detail-list'
-import { DetailListPreview } from '@/pages/detail-list-preview'
+import { DetailListExamples } from '@/pages/detail-list-examples'
 import { DetailListShowcase } from '@/pages/detail-list-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DetailListPage() {
       showcase={<DetailListShowcase />}
       title={copy.title}
     >
-      <DetailListPreview />
+      <DetailListExamples />
     </ComponentPage>
   )
 }

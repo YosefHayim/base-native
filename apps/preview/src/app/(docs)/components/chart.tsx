@@ -2,7 +2,7 @@ import copy from '@/copy/chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { chartPlayground } from '@/docs/playgrounds/chart'
-import { ChartPreview } from '@/pages/chart-preview'
+import { ChartExamples } from '@/pages/chart-examples'
 import { ChartShowcase } from '@/pages/chart-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function ChartPage() {
       showcase={<ChartShowcase />}
       title={copy.title}
     >
-      <ChartPreview />
+      <ChartExamples />
     </ComponentPage>
   )
 }

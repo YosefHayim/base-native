@@ -7,7 +7,7 @@ import { Button } from 'touchmade/button'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/audio-player.json'
-import { AudioPlayerPreview } from '@/pages/audio-player-preview'
+import { AudioPlayerExamples } from '@/pages/audio-player-examples'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
 import { wait, waitForTwoFrames } from '@/stories/wait'
 
@@ -408,7 +408,7 @@ export const MutingRemembersTheVolume: Story = {
 export const NothingLoadsBeforeAPressAndOnlyOnePlays: Story = {
   beforeEach: rememberSounds,
   render: function showExamples() {
-    return <AudioPlayerPreview />
+    return <AudioPlayerExamples />
   },
   play: playOnlyOne,
 }

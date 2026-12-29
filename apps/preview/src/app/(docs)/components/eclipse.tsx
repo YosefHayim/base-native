@@ -2,7 +2,7 @@ import copy from '@/copy/eclipse.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { eclipsePlayground } from '@/docs/playgrounds/eclipse'
-import { EclipsePreview } from '@/pages/eclipse-preview'
+import { EclipseExamples } from '@/pages/eclipse-examples'
 import { EclipseShowcase } from '@/pages/eclipse-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function EclipsePage() {
       showcase={<EclipseShowcase />}
       title={copy.title}
     >
-      <EclipsePreview />
+      <EclipseExamples />
     </ComponentPage>
   )
 }

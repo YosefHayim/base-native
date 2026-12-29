@@ -5,13 +5,13 @@ import { BubbleChoice } from 'touchmade/bubble-choice'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/bubble-choice.json'
-import { BubbleChoicePreview } from '@/pages/bubble-choice-preview'
+import { BubbleChoiceExamples } from '@/pages/bubble-choice-examples'
 import { BubbleChoiceShowcase } from '@/pages/bubble-choice-showcase'
 
 const meta = {
   title: 'Bubble choice',
-  component: BubbleChoicePreview,
-} satisfies Meta<typeof BubbleChoicePreview>
+  component: BubbleChoiceExamples,
+} satisfies Meta<typeof BubbleChoiceExamples>
 
 export default meta
 

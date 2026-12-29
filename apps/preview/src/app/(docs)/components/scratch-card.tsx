@@ -2,7 +2,7 @@ import copy from '@/copy/scratch-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { scratchCardPlayground } from '@/docs/playgrounds/scratch-card'
-import { ScratchCardPreview } from '@/pages/scratch-card-preview'
+import { ScratchCardExamples } from '@/pages/scratch-card-examples'
 import { ScratchCardShowcase } from '@/pages/scratch-card-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function ScratchCardPage() {
       showcase={<ScratchCardShowcase />}
       title={copy.title}
     >
-      <ScratchCardPreview />
+      <ScratchCardExamples />
     </ComponentPage>
   )
 }

@@ -14,7 +14,7 @@ import copy from '@/copy/text-editors.json'
 import { docsColors } from '@/docs/docs-colors'
 import { ShowcaseTitle } from '@/docs/showcase-title'
 
-import { pickSamplePicture } from './text-editors-preview'
+import { pickExamplePicture } from './text-editors-examples'
 
 interface HeadingProps {
   title: string
@@ -65,7 +65,7 @@ export function TextEditorsShowcase() {
         placeholder={copy.showcasePlaceholder}
         value={note}
         onChangeText={setNote}
-        onPickImage={pickSamplePicture}
+        onPickImage={pickExamplePicture}
       >
         <TextEditorToolbar />
         <TextEditorSurface />

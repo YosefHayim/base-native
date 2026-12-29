@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/money-field.json'
-import { MoneyFieldPreview } from '@/pages/money-field-preview'
+import { MoneyFieldExamples } from '@/pages/money-field-examples'
 import { MoneyFieldShowcase } from '@/pages/money-field-showcase'
 
 const meta = {
@@ -59,7 +59,7 @@ async function typeInGerman({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <MoneyFieldPreview />
+  return <MoneyFieldExamples />
 }
 
 export const TypedAmount: Story = {

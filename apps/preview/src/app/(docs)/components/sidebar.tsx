@@ -2,7 +2,7 @@ import copy from '@/copy/sidebar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sidebarPlayground } from '@/docs/playgrounds/sidebar'
-import { SidebarPreview } from '@/pages/sidebar-preview'
+import { SidebarExamples } from '@/pages/sidebar-examples'
 import { SidebarShowcase } from '@/pages/sidebar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SidebarPage() {
       showcase={<SidebarShowcase />}
       title={copy.title}
     >
-      <SidebarPreview />
+      <SidebarExamples />
     </ComponentPage>
   )
 }

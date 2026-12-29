@@ -2,16 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/carousel.json'
-import { CarouselSample } from '@/pages/carousel-preview'
+import { CarouselExample } from '@/pages/carousel-examples'
 
 const meta = {
   title: 'Carousel',
-  component: CarouselSample,
+  component: CarouselExample,
   args: {
     caption: copy.horizontal,
     orientation: 'horizontal',
   },
-} satisfies Meta<typeof CarouselSample>
+} satisfies Meta<typeof CarouselExample>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/social-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { socialButtonPlayground } from '@/docs/playgrounds/social-button'
-import { SocialButtonPreview } from '@/pages/social-button-preview'
+import { SocialButtonExamples } from '@/pages/social-button-examples'
 import { SocialButtonShowcase } from '@/pages/social-button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SocialButtonPage() {
       showcase={<SocialButtonShowcase />}
       title={copy.title}
     >
-      <SocialButtonPreview />
+      <SocialButtonExamples />
     </ComponentPage>
   )
 }

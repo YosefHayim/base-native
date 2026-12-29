@@ -2,7 +2,7 @@ import copy from '@/copy/section-footer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sectionFooterPlayground } from '@/docs/playgrounds/section-footer'
-import { SectionFooterPreview } from '@/pages/section-footer-preview'
+import { SectionFooterExamples } from '@/pages/section-footer-examples'
 import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SectionFooterPage() {
       showcase={<SectionFooterShowcase />}
       title={copy.title}
     >
-      <SectionFooterPreview />
+      <SectionFooterExamples />
     </ComponentPage>
   )
 }

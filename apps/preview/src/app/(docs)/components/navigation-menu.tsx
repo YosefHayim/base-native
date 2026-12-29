@@ -2,7 +2,7 @@ import copy from '@/copy/navigation-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { navigationMenuPlayground } from '@/docs/playgrounds/navigation-menu'
-import { NavigationMenuPreview } from '@/pages/navigation-menu-preview'
+import { NavigationMenuExamples } from '@/pages/navigation-menu-examples'
 import { NavigationMenuShowcase } from '@/pages/navigation-menu-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NavigationMenuPage() {
       showcase={<NavigationMenuShowcase />}
       title={copy.title}
     >
-      <NavigationMenuPreview />
+      <NavigationMenuExamples />
     </ComponentPage>
   )
 }

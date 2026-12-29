@@ -8,7 +8,7 @@ import copy from '@/copy/home.json'
 import { catalogueEntries } from '@/docs/catalogue'
 import type { CatalogueEntry } from '@/docs/component-groups'
 import { docsColors } from '@/docs/docs-colors'
-import { loadedSamples } from '@/docs/loaded-samples'
+import { loadedCardPictures } from '@/docs/loaded-card-pictures'
 import en from '@/en.json'
 import { SettingsPiece } from '@/home/settings-piece'
 import { CalendarShowcase } from '@/pages/calendar-showcase'
@@ -53,17 +53,17 @@ interface ComponentPictureProps {
 }
 
 function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
-  use(loadedSamples.load(entry.href))
+  use(loadedCardPictures.load(entry.href))
 
   const [Sample] = useState(function readLoadedSample() {
-    return loadedSamples.find(entry.href)
+    return loadedCardPictures.find(entry.href)
   })
   const [sampleHeight, setSampleHeight] = useState(0)
 
-  // A sample of a screen is the upper part of a phone, so it stands on the edge.
+  // A card picture of a screen is the upper part of a phone, so it stands on the edge.
   const isPhone = entry.href.endsWith('-screen')
 
-  // Drawn as large as on a poster, but a tall sample still fits.
+  // Drawn as large as on a poster, but a tall picture still fits.
   const fittingScale = TALLEST_SAMPLE / sampleHeight
   const scale = Math.min(LARGEST_SCALE, fittingScale)
 

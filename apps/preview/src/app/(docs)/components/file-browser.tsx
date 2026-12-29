@@ -2,7 +2,7 @@ import copy from '@/copy/file-browser.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { fileBrowserPlayground } from '@/docs/playgrounds/file-browser'
-import { FileBrowserPreview } from '@/pages/file-browser-preview'
+import { FileBrowserExamples } from '@/pages/file-browser-examples'
 import { FileBrowserShowcase } from '@/pages/file-browser-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FileBrowserPage() {
       showcase={<FileBrowserShowcase />}
       title={copy.title}
     >
-      <FileBrowserPreview />
+      <FileBrowserExamples />
     </ComponentPage>
   )
 }

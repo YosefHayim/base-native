@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { WheelPickerPreview } from '@/pages/wheel-picker-preview'
+import { WheelPickerExamples } from '@/pages/wheel-picker-examples'
 
 const meta = {
   title: 'Wheel picker',
-  component: WheelPickerPreview,
-} satisfies Meta<typeof WheelPickerPreview>
+  component: WheelPickerExamples,
+} satisfies Meta<typeof WheelPickerExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/number-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { numberFieldPlayground } from '@/docs/playgrounds/number-field'
-import { NumberFieldPreview } from '@/pages/number-field-preview'
+import { NumberFieldExamples } from '@/pages/number-field-examples'
 import { NumberFieldShowcase } from '@/pages/number-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NumberFieldPage() {
       showcase={<NumberFieldShowcase />}
       title={copy.title}
     >
-      <NumberFieldPreview />
+      <NumberFieldExamples />
     </ComponentPage>
   )
 }

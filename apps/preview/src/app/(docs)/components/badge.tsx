@@ -2,7 +2,7 @@ import copy from '@/copy/badge.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { badgePlayground } from '@/docs/playgrounds/badge'
-import { BadgePreview } from '@/pages/badge-preview'
+import { BadgeExamples } from '@/pages/badge-examples'
 import { BadgeShowcase } from '@/pages/badge-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function BadgePage() {
       showcase={<BadgeShowcase />}
       title={copy.title}
     >
-      <BadgePreview />
+      <BadgeExamples />
     </ComponentPage>
   )
 }

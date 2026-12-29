@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/dropdown-menu.json'
-import { DropdownMenuPreview } from '@/pages/dropdown-menu-preview'
+import { DropdownMenuExamples } from '@/pages/dropdown-menu-examples'
 
 const meta = {
   title: 'Dropdown menu',
-  component: DropdownMenuPreview,
-} satisfies Meta<typeof DropdownMenuPreview>
+  component: DropdownMenuExamples,
+} satisfies Meta<typeof DropdownMenuExamples>
 
 export default meta
 

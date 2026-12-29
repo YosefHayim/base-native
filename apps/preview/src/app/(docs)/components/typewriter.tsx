@@ -2,7 +2,7 @@ import copy from '@/copy/typewriter.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { typewriterPlayground } from '@/docs/playgrounds/typewriter'
-import { TypewriterPreview } from '@/pages/typewriter-preview'
+import { TypewriterExamples } from '@/pages/typewriter-examples'
 import { TypewriterShowcase } from '@/pages/typewriter-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TypewriterPage() {
       showcase={<TypewriterShowcase />}
       title={copy.title}
     >
-      <TypewriterPreview />
+      <TypewriterExamples />
     </ComponentPage>
   )
 }

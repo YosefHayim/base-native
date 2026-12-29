@@ -2,18 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/alert-dialog.json'
-import { AlertDialogPreview } from '@/pages/alert-dialog-preview'
+import { AlertDialogExamples } from '@/pages/alert-dialog-examples'
 
 const meta = {
   title: 'Alert dialog',
-  component: AlertDialogPreview,
+  component: AlertDialogExamples,
   args: {
     defaultOpen: false,
     size: 'md',
     actionVariant: 'primary',
     layout: 'stacked',
   },
-} satisfies Meta<typeof AlertDialogPreview>
+} satisfies Meta<typeof AlertDialogExamples>
 
 export default meta
 

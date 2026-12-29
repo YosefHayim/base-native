@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { editProfileScreenPlayground } from '@/docs/playgrounds/edit-profile-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { EditProfileScreenPreview } from '@/pages/edit-profile-screen-preview'
+import { EditProfileScreenExamples } from '@/pages/edit-profile-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function EditProfileScreenPage() {
       showcase={<SettingsPhone startsAt="edit-profile" />}
       title={copy.title}
     >
-      <EditProfileScreenPreview />
+      <EditProfileScreenExamples />
     </ComponentPage>
   )
 }

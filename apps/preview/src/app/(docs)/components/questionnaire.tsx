@@ -2,7 +2,7 @@ import copy from '@/copy/questionnaire.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { questionnairePlayground } from '@/docs/playgrounds/questionnaire'
-import { QuestionnairePreview } from '@/pages/questionnaire-preview'
+import { QuestionnaireExamples } from '@/pages/questionnaire-examples'
 import { QuestionnaireShowcase } from '@/pages/questionnaire-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function QuestionnairePage() {
       showcase={<QuestionnaireShowcase />}
       title={copy.title}
     >
-      <QuestionnairePreview />
+      <QuestionnaireExamples />
     </ComponentPage>
   )
 }

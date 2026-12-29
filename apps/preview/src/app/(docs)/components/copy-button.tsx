@@ -2,7 +2,7 @@ import copy from '@/copy/copy-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { copyButtonPlayground } from '@/docs/playgrounds/copy-button'
-import { CopyButtonPreview } from '@/pages/copy-button-preview'
+import { CopyButtonExamples } from '@/pages/copy-button-examples'
 import { CopyButtonShowcase } from '@/pages/copy-button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CopyButtonPage() {
       showcase={<CopyButtonShowcase />}
       title={copy.title}
     >
-      <CopyButtonPreview />
+      <CopyButtonExamples />
     </ComponentPage>
   )
 }

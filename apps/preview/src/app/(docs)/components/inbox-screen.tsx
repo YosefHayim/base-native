@@ -4,7 +4,7 @@ import { MessagesPhone } from '@/docs/messages-phone'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { inboxScreenPlayground } from '@/docs/playgrounds/inbox-screen'
 import { describeWords } from '@/docs/screen-words'
-import { InboxScreenPreview } from '@/pages/inbox-screen-preview'
+import { InboxScreenExamples } from '@/pages/inbox-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function InboxScreenPage() {
       showcase={<MessagesPhone hint={copy.hint} startsAt="inbox" />}
       title={copy.title}
     >
-      <InboxScreenPreview />
+      <InboxScreenExamples />
     </ComponentPage>
   )
 }

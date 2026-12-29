@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { CouponWallet } from 'touchmade/coupon-wallet'
 
 import copy from '@/copy/coupon-wallet.json'
-import { CouponWalletPreview } from '@/pages/coupon-wallet-preview'
+import { CouponWalletExamples } from '@/pages/coupon-wallet-examples'
 import {
   couponDay,
   delivery,
@@ -121,6 +121,6 @@ export const ShrinkingOrder: Story = {
 
 export const EveryState: Story = {
   render: function showEveryState() {
-    return <CouponWalletPreview />
+    return <CouponWalletExamples />
   },
 }

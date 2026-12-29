@@ -2,7 +2,7 @@ import copy from '@/copy/candle-timer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { candleTimerPlayground } from '@/docs/playgrounds/candle-timer'
-import { CandleTimerPreview } from '@/pages/candle-timer-preview'
+import { CandleTimerExamples } from '@/pages/candle-timer-examples'
 import { CandleTimerShowcase } from '@/pages/candle-timer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CandleTimerPage() {
       showcase={<CandleTimerShowcase />}
       title={copy.title}
     >
-      <CandleTimerPreview />
+      <CandleTimerExamples />
     </ComponentPage>
   )
 }

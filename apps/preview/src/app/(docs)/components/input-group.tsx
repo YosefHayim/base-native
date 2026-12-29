@@ -2,7 +2,7 @@ import copy from '@/copy/input-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { inputGroupPlayground } from '@/docs/playgrounds/input-group'
-import { InputGroupPreview } from '@/pages/input-group-preview'
+import { InputGroupExamples } from '@/pages/input-group-examples'
 import { InputGroupShowcase } from '@/pages/input-group-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function InputGroupPage() {
       showcase={<InputGroupShowcase />}
       title={copy.title}
     >
-      <InputGroupPreview />
+      <InputGroupExamples />
     </ComponentPage>
   )
 }

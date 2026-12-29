@@ -2,7 +2,7 @@ import copy from '@/copy/feature-tour.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { featureTourPlayground } from '@/docs/playgrounds/feature-tour'
-import { FeatureTourPreview } from '@/pages/feature-tour-preview'
+import { FeatureTourExamples } from '@/pages/feature-tour-examples'
 import { FeatureTourShowcase } from '@/pages/feature-tour-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function FeatureTourPage() {
       showcase={<FeatureTourShowcase />}
       title={copy.title}
     >
-      <FeatureTourPreview />
+      <FeatureTourExamples />
     </ComponentPage>
   )
 }

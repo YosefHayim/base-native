@@ -2,7 +2,7 @@ import copy from '@/copy/trace.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tracePlayground } from '@/docs/playgrounds/trace'
-import { TracePreview } from '@/pages/trace-preview'
+import { TraceExamples } from '@/pages/trace-examples'
 import { TraceShowcase } from '@/pages/trace-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function TracePage() {
       showcase={<TraceShowcase />}
       title={copy.title}
     >
-      <TracePreview />
+      <TraceExamples />
     </ComponentPage>
   )
 }

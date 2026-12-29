@@ -2,7 +2,7 @@ import copy from '@/copy/chat-input.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { chatInputPlayground } from '@/docs/playgrounds/chat-input'
-import { ChatInputPreview } from '@/pages/chat-input-preview'
+import { ChatInputExamples } from '@/pages/chat-input-examples'
 import { ChatInputShowcase } from '@/pages/chat-input-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ChatInputPage() {
       showcase={<ChatInputShowcase />}
       title={copy.title}
     >
-      <ChatInputPreview />
+      <ChatInputExamples />
     </ComponentPage>
   )
 }

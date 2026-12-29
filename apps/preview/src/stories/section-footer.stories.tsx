@@ -4,7 +4,7 @@ import { expect, waitFor } from 'storybook/test'
 import { SectionFooter } from 'touchmade/section-footer'
 
 import copy from '@/copy/section-footer.json'
-import { SectionFooterPreview } from '@/pages/section-footer-preview'
+import { SectionFooterExamples } from '@/pages/section-footer-examples'
 import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
 import { wait } from '@/stories/wait'
 
@@ -134,6 +134,6 @@ export const Saving: Story = {
 }
 
 export const TryingAgain: Story = {
-  render: SectionFooterPreview,
+  render: SectionFooterExamples,
   play: saveAgainAfterProblem,
 }

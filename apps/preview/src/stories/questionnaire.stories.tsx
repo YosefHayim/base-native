@@ -12,7 +12,7 @@ import {
 } from 'touchmade/questionnaire'
 
 import copy from '@/copy/questionnaire.json'
-import { QuestionnairePreview } from '@/pages/questionnaire-preview'
+import { QuestionnaireExamples } from '@/pages/questionnaire-examples'
 
 const words = {
   red: 'Red',
@@ -68,8 +68,8 @@ function AnswerOfTheApp() {
 
 const meta = {
   title: 'Questionnaire',
-  component: QuestionnairePreview,
-} satisfies Meta<typeof QuestionnairePreview>
+  component: QuestionnaireExamples,
+} satisfies Meta<typeof QuestionnaireExamples>
 
 export default meta
 

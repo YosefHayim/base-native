@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
-import { InputOTPPreview } from '@/pages/input-otp-preview'
+import { InputOTPExamples } from '@/pages/input-otp-examples'
 
 const meta = {
   title: 'Input OTP',
-  component: InputOTPPreview,
-} satisfies Meta<typeof InputOTPPreview>
+  component: InputOTPExamples,
+} satisfies Meta<typeof InputOTPExamples>
 
 export default meta
 

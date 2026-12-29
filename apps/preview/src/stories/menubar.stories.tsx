@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { MenubarPreview } from '@/pages/menubar-preview'
+import { MenubarExamples } from '@/pages/menubar-examples'
 
 const meta = {
   title: 'Menubar',
-  component: MenubarPreview,
-} satisfies Meta<typeof MenubarPreview>
+  component: MenubarExamples,
+} satisfies Meta<typeof MenubarExamples>
 
 export default meta
 

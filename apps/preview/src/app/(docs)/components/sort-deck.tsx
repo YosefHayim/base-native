@@ -2,7 +2,7 @@ import copy from '@/copy/sort-deck.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sortDeckPlayground } from '@/docs/playgrounds/sort-deck'
-import { SortDeckPreview } from '@/pages/sort-deck-preview'
+import { SortDeckExamples } from '@/pages/sort-deck-examples'
 import { SortDeckShowcase } from '@/pages/sort-deck-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function SortDeckPage() {
       showcase={<SortDeckShowcase />}
       title={copy.title}
     >
-      <SortDeckPreview />
+      <SortDeckExamples />
     </ComponentPage>
   )
 }

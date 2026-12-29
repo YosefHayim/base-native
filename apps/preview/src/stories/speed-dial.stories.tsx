@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { SpeedDialPreview } from '@/pages/speed-dial-preview'
+import { SpeedDialExamples } from '@/pages/speed-dial-examples'
 
 const meta = {
   title: 'Speed dial',
-  component: SpeedDialPreview,
-} satisfies Meta<typeof SpeedDialPreview>
+  component: SpeedDialExamples,
+} satisfies Meta<typeof SpeedDialExamples>
 
 export default meta
 

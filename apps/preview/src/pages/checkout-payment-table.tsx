@@ -9,7 +9,7 @@ import {
 } from 'touchmade/table'
 
 import copy from '@/copy/checkout-screen.json'
-import { SampleBoard, SampleGroup } from '@/docs/sample-case'
+import { ExampleBoard, ExampleGroup } from '@/docs/example-case'
 
 const eventWords: Readonly<Record<string, string>> = copy.paymentEvents
 const paymentIdWords: Readonly<Record<string, string>> = copy.paymentIds
@@ -19,8 +19,8 @@ export function CheckoutPaymentTable() {
   const words = copy.paymentTable
 
   return (
-    <SampleBoard>
-      <SampleGroup note={words.note} title={words.title}>
+    <ExampleBoard>
+      <ExampleGroup note={words.note} title={words.title}>
         <Table size="sm" style={looks.table} variant="divided">
           <TableHeader>
             <TableRow>
@@ -47,8 +47,8 @@ export function CheckoutPaymentTable() {
             })}
           </TableBody>
         </Table>
-      </SampleGroup>
-    </SampleBoard>
+      </ExampleGroup>
+    </ExampleBoard>
   )
 }
 

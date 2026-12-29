@@ -5,12 +5,12 @@ import { CompareChanges } from 'touchmade/compare-changes'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/compare-changes.json'
-import { CompareChangesPreview } from '@/pages/compare-changes-preview'
+import { CompareChangesExamples } from '@/pages/compare-changes-examples'
 
 const meta = {
   title: 'Compare changes',
-  component: CompareChangesPreview,
-} satisfies Meta<typeof CompareChangesPreview>
+  component: CompareChangesExamples,
+} satisfies Meta<typeof CompareChangesExamples>
 
 export default meta
 

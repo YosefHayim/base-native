@@ -2,7 +2,7 @@ import copy from '@/copy/run-splits.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { runSplitsPlayground } from '@/docs/playgrounds/run-splits'
-import { RunSplitsPreview } from '@/pages/run-splits-preview'
+import { RunSplitsExamples } from '@/pages/run-splits-examples'
 import { RunSplitsShowcase } from '@/pages/run-splits-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RunSplitsPage() {
       showcase={<RunSplitsShowcase />}
       title={copy.title}
     >
-      <RunSplitsPreview />
+      <RunSplitsExamples />
     </ComponentPage>
   )
 }

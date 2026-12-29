@@ -2,7 +2,7 @@ import copy from '@/copy/interval-timer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { intervalTimerPlayground } from '@/docs/playgrounds/interval-timer'
-import { IntervalTimerPreview } from '@/pages/interval-timer-preview'
+import { IntervalTimerExamples } from '@/pages/interval-timer-examples'
 import { IntervalTimerShowcase } from '@/pages/interval-timer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function IntervalTimerPage() {
       showcase={<IntervalTimerShowcase />}
       title={copy.title}
     >
-      <IntervalTimerPreview />
+      <IntervalTimerExamples />
     </ComponentPage>
   )
 }

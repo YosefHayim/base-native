@@ -2,7 +2,7 @@ import copy from '@/copy/kanban-board.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { kanbanBoardPlayground } from '@/docs/playgrounds/kanban-board'
-import { KanbanBoardPreview } from '@/pages/kanban-board-preview'
+import { KanbanBoardExamples } from '@/pages/kanban-board-examples'
 import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function KanbanBoardPage() {
       showcase={<KanbanBoardShowcase />}
       title={copy.title}
     >
-      <KanbanBoardPreview />
+      <KanbanBoardExamples />
     </ComponentPage>
   )
 }

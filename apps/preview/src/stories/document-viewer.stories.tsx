@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { DocumentViewer } from 'touchmade/document-viewer'
 
 import copy from '@/copy/document-viewer.json'
-import { DocumentViewerPreview } from '@/pages/document-viewer-preview'
+import { DocumentViewerExamples } from '@/pages/document-viewer-examples'
 import { DocumentViewerShowcase } from '@/pages/document-viewer-showcase'
 
 const meta = {
@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function showExamples() {
-  return <DocumentViewerPreview />
+  return <DocumentViewerExamples />
 }
 
 // The line is there twice: once to read, once for a screen reader.

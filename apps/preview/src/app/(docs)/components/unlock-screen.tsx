@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { unlockScreenPlayground } from '@/docs/playgrounds/unlock-screen'
 import { describeWords } from '@/docs/screen-words'
-import { UnlockScreenPreview } from '@/pages/unlock-screen-preview'
+import { UnlockScreenExamples } from '@/pages/unlock-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function UnlockScreenPage() {
       showcase={<AccountPhone startsAt="unlock" />}
       title={copy.title}
     >
-      <UnlockScreenPreview />
+      <UnlockScreenExamples />
     </ComponentPage>
   )
 }

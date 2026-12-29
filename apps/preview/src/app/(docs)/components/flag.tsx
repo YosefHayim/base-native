@@ -2,7 +2,7 @@ import copy from '@/copy/flag.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { flagPlayground } from '@/docs/playgrounds/flag'
-import { FlagPreview } from '@/pages/flag-preview'
+import { FlagExamples } from '@/pages/flag-examples'
 import { FlagShowcase } from '@/pages/flag-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function FlagPage() {
       showcase={<FlagShowcase />}
       title={copy.title}
     >
-      <FlagPreview />
+      <FlagExamples />
     </ComponentPage>
   )
 }

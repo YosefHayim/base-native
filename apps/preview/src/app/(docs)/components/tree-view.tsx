@@ -2,7 +2,7 @@ import copy from '@/copy/tree-view.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { treeViewPlayground } from '@/docs/playgrounds/tree-view'
-import { TreeViewPreview } from '@/pages/tree-view-preview'
+import { TreeViewExamples } from '@/pages/tree-view-examples'
 import { TreeViewShowcase } from '@/pages/tree-view-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TreeViewPage() {
       showcase={<TreeViewShowcase />}
       title={copy.title}
     >
-      <TreeViewPreview />
+      <TreeViewExamples />
     </ComponentPage>
   )
 }

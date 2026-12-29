@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { forgotPasswordScreenPlayground } from '@/docs/playgrounds/forgot-password-screen'
 import { describeWords } from '@/docs/screen-words'
-import { ForgotPasswordScreenPreview } from '@/pages/forgot-password-screen-preview'
+import { ForgotPasswordScreenExamples } from '@/pages/forgot-password-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function ForgotPasswordScreenPage() {
       showcase={<AccountPhone startsAt="forgot-password" />}
       title={copy.title}
     >
-      <ForgotPasswordScreenPreview />
+      <ForgotPasswordScreenExamples />
     </ComponentPage>
   )
 }

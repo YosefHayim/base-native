@@ -2,7 +2,7 @@ import copy from '@/copy/form.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { formPlayground } from '@/docs/playgrounds/form'
-import { FormPreview } from '@/pages/form-preview'
+import { FormExamples } from '@/pages/form-examples'
 import { FormShowcase } from '@/pages/form-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function FormPage() {
       showcase={<FormShowcase />}
       title={copy.title}
     >
-      <FormPreview />
+      <FormExamples />
     </ComponentPage>
   )
 }

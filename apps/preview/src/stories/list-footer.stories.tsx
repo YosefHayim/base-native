@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/list-footer.json'
-import { ListFooterPreview } from '@/pages/list-footer-preview'
+import { ListFooterExamples } from '@/pages/list-footer-examples'
 import { ListFooterShowcase } from '@/pages/list-footer-showcase'
 
 const meta = {
   title: 'List footer',
-  component: ListFooterPreview,
-} satisfies Meta<typeof ListFooterPreview>
+  component: ListFooterExamples,
+} satisfies Meta<typeof ListFooterExamples>
 
 export default meta
 

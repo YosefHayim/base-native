@@ -2,7 +2,7 @@ import copy from '@/copy/gauge.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { gaugePlayground } from '@/docs/playgrounds/gauge'
-import { GaugePreview } from '@/pages/gauge-preview'
+import { GaugeExamples } from '@/pages/gauge-examples'
 import { GaugeShowcase } from '@/pages/gauge-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function GaugePage() {
       showcase={<GaugeShowcase />}
       title={copy.title}
     >
-      <GaugePreview />
+      <GaugeExamples />
     </ComponentPage>
   )
 }

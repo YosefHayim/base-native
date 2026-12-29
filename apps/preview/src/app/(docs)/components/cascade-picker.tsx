@@ -2,7 +2,7 @@ import copy from '@/copy/cascade-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { cascadePickerPlayground } from '@/docs/playgrounds/cascade-picker'
-import { CascadePickerPreview } from '@/pages/cascade-picker-preview'
+import { CascadePickerExamples } from '@/pages/cascade-picker-examples'
 import { CascadePickerShowcase } from '@/pages/cascade-picker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CascadePickerPage() {
       showcase={<CascadePickerShowcase />}
       title={copy.title}
     >
-      <CascadePickerPreview />
+      <CascadePickerExamples />
     </ComponentPage>
   )
 }

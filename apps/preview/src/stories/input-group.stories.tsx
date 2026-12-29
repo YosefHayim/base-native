@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { InputGroupPreview } from '@/pages/input-group-preview'
+import { InputGroupExamples } from '@/pages/input-group-examples'
 
 const meta = {
   title: 'Input group',
-  component: InputGroupPreview,
-} satisfies Meta<typeof InputGroupPreview>
+  component: InputGroupExamples,
+} satisfies Meta<typeof InputGroupExamples>
 
 export default meta
 

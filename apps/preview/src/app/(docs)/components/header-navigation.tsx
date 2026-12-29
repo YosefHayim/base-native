@@ -2,7 +2,7 @@ import copy from '@/copy/header-navigation.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { headerNavigationPlayground } from '@/docs/playgrounds/header-navigation'
-import { HeaderNavigationPreview } from '@/pages/header-navigation-preview'
+import { HeaderNavigationExamples } from '@/pages/header-navigation-examples'
 import { HeaderNavigationShowcase } from '@/pages/header-navigation-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function HeaderNavigationPage() {
       showcase={<HeaderNavigationShowcase />}
       title={copy.title}
     >
-      <HeaderNavigationPreview />
+      <HeaderNavigationExamples />
     </ComponentPage>
   )
 }

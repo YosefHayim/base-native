@@ -6,7 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { ReorderList } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
-import { ReorderListPreview } from '@/pages/reorder-list-preview'
+import { ReorderListExamples } from '@/pages/reorder-list-examples'
 import { ReorderListShowcase } from '@/pages/reorder-list-showcase'
 import { waitForFirstLayout } from '@/stories/wait'
 
@@ -99,7 +99,7 @@ async function moveWithTheKeys({ canvas, userEvent }: PlayStep) {
 }
 
 function showExamples() {
-  return <ReorderListPreview />
+  return <ReorderListExamples />
 }
 
 async function quickPressMovesNothing({ canvas, userEvent }: PlayStep) {

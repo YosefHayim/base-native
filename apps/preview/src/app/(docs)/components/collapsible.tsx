@@ -2,7 +2,7 @@ import copy from '@/copy/collapsible.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { collapsiblePlayground } from '@/docs/playgrounds/collapsible'
-import { CollapsiblePreview } from '@/pages/collapsible-preview'
+import { CollapsibleExamples } from '@/pages/collapsible-examples'
 import { CollapsibleShowcase } from '@/pages/collapsible-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CollapsiblePage() {
       showcase={<CollapsibleShowcase />}
       title={copy.title}
     >
-      <CollapsiblePreview />
+      <CollapsibleExamples />
     </ComponentPage>
   )
 }

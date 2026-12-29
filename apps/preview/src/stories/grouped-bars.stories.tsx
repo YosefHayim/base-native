@@ -3,14 +3,14 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { GroupedBars } from 'touchmade/grouped-bars'
 
 import copy from '@/copy/grouped-bars.json'
-import { GroupedBarsPreview } from '@/pages/grouped-bars-preview'
+import { GroupedBarsExamples } from '@/pages/grouped-bars-examples'
 import { GroupedBarsShowcase } from '@/pages/grouped-bars-showcase'
 import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Grouped bars',
-  component: GroupedBarsPreview,
-} satisfies Meta<typeof GroupedBarsPreview>
+  component: GroupedBarsExamples,
+} satisfies Meta<typeof GroupedBarsExamples>
 
 export default meta
 

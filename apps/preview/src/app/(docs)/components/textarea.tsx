@@ -2,7 +2,7 @@ import copy from '@/copy/textarea.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { textareaPlayground } from '@/docs/playgrounds/textarea'
-import { TextareaPreview } from '@/pages/textarea-preview'
+import { TextareaExamples } from '@/pages/textarea-examples'
 import { TextareaShowcase } from '@/pages/textarea-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TextareaPage() {
       showcase={<TextareaShowcase />}
       title={copy.title}
     >
-      <TextareaPreview />
+      <TextareaExamples />
     </ComponentPage>
   )
 }

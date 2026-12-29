@@ -8,7 +8,7 @@ import {
 } from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
-import { ButtonGroupWithStatus } from '@/pages/button-group-status-sample'
+import { ButtonGroupWithStatus } from '@/pages/button-group-status-example'
 
 interface ButtonGroupStoryProps {
   orientation: ButtonGroupOrientation

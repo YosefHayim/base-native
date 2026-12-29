@@ -2,7 +2,7 @@ import copy from '@/copy/filter-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { filterBarPlayground } from '@/docs/playgrounds/filter-bar'
-import { FilterBarPreview } from '@/pages/filter-bar-preview'
+import { FilterBarExamples } from '@/pages/filter-bar-examples'
 import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FilterBarPage() {
       showcase={<FilterBarShowcase />}
       title={copy.title}
     >
-      <FilterBarPreview />
+      <FilterBarExamples />
     </ComponentPage>
   )
 }

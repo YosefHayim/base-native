@@ -2,7 +2,7 @@ import copy from '@/copy/time-zone-ribbon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { timeZoneRibbonPlayground } from '@/docs/playgrounds/time-zone-ribbon'
-import { TimeZoneRibbonPreview } from '@/pages/time-zone-ribbon-preview'
+import { TimeZoneRibbonExamples } from '@/pages/time-zone-ribbon-examples'
 import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TimeZoneRibbonPage() {
       showcase={<TimeZoneRibbonShowcase />}
       title={copy.title}
     >
-      <TimeZoneRibbonPreview />
+      <TimeZoneRibbonExamples />
     </ComponentPage>
   )
 }

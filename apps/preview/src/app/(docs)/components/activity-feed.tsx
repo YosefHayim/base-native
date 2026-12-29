@@ -2,7 +2,7 @@ import copy from '@/copy/activity-feed.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { activityFeedPlayground } from '@/docs/playgrounds/activity-feed'
-import { ActivityFeedPreview } from '@/pages/activity-feed-preview'
+import { ActivityFeedExamples } from '@/pages/activity-feed-examples'
 import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ActivityFeedPage() {
       showcase={<ActivityFeedShowcase />}
       title={copy.title}
     >
-      <ActivityFeedPreview />
+      <ActivityFeedExamples />
     </ComponentPage>
   )
 }

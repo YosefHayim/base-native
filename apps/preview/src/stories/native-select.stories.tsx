@@ -3,12 +3,12 @@ import { StyleSheet, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 import { NativeSelect, NativeSelectOption } from 'touchmade/native-select'
 
-import { NativeSelectPreview } from '@/pages/native-select-preview'
+import { NativeSelectExamples } from '@/pages/native-select-examples'
 
 const meta = {
   title: 'Native select',
-  component: NativeSelectPreview,
-} satisfies Meta<typeof NativeSelectPreview>
+  component: NativeSelectExamples,
+} satisfies Meta<typeof NativeSelectExamples>
 
 export default meta
 

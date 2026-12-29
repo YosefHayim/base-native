@@ -2,7 +2,7 @@ import copy from '@/copy/keyboard-form.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { keyboardFormPlayground } from '@/docs/playgrounds/keyboard-form'
-import { KeyboardFormPreview } from '@/pages/keyboard-form-preview'
+import { KeyboardFormExamples } from '@/pages/keyboard-form-examples'
 import { KeyboardFormShowcase } from '@/pages/keyboard-form-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function KeyboardFormPage() {
       showcase={<KeyboardFormShowcase />}
       title={copy.title}
     >
-      <KeyboardFormPreview />
+      <KeyboardFormExamples />
     </ComponentPage>
   )
 }

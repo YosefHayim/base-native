@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { MaskedFieldPreview } from '@/pages/masked-field-preview'
+import { MaskedFieldExamples } from '@/pages/masked-field-examples'
 
 const meta = {
   title: 'Masked field',
-  component: MaskedFieldPreview,
-} satisfies Meta<typeof MaskedFieldPreview>
+  component: MaskedFieldExamples,
+} satisfies Meta<typeof MaskedFieldExamples>
 
 export default meta
 

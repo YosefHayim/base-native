@@ -2,7 +2,7 @@ import copy from '@/copy/text-link.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { textLinkPlayground } from '@/docs/playgrounds/text-link'
-import { TextLinkPreview } from '@/pages/text-link-preview'
+import { TextLinkExamples } from '@/pages/text-link-examples'
 import { TextLinkShowcase } from '@/pages/text-link-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TextLinkPage() {
       showcase={<TextLinkShowcase />}
       title={copy.title}
     >
-      <TextLinkPreview />
+      <TextLinkExamples />
     </ComponentPage>
   )
 }

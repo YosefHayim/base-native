@@ -5,7 +5,7 @@ import { Entrance, entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 import { entrancePlayground } from '@/docs/playgrounds/entrance'
-import { EntrancePreview } from '@/pages/entrance-preview'
+import { EntranceExamples } from '@/pages/entrance-examples'
 import { EntranceShowcase } from '@/pages/entrance-showcase'
 
 import { StageWithSettings, showWithoutPhones } from './stage-with-settings'
@@ -152,7 +152,7 @@ export const TilesByKeyboard: Story = {
 }
 
 function showPreview() {
-  return <EntrancePreview />
+  return <EntranceExamples />
 }
 
 export const Examples: Story = {

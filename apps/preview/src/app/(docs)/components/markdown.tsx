@@ -2,7 +2,7 @@ import copy from '@/copy/markdown.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { markdownPlayground } from '@/docs/playgrounds/markdown'
-import { MarkdownPreview } from '@/pages/markdown-preview'
+import { MarkdownExamples } from '@/pages/markdown-examples'
 import { MarkdownShowcase } from '@/pages/markdown-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MarkdownPage() {
       showcase={<MarkdownShowcase />}
       title={copy.title}
     >
-      <MarkdownPreview />
+      <MarkdownExamples />
     </ComponentPage>
   )
 }

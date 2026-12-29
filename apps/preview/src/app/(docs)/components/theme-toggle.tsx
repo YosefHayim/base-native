@@ -2,7 +2,7 @@ import copy from '@/copy/theme-toggle.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { themeTogglePlayground } from '@/docs/playgrounds/theme-toggle'
-import { ThemeTogglePreview } from '@/pages/theme-toggle-preview'
+import { ThemeToggleExamples } from '@/pages/theme-toggle-examples'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ThemeTogglePage() {
       showcase={<ThemeToggleShowcase />}
       title={copy.title}
     >
-      <ThemeTogglePreview />
+      <ThemeToggleExamples />
     </ComponentPage>
   )
 }

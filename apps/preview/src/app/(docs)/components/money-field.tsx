@@ -2,7 +2,7 @@ import copy from '@/copy/money-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { moneyFieldPlayground } from '@/docs/playgrounds/money-field'
-import { MoneyFieldPreview } from '@/pages/money-field-preview'
+import { MoneyFieldExamples } from '@/pages/money-field-examples'
 import { MoneyFieldShowcase } from '@/pages/money-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MoneyFieldPage() {
       showcase={<MoneyFieldShowcase />}
       title={copy.title}
     >
-      <MoneyFieldPreview />
+      <MoneyFieldExamples />
     </ComponentPage>
   )
 }

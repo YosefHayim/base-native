@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/eclipse.json'
-import { EclipsePreview } from '@/pages/eclipse-preview'
+import { EclipseExamples } from '@/pages/eclipse-examples'
 import { EclipseShowcase } from '@/pages/eclipse-showcase'
 import {
   listenAndRestByItself,
@@ -38,7 +38,7 @@ async function askAboutTheSky(step: PlayStep) {
 }
 
 function showPreview() {
-  return <EclipsePreview />
+  return <EclipseExamples />
 }
 
 export const AsksAboutTheSky: Story = {

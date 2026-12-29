@@ -2,7 +2,7 @@ import copy from '@/copy/deep-carousel.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { deepCarouselPlayground } from '@/docs/playgrounds/deep-carousel'
-import { DeepCarouselPreview } from '@/pages/deep-carousel-preview'
+import { DeepCarouselExamples } from '@/pages/deep-carousel-examples'
 import { DeepCarouselShowcase } from '@/pages/deep-carousel-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DeepCarouselPage() {
       showcase={<DeepCarouselShowcase />}
       title={copy.title}
     >
-      <DeepCarouselPreview />
+      <DeepCarouselExamples />
     </ComponentPage>
   )
 }

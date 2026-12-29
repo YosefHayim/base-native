@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { newPasswordScreenPlayground } from '@/docs/playgrounds/new-password-screen'
 import { describeWords } from '@/docs/screen-words'
-import { NewPasswordScreenPreview } from '@/pages/new-password-screen-preview'
+import { NewPasswordScreenExamples } from '@/pages/new-password-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function NewPasswordScreenPage() {
       showcase={<AccountPhone startsAt="new-password" />}
       title={copy.title}
     >
-      <NewPasswordScreenPreview />
+      <NewPasswordScreenExamples />
     </ComponentPage>
   )
 }

@@ -13,7 +13,7 @@ import {
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/chart.json'
-import { ChartPressedBars } from '@/pages/chart-preview'
+import { ChartPressedBars } from '@/pages/chart-examples'
 import { ChartShowcase } from '@/pages/chart-showcase'
 
 import { holdMovements } from './held-movements'

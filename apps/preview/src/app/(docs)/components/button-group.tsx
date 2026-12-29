@@ -2,7 +2,7 @@ import copy from '@/copy/button-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { buttonGroupPlayground } from '@/docs/playgrounds/button-group'
-import { ButtonGroupPreview } from '@/pages/button-group-preview'
+import { ButtonGroupExamples } from '@/pages/button-group-examples'
 import { ButtonGroupShowcase } from '@/pages/button-group-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ButtonGroupPage() {
       showcase={<ButtonGroupShowcase />}
       title={copy.title}
     >
-      <ButtonGroupPreview />
+      <ButtonGroupExamples />
     </ComponentPage>
   )
 }

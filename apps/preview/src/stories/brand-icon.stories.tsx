@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { BrandIconPreview } from '@/pages/brand-icon-preview'
+import { BrandIconExamples } from '@/pages/brand-icon-examples'
 
 const meta = {
   title: 'Brand icon',
-  component: BrandIconPreview,
-} satisfies Meta<typeof BrandIconPreview>
+  component: BrandIconExamples,
+} satisfies Meta<typeof BrandIconExamples>
 
 export default meta
 

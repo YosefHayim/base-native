@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { privacyChoicesScreenPlayground } from '@/docs/playgrounds/privacy-choices-screen'
 import { describeWords } from '@/docs/screen-words'
-import { PrivacyChoicesScreenPreview } from '@/pages/privacy-choices-screen-preview'
+import { PrivacyChoicesScreenExamples } from '@/pages/privacy-choices-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function PrivacyChoicesScreenPage() {
       showcase={<AccountPhone startsAt="privacy" />}
       title={copy.title}
     >
-      <PrivacyChoicesScreenPreview />
+      <PrivacyChoicesScreenExamples />
     </ComponentPage>
   )
 }

@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/play-button.json'
-import { PlayButtonPreview } from '@/pages/play-button-preview'
+import { PlayButtonExamples } from '@/pages/play-button-examples'
 
 const meta = {
   title: 'Play button',
-  component: PlayButtonPreview,
-} satisfies Meta<typeof PlayButtonPreview>
+  component: PlayButtonExamples,
+} satisfies Meta<typeof PlayButtonExamples>
 
 export default meta
 

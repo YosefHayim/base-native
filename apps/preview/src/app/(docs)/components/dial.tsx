@@ -2,7 +2,7 @@ import copy from '@/copy/dial.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dialPlayground } from '@/docs/playgrounds/dial'
-import { DialPreview } from '@/pages/dial-preview'
+import { DialExamples } from '@/pages/dial-examples'
 import { DialShowcase } from '@/pages/dial-showcase'
 
 export function generateMetadata() {
@@ -24,7 +24,7 @@ export default function DialPage() {
       showcase={<DialShowcase />}
       title={copy.title}
     >
-      <DialPreview />
+      <DialExamples />
     </ComponentPage>
   )
 }

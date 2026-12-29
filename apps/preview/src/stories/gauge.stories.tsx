@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/gauge.json'
-import { GaugePreview } from '@/pages/gauge-preview'
+import { GaugeExamples } from '@/pages/gauge-examples'
 import { GaugeShowcase } from '@/pages/gauge-showcase'
 
 const meta = {
   title: 'Gauge',
-  component: GaugePreview,
-} satisfies Meta<typeof GaugePreview>
+  component: GaugeExamples,
+} satisfies Meta<typeof GaugeExamples>
 
 export default meta
 

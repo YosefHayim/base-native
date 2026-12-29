@@ -2,7 +2,7 @@ import copy from '@/copy/masked-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { maskedFieldPlayground } from '@/docs/playgrounds/masked-field'
-import { MaskedFieldPreview } from '@/pages/masked-field-preview'
+import { MaskedFieldExamples } from '@/pages/masked-field-examples'
 import { MaskedFieldShowcase } from '@/pages/masked-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MaskedFieldPage() {
       showcase={<MaskedFieldShowcase />}
       title={copy.title}
     >
-      <MaskedFieldPreview />
+      <MaskedFieldExamples />
     </ComponentPage>
   )
 }

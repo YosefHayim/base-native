@@ -3,16 +3,16 @@ import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/filter-bar.json'
 import {
-  ClausesSample,
-  FilterBarPreview,
-  HomesSample,
-} from '@/pages/filter-bar-preview'
+  ClausesExample,
+  FilterBarExamples,
+  HomesExample,
+} from '@/pages/filter-bar-examples'
 import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
 
 const meta = {
   title: 'Filter bar',
-  component: FilterBarPreview,
-} satisfies Meta<typeof FilterBarPreview>
+  component: FilterBarExamples,
+} satisfies Meta<typeof FilterBarExamples>
 
 export default meta
 
@@ -113,11 +113,11 @@ export const OnlyOptionalPhrasesCanGo: Story = {
 }
 
 export const PhrasesAreAddedAndCleared: Story = {
-  render: HomesSample,
+  render: HomesExample,
   play: addAndClearPhrases,
 }
 
 export const ClausesByThemselves: Story = {
-  render: ClausesSample,
+  render: ClausesExample,
   play: removeBothClauses,
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/tear-ticket.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tearTicketPlayground } from '@/docs/playgrounds/tear-ticket'
-import { TearTicketPreview } from '@/pages/tear-ticket-preview'
+import { TearTicketExamples } from '@/pages/tear-ticket-examples'
 import { TearTicketShowcase } from '@/pages/tear-ticket-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TearTicketPage() {
       showcase={<TearTicketShowcase />}
       title={copy.title}
     >
-      <TearTicketPreview />
+      <TearTicketExamples />
     </ComponentPage>
   )
 }

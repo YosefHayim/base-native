@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, within } from 'storybook/test'
 
 import copy from '@/copy/code-scanner.json'
-import { CodeScannerPreview } from '@/pages/code-scanner-preview'
+import { CodeScannerExamples } from '@/pages/code-scanner-examples'
 import { CodeScannerShowcase } from '@/pages/code-scanner-showcase'
 
 const meta = {
@@ -51,7 +51,7 @@ async function useTheButtons({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <CodeScannerPreview />
+  return <CodeScannerExamples />
 }
 
 export const TicketsAtTheDoor: Story = {

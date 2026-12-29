@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { TimelinePreview } from '@/pages/timeline-preview'
+import { TimelineExamples } from '@/pages/timeline-examples'
 
 const meta = {
   title: 'Timeline',
-  component: TimelinePreview,
-} satisfies Meta<typeof TimelinePreview>
+  component: TimelineExamples,
+} satisfies Meta<typeof TimelineExamples>
 
 export default meta
 

@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { askPermissionScreenPlayground } from '@/docs/playgrounds/ask-permission-screen'
 import { describeWords } from '@/docs/screen-words'
-import { AskPermissionScreenPreview } from '@/pages/ask-permission-screen-preview'
+import { AskPermissionScreenExamples } from '@/pages/ask-permission-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function AskPermissionScreenPage() {
       showcase={<AccountPhone startsAt="notifications" />}
       title={copy.title}
     >
-      <AskPermissionScreenPreview />
+      <AskPermissionScreenExamples />
     </ComponentPage>
   )
 }

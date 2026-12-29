@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { DotPreview } from '@/pages/dot-preview'
+import { DotExamples } from '@/pages/dot-examples'
 
 const meta = {
   title: 'Dot',
-  component: DotPreview,
-} satisfies Meta<typeof DotPreview>
+  component: DotExamples,
+} satisfies Meta<typeof DotExamples>
 
 export default meta
 

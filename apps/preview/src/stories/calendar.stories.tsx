@@ -6,12 +6,12 @@ import { Calendar, isSameCalendarDay } from 'touchmade/calendar'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/calendar.json'
-import { CalendarPreview } from '@/pages/calendar-preview'
+import { CalendarExamples } from '@/pages/calendar-examples'
 
 const meta = {
   title: 'Calendar',
-  component: CalendarPreview,
-} satisfies Meta<typeof CalendarPreview>
+  component: CalendarExamples,
+} satisfies Meta<typeof CalendarExamples>
 
 export default meta
 

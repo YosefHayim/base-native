@@ -4,7 +4,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
-import { SunPathPreview } from '@/pages/sun-path-preview'
+import { SunPathExamples } from '@/pages/sun-path-examples'
 import { SunPathShowcase } from '@/pages/sun-path-showcase'
 import { waitForFirstLayout } from '@/stories/wait'
 
@@ -91,7 +91,7 @@ async function isOneImage({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <SunPathPreview />
+  return <SunPathExamples />
 }
 
 function showNoon() {

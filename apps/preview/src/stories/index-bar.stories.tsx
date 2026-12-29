@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { IndexBarPreview } from '@/pages/index-bar-preview'
+import { IndexBarExamples } from '@/pages/index-bar-examples'
 
 const meta = {
   title: 'Index bar',
-  component: IndexBarPreview,
-} satisfies Meta<typeof IndexBarPreview>
+  component: IndexBarExamples,
+} satisfies Meta<typeof IndexBarExamples>
 
 export default meta
 

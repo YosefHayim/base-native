@@ -2,7 +2,7 @@ import copy from '@/copy/radio-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { radioGroupPlayground } from '@/docs/playgrounds/radio-group'
-import { RadioGroupPreview } from '@/pages/radio-group-preview'
+import { RadioGroupExamples } from '@/pages/radio-group-examples'
 import { RadioGroupShowcase } from '@/pages/radio-group-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RadioGroupPage() {
       showcase={<RadioGroupShowcase />}
       title={copy.title}
     >
-      <RadioGroupPreview />
+      <RadioGroupExamples />
     </ComponentPage>
   )
 }

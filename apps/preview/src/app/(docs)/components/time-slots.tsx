@@ -2,7 +2,7 @@ import copy from '@/copy/time-slots.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { timeSlotsPlayground } from '@/docs/playgrounds/time-slots'
-import { TimeSlotsPreview } from '@/pages/time-slots-preview'
+import { TimeSlotsExamples } from '@/pages/time-slots-examples'
 import { TimeSlotsShowcase } from '@/pages/time-slots-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function TimeSlotsPage() {
       showcase={<TimeSlotsShowcase />}
       title={copy.title}
     >
-      <TimeSlotsPreview />
+      <TimeSlotsExamples />
     </ComponentPage>
   )
 }

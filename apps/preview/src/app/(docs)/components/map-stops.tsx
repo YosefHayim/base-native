@@ -3,7 +3,7 @@ import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { mapStopsPlayground } from '@/docs/playgrounds/map-stops'
-import { MapStopsPreview } from '@/pages/map-stops-preview'
+import { MapStopsExamples } from '@/pages/map-stops-examples'
 import { MapStopsShowcase } from '@/pages/map-stops-showcase'
 
 export function generateMetadata() {
@@ -29,7 +29,7 @@ export default function MapStopsPage() {
       showcase={<MapStopsShowcase />}
       title={copy.title}
     >
-      <MapStopsPreview />
+      <MapStopsExamples />
     </ComponentPage>
   )
 }

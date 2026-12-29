@@ -2,7 +2,7 @@ import copy from '@/copy/receipt-printer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { receiptPrinterPlayground } from '@/docs/playgrounds/receipt-printer'
-import { ReceiptPrinterPreview } from '@/pages/receipt-printer-preview'
+import { ReceiptPrinterExamples } from '@/pages/receipt-printer-examples'
 import { ReceiptPrinterShowcase } from '@/pages/receipt-printer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ReceiptPrinterPage() {
       showcase={<ReceiptPrinterShowcase />}
       title={copy.title}
     >
-      <ReceiptPrinterPreview />
+      <ReceiptPrinterExamples />
     </ComponentPage>
   )
 }

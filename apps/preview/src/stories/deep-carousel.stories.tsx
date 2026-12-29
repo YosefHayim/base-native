@@ -5,14 +5,14 @@ import { DeepCarousel } from 'touchmade/deep-carousel'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/deep-carousel.json'
-import { DeepCarouselPreview } from '@/pages/deep-carousel-preview'
+import { DeepCarouselExamples } from '@/pages/deep-carousel-examples'
 import { drawRooms } from '@/pages/deep-carousel-rooms'
 import { dragSlowly } from '@/stories/drag'
 
 const meta = {
   title: 'Deep carousel',
-  component: DeepCarouselPreview,
-} satisfies Meta<typeof DeepCarouselPreview>
+  component: DeepCarouselExamples,
+} satisfies Meta<typeof DeepCarouselExamples>
 
 export default meta
 

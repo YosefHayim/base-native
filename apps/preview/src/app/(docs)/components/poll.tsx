@@ -2,7 +2,7 @@ import copy from '@/copy/poll.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { pollPlayground } from '@/docs/playgrounds/poll'
-import { PollPreview } from '@/pages/poll-preview'
+import { PollExamples } from '@/pages/poll-examples'
 import { PollShowcase } from '@/pages/poll-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function PollPage() {
       showcase={<PollShowcase />}
       title={copy.title}
     >
-      <PollPreview />
+      <PollExamples />
     </ComponentPage>
   )
 }

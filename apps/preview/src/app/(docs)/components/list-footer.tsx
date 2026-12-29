@@ -2,7 +2,7 @@ import copy from '@/copy/list-footer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { listFooterPlayground } from '@/docs/playgrounds/list-footer'
-import { ListFooterPreview } from '@/pages/list-footer-preview'
+import { ListFooterExamples } from '@/pages/list-footer-examples'
 import { ListFooterShowcase } from '@/pages/list-footer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ListFooterPage() {
       showcase={<ListFooterShowcase />}
       title={copy.title}
     >
-      <ListFooterPreview />
+      <ListFooterExamples />
     </ComponentPage>
   )
 }

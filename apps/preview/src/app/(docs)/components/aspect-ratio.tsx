@@ -2,7 +2,7 @@ import copy from '@/copy/aspect-ratio.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { aspectRatioPlayground } from '@/docs/playgrounds/aspect-ratio'
-import { AspectRatioPreview } from '@/pages/aspect-ratio-preview'
+import { AspectRatioExamples } from '@/pages/aspect-ratio-examples'
 import { AspectRatioShowcase } from '@/pages/aspect-ratio-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function AspectRatioPage() {
       showcase={<AspectRatioShowcase />}
       title={copy.title}
     >
-      <AspectRatioPreview />
+      <AspectRatioExamples />
     </ComponentPage>
   )
 }

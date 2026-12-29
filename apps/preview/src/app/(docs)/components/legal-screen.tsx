@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { legalScreenPlayground } from '@/docs/playgrounds/legal-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { LegalScreenPreview } from '@/pages/legal-screen-preview'
+import { LegalScreenExamples } from '@/pages/legal-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function LegalScreenPage() {
       showcase={<SettingsPhone startsAt="legal" />}
       title={copy.title}
     >
-      <LegalScreenPreview />
+      <LegalScreenExamples />
     </ComponentPage>
   )
 }

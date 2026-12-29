@@ -2,7 +2,7 @@ import copy from '@/copy/parallax-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { parallaxHeaderPlayground } from '@/docs/playgrounds/parallax-header'
-import { ParallaxHeaderPreview } from '@/pages/parallax-header-preview'
+import { ParallaxHeaderExamples } from '@/pages/parallax-header-examples'
 import { ParallaxHeaderShowcase } from '@/pages/parallax-header-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ParallaxHeaderPage() {
       showcase={<ParallaxHeaderShowcase />}
       title={copy.title}
     >
-      <ParallaxHeaderPreview />
+      <ParallaxHeaderExamples />
     </ComponentPage>
   )
 }

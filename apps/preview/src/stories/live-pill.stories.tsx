@@ -3,7 +3,7 @@ import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/live-pill.json'
-import { LivePillPreview } from '@/pages/live-pill-preview'
+import { LivePillExamples } from '@/pages/live-pill-examples'
 import { LivePillShowcase } from '@/pages/live-pill-showcase'
 
 const words = copy.showcase
@@ -142,7 +142,7 @@ async function readFromTheRight({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <LivePillPreview />
+  return <LivePillExamples />
 }
 
 function showRightToLeft() {

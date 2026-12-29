@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/number-field.json'
-import { NumberFieldPreview } from '@/pages/number-field-preview'
+import { NumberFieldExamples } from '@/pages/number-field-examples'
 import { NumberFieldShowcase } from '@/pages/number-field-showcase'
 
 const meta = {
@@ -74,7 +74,7 @@ async function holdThePlus({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <NumberFieldPreview />
+  return <NumberFieldExamples />
 }
 
 export const PastTheLimit: Story = {

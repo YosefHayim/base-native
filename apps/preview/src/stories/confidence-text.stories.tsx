@@ -3,7 +3,7 @@ import { expect, waitFor } from 'storybook/test'
 import { type ConfidencePart, ConfidenceText } from 'touchmade/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
-import { ConfidenceTextPreview } from '@/pages/confidence-text-preview'
+import { ConfidenceTextExamples } from '@/pages/confidence-text-examples'
 import { ConfidenceTextShowcase } from '@/pages/confidence-text-showcase'
 
 const meta = {
@@ -80,7 +80,7 @@ async function dimSureWords({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <ConfidenceTextPreview />
+  return <ConfidenceTextExamples />
 }
 
 async function findOpenReason({ canvas }: PlayStep) {

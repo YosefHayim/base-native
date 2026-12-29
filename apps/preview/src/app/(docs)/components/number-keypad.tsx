@@ -2,7 +2,7 @@ import copy from '@/copy/number-keypad.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { numberKeypadPlayground } from '@/docs/playgrounds/number-keypad'
-import { NumberKeypadPreview } from '@/pages/number-keypad-preview'
+import { NumberKeypadExamples } from '@/pages/number-keypad-examples'
 import { NumberKeypadShowcase } from '@/pages/number-keypad-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NumberKeypadPage() {
       showcase={<NumberKeypadShowcase />}
       title={copy.title}
     >
-      <NumberKeypadPreview />
+      <NumberKeypadExamples />
     </ComponentPage>
   )
 }

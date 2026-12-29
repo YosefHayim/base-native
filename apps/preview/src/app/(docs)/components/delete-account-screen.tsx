@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { deleteAccountScreenPlayground } from '@/docs/playgrounds/delete-account-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { DeleteAccountScreenPreview } from '@/pages/delete-account-screen-preview'
+import { DeleteAccountScreenExamples } from '@/pages/delete-account-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function DeleteAccountScreenPage() {
       showcase={<SettingsPhone startsAt="delete-account" />}
       title={copy.title}
     >
-      <DeleteAccountScreenPreview />
+      <DeleteAccountScreenExamples />
     </ComponentPage>
   )
 }

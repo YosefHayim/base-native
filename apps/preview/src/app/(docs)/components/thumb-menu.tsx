@@ -2,7 +2,7 @@ import copy from '@/copy/thumb-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { thumbMenuPlayground } from '@/docs/playgrounds/thumb-menu'
-import { ThumbMenuPreview } from '@/pages/thumb-menu-preview'
+import { ThumbMenuExamples } from '@/pages/thumb-menu-examples'
 import { ThumbMenuShowcase } from '@/pages/thumb-menu-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ThumbMenuPage() {
       showcase={<ThumbMenuShowcase />}
       title={copy.title}
     >
-      <ThumbMenuPreview />
+      <ThumbMenuExamples />
     </ComponentPage>
   )
 }

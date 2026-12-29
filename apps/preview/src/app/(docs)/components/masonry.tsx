@@ -2,7 +2,7 @@ import copy from '@/copy/masonry.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { masonryPlayground } from '@/docs/playgrounds/masonry'
-import { MasonryPreview } from '@/pages/masonry-preview'
+import { MasonryExamples } from '@/pages/masonry-examples'
 import { MasonryShowcase } from '@/pages/masonry-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MasonryPage() {
       showcase={<MasonryShowcase />}
       title={copy.title}
     >
-      <MasonryPreview />
+      <MasonryExamples />
     </ComponentPage>
   )
 }

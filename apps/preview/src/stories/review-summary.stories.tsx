@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/review-summary.json'
-import { ReviewSummaryPreview } from '@/pages/review-summary-preview'
+import { ReviewSummaryExamples } from '@/pages/review-summary-examples'
 import { ReviewSummaryShowcase } from '@/pages/review-summary-showcase'
 
 const meta = {
@@ -91,7 +91,7 @@ async function fitsWithoutScrolling({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <ReviewSummaryPreview />
+  return <ReviewSummaryExamples />
 }
 
 function showOnANarrowPhone() {

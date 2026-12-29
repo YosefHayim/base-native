@@ -3,7 +3,7 @@ import copy from '@/copy/sun-path.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sunPathPlayground } from '@/docs/playgrounds/sun-path'
-import { SunPathPreview } from '@/pages/sun-path-preview'
+import { SunPathExamples } from '@/pages/sun-path-examples'
 import { SunPathShowcase } from '@/pages/sun-path-showcase'
 
 export function generateMetadata() {
@@ -29,7 +29,7 @@ export default function SunPathPage() {
       showcase={<SunPathShowcase />}
       title={copy.title}
     >
-      <SunPathPreview />
+      <SunPathExamples />
     </ComponentPage>
   )
 }

@@ -4,7 +4,7 @@ import { expect, waitFor, within } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/product-options.json'
-import { ProductOptionsPreview } from '@/pages/product-options-preview'
+import { ProductOptionsExamples } from '@/pages/product-options-examples'
 import { ProductOptionsShowcase } from '@/pages/product-options-showcase'
 
 const meta = {
@@ -113,7 +113,7 @@ async function goesTheOtherWay({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <ProductOptionsPreview />
+  return <ProductOptionsExamples />
 }
 
 function showOnANarrowPhone() {

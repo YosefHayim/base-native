@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { FloatingButtonPreview } from '@/pages/floating-button-preview'
+import { FloatingButtonExamples } from '@/pages/floating-button-examples'
 
 const meta = {
   title: 'Floating button',
-  component: FloatingButtonPreview,
-} satisfies Meta<typeof FloatingButtonPreview>
+  component: FloatingButtonExamples,
+} satisfies Meta<typeof FloatingButtonExamples>
 
 export default meta
 

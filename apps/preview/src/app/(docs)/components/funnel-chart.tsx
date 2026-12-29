@@ -2,7 +2,7 @@ import copy from '@/copy/funnel-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { funnelChartPlayground } from '@/docs/playgrounds/funnel-chart'
-import { FunnelChartPreview } from '@/pages/funnel-chart-preview'
+import { FunnelChartExamples } from '@/pages/funnel-chart-examples'
 import { FunnelChartShowcase } from '@/pages/funnel-chart-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FunnelChartPage() {
       showcase={<FunnelChartShowcase />}
       title={copy.title}
     >
-      <FunnelChartPreview />
+      <FunnelChartExamples />
     </ComponentPage>
   )
 }

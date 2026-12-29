@@ -3,16 +3,16 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/message.json'
 import {
-  MessagePreview,
-  ReactionsSample,
-  StatusSample,
-} from '@/pages/message-preview'
+  MessageExamples,
+  ReactionsExample,
+  StatusExample,
+} from '@/pages/message-examples'
 import { MessageShowcase } from '@/pages/message-showcase'
 
 const meta = {
   title: 'Message',
-  component: MessagePreview,
-} satisfies Meta<typeof MessagePreview>
+  component: MessageExamples,
+} satisfies Meta<typeof MessageExamples>
 
 export default meta
 
@@ -52,10 +52,10 @@ export const AnsweredInTheChatInput: Story = {
 }
 
 export const APressAddsToAReaction: Story = {
-  render: ReactionsSample,
+  render: ReactionsExample,
   play: addOneToTheFirstReaction,
 }
 
 export const ReadAndOnlySent: Story = {
-  render: StatusSample,
+  render: StatusExample,
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/share-sheet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { shareSheetPlayground } from '@/docs/playgrounds/share-sheet'
-import { ShareSheetPreview } from '@/pages/share-sheet-preview'
+import { ShareSheetExamples } from '@/pages/share-sheet-examples'
 import { ShareSheetShowcase } from '@/pages/share-sheet-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ShareSheetPage() {
       showcase={<ShareSheetShowcase />}
       title={copy.title}
     >
-      <ShareSheetPreview />
+      <ShareSheetExamples />
     </ComponentPage>
   )
 }

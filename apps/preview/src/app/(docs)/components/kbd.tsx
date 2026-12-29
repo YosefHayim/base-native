@@ -2,7 +2,7 @@ import copy from '@/copy/kbd.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { kbdPlayground } from '@/docs/playgrounds/kbd'
-import { KbdPreview } from '@/pages/kbd-preview'
+import { KbdExamples } from '@/pages/kbd-examples'
 import { KbdShowcase } from '@/pages/kbd-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function KbdPage() {
       showcase={<KbdShowcase />}
       title={copy.title}
     >
-      <KbdPreview />
+      <KbdExamples />
     </ComponentPage>
   )
 }

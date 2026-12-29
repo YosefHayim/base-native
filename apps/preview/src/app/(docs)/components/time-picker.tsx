@@ -2,7 +2,7 @@ import copy from '@/copy/time-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { timePickerPlayground } from '@/docs/playgrounds/time-picker'
-import { TimePickerPreview } from '@/pages/time-picker-preview'
+import { TimePickerExamples } from '@/pages/time-picker-examples'
 import { TimePickerShowcase } from '@/pages/time-picker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TimePickerPage() {
       showcase={<TimePickerShowcase />}
       title={copy.title}
     >
-      <TimePickerPreview />
+      <TimePickerExamples />
     </ComponentPage>
   )
 }

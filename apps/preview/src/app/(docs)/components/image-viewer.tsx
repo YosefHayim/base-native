@@ -2,7 +2,7 @@ import copy from '@/copy/image-viewer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { imageViewerPlayground } from '@/docs/playgrounds/image-viewer'
-import { ImageViewerPreview } from '@/pages/image-viewer-preview'
+import { ImageViewerExamples } from '@/pages/image-viewer-examples'
 import { ImageViewerShowcase } from '@/pages/image-viewer-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ImageViewerPage() {
       showcase={<ImageViewerShowcase />}
       title={copy.title}
     >
-      <ImageViewerPreview />
+      <ImageViewerExamples />
     </ComponentPage>
   )
 }

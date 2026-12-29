@@ -2,7 +2,7 @@ import copy from '@/copy/savings-jar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { savingsJarPlayground } from '@/docs/playgrounds/savings-jar'
-import { SavingsJarPreview } from '@/pages/savings-jar-preview'
+import { SavingsJarExamples } from '@/pages/savings-jar-examples'
 import { SavingsJarShowcase } from '@/pages/savings-jar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SavingsJarPage() {
       showcase={<SavingsJarShowcase />}
       title={copy.title}
     >
-      <SavingsJarPreview />
+      <SavingsJarExamples />
     </ComponentPage>
   )
 }

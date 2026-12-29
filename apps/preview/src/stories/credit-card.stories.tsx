@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { CreditCardPreview } from '@/pages/credit-card-preview'
+import { CreditCardExamples } from '@/pages/credit-card-examples'
 
 const meta = {
   title: 'Credit card',
-  component: CreditCardPreview,
-} satisfies Meta<typeof CreditCardPreview>
+  component: CreditCardExamples,
+} satisfies Meta<typeof CreditCardExamples>
 
 export default meta
 

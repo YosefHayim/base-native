@@ -2,7 +2,7 @@ import copy from '@/copy/message.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { messagePlayground } from '@/docs/playgrounds/message'
-import { MessagePreview } from '@/pages/message-preview'
+import { MessageExamples } from '@/pages/message-examples'
 import { MessageShowcase } from '@/pages/message-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MessagePage() {
       showcase={<MessageShowcase />}
       title={copy.title}
     >
-      <MessagePreview />
+      <MessageExamples />
     </ComponentPage>
   )
 }

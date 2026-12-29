@@ -2,7 +2,7 @@ import copy from '@/copy/coupon-wallet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { couponWalletPlayground } from '@/docs/playgrounds/coupon-wallet'
-import { CouponWalletPreview } from '@/pages/coupon-wallet-preview'
+import { CouponWalletExamples } from '@/pages/coupon-wallet-examples'
 import { CouponWalletShowcase } from '@/pages/coupon-wallet-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CouponWalletPage() {
       showcase={<CouponWalletShowcase />}
       title={copy.title}
     >
-      <CouponWalletPreview />
+      <CouponWalletExamples />
     </ComponentPage>
   )
 }

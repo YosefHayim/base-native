@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { successScreenPlayground } from '@/docs/playgrounds/success-screen'
 import { describeWords } from '@/docs/screen-words'
-import { SuccessScreenPreview } from '@/pages/success-screen-preview'
+import { SuccessScreenExamples } from '@/pages/success-screen-examples'
 import { SuccessScreenShowcase } from '@/pages/success-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function SuccessScreenPage() {
       showcase={<SuccessScreenShowcase />}
       title={copy.title}
     >
-      <SuccessScreenPreview />
+      <SuccessScreenExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/candlestick-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { candlestickChartPlayground } from '@/docs/playgrounds/candlestick-chart'
-import { CandlestickChartPreview } from '@/pages/candlestick-chart-preview'
+import { CandlestickChartExamples } from '@/pages/candlestick-chart-examples'
 import { CandlestickChartShowcase } from '@/pages/candlestick-chart-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CandlestickChartPage() {
       showcase={<CandlestickChartShowcase />}
       title={copy.title}
     >
-      <CandlestickChartPreview />
+      <CandlestickChartExamples />
     </ComponentPage>
   )
 }

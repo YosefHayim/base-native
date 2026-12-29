@@ -2,7 +2,7 @@ import copy from '@/copy/text-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { textFieldPlayground } from '@/docs/playgrounds/text-field'
-import { TextFieldPreview } from '@/pages/text-field-preview'
+import { TextFieldExamples } from '@/pages/text-field-examples'
 import { TextFieldShowcase } from '@/pages/text-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TextFieldPage() {
       showcase={<TextFieldShowcase />}
       title={copy.title}
     >
-      <TextFieldPreview />
+      <TextFieldExamples />
     </ComponentPage>
   )
 }

@@ -5,13 +5,13 @@ import { DirectionProvider } from 'touchmade/direction'
 import { HeatMap } from 'touchmade/heat-map'
 
 import copy from '@/copy/heat-map.json'
-import { HeatMapPreview } from '@/pages/heat-map-preview'
+import { HeatMapExamples } from '@/pages/heat-map-examples'
 import { HeatMapShowcase } from '@/pages/heat-map-showcase'
 
 const meta = {
   title: 'Heat map',
-  component: HeatMapPreview,
-} satisfies Meta<typeof HeatMapPreview>
+  component: HeatMapExamples,
+} satisfies Meta<typeof HeatMapExamples>
 
 export default meta
 

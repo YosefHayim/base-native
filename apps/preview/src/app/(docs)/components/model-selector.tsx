@@ -2,7 +2,7 @@ import copy from '@/copy/model-selector.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { modelSelectorPlayground } from '@/docs/playgrounds/model-selector'
-import { ModelSelectorPreview } from '@/pages/model-selector-preview'
+import { ModelSelectorExamples } from '@/pages/model-selector-examples'
 import { ModelSelectorShowcase } from '@/pages/model-selector-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ModelSelectorPage() {
       showcase={<ModelSelectorShowcase />}
       title={copy.title}
     >
-      <ModelSelectorPreview />
+      <ModelSelectorExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/swipe-reply.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { swipeReplyPlayground } from '@/docs/playgrounds/swipe-reply'
-import { SwipeReplyPreview } from '@/pages/swipe-reply-preview'
+import { SwipeReplyExamples } from '@/pages/swipe-reply-examples'
 import { SwipeReplyShowcase } from '@/pages/swipe-reply-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SwipeReplyPage() {
       showcase={<SwipeReplyShowcase />}
       title={copy.title}
     >
-      <SwipeReplyPreview />
+      <SwipeReplyExamples />
     </ComponentPage>
   )
 }

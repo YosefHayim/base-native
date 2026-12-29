@@ -2,7 +2,7 @@ import copy from '@/copy/heat-map.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { heatMapPlayground } from '@/docs/playgrounds/heat-map'
-import { HeatMapPreview } from '@/pages/heat-map-preview'
+import { HeatMapExamples } from '@/pages/heat-map-examples'
 import { HeatMapShowcase } from '@/pages/heat-map-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function HeatMapPage() {
       showcase={<HeatMapShowcase />}
       title={copy.title}
     >
-      <HeatMapPreview />
+      <HeatMapExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/data-table.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dataTablePlayground } from '@/docs/playgrounds/data-table'
-import { DataTablePreview } from '@/pages/data-table-preview'
+import { DataTableExamples } from '@/pages/data-table-examples'
 import { DataTableShowcase } from '@/pages/data-table-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DataTablePage() {
       showcase={<DataTableShowcase />}
       title={copy.title}
     >
-      <DataTablePreview />
+      <DataTableExamples />
     </ComponentPage>
   )
 }

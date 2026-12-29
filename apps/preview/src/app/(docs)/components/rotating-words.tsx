@@ -2,7 +2,7 @@ import copy from '@/copy/rotating-words.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { rotatingWordsPlayground } from '@/docs/playgrounds/rotating-words'
-import { RotatingWordsPreview } from '@/pages/rotating-words-preview'
+import { RotatingWordsExamples } from '@/pages/rotating-words-examples'
 import { RotatingWordsShowcase } from '@/pages/rotating-words-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function RotatingWordsPage() {
       showcase={<RotatingWordsShowcase />}
       title={copy.title}
     >
-      <RotatingWordsPreview />
+      <RotatingWordsExamples />
     </ComponentPage>
   )
 }

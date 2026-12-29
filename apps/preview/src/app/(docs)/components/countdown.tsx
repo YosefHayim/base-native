@@ -2,7 +2,7 @@ import copy from '@/copy/countdown.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { countdownPlayground } from '@/docs/playgrounds/countdown'
-import { CountdownPreview } from '@/pages/countdown-preview'
+import { CountdownExamples } from '@/pages/countdown-examples'
 import { CountdownShowcase } from '@/pages/countdown-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CountdownPage() {
       showcase={<CountdownShowcase />}
       title={copy.title}
     >
-      <CountdownPreview />
+      <CountdownExamples />
     </ComponentPage>
   )
 }

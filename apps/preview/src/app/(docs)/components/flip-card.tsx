@@ -2,7 +2,7 @@ import copy from '@/copy/flip-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { flipCardPlayground } from '@/docs/playgrounds/flip-card'
-import { FlipCardPreview } from '@/pages/flip-card-preview'
+import { FlipCardExamples } from '@/pages/flip-card-examples'
 import { FlipCardShowcase } from '@/pages/flip-card-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FlipCardPage() {
       showcase={<FlipCardShowcase />}
       title={copy.title}
     >
-      <FlipCardPreview />
+      <FlipCardExamples />
     </ComponentPage>
   )
 }

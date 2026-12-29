@@ -2,7 +2,7 @@ import copy from '@/copy/grouped-bars.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { groupedBarsPlayground } from '@/docs/playgrounds/grouped-bars'
-import { GroupedBarsPreview } from '@/pages/grouped-bars-preview'
+import { GroupedBarsExamples } from '@/pages/grouped-bars-examples'
 import { GroupedBarsShowcase } from '@/pages/grouped-bars-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function GroupedBarsPage() {
       showcase={<GroupedBarsShowcase />}
       title={copy.title}
     >
-      <GroupedBarsPreview />
+      <GroupedBarsExamples />
     </ComponentPage>
   )
 }

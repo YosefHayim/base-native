@@ -2,7 +2,7 @@ import copy from '@/copy/marquee.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { marqueePlayground } from '@/docs/playgrounds/marquee'
-import { MarqueePreview } from '@/pages/marquee-preview'
+import { MarqueeExamples } from '@/pages/marquee-examples'
 import { MarqueeShowcase } from '@/pages/marquee-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MarqueePage() {
       showcase={<MarqueeShowcase />}
       title={copy.title}
     >
-      <MarqueePreview />
+      <MarqueeExamples />
     </ComponentPage>
   )
 }

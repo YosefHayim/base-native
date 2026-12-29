@@ -2,7 +2,7 @@ import copy from '@/copy/slider.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sliderPlayground } from '@/docs/playgrounds/slider'
-import { SliderPreview } from '@/pages/slider-preview'
+import { SliderExamples } from '@/pages/slider-examples'
 import { SliderShowcase } from '@/pages/slider-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SliderPage() {
       showcase={<SliderShowcase />}
       title={copy.title}
     >
-      <SliderPreview />
+      <SliderExamples />
     </ComponentPage>
   )
 }

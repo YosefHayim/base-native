@@ -3,7 +3,7 @@ import { expect } from 'storybook/test'
 import { FloorPlan, type FloorRoom } from 'touchmade/floor-plan'
 
 import copy from '@/copy/floor-plan.json'
-import { FloorPlanPreview } from '@/pages/floor-plan-preview'
+import { FloorPlanExamples } from '@/pages/floor-plan-examples'
 import { FloorPlanShowcase } from '@/pages/floor-plan-showcase'
 
 const meta = {
@@ -85,7 +85,7 @@ async function keepClosedPlaces({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <FloorPlanPreview />
+  return <FloorPlanExamples />
 }
 
 const closedRooms: FloorRoom[] = [

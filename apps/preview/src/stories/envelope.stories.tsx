@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/envelope.json'
-import { EnvelopePreview } from '@/pages/envelope-preview'
+import { EnvelopeExamples } from '@/pages/envelope-examples'
 import { EnvelopeShowcase } from '@/pages/envelope-showcase'
 
 const meta = {
@@ -94,7 +94,7 @@ async function openFromTheApp({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <EnvelopePreview />
+  return <EnvelopeExamples />
 }
 
 export const AnsweredInvitation: Story = {

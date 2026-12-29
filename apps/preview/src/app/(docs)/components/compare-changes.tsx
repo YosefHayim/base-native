@@ -2,7 +2,7 @@ import copy from '@/copy/compare-changes.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { compareChangesPlayground } from '@/docs/playgrounds/compare-changes'
-import { CompareChangesPreview } from '@/pages/compare-changes-preview'
+import { CompareChangesExamples } from '@/pages/compare-changes-examples'
 import { CompareChangesShowcase } from '@/pages/compare-changes-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CompareChangesPage() {
       showcase={<CompareChangesShowcase />}
       title={copy.title}
     >
-      <CompareChangesPreview />
+      <CompareChangesExamples />
     </ComponentPage>
   )
 }

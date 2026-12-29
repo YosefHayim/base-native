@@ -4,7 +4,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { StoryViewer } from 'touchmade/story-viewer'
 
 import copy from '@/copy/story-viewer.json'
-import { StoryViewerPreview } from '@/pages/story-viewer-preview'
+import { StoryViewerExamples } from '@/pages/story-viewer-examples'
 import { StoryViewerShowcase } from '@/pages/story-viewer-showcase'
 import { wait } from '@/stories/wait'
 
@@ -126,7 +126,7 @@ const SHORT_STORIES = [
 ]
 
 function showExamples() {
-  return <StoryViewerPreview />
+  return <StoryViewerExamples />
 }
 
 export const WatchToTheEnd: Story = { play: watchToTheEnd }

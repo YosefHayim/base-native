@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
-import { RankedListPreview } from '@/pages/ranked-list-preview'
+import { RankedListExamples } from '@/pages/ranked-list-examples'
 import { RankedListShowcase } from '@/pages/ranked-list-showcase'
 
 const meta = {
@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function ExamplesStory() {
-  return <RankedListPreview />
+  return <RankedListExamples />
 }
 
 async function readSharedPlace({ canvas }: PlayStep) {

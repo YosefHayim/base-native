@@ -2,7 +2,7 @@ import copy from '@/copy/seat-map.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { seatMapPlayground } from '@/docs/playgrounds/seat-map'
-import { SeatMapPreview } from '@/pages/seat-map-preview'
+import { SeatMapExamples } from '@/pages/seat-map-examples'
 import { SeatMapShowcase } from '@/pages/seat-map-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function SeatMapPage() {
       showcase={<SeatMapShowcase />}
       title={copy.title}
     >
-      <SeatMapPreview />
+      <SeatMapExamples />
     </ComponentPage>
   )
 }

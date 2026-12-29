@@ -2,7 +2,7 @@ import copy from '@/copy/comment-thread.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { commentThreadPlayground } from '@/docs/playgrounds/comment-thread'
-import { CommentThreadPreview } from '@/pages/comment-thread-preview'
+import { CommentThreadExamples } from '@/pages/comment-thread-examples'
 import { CommentThreadShowcase } from '@/pages/comment-thread-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CommentThreadPage() {
       showcase={<CommentThreadShowcase />}
       title={copy.title}
     >
-      <CommentThreadPreview />
+      <CommentThreadExamples />
     </ComponentPage>
   )
 }

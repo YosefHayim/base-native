@@ -2,7 +2,7 @@ import copy from '@/copy/bubble-choice.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { bubbleChoicePlayground } from '@/docs/playgrounds/bubble-choice'
-import { BubbleChoicePreview } from '@/pages/bubble-choice-preview'
+import { BubbleChoiceExamples } from '@/pages/bubble-choice-examples'
 import { BubbleChoiceShowcase } from '@/pages/bubble-choice-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function BubbleChoicePage() {
       showcase={<BubbleChoiceShowcase />}
       title={copy.title}
     >
-      <BubbleChoicePreview />
+      <BubbleChoiceExamples />
     </ComponentPage>
   )
 }

@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/tab-bar.json'
-import { TabBarPreview } from '@/pages/tab-bar-preview'
+import { TabBarExamples } from '@/pages/tab-bar-examples'
 
 const meta = {
   title: 'Tab bar',
-  component: TabBarPreview,
-} satisfies Meta<typeof TabBarPreview>
+  component: TabBarExamples,
+} satisfies Meta<typeof TabBarExamples>
 
 export default meta
 

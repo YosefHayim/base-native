@@ -2,7 +2,7 @@ import copy from '@/copy/video-player.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { videoPlayerPlayground } from '@/docs/playgrounds/video-player'
-import { VideoPlayerPreview } from '@/pages/video-player-preview'
+import { VideoPlayerExamples } from '@/pages/video-player-examples'
 import { VideoPlayerShowcase } from '@/pages/video-player-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function VideoPlayerPage() {
       showcase={<VideoPlayerShowcase />}
       title={copy.title}
     >
-      <VideoPlayerPreview />
+      <VideoPlayerExamples />
     </ComponentPage>
   )
 }

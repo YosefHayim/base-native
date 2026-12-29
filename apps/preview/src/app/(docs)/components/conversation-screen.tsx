@@ -4,7 +4,7 @@ import { MessagesPhone } from '@/docs/messages-phone'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { conversationScreenPlayground } from '@/docs/playgrounds/conversation-screen'
 import { describeWords } from '@/docs/screen-words'
-import { ConversationScreenPreview } from '@/pages/conversation-screen-preview'
+import { ConversationScreenExamples } from '@/pages/conversation-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function ConversationScreenPage() {
       showcase={<MessagesPhone hint={copy.hint} startsAt="conversation" />}
       title={copy.title}
     >
-      <ConversationScreenPreview />
+      <ConversationScreenExamples />
     </ComponentPage>
   )
 }

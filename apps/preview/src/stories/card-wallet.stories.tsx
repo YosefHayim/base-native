@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/card-wallet.json'
-import { CardWalletPreview } from '@/pages/card-wallet-preview'
+import { CardWalletExamples } from '@/pages/card-wallet-examples'
 import { CardWalletShowcase } from '@/pages/card-wallet-showcase'
 
 const meta = {
@@ -102,7 +102,7 @@ async function pressTheStack({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <CardWalletPreview />
+  return <CardWalletExamples />
 }
 
 export const TakenOutAndPutBack: Story = {

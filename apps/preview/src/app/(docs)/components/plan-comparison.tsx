@@ -2,7 +2,7 @@ import copy from '@/copy/plan-comparison.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { planComparisonPlayground } from '@/docs/playgrounds/plan-comparison'
-import { PlanComparisonPreview } from '@/pages/plan-comparison-preview'
+import { PlanComparisonExamples } from '@/pages/plan-comparison-examples'
 import { PlanComparisonShowcase } from '@/pages/plan-comparison-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PlanComparisonPage() {
       showcase={<PlanComparisonShowcase />}
       title={copy.title}
     >
-      <PlanComparisonPreview />
+      <PlanComparisonExamples />
     </ComponentPage>
   )
 }

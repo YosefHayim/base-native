@@ -2,7 +2,7 @@ import copy from '@/copy/hundred-squares.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { hundredSquaresPlayground } from '@/docs/playgrounds/hundred-squares'
-import { HundredSquaresPreview } from '@/pages/hundred-squares-preview'
+import { HundredSquaresExamples } from '@/pages/hundred-squares-examples'
 import { HundredSquaresShowcase } from '@/pages/hundred-squares-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function HundredSquaresPage() {
       showcase={<HundredSquaresShowcase />}
       title={copy.title}
     >
-      <HundredSquaresPreview />
+      <HundredSquaresExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/dot.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dotPlayground } from '@/docs/playgrounds/dot'
-import { DotPreview } from '@/pages/dot-preview'
+import { DotExamples } from '@/pages/dot-examples'
 import { DotShowcase } from '@/pages/dot-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function DotPage() {
       showcase={<DotShowcase />}
       title={copy.title}
     >
-      <DotPreview />
+      <DotExamples />
     </ComponentPage>
   )
 }

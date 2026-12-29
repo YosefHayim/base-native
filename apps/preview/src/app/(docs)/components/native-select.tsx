@@ -2,7 +2,7 @@ import copy from '@/copy/native-select.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { nativeSelectPlayground } from '@/docs/playgrounds/native-select'
-import { NativeSelectPreview } from '@/pages/native-select-preview'
+import { NativeSelectExamples } from '@/pages/native-select-examples'
 import { NativeSelectShowcase } from '@/pages/native-select-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function NativeSelectPage() {
       showcase={<NativeSelectShowcase />}
       title={copy.title}
     >
-      <NativeSelectPreview />
+      <NativeSelectExamples />
     </ComponentPage>
   )
 }

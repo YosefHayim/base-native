@@ -2,7 +2,7 @@ import copy from '@/copy/category-tree.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { categoryTreePlayground } from '@/docs/playgrounds/category-tree'
-import { CategoryTreePreview } from '@/pages/category-tree-preview'
+import { CategoryTreeExamples } from '@/pages/category-tree-examples'
 import { CategoryTreeShowcase } from '@/pages/category-tree-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CategoryTreePage() {
       showcase={<CategoryTreeShowcase />}
       title={copy.title}
     >
-      <CategoryTreePreview />
+      <CategoryTreeExamples />
     </ComponentPage>
   )
 }

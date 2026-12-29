@@ -5,7 +5,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
-import { TearTicketPreview } from '@/pages/tear-ticket-preview'
+import { TearTicketExamples } from '@/pages/tear-ticket-examples'
 import { TearTicketShowcase } from '@/pages/tear-ticket-showcase'
 import { dragSlowly } from '@/stories/drag'
 import { wait } from '@/stories/wait'
@@ -227,7 +227,7 @@ const looks = StyleSheet.create({
 })
 
 function showExamples() {
-  return <TearTicketPreview />
+  return <TearTicketExamples />
 }
 
 export const UsedAtTheDoor: Story = { play: useTicketWithTheKeyboard }

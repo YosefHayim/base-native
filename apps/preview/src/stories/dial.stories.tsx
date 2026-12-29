@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/dial.json'
-import { DialPreview } from '@/pages/dial-preview'
+import { DialExamples } from '@/pages/dial-examples'
 import { DialShowcase } from '@/pages/dial-showcase'
 
 const meta = {
@@ -120,7 +120,7 @@ async function saysTheAppsWords({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <DialPreview />
+  return <DialExamples />
 }
 
 // The finger goes round the knob, so the page must not scroll in any direction.

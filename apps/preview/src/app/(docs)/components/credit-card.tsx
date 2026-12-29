@@ -2,7 +2,7 @@ import copy from '@/copy/credit-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { creditCardPlayground } from '@/docs/playgrounds/credit-card'
-import { CreditCardPreview } from '@/pages/credit-card-preview'
+import { CreditCardExamples } from '@/pages/credit-card-examples'
 import { CreditCardShowcase } from '@/pages/credit-card-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CreditCardPage() {
       showcase={<CreditCardShowcase />}
       title={copy.title}
     >
-      <CreditCardPreview />
+      <CreditCardExamples />
     </ComponentPage>
   )
 }

@@ -9,7 +9,7 @@ import {
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/code-block.json'
-import { CodeBlockPreview } from '@/pages/code-block-preview'
+import { CodeBlockExamples } from '@/pages/code-block-examples'
 
 interface SampleLine {
   id: string
@@ -62,8 +62,8 @@ function showIndentedLine() {
 
 const meta = {
   title: 'CodeBlock',
-  component: CodeBlockPreview,
-} satisfies Meta<typeof CodeBlockPreview>
+  component: CodeBlockExamples,
+} satisfies Meta<typeof CodeBlockExamples>
 
 export default meta
 

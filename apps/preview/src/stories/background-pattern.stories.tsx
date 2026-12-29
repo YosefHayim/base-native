@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { BackgroundPatternPreview } from '@/pages/background-pattern-preview'
+import { BackgroundPatternExamples } from '@/pages/background-pattern-examples'
 
 const meta = {
   title: 'Background pattern',
-  component: BackgroundPatternPreview,
-} satisfies Meta<typeof BackgroundPatternPreview>
+  component: BackgroundPatternExamples,
+} satisfies Meta<typeof BackgroundPatternExamples>
 
 export default meta
 

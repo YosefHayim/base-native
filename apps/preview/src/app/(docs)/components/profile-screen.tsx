@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { profileScreenPlayground } from '@/docs/playgrounds/profile-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { ProfileScreenPreview } from '@/pages/profile-screen-preview'
+import { ProfileScreenExamples } from '@/pages/profile-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function ProfileScreenPage() {
       showcase={<SettingsPhone startsAt="profile" />}
       title={copy.title}
     >
-      <ProfileScreenPreview />
+      <ProfileScreenExamples />
     </ComponentPage>
   )
 }

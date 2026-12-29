@@ -6,13 +6,13 @@ import { Button } from 'touchmade/button'
 import { CandlestickChart } from 'touchmade/candlestick-chart'
 
 import copy from '@/copy/candlestick-chart.json'
-import { CandlestickChartPreview } from '@/pages/candlestick-chart-preview'
+import { CandlestickChartExamples } from '@/pages/candlestick-chart-examples'
 import { CandlestickChartShowcase } from '@/pages/candlestick-chart-showcase'
 
 const meta = {
   title: 'Candlestick chart',
-  component: CandlestickChartPreview,
-} satisfies Meta<typeof CandlestickChartPreview>
+  component: CandlestickChartExamples,
+} satisfies Meta<typeof CandlestickChartExamples>
 
 export default meta
 

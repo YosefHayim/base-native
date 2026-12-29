@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/savings-jar.json'
-import { SavingsJarPreview } from '@/pages/savings-jar-preview'
+import { SavingsJarExamples } from '@/pages/savings-jar-examples'
 import { SavingsJarShowcase } from '@/pages/savings-jar-showcase'
 
 const meta = {
@@ -59,7 +59,7 @@ async function takeOutAndOverfill({ canvas, userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <SavingsJarPreview />
+  return <SavingsJarExamples />
 }
 
 export const SavedUpToTheGoal: Story = {

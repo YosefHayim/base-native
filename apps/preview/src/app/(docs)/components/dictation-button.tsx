@@ -2,7 +2,7 @@ import copy from '@/copy/dictation-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { dictationButtonPlayground } from '@/docs/playgrounds/dictation-button'
-import { DictationButtonPreview } from '@/pages/dictation-button-preview'
+import { DictationButtonExamples } from '@/pages/dictation-button-examples'
 import { DictationButtonShowcase } from '@/pages/dictation-button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DictationButtonPage() {
       showcase={<DictationButtonShowcase />}
       title={copy.title}
     >
-      <DictationButtonPreview />
+      <DictationButtonExamples />
     </ComponentPage>
   )
 }

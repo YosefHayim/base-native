@@ -2,7 +2,7 @@ import copy from '@/copy/text-editors.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { textEditorsPlayground } from '@/docs/playgrounds/text-editors'
-import { TextEditorsPreview } from '@/pages/text-editors-preview'
+import { TextEditorsExamples } from '@/pages/text-editors-examples'
 import { TextEditorsShowcase } from '@/pages/text-editors-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TextEditorsPage() {
       showcase={<TextEditorsShowcase />}
       title={copy.title}
     >
-      <TextEditorsPreview />
+      <TextEditorsExamples />
     </ComponentPage>
   )
 }

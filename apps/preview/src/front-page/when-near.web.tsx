@@ -1,7 +1,7 @@
 import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
-import { useIsNear } from '@/docs/samples/use-is-near'
+import { useIsNear } from '@/docs/card-pictures/use-is-near'
 
 interface WhenNearProps {
   // Holds the room until the scene is there, so nothing moves.

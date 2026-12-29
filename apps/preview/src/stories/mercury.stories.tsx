@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/mercury.json'
-import { MercuryPreview } from '@/pages/mercury-preview'
+import { MercuryExamples } from '@/pages/mercury-examples'
 import { MercuryShowcase } from '@/pages/mercury-showcase'
 import {
   listenAndRestByItself,
@@ -38,7 +38,7 @@ async function askAboutTheBread(step: PlayStep) {
 }
 
 function showPreview() {
-  return <MercuryPreview />
+  return <MercuryExamples />
 }
 
 export const AsksAboutTheBread: Story = {

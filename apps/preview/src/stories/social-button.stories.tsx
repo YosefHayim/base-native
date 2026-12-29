@@ -12,7 +12,7 @@ import {
 
 import copy from '@/copy/social-button.json'
 import { ThemeScope } from '@/docs/theme-scope'
-import { SocialButtonPreview } from '@/pages/social-button-preview'
+import { SocialButtonExamples } from '@/pages/social-button-examples'
 import { SocialButtonShowcase } from '@/pages/social-button-showcase'
 import { wait } from '@/stories/wait'
 import {
@@ -22,8 +22,8 @@ import {
 
 const meta = {
   title: 'Social button',
-  component: SocialButtonPreview,
-} satisfies Meta<typeof SocialButtonPreview>
+  component: SocialButtonExamples,
+} satisfies Meta<typeof SocialButtonExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/floating-toolbar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { floatingToolbarPlayground } from '@/docs/playgrounds/floating-toolbar'
-import { FloatingToolbarPreview } from '@/pages/floating-toolbar-preview'
+import { FloatingToolbarExamples } from '@/pages/floating-toolbar-examples'
 import { FloatingToolbarShowcase } from '@/pages/floating-toolbar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FloatingToolbarPage() {
       showcase={<FloatingToolbarShowcase />}
       title={copy.title}
     >
-      <FloatingToolbarPreview />
+      <FloatingToolbarExamples />
     </ComponentPage>
   )
 }

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { AppBarPreview } from '@/pages/app-bar-preview'
+import { AppBarExamples } from '@/pages/app-bar-examples'
 
 const meta = {
   title: 'App bar',
-  component: AppBarPreview,
-} satisfies Meta<typeof AppBarPreview>
+  component: AppBarExamples,
+} satisfies Meta<typeof AppBarExamples>
 
 export default meta
 

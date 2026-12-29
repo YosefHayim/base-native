@@ -2,7 +2,7 @@ import copy from '@/copy/goal-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { goalBarPlayground } from '@/docs/playgrounds/goal-bar'
-import { GoalBarPreview } from '@/pages/goal-bar-preview'
+import { GoalBarExamples } from '@/pages/goal-bar-examples'
 import { GoalBarShowcase } from '@/pages/goal-bar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function GoalBarPage() {
       showcase={<GoalBarShowcase />}
       title={copy.title}
     >
-      <GoalBarPreview />
+      <GoalBarExamples />
     </ComponentPage>
   )
 }

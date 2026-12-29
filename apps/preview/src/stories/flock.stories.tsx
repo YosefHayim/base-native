@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/flock.json'
-import { FlockPreview } from '@/pages/flock-preview'
+import { FlockExamples } from '@/pages/flock-examples'
 import { FlockShowcase } from '@/pages/flock-showcase'
 import {
   listenAndRestByItself,
@@ -40,7 +40,7 @@ async function askAboutTheFerry(step: PlayStep) {
 }
 
 function showPreview() {
-  return <FlockPreview />
+  return <FlockExamples />
 }
 
 export const AsksAboutTheFerry: Story = {

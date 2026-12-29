@@ -3,7 +3,7 @@ import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/search-bar.json'
-import { SearchBarPreview } from '@/pages/search-bar-preview'
+import { SearchBarExamples } from '@/pages/search-bar-examples'
 import { SearchBarShowcase } from '@/pages/search-bar-showcase'
 
 const meta = {
@@ -132,6 +132,6 @@ export const RightToLeft: Story = {
 }
 
 export const Submit: Story = {
-  render: SearchBarPreview,
+  render: SearchBarExamples,
   play: submitWithEnter,
 }

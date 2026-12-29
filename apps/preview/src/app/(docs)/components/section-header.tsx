@@ -2,7 +2,7 @@ import copy from '@/copy/section-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sectionHeaderPlayground } from '@/docs/playgrounds/section-header'
-import { SectionHeaderPreview } from '@/pages/section-header-preview'
+import { SectionHeaderExamples } from '@/pages/section-header-examples'
 import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SectionHeaderPage() {
       showcase={<SectionHeaderShowcase />}
       title={copy.title}
     >
-      <SectionHeaderPreview />
+      <SectionHeaderExamples />
     </ComponentPage>
   )
 }

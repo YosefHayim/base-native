@@ -2,7 +2,7 @@ import copy from '@/copy/toast.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { toastPlayground } from '@/docs/playgrounds/toast'
-import { ToastPreview } from '@/pages/toast-preview'
+import { ToastExamples } from '@/pages/toast-examples'
 import { ToastShowcase } from '@/pages/toast-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function ToastPage() {
       }}
       title={copy.title}
     >
-      <ToastPreview />
+      <ToastExamples />
     </ComponentPage>
   )
 }

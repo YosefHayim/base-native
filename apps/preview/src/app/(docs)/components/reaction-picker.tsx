@@ -2,7 +2,7 @@ import copy from '@/copy/reaction-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { reactionPickerPlayground } from '@/docs/playgrounds/reaction-picker'
-import { ReactionPickerPreview } from '@/pages/reaction-picker-preview'
+import { ReactionPickerExamples } from '@/pages/reaction-picker-examples'
 import { ReactionPickerShowcase } from '@/pages/reaction-picker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ReactionPickerPage() {
       showcase={<ReactionPickerShowcase />}
       title={copy.title}
     >
-      <ReactionPickerPreview />
+      <ReactionPickerExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/mini-player.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { miniPlayerPlayground } from '@/docs/playgrounds/mini-player'
-import { MiniPlayerPreview } from '@/pages/mini-player-preview'
+import { MiniPlayerExamples } from '@/pages/mini-player-examples'
 import { MiniPlayerShowcase } from '@/pages/mini-player-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MiniPlayerPage() {
       showcase={<MiniPlayerShowcase />}
       title={copy.title}
     >
-      <MiniPlayerPreview />
+      <MiniPlayerExamples />
     </ComponentPage>
   )
 }

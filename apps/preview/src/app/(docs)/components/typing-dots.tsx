@@ -2,7 +2,7 @@ import copy from '@/copy/typing-dots.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { typingDotsPlayground } from '@/docs/playgrounds/typing-dots'
-import { TypingDotsPreview } from '@/pages/typing-dots-preview'
+import { TypingDotsExamples } from '@/pages/typing-dots-examples'
 import { TypingDotsShowcase } from '@/pages/typing-dots-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function TypingDotsPage() {
       showcase={<TypingDotsShowcase />}
       title={copy.title}
     >
-      <TypingDotsPreview />
+      <TypingDotsExamples />
     </ComponentPage>
   )
 }

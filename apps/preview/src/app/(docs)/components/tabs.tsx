@@ -2,7 +2,7 @@ import copy from '@/copy/tabs.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { tabsPlayground } from '@/docs/playgrounds/tabs'
-import { TabsPreview } from '@/pages/tabs-preview'
+import { TabsExamples } from '@/pages/tabs-examples'
 import { TabsShowcase } from '@/pages/tabs-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function TabsPage() {
       showcase={<TabsShowcase />}
       title={copy.title}
     >
-      <TabsPreview />
+      <TabsExamples />
     </ComponentPage>
   )
 }

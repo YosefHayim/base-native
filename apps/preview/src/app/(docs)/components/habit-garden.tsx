@@ -2,7 +2,7 @@ import copy from '@/copy/habit-garden.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { habitGardenPlayground } from '@/docs/playgrounds/habit-garden'
-import { HabitGardenPreview } from '@/pages/habit-garden-preview'
+import { HabitGardenExamples } from '@/pages/habit-garden-examples'
 import { HabitGardenShowcase } from '@/pages/habit-garden-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function HabitGardenPage() {
       showcase={<HabitGardenShowcase />}
       title={copy.title}
     >
-      <HabitGardenPreview />
+      <HabitGardenExamples />
     </ComponentPage>
   )
 }

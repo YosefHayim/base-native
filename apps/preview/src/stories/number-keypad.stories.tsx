@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
-import { NumberKeypadPreview } from '@/pages/number-keypad-preview'
+import { NumberKeypadExamples } from '@/pages/number-keypad-examples'
 import { NumberKeypadShowcase } from '@/pages/number-keypad-showcase'
 
 const meta = {
@@ -56,7 +56,7 @@ async function emptyAmount({ canvas, userEvent }: PlayStep) {
 }
 
 function showExamples() {
-  return <NumberKeypadPreview />
+  return <NumberKeypadExamples />
 }
 
 async function unlock({ canvas, userEvent }: PlayStep) {

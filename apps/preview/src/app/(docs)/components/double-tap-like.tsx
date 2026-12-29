@@ -2,7 +2,7 @@ import copy from '@/copy/double-tap-like.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { doubleTapLikePlayground } from '@/docs/playgrounds/double-tap-like'
-import { DoubleTapLikePreview } from '@/pages/double-tap-like-preview'
+import { DoubleTapLikeExamples } from '@/pages/double-tap-like-examples'
 import { DoubleTapLikeShowcase } from '@/pages/double-tap-like-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DoubleTapLikePage() {
       showcase={<DoubleTapLikeShowcase />}
       title={copy.title}
     >
-      <DoubleTapLikePreview />
+      <DoubleTapLikeExamples />
     </ComponentPage>
   )
 }

@@ -4,13 +4,13 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/stacked-meter.json'
-import { StackedMeterPreview } from '@/pages/stacked-meter-preview'
+import { StackedMeterExamples } from '@/pages/stacked-meter-examples'
 import { StackedMeterShowcase } from '@/pages/stacked-meter-showcase'
 
 const meta = {
   title: 'Stacked meter',
-  component: StackedMeterPreview,
-} satisfies Meta<typeof StackedMeterPreview>
+  component: StackedMeterExamples,
+} satisfies Meta<typeof StackedMeterExamples>
 
 export default meta
 

@@ -2,7 +2,7 @@ import copy from '@/copy/sheet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { sheetPlayground } from '@/docs/playgrounds/sheet'
-import { SheetPreview } from '@/pages/sheet-preview'
+import { SheetExamples } from '@/pages/sheet-examples'
 import { SheetShowcase } from '@/pages/sheet-showcase'
 
 export function generateMetadata() {
@@ -23,7 +23,7 @@ export default function SheetPage() {
       showcase={<SheetShowcase />}
       title={copy.title}
     >
-      <SheetPreview />
+      <SheetExamples />
     </ComponentPage>
   )
 }

@@ -2,7 +2,7 @@ import copy from '@/copy/gift-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { giftCardPlayground } from '@/docs/playgrounds/gift-card'
-import { GiftCardPreview } from '@/pages/gift-card-preview'
+import { GiftCardExamples } from '@/pages/gift-card-examples'
 import { GiftCardShowcase } from '@/pages/gift-card-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function GiftCardPage() {
       showcase={<GiftCardShowcase />}
       title={copy.title}
     >
-      <GiftCardPreview />
+      <GiftCardExamples />
     </ComponentPage>
   )
 }

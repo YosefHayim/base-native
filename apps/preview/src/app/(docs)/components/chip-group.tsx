@@ -2,7 +2,7 @@ import copy from '@/copy/chip-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { chipGroupPlayground } from '@/docs/playgrounds/chip-group'
-import { ChipGroupPreview } from '@/pages/chip-group-preview'
+import { ChipGroupExamples } from '@/pages/chip-group-examples'
 import { ChipGroupShowcase } from '@/pages/chip-group-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ChipGroupPage() {
       showcase={<ChipGroupShowcase />}
       title={copy.title}
     >
-      <ChipGroupPreview />
+      <ChipGroupExamples />
     </ComponentPage>
   )
 }

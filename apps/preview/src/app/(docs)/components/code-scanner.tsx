@@ -2,7 +2,7 @@ import copy from '@/copy/code-scanner.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { codeScannerPlayground } from '@/docs/playgrounds/code-scanner'
-import { CodeScannerPreview } from '@/pages/code-scanner-preview'
+import { CodeScannerExamples } from '@/pages/code-scanner-examples'
 import { CodeScannerShowcase } from '@/pages/code-scanner-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CodeScannerPage() {
       showcase={<CodeScannerShowcase />}
       title={copy.title}
     >
-      <CodeScannerPreview />
+      <CodeScannerExamples />
     </ComponentPage>
   )
 }

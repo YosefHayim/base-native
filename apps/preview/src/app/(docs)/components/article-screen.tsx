@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { articleScreenPlayground } from '@/docs/playgrounds/article-screen'
 import { describeWords } from '@/docs/screen-words'
-import { ArticleScreenPreview } from '@/pages/article-screen-preview'
+import { ArticleScreenExamples } from '@/pages/article-screen-examples'
 import { ArticleScreenShowcase } from '@/pages/article-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function ArticleScreenPage() {
       showcase={<ArticleScreenShowcase />}
       title={copy.title}
     >
-      <ArticleScreenPreview />
+      <ArticleScreenExamples />
     </ComponentPage>
   )
 }

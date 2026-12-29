@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/markdown.json'
-import { MarkdownPreview } from '@/pages/markdown-preview'
+import { MarkdownExamples } from '@/pages/markdown-examples'
 import { MarkdownShowcase } from '@/pages/markdown-showcase'
 
 const meta = {
@@ -51,7 +51,7 @@ async function readParts({ canvas }: PlayStep) {
 }
 
 function showPreview() {
-  return <MarkdownPreview />
+  return <MarkdownExamples />
 }
 
 export const TickedTask: Story = {

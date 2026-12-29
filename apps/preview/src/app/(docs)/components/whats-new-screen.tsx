@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { whatsNewScreenPlayground } from '@/docs/playgrounds/whats-new-screen'
 import { describeWords } from '@/docs/screen-words'
-import { WhatsNewScreenPreview } from '@/pages/whats-new-screen-preview'
+import { WhatsNewScreenExamples } from '@/pages/whats-new-screen-examples'
 import { WhatsNewScreenShowcase } from '@/pages/whats-new-screen-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function WhatsNewScreenPage() {
       showcase={<WhatsNewScreenShowcase />}
       title={copy.title}
     >
-      <WhatsNewScreenPreview />
+      <WhatsNewScreenExamples />
     </ComponentPage>
   )
 }

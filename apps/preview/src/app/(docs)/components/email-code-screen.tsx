@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { emailCodeScreenPlayground } from '@/docs/playgrounds/email-code-screen'
 import { describeWords } from '@/docs/screen-words'
-import { EmailCodeScreenPreview } from '@/pages/email-code-screen-preview'
+import { EmailCodeScreenExamples } from '@/pages/email-code-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function EmailCodeScreenPage() {
       showcase={<AccountPhone startsAt="email-code" />}
       title={copy.title}
     >
-      <EmailCodeScreenPreview />
+      <EmailCodeScreenExamples />
     </ComponentPage>
   )
 }

@@ -3,18 +3,18 @@ import { expect, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/tabs.json'
-import { SwipedMailboxes, TabsSample } from '@/pages/tabs-preview'
+import { SwipedMailboxes, TabsExample } from '@/pages/tabs-examples'
 import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Tabs',
-  component: TabsSample,
+  component: TabsExample,
   args: {
     caption: copy.defaultLook,
     orientation: 'horizontal',
     variant: 'default',
   },
-} satisfies Meta<typeof TabsSample>
+} satisfies Meta<typeof TabsExample>
 
 export default meta
 

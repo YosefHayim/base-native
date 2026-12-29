@@ -2,7 +2,7 @@ import copy from '@/copy/project-timeline.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { projectTimelinePlayground } from '@/docs/playgrounds/project-timeline'
-import { ProjectTimelinePreview } from '@/pages/project-timeline-preview'
+import { ProjectTimelineExamples } from '@/pages/project-timeline-examples'
 import { ProjectTimelineShowcase } from '@/pages/project-timeline-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ProjectTimelinePage() {
       showcase={<ProjectTimelineShowcase />}
       title={copy.title}
     >
-      <ProjectTimelinePreview />
+      <ProjectTimelineExamples />
     </ComponentPage>
   )
 }

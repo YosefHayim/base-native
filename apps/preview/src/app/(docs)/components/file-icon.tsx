@@ -2,7 +2,7 @@ import copy from '@/copy/file-icon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { fileIconPlayground } from '@/docs/playgrounds/file-icon'
-import { FileIconPreview } from '@/pages/file-icon-preview'
+import { FileIconExamples } from '@/pages/file-icon-examples'
 import { FileIconShowcase } from '@/pages/file-icon-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FileIconPage() {
       showcase={<FileIconShowcase />}
       title={copy.title}
     >
-      <FileIconPreview />
+      <FileIconExamples />
     </ComponentPage>
   )
 }

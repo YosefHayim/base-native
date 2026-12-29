@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { HintPreview } from '@/pages/hint-preview'
+import { HintExamples } from '@/pages/hint-examples'
 
 const meta = {
   title: 'Hint',
-  component: HintPreview,
-} satisfies Meta<typeof HintPreview>
+  component: HintExamples,
+} satisfies Meta<typeof HintExamples>
 
 export default meta
 

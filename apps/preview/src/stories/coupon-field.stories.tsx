@@ -7,7 +7,7 @@ import { CouponField } from 'touchmade/coupon-field'
 import { ScreenField } from 'touchmade/screen-field'
 
 import copy from '@/copy/coupon-field.json'
-import { CouponFieldPreview } from '@/pages/coupon-field-preview'
+import { CouponFieldExamples } from '@/pages/coupon-field-examples'
 import { checkPotteryCode } from '@/pages/coupon-field-shop'
 import { CouponFieldShowcase } from '@/pages/coupon-field-showcase'
 import { wait } from '@/stories/wait'
@@ -77,7 +77,7 @@ async function openTheQuietLine({ canvas, userEvent }: PlayStep) {
     throw new Error('No closed coupon field')
   }
 
-  // The preview also has fields that are open from the start.
+  // The examples also have fields that are open from the start.
   await expect(document.activeElement).toBe(document.body)
 
   await userEvent.click(quietLine)
@@ -167,7 +167,7 @@ export const SpokenOnAnIphone: Story = {
 }
 
 function showPreview() {
-  return <CouponFieldPreview />
+  return <CouponFieldExamples />
 }
 
 function showOnANarrowPhone() {

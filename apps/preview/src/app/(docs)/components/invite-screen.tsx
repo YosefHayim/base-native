@@ -4,7 +4,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { inviteScreenPlayground } from '@/docs/playgrounds/invite-screen'
 import { describeWords } from '@/docs/screen-words'
-import { InviteScreenPreview } from '@/pages/invite-screen-preview'
+import { InviteScreenExamples } from '@/pages/invite-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function InviteScreenPage() {
       showcase={<AccountPhone startsAt="invite" />}
       title={copy.title}
     >
-      <InviteScreenPreview />
+      <InviteScreenExamples />
     </ComponentPage>
   )
 }

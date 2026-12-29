@@ -2,7 +2,7 @@ import copy from '@/copy/mention-input.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { mentionInputPlayground } from '@/docs/playgrounds/mention-input'
-import { MentionInputPreview } from '@/pages/mention-input-preview'
+import { MentionInputExamples } from '@/pages/mention-input-examples'
 import { MentionInputShowcase } from '@/pages/mention-input-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MentionInputPage() {
       showcase={<MentionInputShowcase />}
       title={copy.title}
     >
-      <MentionInputPreview />
+      <MentionInputExamples />
     </ComponentPage>
   )
 }

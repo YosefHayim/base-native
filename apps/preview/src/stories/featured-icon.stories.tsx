@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { FeaturedIconPreview } from '@/pages/featured-icon-preview'
+import { FeaturedIconExamples } from '@/pages/featured-icon-examples'
 
 const meta = {
   title: 'Featured icon',
-  component: FeaturedIconPreview,
-} satisfies Meta<typeof FeaturedIconPreview>
+  component: FeaturedIconExamples,
+} satisfies Meta<typeof FeaturedIconExamples>
 
 export default meta
 

@@ -5,7 +5,7 @@ import { design } from 'touchmade/design'
 import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
-import { PeekPreview } from '@/pages/peek-preview'
+import { PeekExamples } from '@/pages/peek-examples'
 import { PeekShowcase } from '@/pages/peek-showcase'
 import { wait } from '@/stories/wait'
 
@@ -185,7 +185,7 @@ async function expectUnreachable(canvas: PlayStep['canvas'], secret: string) {
 }
 
 function showPreview() {
-  return <PeekPreview />
+  return <PeekExamples />
 }
 
 const SECRET = 'Kiln'

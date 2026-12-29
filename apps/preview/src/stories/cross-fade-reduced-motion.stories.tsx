@@ -4,7 +4,7 @@ import { expect, spyOn } from 'storybook/test'
 
 import copy from '@/copy/chart.json'
 import { ChartShowcase } from '@/pages/chart-showcase'
-import { FormAndThanks } from '@/pages/cross-fade-preview'
+import { FormAndThanks } from '@/pages/cross-fade-examples'
 import { wait } from '@/stories/wait'
 import { holdMovements } from './held-movements'
 

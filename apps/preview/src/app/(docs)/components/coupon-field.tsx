@@ -2,7 +2,7 @@ import copy from '@/copy/coupon-field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { couponFieldPlayground } from '@/docs/playgrounds/coupon-field'
-import { CouponFieldPreview } from '@/pages/coupon-field-preview'
+import { CouponFieldExamples } from '@/pages/coupon-field-examples'
 import { CouponFieldShowcase } from '@/pages/coupon-field-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CouponFieldPage() {
       showcase={<CouponFieldShowcase />}
       title={copy.title}
     >
-      <CouponFieldPreview />
+      <CouponFieldExamples />
     </ComponentPage>
   )
 }

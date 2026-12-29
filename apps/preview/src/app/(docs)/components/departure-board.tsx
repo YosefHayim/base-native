@@ -2,7 +2,7 @@ import copy from '@/copy/departure-board.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { departureBoardPlayground } from '@/docs/playgrounds/departure-board'
-import { DepartureBoardPreview } from '@/pages/departure-board-preview'
+import { DepartureBoardExamples } from '@/pages/departure-board-examples'
 import { DepartureBoardShowcase } from '@/pages/departure-board-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function DepartureBoardPage() {
       showcase={<DepartureBoardShowcase />}
       title={copy.title}
     >
-      <DepartureBoardPreview />
+      <DepartureBoardExamples />
     </ComponentPage>
   )
 }

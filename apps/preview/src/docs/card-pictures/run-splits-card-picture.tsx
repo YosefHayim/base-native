@@ -1,0 +1,22 @@
+import { StyleSheet } from 'react-native'
+import { RunSplits } from 'touchmade/run-splits'
+
+import { RIVER_RUN } from '@/pages/run-splits-run'
+
+export function RunSplitsCardPicture() {
+  return (
+    <RunSplits
+      defaultValue={3}
+      entrance="none"
+      points={RIVER_RUN}
+      style={looks.run}
+    />
+  )
+}
+
+const looks = StyleSheet.create({
+  run: {
+    width: 210,
+    alignSelf: 'center',
+  },
+})

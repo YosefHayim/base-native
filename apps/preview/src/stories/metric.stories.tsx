@@ -3,7 +3,7 @@ import { expect, screen, waitFor } from 'storybook/test'
 import { Metric } from 'touchmade/metric'
 
 import copy from '@/copy/metric.json'
-import { MetricPreview } from '@/pages/metric-preview'
+import { MetricExamples } from '@/pages/metric-examples'
 import { MetricShowcase } from '@/pages/metric-showcase'
 
 import { holdMovements } from './held-movements'
@@ -112,7 +112,7 @@ export const LineMovesAndBarsFade: Story = {
 }
 
 export const KindsOfDrawing: Story = {
-  render: MetricPreview,
+  render: MetricExamples,
 }
 
 export const WalkInsAndTheirMenu: Story = {

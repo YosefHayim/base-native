@@ -2,17 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen } from 'storybook/test'
 
 import copy from '@/copy/select.json'
-import { SelectPreview } from '@/pages/select-preview'
+import { SelectExample } from '@/pages/select-examples'
 import { SelectShowcase } from '@/pages/select-showcase'
 
 const meta = {
   title: 'Select',
-  component: SelectPreview,
+  component: SelectExample,
   args: {
     position: 'item-aligned',
     size: 'md',
   },
-} satisfies Meta<typeof SelectPreview>
+} satisfies Meta<typeof SelectExample>
 
 export default meta
 

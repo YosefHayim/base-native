@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/shape-loader.json'
-import { ShapeLoaderPreview } from '@/pages/shape-loader-preview'
+import { ShapeLoaderExamples } from '@/pages/shape-loader-examples'
 
 const meta = {
   title: 'Shape loader',
-  component: ShapeLoaderPreview,
-} satisfies Meta<typeof ShapeLoaderPreview>
+  component: ShapeLoaderExamples,
+} satisfies Meta<typeof ShapeLoaderExamples>
 
 export default meta
 

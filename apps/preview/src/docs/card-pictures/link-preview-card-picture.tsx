@@ -1,0 +1,26 @@
+import { StyleSheet } from 'react-native'
+import { LinkPreview } from 'touchmade/link-preview'
+
+import copy from '@/copy/link-preview.json'
+import { MadeiraPicture } from '@/pages/expanding-card-pictures'
+
+export function LinkPreviewCardPicture() {
+  return (
+    <LinkPreview
+      onPress={stayHere}
+      picture={<MadeiraPicture place="peaks" />}
+      style={looks.card}
+      title={copy.peaksTitle}
+      url={copy.peaksUrl}
+    />
+  )
+}
+
+function stayHere() {}
+
+const looks = StyleSheet.create({
+  card: {
+    width: 200,
+    alignSelf: 'center',
+  },
+})

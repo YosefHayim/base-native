@@ -5,7 +5,7 @@ import { expect, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { CrossFade } from 'touchmade/cross-fade'
 
-import { FormAndThanks } from '@/pages/cross-fade-preview'
+import { FormAndThanks } from '@/pages/cross-fade-examples'
 import { wait } from '@/stories/wait'
 import { holdMovements } from './held-movements'
 

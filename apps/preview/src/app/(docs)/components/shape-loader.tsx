@@ -2,7 +2,7 @@ import copy from '@/copy/shape-loader.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { shapeLoaderPlayground } from '@/docs/playgrounds/shape-loader'
-import { ShapeLoaderPreview } from '@/pages/shape-loader-preview'
+import { ShapeLoaderExamples } from '@/pages/shape-loader-examples'
 import { ShapeLoaderShowcase } from '@/pages/shape-loader-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ShapeLoaderPage() {
       showcase={<ShapeLoaderShowcase />}
       title={copy.title}
     >
-      <ShapeLoaderPreview />
+      <ShapeLoaderExamples />
     </ComponentPage>
   )
 }

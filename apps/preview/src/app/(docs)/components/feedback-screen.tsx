@@ -4,7 +4,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { feedbackScreenPlayground } from '@/docs/playgrounds/feedback-screen'
 import { describeWords } from '@/docs/screen-words'
 import { SettingsPhone } from '@/docs/settings-phone'
-import { FeedbackScreenPreview } from '@/pages/feedback-screen-preview'
+import { FeedbackScreenExamples } from '@/pages/feedback-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function FeedbackScreenPage() {
       showcase={<SettingsPhone startsAt="feedback" />}
       title={copy.title}
     >
-      <FeedbackScreenPreview />
+      <FeedbackScreenExamples />
     </ComponentPage>
   )
 }

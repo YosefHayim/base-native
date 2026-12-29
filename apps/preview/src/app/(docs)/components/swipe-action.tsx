@@ -2,7 +2,7 @@ import copy from '@/copy/swipe-action.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { swipeActionPlayground } from '@/docs/playgrounds/swipe-action'
-import { SwipeActionPreview } from '@/pages/swipe-action-preview'
+import { SwipeActionExamples } from '@/pages/swipe-action-examples'
 import { SwipeActionShowcase } from '@/pages/swipe-action-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function SwipeActionPage() {
       showcase={<SwipeActionShowcase />}
       title={copy.title}
     >
-      <SwipeActionPreview />
+      <SwipeActionExamples />
     </ComponentPage>
   )
 }

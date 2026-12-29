@@ -2,7 +2,7 @@ import copy from '@/copy/photo-grid.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { photoGridPlayground } from '@/docs/playgrounds/photo-grid'
-import { PhotoGridPreview } from '@/pages/photo-grid-preview'
+import { PhotoGridExamples } from '@/pages/photo-grid-examples'
 import { PhotoGridShowcase } from '@/pages/photo-grid-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function PhotoGridPage() {
       showcase={<PhotoGridShowcase />}
       title={copy.title}
     >
-      <PhotoGridPreview />
+      <PhotoGridExamples />
     </ComponentPage>
   )
 }

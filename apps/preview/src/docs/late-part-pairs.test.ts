@@ -4,9 +4,8 @@ import { builtRowParts } from '@/front-page/built-row-parts'
 import { rowPartLoaders } from '@/front-page/row-part-loaders'
 import { builtScreens } from '@/pricing/booking-app/built-screens'
 import { screenLoaders } from '@/pricing/booking-app/screen-loaders'
-
-import { catalogueSamples } from './catalogue-samples'
-import { sampleLoaders } from './sample-loaders'
+import { sampleLoaders } from './card-picture-loaders'
+import { catalogueCardPictures } from './catalogue-card-pictures'
 
 interface LatePartPair {
   kind: string
@@ -15,7 +14,7 @@ interface LatePartPair {
 }
 
 const pairs: readonly LatePartPair[] = [
-  { kind: 'sample', loaders: sampleLoaders, builtParts: catalogueSamples },
+  { kind: 'sample', loaders: sampleLoaders, builtParts: catalogueCardPictures },
   { kind: 'row part', loaders: rowPartLoaders, builtParts: builtRowParts },
   { kind: 'app screen', loaders: screenLoaders, builtParts: builtScreens },
 ]

@@ -2,7 +2,7 @@ import copy from '@/copy/wheel-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { wheelPickerPlayground } from '@/docs/playgrounds/wheel-picker'
-import { WheelPickerPreview } from '@/pages/wheel-picker-preview'
+import { WheelPickerExamples } from '@/pages/wheel-picker-examples'
 import { WheelPickerShowcase } from '@/pages/wheel-picker-showcase'
 
 export function generateMetadata() {
@@ -28,7 +28,7 @@ export default function WheelPickerPage() {
       showcase={<WheelPickerShowcase />}
       title={copy.title}
     >
-      <WheelPickerPreview />
+      <WheelPickerExamples />
     </ComponentPage>
   )
 }

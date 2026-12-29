@@ -78,13 +78,13 @@ function pickLimit(componentName) {
   return MOST_KILOBYTES_OF_SCRIPTS
 }
 
-// A script is named after the page or the sample it starts with, and ends with
+// A script is named after the page or the card picture it starts with, and ends with
 // letters and numbers that change with every build.
 function readScriptName(address) {
   const fileName = address.split('/').at(-1)
   const nameParts = fileName.split('-').slice(0, -1)
 
-  return nameParts.join('-').replace('-sample', '')
+  return nameParts.join('-').replace('-card-picture', '')
 }
 
 async function openPage(path) {
@@ -106,9 +106,9 @@ async function openPage(path) {
 
 // React leaves its marks on every element that it looks after. A picture from
 // the build has none.
-function countAwakeSamples() {
+function countAwakeCardPictures() {
   const samples = document.querySelectorAll(
-    '#similar-components [data-testid=gallery-sample] > *',
+    '#similar-components [data-testid=gallery-card-picture] > *',
   )
 
   return [...samples].filter(function isAwake(sample) {
@@ -175,14 +175,14 @@ function describePageWeight() {
     const similar = page.locator('#similar-components')
     const { height } = await similar.boundingBox()
 
-    expect(await page.evaluate(countAwakeSamples)).toBe(0)
+    expect(await page.evaluate(countAwakeCardPictures)).toBe(0)
 
     for (const link of await similar.getByRole('link').all()) {
       await link.scrollIntoViewIfNeeded()
     }
     await expect
       .poll(function countAwake() {
-        return page.evaluate(countAwakeSamples)
+        return page.evaluate(countAwakeCardPictures)
       })
       .toBe(4)
     expect((await similar.boundingBox()).height).toBe(height)
@@ -209,7 +209,7 @@ function describePageWeight() {
     })
     await expect
       .poll(function countAwake() {
-        return page.evaluate(countAwakeSamples)
+        return page.evaluate(countAwakeCardPictures)
       })
       .toBeGreaterThan(0)
 
@@ -221,7 +221,7 @@ function describePageWeight() {
     await page.close()
   }, 30000)
 
-  test('the way to all components ends once the first of them are there', async function showsFirstSamples() {
+  test('the way to all components ends once the first of them are there', async function showsFirstCardPictures() {
     const { page } = await openPage('/components/button')
 
     await page.evaluate(function pressLink() {
@@ -231,7 +231,9 @@ function describePageWeight() {
 
     const emptyCards = await page.evaluate(function countEmptyCards() {
       const samples = [
-        ...document.querySelectorAll('#docs-page [data-testid=gallery-sample]'),
+        ...document.querySelectorAll(
+          '#docs-page [data-testid=gallery-card-picture]',
+        ),
       ]
 
       return samples.slice(0, 9).filter(function isEmpty(sample) {

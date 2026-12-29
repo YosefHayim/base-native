@@ -3,7 +3,7 @@ import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { identityCheckScreenPlayground } from '@/docs/playgrounds/identity-check-screen'
 import { describeWords } from '@/docs/screen-words'
-import { IdentityCheckScreenPreview } from '@/pages/identity-check-screen-preview'
+import { IdentityCheckScreenExamples } from '@/pages/identity-check-screen-examples'
 import { IdentityCheckScreenShowcase } from '@/pages/identity-check-screen-showcase'
 
 export function generateMetadata() {
@@ -32,7 +32,7 @@ export default function IdentityCheckScreenPage() {
       showcase={<IdentityCheckScreenShowcase />}
       title={copy.title}
     >
-      <IdentityCheckScreenPreview />
+      <IdentityCheckScreenExamples />
     </ComponentPage>
   )
 }

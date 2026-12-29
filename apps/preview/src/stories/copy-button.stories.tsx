@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/copy-button.json'
-import { CopyButtonPreview } from '@/pages/copy-button-preview'
+import { CopyButtonExamples } from '@/pages/copy-button-examples'
 import { CopyButtonShowcase } from '@/pages/copy-button-showcase'
 
 const meta = {
   title: 'Copy button',
-  component: CopyButtonPreview,
-} satisfies Meta<typeof CopyButtonPreview>
+  component: CopyButtonExamples,
+} satisfies Meta<typeof CopyButtonExamples>
 
 export default meta
 

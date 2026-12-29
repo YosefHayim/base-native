@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { ExpandingCard } from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
-import { ExpandingCardPreview } from '@/pages/expanding-card-preview'
+import { ExpandingCardExamples } from '@/pages/expanding-card-examples'
 import { ExpandingCardShowcase } from '@/pages/expanding-card-showcase'
 
 const meta = {
@@ -119,7 +119,7 @@ async function changeWordsWhileOpen({ userEvent }: PlayStep) {
 }
 
 function showPreview() {
-  return <ExpandingCardPreview />
+  return <ExpandingCardExamples />
 }
 
 export const PlannedWalkShowsOnItsCard: Story = {

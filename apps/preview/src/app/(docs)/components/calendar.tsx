@@ -2,7 +2,7 @@ import copy from '@/copy/calendar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { calendarPlayground } from '@/docs/playgrounds/calendar'
-import { CalendarPreview } from '@/pages/calendar-preview'
+import { CalendarExamples } from '@/pages/calendar-examples'
 import { CalendarShowcase } from '@/pages/calendar-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function CalendarPage() {
       showcase={<CalendarShowcase />}
       title={copy.title}
     >
-      <CalendarPreview />
+      <CalendarExamples />
     </ComponentPage>
   )
 }

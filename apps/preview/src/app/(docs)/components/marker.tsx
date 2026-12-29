@@ -2,7 +2,7 @@ import copy from '@/copy/marker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { markerPlayground } from '@/docs/playgrounds/marker'
-import { MarkerPreview } from '@/pages/marker-preview'
+import { MarkerExamples } from '@/pages/marker-examples'
 import { MarkerShowcase } from '@/pages/marker-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function MarkerPage() {
       showcase={<MarkerShowcase />}
       title={copy.title}
     >
-      <MarkerPreview />
+      <MarkerExamples />
     </ComponentPage>
   )
 }

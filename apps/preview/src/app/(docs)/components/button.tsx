@@ -2,7 +2,7 @@ import copy from '@/copy/button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { buttonPlayground } from '@/docs/playgrounds/button'
-import { ButtonPreview } from '@/pages/button-preview'
+import { ButtonExamples } from '@/pages/button-examples'
 import { ButtonShowcase } from '@/pages/button-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function ButtonPage() {
       showcase={<ButtonShowcase />}
       title={copy.title}
     >
-      <ButtonPreview />
+      <ButtonExamples />
     </ComponentPage>
   )
 }

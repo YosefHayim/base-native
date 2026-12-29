@@ -2,7 +2,7 @@ import copy from '@/copy/featured-icon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { featuredIconPlayground } from '@/docs/playgrounds/featured-icon'
-import { FeaturedIconPreview } from '@/pages/featured-icon-preview'
+import { FeaturedIconExamples } from '@/pages/featured-icon-examples'
 import { FeaturedIconShowcase } from '@/pages/featured-icon-showcase'
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export default function FeaturedIconPage() {
       showcase={<FeaturedIconShowcase />}
       title={copy.title}
     >
-      <FeaturedIconPreview />
+      <FeaturedIconExamples />
     </ComponentPage>
   )
 }

@@ -67,7 +67,7 @@ const looks = StyleSheet.create({
     width: PLACE_WIDTH,
     gap: 16,
   },
-  // What a window 320 wide leaves for a sample.
+  // What a window 320 wide leaves for an example.
   phoneStage: {
     width: 280,
     gap: 16,

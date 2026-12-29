@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fn } from 'storybook/test'
 import { Stepper } from 'touchmade/stepper'
 
-import { StepperPreview } from '@/pages/stepper-preview'
+import { StepperExamples } from '@/pages/stepper-examples'
 
 const meta = {
   title: 'Stepper',
-  component: StepperPreview,
-} satisfies Meta<typeof StepperPreview>
+  component: StepperExamples,
+} satisfies Meta<typeof StepperExamples>
 
 export default meta
 
