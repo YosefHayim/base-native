@@ -32,15 +32,14 @@ function writeMovedPage(to) {
 `
 }
 
-// The windows inside the drawn phones, the room for the pictures, the page
-// behind the link in an email and the page for a wrong address. robots.txt must not block them, or no search engine
+// The room for the pictures, the page behind the link in an email and the page
+// for a wrong address. robots.txt must not block them, or no search engine
 // would ever read the tag.
 async function keepWindowsOutOfSearch() {
   const builtPages = await listBuiltPages()
 
   const windowPages = builtPages.filter(function isWindow({ address }) {
     return (
-      address.startsWith('/preview/') ||
       address == '/link-picture' ||
       address == '/waiting-list' ||
       address == '/+not-found'

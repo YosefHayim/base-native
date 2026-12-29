@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, mocked, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
-
+import { wait } from '@/stories/wait'
 import copy from '@/walks/account.json'
 import { AccountWalk } from '@/walks/account-walk'
 
@@ -244,9 +244,7 @@ export const TooManyWrongCodes: Story = {
     await waitFor(function codeIsEmptyAgain() {
       expect(args.onHintChange).toHaveBeenCalled()
     })
-    await new Promise(function waitForAnswer(finish) {
-      setTimeout(finish, 1500)
-    })
+    await wait(1500)
     await step.userEvent.keyboard('333333')
     await seesWords(step, copy.messages.tooManyCodes)
     await expect(args.onHintChange).toHaveBeenLastCalledWith(

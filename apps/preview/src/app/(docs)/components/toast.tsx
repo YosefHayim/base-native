@@ -1,11 +1,29 @@
 import copy from '@/copy/toast.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ToastPage } from '@/pages/toast-page'
+import { toastPlayground } from '@/docs/playgrounds/toast'
+import { ToastPreview } from '@/pages/toast-preview'
+import { ToastShowcase } from '@/pages/toast-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Toast', '/components/toast', copy.description)
+  return writeControlMetadata(copy.title, '/components/toast', copy.description)
 }
 
-export default function ToastRoute() {
-  return <ToastPage />
+export default function ToastPage() {
+  return (
+    <ComponentPage
+      showcase={<ToastShowcase />}
+      description={copy.description}
+      playground={toastPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      title={copy.title}
+    >
+      <ToastPreview />
+    </ComponentPage>
+  )
 }

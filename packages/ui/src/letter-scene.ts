@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import {
   drawCreases,
   drawMovingHalf,
@@ -17,7 +18,6 @@ import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import { placeEye } from './scene-depth'
 import {
-  clamp,
   drawLine,
   mix,
   mixPoints,
@@ -693,7 +693,7 @@ function drawSlot(
   }
 
   const reach = SLOT_REACH * open * wide
-  const gap = clamp(2.4 * open * high, 0.2, 4)
+  const gap = keepBetween(2.4 * open * high, 0.2, 4)
   const middleY = button.y + SCENE_BUTTON_RADIUS * (1 - high)
 
   return [

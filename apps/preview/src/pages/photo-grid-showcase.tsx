@@ -6,6 +6,7 @@ import { PhotoGrid } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import { drawAlbumPhoto, HOLIDAY_ALBUM } from './photo-grid-album'
 
@@ -23,7 +24,7 @@ export function PhotoGridShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+        <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
         <Text style={looks.line}>{pickLine(addedCount)}</Text>
       </View>
 
@@ -59,12 +60,6 @@ function pickLine(addedCount: number) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

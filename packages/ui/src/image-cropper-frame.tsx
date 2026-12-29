@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -86,9 +86,7 @@ export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
 
 function useFade(isShown: boolean) {
   const timeScale = useTimeScale()
-  const [fade] = useState(function createFade() {
-    return new Animated.Value(0)
-  })
+  const fade = useAnimatedValue(0)
 
   useEffect(
     function fadeInOrOut() {

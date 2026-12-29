@@ -4,6 +4,7 @@ import { expect, fireEvent } from 'storybook/test'
 import { StreakMap } from 'touchmade/streak-map'
 
 import { StreakMapShowcase } from '@/pages/streak-map-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Streak map',
@@ -37,8 +38,7 @@ async function walkDaysWithArrows({ canvas, userEvent }: PlayStep) {
 }
 
 async function readDaysBySliding({ canvas }: PlayStep) {
-  await new Promise(requestAnimationFrame)
-  await new Promise(requestAnimationFrame)
+  await waitForTwoFrames()
 
   const square = canvas.getByTestId('streak-day-2027-06-15')
   const place = square.getBoundingClientRect()

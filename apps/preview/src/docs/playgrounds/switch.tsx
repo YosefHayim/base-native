@@ -1,5 +1,6 @@
 import { Switch } from 'touchmade/switch'
 
+import copy from '@/copy/switch.json'
 import en from '@/en.json'
 
 import {
@@ -9,7 +10,7 @@ import {
 
 export const switchPlayground = createPlayground({
   control: Switch,
-  apiRows: en.switchApi,
+  apiRows: copy.api,
   importsByPath: { 'touchmade/switch': { Switch } },
   start: (
     <Switch

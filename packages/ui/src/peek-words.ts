@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface PeekPoint {
   x: number
   y: number
@@ -127,7 +129,7 @@ export function readLensFocus({
 }
 
 function keepWithin(distance: number, farthest: number): number {
-  return Math.min(Math.max(distance, -farthest), farthest)
+  return keepBetween(distance, -farthest, farthest)
 }
 
 const LOWEST_SHAPE = 0.44

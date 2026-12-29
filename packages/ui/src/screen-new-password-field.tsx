@@ -4,6 +4,7 @@ import {
   Pressable,
   StyleSheet,
   type TextInputInstance,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -298,9 +299,7 @@ function Part({ isFilled }: { isFilled: boolean }) {
 // Moves from 0 to 1 when something becomes true, and back.
 function useProgress(isOn: boolean) {
   const timeScale = useTimeScale()
-  const [progress] = useState(function startProgress() {
-    return new Animated.Value(Number(isOn))
-  })
+  const progress = useAnimatedValue(Number(isOn))
 
   useEffect(
     function moveProgress() {

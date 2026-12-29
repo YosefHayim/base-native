@@ -7,6 +7,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from './design-provider'
@@ -80,9 +81,7 @@ export function useScrollFade(
   const hasScrolled = useRef(false)
   const [contentLength, setContentLength] = useState(0)
   const [windowLength, setWindowLength] = useState(0)
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(0)
-  })
+  const scrolled = useAnimatedValue(0)
 
   const isHorizontal = orientation == 'horizontal'
   const room = readScrollRoom({ contentLength, windowLength })

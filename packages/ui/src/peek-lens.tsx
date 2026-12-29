@@ -16,6 +16,7 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import {
   type PeekBlockSize,
@@ -213,7 +214,7 @@ const LEAVE_MILLISECONDS = 120
 const MAGNIFICATION = 1.2
 
 export function pickLensDiameter(lineHeight: number): number {
-  return Math.min(Math.max(lineHeight * 2.1, 80), 132)
+  return keepBetween(lineHeight * 2.1, 80, 132)
 }
 
 function createRestingPosition(): LensPosition {

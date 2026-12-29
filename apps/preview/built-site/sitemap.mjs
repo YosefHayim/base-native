@@ -34,7 +34,6 @@ function readChangeDays() {
     '--',
     'packages/ui/src',
     'apps/preview/src/copy',
-    'apps/preview/src/pages',
   ])
   let day = ''
 
@@ -50,8 +49,8 @@ function readChangeDays() {
   return changeDays
 }
 
-// Only a component has files of its own: its code, its words and its page. The
-// other pages are put together from many files, so they get no day at all.
+// Only a component has files of its own: its code and its words. The other pages
+// are put together from many files, so they get no day at all.
 function findLastChange(address, changeDays) {
   if (address.startsWith('/components/') == false) {
     return undefined
@@ -62,7 +61,6 @@ function findLastChange(address, changeDays) {
   const ownDays = [
     changeDays.get(`packages/ui/src/${name}.tsx`),
     changeDays.get(`apps/preview/src/copy/${name}.json`),
-    changeDays.get(`apps/preview/src/pages/${name}-page.tsx`),
   ]
 
   const knownDays = ownDays.filter(function isKnown(day) {

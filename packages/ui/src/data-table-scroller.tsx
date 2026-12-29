@@ -15,6 +15,7 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -62,10 +63,10 @@ const RESTING_SCROLL: SidewaysScroll = {
   isScrolled: false,
 }
 
-const sharedSidewaysScroll = createContext(RESTING_SCROLL)
+const SharedSidewaysScroll = createContext(RESTING_SCROLL)
 
 export function useIsScrolledSideways(): boolean {
-  return useContext(sharedSidewaysScroll).isScrolled
+  return useContext(SharedSidewaysScroll).isScrolled
 }
 
 // A phone can only scroll one way at a time, so the rows scroll down inside a
@@ -87,9 +88,7 @@ export function DataTableScroller({
   const [tableWidth, setTableWidth] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isAtEnd, setIsAtEnd] = useState(false)
-  const [scrolledSideways] = useState(function createSidewaysScroll() {
-    return new Animated.Value(0)
-  })
+  const scrolledSideways = useAnimatedValue(0)
 
   const wholeWidth = Math.max(rowsWidth, tableWidth)
   let restingPlace = 0
@@ -147,7 +146,7 @@ export function DataTableScroller({
   }
 
   return (
-    <sharedSidewaysScroll.Provider value={sidewaysScroll}>
+    <SharedSidewaysScroll value={sidewaysScroll}>
       <Animated.ScrollView
         bounces={false}
         horizontal
@@ -193,7 +192,7 @@ export function DataTableScroller({
 
       {isScrolled && <PinnedShade pinnedWidth={pinnedWidth} />}
       {hasMore && <EdgeShade />}
-    </sharedSidewaysScroll.Provider>
+    </SharedSidewaysScroll>
   )
 }
 
@@ -203,7 +202,7 @@ export function DataTableSlot({
   grows,
   isPinned,
 }: DataTableSlotProps) {
-  const { pinnedShift } = useContext(sharedSidewaysScroll)
+  const { pinnedShift } = useContext(SharedSidewaysScroll)
   // With flexBasis a phone keeps the first width, also after a change.
   const widthLook = { width, flexGrow: Number(grows) * width }
 

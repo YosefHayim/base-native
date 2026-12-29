@@ -3,27 +3,28 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { type KitAddress, readKitAddress } from '@/app-kit/kit-address'
+import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
 import studio from '@/copy/pottery-studio.json'
-import { type DesignAddress, readDesignAddress } from '@/design-editor/address'
 import { DesignEditor } from '@/design-editor/editor'
 import { storeThemeMode } from '@/docs/theme-document'
 
 interface SharedEditorProps {
-  address: DesignAddress
+  address: KitAddress
 }
 
 const docsButton = 'A button of the docs'
 
 function SharedEditor({ address }: SharedEditorProps) {
-  const [settings, setSettings] = useState(function readFirstSettings() {
-    return readDesignAddress(address)
+  const [kit, setKit] = useState(function readFirstKit() {
+    return readKitAddress(address).kit
   })
 
   return (
     <View>
       <Button entrance="none" label={docsButton} />
-      <DesignEditor settings={settings} onSettingsChange={setSettings} />
+      <DesignEditor kit={kit} onKitChange={setKit} />
     </View>
   )
 }
@@ -45,6 +46,8 @@ const BLACK = 'rgb(0, 0, 0)'
 const BLUE = 'rgb(37, 99, 235)'
 const WINE = 'rgb(159, 18, 57)'
 const PALE = 'rgb(250, 250, 250)'
+
+const SCRIPT_MILLISECONDS = 10_000
 
 async function openSetting({ canvas, userEvent }: PlayStep, title: string) {
   const settingTab = canvas.queryByRole('tab', { name: title })
@@ -168,31 +171,119 @@ async function goesBackToTheDefault(step: PlayStep) {
   await showsTheDefaultDesign(step)
 }
 
+// The page opens with Your app, and these look at the tab beside it.
+function inControls(play: (step: PlayStep) => Promise<void>) {
+  return async function playInControls(step: PlayStep) {
+    const controlsTab = await step.canvas.findByRole('tab', {
+      name: copy.controlsTab,
+    })
+
+    await step.userEvent.click(controlsTab)
+    await play(step)
+  }
+}
+
+async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
+  await canvas.findByRole('button', { name: kitCopy.sets.shop })
+  // A first visitor already has the basics.
+  await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: kitCopy.removeAll }))
+  await expect(await canvas.findByText(kitCopy.takeEmpty)).toBeVisible()
+
+  await userEvent.click(
+    await canvas.findByRole('button', { name: kitCopy.sets.shop }),
+  )
+
+  await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
+
+  const phone = within(canvas.getByRole('region', { name: kitCopy.phone }))
+  // The app on the phone is a script of its own, which has to arrive first.
+  const cartRow = await phone.findByRole(
+    'button',
+    { name: 'Cart' },
+    { timeout: SCRIPT_MILLISECONDS },
+  )
+
+  await userEvent.click(cartRow)
+  await expect(
+    await phone.findByRole('heading', { name: 'Cart' }),
+  ).toBeVisible()
+}
+
+export const YourApp: Story = {
+  play: takesPicksToTheCommand,
+}
+
+async function undoesAChangeOfManyPicks({ canvas, userEvent }: PlayStep) {
+  const cardChip = await canvas.findByRole('button', { name: 'Card' })
+  const undoButton = canvas.getByRole('button', { name: kitCopy.undo })
+
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'true')
+  await expect(undoButton).toBeDisabled()
+
+  await userEvent.click(canvas.getByRole('button', { name: kitCopy.removeAll }))
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'false')
+
+  await userEvent.click(undoButton)
+  await expect(cardChip).toHaveAttribute('aria-pressed', 'true')
+  await expect(undoButton).toBeDisabled()
+}
+
+export const UndoesAChangeOfManyPicks: Story = {
+  play: undoesAChangeOfManyPicks,
+}
+
+async function picksOnANarrowScreen({ canvas, userEvent }: PlayStep) {
+  const chip = await canvas.findByRole('button', { name: 'Metric' })
+  const topBefore = chip.getBoundingClientRect().top
+
+  // Without a pointer, the page only moves if the layout does.
+  chip.focus({ preventScroll: true })
+  await userEvent.keyboard('{Enter}')
+
+  await expect(chip).toHaveAttribute('aria-pressed', 'true')
+  await expect(chip.getBoundingClientRect().top).toBe(topBefore)
+
+  canvas.getByRole('button', { name: 'Remove Card' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  await expect(canvas.queryByRole('button', { name: 'Remove Card' })).toBeNull()
+  await expect(
+    canvas.getByRole('button', { name: 'Remove Button' }),
+  ).toHaveFocus()
+}
+
+export const PicksOnANarrowScreen: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  play: picksOnANarrowScreen,
+}
+
 export const ChangesEveryControl: Story = {
-  play: repaintsEveryControl,
+  play: inControls(repaintsEveryControl),
 }
 
 export const SharedAddress: Story = {
   args: {
     address: { brand: '9f1239', corners: 'round', density: 'compact' },
   },
-  play: showsTheSharedDesign,
+  play: inControls(showsTheSharedDesign),
 }
 
 export const WrongAddress: Story = {
   args: {
     address: { brand: 'nope', corners: 'bananas', density: 'huge' },
   },
-  play: showsTheDefaultDesign,
+  play: inControls(showsTheDefaultDesign),
 }
 
 export const DarkSite: Story = {
-  play: followsTheSite,
+  play: inControls(followsTheSite),
 }
 
 export const DocsKeepTheirColors: Story = {
   args: { address: { brand: '9f1239', density: 'roomy' } },
-  play: leavesTheDocsAlone,
+  play: inControls(leavesTheDocsAlone),
 }
 
 export const CodeOfTheDesign: Story = {
@@ -201,10 +292,10 @@ export const CodeOfTheDesign: Story = {
 }
 
 export const OwnColor: Story = {
-  play: waitsForAFullColor,
+  play: inControls(waitsForAFullColor),
 }
 
 export const Reset: Story = {
   args: { address: { brand: '9f1239', corners: 'round', mode: 'dark' } },
-  play: goesBackToTheDefault,
+  play: inControls(goesBackToTheDefault),
 }

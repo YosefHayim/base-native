@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type LivePillLayout = 'resting' | 'compact'
 
 interface PillParts {
@@ -62,5 +64,5 @@ export function readWordsRoom({
 }
 
 export function keepProgressInRange(progress: number): number {
-  return Math.min(Math.max(progress, 0), 1)
+  return keepBetween(progress, 0, 1)
 }

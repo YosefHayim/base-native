@@ -8,7 +8,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { IdentityCapture } from './identity-check-capture'
 import { PictureCover } from './identity-check-cover'
@@ -33,7 +32,7 @@ import {
   englishIdentityCheckWords,
   type IdentityCheckWords,
 } from './identity-check-screen-words'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { useIdentityPictures } from './use-identity-pictures'
 import {
   type ScreenAnswer,
@@ -96,8 +95,6 @@ interface IdentityCheckScreenProps {
 }
 
 type IdentityStep = 'why' | 'document' | 'camera' | 'ready' | 'answer'
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const JUST_SENT: IdentityReview = { status: 'waiting' }
 const SHORT_PHONE_HEIGHT = 700
 

@@ -3,12 +3,12 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -20,12 +20,13 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
-import { useDirection } from './direction'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -117,7 +118,7 @@ export function ConfirmSlider({
     pressAgain: pressAgainLabel,
   })
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
@@ -144,9 +145,7 @@ export function ConfirmSlider({
     canBeAsked: isSlide && isLocked == false,
   })
 
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(readRestingProgress(isAtEnd))
-  })
+  const progress = useAnimatedValue(readRestingProgress(isAtEnd))
 
   const colors = pickColors(variant, design)
   const restingWidth = pickRestingWidth(gesture, design)
@@ -246,7 +245,7 @@ export function ConfirmSlider({
       toValue: 1,
       duration: HOLD_MILLISECONDS,
       easing: Easing.linear,
-      useNativeDriver: Platform.OS != 'web',
+      useNativeDriver: canUseNativeDriver(),
     })
 
     filling.start()
@@ -673,7 +672,7 @@ function movePlateToRest({ progress, isAtEnd, timeScale }: PlateRest) {
     toValue: readRestingProgress(isAtEnd),
     duration: RETURN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
-    useNativeDriver: Platform.OS != 'web',
+    useNativeDriver: canUseNativeDriver(),
   })
 
   move.start()
@@ -742,17 +741,6 @@ function keepTouch() {
 // In a browser a long press asks for the touch too, and that is not scrolling.
 function giveTouchToScrolling() {
   return Platform.OS != 'web'
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

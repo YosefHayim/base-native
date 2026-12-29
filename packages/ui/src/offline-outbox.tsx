@@ -8,6 +8,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -328,9 +329,7 @@ function Fold({ folded, children }: FoldProps) {
   const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(folded)
   const [height, setHeight] = useState(0)
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(folded == false))
-  })
+  const openness = useAnimatedValue(Number(folded == false))
 
   if (folded == false && isGone) {
     setIsGone(false)

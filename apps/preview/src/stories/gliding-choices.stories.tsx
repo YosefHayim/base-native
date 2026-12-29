@@ -31,7 +31,7 @@ import {
   SidebarMenuSubButton,
   SidebarProvider,
 } from 'touchmade/sidebar'
-
+import { wait, waitForFrame } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
 const DELIVERIES = [
@@ -410,12 +410,6 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function waitForPicture() {
-  return new Promise(function waitForFrame(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
 function readMiddle(node: Element) {
   const place = node.getBoundingClientRect()
 
@@ -452,7 +446,7 @@ async function filmDot(group: Element, dotColor: string) {
       places.push(readMiddle(dot))
     }
 
-    await waitForPicture()
+    await waitForFrame()
   }
 
   return places
@@ -540,8 +534,8 @@ async function jumpsAtOnce({ canvas }: PlayStep) {
   const circle = collect.firstElementChild ?? collect
 
   collect.click()
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
 
   for (const place of await filmDot(group, dotColor)) {
     await expect(place.down).toBeCloseTo(readMiddle(circle).down, 0)
@@ -559,7 +553,7 @@ async function restsAfterQuickPresses({ canvas }: PlayStep) {
     canvas.getByRole('button', { name }).click()
 
     if (round % 3 == 0) {
-      await waitForPicture()
+      await waitForFrame()
     }
   }
 
@@ -581,9 +575,7 @@ async function endsOnTheLastPress({ canvas, userEvent }: PlayStep) {
     const name = `May ${((press * 11) % 31) + 1}, 2027`
 
     await userEvent.click(canvas.getByRole('button', { name }))
-    await new Promise(function waitForNextPress(goOn) {
-      setTimeout(goOn, 60)
-    })
+    await wait(60)
   }
 
   const lastDay = canvas.getByRole('button', { name: 'May 10, 2027' })
@@ -625,7 +617,7 @@ async function showsWordsOnTheMark(stops: HTMLElement[], markColor: string) {
 
   while (pictures < 40) {
     pictures += 1
-    await waitForPicture()
+    await waitForFrame()
 
     const mark = findTravellingMark(markColor)
 
@@ -717,8 +709,8 @@ async function standsAtOnce({ canvas }: PlayStep) {
 
     await expect(plate).not.toBe(NO_COLOR)
     nextChoice.click()
-    await waitForPicture()
-    await waitForPicture()
+    await waitForFrame()
+    await waitForFrame()
 
     await expect(readBackground(canvas.getByRole(role, { name: to }))).toBe(
       plate,
@@ -739,8 +731,8 @@ async function glidesBetweenSigns({ canvas }: PlayStep) {
 
   // Both show the same page, one with folded links and one with signs only.
   folded.click()
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
   await expect(readBackground(folded)).toBe(NO_COLOR)
   await expect(readBackground(rail)).toBe(NO_COLOR)
   await waitFor(function expectTrash() {
@@ -754,7 +746,7 @@ async function comesWithItsMonth({ canvas }: PlayStep) {
   const chosenColor = readBackground(day)
 
   canvas.getByRole('button', { name: 'June 2, 2027' }).click()
-  await waitForPicture()
+  await waitForFrame()
 
   // Nothing glides over the days of June: the day has its mark from the start.
   const newDay = canvas.getByRole('button', { name: 'June 2, 2027' })
@@ -769,8 +761,8 @@ async function growsFromItsEnd({ canvas }: PlayStep) {
   const endColor = readBackground(from)
 
   to.click()
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
   await expect(readBackground(to)).toBe(NO_COLOR)
 
   await waitFor(function expectWholeRange() {
@@ -800,7 +792,7 @@ async function staysOutOfTheDots({ canvas }: PlayStep) {
 
   canvas.getByRole('link', { name: '20' }).click()
 
-  await waitForPicture()
+  await waitForFrame()
 
   const lastPage = readMiddle(canvas.getByRole('link', { name: '20' }))
 
@@ -815,8 +807,8 @@ async function glidesIntoTheGroup({ canvas }: PlayStep) {
 
   await expect(plate).not.toBe(NO_COLOR)
   canvas.getByRole('button', { name: 'Open Harbor from the page' }).click()
-  await waitForPicture()
-  await waitForPicture()
+  await waitForFrame()
+  await waitForFrame()
 
   await expect(
     readBackground(canvas.getByRole('button', { name: 'Harbor' })),
@@ -849,7 +841,7 @@ async function glidesToAnotherRow({ canvas }: PlayStep) {
     expect(readMiddle(archive).down).toBeGreaterThan(readMiddle(desk).down)
   })
   archive.click()
-  await waitForPicture()
+  await waitForFrame()
   await expect(readBackground(archive)).toBe(NO_COLOR)
   await expect(archive.getBoundingClientRect().width).toBe(widthBefore)
   await waitFor(function expectArchive() {

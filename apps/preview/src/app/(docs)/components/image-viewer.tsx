@@ -1,15 +1,33 @@
 import copy from '@/copy/image-viewer.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ImageViewerPage } from '@/pages/image-viewer-page'
+import { imageViewerPlayground } from '@/docs/playgrounds/image-viewer'
+import { ImageViewerPreview } from '@/pages/image-viewer-preview'
+import { ImageViewerShowcase } from '@/pages/image-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Image viewer',
+    copy.title,
     '/components/image-viewer',
     copy.description,
   )
 }
 
-export default function ImageViewerRoute() {
-  return <ImageViewerPage />
+export default function ImageViewerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={imageViewerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ImageViewerShowcase />}
+      title={copy.title}
+    >
+      <ImageViewerPreview />
+    </ComponentPage>
+  )
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 interface StickyBoxProps {
-  place: 'side' | 'top'
+  place: 'side' | 'top' | 'phone'
   children: ReactNode
 }
 

@@ -65,20 +65,11 @@ function nameKitParts() {
   return namesByPart
 }
 
-function isPage(exported: unknown): exported is ComponentType {
-  return typeof exported == 'function'
-}
-
 async function readExample(address: string): Promise<ReactNode> {
   const name = address.replace('/components/', '')
-  const pageFile: Record<string, unknown> = await import(
-    `../../pages/${name}-page.tsx`
+  const { default: Page }: { default: ComponentType } = await import(
+    `../../app/(docs)/components/${name}.tsx`
   )
-  const Page = Object.values(pageFile).find(isPage)
-
-  if (Page == null) {
-    throw new Error(`The file of ${address} has no page.`)
-  }
 
   renderToStaticMarkup(<Page />)
 

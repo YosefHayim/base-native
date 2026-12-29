@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import type { Design } from './design'
@@ -16,9 +22,7 @@ interface GiftCardRibbonProps {
 export function useGiftCardOpenness(isOpen: boolean): Animated.Value {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const openness = useAnimatedValue(Number(isOpen))
 
   useEffect(
     function untieOrTie() {

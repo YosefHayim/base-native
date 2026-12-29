@@ -35,7 +35,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useBackButton } from './use-back-button'
 import { useCallSeconds } from './use-call-seconds'
@@ -88,8 +88,6 @@ interface CallScreenProps {
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function CallScreen({
   person,

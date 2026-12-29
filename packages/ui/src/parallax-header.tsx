@@ -9,20 +9,19 @@ import {
 import {
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
   describeMelt,
@@ -32,6 +31,7 @@ import {
 } from './parallax-header-moves'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface Parallax {
   scrolledDown: Animated.Value
@@ -61,13 +61,11 @@ interface PictureProps {
 }
 
 // The header draws the picture. Your own list says where it stands: first.
-const drawnPicture = createContext<ReactNode>(null)
+const DrawnPicture = createContext<ReactNode>(null)
 
 // For a page that scrolls by itself, such as a FlatList.
 export function useParallax(): Parallax {
-  const [scrolledDown] = useState(function createScrolledDown() {
-    return new Animated.Value(0)
-  })
+  const scrolledDown = useAnimatedValue(0)
 
   function onScroll({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) {
     scrolledDown.setValue(nativeEvent.contentOffset.y)
@@ -77,7 +75,7 @@ export function useParallax(): Parallax {
 }
 
 export function ParallaxHeaderPicture() {
-  return useContext(drawnPicture)
+  return useContext(DrawnPicture)
 }
 
 interface TravellingTitleProps {
@@ -149,9 +147,9 @@ export function ParallaxHeader({
   function showPage() {
     if (parallax != null) {
       return (
-        <drawnPicture.Provider value={pictureOnPage}>
+        <DrawnPicture value={pictureOnPage}>
           <View style={looks.scroll}>{children}</View>
-        </drawnPicture.Provider>
+        </DrawnPicture>
       )
     }
 
@@ -284,7 +282,7 @@ function TravellingTitle({
 }: TravellingTitleProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const melt = describeMelt(meltDistance)
   const barSize = design.titleSize / design.pageTitleSize
 
@@ -390,9 +388,7 @@ function PictureShade() {
 function usePull(isMotionReduced: boolean) {
   const scrollTop = useRef(0)
   const fingerStart = useRef({ pageX: 0, pageY: 0 })
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
 
   const canPull = Platform.OS != 'ios' && isMotionReduced == false
 
@@ -465,17 +461,6 @@ function usePull(isMotionReduced: boolean) {
 // React Native Web adds the name of the browser's event. A phone has none.
 function isBrowserEvent(nativeEvent: object, eventName: string): boolean {
   return 'type' in nativeEvent && nativeEvent.type == eventName
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function fadeIn(

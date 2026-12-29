@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
 import { SortDeck } from 'touchmade/sort-deck'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const taxi = { id: 'taxi', label: 'Taxi', content: <Text>Taxi card</Text> }
 const hotel = { id: 'hotel', label: 'Hotel', content: <Text>Hotel card</Text> }
@@ -65,19 +66,11 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 async function throwWhileCardsChange(
   { canvas, userEvent }: PlayStep,
   change: string,
 ) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const card = canvas.getByText('Taxi card')
   const place = card.getBoundingClientRect()
@@ -87,10 +80,10 @@ async function throwWhileCardsChange(
   await fireEvent.mouseDown(card, { button: 0, ...start })
   await fireEvent.mouseMove(card, { buttons: 1, ...start })
   await fireEvent.click(canvas.getByRole('button', { name: change }))
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseMove(card, { buttons: 1, ...end })
   await fireEvent.mouseUp(card, end)
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   await expect(canvas.getByText('Decided:')).toBeInTheDocument()
   await userEvent.click(canvas.getByRole('button', { name: 'Approve' }))

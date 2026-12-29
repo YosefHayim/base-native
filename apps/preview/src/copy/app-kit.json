@@ -1,0 +1,40 @@
+{
+  "tab": "Your app",
+  "startTitle": "Start with a set",
+  "startLine": "Then pick what you like below. Random gives five components that belong together, and colors for them.",
+  "random": "Random",
+  "sets": {
+    "basics": "The basics",
+    "shop": "A shop",
+    "chat": "A chat app"
+  },
+  "pickedTitle": "In your app",
+  "pickedLine": "Lock what Random should keep.",
+  "nothingPicked": "Nothing yet",
+  "colorMix": "Color, corners and shadows",
+  "lock": "Lock {title}",
+  "unlock": "Unlock {title}",
+  "remove": "Remove {title}",
+  "removeAll": "Remove all",
+  "undo": "Undo",
+  "takeTitle": "Take it with you",
+  "takeLine": "The first command makes a new app. The second one adds the same picks to an app you have, and keeps every file you changed.",
+  "newApp": "New app",
+  "existingApp": "An app you have",
+  "code": "Code {code}",
+  "takeEmpty": "Pick something first, and the commands appear here.",
+  "serverLine": "Every screen gets its content from one file in kit/data. Ask your own server there, and nothing else has to change.",
+  "phone": "Your app on a phone",
+  "emptyPhoneTitle": "Your app starts here",
+  "emptyPhoneLine": "What you pick shows on this phone, in your design.",
+  "componentsTitle": "Components",
+  "screensTitle": "Screens",
+  "screensLine": "Whole pages, and their buttons lead to each other",
+  "roles": {
+    "number": "At a glance",
+    "choice": "Choosing",
+    "typing": "Typing",
+    "content": "Reading",
+    "action": "Doing"
+  }
+}

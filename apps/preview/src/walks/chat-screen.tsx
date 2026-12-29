@@ -26,7 +26,7 @@ import { useDesign } from 'touchmade/design-provider'
 import { DictationButton } from 'touchmade/dictation-button'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { CloseMark } from 'touchmade/marks'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 
 import { AccessNote } from './access-note'
 import { ChatRecorder } from './chat-recorder'

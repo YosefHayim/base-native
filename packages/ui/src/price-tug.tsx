@@ -1,10 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -13,7 +11,7 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { type Direction, useDirection } from './direction'
+import type { Direction } from './direction'
 import { useLocale } from './locale'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
@@ -33,6 +31,7 @@ import {
   useRopePose,
 } from './price-tug-rope'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -598,15 +597,10 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   return 0
 }
 
-// A phone follows its own language, the web follows the DirectionProvider.
 function useRopeDirection(): Direction {
-  const direction = useDirection()
+  const isRightToLeft = useRightToLeft()
 
-  if (Platform.OS == 'web') {
-    return direction
-  }
-
-  if (I18nManager.getConstants().isRTL) {
+  if (isRightToLeft) {
     return 'rtl'
   }
 

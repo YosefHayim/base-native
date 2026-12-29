@@ -1,15 +1,37 @@
 import copy from '@/copy/conversation-screen.json'
+import { ComponentPage } from '@/docs/component-page'
+import { MessagesPhone } from '@/docs/messages-phone'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ConversationScreenPage } from '@/pages/conversation-screen-page'
+import { conversationScreenPlayground } from '@/docs/playgrounds/conversation-screen'
+import { describeWords } from '@/docs/screen-words'
+import { ConversationScreenPreview } from '@/pages/conversation-screen-preview'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Conversation screen',
+    copy.title,
     '/components/conversation-screen',
     copy.description,
   )
 }
 
-export default function ConversationScreenRoute() {
-  return <ConversationScreenPage />
+export default function ConversationScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={conversationScreenPlayground}
+      reference={{
+        apiRows: [
+          ...copy.api,
+          ...describeWords('ConversationWords', copy.words),
+        ],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MessagesPhone hint={copy.hint} startsAt="conversation" />}
+      title={copy.title}
+    >
+      <ConversationScreenPreview />
+    </ComponentPage>
+  )
 }

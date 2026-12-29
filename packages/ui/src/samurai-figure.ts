@@ -1,10 +1,11 @@
+import { keepBetween } from './keep-between'
 import {
   type KidPlace,
   type KidStance,
   placeFromPelvis,
   placeKid,
 } from './kid-stance'
-import { clamp, mixPoints, round, writePoint } from './scene-motion'
+import { mixPoints, round, writePoint } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
 import { drawStickFigure, type StickPose } from './stick-figure'
 import { drawHeadband } from './stick-parts'
@@ -49,7 +50,7 @@ export function drawSamurai(samurai: Samurai): SceneShape[] {
       color: BAND_COLOR,
       wind: samurai.wind,
       phase: samurai.wavePhase,
-      knotSide: clamp(samurai.wind.x / 6, -1, 1),
+      knotSide: keepBetween(samurai.wind.x / 6, -1, 1),
     }),
     ...drawSword(samurai),
     ...hands,

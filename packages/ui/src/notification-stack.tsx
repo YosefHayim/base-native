@@ -16,11 +16,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -40,6 +40,7 @@ import {
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -132,16 +133,14 @@ export function NotificationStack({
     remove: removeLabel,
   })
   const { fontScale } = useWindowDimensions()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const firstCard = useRef<ComponentRef<typeof Pressable>>(null)
   const [pressCount, setPressCount] = useState(0)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [hasChanged, setHasChanged] = useState(false)
-  const [pileShift] = useState(function createPileShift() {
-    return new Animated.Value(0)
-  })
+  const pileShift = useAnimatedValue(0)
 
   const count = notifications.length
   const isPile = count > 1
@@ -157,9 +156,7 @@ export function NotificationStack({
     spokenCount = `${count} ${countLabel}`
   }
 
-  const [shownHeight] = useState(function createShownHeight() {
-    return new Animated.Value(height)
-  })
+  const shownHeight = useAnimatedValue(height)
 
   if (knownList != listKey) {
     setKnownList(listKey)
@@ -354,9 +351,7 @@ function StackCard({
   const isBehind = isPile && isOpen == false && index > 0
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const [cardShift] = useState(function createCardShift() {
-    return new Animated.Value(0)
-  })
+  const cardShift = useAnimatedValue(0)
 
   const [moves] = useState(function createMoves() {
     if (arrives) {

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { Countdown } from 'touchmade/countdown'
+import { wait } from '@/stories/wait'
 
 interface TicketSaleProps {
   secondsLeft: number
@@ -55,9 +56,7 @@ async function endsOnce({ canvas }: PlayStep) {
 }
 
 function waitOneMoreSecond() {
-  return new Promise(function waitForTimer(finish) {
-    setTimeout(finish, 1100)
-  })
+  return wait(1100)
 }
 
 async function staysAtZero({ canvas }: PlayStep) {

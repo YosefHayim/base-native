@@ -14,6 +14,7 @@ import {
   type PanResponderGestureState,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -98,9 +99,7 @@ export function PullToRefresh({
   const holdRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isGoneRef = useRef(false)
   const motionRef = useRef<ReturnType<typeof Animated.timing> | null>(null)
-  const [travel] = useState(function createTravel() {
-    return new Animated.Value(0)
-  })
+  const travel = useAnimatedValue(0)
   const [livePhase, setLivePhase] = useState<PullStatus>('idle')
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,

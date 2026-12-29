@@ -6,6 +6,7 @@ import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const SHORTEST_NUMBER = 9
 
@@ -25,7 +26,7 @@ export function PhoneFieldShowcase() {
     return (
       <ShowcaseSheet view="sent">
         <View style={looks.heading}>
-          <Text style={looks.title}>{copy.showcaseSentTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseSentTitle}</ShowcaseTitle>
           <Text style={looks.note}>
             {`${copy.showcaseSentTo} ${mobileNumber}`}
           </Text>
@@ -43,7 +44,7 @@ export function PhoneFieldShowcase() {
   return (
     <ShowcaseSheet view="typing">
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.note}>{copy.showcaseNote}</Text>
       </View>
       <PhoneField
@@ -65,12 +66,6 @@ export function PhoneFieldShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 6,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   note: {
     color: design.mutedForeground,

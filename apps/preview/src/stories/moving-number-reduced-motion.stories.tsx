@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 import { Dial } from 'touchmade/dial'
+import { wait } from '@/stories/wait'
 
 const settingArrivesWithin = 100
 
@@ -21,9 +22,7 @@ type Story = StoryObj<typeof meta>
 export const ChangesAtOnce: Story = {
   args: { defaultValue: 20, label: 'Volume', numberEffect: 'slide' },
   async play({ canvas, userEvent }) {
-    await new Promise(function waitForSetting(resolve) {
-      setTimeout(resolve, settingArrivesWithin)
-    })
+    await wait(settingArrivesWithin)
 
     await userEvent.tab()
     await userEvent.keyboard('{ArrowUp}')

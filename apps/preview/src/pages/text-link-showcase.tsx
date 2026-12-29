@@ -6,13 +6,14 @@ import { TextLink } from 'touchmade/text-link'
 
 import copy from '@/copy/text-link.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TextLinkShowcase() {
   const [openedPage, setOpenedPage] = useState('')
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <KitText style={looks.words}>
         {copy.showcaseRulesBefore}
@@ -42,12 +43,6 @@ export function TextLinkShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   words: {
     color: design.mutedForeground,
     fontSize: 16,

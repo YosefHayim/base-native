@@ -8,7 +8,6 @@ import {
 } from 'react-native'
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg'
 import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
-import { useIsRightToLeft } from './chart-axis'
 import { ChartHeading } from './chart-heading'
 import { ReadingArea } from './chart-reading'
 import { type PlotSize, readAmountX } from './chart-scale'
@@ -29,6 +28,7 @@ import {
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { listZeros, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { Goal } from './goal-bar-measures'
@@ -145,7 +145,7 @@ function GoalFrame({
 }: GoalFrameProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const isInRows = goals.length > 1
   const rowHeight = readRowHeight(isInRows)

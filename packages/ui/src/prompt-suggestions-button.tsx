@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -151,9 +157,7 @@ function CardFace({ suggestion, arrow }: FaceProps) {
 
 function useMoved(target: number): Animated.Value {
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(target)
-  })
+  const progress = useAnimatedValue(target)
 
   useEffect(
     function moveToTarget() {

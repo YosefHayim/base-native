@@ -6,6 +6,7 @@ import { StoryRings, StoryViewer } from 'touchmade/story-viewer'
 
 import copy from '@/copy/story-viewer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import { TableScene } from './story-viewer-scenes'
 import { studioStories } from './story-viewer-stories'
@@ -47,7 +48,7 @@ export function StoryViewerShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcasePlace}</Text>
       </View>
 
@@ -96,12 +97,6 @@ const SLIDE_COUNT = 6
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

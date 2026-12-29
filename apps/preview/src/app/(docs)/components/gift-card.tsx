@@ -1,15 +1,33 @@
 import copy from '@/copy/gift-card.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { GiftCardPage } from '@/pages/gift-card-page'
+import { giftCardPlayground } from '@/docs/playgrounds/gift-card'
+import { GiftCardPreview } from '@/pages/gift-card-preview'
+import { GiftCardShowcase } from '@/pages/gift-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Gift card',
+    copy.title,
     '/components/gift-card',
     copy.description,
   )
 }
 
-export default function GiftCardRoute() {
-  return <GiftCardPage />
+export default function GiftCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={giftCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<GiftCardShowcase />}
+      title={copy.title}
+    >
+      <GiftCardPreview />
+    </ComponentPage>
+  )
 }

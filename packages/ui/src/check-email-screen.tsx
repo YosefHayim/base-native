@@ -7,7 +7,8 @@ import { Entrance } from './entrance'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
@@ -68,8 +69,6 @@ const englishWords = {
   otherEmail: 'Use another email',
   failed: 'That didn’t go through. Check your connection and try again.',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function CheckEmailScreen({
   email,

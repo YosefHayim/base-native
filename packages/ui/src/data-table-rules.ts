@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type DataTableValue = string | number | null
 
 export type SortDirection = 'ascending' | 'descending'
@@ -478,7 +480,7 @@ export function clampPage(page: number, pageCount: number): number {
     return 0
   }
 
-  return Math.min(Math.max(page, 1), pageCount)
+  return keepBetween(page, 1, pageCount)
 }
 
 export function pickPage(
@@ -611,7 +613,7 @@ export function pickDrawnRows({
 export function clampColumnWidth(width: number): number {
   const wholeWidth = Math.round(width)
 
-  return Math.min(Math.max(wholeWidth, NARROWEST_COLUMN), WIDEST_COLUMN)
+  return keepBetween(wholeWidth, NARROWEST_COLUMN, WIDEST_COLUMN)
 }
 
 // Null when the key does not move.

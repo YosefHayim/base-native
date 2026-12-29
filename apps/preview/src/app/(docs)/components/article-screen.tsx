@@ -1,15 +1,34 @@
 import copy from '@/copy/article-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ArticleScreenPage } from '@/pages/article-screen-page'
+import { articleScreenPlayground } from '@/docs/playgrounds/article-screen'
+import { describeWords } from '@/docs/screen-words'
+import { ArticleScreenPreview } from '@/pages/article-screen-preview'
+import { ArticleScreenShowcase } from '@/pages/article-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Article screen',
+    copy.title,
     '/components/article-screen',
     copy.description,
   )
 }
 
-export default function ArticleScreenRoute() {
-  return <ArticleScreenPage />
+export default function ArticleScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={articleScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('ArticleWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ArticleScreenShowcase />}
+      title={copy.title}
+    >
+      <ArticleScreenPreview />
+    </ComponentPage>
+  )
 }

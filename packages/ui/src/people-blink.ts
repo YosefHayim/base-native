@@ -1,5 +1,11 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
-import { Animated, Dimensions, Easing, type ViewInstance } from 'react-native'
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  useAnimatedValue,
+  type ViewInstance,
+} from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -23,9 +29,7 @@ export function useBlinking(): Blinking {
   const isMotionReduced = useReducedMotion()
   const face = useRef<ViewInstance>(null)
   const [hasLids, setHasLids] = useState(false)
-  const [closedness] = useState(function createClosedness() {
-    return new Animated.Value(0)
-  })
+  const closedness = useAnimatedValue(0)
 
   useEffect(
     function blinkNowAndThen() {

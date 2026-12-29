@@ -1,15 +1,33 @@
 import copy from '@/copy/confidence-text.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ConfidenceTextPage } from '@/pages/confidence-text-page'
+import { confidenceTextPlayground } from '@/docs/playgrounds/confidence-text'
+import { ConfidenceTextPreview } from '@/pages/confidence-text-preview'
+import { ConfidenceTextShowcase } from '@/pages/confidence-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Confidence text',
+    copy.title,
     '/components/confidence-text',
     copy.description,
   )
 }
 
-export default function ConfidenceTextRoute() {
-  return <ConfidenceTextPage />
+export default function ConfidenceTextPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={confidenceTextPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ConfidenceTextShowcase />}
+      title={copy.title}
+    >
+      <ConfidenceTextPreview />
+    </ComponentPage>
+  )
 }

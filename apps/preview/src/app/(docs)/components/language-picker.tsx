@@ -1,15 +1,33 @@
 import copy from '@/copy/language-picker.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { LanguagePickerPage } from '@/pages/language-picker-page'
+import { languagePickerPlayground } from '@/docs/playgrounds/language-picker'
+import { LanguagePickerPreview } from '@/pages/language-picker-preview'
+import { LanguagePickerShowcase } from '@/pages/language-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Language picker',
+    copy.title,
     '/components/language-picker',
     copy.description,
   )
 }
 
-export default function LanguagePickerRoute() {
-  return <LanguagePickerPage />
+export default function LanguagePickerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={languagePickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<LanguagePickerShowcase />}
+      title={copy.title}
+    >
+      <LanguagePickerPreview />
+    </ComponentPage>
+  )
 }

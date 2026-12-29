@@ -8,11 +8,12 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MovingMarker } from './moving-marker'
 import { splitIntoRows, type ValueState } from './product-options-rules'
 import { Text } from './text'
 import { useMarkerChoices } from './use-marker-choices'
 import { useRadioKeys } from './use-radio-keys'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface ShownValue {
   id: string
@@ -41,7 +42,7 @@ export function ValueRows({
   onChoose,
 }: ValueRowsProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURED)
 
   const readRadioParts = useRadioKeys({

@@ -4,6 +4,7 @@ import {
   Easing,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
@@ -226,9 +227,7 @@ export function FlyingReaction({
 }: FlyingReactionProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function fly() {
@@ -293,9 +292,7 @@ interface SpringPlan {
 function useSpring({ toValue, startValue, delay = 0 }: SpringPlan) {
   const isMotionReduced = useReducedMotion()
   const hasStarted = useRef(false)
-  const [value] = useState(function createValue() {
-    return new Animated.Value(startValue)
-  })
+  const value = useAnimatedValue(startValue)
 
   useEffect(
     function moveToPlace() {

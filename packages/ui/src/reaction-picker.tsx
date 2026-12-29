@@ -1,7 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  I18nManager,
   type KeyDownEvent,
   Modal,
   Platform,
@@ -50,6 +49,7 @@ import {
   watchHeldClicks,
 } from './thumb-menu-page'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { ReactionChoice, ReactionCount }
@@ -118,7 +118,7 @@ export function ReactionPicker({
   const design = useDesign()
   const screen = useModalSize()
   const direction = useDirection()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
   const [storedCounts, setStoredCounts] = useState(defaultValue)
@@ -602,17 +602,6 @@ const PANEL_WIDTH = 340
 const PANEL_HEIGHT = 384
 const BUTTON_SIZE = 36
 const NO_COUNTS: readonly ReactionCount[] = []
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
