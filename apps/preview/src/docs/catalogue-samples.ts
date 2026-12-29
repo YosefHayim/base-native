@@ -290,6 +290,7 @@ import { TagSample } from './samples/tag-sample'
 import { TagsInputSample } from './samples/tags-input-sample'
 import { TapeMeasureSample } from './samples/tape-measure-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
+import { TeleprompterSample } from './samples/teleprompter-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
 import { TextareaSample } from './samples/textarea-sample'
@@ -507,6 +508,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
   '/components/price-tug': PriceTugSample,
   '/components/weighing-scale': WeighingScaleSample,
+  '/components/teleprompter': TeleprompterSample,
   '/components/moon-dial': MoonDialSample,
   '/components/undo-button': UndoButtonSample,
   '/components/live-pill': LivePillSample,

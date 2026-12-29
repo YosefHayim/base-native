@@ -288,6 +288,7 @@ import { tagPlayground } from './playgrounds/tag'
 import { tagsInputPlayground } from './playgrounds/tags-input'
 import { tapeMeasurePlayground } from './playgrounds/tape-measure'
 import { tearTicketPlayground } from './playgrounds/tear-ticket'
+import { teleprompterPlayground } from './playgrounds/teleprompter'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
 import { textareaPlayground } from './playgrounds/textarea'
@@ -653,6 +654,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/voice-orb': voiceOrbPlayground,
   '/components/week-strip': weekStripPlayground,
   '/components/weighing-scale': weighingScalePlayground,
+  '/components/teleprompter': teleprompterPlayground,
   '/components/moon-dial': moonDialPlayground,
   '/components/wheel-picker': wheelPickerPlayground,
 }
