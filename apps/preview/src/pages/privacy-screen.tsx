@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { design } from 'touchmade/design'
 
+import { isAssistantReady } from '@/assistant/settings'
 import { CookieSettingsLink } from '@/consent/cookie-settings-link'
 import copy from '@/copy/privacy.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -12,6 +13,7 @@ import { Seller } from '@/legal/seller'
 import { SUPPORT_PAGE } from '@/support/support-page'
 
 import {
+  assistantLinks,
   countingLinks,
   hostingLinks,
   pageTotalsLinks,
@@ -23,7 +25,7 @@ import {
 // sends data changes privacy.json in the same step.
 export function PrivacyScreen() {
   const { responsible, counting, pageTotals, keeping, waitingList } = copy
-  const { hosting, pictures, rights } = copy
+  const { assistant, hosting, pictures, rights } = copy
 
   return (
     <LegalPage copy={copy}>
@@ -53,6 +55,13 @@ export function PrivacyScreen() {
       <LegalSection line={waitingList.line} title={waitingList.title}>
         <LegalPoints points={waitingList.points} />
       </LegalSection>
+
+      {isAssistantReady && (
+        <LegalSection line={assistant.line} title={assistant.title}>
+          <LegalPoints points={assistant.points} />
+          <LegalLinks links={assistantLinks} />
+        </LegalSection>
+      )}
 
       <LegalSection line={hosting.line} title={hosting.title}>
         <LegalPoints points={hosting.points} />
