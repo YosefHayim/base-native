@@ -1268,7 +1268,7 @@
     },
     "npx touchmade add ripple-code": {
       "files": 29,
-      "kilobytes": 140,
+      "kilobytes": 139,
       "needsSvg": true
     },
     "npx touchmade add rotating-words": {
@@ -1733,7 +1733,7 @@
     },
     "npx touchmade add video-player": {
       "files": 30,
-      "kilobytes": 122,
+      "kilobytes": 121,
       "needsSvg": true
     },
     "npx touchmade add video-trimmer": {
@@ -1748,7 +1748,7 @@
     },
     "npx touchmade add voice-orb": {
       "files": 24,
-      "kilobytes": 88,
+      "kilobytes": 87,
       "needsSvg": true
     },
     "npx touchmade add waiting-shutter": {
