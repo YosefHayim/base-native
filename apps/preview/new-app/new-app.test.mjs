@@ -150,6 +150,54 @@ async function walksToTakenPill({ expect }) {
   await page.close()
 }
 
+function isInFocus(control) {
+  return control.evaluate(function readFocus(part) {
+    return part == part.ownerDocument.activeElement
+  })
+}
+
+async function keepsFocusWhenPaid({ expect }) {
+  const { page } = await openFolder('buttons')
+  const payButton = page.locator('#confirm-slider').getByRole('button').first()
+  const nameBefore = await payButton.getAttribute('aria-label')
+
+  // It pays when the key is held.
+  await payButton.focus()
+  await page.keyboard.down('Enter')
+
+  await expect
+    .poll(function readName() {
+      return payButton.getAttribute('aria-label')
+    })
+    .not.toBe(nameBefore)
+  expect(await isInFocus(payButton)).toBe(true)
+  await page.close()
+}
+
+async function keepsFocusWhenEmpty({ expect }) {
+  const { page } = await openFolder('play')
+  const buttons = page.locator('#toss-bin').getByRole('button')
+  // It comes after the four things.
+  const bin = buttons.nth(4)
+
+  await buttons.first().press('Enter')
+  await expect
+    .poll(function readName() {
+      return bin.getAttribute('aria-label')
+    })
+    .not.toBe('The bin is empty')
+
+  await bin.press('Enter')
+
+  await expect
+    .poll(function readName() {
+      return bin.getAttribute('aria-label')
+    })
+    .toBe('The bin is empty')
+  expect(await isInFocus(bin)).toBe(true)
+  await page.close()
+}
+
 describe('a new Expo app in the browser', function describeNewApp() {
   beforeAll(openApp)
   afterAll(closeApp)
@@ -166,4 +214,6 @@ describe('a new Expo app in the browser', function describeNewApp() {
   test.concurrent('a screen reader hears which tab was opened', saysNewState)
   test.concurrent('a screen reader hears a locked switch', saysDisabled)
   test.concurrent('the arrow keys reach a taken pill', walksToTakenPill)
+  test.concurrent('a paid slider keeps the focus', keepsFocusWhenPaid)
+  test.concurrent('an emptied bin keeps the focus', keepsFocusWhenEmpty)
 })

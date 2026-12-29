@@ -420,7 +420,9 @@ export function ConfirmSlider({
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
         aria-busy={busy}
-        aria-disabled={isLocked}
+        // With aria-disabled, it would lose the focus once it is confirmed, in
+        // the browser of an Expo 58 app. Its name then says what happened.
+        accessibilityState={{ disabled: isLocked }}
         accessible={true}
         onAccessibilityAction={confirm}
         onBlur={leave}

@@ -1737,7 +1737,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 82,
-      "kilobytes": 347,
+      "kilobytes": 348,
       "needsSvg": true,
       "sourceFile": "layout/sortable-grid.tsx"
     },
@@ -2001,7 +2001,7 @@
     },
     "npx touchmade add toss-bin": {
       "files": 37,
-      "kilobytes": 147,
+      "kilobytes": 148,
       "needsSvg": true,
       "sourceFile": "play/toss-bin.tsx"
     },
