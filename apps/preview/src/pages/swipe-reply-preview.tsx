@@ -38,7 +38,7 @@ export function SwipeReplyPreview() {
             <ReplyQuote
               words={{ stopReplying: copy.closeQuote }}
               message={quoted}
-              onClose={closeQuote}
+              onRemove={closeQuote}
             />
           </View>
         </SampleCase>

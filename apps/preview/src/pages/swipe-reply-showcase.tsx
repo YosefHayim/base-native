@@ -69,7 +69,7 @@ export function SwipeReplyShowcase() {
         <ReplyQuote
           words={{ stopReplying: copy.closeQuote }}
           message={reply}
-          onClose={forgetReply}
+          onRemove={forgetReply}
           style={looks.quote}
         />
         <ChatInput

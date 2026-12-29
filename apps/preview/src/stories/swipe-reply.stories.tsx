@@ -65,12 +65,28 @@ async function answerByKeyboard({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(`${copy.answered} 1×`)).toBeVisible()
 }
 
+async function forgetTheAnswer({ canvas, userEvent }: PlayStep) {
+  pullToRight(canvas.getByText(MESSAGE), 120)
+
+  const cross = await canvas.findByRole('button', { name: 'Stop replying' })
+
+  await userEvent.click(cross)
+
+  await waitFor(function quoteIsGone() {
+    return expect(canvas.getAllByText(MESSAGE)).toHaveLength(1)
+  })
+}
+
 function showPreview() {
   return <SwipeReplyPreview />
 }
 
 export const PulledFarEnough: Story = {
   play: pullAndAnswer,
+}
+
+export const QuoteRemoved: Story = {
+  play: forgetTheAnswer,
 }
 
 export const PulledTooLittle: Story = {

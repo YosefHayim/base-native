@@ -271,7 +271,7 @@ interface ReplyQuoteProps {
   variant?: 'secondary' | 'primary'
   picture?: ReactNode
   onPress?: () => void
-  onClose?: () => void
+  onRemove?: () => void
   words?: SomeWords<SwipeReplyWords>
   style?: StyleProp<ViewStyle>
 }
@@ -281,7 +281,7 @@ export function ReplyQuote({
   variant = 'secondary',
   picture,
   onPress,
-  onClose,
+  onRemove,
   words: ownWords,
   style,
 }: ReplyQuoteProps) {
@@ -331,11 +331,11 @@ export function ReplyQuote({
             {picture}
           </Pressable>
 
-          {onClose != null && (
+          {onRemove != null && (
             <Pressable
               accessibilityLabel={words.stopReplying}
               accessibilityRole="button"
-              onPress={onClose}
+              onPress={onRemove}
               style={looks.close}
             >
               <CloseMark color={design.mutedForeground} />
