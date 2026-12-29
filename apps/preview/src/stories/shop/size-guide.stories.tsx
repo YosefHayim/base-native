@@ -100,6 +100,12 @@ async function startsAtTheRight({ canvas }: PlayStep) {
 
   await expect(row).toBeVisible()
   await expect(sizeName.left).toBeGreaterThan(range.right)
+
+  // The range is still read from left to right, and so is the mark under it.
+  const track = canvas.getByText('95–102').nextElementSibling
+  const mark = track?.firstElementChild?.getBoundingClientRect()
+
+  await expect(mark?.left).toBeGreaterThan((range.left + range.right) / 2)
 }
 
 async function skipWhatIsSoldOut({ canvas }: PlayStep) {

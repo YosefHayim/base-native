@@ -20,12 +20,12 @@ import {
   readFirstMeasurement,
   readShownAmount,
   type SizeUnit,
+  takeOtherUnit,
   toCentimeters,
 } from './size-guide-rules'
 import { SizeTable } from './size-guide-table'
 import {
   englishSizeGuideWords,
-  readInOtherUnit,
   type SizeGuideWords,
   writeAdvice,
   writeUnit,
@@ -153,17 +153,12 @@ export function SizeGuide({
     setMeasurements({ ...measurements, [measureId]: centimeters })
   }
 
-  function takeOtherUnit() {
+  function changeToMeantUnit() {
     if (advice.kind != 'other-unit') {
       return
     }
 
-    const typedCentimeters = measurements[advice.measure.id] ?? 0
-
-    setMeasurements({
-      ...measurements,
-      [advice.measure.id]: readInOtherUnit(typedCentimeters, unit),
-    })
+    setMeasurements(takeOtherUnit({ sizes, measurements, unit }))
     setUnit(advice.unit)
   }
 
@@ -233,7 +228,7 @@ export function SizeGuide({
             wantedUnit={wantedUnit}
             words={words}
             onChooseSize={chooseSize}
-            onTakeUnit={takeOtherUnit}
+            onTakeUnit={changeToMeantUnit}
           />
         </>
       )}

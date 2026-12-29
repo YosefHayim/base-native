@@ -6,17 +6,15 @@ import {
   listSuggestedSizes,
   type Measurements,
   readFirstMeasurement,
+  readInOtherUnit,
   readPlaceInRange,
   readShownAmount,
   type SizeUnit,
+  takeOtherUnit,
   toCentimeters,
   writeRange,
 } from './size-guide-rules'
-import {
-  englishSizeGuideWords,
-  readInOtherUnit,
-  writeAdvice,
-} from './size-guide-words'
+import { englishSizeGuideWords, writeAdvice } from './size-guide-words'
 
 const measures = [
   { id: 'chest', label: 'Chest' },
@@ -172,6 +170,50 @@ describe('centimeters and inches', function describeUnits() {
     expect(suggest({ chest: centimeters })).toBe('M')
   })
 
+  it('correct every field of somebody who mixed them up', function everyField() {
+    const measurements = takeOtherUnit({
+      sizes,
+      measurements: { chest: 38, waist: 33, neck: 40 },
+      unit: 'cm',
+    })
+
+    expect(measurements).toEqual({
+      chest: toCentimeters(38, 'in'),
+      waist: toCentimeters(33, 'in'),
+      neck: 40,
+    })
+  })
+
+  it('leave a measure that already fits the table', function keepsRightOne() {
+    const measurements = takeOtherUnit({
+      sizes,
+      measurements: { chest: 38, waist: 84 },
+      unit: 'cm',
+    })
+
+    expect(measurements).toEqual({ chest: toCentimeters(38, 'in'), waist: 84 })
+  })
+
+  it('take the limits as the table shows them', function shownLimits() {
+    const feet: GuideSize[] = [
+      { id: '40', label: '40', ranges: { chest: [25, 25.6] } },
+      { id: '43', label: '43', ranges: { chest: [27, 27.6] } },
+    ]
+
+    function adviseInInches(inches: number) {
+      return adviseSize({
+        measures,
+        sizes: feet,
+        measurements: { chest: toCentimeters(inches, 'in') },
+        unit: 'in',
+      })
+    }
+
+    expect(adviseInInches(9.8)).toMatchObject({ size: { id: '40' } })
+    expect(adviseInInches(10.9)).toMatchObject({ size: { id: '43' } })
+    expect(adviseInInches(11)).toMatchObject({ kind: 'outside' })
+  })
+
   it('write a range in the numbers of the country', function writesRanges() {
     const range = [90, 96] as const
 
@@ -208,6 +250,7 @@ describe('the fields and marks', function describeFields() {
     expect(readPlaceInRange([94, 102], 94)).toBe(0)
     expect(readPlaceInRange([94, 102], 100)).toBe(0.75)
     expect(readPlaceInRange([26, 26], 26)).toBe(0.5)
+    expect(readPlaceInRange([25, 25.6], 24.9)).toBe(0)
   })
 })
 

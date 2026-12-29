@@ -1,9 +1,7 @@
 import {
-  readOtherUnit,
   readShownAmount,
   type SizeAdvice,
   type SizeUnit,
-  toCentimeters,
   writeAmount,
 } from './size-guide-rules'
 
@@ -200,9 +198,4 @@ export function fillWords(
   }
 
   return filledSentence
-}
-
-// The number stays as it was typed, and is now read in the other unit.
-export function readInOtherUnit(centimeters: number, unit: SizeUnit): number {
-  return toCentimeters(readShownAmount(centimeters, unit), readOtherUnit(unit))
 }

@@ -79,14 +79,22 @@ interface SizeWithRange {
   size: GuideSize
   // Its place in the whole table. 0 is the smallest size.
   place: number
+  // As they are shown, so a limit that somebody reads and types is inside.
   from: number
   to: number
 }
 
-function listSizesWithRange(
-  sizes: readonly GuideSize[],
-  measureId: string,
-): SizeWithRange[] {
+interface TableColumn {
+  sizes: readonly GuideSize[]
+  measureId: string
+  unit: SizeUnit
+}
+
+function listSizesWithRange({
+  sizes,
+  measureId,
+  unit,
+}: TableColumn): SizeWithRange[] {
   const sizesWithRange: SizeWithRange[] = []
 
   for (const [place, size] of sizes.entries()) {
@@ -95,24 +103,39 @@ function listSizesWithRange(
     if (range != null) {
       const [from, to] = range
 
-      sizesWithRange.push({ size, place, from, to })
+      sizesWithRange.push({
+        size,
+        place,
+        from: readShownAmount(from, unit),
+        to: readShownAmount(to, unit),
+      })
     }
   }
 
   return sizesWithRange
 }
 
-export function isInsideRange(
-  range: SizeRange | undefined,
-  centimeters: number | null | undefined,
-): boolean {
+interface RangeQuestion {
+  range: SizeRange | undefined
+  centimeters: number | null
+  unit: SizeUnit
+}
+
+export function isInsideRange({
+  range,
+  centimeters,
+  unit,
+}: RangeQuestion): boolean {
   if (range == null || centimeters == null) {
     return false
   }
 
   const [from, to] = range
+  const amount = readShownAmount(centimeters, unit)
 
-  return centimeters >= from && centimeters <= to
+  return (
+    amount >= readShownAmount(from, unit) && amount <= readShownAmount(to, unit)
+  )
 }
 
 // 0 is a body that only just needs this size, 1 is one that nearly needs the
@@ -125,7 +148,10 @@ export function readPlaceInRange(
     return 0.5
   }
 
-  return (centimeters - from) / (to - from)
+  const place = (centimeters - from) / (to - from)
+
+  // A rounded number can lie a hair outside.
+  return Math.min(Math.max(place, 0), 1)
 }
 
 interface FittingPlaces {
@@ -136,10 +162,10 @@ interface FittingPlaces {
 // The sizes that one measure points to: one size, or the two it lies between.
 function findFittingPlaces(
   sizesWithRange: readonly SizeWithRange[],
-  centimeters: number,
+  amount: number,
 ): FittingPlaces | null {
   const fittingSizes = sizesWithRange.filter(function hasRoom({ from, to }) {
-    return isInsideRange([from, to], centimeters)
+    return amount >= from && amount <= to
   })
   const [firstFitting] = fittingSizes
   const lastFitting = fittingSizes.at(-1)
@@ -158,10 +184,10 @@ function findFittingPlaces(
   }
 
   const sizeBelow = sizesWithRange.findLast(function endsBefore({ to }) {
-    return to < centimeters
+    return to < amount
   })
   const sizeAbove = sizesWithRange.find(function startsAfter({ from }) {
-    return from > centimeters
+    return from > amount
   })
 
   if (sizeBelow == null || sizeAbove == null) {
@@ -187,8 +213,52 @@ function readTableEnds(sizesWithRange: readonly SizeWithRange[]): TableEnds {
   return { start: Math.min(...starts), end: Math.max(...ends) }
 }
 
-function isInsideTable(centimeters: number, { start, end }: TableEnds) {
-  return centimeters >= start && centimeters <= end
+function isInsideTable(amount: number, { start, end }: TableEnds) {
+  return amount >= start && amount <= end
+}
+
+// Whether somebody typed this number while thinking in the other unit.
+function isMeantInOtherUnit(
+  centimeters: number,
+  { sizes, measureId, unit }: TableColumn,
+): boolean {
+  const otherUnit = readOtherUnit(unit)
+  const column = listSizesWithRange({ sizes, measureId, unit })
+  const otherColumn = listSizesWithRange({ sizes, measureId, unit: otherUnit })
+  const amount = readShownAmount(centimeters, unit)
+
+  return (
+    isInsideTable(amount, readTableEnds(column)) == false &&
+    isInsideTable(amount, readTableEnds(otherColumn))
+  )
+}
+
+// The number stays as it was typed, and is now read in the other unit.
+export function readInOtherUnit(centimeters: number, unit: SizeUnit): number {
+  return toCentimeters(readShownAmount(centimeters, unit), readOtherUnit(unit))
+}
+
+// Who mixes up the unit does so in every field. A measure that fits the table
+// as it is stays the same.
+export function takeOtherUnit({
+  sizes,
+  measurements,
+  unit,
+}: Omit<SizeQuestion, 'measures'>): Measurements {
+  const corrected: Record<string, number | null> = {}
+
+  for (const [measureId, centimeters] of Object.entries(measurements)) {
+    corrected[measureId] = centimeters
+
+    if (
+      centimeters != null &&
+      isMeantInOtherUnit(centimeters, { sizes, measureId, unit })
+    ) {
+      corrected[measureId] = readInOtherUnit(centimeters, unit)
+    }
+  }
+
+  return corrected
 }
 
 interface SizeQuestion {
@@ -213,35 +283,37 @@ export function adviseSize({
 
   for (const measure of measures) {
     const centimeters = measurements[measure.id]
-    const sizesWithRange = listSizesWithRange(sizes, measure.id)
+    const column = { sizes, measureId: measure.id, unit }
+    const sizesWithRange = listSizesWithRange(column)
 
     if (centimeters == null || sizesWithRange.length == 0) {
       continue
     }
 
-    const ends = readTableEnds(sizesWithRange)
+    const amount = readShownAmount(centimeters, unit)
+    const { start, end } = readTableEnds(sizesWithRange)
 
-    if (isInsideTable(centimeters, ends) == false) {
-      const otherUnit = readOtherUnit(unit)
-      const typedAmount = readShownAmount(centimeters, unit)
-      const inOtherUnit = toCentimeters(typedAmount, otherUnit)
-
-      if (isInsideTable(inOtherUnit, ends)) {
-        return { kind: 'other-unit', measure, unit: otherUnit }
+    if (isInsideTable(amount, { start, end }) == false) {
+      if (isMeantInOtherUnit(centimeters, column)) {
+        return { kind: 'other-unit', measure, unit: readOtherUnit(unit) }
       }
 
-      if (centimeters > ends.end) {
-        return { kind: 'outside', measure, side: 'above', limit: ends.end }
+      if (amount > end) {
+        const limit = toCentimeters(end, unit)
+
+        return { kind: 'outside', measure, side: 'above', limit }
       }
 
-      if (centimeters > ends.start * SMALLEST_SHARE_OF_A_MEASURE) {
-        return { kind: 'outside', measure, side: 'below', limit: ends.start }
+      if (amount > start * SMALLEST_SHARE_OF_A_MEASURE) {
+        const limit = toCentimeters(start, unit)
+
+        return { kind: 'outside', measure, side: 'below', limit }
       }
 
       continue
     }
 
-    const places = findFittingPlaces(sizesWithRange, centimeters)
+    const places = findFittingPlaces(sizesWithRange, amount)
 
     if (places != null) {
       placesOfMeasures.push(places)
@@ -302,20 +374,14 @@ export function listSuggestedSizes(advice: SizeAdvice): GuideSize[] {
   }
 }
 
-interface FirstStep {
-  sizes: readonly GuideSize[]
-  measureId: string
-  unit: SizeUnit
-}
-
 // A press on plus in an empty field starts at the middle of the table, and not
 // at half a centimeter.
 export function readFirstMeasurement({
   sizes,
   measureId,
   unit,
-}: FirstStep): number {
-  const sizesWithRange = listSizesWithRange(sizes, measureId)
+}: TableColumn): number {
+  const sizesWithRange = listSizesWithRange({ sizes, measureId, unit })
   const middleSize = sizesWithRange[Math.floor(sizesWithRange.length / 2)]
 
   if (middleSize == null) {
@@ -323,9 +389,8 @@ export function readFirstMeasurement({
   }
 
   const middle = (middleSize.from + middleSize.to) / 2
-  const wholeAmount = Math.round(readShownAmount(middle, unit))
 
-  return toCentimeters(wholeAmount, unit)
+  return toCentimeters(Math.round(middle), unit)
 }
 
 export function writeAmount(amount: number, locale: string | undefined) {

@@ -1,10 +1,13 @@
 import { type ComponentProps, useState } from 'react'
 import {
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
+  type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
@@ -59,6 +62,8 @@ export function SizeTable({
 }: SizeTableProps) {
   const looks = useLooks(describeLooks)
   const [width, setWidth] = useState(0)
+  const { fontScale } = useWindowDimensions()
+  const { nameWidth, measureWidth } = readColumnWidths(fontScale)
 
   const chooseableIds = sizes
     .filter(function canBeChosen(size) {
@@ -79,7 +84,7 @@ export function SizeTable({
   }
 
   const narrowestTable =
-    NAME_WIDTH + measures.length * MEASURE_WIDTH + 2 * ROW_PADDING
+    nameWidth + measures.length * measureWidth + 2 * ROW_PADDING
 
   return (
     <ScrollView
@@ -96,7 +101,9 @@ export function SizeTable({
         style={looks.table}
       >
         <View aria-hidden={true} style={[looks.row, looks.headRow]}>
-          <Text style={[looks.name, looks.columnName]}>{words.size}</Text>
+          <Text style={[looks.name, looks.columnName, { width: nameWidth }]}>
+            {words.size}
+          </Text>
           {measures.map(function nameColumn(measure) {
             return (
               <Text
@@ -161,6 +168,8 @@ function SizeRow({
 }: SizeRowProps) {
   const looks = useLooks(describeLooks)
   const { isPointedAt, pointerParts } = usePointedAt()
+  const { fontScale } = useWindowDimensions()
+  const { nameWidth } = readColumnWidths(fontScale)
 
   return (
     <Pressable
@@ -177,7 +186,7 @@ function SizeRow({
         disabled && looks.disabledRow,
       ]}
     >
-      <View style={looks.name}>
+      <View style={[looks.name, { width: nameWidth }]}>
         <Text
           numberOfLines={1}
           style={[looks.sizeLabel, isChosen && looks.strongWords]}
@@ -255,7 +264,7 @@ function RangeCell({
   isChosen,
 }: RangeCellProps) {
   const looks = useLooks(describeLooks)
-  const isInside = isInsideRange(range, centimeters)
+  const isInside = isInsideRange({ range, centimeters, unit })
   let place = 0
 
   if (range == null) {
@@ -285,9 +294,15 @@ function RangeCell({
         </Text>
 
         {/* Always there, so a row is as high with a mark as without one. */}
-        <View style={[looks.track, isInside && looks.shownTrack]}>
+        <View
+          style={[
+            looks.track,
+            isInside && looks.shownTrack,
+            Platform.OS != 'web' && LEFT_TO_RIGHT,
+          ]}
+        >
           {isInside && (
-            <View style={[looks.markRoom, { start: `${place * 100}%` }]}>
+            <View style={[looks.markRoom, { left: `${place * 100}%` }]}>
               <View style={looks.mark} />
             </View>
           )}
@@ -301,8 +316,17 @@ const NAME_WIDTH = 60
 // Room for "35.4–37.8", the longest range in inches.
 const MEASURE_WIDTH = 76
 const ROW_PADDING = 10
+// The mark follows the range, which is written from left to right everywhere.
+const LEFT_TO_RIGHT: ViewStyle = { direction: 'ltr' }
 const MARK_SIZE = 8
 const TRACK_HEIGHT = 2
+
+// Larger letters need wider columns, and then the table can be scrolled.
+function readColumnWidths(fontScale: number) {
+  const scale = Math.max(1, fontScale)
+
+  return { nameWidth: NAME_WIDTH * scale, measureWidth: MEASURE_WIDTH * scale }
+}
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -340,7 +364,6 @@ function describeLooks(design: Design) {
       opacity: design.disabledOpacity,
     },
     name: {
-      width: NAME_WIDTH,
       paddingEnd: 8,
     },
     // In a row of its own every range starts on the same line.
