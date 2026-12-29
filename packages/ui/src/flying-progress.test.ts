@@ -145,6 +145,27 @@ describe('the way to the target', () => {
     expect(way.down.at(-1)).toBe(740)
   })
 
+  it('is tossed over and never sags on the way down to a tab', () => {
+    const tabs = [
+      { left: 220, top: 740, width: 40, height: 40 },
+      { left: 100, top: 740, width: 40, height: 40 },
+    ]
+    const middleButton = { left: 160, top: 500, width: 40, height: 40 }
+
+    for (const tab of tabs) {
+      const way = planFlight({ from: middleButton, to: tab, room }, 40)
+      const halfwayMoment = 6
+      const straightDown = (middleButton.top + tab.top) / 2
+      const straightAcross = (middleButton.left + tab.left) / 2
+      const sideOfTheTab = Math.sign(tab.left - middleButton.left)
+      const swing = (way.across[halfwayMoment] ?? 0) - straightAcross
+
+      expect(way.down[halfwayMoment]).toBeLessThan(straightDown)
+      // It swings out to the side where the tab is.
+      expect(swing * sideOfTheTab).toBeGreaterThan(0)
+    }
+  })
+
   it('never leaves the screen, wherever the target is', () => {
     for (const target of targetsAtTheEdge) {
       const way = planFlight({ from: button, to: target, room }, 40)

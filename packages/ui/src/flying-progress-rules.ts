@@ -36,6 +36,9 @@ const BOW_OF_THE_WAY = 0.34
 const SMALLEST_BOW = 36
 const LARGEST_BOW = 130
 
+// A target this little to the side is right above or below the button.
+const STRAIGHT_UP_OR_DOWN = 24
+
 // The share of the way at each moment that is told below.
 export const FLIGHT_MOMENTS = [
   0, 0.08, 0.17, 0.25, 0.33, 0.42, 0.5, 0.58, 0.67, 0.75, 0.83, 0.92, 1,
@@ -172,14 +175,17 @@ export function planFlight({ from, to, room }: FlightEnds, side: number) {
   const distance = Math.max(1, Math.hypot(across, down))
   const bow = keepBetween(distance * BOW_OF_THE_WAY, SMALLEST_BOW, LARGEST_BOW)
 
-  let towardsMiddle = 1
+  // The bow stands square on the straight way, on its upper side.
+  let bowAcross = (Math.sign(across) * down * bow) / distance
+  const bowUp = (Math.abs(across) * bow) / distance
 
-  if (halfway.left + halfway.width / 2 > room.width / 2) {
-    towardsMiddle = -1
+  if (Math.abs(across) < STRAIGHT_UP_OR_DOWN) {
+    bowAcross = bow
+
+    if (halfway.left + halfway.width / 2 > room.width / 2) {
+      bowAcross = -bow
+    }
   }
-
-  const bowAcross = (Math.abs(down) / distance) * bow * towardsMiddle
-  const bowUp = (Math.abs(across) / distance) * bow
 
   // The curve only comes half as far as the point that pulls it.
   const pullingPlace: PicturePlace = {
