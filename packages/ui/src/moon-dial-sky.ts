@@ -18,6 +18,7 @@ interface PhaseSearch {
   from: Date
   direction: SearchDirection
   phases: readonly MoonPhase[]
+  isInBuiltPage?: boolean
 }
 
 interface MoonKey {
@@ -107,16 +108,32 @@ export function readLitShare(moonAngle: number): number {
   return (1 - cosinus(moonAngle)) / 2
 }
 
+// The page is built in another time zone than the one it is read in. Both then
+// draw the moon of the same hour in UTC, and the true one follows at once.
+export function readMoment(date: Date, isInBuiltPage: boolean): number {
+  if (isInBuiltPage == false) {
+    return date.getTime()
+  }
+
+  return Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    date.getHours(),
+    date.getMinutes(),
+  )
+}
+
 // A day is called full moon when the moon gets full on it, at any hour. A moon
 // of 99 percent the day before is not full yet.
-export function readPhaseOfDay(date: Date): MoonPhase {
+export function readPhaseOfDay(date: Date, isInBuiltPage = false): MoonPhase {
   const midnight = new Date(date)
 
   midnight.setHours(0, 0, 0, 0)
 
   const nextMidnight = addDays(midnight, 1)
-  const angleAtStart = readMoonAngle(midnight.getTime())
-  const angleAtEnd = readMoonAngle(nextMidnight.getTime())
+  const angleAtStart = readMoonAngle(readMoment(midnight, isInBuiltPage))
+  const angleAtEnd = readMoonAngle(readMoment(nextMidnight, isInBuiltPage))
   const movedInDay = keepInCircle(angleAtEnd - angleAtStart)
 
   for (const { phase, angle } of SHORT_PHASES) {
@@ -155,7 +172,12 @@ export function addDays(date: Date, days: number): Date {
   return movedDate
 }
 
-export function findPhaseDay({ from, direction, phases }: PhaseSearch): Date {
+export function findPhaseDay({
+  from,
+  direction,
+  phases,
+  isInBuiltPage = false,
+}: PhaseSearch): Date {
   let step = 1
 
   if (direction == 'backward') {
@@ -170,7 +192,7 @@ export function findPhaseDay({ from, direction, phases }: PhaseSearch): Date {
   )
 
   const phaseDay = nearDays.find(function hasPhase(day) {
-    return phases.includes(readPhaseOfDay(day))
+    return phases.includes(readPhaseOfDay(day, isInBuiltPage))
   })
 
   return phaseDay ?? from
