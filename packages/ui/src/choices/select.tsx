@@ -185,8 +185,13 @@ export function Select({
   let selectedLabel: string | null = null
 
   if (selectedChoice != null) {
-    selectedLabel =
-      choiceLabels[selectedChoice] ?? findItemLabel(children, selectedChoice)
+    // The words of an item can change while it stays chosen, so the ones it has
+    // now win over the ones it had when it was pressed.
+    selectedLabel = findItemLabel(children, selectedChoice)
+
+    if (selectedLabel == null) {
+      selectedLabel = choiceLabels[selectedChoice] ?? null
+    }
   }
 
   function rememberLabel(choice: string, choiceLabel: string) {
