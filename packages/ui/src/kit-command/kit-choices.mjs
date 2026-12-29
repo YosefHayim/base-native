@@ -484,4 +484,8 @@ export const kitChoices = [
   'passport-stamps',
   'flying-progress',
   'task-to-hour',
+  'magnet-scene',
+  'station-board-scene',
+  'paper-bird-scene',
+  'falling-letters-scene',
 ]

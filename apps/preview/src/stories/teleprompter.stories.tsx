@@ -93,10 +93,14 @@ async function pullToTheEnd({ canvas, userEvent }: PlayStep) {
   }
 
   await userEvent.click(canvas.getByRole('button', { name: 'Play' }))
-  await userEvent.pointer([
-    { keys: '[MouseLeft>]', target: line, coords: pointAt(left + 1) },
-    { target: line, coords: pointAt(right) },
-  ])
+  await userEvent.pointer({
+    keys: '[MouseLeft>]',
+    target: line,
+    coords: pointAt(left + 1),
+  })
+  // React Native ignores a move within the same millisecond as the press.
+  await waitForTwoFrames()
+  await userEvent.pointer({ target: line, coords: pointAt(right) })
   await waitForTwoFrames()
   await expect(line).toHaveAttribute('aria-valuenow', '4')
   await expect(canvas.getByText('Ended 0 times')).toBeVisible()

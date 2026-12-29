@@ -137,7 +137,7 @@ export function nameWeights(weights: readonly ScaleWeight[]): NamedWeight[] {
       return { key: weight.id, weight }
     }
 
-    return { key: `${weight.id} again ${timesBefore}`, weight }
+    return { key: `${weight.id}:${timesBefore}`, weight }
   })
 }
 
