@@ -145,6 +145,15 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - Rows of a `default` table have no lines between them. `variant="divided"` brings them back
 - A selected row has a mark at its start, so it looks different from a striped one
 - A `TableCaption` stays in place while a wide table scrolls
+- Pagination has a design of its own, with the same names and props. Pages stand on a line, and its ink runs as far as the person has come. Dots and segments before the current page are ink too
+- In a row that you build yourself, `passed` on `PaginationLink` and `PaginationEllipsis` runs the ink under the pages before the current one. Without it only the current page has ink
+- Pages stand close together. In the button group the current page is gray on ink instead of black, and `PaginationAdvanced` goes on in a second row and shows only arrows on a phone
+- Header navigation has a design of its own, with the same names and props. The current link and the smaller links below it are one sheet, and the header has less room around its content
+- The menu of the header opens at its button without darkening the page, and the arrow keys walk through it. It is the panel of the other menus, so `touchmade add header-navigation` copies 16 more files. `closeMenuLabel` is now the name of the menu button while the menu is open
+- A sidebar has a design of its own, with the same names and props. The open page has an ink mark at the edge of the column, however deep it lies. Rows reach from edge to edge, and pages that aren't open are gray
+- `SidebarContent`, `SidebarGroup` and `SidebarMenu` no longer have room at their sides, and there is none between rows. Your own content in them needs `paddingHorizontal: 16`
+- A long name in a sidebar ends in dots before its badge or its button. A badge is a plain number without a frame
+- From right to left, a sidebar on a phone opens on the side where it stands on a wide screen
 
 ### New components
 

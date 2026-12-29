@@ -622,8 +622,8 @@
       "needsSvg": true
     },
     "npx touchmade add header-navigation": {
-      "files": 57,
-      "kilobytes": 265,
+      "files": 73,
+      "kilobytes": 339,
       "needsSvg": true
     },
     "npx touchmade add heat-map": {
@@ -1017,8 +1017,8 @@
       "needsSvg": true
     },
     "npx touchmade add pagination": {
-      "files": 34,
-      "kilobytes": 163,
+      "files": 33,
+      "kilobytes": 156,
       "needsSvg": true
     },
     "npx touchmade add parallax-header": {
@@ -1353,7 +1353,7 @@
     },
     "npx touchmade add sidebar": {
       "files": 39,
-      "kilobytes": 171,
+      "kilobytes": 163,
       "needsSvg": true
     },
     "npx touchmade add sign-in-screen": {

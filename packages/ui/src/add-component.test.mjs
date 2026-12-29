@@ -300,10 +300,7 @@ const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'empty',
   'featured-icon',
   'file-upload',
-  'header-navigation',
   'mobile-app-store-buttons',
-  'pagination',
-  'sidebar',
   'social-button',
   'utility-buttons',
 ]
