@@ -76,6 +76,7 @@ import { directionPlayground } from './playgrounds/direction'
 import { documentViewerPlayground } from './playgrounds/document-viewer'
 import { dotPlayground } from './playgrounds/dot'
 import { doubleTapLikePlayground } from './playgrounds/double-tap-like'
+import { dropToAddPlayground } from './playgrounds/drop-to-add'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { eclipsePlayground } from './playgrounds/eclipse'
 import { editProfileScreenPlayground } from './playgrounds/edit-profile-screen'
@@ -557,6 +558,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/rating': ratingPlayground,
   '/components/receipt-printer': receiptPrinterPlayground,
   '/components/reorder-list': reorderListPlayground,
+  '/components/drop-to-add': dropToAddPlayground,
   '/components/resizable': resizablePlayground,
   '/components/savings-jar': savingsJarPlayground,
   '/components/scratch-card': scratchCardPlayground,

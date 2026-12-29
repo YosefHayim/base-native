@@ -197,6 +197,7 @@
     "./share-sheet": "./src/share-sheet.tsx",
     "./selection-bar": "./src/selection-bar.tsx",
     "./reorder-list": "./src/reorder-list.tsx",
+    "./drop-to-add": "./src/drop-to-add.tsx",
     "./streak-map": "./src/streak-map.tsx",
     "./day-agenda": "./src/day-agenda.tsx",
     "./tape-measure": "./src/tape-measure.tsx",

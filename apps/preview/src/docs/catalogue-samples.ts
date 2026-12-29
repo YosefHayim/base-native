@@ -78,6 +78,7 @@ import { DirectionSample } from './samples/direction-sample'
 import { DocumentViewerSample } from './samples/document-viewer-sample'
 import { DotSample } from './samples/dot-sample'
 import { DoubleTapLikeSample } from './samples/double-tap-like-sample'
+import { DropToAddSample } from './samples/drop-to-add-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EclipseSample } from './samples/eclipse-sample'
 import { EditProfileScreenSample } from './samples/edit-profile-screen-sample'
@@ -485,6 +486,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/share-sheet': ShareSheetSample,
   '/components/selection-bar': SelectionBarSample,
   '/components/reorder-list': ReorderListSample,
+  '/components/drop-to-add': DropToAddSample,
   '/components/streak-map': StreakMapSample,
   '/components/day-agenda': DayAgendaSample,
   '/components/tape-measure': TapeMeasureSample,

@@ -292,6 +292,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/sun-path',
       '/components/journey-line',
       '/components/reorder-list',
+      '/components/drop-to-add',
       '/components/streak-map',
       '/components/day-agenda',
       '/components/kanban-board',

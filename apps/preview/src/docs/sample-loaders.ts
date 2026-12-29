@@ -502,6 +502,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/selection-bar'() {
     return (await import('./samples/selection-bar-sample')).SelectionBarSample
   },
+  async '/components/drop-to-add'() {
+    return (await import('./samples/drop-to-add-sample')).DropToAddSample
+  },
   async '/components/reorder-list'() {
     return (await import('./samples/reorder-list-sample')).ReorderListSample
   },

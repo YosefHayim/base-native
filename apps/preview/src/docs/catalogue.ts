@@ -154,6 +154,7 @@ export type CatalogueHref =
   | '/components/share-sheet'
   | '/components/selection-bar'
   | '/components/reorder-list'
+  | '/components/drop-to-add'
   | '/components/streak-map'
   | '/components/day-agenda'
   | '/components/tape-measure'
@@ -523,6 +524,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Share sheet', '/components/share-sheet'),
   createLiveCard('Selection bar', '/components/selection-bar'),
   createLiveCard('Reorder list', '/components/reorder-list'),
+  createLiveCard('Drop to add', '/components/drop-to-add'),
   createLiveCard('Streak map', '/components/streak-map'),
   createLiveCard('Day agenda', '/components/day-agenda'),
   createLiveCard('Tape measure', '/components/tape-measure'),

@@ -166,6 +166,19 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { press: 'Save' },
     { wait: 1600 },
   ],
+  'drop-to-add': [
+    { wait: 700 },
+    {
+      pull: 'Add a row',
+      through: [
+        { x: 0.5, y: 0.5 },
+        { x: -0.6, y: -0.6 },
+        { x: -1.4, y: -1.8 },
+        { x: -1.6, y: -1.9 },
+      ],
+    },
+    { wait: 2400 },
+  ],
   'tear-ticket': [
     { wait: 700 },
     {

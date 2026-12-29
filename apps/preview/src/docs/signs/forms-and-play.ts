@@ -635,6 +635,14 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M2.75 17H7V7h5v10h5V7h4.25')],
     movement: draw,
   },
+  'drop-to-add': {
+    still: [
+      box({ x: 3.5, y: 3.75, width: 17, height: 4, corner: 2 }),
+      box({ x: 3.5, y: 16.25, width: 17, height: 4, corner: 2 }),
+    ],
+    moving: [line('M12 9.25v5.5M9.25 12h5.5')],
+    movement: arriveFrom({ x: 7, y: 5 }),
+  },
 
   icon: {
     still: [line('M3.5 20.5l3-10 7-2 4.5 4.5-2 7z'), line('M3.5 20.5l6-6')],
