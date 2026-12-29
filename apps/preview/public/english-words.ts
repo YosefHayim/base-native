@@ -1172,6 +1172,27 @@ export const language = createLanguage({
       // Only heard, with a screen reader: the name of the list.
       comments: 'Comments',
     },
+    flyingProgress: {
+      running(count: number) {
+        return `${count} in progress`
+      },
+      percent(percent: number) {
+        return `${percent}%`
+      },
+      ready(count: number) {
+        return `${count} ready`
+      },
+      failed(count: number) {
+        return `${count} failed`
+      },
+      tryAgainHint: 'Tries what failed again',
+      jobReady(name: string) {
+        return `${name} is ready`
+      },
+      jobFailed(name: string) {
+        return `${name} failed`
+      },
+    },
     forgotPasswordScreen: {
       title: 'Forgot your password?',
       line: 'Type your email and we’ll send you a link to choose a new one.',

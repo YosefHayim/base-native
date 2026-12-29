@@ -566,6 +566,11 @@
       "kilobytes": 266,
       "needsSvg": true
     },
+    "npx touchmade add flying-progress": {
+      "files": 42,
+      "kilobytes": 162,
+      "needsSvg": true
+    },
     "npx touchmade add folded-paper": {
       "files": 31,
       "kilobytes": 134,

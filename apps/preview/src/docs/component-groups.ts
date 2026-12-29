@@ -218,6 +218,7 @@ const writtenGroups = [
       { href: '/components/permission-preview', name: 'Permission preview' },
       { href: '/components/notification-stack', name: 'Notification stack' },
       { href: '/components/wave-progress', name: 'Wave progress' },
+      { href: '/components/flying-progress', name: 'Flying progress' },
       { href: '/components/shape-loader', name: 'Shape loader' },
       { href: '/components/loading-cover', name: 'Loading cover' },
     ],
