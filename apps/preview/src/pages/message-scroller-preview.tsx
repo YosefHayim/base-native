@@ -5,6 +5,7 @@ import {
   MessageScrollerButton,
   MessageScrollerContent,
   MessageScrollerItem,
+  MessageScrollerList,
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from 'touchmade/message-scroller'
@@ -38,8 +39,42 @@ export function MessageScrollerPreview() {
           </MessageScrollerProvider>
         </SampleCase>
       </SampleGroup>
+
+      <SampleGroup note={copy.listNote} title={copy.listTitle}>
+        <SampleCase api={copy.listApi} name={copy.listName} span="half">
+          <MessageScrollerProvider>
+            <MessageScroller entrance="none" style={looks.frame}>
+              <MessageScrollerList
+                itemStyle={looks.message}
+                messages={manyMessages}
+                renderMessage={showMessage}
+              />
+
+              <MessageScrollerButton />
+            </MessageScroller>
+          </MessageScrollerProvider>
+        </SampleCase>
+      </SampleGroup>
     </SampleBoard>
   )
+}
+
+interface NumberedMessage {
+  id: string
+  text: string
+}
+
+const manyMessages = Array.from(
+  { length: 5000 },
+  function writeMessage(_empty, index): NumberedMessage {
+    const number = index + 1
+
+    return { id: `message-${number}`, text: `${copy.listLine} ${number}` }
+  },
+)
+
+function showMessage({ text }: NumberedMessage) {
+  return <Text style={looks.line}>{text}</Text>
 }
 
 const previewHeight = 176
@@ -57,6 +92,9 @@ const looks = StyleSheet.create({
   },
   lines: {
     padding: design.dialogGap,
+  },
+  message: {
+    paddingHorizontal: design.dialogGap,
   },
   line: {
     color: design.foreground,

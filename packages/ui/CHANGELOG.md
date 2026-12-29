@@ -309,6 +309,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - Color picker, image picker, gradient picker, filter bar, progress steps and the choices of a questionnaire tell your app what was chosen
 - The audio player has a volume, and the video player shows a video that you draw yourself
 - Conversation screen: reactions (`onReact`), more to do with a message (`listMessageTools`), your own buttons in the field (`showFieldActions`), and a place for a recorder or a search (`insteadOfField`, `insteadOfBar`)
+- Message scroller: `MessageScrollerList` for chats of any length. A chat of 5,000 messages opens as fast as one of 50, because only the messages near the screen are drawn. You give it `messages` and `renderMessage`, in place of `MessageScrollerViewport`, `MessageScrollerContent` and `MessageScrollerItem`. Those three still work as before and stay the simpler way for a short chat. `useMessageScroller` can also go to one message (`scrollToMessage`)
 - Voice note: a longest time (`maxSeconds`), and it can start while it already records
 - Order tracking: rows for the receipt and for returns (`receipt`, `returns`)
 - Cart screen: it tells your app when the coupon changes (`onCouponChange`)
@@ -323,6 +324,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
 - The first press in a chat works while the keyboard is open
+- Scrolling in the message scroller no longer draws every message again, and its button no longer flashes up in a chat that fits
 - The country list of the phone field starts in its search, the arrow keys start at the chosen country, and what the search finds shows at once
 - A welcome screen that was hidden and comes back keeps its page and its words
 - Pagination opens hidden pages one by one, and no page comes before the first

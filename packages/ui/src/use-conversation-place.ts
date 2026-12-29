@@ -16,10 +16,9 @@ import {
 
 import {
   CLOSE_TO_NEWEST,
-  type ConversationLine,
-  type ConversationMessage,
   countMessagesAfter,
   countScrolledByHand,
+  type PlacedMessage,
   pickConversationMove,
   pickKeptPlace,
   pickKeyScroll,
@@ -81,11 +80,17 @@ function isWebRoom(listRoom: unknown): listRoom is WebRoom {
   )
 }
 
-interface ConversationPlace {
-  messages: readonly ConversationMessage[]
+// A row of the list: a message, or a line between two of them.
+interface PlacedLine {
+  kind: string
+  key: string
+}
+
+interface ConversationPlace<Line extends PlacedLine> {
+  messages: readonly PlacedMessage[]
   // The newest first, because the list is turned upside down: it starts at the
   // newest message, and older ones never push what is being read.
-  lines: readonly ConversationLine[]
+  lines: readonly Line[]
   // Whether the messages stand on the screen, and not a sign that they load.
   isShown: boolean
 }
@@ -95,13 +100,13 @@ const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
 
-export function useConversationPlace({
+export function useConversationPlace<Line extends PlacedLine>({
   messages,
   lines,
   isShown,
-}: ConversationPlace) {
+}: ConversationPlace<Line>) {
   const isMotionReduced = useReducedMotion()
-  const list = useRef<FlatList<ConversationLine>>(null)
+  const list = useRef<FlatList<Line>>(null)
   const room = useRef<ViewInstance>(null)
   const rows = useRef(new Map<string, ViewInstance>())
   const place = useRef({
@@ -406,8 +411,11 @@ export function useConversationPlace({
   }
 
   function goToMessage(messageId: string) {
+    // Gliding to a message that isn't drawn would pass a long empty way.
+    const isDrawn = rows.current.has(messageId)
+
     aimedLine.current = { key: messageId, height: 0.7, jumpedTo: null }
-    goToAimedLine(true)
+    goToAimedLine(isDrawn)
   }
 
   function rememberRow(key: string, row: ViewInstance | null) {

@@ -887,8 +887,8 @@
       "needsSvg": false
     },
     "npx touchmade add message-scroller": {
-      "files": 27,
-      "kilobytes": 109,
+      "files": 31,
+      "kilobytes": 147,
       "needsSvg": true
     },
     "npx touchmade add metric": {
