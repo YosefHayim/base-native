@@ -2,7 +2,7 @@
   "title": "With an AI assistant",
   "searchTitle": "Use Claude or Cursor to build React Native UI",
   "searchDescription": "Prompts that were tried in a new Expo app, how many lines the assistant wrote, and what to say so it copies tested React Native components.",
-  "lead": "You can let Claude, Cursor or another assistant do all of it. These prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
+  "lead": "You can let Claude, Cursor or another assistant do all of it. The two long prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
   "skill": {
     "title": "Teach it Touchmade once",
     "line": "Run this next to the `package.json` of your app:",
