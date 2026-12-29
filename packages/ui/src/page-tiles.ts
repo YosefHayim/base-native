@@ -6,6 +6,7 @@ import {
 } from './page-painting'
 import type {
   CardLook,
+  LoosePart,
   PagePainter,
   PageTile,
   PageToRead,
@@ -18,10 +19,11 @@ interface ReadablePage extends PageToRead {
 }
 
 // What a tile is cut out of.
-export interface TilePage {
+interface TilePage {
   painting: PageCanvas
   background: string
   sharpness: number
+  looseParts: LoosePart[]
 }
 
 interface TilesOfBothPages {
@@ -42,13 +44,36 @@ export const tilePainter: PagePainter = {
       return null
     }
 
-    return { painting, background, sharpness }
+    return { painting, background, sharpness, looseParts: [] }
   },
 }
 
-export function drawPageTiles(
+// For a scene that takes a page apart, letter by letter. A letter is painted
+// without the card it lies on, because the two go different ways.
+export const loosePartPainter: PagePainter = {
+  isSharp: true,
+  drawPicture: drawPageTiles,
+
+  readPage(page: ReadablePage): TilePage | null {
+    const { sharpness, background } = page
+    const looseParts: LoosePart[] = []
+    const painting = paintPage({ ...page, scale: sharpness, looseParts })
+
+    if (painting == null) {
+      return null
+    }
+
+    return { painting, background, sharpness, looseParts }
+  },
+
+  listLooseParts({ looseParts }: TilePage) {
+    return looseParts
+  },
+}
+
+function drawPageTiles(
   canvas: PageCanvas,
-  { tiles = [], tileStrength = 1 }: ScenePicture,
+  { tiles = [] }: ScenePicture,
   pages: TilesOfBothPages,
 ) {
   const brush = canvas.getContext('2d')
@@ -64,7 +89,7 @@ export function drawPageTiles(
     const page = pages[tile.page]
 
     if (page != null) {
-      brush.globalAlpha = tileStrength
+      brush.globalAlpha = 1
       drawTile(tile, page, brush)
     }
   }

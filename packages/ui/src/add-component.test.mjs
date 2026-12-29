@@ -193,6 +193,7 @@ function bringsThePainterOnlyForPaintedPages() {
     'pixels-scene',
     'station-board-scene',
     'paper-bird-scene',
+    'falling-letters-scene',
   ])
 }
 

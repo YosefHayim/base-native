@@ -301,6 +301,7 @@ export function createTheatre(
       paintedCanvas.style['display'] = 'block'
     }
 
+    paintedCanvas.style['opacity'] = `${picture.tileStrength ?? 1}`
     pagePainter.drawPicture(paintedCanvas, picture, paintedPages)
   }
 

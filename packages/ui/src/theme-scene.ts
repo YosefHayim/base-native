@@ -135,7 +135,7 @@ export interface ScenePicture {
   // Above both pages and below the drawings, from the back to the front.
   squares?: PageSquare[] | undefined
   tiles?: PageTile[] | undefined
-  // How strong the tiles are, from 0 to 1. Without it they are solid.
+  // How strong all tiles together are, from 0 to 1. Without it they are solid.
   tileStrength?: number
   art: SceneArt[]
   // Seen where no page is.
