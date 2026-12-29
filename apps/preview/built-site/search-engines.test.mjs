@@ -61,6 +61,11 @@ function readPage() {
   const mainAddress = document.querySelector('link[rel="canonical"]')
   const mainHeadings = [...document.querySelectorAll('h1')]
   const links = [...document.querySelectorAll('a[href^="/"]')]
+  // What WhatsApp, Slack and X show of a shared link. A tag that is missing or
+  // there twice shows in this list.
+  const shareTags = document.querySelectorAll(
+    'meta[property="og:title"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:card"]',
+  )
 
   return {
     title: document.title,
@@ -71,6 +76,9 @@ function readPage() {
     }),
     linkedPaths: links.map(function readPath(link) {
       return link.pathname
+    }),
+    sharedWords: [...shareTags].map(function readTag(tag) {
+      return tag.content
     }),
   }
 }
@@ -123,6 +131,15 @@ function isCopy(address) {
 
 function isWindowInsideTheSite(address) {
   return WINDOW_ADDRESSES.includes(address)
+}
+
+// Every component has a picture of its own, and the other pages share one.
+function namePicture(path) {
+  if (path.startsWith('/components/')) {
+    return path.replace('/components/', '')
+  }
+
+  return 'site'
 }
 
 function describeSearchEngines() {
@@ -181,6 +198,19 @@ function describeSearchEngines() {
       expect(description.length, address).toBeLessThanOrEqual(
         LONGEST_DESCRIPTION,
       )
+    }
+  })
+
+  test('every shared page shows its title, its full address and its own picture', function showsAPicture() {
+    for (const { address, path, sharedWords } of searchPages) {
+      const [title, ...otherWords] = sharedWords
+
+      expect(title, address).not.toBe('')
+      expect(otherWords, address).toEqual([
+        address,
+        `${siteUrl}/pictures/${namePicture(path)}.jpg`,
+        'summary_large_image',
+      ])
     }
   })
 
@@ -259,4 +289,4 @@ function describeSearchEngines() {
   })
 }
 
-describe('what search engines may read', describeSearchEngines)
+describe('what search engines and shared links show', describeSearchEngines)

@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
+import { loadOnlyThePage } from './read-pages.mjs'
 
 // So many pages are read at the same time.
 const PAGE_COUNT = 4
@@ -300,6 +301,9 @@ async function readOtherPages(page, siteAddress) {
 // Reads the finished pages, so a text always says what its page says.
 export async function saveAssistantTexts(site) {
   const context = await site.browser.newContext({ javaScriptEnabled: false })
+
+  await context.route('**/*', loadOnlyThePage)
+
   const listPage = await context.newPage()
 
   await listPage.goto(`${site.address}/components/index`)

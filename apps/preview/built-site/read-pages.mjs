@@ -1,8 +1,8 @@
 // So many windows read the pages at the same time.
 const WINDOW_NUMBERS = [0, 1, 2, 3]
 
-// The tests read words and links, so pictures, fonts and styles can stay away.
-async function loadOnlyThePage(route) {
+// Whoever reads only words and links needs no pictures, fonts and styles.
+export async function loadOnlyThePage(route) {
   if (route.request().resourceType() == 'document') {
     await route.continue()
     return
