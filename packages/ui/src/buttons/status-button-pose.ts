@@ -12,6 +12,19 @@ import {
 
 export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
 
+// The plate of a disabled button lies flat, whatever the button was doing. A
+// screen reader still hears that it works.
+export function pickPlateStatus(
+  isDisabled: boolean,
+  status: ButtonStatus,
+): ButtonStatus {
+  if (isDisabled) {
+    return 'idle'
+  }
+
+  return status
+}
+
 // What a status adds to the liquid plate: it draws together to a round body
 // while the button works, and opens again for the word of the answer.
 

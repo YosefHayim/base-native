@@ -557,8 +557,9 @@ function showInbox() {
 }
 
 async function findInbox({ canvas }: PlayStep) {
-  await canvas.findByRole('button', { name: 'Inbox, 128 unread' })
-  await expect(canvas.getByText('99+')).toBeVisible()
+  const inbox = canvas.getByRole('button', { name: 'Inbox, 128 unread' })
+
+  await expect(inbox).toHaveTextContent('99+')
 }
 
 export const IconButtonSaysItsLabelAndCount: Story = {

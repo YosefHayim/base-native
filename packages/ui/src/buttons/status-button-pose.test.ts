@@ -6,6 +6,7 @@ import {
   createStatusPose,
   isStatusStill,
   moveStatus,
+  pickPlateStatus,
   type StatusPose,
 } from './status-button-pose'
 
@@ -93,7 +94,15 @@ function neverShowsTwoWordsAtOnce() {
   }
 }
 
+function liesFlatWhateverItWasDoing() {
+  for (const status of STATUSES) {
+    expect(pickPlateStatus(true, status)).toBe('idle')
+    expect(pickPlateStatus(false, status)).toBe(status)
+  }
+}
+
 describe('a button with a status', function describeStatus() {
+  test('disabled wins from every status', liesFlatWhateverItWasDoing)
   test('comes to rest after every change of its status', endsEveryChange)
   test('is round while it works', drawsTogetherToARoundBody)
   test('keeps its size when it is square already', keepsASquareButton)

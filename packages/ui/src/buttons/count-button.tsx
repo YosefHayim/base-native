@@ -1,5 +1,4 @@
 import { useContext } from 'react'
-import { StyleSheet, View } from 'react-native'
 import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useWords } from '../hooks/use-words'
@@ -31,7 +30,6 @@ export function CountButton({
   count = null,
   hasDot = false,
   words: passedWords,
-  style,
   accessibilityLabel,
   ...button
 }: CountButtonProps) {
@@ -41,7 +39,6 @@ export function CountButton({
   const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const isStill = usePressMovement(button) == null
   const isJoined = useContext(SharedButtonJoint) != null
-  const { outlineColor } = StyleSheet.flatten(style) ?? {}
 
   // A drop of a white or an empty plate couldn't be seen beside the button.
   function pickDropColor(): string | null {
@@ -56,28 +53,26 @@ export function CountButton({
     return design.destructive
   }
 
+  const spokenLabel = readUnreadLabel({
+    label: accessibilityLabel ?? label,
+    count,
+    hasDot,
+    describeUnread: words.unread,
+  })
+
   return (
-    <View style={style}>
-      {/* Before the button, so a drop on its way hides no words. */}
-      <ButtonUnreadCount
-        count={count}
-        dropColor={pickDropColor()}
-        hasBarePlate={plate.hasPlate == false || isJoined}
-        hasDot={hasDot}
-      />
-      <Button
-        {...button}
-        accessibilityLabel={
-          readUnreadLabel({
-            label: accessibilityLabel ?? label,
-            count,
-            hasDot,
-            describeUnread: words.unread,
-          }) ?? accessibilityLabel
-        }
-        style={outlineColor != null && { outlineColor }}
-      />
-    </View>
+    <Button
+      {...button}
+      accessibilityLabel={spokenLabel ?? accessibilityLabel}
+      mark={
+        <ButtonUnreadCount
+          count={count}
+          dropColor={pickDropColor()}
+          hasBarePlate={plate.hasPlate == false || isJoined}
+          hasDot={hasDot}
+        />
+      }
+    />
   )
 }
 

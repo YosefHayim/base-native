@@ -16,8 +16,9 @@ A button with only a label, an icon, a look, a size and `onPress` or `disabled` 
 | `<Button disabled disabledReason>`                                                   | `<StatusButton disabled disabledReason>` from `status-button`                                                         |
 | `<Button confirm={{ question: 'Sure?', yes: 'Delete', no: 'Keep' }}>`                | `<ConfirmButton question="Sure?" words={{ yes: 'Delete', no: 'Keep' }}>` from `confirm-button`. It takes `status` too |
 | `<Button count hasDot>`                                                              | `<CountButton count hasDot>` from `count-button`                                                                      |
-| `<Button count status>`                                                              | Pick one. A button that counts no longer shows a status                                                               |
+| `<Button count>` with `status`, `confirm` or `disabledReason`                        | Pick one. A button that counts does none of these any more                                                            |
 | The type `ButtonStatus` from `button`                                                | The same type from `status-button`                                                                                    |
+| The type `ButtonQuestion` from `button`                                              | Gone. `question` is a string, and the two answers are `words`                                                         |
 | The words `button.finished`, `button.failed`, `button.loading` and `button.tryAgain` | `statusButton.finished` and so on                                                                                     |
 | The words `button.yes` and `button.no`                                               | `confirmButton.yes` and `confirmButton.no`                                                                            |
 

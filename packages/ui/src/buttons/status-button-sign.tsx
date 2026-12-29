@@ -35,8 +35,9 @@ export function StatusButtonSign({
   const isIdle = status == 'idle'
   const swap = useAnimatedValue(readSwapEnd(isIdle))
 
-  // The mark keeps its last drawing while the label comes back.
-  const [lastStatus, setLastStatus] = useState<ActiveStatus>('loading')
+  // The mark keeps its last drawing while the label comes back. Null until the
+  // button has done anything, so nothing turns unseen on a page of buttons.
+  const [lastStatus, setLastStatus] = useState<ActiveStatus | null>(null)
 
   if (status != 'idle' && status != lastStatus) {
     setLastStatus(status)
@@ -97,7 +98,9 @@ export function StatusButtonSign({
       <Animated.View style={labelMotion}>{children}</Animated.View>
 
       <Animated.View aria-hidden={true} style={[looks.markPlace, markMotion]}>
-        <StatusMark color={color} signSide={signSide} status={lastStatus} />
+        {lastStatus != null && (
+          <StatusMark color={color} signSide={signSide} status={lastStatus} />
+        )}
       </Animated.View>
     </View>
   )

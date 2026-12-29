@@ -122,6 +122,9 @@ export function ConfirmButton({
     pose = restingPose
   }
 
+  // The reason stands beside the button or over what is under it.
+  const canSayWhy = pickReason() != null
+
   // While the answers stand in its place, the button waits behind them.
   const isApart = goal.isAsking || isWhole(pose) == false
 
@@ -139,6 +142,18 @@ export function ConfirmButton({
     },
     [isAsking],
   )
+
+  function pickReason(): string | undefined {
+    if (isDisabled) {
+      return button.disabledReason
+    }
+
+    if (status == 'failed') {
+      return button.failedReason
+    }
+
+    return undefined
+  }
 
   // What would run after a yes. Null while the button can't run anything.
   function readSubject(): string | null {
@@ -250,15 +265,16 @@ export function ConfirmButton({
   }
 
   return (
-    <View style={[style, isApart && looks.aboveNeighbors]}>
+    <View style={[style, (isApart || canSayWhy) && looks.aboveNeighbors]}>
       <View
         aria-hidden={isAsking}
         pointerEvents={pickPointerEvents(isAsking)}
         ref={buttonNode}
-        style={isApart && looks.unseen}
+        style={[{ width: plate.width }, isApart && looks.unseen]}
       >
         <StatusButton
           {...button}
+          aria-busy={status == 'loading' || undefined}
           focusable={isAsking == false}
           onPress={askFirst}
           onPressIn={handleButtonPressIn}

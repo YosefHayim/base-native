@@ -27,7 +27,7 @@
     },
     "npx touchmade add address-book": {
       "files": 57,
-      "kilobytes": 209,
+      "kilobytes": 210,
       "needsSvg": true,
       "sourceFile": "maps-and-places/address-book.tsx"
     },
@@ -123,7 +123,7 @@
     },
     "npx touchmade add bill-splitter": {
       "files": 43,
-      "kilobytes": 190,
+      "kilobytes": 191,
       "needsSvg": true,
       "sourceFile": "shop/bill-splitter.tsx"
     },
@@ -171,7 +171,7 @@
     },
     "npx touchmade add button-group": {
       "files": 32,
-      "kilobytes": 134,
+      "kilobytes": 135,
       "needsSvg": true,
       "sourceFile": "buttons/button-group.tsx"
     },
@@ -231,7 +231,7 @@
     },
     "npx touchmade add cart-screen": {
       "files": 119,
-      "kilobytes": 463,
+      "kilobytes": 464,
       "needsSvg": true,
       "sourceFile": "screens/cart-screen.tsx"
     },
@@ -327,7 +327,7 @@
     },
     "npx touchmade add comment-thread": {
       "files": 95,
-      "kilobytes": 446,
+      "kilobytes": 447,
       "needsSvg": true,
       "sourceFile": "chat/comment-thread.tsx"
     },
@@ -351,7 +351,7 @@
     },
     "npx touchmade add confidence-text": {
       "files": 40,
-      "kilobytes": 156,
+      "kilobytes": 157,
       "needsSvg": true,
       "sourceFile": "ai/confidence-text.tsx"
     },
@@ -387,7 +387,7 @@
     },
     "npx touchmade add coupon-field": {
       "files": 64,
-      "kilobytes": 241,
+      "kilobytes": 242,
       "needsSvg": true,
       "sourceFile": "shop/coupon-field.tsx"
     },
@@ -417,7 +417,7 @@
     },
     "npx touchmade add date-picker": {
       "files": 92,
-      "kilobytes": 406,
+      "kilobytes": 407,
       "needsSvg": true,
       "sourceFile": "dates-and-times/date-picker.tsx"
     },
@@ -573,7 +573,7 @@
     },
     "npx touchmade add event-calendar": {
       "files": 86,
-      "kilobytes": 386,
+      "kilobytes": 387,
       "needsSvg": true,
       "sourceFile": "dates-and-times/event-calendar.tsx"
     },
@@ -711,7 +711,7 @@
     },
     "npx touchmade add frozen-card": {
       "files": 44,
-      "kilobytes": 158,
+      "kilobytes": 159,
       "needsSvg": true,
       "sourceFile": "play/frozen-card.tsx"
     },
@@ -873,7 +873,7 @@
     },
     "npx touchmade add inline-cta": {
       "files": 59,
-      "kilobytes": 235,
+      "kilobytes": 236,
       "needsSvg": true,
       "sourceFile": "layout/inline-cta.tsx"
     },
@@ -969,7 +969,7 @@
     },
     "npx touchmade add list-footer": {
       "files": 46,
-      "kilobytes": 182,
+      "kilobytes": 183,
       "needsSvg": true,
       "sourceFile": "lists-and-tables/list-footer.tsx"
     },
@@ -1107,7 +1107,7 @@
     },
     "npx touchmade add model-selector": {
       "files": 75,
-      "kilobytes": 303,
+      "kilobytes": 304,
       "needsSvg": true,
       "sourceFile": "ai/model-selector.tsx"
     },
@@ -1347,7 +1347,7 @@
     },
     "npx touchmade add poll": {
       "files": 74,
-      "kilobytes": 353,
+      "kilobytes": 354,
       "needsSvg": true,
       "sourceFile": "choices/poll.tsx"
     },
@@ -1389,7 +1389,7 @@
     },
     "npx touchmade add profile-header": {
       "files": 86,
-      "kilobytes": 335,
+      "kilobytes": 336,
       "needsSvg": true,
       "sourceFile": "layout/profile-header.tsx"
     },
@@ -1413,7 +1413,7 @@
     },
     "npx touchmade add project-timeline": {
       "files": 75,
-      "kilobytes": 322,
+      "kilobytes": 323,
       "needsSvg": true,
       "sourceFile": "dates-and-times/project-timeline.tsx"
     },
@@ -1677,7 +1677,7 @@
     },
     "npx touchmade add shredder": {
       "files": 43,
-      "kilobytes": 165,
+      "kilobytes": 166,
       "needsSvg": true,
       "sourceFile": "play/shredder.tsx"
     },
@@ -1707,7 +1707,7 @@
     },
     "npx touchmade add signature-pad": {
       "files": 36,
-      "kilobytes": 141,
+      "kilobytes": 142,
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
     },
@@ -1737,7 +1737,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 76,
-      "kilobytes": 311,
+      "kilobytes": 312,
       "needsSvg": true,
       "sourceFile": "layout/sortable-grid.tsx"
     },
@@ -1779,7 +1779,7 @@
     },
     "npx touchmade add step-tray": {
       "files": 71,
-      "kilobytes": 255,
+      "kilobytes": 256,
       "needsSvg": true,
       "sourceFile": "overlays/step-tray.tsx"
     },

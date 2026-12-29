@@ -178,6 +178,8 @@ export interface ButtonProps
   onRefusedPress?: (() => void) | undefined
   // Puts something around the icon and the label.
   renderFace?: ((iconAndLabel: ReactNode) => ReactNode) | undefined
+  // Stands at the edge of the button and not on its face, such as a count.
+  mark?: ReactNode
 }
 
 interface PressState {
@@ -197,6 +199,7 @@ export function Button({
   blocked: isBlocked = false,
   onRefusedPress,
   renderFace,
+  mark,
   accessibilityLabel,
   onPressIn,
   ...pressableProps
@@ -361,7 +364,7 @@ export function Button({
     )
   }
 
-  function renderContents(state: PressState) {
+  function renderFaceOnPlate(state: PressState) {
     let face: ReactNode = showIconAndLabel(state)
 
     if (renderFace != null) {
@@ -382,6 +385,16 @@ export function Button({
       >
         {face}
       </Movement>
+    )
+  }
+
+  // The mark comes first, so nothing on its way to it hides the words.
+  function renderContents(state: PressState) {
+    return (
+      <>
+        {mark}
+        {renderFaceOnPlate(state)}
+      </>
     )
   }
 

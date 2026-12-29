@@ -36,6 +36,7 @@ function CalmButtons() {
         question={copy.deleteQuestion}
         words={{ yes: copy.deleteYes, no: copy.deleteNo }}
       />
+      <StatusButton entrance="none" label={copy.shareLabel} />
     </View>
   )
 }
@@ -62,3 +63,14 @@ async function askAndAnswer({ canvas, userEvent }: PlayStep) {
 }
 
 export const StillAsksFirst: Story = { play: askAndAnswer }
+
+// A ring that nobody sees would turn on every quiet button of a page.
+async function drawsNoRing({ canvas }: PlayStep) {
+  await wait(SETTING_ARRIVES_WITHIN)
+
+  const quietButton = canvas.getByRole('button', { name: copy.shareLabel })
+
+  await expect(quietButton.querySelector('svg')).toBeNull()
+}
+
+export const QuietButtonHasNoRing: Story = { play: drawsNoRing }

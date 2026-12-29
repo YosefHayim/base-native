@@ -14,7 +14,7 @@ import { ButtonNote } from './button-note'
 import { Liquid } from './press-movements/liquid'
 import { readFlatDepth } from './press-movements/liquid-pose'
 import { SharedButtonStatus, StatusLiquid } from './status-button-liquid'
-import type { ButtonStatus } from './status-button-pose'
+import { type ButtonStatus, pickPlateStatus } from './status-button-pose'
 import { StatusButtonSign } from './status-button-sign'
 import { useShownStatus } from './use-shown-status'
 
@@ -62,6 +62,7 @@ export function StatusButton({
   words: passedWords,
   style,
   accessibilityLabel,
+  'aria-busy': isBusy,
   renderFace,
   ...button
 }: StatusButtonProps) {
@@ -76,7 +77,7 @@ export function StatusButton({
     onStatusChange,
     staysFailed: failedReason != null,
   })
-  const shownStatus = pickShownStatus(isDisabled, followedStatus)
+  const plateStatus = pickPlateStatus(isDisabled, followedStatus)
   const isIconOnly = icon != null && plate.width != null
   const note = pickNote()
   const { outlineColor } = StyleSheet.flatten(style) ?? {}
@@ -112,7 +113,7 @@ export function StatusButton({
       return disabledReason
     }
 
-    if (shownStatus == 'failed') {
+    if (plateStatus == 'failed') {
       return failedReason
     }
 
@@ -149,7 +150,7 @@ export function StatusButton({
       return null
     }
 
-    switch (shownStatus) {
+    switch (plateStatus) {
       case 'done':
         return words.finished
 
@@ -163,11 +164,11 @@ export function StatusButton({
   }
 
   function pickAnnouncement(): string {
-    if (shownStatus == 'failed' && note != null) {
+    if (plateStatus == 'failed' && note != null) {
       return `${words.failed}. ${note}`
     }
 
-    return note ?? readStatusWords(shownStatus, words)
+    return note ?? readStatusWords(followedStatus, words)
   }
 
   function showFace(iconAndLabel: ReactNode) {
@@ -181,7 +182,7 @@ export function StatusButton({
       <StatusButtonSign
         color={plate.labelColor}
         signSide={Math.round(plate.height / 2)}
-        status={shownStatus}
+        status={followedStatus}
       >
         {face}
       </StatusButtonSign>
@@ -192,7 +193,7 @@ export function StatusButton({
     <View style={[style, note != null && looks.aboveNeighbors]}>
       <SharedButtonStatus
         value={{
-          status: shownStatus,
+          status: plateStatus,
           doneWord: words.finished,
           failedWord: words.tryAgain,
         }}
@@ -205,8 +206,8 @@ export function StatusButton({
               onRefusedPress: showReason,
             })}
           accessibilityLabel={readSpokenLabel()}
-          aria-busy={shownStatus == 'loading' || undefined}
-          blocked={shownStatus == 'loading' || shownStatus == 'done'}
+          aria-busy={isBusy || followedStatus == 'loading' || undefined}
+          blocked={followedStatus == 'loading' || followedStatus == 'done'}
           movement={movement}
           renderFace={showFace}
           style={outlineColor != null && { outlineColor }}
@@ -226,15 +227,6 @@ export function StatusButton({
       <Announcement words={pickAnnouncement()} />
     </View>
   )
-}
-
-// Whatever it was doing, a disabled button only says that it is disabled.
-function pickShownStatus(isDisabled: boolean, status: ButtonStatus) {
-  if (isDisabled) {
-    return 'idle'
-  }
-
-  return status
 }
 
 function readStatusWords(

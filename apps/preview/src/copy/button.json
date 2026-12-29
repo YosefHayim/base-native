@@ -151,5 +151,21 @@
       "notes": "What a screen reader says after the label. Default 3 unread."
     }
   ],
-  "commandsOfParts": "npx touchmade add status-button\nnpx touchmade add confirm-button\nnpx touchmade add count-button"
+  "parts": [
+    {
+      "name": "status-button",
+      "title": "Status button",
+      "description": "A button that says what its press is doing: it works, it is done, or it failed and why. It also says why it can't be pressed yet."
+    },
+    {
+      "name": "confirm-button",
+      "title": "Confirm button",
+      "description": "A button that asks once more before it runs, and comes apart into the two answers."
+    },
+    {
+      "name": "count-button",
+      "title": "Count button",
+      "description": "A button with a number or a dot at its corner for what is unread."
+    }
+  ]
 }
