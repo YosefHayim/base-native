@@ -13,6 +13,7 @@ import {
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { tellLoadedSize } from './loaded-picture-size'
 import {
   hasSize,
   type PictureFit,
@@ -157,7 +158,7 @@ export function PreviewLayer({ source, look }: PreviewLayerProps) {
   const [fileSize, setFileSize] = useState(readSourceSize(source))
 
   function rememberSize(event: ImageLoadEvent) {
-    setFileSize(readLoadedSize(event))
+    tellLoadedSize({ event, source, onSize: setFileSize })
   }
 
   const place = describePlace(look, fileSize)
@@ -189,7 +190,13 @@ export function PreviewLayer({ source, look }: PreviewLayerProps) {
 
 function PhoneImage({ source, style, fit, onLoad, onError }: PictureImage) {
   function tellSize(event: ImageLoadEvent) {
-    onLoad(readLoadedSize(event))
+    tellLoadedSize({
+      event,
+      source,
+      onSize: function passOn(size) {
+        onLoad(size ?? undefined)
+      },
+    })
   }
 
   return (
@@ -223,12 +230,6 @@ export function readSourceSize(
   }
 
   return null
-}
-
-function readLoadedSize(event: ImageLoadEvent): PictureSize {
-  const { width, height } = event.nativeEvent.source
-
-  return { width, height }
 }
 
 // Without both sizes the picture fills the box, around its middle.

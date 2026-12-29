@@ -4,7 +4,6 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
@@ -12,6 +11,7 @@ import { useDesign, useLooks } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 import { MovingNumber } from 'touchmade/moving-number'
 import { canUseNativeDriver } from 'touchmade/native-driver'
+import { useAnimatedValue } from 'touchmade/use-animated-value'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import { shopWords } from './shop-data'
