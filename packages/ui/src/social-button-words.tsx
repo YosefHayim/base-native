@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -6,6 +6,7 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -156,9 +157,7 @@ function StatusWords({
 export function useContentPlace(shownWidth: number, labelWidth: number) {
   const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(0)
-  })
+  const shift = useAnimatedValue(0)
 
   const distance = planWordsShift({ labelWidth, shownWidth, isRightToLeft })
 

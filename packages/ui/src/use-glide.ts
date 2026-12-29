@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
@@ -41,9 +41,7 @@ export function useGlide<Drawing>({
   const [shown, setShown] = useState(start)
   const onScreen = useRef(start)
   const hasStarted = useRef(false)
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function glideToTarget() {

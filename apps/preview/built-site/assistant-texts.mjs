@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 
 import { githubUrl, siteUrl } from '../src/docs/docs-urls.ts'
+import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 
 // So many pages are read at the same time.
@@ -211,7 +212,7 @@ function writeGroup(group) {
 }
 
 // The order of the parts is the one of https://llmstxt.org.
-function writeComponentList(groups) {
+function writeOverview(groups, otherPages) {
   const componentCount = groups.flatMap(function listComponents(group) {
     return group.components
   }).length
@@ -233,7 +234,11 @@ function writeComponentList(groups) {
     copy.ownLine,
     writeCode(copy.ownCode, 'tsx'),
     ...groups.map(writeGroup),
-    `## More\n\n- [Getting started](${siteUrl}/getting-started): ${copy.description}\n- [Source code](${githubUrl}): Every component is one file you can read`,
+    '## More',
+    [
+      ...otherPages.map(writePageLine),
+      `- [Source code](${githubUrl}): Every component is one file you can read`,
+    ].join('\n'),
   ]
 
   return `${paragraphs.join('\n\n')}\n`
@@ -257,6 +262,41 @@ async function saveTextsOnOnePage(context, address, waitingComponents) {
   }
 }
 
+function writePageLine({ title, address, description }) {
+  return `- [${title}](${siteUrl}${address}): ${description}`
+}
+
+// Runs in the browser.
+function readSearchWords() {
+  return {
+    title: document.title,
+    description: document.querySelector('meta[name="description"]').content,
+  }
+}
+
+// The guides, the prices and the legal pages. The list itself already says what
+// the front page and the page of all components say.
+async function readOtherPages(page, siteAddress) {
+  const pagesForSearch = await listPagesForSearch()
+
+  const listedPages = pagesForSearch.filter(function isOtherPage({ address }) {
+    return address != '/' && address.startsWith('/components') == false
+  })
+
+  const otherPages = []
+
+  for (const { address } of listedPages) {
+    await page.goto(`${siteAddress}${address}`)
+
+    const { title, description } = await page.evaluate(readSearchWords)
+    const shortTitle = title.replace(` | ${en.productName}`, '')
+
+    otherPages.push({ title: shortTitle, address, description })
+  }
+
+  return otherPages
+}
+
 // Reads the finished pages, so a text always says what its page says.
 export async function saveAssistantTexts(site) {
   const context = await site.browser.newContext({ javaScriptEnabled: false })
@@ -275,6 +315,9 @@ export async function saveAssistantTexts(site) {
 
   await Promise.all(pages)
 
-  await writeFile(`${builtFolder}/llms.txt`, writeComponentList(groups))
+  const otherPages = await readOtherPages(listPage, site.address)
+  const overview = writeOverview(groups, otherPages)
+
+  await writeFile(`${builtFolder}/llms.txt`, overview)
   await context.close()
 }

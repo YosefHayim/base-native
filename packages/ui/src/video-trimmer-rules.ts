@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // In seconds of the whole video.
 export interface TrimRange {
   start: number
@@ -146,7 +148,10 @@ export function pickPlayStart(
 }
 
 export function keepInRange(position: number, range: TrimRange): number {
-  return keepBetween(position, range.start, range.end)
+  // A video that has not loaded yet has no frame before its end.
+  const latest = Math.max(range.start, range.end)
+
+  return keepBetween(position, range.start, latest)
 }
 
 // A finger beside the film moves in small steps, for a frame that is hard to hit.
@@ -234,8 +239,4 @@ function writeSeconds(
   frameRate: number,
 ): TrimRange {
   return { start: startFrame / frameRate, end: endFrame / frameRate }
-}
-
-function keepBetween(amount: number, least: number, most: number): number {
-  return Math.max(Math.min(amount, most), least)
 }

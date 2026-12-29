@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -227,9 +228,7 @@ function ChosenPlate({ index }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const top = index * (STEP_HEIGHT + GAP_HEIGHT)
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(top)
-  })
+  const shift = useAnimatedValue(top)
 
   useEffect(
     function glideToStep() {

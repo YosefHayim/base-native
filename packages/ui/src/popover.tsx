@@ -111,7 +111,7 @@ export function Popover({
 
   return (
     <Entrance preset={entrance}>
-      <sharedPopover.Provider
+      <SharedPopover
         value={{
           isOpen,
           changeOpen,
@@ -124,7 +124,7 @@ export function Popover({
         }}
       >
         <View style={[looks.root, style]}>{children}</View>
-      </sharedPopover.Provider>
+      </SharedPopover>
     </Entrance>
   )
 }
@@ -289,7 +289,7 @@ function describeLooks(design: Design) {
 }
 
 function usePopover(): PopoverShared {
-  const popover = useContext(sharedPopover)
+  const popover = useContext(SharedPopover)
 
   if (popover == null) {
     throw new Error('Popover parts must sit inside Popover')
@@ -298,6 +298,6 @@ function usePopover(): PopoverShared {
   return popover
 }
 
-const sharedPopover = createContext<PopoverShared | null>(null)
+const SharedPopover = createContext<PopoverShared | null>(null)
 
 prepareLooks(describeLooks)

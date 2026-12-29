@@ -1,15 +1,33 @@
 import copy from '@/copy/ranked-list.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { RankedListPage } from '@/pages/ranked-list-page'
+import { rankedListPlayground } from '@/docs/playgrounds/ranked-list'
+import { RankedListPreview } from '@/pages/ranked-list-preview'
+import { RankedListShowcase } from '@/pages/ranked-list-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Ranked list',
+    copy.title,
     '/components/ranked-list',
     copy.description,
   )
 }
 
-export default function RankedListRoute() {
-  return <RankedListPage />
+export default function RankedListPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={rankedListPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<RankedListShowcase />}
+      title={copy.title}
+    >
+      <RankedListPreview />
+    </ComponentPage>
+  )
 }

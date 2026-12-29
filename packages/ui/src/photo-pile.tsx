@@ -11,6 +11,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -92,12 +93,8 @@ export function PhotoPile({
   const [isUnderPointer, setIsUnderPointer] = useState(false)
   const [focusedId, setFocusedId] = useState<string | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const [spread] = useState(function createSpread() {
-    return new Animated.Value(Number(defaultSpread))
-  })
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const spread = useAnimatedValue(Number(defaultSpread))
+  const pull = useAnimatedValue(0)
   const pressables = useRef(new Map<string, ComponentRef<typeof View>>())
   const isOpenAtStart = useRef(false)
   const isDragging = useRef(false)

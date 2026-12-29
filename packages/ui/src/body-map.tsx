@@ -8,6 +8,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -414,9 +415,7 @@ function describeLooks(design: Design) {
 function useTurn(side: BodySide) {
   const timeScale = useTimeScale()
   const isBack = side == 'back'
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(Number(isBack))
-  })
+  const turn = useAnimatedValue(Number(isBack))
 
   useEffect(
     function turnFigure() {

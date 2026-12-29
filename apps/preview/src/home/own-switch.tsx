@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, Pressable, StyleSheet, useAnimatedValue } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import { canUseNativeDriver } from 'touchmade/native-driver'
@@ -27,9 +27,7 @@ export function OwnSwitch({
 }: OwnSwitchProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [onProgress] = useState(function createOnProgress() {
-    return new Animated.Value(Number(isOn))
-  })
+  const onProgress = useAnimatedValue(Number(isOn))
 
   const thumbTravel = trackWidth - THUMB_SIDE - TRACK_INSET * 2
 

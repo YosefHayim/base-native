@@ -6,6 +6,7 @@ import {
   type PressableStateCallbackType,
   StyleSheet,
   Text,
+  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
@@ -37,9 +38,7 @@ export function PhoneQuestion({ question }: PhoneQuestionProps) {
   const questionWindow = useRef<ViewInstance>(null)
   // Keeps the words until the window has faded away.
   const [shownQuestion, setShownQuestion] = useState(question)
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(0)
-  })
+  const presence = useAnimatedValue(0)
   const isOpen = question != null
 
   if (question != null && question != shownQuestion) {

@@ -8,6 +8,7 @@ import { ReorderList } from 'touchmade/reorder-list'
 import copy from '@/copy/reorder-list.json'
 import { ReorderListPreview } from '@/pages/reorder-list-preview'
 import { ReorderListShowcase } from '@/pages/reorder-list-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Reorder list',
@@ -20,15 +21,6 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 type Canvas = PlayStep['canvas']
-
-// The browser tells a row its height one frame after it is drawn.
-function waitForHeights() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
 
 function findHandle(canvas: Canvas, label: string) {
   return canvas.getByRole('button', {
@@ -52,7 +44,7 @@ function readSpot(handle: HTMLElement, movedDown: number) {
 }
 
 async function dragHotelToTheEnd({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
   await expect(canvas.getByText(copy.showcaseOneLate)).toBeVisible()
 
   const handle = findHandle(canvas, 'Harbour Hotel')
@@ -87,7 +79,7 @@ async function dragHotelToTheEnd({ canvas, userEvent }: PlayStep) {
 }
 
 async function moveWithTheKeys({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const handle = findHandle(canvas, 'Harbour Hotel')
 
@@ -111,7 +103,7 @@ function showExamples() {
 }
 
 async function quickPressMovesNothing({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
   const light = findHandle(flat, 'Morning light')
@@ -122,7 +114,7 @@ async function quickPressMovesNothing({ canvas, userEvent }: PlayStep) {
 
 // The way for a hand that cannot drag: press the row, then press its new place.
 async function moveWithPresses({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   await userEvent.click(findHandle(canvas, 'Castle'))
   await expect(canvas.getByText('Picked up Castle, 1 of 3')).toBeInTheDocument()
@@ -148,7 +140,7 @@ async function moveWithPresses({ canvas, userEvent }: PlayStep) {
 
 // A slow hand that rests on a row and lets go has pressed it, not carried it.
 async function heldRowWaitsForItsPlace({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
   const light = findHandle(flat, 'Morning light')
@@ -198,7 +190,7 @@ function showWholeRowsRightToLeft() {
 }
 
 async function moveWholeRowWithPresses({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   await userEvent.click(findHandle(canvas, 'Hall'))
   await expect(canvas.getByText('Picked up Hall, 1 of 6')).toBeInTheDocument()
@@ -242,7 +234,7 @@ function swipe(row: HTMLElement, { across, down }: FingerMove) {
 }
 
 async function swipeLeavesRowsAlone({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   swipe(findHandle(canvas, 'Hall'), { across: 0, down: -60 })
   swipe(findHandle(canvas, 'Hall'), { across: 60, down: 0 })
@@ -268,7 +260,7 @@ async function swipeLeavesRowsAlone({ canvas, userEvent }: PlayStep) {
 }
 
 async function pressThenUseTheKeys({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const hall = findHandle(canvas, 'Hall')
 
@@ -284,7 +276,7 @@ async function pressThenUseTheKeys({ canvas, userEvent }: PlayStep) {
 
 // A screen reader presses with a click that no mouse and no finger made.
 async function moveWithAScreenReader({ canvas }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const screenReaderPress = { pointerType: '', detail: 0, bubbles: true }
 
@@ -301,7 +293,7 @@ async function moveWithAScreenReader({ canvas }: PlayStep) {
 
 // A row that comes back to its place has been carried, so it is put down there.
 async function carryThereAndBack({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const castle = findHandle(canvas, 'Castle')
   const start = readSpot(castle, 0)
@@ -322,7 +314,7 @@ async function carryThereAndBack({ canvas, userEvent }: PlayStep) {
 }
 
 async function dragWholeRow({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
   const light = findHandle(flat, 'Morning light')
@@ -342,7 +334,7 @@ async function dragWholeRow({ canvas, userEvent }: PlayStep) {
 }
 
 async function fixedRowHasNoHandle({ canvas }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const steps = within(canvas.getByRole('list', { name: copy.heightsLabel }))
 
@@ -394,7 +386,7 @@ function showChangingList() {
 }
 
 async function removeTheCarriedRow({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const market = findHandle(canvas, 'Market')
 
@@ -417,7 +409,7 @@ async function removeTheCarriedRow({ canvas, userEvent }: PlayStep) {
 }
 
 async function addARowWhileCarrying({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const castle = findHandle(canvas, 'Castle')
   const start = readSpot(castle, 0)
@@ -431,8 +423,8 @@ async function addARowWhileCarrying({ canvas, userEvent }: PlayStep) {
   canvas.getByRole('button', { name: 'Add library' }).click()
 
   await canvas.findByText('Library')
-  await waitForHeights()
-  await waitForHeights()
+  await waitForFirstLayout()
+  await waitForFirstLayout()
   await userEvent.pointer({
     keys: '[/MouseLeft]',
     target: castle,
@@ -462,7 +454,7 @@ function showLongList() {
 }
 
 async function pageScrollsNearItsEdge({ canvas, userEvent }: PlayStep) {
-  await waitForHeights()
+  await waitForFirstLayout()
 
   const page = canvas.getByTestId('page')
   const hall = findHandle(canvas, 'Hall')

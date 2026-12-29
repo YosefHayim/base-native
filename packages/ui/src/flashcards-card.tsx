@@ -1,9 +1,16 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
   type GestureResponderEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -11,10 +18,10 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { FlipCard } from './flip-card'
 import { canUseNativeDriver } from './native-driver'
-import { useIsRightToLeft } from './shared-direction'
 import { readThrownSide } from './sort-deck-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface Flashcard {
   id: string
@@ -71,7 +78,7 @@ export function FlashcardsCard({
 }: FlashcardsCardProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isTop = depth == 0 && leaving == null
   const forward = readForward(isRightToLeft)
   const [isSlidingUnder, setIsSlidingUnder] = useState(false)
@@ -82,22 +89,21 @@ export function FlashcardsCard({
     latest: NO_TOUCH,
   })
 
-  const [across] = useState(function createAcross() {
-    return new Animated.Value(readSidePlace(arriving) * forward * width)
-  })
-  const [down] = useState(function createDown() {
-    return new Animated.Value(0)
-  })
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
-  const [shade] = useState(function createShade() {
-    return new Animated.Value(1)
-  })
+  const across = useAnimatedValue(readSidePlace(arriving) * forward * width)
+  const down = useAnimatedValue(0)
+  const sunk = useAnimatedValue(depth)
+  const shade = useAnimatedValue(1)
   const wasTurned = useRef(isTurned)
 
+  const liftShadow = useEffectEvent(function liftShadow() {
+    Animated.sequence([
+      glide(shade, 0, SHADE_MILLISECONDS),
+      Animated.delay(SHADE_MILLISECONDS * timeScale),
+      glide(shade, 1, SHADE_MILLISECONDS),
+    ]).start()
+  })
+
   // A card that stands on its edge has no shadow as wide as it is lying down.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only a turn starts it
   useEffect(
     function liftShadowWhileTurning() {
       if (wasTurned.current == isTurned) {
@@ -105,39 +111,35 @@ export function FlashcardsCard({
       }
 
       wasTurned.current = isTurned
-
-      Animated.sequence([
-        glide(shade, 0, SHADE_MILLISECONDS),
-        Animated.delay(SHADE_MILLISECONDS * timeScale),
-        glide(shade, 1, SHADE_MILLISECONDS),
-      ]).start()
+      liftShadow()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isTurned],
   )
 
-  // onGone is new on every picture and must not start the movement again.
+  const startMovement = useEffectEvent(function startMovement() {
+    const movement = moveCard()
+
+    movement.start(function endMovement({ finished }) {
+      if (finished == false) {
+        return
+      }
+
+      const isOutBeside = leaving == 'again' && isSlidingUnder == false
+
+      setIsSlidingUnder(isOutBeside)
+
+      if (leaving != null && isOutBeside == false) {
+        onGone()
+      }
+    })
+  })
+
   // releases sends a card home that was let go too early.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these are not read here, a change of one starts the movement again
   useEffect(
     function moveToItsPlace() {
-      const movement = moveCard()
-
-      movement.start(function endMovement({ finished }) {
-        if (finished == false) {
-          return
-        }
-
-        const isOutBeside = leaving == 'again' && isSlidingUnder == false
-
-        setIsSlidingUnder(isOutBeside)
-
-        if (leaving != null && isOutBeside == false) {
-          onGone()
-        }
-      })
+      startMovement()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [leaving, isSlidingUnder, releases, depth, width, timeScale, forward],
   )
 

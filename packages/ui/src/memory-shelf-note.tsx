@@ -1,5 +1,12 @@
-import { type ComponentRef, useEffect, useId, useRef, useState } from 'react'
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
+import { type ComponentRef, useEffect, useId, useRef } from 'react'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -43,12 +50,8 @@ export function MemoryNote({
   const looks = useLooks(describeNoteLooks)
   const timeScale = useTimeScale()
   const noteRef = useRef<ComponentRef<typeof View>>(null)
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(Number(isTurned))
-  })
-  const [arrival] = useState(function createArrival() {
-    return new Animated.Value(Number(isArriving == false))
-  })
+  const turn = useAnimatedValue(Number(isTurned))
+  const arrival = useAnimatedValue(Number(isArriving == false))
 
   useEffect(
     function turnNote() {

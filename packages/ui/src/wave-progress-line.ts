@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 interface WaveRequest {
   value: number | null
   paused: boolean
@@ -28,7 +30,7 @@ export function limitDone(value: number | null): number {
     return FULL
   }
 
-  return Math.min(Math.max(value, EMPTY), FULL)
+  return keepBetween(value, EMPTY, FULL)
 }
 
 // How much of its height the wave has: all of it at work, nothing at rest.

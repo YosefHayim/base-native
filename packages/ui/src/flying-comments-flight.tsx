@@ -6,14 +6,13 @@ import {
   StyleSheet,
   useAnimatedValue,
 } from 'react-native'
-
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Flight, TrafficEvent } from './flying-comments-traffic'
 import { canUseNativeDriver } from './native-driver'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface FlyingLineProps {
   flight: Flight
@@ -34,7 +33,7 @@ export function FlyingLine({
   onTraffic,
 }: FlyingLineProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const travelled = useAnimatedValue(0)
   const passedDistance = useRef(0)

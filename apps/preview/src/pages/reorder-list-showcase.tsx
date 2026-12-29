@@ -6,6 +6,7 @@ import { ReorderList, type ReorderPlace } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type Stop = (typeof copy.showcaseStops)[number]
 
@@ -32,7 +33,7 @@ export function ReorderListShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={[looks.line, lateStops.length > 0 && looks.late]}>
           {describeLateStops(lateStops.length)}
         </Text>
@@ -140,12 +141,6 @@ function formatTime(totalMinutes: number): string {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

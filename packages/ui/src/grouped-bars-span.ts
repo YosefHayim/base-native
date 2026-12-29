@@ -1,4 +1,5 @@
 import type { ChartWindow } from './chart-window'
+import { keepBetween } from './keep-between'
 
 // The first and the last place that is shown, counted from 0.
 export interface BarsSpan {
@@ -128,8 +129,4 @@ export function readKeyMove(key: string, isRightToLeft: boolean) {
   }
 
   return null
-}
-
-function keepBetween(place: number, least: number, most: number): number {
-  return Math.min(most, Math.max(least, place))
 }

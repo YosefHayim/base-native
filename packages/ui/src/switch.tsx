@@ -15,12 +15,7 @@ import {
   useVibration,
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import {
-  MarkerLane,
-  MarkerPlate,
-  useIsRightToLeft,
-  useMarkerPose,
-} from './moving-marker'
+import { MarkerLane, MarkerPlate, useMarkerPose } from './moving-marker'
 import {
   type MarkerGoal,
   readFrameCenter,
@@ -35,6 +30,7 @@ import {
 } from './switch-places'
 import { useThumbSlide } from './switch-slide'
 import { useMarkerDrag } from './use-marker-drag'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -78,7 +74,7 @@ export function Switch({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'
   const [isPressed, setIsPressed] = useState(false)
 

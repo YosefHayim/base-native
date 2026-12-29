@@ -1,5 +1,5 @@
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   drawLine,
   followCurve,
   mix,
@@ -71,7 +71,7 @@ export function throwClothOn(
     const across =
       waitingAt -
       travel * thrown +
-      flutter(seconds, down * height) * landing * clamp(thrown * 4, 0, 1)
+      flutter(seconds, down * height) * landing * keepBetween(thrown * 4, 0, 1)
 
     const besideHand = Math.abs(down * height - hand.y) / pulledAlong
     const pulledIn = takingHold * Math.exp(-(besideHand ** 2))
@@ -109,7 +109,7 @@ function drawHem(height: number, findAcross: (down: number) => number): Hem {
 }
 
 export function readHem(hem: Hem, y: number, height: number): number {
-  const step = clamp((y / height) * STEPS_IN_HEM, 0, STEPS_IN_HEM)
+  const step = keepBetween((y / height) * STEPS_IN_HEM, 0, STEPS_IN_HEM)
   const above = hem[Math.floor(step)] ?? { x: 0, y: 0 }
   const below = hem[Math.floor(step) + 1] ?? above
 

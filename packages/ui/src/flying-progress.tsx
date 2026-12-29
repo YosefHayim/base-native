@@ -8,7 +8,6 @@ import {
 } from 'react'
 import {
   Animated,
-  type LayoutChangeEvent,
   type StyleProp,
   useAnimatedValue,
   View,
@@ -26,6 +25,7 @@ import {
 } from './flying-progress-room'
 import {
   followBatch,
+  isOnlyFailedLeft,
   type JobBatch,
   listJobsToFly,
   listJustEnded,
@@ -73,7 +73,8 @@ const englishWords = {
 interface FlyingProgressProps {
   // Everything that runs, is ready or failed. Take out what somebody has seen.
   jobs: readonly ProgressJob[]
-  // Runs for each failed job when somebody presses the target.
+  // Runs for each failed job when somebody presses the target and nothing else
+  // runs or is ready.
   onRetry?: (jobId: string) => void
   // What is in the ring on its way.
   icon?: IconName
@@ -90,8 +91,16 @@ interface SeenJobs {
   // The start of every ring that left, in order.
   departures: readonly string[]
   landingCount: number
-  // Said to a screen reader.
-  news: string
+  // Goes up when the room changes its size while something flies.
+  layoutCount: number
+  // Said to a screen reader. Every news takes the other of the two places, so
+  // the same words are said again when a job fails twice.
+  news: SpokenNews
+}
+
+interface SpokenNews {
+  first: string
+  second: string
 }
 
 export function FlyingProgress({
@@ -112,7 +121,8 @@ export function FlyingProgress({
       flyingJobIds: [],
       departures: [],
       landingCount: 0,
-      news: '',
+      layoutCount: 0,
+      news: { first: '', second: '' },
     }
   })
 
@@ -161,11 +171,21 @@ export function FlyingProgress({
       return words.jobReady(job.name)
     })
 
-    return sentences.join(', ')
+    const spokenWords = sentences.join(', ')
+
+    if (seen.news.first == '') {
+      return { first: spokenWords, second: '' }
+    }
+
+    return { first: '', second: spokenWords }
   }
 
   const land = useCallback(function land(jobId: string) {
     setSeen(function catchRing(current) {
+      if (current.flyingJobIds.includes(jobId) == false) {
+        return current
+      }
+
       const flyingJobIds = current.flyingJobIds.filter(function isOther(id) {
         return id != jobId
       })
@@ -192,19 +212,17 @@ export function FlyingProgress({
   const [views] = useState(function openRoom() {
     return createProgressViews(landAll)
   })
-  const roomSize = useRef('')
 
-  // After a turn of the phone the target stands somewhere else.
-  function handleRoomLayout({ nativeEvent }: LayoutChangeEvent) {
-    const { width, height } = nativeEvent.layout
-    const nextSize = `${Math.round(width)} ${Math.round(height)}`
+  // After a new row or a turn of the phone the button and the target stand
+  // somewhere else, so the rings on their way look for them again.
+  function handleRoomLayout() {
+    setSeen(function lookAgain(current) {
+      if (current.flyingJobIds.length == 0) {
+        return current
+      }
 
-    if (roomSize.current == nextSize) {
-      return
-    }
-
-    roomSize.current = nextSize
-    landAll()
+      return { ...current, layoutCount: current.layoutCount + 1 }
+    })
   }
 
   function readViews(job: ProgressJob) {
@@ -239,7 +257,7 @@ export function FlyingProgress({
     retry: null,
   }
 
-  if (onRetry != null) {
+  if (onRetry != null && isOnlyFailedLeft(jobs)) {
     room.retry = retryFailedJobs
   }
 
@@ -258,13 +276,15 @@ export function FlyingProgress({
             icon={icon}
             job={job}
             key={job.id}
+            layoutCount={seen.layoutCount}
             onLand={land}
             readViews={readViews}
           />
         )
       })}
 
-      <Announcement words={seen.news} />
+      <Announcement words={seen.news.first} />
+      <Announcement words={seen.news.second} />
     </View>
   )
 }
@@ -290,6 +310,8 @@ export function FlyingProgressStart({
     return startId == id
   })
   const departureCount = departuresFromHere.length
+  // A button that comes back doesn't give way for a ring that left long ago.
+  const followed = useRef({ id, departureCount })
 
   useLayoutEffect(
     function joinRoom() {
@@ -305,7 +327,11 @@ export function FlyingProgressStart({
   // The ring pushes itself off, and the button gives way.
   useEffect(
     function giveWay() {
-      if (departureCount == 0) {
+      const before = followed.current
+
+      followed.current = { id, departureCount }
+
+      if (before.id != id || departureCount <= before.departureCount) {
         return
       }
 
@@ -325,7 +351,7 @@ export function FlyingProgressStart({
         settling.stop()
       }
     },
-    [departureCount, push],
+    [departureCount, id, push],
   )
 
   return (

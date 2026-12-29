@@ -21,7 +21,8 @@ import {
   type PaywallWords,
 } from './paywall-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useScreenHeight } from './use-screen-height'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

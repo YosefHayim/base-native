@@ -12,9 +12,9 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { RING_SIDE } from './flying-progress-ring'
 import type { JobCounts } from './flying-progress-rules'
 import { canUseNativeDriver } from './native-driver'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 interface FinishedSealProps {
   onEnd: () => void
@@ -26,7 +26,7 @@ export function FinishedSeal({ onEnd }: FinishedSealProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const fill = useAnimatedValue(0)
   const check = useAnimatedValue(0)
   const leave = useAnimatedValue(0)

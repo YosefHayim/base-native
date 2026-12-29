@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { listComponentFiles } from '../../../packages/ui/src/add-component.mjs'
+import { listComponentFiles } from '../../../packages/ui/src/component-files.mjs'
 
 const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024

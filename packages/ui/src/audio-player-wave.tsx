@@ -3,22 +3,20 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   PixelRatio,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type AudioChapter,
   formatPlayTime,
-  keepBetween,
   moveByFinger,
   pickMostZoom,
   pickWaveView,
@@ -28,7 +26,7 @@ import {
 } from './audio-player-rules'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
+import { keepBetween } from './keep-between'
 import {
   type BarSizes,
   countBars,
@@ -95,9 +93,7 @@ export function AudioPlayerWave({
   const [isFocused, setIsFocused] = useState(false)
   const hold = useRef<FingerHold | null>(null)
   const latestScrub = useRef<Scrub | null>(null)
-  const [closing] = useState(function createClosing() {
-    return new Animated.Value(0)
-  })
+  const closing = useAnimatedValue(0)
   // After the finger is gone the wave closes again around this place.
   const [opened, setOpened] = useState({ headPlace: 0, zoom: 1 })
 
@@ -498,17 +494,6 @@ function pickPhoneDirection(): ViewStyle | null {
   }
 
   return { direction: 'ltr' }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const WAVE_HEIGHT = 56

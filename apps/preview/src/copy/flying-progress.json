@@ -27,7 +27,7 @@
   "hebrewJob": "הסרט מהקיץ",
   "hebrewTabs": { "edit": "עריכה", "exports": "ייצואים" },
   "targetTitle": "At the target",
-  "targetNote": "Jobs that ran before the screen opened stand here without a flight. Several share one ring, and a failed one can be tried again with a press.",
+  "targetNote": "Jobs that ran before the screen opened stand here without a flight. Several share one ring. When only failed ones are left, a press tries them again, otherwise it opens the target.",
   "idleName": "Nothing to show",
   "idleApi": "jobs={[]}",
   "oneName": "One runs",
@@ -52,7 +52,7 @@
     {
       "name": "onRetry",
       "kind": "(jobId: string) => void",
-      "notes": "Runs for each failed job when somebody presses the target. Without it a press always opens the target."
+      "notes": "Runs for each failed job when somebody presses the target and only failed jobs are left. While another job runs or is ready, a press opens the target. Without onRetry it always does."
     },
     {
       "name": "icon",

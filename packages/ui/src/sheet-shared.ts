@@ -25,12 +25,14 @@ interface SharedSheetPanel {
   tellFooterHeight: (footerHeight: number) => void
 }
 
-export const sharedSheet = createContext<SharedSheet | null>(null)
-export const sharedSheetPanel = createContext<SharedSheetPanel | null>(null)
+export const SharedSheetContext = createContext<SharedSheet | null>(null)
+export const SharedSheetPanelContext = createContext<SharedSheetPanel | null>(
+  null,
+)
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 export function useSheet(): SharedSheet {
-  const sheet = useContext(sharedSheet)
+  const sheet = useContext(SharedSheetContext)
 
   if (sheet == null) {
     throw new Error('Sheet parts must sit inside Sheet')
@@ -40,7 +42,7 @@ export function useSheet(): SharedSheet {
 }
 
 export function useSheetPanel(): SharedSheetPanel {
-  const panel = useContext(sharedSheetPanel)
+  const panel = useContext(SharedSheetPanelContext)
 
   if (panel == null) {
     throw new Error('This sheet part must sit inside SheetContent')

@@ -1,4 +1,5 @@
 import { writeDuration } from './duration-text'
+import { keepBetween } from './keep-between'
 
 export interface AudioChapter {
   id: string
@@ -46,10 +47,6 @@ interface TimeLeft {
   seconds: number
   position: number
   speed: number
-}
-
-export function keepBetween(amount: number, least: number, most: number) {
-  return Math.min(Math.max(amount, least), most)
 }
 
 // Close to the wave nothing changes. Further away the wave opens up, twice as

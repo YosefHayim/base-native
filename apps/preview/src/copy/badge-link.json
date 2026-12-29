@@ -1,0 +1,58 @@
+{
+  "title": "Badge link",
+  "showcaseTitle": "Trail updates",
+  "showcaseNew": "New",
+  "showcaseRead": "Read",
+  "showcaseNotices": [
+    {
+      "headline": "North ridge reopens",
+      "detail": "The footbridge is repaired. Open from 3 April 2027."
+    },
+    {
+      "headline": "Spring water is off",
+      "detail": "Carry two litres. The tap returns on 12 April."
+    },
+    {
+      "headline": "Dogs on a lead",
+      "detail": "Lambing season on the east meadow until June."
+    }
+  ],
+  "description": "A badge joined to a short label.",
+  "badge": "New",
+  "label": "Check the latest release",
+  "pressed": "Opened",
+  "joinedTitle": "Joined",
+  "joinedNote": "badge is the short mark. label is the line beside it. onPress runs when it is pressed.",
+  "pressName": "Press",
+  "pressApi": "onPress",
+  "installCommand": "npx touchmade add badge-link",
+  "manualImport": "import { BadgeLink } from 'touchmade/badge-link'",
+  "codeSample": "import { BadgeLink } from 'touchmade/badge-link'\n\nexport function BadgeLinkSample() {\n  return <BadgeLink badge=\"Label\" label=\"Name\" />\n}",
+  "api": [
+    {
+      "name": "badge",
+      "kind": "string",
+      "notes": "Short word inside the badge. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Line of words beside the badge. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Runs when someone presses the row."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the row."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

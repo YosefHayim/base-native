@@ -6,6 +6,7 @@ import {
   type GestureResponderEvent,
   type KeyDownEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -45,12 +46,8 @@ export function FilmLine({
   const [scrubShare, setScrubShare] = useState(progress)
   const scrubStart = useRef({ pageX: 0, share: 0 })
   const lastProgress = useRef(progress)
-  const [filled] = useState(function createFilled() {
-    return new Animated.Value(progress)
-  })
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const filled = useAnimatedValue(progress)
+  const growth = useAnimatedValue(0)
 
   let shownShare = progress
 

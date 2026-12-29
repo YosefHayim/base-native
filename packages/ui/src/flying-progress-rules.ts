@@ -60,6 +60,14 @@ export function countJobs(jobs: readonly ProgressJob[]): JobCounts {
   }
 }
 
+// A press on the target then tries again. While something else runs or is ready,
+// there is more to see there, so the press opens the target.
+export function isOnlyFailedLeft(jobs: readonly ProgressJob[]): boolean {
+  const { running, done, failed } = countJobs(jobs)
+
+  return failed > 0 && running == 0 && done == 0
+}
+
 // Only a job that somebody just started flies. One that was known before, or
 // that is finished already, has nothing to show on the way.
 export function listJobsToFly(

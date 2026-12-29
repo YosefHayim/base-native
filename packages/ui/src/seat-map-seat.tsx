@@ -1,9 +1,10 @@
-import { type ComponentRef, useEffect, useState } from 'react'
+import { type ComponentRef, useEffect } from 'react'
 import {
   Animated,
   type KeyDownEvent,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   type View,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
@@ -144,9 +145,7 @@ export function SeatButton({
 }: SeatButtonProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [size] = useState(function createSize() {
-    return new Animated.Value(1)
-  })
+  const size = useAnimatedValue(1)
   const isChosen = look == 'chosen'
   const isUnavailable = isLocked || look == 'taken'
   let tabIndex: 0 | -1 = -1

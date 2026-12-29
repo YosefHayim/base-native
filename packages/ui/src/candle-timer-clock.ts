@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CandleTimerWords } from './candle-timer-words'
 import { writeDuration } from './duration-text'
+import { keepBetween } from './keep-between'
 
 export interface CandleMark {
   secondsLeft: number
@@ -134,7 +135,7 @@ export function pickShownSeconds(
 }
 
 export function limitSeconds(secondsLeft: number, seconds: number): number {
-  return Math.max(0, Math.min(secondsLeft, seconds))
+  return keepBetween(secondsLeft, 0, seconds)
 }
 
 export function readAgain(before: ClockReading, now: number): ClockReading {

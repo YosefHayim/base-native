@@ -80,9 +80,9 @@ export function Collapsible({
 
   return (
     <Entrance preset={entrance}>
-      <sharedCollapsibleOpen.Provider value={openFlags}>
+      <SharedCollapsibleOpen value={openFlags}>
         <View style={[looks.root, style]}>{children}</View>
-      </sharedCollapsibleOpen.Provider>
+      </SharedCollapsibleOpen>
     </Entrance>
   )
 }
@@ -185,7 +185,7 @@ function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
 }
 
 function useCollapsibleOpen(): CollapsibleOpen {
-  const openFlags = useContext(sharedCollapsibleOpen)
+  const openFlags = useContext(SharedCollapsibleOpen)
 
   const isMissingOpen = openFlags == null
 
@@ -211,6 +211,6 @@ function pickTriggerLook(
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
+const SharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
 
 prepareLooks(describeLooks)

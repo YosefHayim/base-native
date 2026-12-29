@@ -11,21 +11,19 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Modal,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
@@ -59,6 +57,7 @@ import {
   useReducedMotion,
   useTimeScale,
 } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 import { WindowTop } from './window-top'
@@ -262,7 +261,7 @@ function StoryStage({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isWatched = useIsWatched()
 
   // What was seen before opening decides where a story starts. Slides that are
@@ -284,15 +283,9 @@ function StoryStage({
   const toldSlides = useRef(new Set<string>())
 
   const place = stories.indexOf(shownStory)
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(place)
-  })
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(Number(isThereAtOnce))
-  })
-  const [wordsOpacity] = useState(function createWordsOpacity() {
-    return new Animated.Value(1)
-  })
+  const position = useAnimatedValue(place)
+  const presence = useAnimatedValue(Number(isThereAtOnce))
+  const wordsOpacity = useAnimatedValue(1)
   const [pull] = useState(function createPull() {
     return new Animated.ValueXY({ x: 0, y: 0 })
   })
@@ -319,9 +312,7 @@ function StoryStage({
     onEnd: goLater,
   })
 
-  const [wholeLine] = useState(function createWholeLine() {
-    return new Animated.Value(1)
-  })
+  const wholeLine = useAnimatedValue(1)
 
   const tellSeen = useEffectEvent(function tellSeen(seenId: string) {
     if (toldSlides.current.has(seenId)) {
@@ -894,17 +885,6 @@ function readTurnStep(across: number): StoryStep {
   }
 
   return 'earlier'
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const NOTHING_SEEN: readonly string[] = []

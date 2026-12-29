@@ -5,6 +5,7 @@ import { RotatingWords } from 'touchmade/rotating-words'
 
 import copy from '@/copy/rotating-words.json'
 import { RotatingWordsShowcase } from '@/pages/rotating-words-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Rotating words',
@@ -39,9 +40,7 @@ async function stopAtTheWord({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: copy.showcaseStop }))
 
   // A little longer than a word stays.
-  await new Promise<void>(function waitAWhile(resolve) {
-    setTimeout(resolve, 2600)
-  })
+  await wait(2600)
 
   await expect(canvas.getByText('Taverna Lume, 19:30')).toBeVisible()
   await expect(canvas.queryByText('Oma Jans, 18:00')).toBeNull()

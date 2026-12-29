@@ -24,7 +24,7 @@ import {
   pickTallestHeight,
   type SheetSide,
 } from './sheet-rules'
-import { sharedSheetPanel, useSheet } from './sheet-shared'
+import { SharedSheetPanelContext, useSheet } from './sheet-shared'
 import { englishSheetWords } from './sheet-words'
 import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
@@ -297,11 +297,11 @@ export function SheetContent({
             </View>
           )}
 
-          <sharedSheetPanel.Provider value={panel}>
+          <SharedSheetPanelContext value={panel}>
             <WindowTop coversBars={room.coversBars}>
               <ToastFloor height={toastFloor}>{children}</ToastFloor>
             </WindowTop>
-          </sharedSheetPanel.Provider>
+          </SharedSheetPanelContext>
 
           {showCloseButton && (
             <SheetClose

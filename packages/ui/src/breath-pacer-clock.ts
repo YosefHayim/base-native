@@ -1,5 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { Animated, AppState, type AppStateStatus, Easing } from 'react-native'
+import {
+  Animated,
+  AppState,
+  type AppStateStatus,
+  Easing,
+  useAnimatedValue,
+} from 'react-native'
 
 import {
   type BreathParts,
@@ -37,9 +43,7 @@ export function useBreath({
   const [hasBegun, setHasBegun] = useState(false)
   const [hasFinished, setHasFinished] = useState(false)
   const breath = useRef({ parts, place: 0, finishedRounds: 0 })
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(0)
-  })
+  const place = useAnimatedValue(0)
 
   // An app that leaves running on after the end doesn't begin again by accident.
   const isMoving = isRunning && isAppAway == false && hasFinished == false

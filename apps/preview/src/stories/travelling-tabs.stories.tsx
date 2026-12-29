@@ -5,6 +5,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { TabBar } from 'touchmade/tab-bar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
+import { wait, waitForFrame } from '@/stories/wait'
 
 const PLACES = ['Home', 'Search', 'Profile'] as const
 const TURN = 'Turn around'
@@ -83,12 +84,6 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function waitUntilMeasured() {
-  return new Promise(function waitForLayout(resolve) {
-    setTimeout(resolve, measuredWithin)
-  })
-}
-
 function readMiddle(node: Element): number {
   const place = node.getBoundingClientRect()
 
@@ -127,7 +122,7 @@ function expectMarkersUnder(canvas: PlayStep['canvas'], name: string) {
 }
 
 async function turnAroundWhileOpen({ canvas }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
   expectMarkersUnder(canvas, 'Home')
 
   canvas.getByRole('button', { name: TURN }).click()
@@ -142,7 +137,7 @@ async function turnAroundWhileOpen({ canvas }: PlayStep) {
 }
 
 async function stretchOnTheWay({ canvas }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const [tabs] = canvas.getAllByRole('tablist')
   const lastTab = canvas.getByRole('tab', { name: 'Profile tab' })
@@ -157,7 +152,7 @@ async function stretchOnTheWay({ canvas }: PlayStep) {
   lastTab.click()
 
   while (widths.length < 30) {
-    await new Promise(requestAnimationFrame)
+    await waitForFrame()
     widths.push(findMarker(tabs).getBoundingClientRect().width)
   }
 
@@ -170,7 +165,7 @@ async function stretchOnTheWay({ canvas }: PlayStep) {
 }
 
 async function carryToTheLastTab({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const home = canvas.getByText('Home')
   const profile = canvas.getByText('Profile')
@@ -195,7 +190,7 @@ async function carryToTheLastTab({ canvas, userEvent }: PlayStep) {
 }
 
 async function turnAroundWhileTyping({ canvas, userEvent }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
   await userEvent.click(canvas.getByRole('tab', { name: 'Search tab' }))
   await userEvent.click(canvas.getByText('Search'))
   await userEvent.type(canvas.getByRole('textbox'), 'blue bowl')
@@ -218,7 +213,7 @@ async function turnAroundWhileTyping({ canvas, userEvent }: PlayStep) {
 
 // The words turn light while the marker is under them, not only on arrival.
 async function lightUpOnTheWay({ canvas }: PlayStep) {
-  await waitUntilMeasured()
+  await wait(measuredWithin)
 
   const lightWords = getComputedStyle(canvas.getByText('Home tab')).color
   const middleWords = canvas.getByText('Search tab')
@@ -229,7 +224,7 @@ async function lightUpOnTheWay({ canvas }: PlayStep) {
   canvas.getByRole('tab', { name: 'Profile tab' }).click()
 
   while (seenColors.length < 40) {
-    await new Promise(requestAnimationFrame)
+    await waitForFrame()
     seenColors.push(getComputedStyle(middleWords).color)
   }
 

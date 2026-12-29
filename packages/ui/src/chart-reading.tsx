@@ -6,6 +6,7 @@ import {
   Platform,
   type PointerEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import { placeBesideLine, readRoom } from './chart-places'
@@ -156,9 +157,7 @@ export function ChartReadingMark({
   const isReading = slot != null
   const [lastSlot, setLastSlot] = useState(0)
   const [labelSize, setLabelSize] = useState({ width: 0, height: 0 })
-  const [strength] = useState(function createStrength() {
-    return new Animated.Value(0)
-  })
+  const strength = useAnimatedValue(0)
 
   // The words stay while the label fades away.
   if (slot != null && slot != lastSlot) {

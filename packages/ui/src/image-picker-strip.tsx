@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -6,6 +6,7 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -140,9 +141,7 @@ export function SpreadingBand({
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
 
-  const [spread] = useState(function createSpread() {
-    return new Animated.Value(readSpread(isSpread))
-  })
+  const spread = useAnimatedValue(readSpread(isSpread))
 
   useEffect(
     function moveEdges() {

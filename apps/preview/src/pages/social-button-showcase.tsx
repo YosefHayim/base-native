@@ -6,6 +6,7 @@ import { SocialButton, type SocialButtonStatus } from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 type ChoirPlatform = 'google' | 'apple' | 'github'
 
@@ -73,7 +74,7 @@ export function SocialButtonShowcase() {
     return (
       <ShowcaseSheet view="welcome">
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseWelcome}</Text>
+          <ShowcaseTitle>{copy.showcaseWelcome}</ShowcaseTitle>
           <Text style={looks.line}>
             {`${copy.showcaseSignedIn} ${copy[chosen]}.`}
           </Text>
@@ -93,7 +94,7 @@ export function SocialButtonShowcase() {
   return (
     <ShowcaseSheet view="sign-in">
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -145,12 +146,6 @@ const SIGN_IN_CHOICES: readonly SignInChoice[] = [
 const looks = StyleSheet.create({
   words: {
     gap: 6,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

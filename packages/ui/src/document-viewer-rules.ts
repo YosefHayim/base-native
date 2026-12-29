@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface DocumentPage {
   id: string
   // In any unit, such as the points of a PDF. Only the shape counts.
@@ -175,7 +177,7 @@ export function pickPagesToDraw(
 }
 
 export function limitZoom(zoom: number, maxZoom: number): number {
-  return Math.min(Math.max(zoom, LEAST_ZOOM), maxZoom)
+  return keepBetween(zoom, LEAST_ZOOM, maxZoom)
 }
 
 export function stepZoom(zoom: number, direction: 'in' | 'out'): number {
@@ -241,7 +243,9 @@ export function countHitsByPage(
 
 // A document with no pages yet counts as standing at its first one.
 export function limitPage(pageNumber: number, pageCount: number): number {
-  return Math.max(Math.min(pageNumber, pageCount), 1)
+  const lastPage = Math.max(pageCount, 1)
+
+  return keepBetween(pageNumber, 1, lastPage)
 }
 
 // 900 in a document of 24 pages leads to the last one. Words lead nowhere.

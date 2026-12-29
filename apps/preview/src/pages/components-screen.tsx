@@ -3,13 +3,13 @@ import { useEffect } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import {
-  type CatalogueLiveEntry,
-  writeWithComponentCount,
-} from '@/docs/catalogue'
+import { writeWithComponentCount } from '@/docs/catalogue'
 import { CatalogueCard } from '@/docs/catalogue-card'
-import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
-import { listGroupEntries } from '@/docs/docs-groups'
+import {
+  type CatalogueEntry,
+  type ComponentGroup,
+  componentGroups,
+} from '@/docs/component-groups'
 import { useSamplesTogether } from '@/docs/gallery-sample'
 import { PageTitle } from '@/docs/page-title'
 import { useReportLostSamples } from '@/docs/use-report-lost-samples'
@@ -21,7 +21,7 @@ const FIRST_CARD_COUNT = 15
 const firstEntries = listFirstEntries(componentGroups)
 
 interface GalleryCellProps {
-  entry: CatalogueLiveEntry
+  entry: CatalogueEntry
   isShownFirst: boolean
 }
 
@@ -76,7 +76,11 @@ export function ComponentsScreen() {
 }
 
 function listFirstEntries(groups: readonly ComponentGroup[]) {
-  return groups.flatMap(listGroupEntries).slice(0, FIRST_CARD_COUNT)
+  const entries = groups.flatMap(function listComponents(group) {
+    return group.components
+  })
+
+  return entries.slice(0, FIRST_CARD_COUNT)
 }
 
 // A link such as /components#screens opens the page at that group.
@@ -96,12 +100,10 @@ function listEntriesShownFirst(linkedId: string) {
 
 interface GallerySectionProps {
   group: ComponentGroup
-  entriesShownFirst: readonly CatalogueLiveEntry[]
+  entriesShownFirst: readonly CatalogueEntry[]
 }
 
 function GallerySection({ group, entriesShownFirst }: GallerySectionProps) {
-  const entries = listGroupEntries(group)
-
   return (
     <View id={group.id} style={looks.group}>
       <View style={looks.groupHeading}>
@@ -112,7 +114,7 @@ function GallerySection({ group, entriesShownFirst }: GallerySectionProps) {
       </View>
 
       <View style={looks.grid}>
-        {entries.map(function showCard(entry) {
+        {group.components.map(function showCard(entry) {
           return (
             <GalleryCell
               key={entry.href}

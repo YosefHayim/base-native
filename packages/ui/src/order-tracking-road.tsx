@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   Animated,
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -87,9 +88,7 @@ function useDrive(share: number) {
   const isRightToLeft = useRightToLeft()
   const roadWidth = useRef(0)
   const shareBefore = useRef(share)
-  const [offset] = useState(function createOffset() {
-    return new Animated.Value(0)
-  })
+  const offset = useAnimatedValue(0)
 
   useEffect(
     function driveOn() {

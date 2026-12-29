@@ -6,6 +6,7 @@ import { NoticeBar } from 'touchmade/notice-bar'
 
 import copy from '@/copy/notice-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function NoticeBarShowcase() {
   const [isDismissed, setIsDismissed] = useState(false)
@@ -20,7 +21,7 @@ export function NoticeBarShowcase() {
 
   return (
     <ShowcaseSheet view={String(isDismissed)}>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       {isDismissed == false && (
         <NoticeBar
@@ -51,12 +52,6 @@ export function NoticeBarShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   visit: {
     gap: 2,
   },

@@ -5,6 +5,7 @@ import { type Gradient, GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
 import { GradientPickerShowcase } from '@/pages/gradient-picker-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Gradient picker',
@@ -29,15 +30,6 @@ function showWater() {
       />
     </View>
   )
-}
-
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 async function pullABeadOff({ canvas, userEvent }: PlayStep) {

@@ -29,7 +29,7 @@ interface FlyingProgressTargetProps {
   // Where the result will be, such as "Downloads".
   label: string
   icon: IconName
-  // Opens that place. While something failed, a press tries it again instead.
+  // Opens that place. When only failed jobs are left, a press tries them again.
   onPress?: () => void
   // Writes the label under the icon, like in a tab bar.
   showsLabel?: boolean
@@ -104,9 +104,16 @@ export function FlyingProgressTarget({
     [views],
   )
 
+  // A target that comes back doesn't catch a ring that landed long ago.
+  const caughtBefore = useRef(landingCount)
+
   useEffect(
     function catchTheRing() {
-      if (landingCount == 0 || isMotionReduced) {
+      const isNewLanding = landingCount > caughtBefore.current
+
+      caughtBefore.current = landingCount
+
+      if (isNewLanding == false || isMotionReduced) {
         return
       }
 

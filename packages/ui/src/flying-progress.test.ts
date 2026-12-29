@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   countJobs,
   followBatch,
+  isOnlyFailedLeft,
   listJobsToFly,
   listJustEnded,
   type ProgressJob,
@@ -111,6 +112,27 @@ describe('several jobs in one ring', () => {
 
     expect(readPercent(['film'], [tooFar])).toBe(100)
     expect(readPercent(['film'], [tooLittle])).toBe(0)
+  })
+})
+
+describe('a press on the target', () => {
+  it('tries again when only failed jobs are left', () => {
+    expect(isOnlyFailedLeft([failedFilm])).toBe(true)
+    expect(isOnlyFailedLeft([failedFilm, { ...failedFilm, id: 'b' }])).toBe(
+      true,
+    )
+  })
+
+  it('opens it while another job runs or is ready', () => {
+    const readyPoster: ProgressJob = { ...poster, status: 'done' }
+
+    expect(isOnlyFailedLeft([failedFilm, poster])).toBe(false)
+    expect(isOnlyFailedLeft([failedFilm, readyPoster])).toBe(false)
+  })
+
+  it('opens it when nothing failed', () => {
+    expect(isOnlyFailedLeft([])).toBe(false)
+    expect(isOnlyFailedLeft([film])).toBe(false)
   })
 })
 

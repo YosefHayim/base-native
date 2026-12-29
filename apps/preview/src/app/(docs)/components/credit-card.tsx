@@ -1,15 +1,33 @@
 import copy from '@/copy/credit-card.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { CreditCardPage } from '@/pages/credit-card-page'
+import { creditCardPlayground } from '@/docs/playgrounds/credit-card'
+import { CreditCardPreview } from '@/pages/credit-card-preview'
+import { CreditCardShowcase } from '@/pages/credit-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Credit card',
+    copy.title,
     '/components/credit-card',
     copy.description,
   )
 }
 
-export default function CreditCardRoute() {
-  return <CreditCardPage />
+export default function CreditCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={creditCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CreditCardShowcase />}
+      title={copy.title}
+    >
+      <CreditCardPreview />
+    </ComponentPage>
+  )
 }

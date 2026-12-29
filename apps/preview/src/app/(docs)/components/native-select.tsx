@@ -1,15 +1,33 @@
 import copy from '@/copy/native-select.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { NativeSelectPage } from '@/pages/native-select-page'
+import { nativeSelectPlayground } from '@/docs/playgrounds/native-select'
+import { NativeSelectPreview } from '@/pages/native-select-preview'
+import { NativeSelectShowcase } from '@/pages/native-select-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Native select',
+    copy.title,
     '/components/native-select',
     copy.description,
   )
 }
 
-export default function NativeSelectRoute() {
-  return <NativeSelectPage />
+export default function NativeSelectPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={nativeSelectPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<NativeSelectShowcase />}
+      title={copy.title}
+    >
+      <NativeSelectPreview />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/marquee.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { MarqueePage } from '@/pages/marquee-page'
+import { marqueePlayground } from '@/docs/playgrounds/marquee'
+import { MarqueePreview } from '@/pages/marquee-preview'
+import { MarqueeShowcase } from '@/pages/marquee-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Marquee',
+    copy.title,
     '/components/marquee',
     copy.description,
   )
 }
 
-export default function MarqueeRoute() {
-  return <MarqueePage />
+export default function MarqueePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={marqueePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MarqueeShowcase />}
+      title={copy.title}
+    >
+      <MarqueePreview />
+    </ComponentPage>
+  )
 }

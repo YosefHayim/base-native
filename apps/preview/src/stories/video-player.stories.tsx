@@ -4,6 +4,7 @@ import { readClockLabel, VideoPlayer } from 'touchmade/video-player'
 
 import { FilmPlayer } from '@/sound/film-player'
 import { films } from '@/sound/films'
+import { wait } from '@/stories/wait'
 
 const CLIP_WAIT_MILLISECONDS = 8000
 
@@ -84,9 +85,7 @@ async function pressSeekLine(step: PlayStep) {
   const seekLine = canvas.getByRole('button', { name: 'Seek' })
 
   await userEvent.click(seekLine)
-  await new Promise(function settle(resolve) {
-    setTimeout(resolve, 300)
-  })
+  await wait(300)
 
   await expect(document.querySelector('video')).not.toBeNull()
   await expect(canvas.getByRole('button', { name: 'Seek' })).toBeVisible()
@@ -156,9 +155,7 @@ async function pauseFromOutside(step: PlayStep) {
   const film = document.querySelector('video')
 
   // A film that started to load would have its length by now.
-  await new Promise(function giveTimeToLoad(resolve) {
-    setTimeout(resolve, 1200)
-  })
+  await wait(1200)
   await expect(film?.readyState).toBe(HTMLMediaElement.HAVE_NOTHING)
   await expect(canvas.getByText('0:15')).toBeVisible()
 

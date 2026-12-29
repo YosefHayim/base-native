@@ -12,6 +12,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
@@ -74,13 +75,9 @@ export function ReorderRow({
   const hasFirstPlace = useRef(false)
   const [isOnTop, setIsOnTop] = useState(lifted)
 
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(0)
-  })
+  const lift = useAnimatedValue(0)
 
   // A row that was let go stays above the others until it has landed.
   if (lifted && isOnTop == false) {
@@ -198,9 +195,7 @@ export function ReorderRow({
 export function ReorderGap({ top, height }: GapProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(top)
-  })
+  const place = useAnimatedValue(top)
 
   useEffect(
     function moveAlong() {

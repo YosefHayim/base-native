@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Easing,
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -48,9 +49,7 @@ export function CouponWalletTicket({
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
-  const [tear] = useState(function createTear() {
-    return new Animated.Value(Number(isInUse))
-  })
+  const tear = useAnimatedValue(Number(isInUse))
 
   useEffect(
     function tearOrJoin() {

@@ -8,6 +8,7 @@ import { Button } from 'touchmade/button'
 import copy from '@/copy/approval-card.json'
 import { ApprovalCardPreview } from '@/pages/approval-card-preview'
 import { ApprovalCardShowcase } from '@/pages/approval-card-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Approval card',
@@ -25,19 +26,13 @@ const LONG_WAIT = { timeout: 6000 }
 const HALF_OF_LOW_RISK_HOLD = 400
 const WHOLE_LOW_RISK_HOLD = 800
 
-function waitMilliseconds(milliseconds: number) {
-  return new Promise(function finishLater(finish) {
-    setTimeout(finish, milliseconds)
-  })
-}
-
 async function letGoThenHold({ canvas, userEvent }: PlayStep) {
   const hold = canvas.getByRole('button', HOLD)
 
   await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
-  await waitMilliseconds(HALF_OF_LOW_RISK_HOLD)
+  await wait(HALF_OF_LOW_RISK_HOLD)
   await userEvent.pointer({ keys: '[/MouseLeft]' })
-  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+  await wait(WHOLE_LOW_RISK_HOLD)
   await expect(canvas.getByText(copy.showcaseOldVisit.time)).toBeVisible()
   await expect(hold).toHaveAccessibleName(HOLD.name)
 
@@ -154,7 +149,7 @@ async function holdHalfway({ canvas, userEvent }: PlayStep) {
   const hold = canvas.getByRole('button', HOLD)
 
   await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
-  await waitMilliseconds(HALF_OF_LOW_RISK_HOLD)
+  await wait(HALF_OF_LOW_RISK_HOLD)
 }
 
 async function expectNothingTicked(canvasElement: HTMLElement) {
@@ -172,7 +167,7 @@ async function expectNothingTicked(canvasElement: HTMLElement) {
 async function expireDuringHold(step: PlayStep) {
   await holdHalfway(step)
   step.canvas.getByRole('button', EXPIRE).click()
-  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+  await wait(WHOLE_LOW_RISK_HOLD)
 
   await expectNothingTicked(step.canvasElement)
 }
@@ -180,7 +175,7 @@ async function expireDuringHold(step: PlayStep) {
 async function declineDuringHold(step: PlayStep) {
   await holdHalfway(step)
   step.canvas.getByRole('button', { name: 'Decline' }).click()
-  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+  await wait(WHOLE_LOW_RISK_HOLD)
 
   await expectNothingTicked(step.canvasElement)
 }
@@ -190,7 +185,7 @@ async function replaceDuringHold(step: PlayStep) {
 
   await holdHalfway(step)
   canvas.getByRole('button', REPLACE).click()
-  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+  await wait(WHOLE_LOW_RISK_HOLD)
 
   await expect(canvas.getByRole('button', HOLD)).toBeVisible()
   await expectNothingTicked(step.canvasElement)

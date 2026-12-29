@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import type { GlideChange } from './use-glide'
 
 // The middle of a bubble, from the top of the box and from the side where the
@@ -329,10 +330,10 @@ function pushApart({ first, second }: BubblePair): number {
 function keepInside(bubble: BubblePlace, width: number, height: number) {
   const room = bubble.radius + SWAY_DISTANCE
 
-  bubble.x = keepBetween(bubble.x, room, width - room)
-  bubble.y = keepBetween(bubble.y, room, height - room)
-}
+  // A bubble too large for the box stays at its start.
+  const farthestX = Math.max(width - room, room)
+  const farthestY = Math.max(height - room, room)
 
-function keepBetween(place: number, least: number, most: number): number {
-  return Math.max(least, Math.min(place, most))
+  bubble.x = keepBetween(bubble.x, room, farthestX)
+  bubble.y = keepBetween(bubble.y, room, farthestY)
 }

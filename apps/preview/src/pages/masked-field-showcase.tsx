@@ -6,6 +6,7 @@ import { fillMask, MaskedField } from 'touchmade/masked-field'
 
 import copy from '@/copy/masked-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const DATE_DIGITS = 8
 const PHONE_DIGITS = 10
@@ -29,7 +30,7 @@ export function MaskedFieldShowcase() {
   if (isCheckedIn) {
     return (
       <ShowcaseSheet view="done">
-        <Text style={looks.title}>{copy.showcaseDone}</Text>
+        <ShowcaseTitle>{copy.showcaseDone}</ShowcaseTitle>
         <Text style={looks.line}>{shownPhone}</Text>
         <Button
           entrance="none"
@@ -43,7 +44,7 @@ export function MaskedFieldShowcase() {
 
   return (
     <ShowcaseSheet view="form">
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <MaskedField
         value={birthDate}
@@ -74,12 +75,6 @@ export function MaskedFieldShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

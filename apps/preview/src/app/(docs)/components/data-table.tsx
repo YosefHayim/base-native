@@ -1,15 +1,33 @@
 import copy from '@/copy/data-table.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DataTablePage } from '@/pages/data-table-page'
+import { dataTablePlayground } from '@/docs/playgrounds/data-table'
+import { DataTablePreview } from '@/pages/data-table-preview'
+import { DataTableShowcase } from '@/pages/data-table-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Data table',
+    copy.title,
     '/components/data-table',
     copy.description,
   )
 }
 
-export default function DataTableRoute() {
-  return <DataTablePage />
+export default function DataTablePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={dataTablePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DataTableShowcase />}
+      title={copy.title}
+    >
+      <DataTablePreview />
+    </ComponentPage>
+  )
 }

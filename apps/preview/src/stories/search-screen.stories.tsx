@@ -8,6 +8,7 @@ import {
 
 import copy from '@/copy/search-screen.json'
 import { searchStudio } from '@/pages/search-screen-studio'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Search screen',
@@ -48,9 +49,7 @@ async function answerShortWordsLate({
     milliseconds = 50
   }
 
-  await new Promise(function wait(finish) {
-    setTimeout(finish, milliseconds)
-  })
+  await wait(milliseconds)
 
   return answerWith(`Answer to ${text}`)
 }
@@ -72,15 +71,11 @@ async function typeFasterThanTheAnswers({ canvas, userEvent }: PlayStep) {
   const searchField = canvas.getByRole('searchbox')
 
   await userEvent.type(searchField, 'mu{Enter}')
-  await new Promise(function letItLeave(finish) {
-    setTimeout(finish, 100)
-  })
+  await wait(100)
   await userEvent.type(searchField, 'g{Enter}')
   await canvas.findByRole('button', { name: 'Answer to mug' })
 
-  await new Promise(function waitForTheLateOne(finish) {
-    setTimeout(finish, 900)
-  })
+  await wait(900)
   await expect(
     canvas.getByRole('button', { name: 'Answer to mug' }),
   ).toBeVisible()

@@ -1,15 +1,33 @@
 import copy from '@/copy/streaming-text.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { StreamingTextPage } from '@/pages/streaming-text-page'
+import { streamingTextPlayground } from '@/docs/playgrounds/streaming-text'
+import { StreamingTextPreview } from '@/pages/streaming-text-preview'
+import { StreamingTextShowcase } from '@/pages/streaming-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Streaming text',
+    copy.title,
     '/components/streaming-text',
     copy.description,
   )
 }
 
-export default function StreamingTextRoute() {
-  return <StreamingTextPage />
+export default function StreamingTextPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={streamingTextPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<StreamingTextShowcase />}
+      title={copy.title}
+    >
+      <StreamingTextPreview />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/folded-paper.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FoldedPaperPage } from '@/pages/folded-paper-page'
+import { foldedPaperPlayground } from '@/docs/playgrounds/folded-paper'
+import { FoldedPaperPreview } from '@/pages/folded-paper-preview'
+import { FoldedPaperShowcase } from '@/pages/folded-paper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Folded paper',
+    copy.title,
     '/components/folded-paper',
     copy.description,
   )
 }
 
-export default function FoldedPaperRoute() {
-  return <FoldedPaperPage />
+export default function FoldedPaperPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={foldedPaperPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FoldedPaperShowcase />}
+      title={copy.title}
+    >
+      <FoldedPaperPreview />
+    </ComponentPage>
+  )
 }

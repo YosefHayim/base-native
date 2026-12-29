@@ -1,15 +1,33 @@
 import copy from '@/copy/treemap.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { TreemapPage } from '@/pages/treemap-page'
+import { treemapPlayground } from '@/docs/playgrounds/treemap'
+import { TreemapPreview } from '@/pages/treemap-preview'
+import { TreemapShowcase } from '@/pages/treemap-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Treemap',
+    copy.title,
     '/components/treemap',
     copy.description,
   )
 }
 
-export default function TreemapRoute() {
-  return <TreemapPage />
+export default function TreemapPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={treemapPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TreemapShowcase />}
+      title={copy.title}
+    >
+      <TreemapPreview />
+    </ComponentPage>
+  )
 }

@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // The figures that sand makes on a plate that sounds, found by Ernst Chladni.
 
 // A place on the plate goes from -1 to 1, left to right and far to near.
@@ -74,5 +76,5 @@ export function findStillPlace(
 }
 
 export function keepOnPlate(place: number): number {
-  return Math.max(-0.985, Math.min(0.985, place))
+  return keepBetween(place, -0.985, 0.985)
 }

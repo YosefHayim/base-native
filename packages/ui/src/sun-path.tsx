@@ -8,6 +8,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -464,9 +465,7 @@ function useGlidingMinute(minute: number, isDragging: boolean): number {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [glidedMinute, setGlidedMinute] = useState(minute)
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(minute)
-  })
+  const glide = useAnimatedValue(minute)
 
   const isAtOnce = isDragging || isMotionReduced
 

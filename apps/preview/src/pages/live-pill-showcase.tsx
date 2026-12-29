@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
@@ -239,9 +246,7 @@ function RouteMap({ way }: RouteMapProps) {
 function useRidingShare(way: number): number {
   const timeScale = useTimeScale()
   const [shownShare, setShownShare] = useState(way)
-  const [riding] = useState(function createRiding() {
-    return new Animated.Value(way)
-  })
+  const riding = useAnimatedValue(way)
 
   useEffect(
     function rideOn() {

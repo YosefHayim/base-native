@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const PHOTOS = ['Beach', 'Forest'] as const
 const STAY_MILLISECONDS = 2000
@@ -145,7 +145,7 @@ async function deleteBothPhotos({ canvas }: PlayStep) {
     await screen.findByText(`${photo} deleted`)
   }
 
-  await waitMilliseconds(LANDS_WITHIN)
+  await wait(LANDS_WITHIN)
   await expect(readGap()).toBeLessThan(-20)
 }
 
@@ -193,7 +193,7 @@ async function readInPeace(step: PlayStep) {
   touch(findToast('Forest deleted'))
   await waitUntilSpread()
 
-  await waitMilliseconds(STAY_MILLISECONDS * 1.5)
+  await wait(STAY_MILLISECONDS * 1.5)
   await expect(screen.getAllByRole('alert')).toHaveLength(2)
 
   await step.userEvent.click(step.canvas.getByText('Album'))

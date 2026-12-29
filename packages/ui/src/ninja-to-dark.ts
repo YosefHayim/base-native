@@ -1,4 +1,5 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import type { KidStance } from './kid-stance'
 import { drawNinja, type Ninja } from './ninja-figure'
 import {
@@ -74,7 +75,7 @@ function findEdge({ button, height }: SceneScreen) {
 }
 
 function findNinjaScale({ width, height }: SceneScreen): number {
-  return Math.min(Math.max(Math.min(width, height) / 150, 2), 4.4)
+  return keepBetween(Math.min(width, height) / 150, 2, 4.4)
 }
 
 export function placeRunningNinja(

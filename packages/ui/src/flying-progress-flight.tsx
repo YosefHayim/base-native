@@ -35,18 +35,31 @@ export interface FlightViews {
 interface FlyingRingProps {
   job: ProgressJob
   icon: IconName
+  // Goes up when the button and the target may stand somewhere else.
+  layoutCount: number
   readViews: (job: ProgressJob) => FlightViews
   onLand: (jobId: string) => void
 }
 
+interface MeasuredFlight {
+  ends: FlightEnds
+  layoutCount: number
+}
+
 // One ring on its way. It looks up the two ends itself, and lands at once when
 // one of them can't be seen.
-export function FlyingRing({ job, icon, readViews, onLand }: FlyingRingProps) {
-  const [ends, setEnds] = useState<FlightEnds | null>(null)
+export function FlyingRing({
+  job,
+  icon,
+  layoutCount,
+  readViews,
+  onLand,
+}: FlyingRingProps) {
+  const [measured, setMeasured] = useState<MeasuredFlight | null>(null)
   const jobId = job.id
 
   useLayoutEffect(function lookUpTheEnds() {
-    if (ends != null) {
+    if (measured?.layoutCount == layoutCount) {
       return
     }
 
@@ -60,21 +73,23 @@ export function FlyingRing({ job, icon, readViews, onLand }: FlyingRingProps) {
       return
     }
 
-    measureEnds(readViews(job), function takeOff(measuredEnds) {
-      if (measuredEnds == null) {
+    measureEnds(readViews(job), function takeOff(ends) {
+      if (ends == null) {
         landAtOnce()
         return
       }
 
-      setEnds(measuredEnds)
+      setMeasured({ ends, layoutCount })
     })
   })
 
-  if (ends == null) {
+  if (measured == null) {
     return null
   }
 
-  return <RingOnItsWay ends={ends} icon={icon} job={job} onLand={onLand} />
+  return (
+    <RingOnItsWay ends={measured.ends} icon={icon} job={job} onLand={onLand} />
+  )
 }
 
 function measureEnds(
