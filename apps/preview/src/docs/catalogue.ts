@@ -96,6 +96,10 @@ export type CatalogueHref =
   | '/components/address-search'
   | '/components/coupon-field'
   | '/components/saved-cards'
+  | '/components/buy-bar'
+  | '/components/address-book'
+  | '/components/coupon-wallet'
+  | '/components/gift-card'
   | '/components/order-summary'
   | '/components/heat-map'
   | '/components/candlestick-chart'
@@ -465,6 +469,10 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Address search', '/components/address-search'),
   createLiveCard('Coupon field', '/components/coupon-field'),
   createLiveCard('Saved cards', '/components/saved-cards'),
+  createLiveCard('Buy bar', '/components/buy-bar'),
+  createLiveCard('Address book', '/components/address-book'),
+  createLiveCard('Coupon wallet', '/components/coupon-wallet'),
+  createLiveCard('Gift card', '/components/gift-card'),
   createLiveCard('Order summary', '/components/order-summary'),
   createLiveCard('Heat map', '/components/heat-map'),
   createLiveCard('Candlestick chart', '/components/candlestick-chart'),

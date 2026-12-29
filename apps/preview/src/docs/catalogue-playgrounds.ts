@@ -4,6 +4,7 @@ import { accordionPlayground } from './playgrounds/accordion'
 import { actionSheetPlayground } from './playgrounds/action-sheet'
 import { activityFeedPlayground } from './playgrounds/activity-feed'
 import { activityGaugePlayground } from './playgrounds/activity-gauge'
+import { addressBookPlayground } from './playgrounds/address-book'
 import { addressSearchPlayground } from './playgrounds/address-search'
 import { alertPlayground } from './playgrounds/alert'
 import { alertDialogPlayground } from './playgrounds/alert-dialog'
@@ -26,6 +27,7 @@ import { breathPacerPlayground } from './playgrounds/breath-pacer'
 import { bubblePlayground } from './playgrounds/bubble'
 import { buttonPlayground } from './playgrounds/button'
 import { buttonGroupPlayground } from './playgrounds/button-group'
+import { buyBarPlayground } from './playgrounds/buy-bar'
 import { calendarPlayground } from './playgrounds/calendar'
 import { callScreenPlayground } from './playgrounds/call-screen'
 import { cameraCapturePlayground } from './playgrounds/camera-capture'
@@ -59,6 +61,7 @@ import { conversationScreenPlayground } from './playgrounds/conversation-screen'
 import { copyButtonPlayground } from './playgrounds/copy-button'
 import { countdownPlayground } from './playgrounds/countdown'
 import { couponFieldPlayground } from './playgrounds/coupon-field'
+import { couponWalletPlayground } from './playgrounds/coupon-wallet'
 import { creditCardPlayground } from './playgrounds/credit-card'
 import { dashboardScreenPlayground } from './playgrounds/dashboard-screen'
 import { dataTablePlayground } from './playgrounds/data-table'
@@ -108,6 +111,7 @@ import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-sc
 import { formPlayground } from './playgrounds/form'
 import { funnelChartPlayground } from './playgrounds/funnel-chart'
 import { gaugePlayground } from './playgrounds/gauge'
+import { giftCardPlayground } from './playgrounds/gift-card'
 import { glassPlayground } from './playgrounds/glass'
 import { glowBorderPlayground } from './playgrounds/glow-border'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
@@ -446,6 +450,10 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/address-search': addressSearchPlayground,
   '/components/coupon-field': couponFieldPlayground,
   '/components/saved-cards': savedCardsPlayground,
+  '/components/buy-bar': buyBarPlayground,
+  '/components/address-book': addressBookPlayground,
+  '/components/coupon-wallet': couponWalletPlayground,
+  '/components/gift-card': giftCardPlayground,
   '/components/order-summary': orderSummaryPlayground,
   '/components/heat-map': heatMapPlayground,
   '/components/candlestick-chart': candlestickChartPlayground,

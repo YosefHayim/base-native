@@ -39,6 +39,26 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       unread: 'New',
     },
+    addressBook: {
+      sendTo: 'Send to',
+      add: 'Add an address',
+      defaultAddress: 'Default',
+      edit: 'Edit',
+      makeDefault: 'Make default',
+      remove: 'Remove',
+      empty: 'No saved addresses yet',
+      notRemoved: 'This address could not be removed. Try again.',
+      removed(name: string) {
+        return `${name} removed.`
+      },
+      nextDefault(name: string) {
+        return `${name} is the default now.`
+      },
+      // Only heard, with a screen reader.
+      moreFor(name: string) {
+        return `More for ${name}`
+      },
+    },
     addressSearch: {
       address: 'Address',
       startTyping: 'Start typing your street',
@@ -178,6 +198,28 @@ export const language = createLanguage({
       // The two answers to `confirm`.
       yes: 'Yes',
       no: 'No',
+    },
+    buyBar: {
+      buy: 'Add to cart',
+      added: 'Added',
+      soldOut: 'Sold out',
+      tellMe: "Tell me when it's back",
+      willTell: "We'll tell you when it's back",
+      failed: 'That did not work. Try again.',
+      cartHasAll: 'Your cart has all you can get',
+      onlyLeft(count: number) {
+        return `Only ${count} left`
+      },
+      limit(count: number) {
+        return `At most ${count} for each customer`
+      },
+      each(price: string) {
+        return `${price} each`
+      },
+      // Only heard, with a screen reader.
+      priceBefore(price: string) {
+        return `Before ${price}`
+      },
     },
     calendar: {
       // Only heard, with a screen reader.
@@ -588,6 +630,38 @@ export const language = createLanguage({
       },
       codeRemoved(code: string) {
         return `${code} removed`
+      },
+    },
+    couponWallet: {
+      coupons: 'Your coupons',
+      notNow: 'Can’t be used now',
+      empty: 'No coupons yet',
+      use: 'Use',
+      inUse: 'In use',
+      used: 'Already used',
+      noEnd: 'No end date',
+      endsToday: 'Ends today',
+      until(day: string) {
+        return `Until ${day}`
+      },
+      ended(day: string) {
+        return `Ended ${day}`
+      },
+      startsOn(day: string) {
+        return `Starts ${day}`
+      },
+      spendMore(amount: string) {
+        return `Add ${amount} more to use it`
+      },
+      replaces(coupons: string) {
+        return `Takes the place of ${coupons}`
+      },
+      // Only heard, with a screen reader.
+      nowInUse(coupon: string) {
+        return `${coupon} is in use`
+      },
+      putBack(coupon: string) {
+        return `${coupon} is not in use any more`
       },
     },
     dashboardScreen: {
@@ -1060,6 +1134,28 @@ export const language = createLanguage({
       ofStepBefore: 'of the step before',
       leftBeforeThis: 'left before this',
       biggestDrop: 'Biggest drop',
+    },
+    giftCard: {
+      giftCard: 'Gift card',
+      open: 'Open',
+      scratchForCode: 'Scratch here',
+      showCode: 'Show code',
+      empty: 'Nothing left',
+      forName(name: string) {
+        return `For ${name}`
+      },
+      fromName(name: string) {
+        return `From ${name}`
+      },
+      leftOf(amount: string) {
+        return `left of ${amount}`
+      },
+      until(day: string) {
+        return `Until ${day}`
+      },
+      ended(day: string) {
+        return `Ended ${day}`
+      },
     },
     gradientPicker: {
       canAdd: 'Press the thread to add',
