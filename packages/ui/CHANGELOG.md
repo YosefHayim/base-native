@@ -150,6 +150,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - For numbers: stacked meter, gauge, live chart, scatter chart, treemap, review summary
 - For pictures and video: picture, sortable grid, video trimmer
 - For getting around: menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
+- For places: places map, dot globe
 - For movement: glow border, tilt card, rotating words
 - For learning and sport: flashcards, interval timer
 - Whole screens: notifications, privacy choices, two-factor sign in

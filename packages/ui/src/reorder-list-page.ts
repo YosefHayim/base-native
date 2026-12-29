@@ -123,6 +123,18 @@ export function scrollPageBy(element: PageElement, step: number) {
   findScroller(element).scrollTop += step
 }
 
+export function canPageScroll(node: unknown): boolean {
+  const element = readPageElement(node)
+
+  if (element == null) {
+    return false
+  }
+
+  const { scrollHeight, clientHeight } = findScroller(element)
+
+  return scrollHeight > clientHeight
+}
+
 function findScroller(element: PageElement): PageElement {
   const { documentElement, defaultView } = element.ownerDocument
   let parent = element.parentElement

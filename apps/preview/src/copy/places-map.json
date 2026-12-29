@@ -1,0 +1,304 @@
+{
+  "title": "Places map",
+  "description": "A map to browse places. Pins join into groups when you zoom out and come apart when you zoom in. It draws the land itself, so it needs no map package, no key and no connection.",
+  "installCommand": "npx touchmade add places-map",
+  "manualImport": "import { PlacesMap } from 'touchmade/places-map'",
+  "showcaseTitle": "Lighthouses you can sleep in",
+  "showcaseLine": "26 of them, from Norway to Fiji",
+  "showcaseBook": "Ask for free nights",
+  "showcaseAsked": "The keeper will write to you",
+  "showcaseBack": "Back to the map",
+  "lighthouses": [
+    {
+      "id": "farol",
+      "title": "Farol Velho",
+      "description": "Portugal, 3 rooms",
+      "latitude": 38.71,
+      "longitude": -9.48
+    },
+    {
+      "id": "boca",
+      "title": "Boca do Mar",
+      "description": "Portugal, 2 rooms",
+      "latitude": 37.02,
+      "longitude": -8.99
+    },
+    {
+      "id": "prata",
+      "title": "Costa Prata",
+      "description": "Portugal, 1 room",
+      "latitude": 40.64,
+      "longitude": -8.75
+    },
+    {
+      "id": "ilha",
+      "title": "Ilha Pequena",
+      "description": "Portugal, 4 rooms",
+      "latitude": 38.53,
+      "longitude": -28.63
+    },
+    {
+      "id": "norte",
+      "title": "Punta Norte",
+      "description": "Spain, 5 rooms",
+      "latitude": 43.39,
+      "longitude": -8.41
+    },
+    {
+      "id": "cala",
+      "title": "Cala Blanca",
+      "description": "Spain, 2 rooms",
+      "latitude": 39.86,
+      "longitude": 4.31
+    },
+    {
+      "id": "breiz",
+      "title": "Men Breiz",
+      "description": "France, 3 rooms",
+      "latitude": 48.47,
+      "longitude": -5.1
+    },
+    {
+      "id": "stora",
+      "title": "Stora Holm",
+      "description": "Sweden, 6 rooms",
+      "latitude": 57.7,
+      "longitude": 11.6
+    },
+    {
+      "id": "fyr",
+      "title": "Ytre Fyr",
+      "description": "Norway, 4 rooms",
+      "latitude": 62.33,
+      "longitude": 5.27
+    },
+    {
+      "id": "nord",
+      "title": "Nordlys",
+      "description": "Norway, 2 rooms",
+      "latitude": 68.4,
+      "longitude": 13.9
+    },
+    {
+      "id": "skerry",
+      "title": "Tall Skerry",
+      "description": "Scotland, 2 rooms",
+      "latitude": 58.56,
+      "longitude": -3.4
+    },
+    {
+      "id": "ness",
+      "title": "Quiet Ness",
+      "description": "Scotland, 3 rooms",
+      "latitude": 57.6,
+      "longitude": -7.4
+    },
+    {
+      "id": "vik",
+      "title": "Svarta Vik",
+      "description": "Iceland, 2 rooms",
+      "latitude": 63.42,
+      "longitude": -19.1
+    },
+    {
+      "id": "istria",
+      "title": "Bijela Stijena",
+      "description": "Croatia, 4 rooms",
+      "latitude": 44.63,
+      "longitude": 14.24
+    },
+    {
+      "id": "aegean",
+      "title": "Lefkos Faros",
+      "description": "Greece, 1 room",
+      "latitude": 37.0,
+      "longitude": 25.13
+    },
+    {
+      "id": "cove",
+      "title": "Copper Cove",
+      "description": "Canada, 5 rooms",
+      "latitude": 47.52,
+      "longitude": -52.62
+    },
+    {
+      "id": "fundy",
+      "title": "Two Tides",
+      "description": "Canada, 3 rooms",
+      "latitude": 44.5,
+      "longitude": -66.9
+    },
+    {
+      "id": "point",
+      "title": "Fern Point",
+      "description": "California, 5 rooms",
+      "latitude": 38.95,
+      "longitude": -123.74
+    },
+    {
+      "id": "sur",
+      "title": "Faro del Sur",
+      "description": "Chile, 2 rooms",
+      "latitude": -52.4,
+      "longitude": -71.0
+    },
+    {
+      "id": "cape",
+      "title": "Third Cape",
+      "description": "South Africa, 4 rooms",
+      "latitude": -34.36,
+      "longitude": 18.48
+    },
+    {
+      "id": "kerala",
+      "title": "Red Stripe Light",
+      "description": "India, 3 rooms",
+      "latitude": 8.38,
+      "longitude": 76.98
+    },
+    {
+      "id": "misaki",
+      "title": "Shiroi Misaki",
+      "description": "Japan, 2 rooms",
+      "latitude": 33.45,
+      "longitude": 135.76
+    },
+    {
+      "id": "kita",
+      "title": "Kita no Hi",
+      "description": "Japan, 1 room",
+      "latitude": 43.38,
+      "longitude": 145.82
+    },
+    {
+      "id": "otway",
+      "title": "Southern Lens",
+      "description": "Australia, 6 rooms",
+      "latitude": -38.86,
+      "longitude": 143.51
+    },
+    {
+      "id": "lau",
+      "title": "Reef Lantern",
+      "description": "Fiji, 2 rooms",
+      "latitude": -18.14,
+      "longitude": 178.44
+    },
+    {
+      "id": "upolu",
+      "title": "Ula Light",
+      "description": "Samoa, 1 room",
+      "latitude": -13.83,
+      "longitude": -171.77
+    }
+  ],
+  "togetherTitle": "Close together",
+  "togetherNote": "Press a group and the map goes there until it comes apart. Places at the same address never do, so their list opens instead.",
+  "sameAddressName": "One address",
+  "sameAddressApi": "places with the same latitude and longitude",
+  "manyName": "500 places",
+  "manyApi": "places={fiveHundredPlaces}",
+  "oneName": "A chosen place",
+  "oneApi": "defaultValue=\"farol\"",
+  "house": [
+    { "id": "cafe", "title": "Harbour café", "description": "Ground floor" },
+    { "id": "studio", "title": "Clay studio", "description": "First floor" },
+    {
+      "id": "press",
+      "title": "The Very Small but Extraordinarily Well-organised Letterpress Printing Workshop of Porto",
+      "description": "Second floor, open on Tuesdays and on every first Saturday of the month"
+    }
+  ],
+  "houseNeighbor": {
+    "id": "ferry",
+    "title": "Ferry office",
+    "description": "At the pier"
+  },
+  "manyPlace": "Place",
+  "groundTitle": "The ground",
+  "groundNote": "The map draws the land in dots. For streets, pass the address of a map service and its credit line. That line always stays on the map.",
+  "tilesName": "Pictures from your map service",
+  "tilesApi": "tiles={{ address, credit, creditHref }}",
+  "offlineName": "Without a connection",
+  "offlineLine": "Where a picture is missing, the dots stay",
+  "credit": "© Your map service",
+  "myPlaceTitle": "Where you are",
+  "myPlaceNote": "The map never asks for the location by itself. The button is only there when you pass onFindMyPlace, and your app asks in it.",
+  "foundName": "Found",
+  "foundApi": "onFindMyPlace={findMyPlace}",
+  "refusedName": "Not allowed",
+  "refusedApi": "onFindMyPlace answers null",
+  "codeSample": "import { PlacesMap } from 'touchmade/places-map'\n\nconst places = [\n  { id: 'farol', title: 'Farol Velho', description: '3 rooms', latitude: 38.71, longitude: -9.48 },\n  { id: 'boca', title: 'Boca do Mar', description: '2 rooms', latitude: 37.02, longitude: -8.99 },\n]\n\n// Pictures of streets come from the map service that you choose. Leave tiles out\n// and the map draws the land itself.\nconst tiles = {\n  address: 'https://maps.example.com/{z}/{x}/{y}.png?key=YOUR_KEY',\n  credit: '© Example Maps',\n  creditHref: 'https://maps.example.com/terms',\n}\n\nexport function LighthouseMap() {\n  return <PlacesMap places={places} tiles={tiles} />\n}",
+  "api": [
+    {
+      "name": "places",
+      "kind": "MapPlace[]",
+      "notes": "What the pins stand for. Each has id, title, latitude and longitude, and may have a description. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen place, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The place chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | null) => void",
+      "notes": "Runs when a place is chosen on the map or in the list, and with null when its card closes."
+    },
+    {
+      "name": "tiles",
+      "kind": "MapTiles",
+      "notes": "Map pictures from the service that you choose: address with {z}, {x} and {y} in it, credit, and if you like creditHref, largestZoom and headers. Without it the map draws the land in dots and calls no server. Touchmade never picks a service for you. The pictures of openstreetmap.org are run by volunteers: they are not made for heavy use, may not be used offline, want their credit on the map, and on a phone a User-Agent in headers that names your app."
+    },
+    {
+      "name": "defaultView",
+      "kind": "MapView",
+      "notes": "Where the map starts: latitude, longitude and zoom. 0 is the whole world, 11 a city and 16 a street. Without it the map shows all places, or as much of the world as fits."
+    },
+    {
+      "name": "onViewChange",
+      "kind": "(view: MapView) => void",
+      "notes": "Runs when the map comes to rest, such as to load the places around it."
+    },
+    {
+      "name": "largestZoom",
+      "kind": "number",
+      "notes": "How close the map goes. Default 9 on its own ground, which knows no streets, and 19 with pictures."
+    },
+    {
+      "name": "onFindMyPlace",
+      "kind": "() => Promise<MapPoint | null>",
+      "notes": "Runs when somebody presses the button for it. Your app asks for the permission here. Null means that the place isn't known. Without it there is no button, and nothing ever asks."
+    },
+    {
+      "name": "renderPlace",
+      "kind": "(place: MapPlace) => ReactNode",
+      "notes": "More about the chosen place, under its title, such as a button."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a finger takes the map and when it lets go. On an iPhone, set scrollEnabled of the ScrollView around the map to false while it is true. Android and the web need nothing. In a browser on a phone, one finger scrolls a page that is longer than the screen, and two move the map."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<PlacesMapWords>",
+      "notes": "All words: placesInView, placesTogether, noPlacesInView, showAllPlaces, showMore, close, myPlaceFailed, useTwoFingers, map, zoomIn, zoomOut, myPlace and youAreHere. English by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. It is 440 high on its own."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}
