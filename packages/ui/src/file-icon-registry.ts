@@ -119,9 +119,8 @@ export function readFileArtwork(
   colors: FileIconColors = lightFileColors,
 ): string | null {
   const fileKind = fileKinds[kind]
-  const isMissing = fileKind == null
 
-  if (isMissing) {
+  if (fileKind == null) {
     return null
   }
 

@@ -92,16 +92,13 @@ export function Hint({
 
   useEffect(
     function listenForPageTap() {
-      const isClosed = isOpen == false
-
-      if (isClosed) {
+      if (isOpen == false) {
         return
       }
 
       const pageTarget = findPageTarget()
-      const isPageMissing = pageTarget == null
 
-      if (isPageMissing) {
+      if (pageTarget == null) {
         return
       }
 
@@ -111,9 +108,7 @@ export function Hint({
 
         tapPlaceRef.current = 'page'
 
-        const isClosedByTap = isHintClosedByTap(place)
-
-        if (isClosedByTap == false) {
+        if (isHintClosedByTap(place) == false) {
           return
         }
 
@@ -138,9 +133,7 @@ export function Hint({
   }
 
   function handlePageTap() {
-    const isClosedByTap = isHintClosedByTap('page')
-
-    if (isClosedByTap == false) {
+    if (isHintClosedByTap('page') == false) {
       return
     }
 
@@ -151,14 +144,12 @@ export function Hint({
     setControlWidth(layoutEvent.nativeEvent.layout.width)
   }
 
-  const isHidden = isOpen == false
-
   return (
     <View style={[looks.anchor, style]}>
       <HintCallout
         controlWidth={controlWidth}
         entrance={entrance}
-        isHidden={isHidden}
+        isHidden={isOpen == false}
         message={message}
         onCalloutTap={handleCalloutTap}
       />
@@ -330,9 +321,7 @@ function isObjectHost(host: unknown): host is object {
     return false
   }
 
-  const isObject = typeof host == 'object'
-
-  if (isObject == false) {
+  if (typeof host != 'object') {
     return false
   }
 
@@ -342,14 +331,12 @@ function isObjectHost(host: unknown): host is object {
 function isPageTarget(host: object): host is PageTarget {
   const addListener = pickMember(host, 'addEventListener')
   const removeListener = pickMember(host, 'removeEventListener')
-  const canAdd = typeof addListener == 'function'
-  const canRemove = typeof removeListener == 'function'
 
-  if (canAdd == false) {
+  if (typeof addListener != 'function') {
     return false
   }
 
-  if (canRemove == false) {
+  if (typeof removeListener != 'function') {
     return false
   }
 
@@ -359,15 +346,12 @@ function isPageTarget(host: object): host is PageTarget {
 function findPageTarget(): PageTarget | null {
   const host: object = globalThis
   const documentHost = pickMember(host, 'document')
-  const isDocumentObject = isObjectHost(documentHost)
 
-  if (isDocumentObject == false) {
+  if (isObjectHost(documentHost) == false) {
     return null
   }
 
-  const isTarget = isPageTarget(documentHost)
-
-  if (isTarget == false) {
+  if (isPageTarget(documentHost) == false) {
     return null
   }
 

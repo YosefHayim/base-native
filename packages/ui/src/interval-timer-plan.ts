@@ -161,9 +161,8 @@ export function findEarlierStart(
   const place = findPlace(steps, passedSeconds)
   const secondsIntoStep = passedSeconds - place.startsAt
   const stepBefore = steps[place.index - 1]
-  const isJustStarted = secondsIntoStep < JUST_STARTED_SECONDS
 
-  if (isJustStarted && stepBefore != null) {
+  if (secondsIntoStep < JUST_STARTED_SECONDS && stepBefore != null) {
     return place.startsAt - stepBefore.seconds
   }
 

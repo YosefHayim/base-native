@@ -137,9 +137,7 @@ export function Envelope({
   }
 
   function handlePress() {
-    const isNowOpen = isOpen == false
-
-    changeOpen(isNowOpen)
+    changeOpen(isOpen == false)
   }
 
   function movePressDepth(depth: number) {

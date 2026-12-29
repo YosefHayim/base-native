@@ -37,9 +37,8 @@ export function FileIcon({
   const design = useDesign()
   const colors = pickFileColors(design)
   const artwork = readFileArtwork(kind, variant, colors)
-  const isMissing = artwork == null
 
-  if (isMissing) {
+  if (artwork == null) {
     return null
   }
 

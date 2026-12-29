@@ -108,9 +108,8 @@ function DialogFace({ layout, ...face }: DialogFaceProps): ReactElement {
 
 function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
   const looks = useLooks(describeLooks)
-  const isCloseHidden = isShown == false
 
-  if (isCloseHidden) {
+  if (isShown == false) {
     return null
   }
 
@@ -147,9 +146,8 @@ export function Dialog({
   const [headingLine, setHeadingLine] = useState(NOT_MEASURED)
   const [footerLine, setFooterLine] = useState(NOT_MEASURED)
   const isOpenRef = useRef(isOpen)
-  const isReadyToMount = shouldMountNow(isOpen, isMounted)
 
-  if (isReadyToMount) {
+  if (shouldMountNow(isOpen, isMounted)) {
     setIsMounted(true)
   }
 
@@ -164,18 +162,14 @@ export function Dialog({
           return
         }
 
-        const isStillOpen = isOpenRef.current
-
-        if (isStillOpen) {
+        if (isOpenRef.current) {
           return
         }
 
         setIsMounted(false)
       }
 
-      const isOpening = isOpen
-
-      if (isOpening) {
+      if (isOpen) {
         Animated.timing(fade, {
           toValue: 1,
           duration: DIALOG_FADE_MILLISECONDS * fadeScale,
@@ -299,8 +293,6 @@ function readLine(event: LayoutChangeEvent) {
 
 const NOT_MEASURED = { top: 0, bottom: 0 }
 const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
 const MESSAGE_LINE_HEIGHT = 21
 
 function describeLooks(design: Design) {
@@ -366,8 +358,8 @@ function describeLooks(design: Design) {
     cardHorizontal: {
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: tightEdge,
-      padding: tightEdge,
+      gap: 0,
+      padding: 0,
       overflow: 'hidden',
     },
     plate: {
@@ -375,7 +367,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.secondary,
     },
     side: {
-      flex: sideFill,
+      flex: 1,
       gap: design.dialogGap,
       padding: design.dialogPadding,
     },
@@ -387,15 +379,11 @@ function describeLooks(design: Design) {
 type Looks = ReturnType<typeof describeLooks>
 
 function shouldMountNow(isOpen: boolean, isMounted: boolean) {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
+  if (isOpen == false) {
     return false
   }
 
-  const isAlreadyMounted = isMounted
-
-  if (isAlreadyMounted) {
+  if (isMounted) {
     return false
   }
 

@@ -18,9 +18,8 @@ interface KbdGroupProps {
 
 function KbdLabel({ children }: KbdProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.label}>{children}</Text>
   }
 

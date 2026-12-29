@@ -520,7 +520,6 @@ export function DocumentViewer({
   }
 
   function scrollDownTo(down: number, isNear: boolean) {
-    const isAnimated = isNear && isMotionReduced == false
     const lowest = Math.max(layout.height - desk.height, 0)
     const target = Math.min(Math.max(down, 0), lowest)
 
@@ -529,7 +528,10 @@ export function DocumentViewer({
       waitingOffset.current = { ...waitingOffset.current, down: target }
     }
 
-    downRef.current?.scrollTo({ y: target, animated: isAnimated })
+    downRef.current?.scrollTo({
+      y: target,
+      animated: isNear && isMotionReduced == false,
+    })
   }
 
   // A page nearby is scrolled to. A far one is there at once.
