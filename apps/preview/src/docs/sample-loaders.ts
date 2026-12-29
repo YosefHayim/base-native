@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 
 type LoadSample = () => Promise<ComponentType>
 
