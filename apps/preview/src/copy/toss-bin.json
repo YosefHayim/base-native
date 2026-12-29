@@ -90,7 +90,7 @@
     },
     {
       "name": "onTossedIdsChange",
-      "kind": "(tossedIds: readonly string[]) => void",
+      "kind": "(tossedIds: string[]) => void",
       "notes": "Runs when a thing goes in or comes back out. Delete nothing here: people pull things back out."
     },
     {
@@ -101,7 +101,7 @@
     {
       "name": "labels",
       "kind": "object",
-      "notes": "Your own words: emptyBin, countInBin, toss, takeBack, isInBin and isBack. The ones you leave out follow the language of the app."
+      "notes": "Your own words: emptyBin, countInBin, toss, takeBack, tossedNews and backNews. The ones you leave out follow the language of the app."
     },
     {
       "name": "disabled",

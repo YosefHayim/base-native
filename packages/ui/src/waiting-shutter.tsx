@@ -44,7 +44,7 @@ interface WaitingShutterWords {
   staysClosed: (name: string) => string
   closedNote: string
   waitAgain: string
-  isOpen: (name: string) => string
+  openNews: (name: string) => string
 }
 
 const englishWords = {
@@ -63,7 +63,7 @@ const englishWords = {
   closedNote: 'Take your time',
   waitAgain: 'Open after a wait',
   // Only heard, with a screen reader.
-  isOpen(name: string) {
+  openNews(name: string) {
     return `${name} is open`
   },
 }
@@ -249,7 +249,7 @@ export function WaitingShutter({
   let news = title
 
   if (isOpen) {
-    news = words.isOpen(name)
+    news = words.openNews(name)
   }
 
   // Not every second: a screen reader would never be quiet.

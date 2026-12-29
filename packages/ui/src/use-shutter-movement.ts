@@ -185,7 +185,12 @@ export function useShutterMovement({
       useNativeDriver: canUseNativeDriver(),
     })
 
-    fall.start(onRest)
+    // Caught again while it falls, it is still in the hand.
+    fall.start(function endFall({ finished }) {
+      if (finished) {
+        onRest()
+      }
+    })
   }
 
   return { firstGap, gap, cover, signLean, hold, pull, fallBack }

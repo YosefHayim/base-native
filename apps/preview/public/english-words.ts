@@ -2325,6 +2325,10 @@ export const language = createLanguage({
       },
       topicSpoken: '{topic}, {reviews}, {percent} of them happy',
     },
+    rippleCode: {
+      // Only heard, with a screen reader.
+      qrCode: 'QR code',
+    },
     runSplits: {
       unit: 'km',
       whole: 'Whole run',
@@ -2526,6 +2530,11 @@ export const language = createLanguage({
     showMore: {
       showMore: 'Show more',
       showLess: 'Show less',
+    },
+    shutterWheel: {
+      // Only heard, with a screen reader.
+      start: 'Start',
+      stop: 'Stop',
     },
     sidebar: {
       // Only heard, with a screen reader.
@@ -2855,6 +2864,25 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       time: 'Time',
     },
+    tossBin: {
+      emptyBin: 'The bin is empty',
+      countInBin(count: number) {
+        return `${count} in the bin`
+      },
+      // Only heard, with a screen reader.
+      toss(name: string) {
+        return `Toss ${name}`
+      },
+      takeBack(name: string) {
+        return `Take ${name} back out`
+      },
+      tossedNews(name: string) {
+        return `${name} is in the bin`
+      },
+      backNews(name: string) {
+        return `${name} is back`
+      },
+    },
     treemap: {
       tooSmall: 'Too small for a name',
       empty: 'Nothing to show yet',
@@ -3031,6 +3059,26 @@ export const language = createLanguage({
       positionInNote: 'Place in the note',
       trimStart: 'Start of the note',
       trimEnd: 'End of the note',
+    },
+    waitingShutter: {
+      question(name: string) {
+        return `Do you still want ${name}?`
+      },
+      opensIn(seconds: number) {
+        return `Opens in ${seconds} s`
+      },
+      notNow: 'Not now',
+      pullHint: 'Or pull the shutter down',
+      pushHint: 'Or push the shutter up',
+      staysClosed(name: string) {
+        return `${name} stays closed`
+      },
+      closedNote: 'Take your time',
+      waitAgain: 'Open after a wait',
+      // Only heard, with a screen reader.
+      openNews(name: string) {
+        return `${name} is open`
+      },
     },
     waveProgress: {
       // Only heard, with a screen reader.

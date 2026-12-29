@@ -68,12 +68,12 @@
     },
     {
       "name": "status",
-      "kind": "'waiting' | 'open' | 'shut'",
+      "kind": "waiting | open | shut",
       "notes": "Where the shutter is, when your app keeps it."
     },
     {
       "name": "defaultStatus",
-      "kind": "'waiting' | 'open' | 'shut'",
+      "kind": "waiting | open | shut",
       "notes": "Where it starts, when the shutter keeps it. Default waiting."
     },
     {
@@ -84,7 +84,7 @@
     {
       "name": "labels",
       "kind": "object",
-      "notes": "Your own words: question, opensIn, notNow, pullHint, pushHint, staysClosed, closedNote, waitAgain and isOpen. The ones you leave out follow the language of the app."
+      "notes": "Your own words: question, opensIn, notNow, pullHint, pushHint, staysClosed, closedNote, waitAgain and openNews. The ones you leave out follow the language of the app."
     },
     {
       "name": "style",

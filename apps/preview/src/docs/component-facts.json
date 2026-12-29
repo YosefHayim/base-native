@@ -352,7 +352,7 @@
       "needsSvg": true
     },
     "npx touchmade add dial": {
-      "files": 24,
+      "files": 25,
       "kilobytes": 113,
       "needsSvg": true
     },
@@ -1156,6 +1156,11 @@
       "kilobytes": 174,
       "needsSvg": true
     },
+    "npx touchmade add ripple-code": {
+      "files": 28,
+      "kilobytes": 142,
+      "needsSvg": true
+    },
     "npx touchmade add rotating-words": {
       "files": 28,
       "kilobytes": 111,
@@ -1279,6 +1284,11 @@
     "npx touchmade add show-more": {
       "files": 27,
       "kilobytes": 103,
+      "needsSvg": true
+    },
+    "npx touchmade add shutter-wheel": {
+      "files": 31,
+      "kilobytes": 124,
       "needsSvg": true
     },
     "npx touchmade add sidebar": {
@@ -1516,6 +1526,11 @@
       "kilobytes": 166,
       "needsSvg": false
     },
+    "npx touchmade add toss-bin": {
+      "files": 31,
+      "kilobytes": 141,
+      "needsSvg": true
+    },
     "npx touchmade add trace": {
       "files": 26,
       "kilobytes": 105,
@@ -1589,6 +1604,11 @@
     "npx touchmade add voice-orb": {
       "files": 21,
       "kilobytes": 87,
+      "needsSvg": true
+    },
+    "npx touchmade add waiting-shutter": {
+      "files": 57,
+      "kilobytes": 247,
       "needsSvg": true
     },
     "npx touchmade add wave-progress": {

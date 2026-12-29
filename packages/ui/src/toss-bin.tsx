@@ -65,8 +65,8 @@ interface TossBinWords {
   countInBin: (count: number) => string
   toss: (name: string) => string
   takeBack: (name: string) => string
-  isInBin: (name: string) => string
-  isBack: (name: string) => string
+  tossedNews: (name: string) => string
+  backNews: (name: string) => string
 }
 
 const englishWords = {
@@ -81,10 +81,10 @@ const englishWords = {
   takeBack(name: string) {
     return `Take ${name} back out`
   },
-  isInBin(name: string) {
+  tossedNews(name: string) {
     return `${name} is in the bin`
   },
-  isBack(name: string) {
+  backNews(name: string) {
     return `${name} is back`
   },
 }
@@ -94,7 +94,7 @@ interface TossBinProps {
   tossedIds?: readonly string[]
   defaultTossedIds?: readonly string[]
   // The last one lies on top.
-  onTossedIdsChange?: (tossedIds: readonly string[]) => void
+  onTossedIdsChange?: (tossedIds: string[]) => void
   renderThing?: (thing: TossBinThing) => ReactNode
   labels?: SomeWords<TossBinWords>
   disabled?: boolean
@@ -182,7 +182,7 @@ export function TossBin({
     swing.start()
   }
 
-  function changeTossedIds(nextIds: readonly string[]) {
+  function changeTossedIds(nextIds: string[]) {
     setOwnTossedIds(nextIds)
     onTossedIdsChange?.(nextIds)
   }
@@ -203,7 +203,7 @@ export function TossBin({
     const ballPose = findBallPose(tossedThings.length)
 
     changeTossedIds([...chosenIds, thing.id])
-    setNews(words.isInBin(thing.name))
+    setNews(words.tossedNews(thing.name))
 
     if (slot == null) {
       return
@@ -230,7 +230,7 @@ export function TossBin({
         return id != thing.id
       }),
     )
-    setNews(words.isBack(thing.name))
+    setNews(words.backNews(thing.name))
     flyToSlot(thing, from, 46)
   }
 
