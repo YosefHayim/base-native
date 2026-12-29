@@ -583,7 +583,6 @@ const HANDLE_THICKNESS = 1
 // A finger never holds quite still while it presses.
 const SMALLEST_MOVE = 4
 
-const handleLayer = 1
 const GRAB_REACH = 8
 
 function describeLooks(design: Design) {
@@ -610,7 +609,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
     },
     handle: {
-      zIndex: handleLayer,
+      zIndex: 1,
       flexGrow: 0,
       flexShrink: 0,
       backgroundColor: design.border,

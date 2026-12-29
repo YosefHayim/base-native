@@ -190,9 +190,7 @@ export function Metric({
   )
 }
 
-const cardBorderWidth = 1
 const cardMaxWidth = 320
-const copyFlex = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -208,14 +206,14 @@ function describeLooks(design: Design) {
       width: '100%',
       maxWidth: cardMaxWidth,
       padding: design.dialogPadding,
-      borderWidth: cardBorderWidth,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusLarge,
       backgroundColor: design.card,
     },
     copy: {
-      flexGrow: copyFlex,
-      flexShrink: copyFlex,
+      flexGrow: 1,
+      flexShrink: 1,
       minWidth: 0,
       gap: design.captionGap,
     },
@@ -226,7 +224,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
     },
     label: {
-      flexShrink: copyFlex,
+      flexShrink: 1,
       color: design.mutedForeground,
       fontSize: design.labelSize,
     },
