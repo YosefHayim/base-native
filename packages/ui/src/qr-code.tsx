@@ -22,8 +22,7 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   const design = useDesign()
   const side = readQrCodeSide(size)
   const modules = readQrModules(text)
-  const quietModules = 4
-  const drawnModules = modules.side + quietModules * 2
+  const drawnModules = modules.side + QUIET_MODULES * 2
   const cells: QrCell[] = []
 
   for (let y = 0; y < modules.dark.length; y += 1) {
@@ -43,8 +42,8 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
 
       cells.push({
         key: `${x}-${y}`,
-        x: x + quietModules,
-        y: y + quietModules,
+        x: x + QUIET_MODULES,
+        y: y + QUIET_MODULES,
       })
     }
   }
@@ -82,7 +81,10 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   )
 }
 
-function readQrCodeSide(size: QrCodeSize): number {
+// A camera finds the code by the empty edge around it, this many squares wide.
+export const QUIET_MODULES = 4
+
+export function readQrCodeSide(size: QrCodeSize): number {
   switch (size) {
     case 'sm':
       return 96

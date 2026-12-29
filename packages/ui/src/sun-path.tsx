@@ -1,14 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import {
-  type AccessibilityActionEvent,
-  Animated,
-  Easing,
-  type GestureResponderEvent,
-  type KeyDownEvent,
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -24,23 +18,20 @@ import {
   useNumberEffect,
 } from './moving-number'
 import {
-  dragSun,
   keepInDay,
-  LAST_MINUTE,
   measureSunHeight,
   type PlacedLabel,
   placeAcross,
   placeLabels,
-  readKeyedMinute,
-  readTappedMinute,
   type SunPathMark,
   writeTime,
 } from './sun-path-day'
 import { pickSkyLight } from './sun-path-light'
 import { SunPathSky } from './sun-path-sky'
 import { Text } from './text'
+import { useGlidingMinute } from './use-gliding-minute'
+import { useMinuteSlider } from './use-minute-slider'
 import { useOwnValue } from './use-own-value'
-import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -83,12 +74,6 @@ interface SunPathProps {
   formatTime?: (minute: number) => string
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
-}
-
-interface SunTouch {
-  startX: number
-  startMinute: number
-  hasMoved: boolean
 }
 
 interface MarkLabelsProps {
@@ -135,18 +120,26 @@ export function SunPath({
     timeOfDay: label ?? passedWords?.timeOfDay,
   })
   const direction = useDirection()
-  const [currentMinute, setCurrentMinute] = useOwnValue(
+  const [currentMinute, changeMinute] = useOwnValue(
     value,
     defaultValue,
     onValueChange,
   )
   const [width, setWidth] = useState(FIRST_WIDTH)
-  const [isDragging, setIsDragging] = useState(false)
-  const touch = useRef<SunTouch | null>(null)
 
   const minute = keepInDay(currentMinute)
-  const shownMinute = useGlidingMinute(minute, isDragging)
   const spokenTime = formatTime(minute)
+
+  const { isDragging, sliderSettings } = useMinuteSlider({
+    minute,
+    step,
+    width,
+    isRightToLeft: direction == 'rtl',
+    label: words.timeOfDay,
+    spokenMoment: spokenTime,
+    onMinuteChange: changeMinute,
+  })
+  const shownMinute = useGlidingMinute(minute, isDragging)
 
   // The plain time runs along with the sun. A moving one goes there by itself.
   function pickWrittenMinute() {
@@ -171,130 +164,6 @@ export function SunPath({
   function rememberWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
   }
-
-  function changeMinute(nextMinute: number) {
-    const keptMinute = keepInDay(nextMinute)
-
-    if (keptMinute == minute) {
-      return
-    }
-
-    setCurrentMinute(keptMinute)
-  }
-
-  function moveToStep(nextMinute: number) {
-    changeMinute(Math.round(nextMinute / step) * step)
-  }
-
-  function canDrag() {
-    return isDraggable
-  }
-
-  function startTouch(event: GestureResponderEvent) {
-    touch.current = {
-      startX: event.nativeEvent.pageX,
-      startMinute: minute,
-      hasMoved: false,
-    }
-  }
-
-  function followFinger(event: GestureResponderEvent) {
-    if (touch.current == null) {
-      return
-    }
-
-    const movedX = event.nativeEvent.pageX - touch.current.startX
-
-    if (Math.abs(movedX) >= SHORTEST_DRAG) {
-      touch.current.hasMoved = true
-      setIsDragging(true)
-    }
-
-    if (touch.current.hasMoved == false) {
-      return
-    }
-
-    moveToStep(
-      dragSun({
-        startMinute: touch.current.startMinute,
-        movedX,
-        width,
-        direction,
-      }),
-    )
-  }
-
-  // A press without a drag brings the sun to the finger.
-  function finishTouch(event: GestureResponderEvent) {
-    const isPress = touch.current?.hasMoved == false
-
-    endTouch()
-
-    if (isPress) {
-      const pressedX = event.nativeEvent.locationX
-
-      moveToStep(readTappedMinute(pressedX, width, direction))
-    }
-  }
-
-  function endTouch() {
-    touch.current = null
-    setIsDragging(false)
-  }
-
-  // Until the sun moves, the page may still take the finger to scroll.
-  function letPageScroll() {
-    return touch.current?.hasMoved != true
-  }
-
-  function handleKeyDown(event: KeyDownEvent) {
-    const nextMinute = readKeyedMinute({
-      key: event.nativeEvent.key,
-      minute,
-      step,
-      direction,
-    })
-
-    if (nextMinute == null) {
-      return
-    }
-
-    // The arrow keys would also scroll the page.
-    event.preventDefault()
-    changeMinute(nextMinute)
-  }
-
-  function handleAccessibilityAction(event: AccessibilityActionEvent) {
-    switch (event.nativeEvent.actionName) {
-      case 'increment':
-        changeMinute(minute + SPOKEN_STEP)
-        return
-
-      case 'decrement':
-        changeMinute(minute - SPOKEN_STEP)
-    }
-  }
-
-  const sliderSettings = {
-    accessibilityActions: ADJUST_ACTIONS,
-    accessibilityLabel: words.timeOfDay,
-    accessibilityRole: 'adjustable',
-    accessibilityValue: {
-      min: 0,
-      max: LAST_MINUTE,
-      now: minute,
-      text: spokenTime,
-    },
-    onAccessibilityAction: handleAccessibilityAction,
-    onKeyDown: handleKeyDown,
-    onResponderGrant: startTouch,
-    onResponderMove: followFinger,
-    onResponderRelease: finishTouch,
-    onResponderTerminate: endTouch,
-    onResponderTerminationRequest: letPageScroll,
-    onStartShouldSetResponder: canDrag,
-    tabIndex: 0,
-  } as const
 
   const pictureSettings = {
     accessibilityLabel: `${words.timeOfDay}, ${spokenTime}`,
@@ -462,60 +331,7 @@ function LabelLines({ spots, labels, width, direction }: LabelLinesProps) {
   )
 }
 
-// The sun glides to a far hour, but stays under a finger without any delay.
-function useGlidingMinute(minute: number, isDragging: boolean): number {
-  const isMotionReduced = useReducedMotion()
-  const timeScale = useTimeScale()
-  const [glidedMinute, setGlidedMinute] = useState(minute)
-  const glide = useAnimatedValue(minute)
-
-  const isAtOnce = isDragging || isMotionReduced
-
-  useEffect(
-    function followGlide() {
-      const listener = glide.addListener(function showGlide(moment) {
-        setGlidedMinute(moment.value)
-      })
-
-      return function stopFollowing() {
-        glide.removeListener(listener)
-      }
-    },
-    [glide],
-  )
-
-  useEffect(
-    function moveSun() {
-      if (isAtOnce) {
-        glide.setValue(minute)
-        return
-      }
-
-      const gliding = Animated.timing(glide, {
-        toValue: minute,
-        duration: GLIDE_MILLISECONDS * timeScale,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      })
-
-      gliding.start()
-
-      return function stopGliding() {
-        gliding.stop()
-      }
-    },
-    [glide, isAtOnce, minute, timeScale],
-  )
-
-  if (isAtOnce) {
-    return minute
-  }
-
-  return glidedMinute
-}
-
 const NO_MARKS: readonly SunPathMark[] = []
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 const SIZES = {
   sm: { height: 132, sunRadius: 8 },
@@ -525,9 +341,6 @@ const SIZES = {
 
 // A page made on a server has no width yet. The real one follows at once.
 const FIRST_WIDTH = 320
-const SHORTEST_DRAG = 4
-const SPOKEN_STEP = 30
-const GLIDE_MILLISECONDS = 480
 const TIME_WIDTH = 72
 const TIME_MARGIN = 4
 const LINES_HEIGHT = 14

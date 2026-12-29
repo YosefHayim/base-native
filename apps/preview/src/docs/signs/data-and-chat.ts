@@ -164,6 +164,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ y: 4 }),
   },
+  // A buoy that rides on the waves.
+  'tide-chart': {
+    still: [
+      line(
+        'M3 18c1.5-1.500 3-1.500 4.500 0s3 1.500 4.500 0 3-1.500 4.500 0 3 1.500 4.500 0',
+      ),
+    ],
+    moving: [line('M10.500 5h3l2.250 9h-7.500zM12 2.750V5')],
+    movement: slide({ y: 2 }),
+  },
   'journey-line': {
     still: [line('M8.5 17L6 20.75M15.5 17l2.5 3.75')],
     moving: [
@@ -186,6 +196,11 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   'streak-map': {
     moving: readKitShapes('flame'),
     movement: growFrom({ x: 12, y: 20 }),
+  },
+  'task-to-hour': {
+    still: [line('M12 4.5h9M12 12h9M12 19.5h9')],
+    moving: [box({ x: 3, y: 8.25, width: 12, height: 7.5, corner: 2 })],
+    movement: arriveFrom({ x: -6, y: -5 }),
   },
   'day-agenda': {
     still: [

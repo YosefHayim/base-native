@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { pixelsScene } from 'touchmade/pixels-scene'
+import type { PageSquare } from 'touchmade/theme-scene'
 import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 import { PAGE_HEIGHT, PAGE_WIDTH, paintSmallPage } from './painted-page'
@@ -258,12 +259,13 @@ async function showSquaresOfPage() {
   page.style.cssText = 'position: fixed; inset: 0; background: red'
   document.body.append(page)
 
-  const painter = pixelsScene.squarePainter
+  const painter = pixelsScene.pagePainter
   const pixels = painter?.readPage({
     parts: [page],
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
     background: 'white',
+    sharpness: 1,
   })
   const canvas = document.createElement('canvas')
 
@@ -271,25 +273,24 @@ async function showSquaresOfPage() {
   canvas.width = PAGE_WIDTH
   canvas.height = PAGE_HEIGHT
 
-  if (painter == null || pixels == null) {
+  if (painter == null || pixels instanceof Map == false) {
     throw new Error('The pixel scene could not read the page')
   }
 
   const [smallestSize] = [...pixels.keys()]
+  const square: PageSquare = {
+    page: 'old',
+    pixelSize: smallestSize,
+    left: 24,
+    top: 24,
+    size: 24,
+    grown: 0.5,
+    lift: 0,
+  }
 
-  painter.drawSquares(
+  painter.drawPicture(
     canvas,
-    [
-      {
-        page: 'old',
-        pixelSize: smallestSize ?? 1,
-        left: 24,
-        top: 24,
-        size: 24,
-        grown: 0.5,
-        lift: 0,
-      },
-    ],
+    { pieces: [], art: [], squares: [square] },
     { old: pixels, new: null },
   )
 

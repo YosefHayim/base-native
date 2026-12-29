@@ -1,0 +1,78 @@
+{
+  "title": "Flying progress",
+  "description": "The ring of a download or an export leaves its button and flies to the place where the result will be. It fills up there and closes into a check mark with a count.",
+  "showcaseTitle": "Summer in Sines",
+  "showcaseLine": "Shared by Inês",
+  "showcaseTarget": "Downloads",
+  "showcaseDownload": "Download",
+  "showcaseFiles": {
+    "film": { "name": "Summer film", "size": "214 MB" },
+    "poster": { "name": "Poster", "size": "18 MB" },
+    "voice": { "name": "Voice track", "size": "Made for you" }
+  },
+  "wayTitle": "The way",
+  "wayNote": "FlyingProgressStart goes around the button, FlyingProgressTarget stands where the result will be. A job with the startId of a button flies from there once. With less motion the ring is at the target right away.",
+  "tabName": "Down to a tab",
+  "tabApi": "showsLabel",
+  "tabExport": "Export film",
+  "tabJob": "Summer film",
+  "tabs": { "edit": "Edit", "exports": "Exports" },
+  "failName": "One that fails",
+  "failApi": "onRetry={retry}",
+  "failExport": "Render poster",
+  "failJob": "Poster",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={hebrewWords}",
+  "hebrewExport": "ייצוא הסרט",
+  "hebrewJob": "הסרט מהקיץ",
+  "hebrewTabs": { "edit": "עריכה", "exports": "ייצואים" },
+  "targetTitle": "At the target",
+  "targetNote": "Jobs that ran before the screen opened stand here without a flight. Several share one ring. When only failed ones are left, a press tries them again, otherwise it opens the target.",
+  "idleName": "Nothing to show",
+  "idleApi": "jobs={[]}",
+  "oneName": "One runs",
+  "oneApi": "progress: 0.62",
+  "unknownName": "Nobody knows how far",
+  "unknownApi": "progress: null",
+  "severalName": "Three share a ring",
+  "severalApi": "status: 'running'",
+  "readyName": "Three are ready",
+  "readyApi": "status: 'done'",
+  "brokenName": "Failed",
+  "brokenApi": "status: 'failed'",
+  "installCommand": "npx touchmade add flying-progress",
+  "manualImport": "import {\n  FlyingProgress,\n  FlyingProgressStart,\n  FlyingProgressTarget,\n} from 'touchmade/flying-progress'",
+  "codeSample": "import { Button } from 'touchmade/button'\nimport {\n  FlyingProgress,\n  FlyingProgressStart,\n  FlyingProgressTarget,\n  type ProgressJob,\n} from 'touchmade/flying-progress'\n\ninterface ExportScreenProps {\n  // From your app: what runs, what is ready and what failed.\n  jobs: ProgressJob[]\n  startExport: (startId: string) => void\n  retryExport: (jobId: string) => void\n  openExports: () => void\n}\n\nexport function ExportScreen({\n  jobs,\n  startExport,\n  retryExport,\n  openExports,\n}: ExportScreenProps) {\n  function handleExport() {\n    startExport('export-film')\n  }\n\n  return (\n    <FlyingProgress jobs={jobs} onRetry={retryExport}>\n      <FlyingProgressTarget\n        icon=\"folder\"\n        label=\"Exports\"\n        onPress={openExports}\n      />\n\n      <FlyingProgressStart id=\"export-film\">\n        <Button label=\"Export film\" onPress={handleExport} />\n      </FlyingProgressStart>\n    </FlyingProgress>\n  )\n}",
+  "api": [
+    {
+      "name": "jobs",
+      "kind": "ProgressJob[]",
+      "notes": "Everything that runs, is ready or failed: id, name, status (running, done or failed), progress from 0 to 1 or null, and startId for the button it flies from. Take a job out once somebody has seen it. Required."
+    },
+    {
+      "name": "onRetry",
+      "kind": "(jobId: string) => void",
+      "notes": "Runs for each failed job when somebody presses the target and only failed jobs are left. While another job runs or is ready, a press opens the target. Without onRetry it always does."
+    },
+    {
+      "name": "icon",
+      "kind": "IconName",
+      "notes": "What the ring carries on its way. Default file."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The screen it flies over. FlyingProgressStart with an id goes around each button. FlyingProgressTarget takes a label, an icon, onPress and showsLabel. Required."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<FlyingProgressWords>",
+      "notes": "Your own words for what a screen reader says. Default in English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout for the screen, such as flex: 1."
+    }
+  ]
+}

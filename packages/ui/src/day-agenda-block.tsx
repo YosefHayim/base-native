@@ -54,6 +54,8 @@ interface AgendaBlockProps {
   isPast: boolean
   isChangeable: boolean
   isPressable: boolean
+  isGap: boolean
+  isFocused: boolean
   stepCount: number
   words: AgendaWords
   hintId: string
@@ -65,6 +67,8 @@ interface AgendaBlockProps {
 }
 
 const SETTLE_MILLISECONDS = 220
+// The gap has to keep up with the finger from step to step.
+const GAP_MILLISECONDS = 90
 const LIFT_SCALE = 1.02
 const BLOCK_GAP = 2
 const LANE_GAP = 3
@@ -90,6 +94,8 @@ export function AgendaBlock({
   isPast,
   isChangeable,
   isPressable,
+  isGap,
+  isFocused,
   stepCount,
   words,
   hintId,
@@ -101,8 +107,8 @@ export function AgendaBlock({
 }: AgendaBlockProps) {
   const looks = useLooks(describeBlockLooks)
   const blockRef = useRef<ComponentRef<typeof View>>(null)
-  const isHeld = heldGrip != null
-  const placeStyle = useBlockPlace(frame, isHeld)
+  const isHeld = heldGrip != null && isGap == false
+  const placeStyle = useBlockPlace(frame, isHeld, pickSettleTime(isGap))
   const variantLooks = pickVariantLooks(event, isPast, looks)
 
   const innerHeight = frame.height - BLOCK_GAP
@@ -130,6 +136,15 @@ export function AgendaBlock({
       }
     },
     [stepCount],
+  )
+
+  useLayoutEffect(
+    function takeFocus() {
+      if (isFocused && Platform.OS == 'web') {
+        blockRef.current?.focus()
+      }
+    },
+    [isFocused],
   )
 
   function handleKeyDown(keyEvent: KeyDownEvent) {
@@ -229,10 +244,23 @@ export function AgendaBlock({
           variantLooks.block,
           isTouchable && looks.touchable,
           isHeld && looks.heldBlock,
+          isGap && looks.gapBlock,
         ]}
         {...(isTouchable && buttonParts)}
       >
-        <View style={[looks.bar, variantLooks.bar]} />
+        {isGap && (
+          <Text
+            aria-hidden
+            maxFontSizeMultiplier={1.1}
+            numberOfLines={1}
+            style={looks.gapTime}
+          >
+            {isNarrow && startWords}
+            {isNarrow == false && timeWords}
+          </Text>
+        )}
+
+        <View style={[looks.bar, variantLooks.bar, isGap && looks.unseen]} />
 
         <View
           aria-hidden
@@ -240,6 +268,7 @@ export function AgendaBlock({
             looks.words,
             hasRoomAbove && looks.wordsWithRoom,
             hasTimeLine == false && looks.wordsInOneLine,
+            isGap && looks.unseen,
           ]}
         >
           <Text
@@ -273,7 +302,7 @@ export function AgendaBlock({
         </View>
       </View>
 
-      {isChangeable && (
+      {isChangeable && isGap == false && (
         <View
           accessibilityLabel={`${words.end}, ${event.title}`}
           accessibilityRole="adjustable"
@@ -299,7 +328,11 @@ export function AgendaBlock({
 
 // A held event is where the finger is. One that was let go, or was moved by the
 // app, goes to its place.
-function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
+function useBlockPlace(
+  frame: BlockFrame,
+  isHeld: boolean,
+  settleMilliseconds: number,
+) {
   const timeScale = useTimeScale()
   const top = useAnimatedValue(frame.top)
   const height = useAnimatedValue(frame.height)
@@ -318,7 +351,7 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
       function settle(place: Animated.Value, toValue: number) {
         return Animated.timing(place, {
           toValue,
-          duration: SETTLE_MILLISECONDS * timeScale,
+          duration: settleMilliseconds * timeScale,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: false,
         })
@@ -344,6 +377,7 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
       start,
       share,
       timeScale,
+      settleMilliseconds,
     ],
   )
 
@@ -371,6 +405,14 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
 }
 
 const SHARE_TO_PERCENT = { inputRange: [0, 1], outputRange: ['0%', '100%'] }
+
+function pickSettleTime(isGap: boolean): number {
+  if (isGap) {
+    return GAP_MILLISECONDS
+  }
+
+  return SETTLE_MILLISECONDS
+}
 
 function pickScale(isHeld: boolean): number {
   if (isHeld) {
@@ -502,6 +544,25 @@ function describeBlockLooks(design: Design) {
     },
     heldBlock: {
       boxShadow: `0 0 0 1px ${design.border}, ${design.panelShadow}`,
+    },
+    // A place cut into the day, waiting for the event that is in a hand.
+    gapBlock: {
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      borderWidth: 0,
+      backgroundColor: design.accent,
+      boxShadow: `inset 0 0 0 1.5px ${design.input}, inset 0 3px 6px rgba(0, 0, 0, 0.14)`,
+    },
+    gapTime: {
+      paddingHorizontal: 10,
+      color: design.foreground,
+      fontSize: 13,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 16,
+    },
+    unseen: {
+      display: 'none',
     },
     primaryBlock: {
       backgroundColor: design.primary,

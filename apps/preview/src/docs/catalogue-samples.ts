@@ -86,6 +86,7 @@ import { DocumentViewerSample } from './samples/document-viewer-sample'
 import { DotGlobeSample } from './samples/dot-globe-sample'
 import { DotSample } from './samples/dot-sample'
 import { DoubleTapLikeSample } from './samples/double-tap-like-sample'
+import { DropToAddSample } from './samples/drop-to-add-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EclipseSample } from './samples/eclipse-sample'
 import { EditProfileScreenSample } from './samples/edit-profile-screen-sample'
@@ -114,9 +115,11 @@ import { FloatingToolbarSample } from './samples/floating-toolbar-sample'
 import { FlockSample } from './samples/flock-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
 import { FlyingCommentsSample } from './samples/flying-comments-sample'
+import { FlyingProgressSample } from './samples/flying-progress-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
+import { FrozenCardSample } from './samples/frozen-card-sample'
 import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
 import { GiftCardSample } from './samples/gift-card-sample'
@@ -187,6 +190,7 @@ import { MoneyFieldSample } from './samples/money-field-sample'
 import { MoneyFlowSample } from './samples/money-flow-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
+import { MoonDialSample } from './samples/moon-dial-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
 import { MovingBackgroundSample } from './samples/moving-background-sample'
 import { MultiSelectSample } from './samples/multi-select-sample'
@@ -207,6 +211,7 @@ import { OrderTrackingScreenSample } from './samples/order-tracking-screen-sampl
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
 import { ParallaxHeaderSample } from './samples/parallax-header-sample'
+import { PassportStampsSample } from './samples/passport-stamps-sample'
 import { PasswordFieldSample } from './samples/password-field-sample'
 import { PaywallScreenSample } from './samples/paywall-screen-sample'
 import { PeekSample } from './samples/peek-sample'
@@ -234,6 +239,7 @@ import { ProgressStepsSample } from './samples/progress-steps-sample'
 import { ProjectTimelineSample } from './samples/project-timeline-sample'
 import { PromptSuggestionsSample } from './samples/prompt-suggestions-sample'
 import { PullToRefreshSample } from './samples/pull-to-refresh-sample'
+import { PunchCardSample } from './samples/punch-card-sample'
 import { QrCodeSample } from './samples/qr-code-sample'
 import { QuestionnaireSample } from './samples/questionnaire-sample'
 import { QuestionsScreenSample } from './samples/questions-screen-sample'
@@ -248,6 +254,7 @@ import { ReorderListSample } from './samples/reorder-list-sample'
 import { ReplyActionsSample } from './samples/reply-actions-sample'
 import { ResizableSample } from './samples/resizable-sample'
 import { ReviewSummarySample } from './samples/review-summary-sample'
+import { RippleCodeSample } from './samples/ripple-code-sample'
 import { RotatingWordsSample } from './samples/rotating-words-sample'
 import { RunSplitsSample } from './samples/run-splits-sample'
 import { SandPlateSample } from './samples/sand-plate-sample'
@@ -273,6 +280,8 @@ import { ShareSheetSample } from './samples/share-sheet-sample'
 import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
 import { ShowMoreSample } from './samples/show-more-sample'
+import { ShredderSample } from './samples/shredder-sample'
+import { ShutterWheelSample } from './samples/shutter-wheel-sample'
 import { SidebarSample } from './samples/sidebar-sample'
 import { SignInScreenSample } from './samples/sign-in-screen-sample'
 import { SignUpScreenSample } from './samples/sign-up-screen-sample'
@@ -288,6 +297,7 @@ import { SpinnerSample } from './samples/spinner-sample'
 import { SplitButtonSample } from './samples/split-button-sample'
 import { SplitViewSample } from './samples/split-view-sample'
 import { StackedMeterSample } from './samples/stacked-meter-sample'
+import { StepTraySample } from './samples/step-tray-sample'
 import { StepperSample } from './samples/stepper-sample'
 import { StickerPeelSample } from './samples/sticker-peel-sample'
 import { StoryViewerSample } from './samples/story-viewer-sample'
@@ -304,7 +314,9 @@ import { TabsSample } from './samples/tabs-sample'
 import { TagSample } from './samples/tag-sample'
 import { TagsInputSample } from './samples/tags-input-sample'
 import { TapeMeasureSample } from './samples/tape-measure-sample'
+import { TaskToHourSample } from './samples/task-to-hour-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
+import { TeleprompterSample } from './samples/teleprompter-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
 import { TextLinkSample } from './samples/text-link-sample'
@@ -312,6 +324,7 @@ import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
 import { ThumbMenuSample } from './samples/thumb-menu-sample'
+import { TideChartSample } from './samples/tide-chart-sample'
 import { TiltCardSample } from './samples/tilt-card-sample'
 import { TimePickerSample } from './samples/time-picker-sample'
 import { TimeSlotsSample } from './samples/time-slots-sample'
@@ -321,10 +334,12 @@ import { ToastSample } from './samples/toast-sample'
 import { ToggleGroupSample } from './samples/toggle-group-sample'
 import { ToggleSample } from './samples/toggle-sample'
 import { TooltipSample } from './samples/tooltip-sample'
+import { TossBinSample } from './samples/toss-bin-sample'
 import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { TreemapSample } from './samples/treemap-sample'
 import { TrendLineSample } from './samples/trend-line-sample'
+import { TurningMedalSample } from './samples/turning-medal-sample'
 import { TwoFactorScreenSample } from './samples/two-factor-screen-sample'
 import { TypewriterSample } from './samples/typewriter-sample'
 import { TypingDotsSample } from './samples/typing-dots-sample'
@@ -336,10 +351,12 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaitingShutterSample } from './samples/waiting-shutter-sample'
 import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WeeklyHoursSample } from './samples/weekly-hours-sample'
+import { WeighingScaleSample } from './samples/weighing-scale-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
 import { WhatsNewScreenSample } from './samples/whats-new-screen-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -437,6 +454,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/parallax-header': ParallaxHeaderSample,
   '/components/moving-background': MovingBackgroundSample,
   '/components/wave-progress': WaveProgressSample,
+  '/components/flying-progress': FlyingProgressSample,
   '/components/shape-loader': ShapeLoaderSample,
   '/components/split-button': SplitButtonSample,
   '/components/keyboard-form': KeyboardFormSample,
@@ -500,6 +518,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/model-selector': ModelSelectorSample,
   '/components/flashcards': FlashcardsSample,
   '/components/interval-timer': IntervalTimerSample,
+  '/components/frozen-card': FrozenCardSample,
+  '/components/shredder': ShredderSample,
+  '/components/turning-medal': TurningMedalSample,
   '/components/location-picker': LocationPickerSample,
   '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,
@@ -508,6 +529,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/floor-plan': FloorPlanSample,
   '/components/breath-pacer': BreathPacerSample,
   '/components/candle-timer': CandleTimerSample,
+  '/components/waiting-shutter': WaitingShutterSample,
   '/components/developing-photo': DevelopingPhotoSample,
   '/components/sticker-peel': StickerPeelSample,
   '/components/choice-card': ChoiceCardSample,
@@ -523,8 +545,10 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/share-sheet': ShareSheetSample,
   '/components/selection-bar': SelectionBarSample,
   '/components/reorder-list': ReorderListSample,
+  '/components/drop-to-add': DropToAddSample,
   '/components/streak-map': StreakMapSample,
   '/components/day-agenda': DayAgendaSample,
+  '/components/task-to-hour': TaskToHourSample,
   '/components/tape-measure': TapeMeasureSample,
   '/components/day-ring': DayRingSample,
   '/components/seat-map': SeatMapSample,
@@ -532,26 +556,34 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/offline-outbox': OfflineOutboxSample,
   '/components/permission-preview': PermissionPreviewSample,
   '/components/sort-deck': SortDeckSample,
+  '/components/toss-bin': TossBinSample,
   '/components/receipt-printer': ReceiptPrinterSample,
   '/components/photo-pile': PhotoPileSample,
   '/components/journey-line': JourneyLineSample,
   '/components/voice-note': VoiceNoteSample,
   '/components/memory-shelf': MemoryShelfSample,
   '/components/dial': DialSample,
+  '/components/shutter-wheel': ShutterWheelSample,
   '/components/mood-slider': MoodSliderSample,
   '/components/bill-splitter': BillSplitterSample,
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
   '/components/price-tug': PriceTugSample,
+  '/components/weighing-scale': WeighingScaleSample,
+  '/components/teleprompter': TeleprompterSample,
+  '/components/moon-dial': MoonDialSample,
   '/components/undo-button': UndoButtonSample,
   '/components/live-pill': LivePillSample,
   '/components/card-wallet': CardWalletSample,
   '/components/tear-ticket': TearTicketSample,
+  '/components/passport-stamps': PassportStampsSample,
   '/components/scratch-card': ScratchCardSample,
   '/components/envelope': EnvelopeSample,
   '/components/habit-garden': HabitGardenSample,
   '/components/peek': PeekSample,
   '/components/savings-jar': SavingsJarSample,
   '/components/sun-path': SunPathSample,
+  '/components/tide-chart': TideChartSample,
+  '/components/punch-card': PunchCardSample,
   '/components/departure-board': DepartureBoardSample,
   '/components/approval-card': ApprovalCardSample,
   '/components/thinking-trail': ThinkingTrailSample,
@@ -609,6 +641,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/progress-steps': ProgressStepsSample,
   '/components/pull-to-refresh': PullToRefreshSample,
   '/components/qr-code': QrCodeSample,
+  '/components/ripple-code': RippleCodeSample,
   '/components/questionnaire': QuestionnaireSample,
   '/components/radar-chart': RadarChartSample,
   '/components/radio-group': RadioGroupSample,
@@ -621,6 +654,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/select': SelectSample,
   '/components/separator': SeparatorSample,
   '/components/sheet': SheetSample,
+  '/components/step-tray': StepTraySample,
   '/components/show-more': ShowMoreSample,
   '/components/shimmer-text': ShimmerTextSample,
   '/components/sidebar': SidebarSample,

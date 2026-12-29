@@ -39,6 +39,10 @@ interface LanedEvent {
 
 const SLOT_MINUTES = 30
 
+// How high an hour is, and how far below the top of the agenda the day begins.
+export const agendaHourHeights = { sm: 60, md: 80, lg: 96 }
+export const agendaFirstLineTop = 10
+
 export function readDay(fromHour: number, toHour: number): AgendaTimes {
   const lastHour = Math.max(toHour, fromHour + 1)
 
@@ -163,6 +167,27 @@ export function placeEvents(
   return places
 }
 
+// A browser lets go of an event that moves in the page, so while one is in a
+// hand all keep the order they had. A new one comes last.
+export function keepOrder(
+  places: readonly AgendaPlace[],
+  orderedIds: readonly string[],
+): AgendaPlace[] {
+  function readRank({ event }: AgendaPlace) {
+    const rank = orderedIds.indexOf(event.id)
+
+    if (rank == -1) {
+      return orderedIds.length
+    }
+
+    return rank
+  }
+
+  return [...places].sort(function wasFirst(one, other) {
+    return readRank(one) - readRank(other)
+  })
+}
+
 function placeCrowd(
   crowd: readonly AgendaEvent[],
   readEnd: (event: AgendaEvent) => number,
@@ -218,4 +243,13 @@ export function writeTime(minute: number): string {
   const minutes = String(minute % 60).padStart(2, '0')
 
   return `${hours}:${minutes}`
+}
+
+// The room beside the day in which the hours are written.
+export function readGutterWidth(hourLabels: readonly string[]): number {
+  const lengths = hourLabels.map(function readLength(label) {
+    return label.length
+  })
+
+  return Math.max(...lengths) * 6.5 + 16
 }

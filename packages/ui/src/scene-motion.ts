@@ -54,6 +54,13 @@ export function readShare(seconds: number, start: number, end: number): number {
   return keepBetween((seconds - start) / (end - start), 0, 1)
 }
 
+// Looks like chance, but the same place always gets the same number from 0 to 1.
+export function scatter(column: number, row: number): number {
+  const mixed = Math.sin(column * 12.9898 + row * 78.233) * 43758.5453
+
+  return mixed - Math.floor(mixed)
+}
+
 // Like Math.min, but the corner between the two is rounded.
 export function softMin(
   first: number,

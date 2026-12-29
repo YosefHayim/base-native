@@ -58,7 +58,11 @@ describe('the wall of theme effects', function describeWall() {
     { boxes: 'all scenes', first: 0, count: THEME_SCENES.length },
     { boxes: 'a screen of six scenes', first: 3, count: 6 },
     { boxes: 'a screen of six effects', first: THEME_SCENES.length, count: 6 },
-    { boxes: 'a screen of later effects', first: 24, count: 9 },
+    {
+      boxes: 'a screen of later effects',
+      first: THEME_SCENES.length + 3,
+      count: 9,
+    },
   ])(
     'at any moment a third of $boxes moves, and both themes are seen',
     function watchWall({ first, count }) {
