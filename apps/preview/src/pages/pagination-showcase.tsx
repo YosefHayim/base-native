@@ -86,7 +86,7 @@ const looks = StyleSheet.create({
     letterSpacing: -0.4,
   },
   pager: {
-    marginHorizontal: -21,
+    marginHorizontal: -13,
   },
   pagerNarrow: {
     marginHorizontal: -15,
