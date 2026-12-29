@@ -118,8 +118,8 @@
       }
     ],
     "supportPoint": {
-      "name": "The question for support",
-      "text": "When you were last asked, so nobody asks you again for 90 days."
+      "name": "The invitation to support us",
+      "text": "When you last saw it, so you don't see it again for 90 days."
     }
   },
   "waitingList": {

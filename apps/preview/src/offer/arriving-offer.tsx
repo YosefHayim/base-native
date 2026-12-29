@@ -37,6 +37,12 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
     offer.close()
   }
 
+  // Whoever opens the ticket from its tab is not asked for support as well.
+  function openFromTab() {
+    takeInvitation('ticket')
+    offer.open()
+  }
+
   const countSecond = useEffectEvent(function countSecond() {
     // A page in a hidden tab isn't being used, and the question about cookies
     // goes first.
@@ -91,5 +97,9 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
     [isOpen],
   )
 
-  return <ShownOffer offer={{ ...offer, close: closeAndRemember }} />
+  return (
+    <ShownOffer
+      offer={{ ...offer, open: openFromTab, close: closeAndRemember }}
+    />
+  )
 }

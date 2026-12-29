@@ -36,8 +36,8 @@ const SECOND_ROLL_WAITS = FIRST_THROW_WAITS + THROW_MILLISECONDS * 0.6
 export function CoinJar({ copiedNames, supportPage, onLeave }: LookProps) {
   const words = supportWords[useDirection()]
   const [thrownFrom, setThrownFrom] = useState<Place | null>(null)
-  const { coinPlace, isHeld, takeCoin, moveCoin, letCoinGo } =
-    useCoinInHand(setThrownFrom)
+  const { coinPlace, isHeld, takeCoin, moveCoin, letCoinGo, putCoinBack } =
+    useCoinInHand(throwCoin)
 
   const firstRoll = usePlayedProgress({
     isPlaying: true,
@@ -63,15 +63,19 @@ export function CoinJar({ copiedNames, supportPage, onLeave }: LookProps) {
   const impact = readImpact(firstThrow) + readImpact(secondThrow)
   const hasLandedByHand = secondThrow == 1
 
-  const openSupportPage = useEffectEvent(function openSupportPage() {
+  // The page opens while the visitor lets go. Safari blocks a page that opens
+  // later, such as after the coin has landed.
+  function throwCoin(droppedAt: Place) {
+    setThrownFrom(droppedAt)
     window.open(supportPage, '_blank', 'noopener,noreferrer')
-    onLeave()
-  })
+  }
+
+  const leave = useEffectEvent(onLeave)
 
   useEffect(
-    function openAfterLanding() {
+    function leaveAfterLanding() {
       if (hasLandedByHand) {
-        openSupportPage()
+        leave()
       }
     },
     [hasLandedByHand],
@@ -127,7 +131,7 @@ export function CoinJar({ copiedNames, supportPage, onLeave }: LookProps) {
           <g
             className="jar-coin-to-take"
             data-held={isHeld}
-            onPointerCancel={letCoinGo}
+            onPointerCancel={putCoinBack}
             onPointerDown={takeCoin}
             onPointerMove={moveCoin}
             onPointerUp={letCoinGo}

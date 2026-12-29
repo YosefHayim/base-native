@@ -11,12 +11,17 @@ import { ArrivingSupport } from '@/support/arriving-support'
 import { copiedComponents } from '@/support/copied-components'
 import { SupportInvitation } from '@/support/invitation'
 import type { SupportLook } from '@/support/support-look'
-import { SUPPORT_PAGE_NAME } from '@/support/support-page'
 import { supportWords } from '@/support/words'
 
+import {
+  forgetSupport,
+  LONGEST_ARRIVAL,
+  MADE_UP_PAGE,
+  waitForTwoMoreLooks,
+  writeSupportPage,
+} from './support-visit'
+
 const words = supportWords.ltr
-const MADE_UP_PAGE = 'https://github.com/sponsors/made-up-for-this-story'
-const LONGEST_ARRIVAL = { timeout: 6000 }
 
 type TextDirection = 'ltr' | 'rtl'
 
@@ -40,10 +45,6 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
-
-function forgetSupport() {
-  window.localStorage.removeItem('touchmade-support-asked-at')
-}
 
 function InvitationAtOnce({ look, direction }: SupportStoryProps) {
   const [isOpen, setIsOpen] = useState(true)
@@ -171,23 +172,7 @@ function findSupportLink(canvas: PlayStep['canvas']) {
 function waitUntilGone(canvas: PlayStep['canvas']) {
   return waitFor(function isGone() {
     expect(findSupportLink(canvas)).toBeNull()
-  })
-}
-
-// The website looks for the cookie question every time it may invite somebody.
-// After two more looks it would have come.
-async function waitForTwoMoreLooks() {
-  const lookOnPage = spyOn(document, 'querySelector')
-
-  await waitFor(function hasLookedTwice() {
-    const looks = lookOnPage.mock.calls.filter(function isForCookies([part]) {
-      return part == '.consent-card'
-    })
-
-    expect(looks.length).toBeGreaterThanOrEqual(2)
   }, LONGEST_ARRIVAL)
-
-  lookOnPage.mockRestore()
 }
 
 export const ClosesWithItsButton: Story = {
@@ -234,16 +219,29 @@ export const CoinInTheJarOpensThePage: Story = {
     await expect(coin).toBeInTheDocument()
     await expect(openPage).not.toHaveBeenCalled()
 
+    // The browser took the finger away over the jar, so nobody let go.
+    await takeCoinOverJar(coin)
+    await fireEvent.pointerCancel(coin)
+    await expect(coin).toBeInTheDocument()
+    await expect(openPage).not.toHaveBeenCalled()
+
+    // Safari only opens a page while somebody presses or lets go, so not after
+    // the coin has landed.
     await dropCoin(coin, -130)
-    await waitFor(function pageIsOpened() {
-      expect(openPage).toHaveBeenCalledWith(
-        MADE_UP_PAGE,
-        '_blank',
-        'noopener,noreferrer',
-      )
-    }, LONGEST_ARRIVAL)
+    expect(openPage).toHaveBeenCalledWith(
+      MADE_UP_PAGE,
+      '_blank',
+      'noopener,noreferrer',
+    )
     await waitUntilGone(canvas)
   },
+}
+
+async function takeCoinOverJar(coin: Element) {
+  const { left, top } = coin.getBoundingClientRect()
+
+  await fireEvent.pointerDown(coin, { clientX: left, clientY: top })
+  await fireEvent.pointerMove(coin, { clientX: left - 130, clientY: top - 60 })
 }
 
 async function dropCoin(coin: Element, movedRight: number) {
@@ -292,20 +290,10 @@ function WebsiteWithCopies({ hasCookieQuestion }: WebsiteStoryProps) {
   )
 }
 
-function pretendToHavePage() {
-  const address = document.createElement('meta')
-
-  address.name = SUPPORT_PAGE_NAME
-  address.content = MADE_UP_PAGE
-  document.head.append(address)
-
-  return function removePage() {
-    address.remove()
-  }
-}
-
 export const ComesAfterCopyingAndTheCookieAnswer: Story = {
-  beforeEach: pretendToHavePage,
+  beforeEach() {
+    return writeSupportPage(MADE_UP_PAGE)
+  },
   render() {
     return <WebsiteWithCopies hasCookieQuestion={true} />
   },

@@ -2,8 +2,7 @@ import { wasAskedLately } from './support-rules'
 
 const ASKED_AT = 'touchmade-support-asked-at'
 
-// Every question for support reads and writes this one note, so nobody is asked
-// twice, wherever on the website the question stands.
+// The note of the last time somebody was asked for support.
 export const supportMemory = {
   // A browser that keeps no notes can't remember, so there nobody is asked.
   isResting(now: number): boolean {

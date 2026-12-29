@@ -50,7 +50,7 @@ afterEach(() => {
 })
 
 describe('asking one visitor for support', () => {
-  test('the cookie banner and the corner never both ask', async () => {
+  test('nobody is asked twice in one visit', async () => {
     const visit = await startVisit()
 
     expect(visit.takeSupportMoment()).toBe(true)

@@ -27,8 +27,6 @@ export const words = {
     ok: { title: 'Thank you for helping us', line: changeLine },
     some: { title: 'Your choice is saved', line: changeLine },
   },
-  supportQuestion: 'Want to help us keep building?',
-  support: 'Support us',
   browserTitle: 'Your browser already said no',
   browserLine: 'It asks websites not to track you, so nothing is counted here',
 }

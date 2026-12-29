@@ -31,22 +31,28 @@ export function useCoinInHand(onDrop: (place: Place) => void) {
     })
   }
 
+  // Also when the browser takes the finger away, such as for scrolling.
+  function putCoinBack() {
+    grab.current = null
+    setIsHeld(false)
+    setCoinPlace(restingPlace)
+  }
+
   function letCoinGo() {
     if (grab.current == null) {
       return
     }
 
-    grab.current = null
-    setIsHeld(false)
-
-    if (isOverJar(coinPlace)) {
-      onDrop(coinPlace)
+    if (isOverJar(coinPlace) == false) {
+      putCoinBack()
 
       return
     }
 
-    setCoinPlace(restingPlace)
+    grab.current = null
+    setIsHeld(false)
+    onDrop(coinPlace)
   }
 
-  return { coinPlace, isHeld, takeCoin, moveCoin, letCoinGo }
+  return { coinPlace, isHeld, takeCoin, moveCoin, letCoinGo, putCoinBack }
 }
