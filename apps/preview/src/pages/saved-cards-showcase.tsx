@@ -22,7 +22,6 @@ export function SavedCardsShowcase() {
   ])
   const [cardId, setCardId] = useState<string | null>(dailyCard.id)
   const [status, setStatus] = useState<ButtonStatus>('idle')
-  const hasFreshCard = cards.includes(freshCard)
 
   function addFreshCard() {
     setCards([...cards, freshCard])
@@ -60,7 +59,7 @@ export function SavedCardsShowcase() {
   let addCard: { onAddPress?: () => void } = { onAddPress: addFreshCard }
   let payLabel = copy.pay
 
-  if (hasFreshCard) {
+  if (cards.includes(freshCard)) {
     addCard = {}
   }
 

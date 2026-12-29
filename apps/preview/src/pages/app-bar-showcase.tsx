@@ -54,10 +54,8 @@ export function AppBarShowcase() {
 }
 
 function showItem(item: string, position: number) {
-  const hasLineAbove = position > 0
-
   return (
-    <Text key={item} style={[looks.item, hasLineAbove && looks.lineAbove]}>
+    <Text key={item} style={[looks.item, position > 0 && looks.lineAbove]}>
       {item}
     </Text>
   )

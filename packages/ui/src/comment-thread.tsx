@@ -292,7 +292,6 @@ export function CommentThread({
   }
 
   const canAnswer = user != null
-  const isWriting = hasWords(draft)
   let fieldLabel = words.reply
 
   if (opening == null) {
@@ -373,7 +372,7 @@ export function CommentThread({
                       onTextChange={setDraft}
                       text={draft}
                     >
-                      {isWriting && (
+                      {hasWords(draft) && (
                         <View style={looks.sendButtons}>
                           {opening != null && (
                             <Button

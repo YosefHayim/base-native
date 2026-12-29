@@ -38,7 +38,6 @@ export function TypingDotsShowcase() {
   const thread = useRef<ScrollViewInstance>(null)
 
   const nextChoice = copy.showcaseChoices[askedCount]
-  const isBusy = comingMoments.length > 0
 
   useEffect(
     function playNextMoment() {
@@ -108,7 +107,7 @@ export function TypingDotsShowcase() {
       </ScrollView>
 
       <Button
-        disabled={isBusy}
+        disabled={comingMoments.length > 0}
         entrance="none"
         label={buttonLabel}
         onPress={askNext}

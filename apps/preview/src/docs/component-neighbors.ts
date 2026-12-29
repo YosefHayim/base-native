@@ -9,22 +9,17 @@ function readNeighborAt(
   links: readonly DocsLink[],
   neighborIndex: number,
 ): DocsLink | null {
-  const isBeforeTheList = neighborIndex < 0
-
-  if (isBeforeTheList) {
+  if (neighborIndex < 0) {
     return null
   }
 
-  const isPastTheList = neighborIndex >= links.length
-
-  if (isPastTheList) {
+  if (neighborIndex >= links.length) {
     return null
   }
 
   const neighbor = links[neighborIndex]
-  const isMissing = neighbor == null
 
-  if (isMissing) {
+  if (neighbor == null) {
     return null
   }
 
@@ -40,9 +35,8 @@ export function pickComponentNeighbors(
   }
 
   const foundIndex = links.findIndex(hasPath)
-  const isMissing = foundIndex == -1
 
-  if (isMissing) {
+  if (foundIndex == -1) {
     return {
       previous: null,
       next: null,

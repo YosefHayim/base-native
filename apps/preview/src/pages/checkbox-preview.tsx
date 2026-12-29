@@ -43,9 +43,7 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
   }
 
   function showCheckbox() {
-    const isDisabledSample = kind == 'disabled'
-
-    if (isDisabledSample) {
+    if (kind == 'disabled') {
       return (
         <Checkbox checked disabled entrance="none">
           {copy.checkedMark}
@@ -53,9 +51,7 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
       )
     }
 
-    const isMixedSample = kind == 'mixed'
-
-    if (isMixedSample) {
+    if (kind == 'mixed') {
       return (
         <Checkbox checked="indeterminate" entrance="none">
           {copy.mixedMark}

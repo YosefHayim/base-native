@@ -269,15 +269,13 @@ function RiskLine({ risk, words }: RiskLineProps) {
   }
 
   function showBar(barHeight: number, place: number) {
-    const isFilled = place < filledBarCount
-
     return (
       <View
         key={barHeight}
         style={[
           looks.riskBar,
           { height: barHeight },
-          isFilled && { backgroundColor: filledColor },
+          place < filledBarCount && { backgroundColor: filledColor },
         ]}
       />
     )

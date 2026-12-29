@@ -24,8 +24,7 @@ export function LinkPreviewShowcase() {
   const [hasLoaded, setHasLoaded] = useState(false)
   const [sent, setSent] = useState<SentMessage | null>(null)
 
-  const hasLink = text.includes(copy.peaksUrl)
-  const isPreviewShown = hasLink && isRemoved == false
+  const isPreviewShown = text.includes(copy.peaksUrl) && isRemoved == false
 
   useEffect(
     function readThePage() {

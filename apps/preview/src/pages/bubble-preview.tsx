@@ -31,9 +31,7 @@ interface BubbleSampleProps {
 }
 
 function BubbleSample({ kind }: BubbleSampleProps) {
-  const isEnd = kind == 'end'
-
-  if (isEnd) {
+  if (kind == 'end') {
     return (
       <Bubble align="end" entrance="none" variant="secondary">
         <BubbleContent>{copy.endMessage}</BubbleContent>

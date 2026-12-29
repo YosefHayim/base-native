@@ -8,8 +8,6 @@ import { design } from 'touchmade/design'
 import copy from '@/copy/collapsible.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const triggerBorderWidth = 1
-
 export function CollapsiblePreview() {
   return (
     <SampleBoard>
@@ -39,7 +37,7 @@ const looks = StyleSheet.create({
     backgroundColor: design.background,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: design.buttonPaddingSmall,
   },
   triggerLabel: {

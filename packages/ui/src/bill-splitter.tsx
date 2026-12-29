@@ -483,7 +483,6 @@ function Segment({
 }: SegmentProps) {
   const looks = useLooks(describeLooks)
   const isFirst = personIndex == 0
-  const isLast = personIndex == peopleCount - 1
   const tintLook = { opacity: pickTint(personIndex, peopleCount) }
   const inkLook = isFirst && looks.firstInk
 
@@ -495,7 +494,7 @@ function Segment({
       style={[
         looks.segment,
         isFirst && looks.firstSegment,
-        isLast && looks.lastSegment,
+        personIndex == peopleCount - 1 && looks.lastSegment,
         { flexGrow: weight, opacity },
       ]}
     >

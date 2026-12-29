@@ -16,7 +16,6 @@ import { installThemeColors } from '@/docs/theme-document'
 
 installThemeColors()
 
-const TRIGGER_BORDER_WIDTH = 1
 const NO_ENTRANCE = 'none' as const
 
 export function ActionSheetPreview() {
@@ -71,7 +70,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: design.controlHeight,
     paddingHorizontal: design.buttonPaddingSmall,
-    borderWidth: TRIGGER_BORDER_WIDTH,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.background,

@@ -21,7 +21,6 @@ export function ShownPiece({
   stageState,
 }: ShownPieceProps) {
   const { direction, playCount, changedValues, shownControl } = stageState
-  const isScreen = playground?.isScreen == true
 
   const [firstControl] = useState(function createOnce() {
     return createFirstControl(shownControl.show)
@@ -35,7 +34,7 @@ export function ShownPiece({
       style={[
         looks.piece,
         playground?.isWide == true && looks.widePiece,
-        isScreen && looks.screen,
+        playground?.isScreen == true && looks.screen,
       ]}
     >
       {playground == null && showcase}

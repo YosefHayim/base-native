@@ -60,9 +60,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   const wash = useAnimatedValue(washResting)
 
   function handlePressIn() {
-    const isPressBlocked = command.disabled
-
-    if (isPressBlocked) {
+    if (command.disabled) {
       return
     }
 
@@ -74,9 +72,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   }
 
   function handlePress() {
-    const isPressBlocked = command.disabled
-
-    if (isPressBlocked) {
+    if (command.disabled) {
       return
     }
 

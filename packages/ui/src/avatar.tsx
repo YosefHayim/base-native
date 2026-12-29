@@ -98,9 +98,7 @@ interface LettersProps {
 const SharedAvatarSize = createContext<AvatarSize>('md')
 
 function Letters({ children, look }: LettersProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={look}>{children}</Text>
   }
 
@@ -238,18 +236,14 @@ function AvatarPhoto({ src, alt, style }: AvatarImageProps) {
     setHasLoaded(true)
   }
 
-  const isHidden = hasFailed
-
-  if (isHidden) {
+  if (hasFailed) {
     return null
   }
 
   const isStillLoading = hasLoaded == false
   const pictureStyle = readPictureStyle(isStillLoading, style, looks)
 
-  const isAltMissing = alt == null
-
-  if (isAltMissing) {
+  if (alt == null) {
     return (
       <Picture
         src={src}
@@ -302,9 +296,7 @@ export function AvatarBadge({ children, style }: AvatarBadgeProps) {
   const badgePlace = [looks.badge, isExtraLarge && looks.extraLargeBadge]
   const badgeLook = joinViewLook(badgePlace, style)
 
-  const isChildMissing = children == null
-
-  if (isChildMissing) {
+  if (children == null) {
     const dotLook = joinViewLook([badgePlace, looks.emptyBadge], style)
 
     return <View style={dotLook} />
@@ -323,9 +315,7 @@ export function AvatarGroup({ children, style }: AvatarGroupProps) {
   const groupedChildren = Children.map(
     children,
     function shiftLaterAvatar(child, index) {
-      const isFirst = index == 0
-
-      if (isFirst) {
+      if (index == 0) {
         return child
       }
 
@@ -349,10 +339,8 @@ export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
 
 const CIRCLE_DIVISOR = 2
 
-const imageLayer = 1
 const ringLayer = 2
 const badgeLayer = 3
-const hiddenOpacity = 0
 
 function describeLooks(design: Design) {
   const defaultAvatarPixels = pickAvatarSize('md', design)
@@ -391,12 +379,12 @@ function describeLooks(design: Design) {
     },
     image: {
       ...StyleSheet.absoluteFill,
-      zIndex: imageLayer,
+      zIndex: 1,
       overflow: 'hidden',
       borderRadius: avatarRadius,
     },
     imageHidden: {
-      opacity: hiddenOpacity,
+      opacity: 0,
     },
     fallback: {
       ...StyleSheet.absoluteFill,
@@ -536,9 +524,7 @@ function joinViewLook(
   look: StyleProp<ViewStyle>,
   extra: StyleProp<ViewStyle> | undefined,
 ): StyleProp<ViewStyle> {
-  const isExtraMissing = extra == null
-
-  if (isExtraMissing) {
+  if (extra == null) {
     return look
   }
 
@@ -549,9 +535,7 @@ function joinImageLook(
   look: StyleProp<ImageStyle>,
   extra: StyleProp<ImageStyle> | undefined,
 ): StyleProp<ImageStyle> {
-  const isExtraMissing = extra == null
-
-  if (isExtraMissing) {
+  if (extra == null) {
     return look
   }
 
@@ -581,9 +565,7 @@ function readPictureStyle(
 ) {
   const shown = joinImageLook(looks.image, extra)
 
-  const isWaiting = isStillLoading
-
-  if (isWaiting) {
+  if (isStillLoading) {
     return joinImageLook(shown, looks.imageHidden)
   }
 

@@ -51,9 +51,8 @@ type ButtonGroupSeparatorAxis =
 
 function ButtonGroupTextChild({ children }: ButtonGroupTextChildProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.label}>{children}</Text>
   }
 

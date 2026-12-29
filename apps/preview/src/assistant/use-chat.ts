@@ -10,8 +10,6 @@ export function useChat() {
   const [exchanges, setExchanges] = useState<readonly Exchange[]>([])
   const openQuestion = useRef<AbortController | null>(null)
 
-  const isWaiting = exchanges.at(-1)?.reply === null
-
   async function ask(question: string) {
     const controller = new AbortController()
     const id = exchanges.length
@@ -32,5 +30,5 @@ export function useChat() {
     openQuestion.current?.abort()
   }
 
-  return { exchanges, isWaiting, ask, stop }
+  return { exchanges, isWaiting: exchanges.at(-1)?.reply === null, ask, stop }
 }

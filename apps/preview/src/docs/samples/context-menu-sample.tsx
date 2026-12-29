@@ -27,7 +27,6 @@ const copyLink = 'Copy link'
 const remove = 'Delete'
 const menuWidth = 180
 const menuOverlap = -8
-const borderWidth = 1
 
 const looks = StyleSheet.create({
   stack: {
@@ -37,7 +36,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: design.controlHeightLarge,
     paddingHorizontal: design.buttonPaddingSmall,
-    borderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
     backgroundColor: design.background,

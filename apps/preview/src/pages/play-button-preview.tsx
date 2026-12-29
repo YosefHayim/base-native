@@ -17,9 +17,7 @@ interface PlaySizeSample {
 }
 
 function readPlayCaption(isPlaying: boolean): string {
-  const isPaused = isPlaying == false
-
-  if (isPaused) {
+  if (isPlaying == false) {
     return copy.paused
   }
 
@@ -27,9 +25,7 @@ function readPlayCaption(isPlaying: boolean): string {
 }
 
 function readPlayMark(isPlaying: boolean): PlayMarkKind {
-  const isPaused = isPlaying == false
-
-  if (isPaused) {
+  if (isPlaying == false) {
     return 'play'
   }
 
@@ -40,9 +36,7 @@ function PlaybackSample() {
   const [isPlaying, setIsPlaying] = useState(false)
 
   function handlePlayPress() {
-    const isPaused = isPlaying == false
-
-    setIsPlaying(isPaused)
+    setIsPlaying(isPlaying == false)
   }
 
   const caption = readPlayCaption(isPlaying)

@@ -51,9 +51,7 @@ export function Collapsible({
   const [isOpen, setIsOpen] = useOwnValue(open, defaultOpen, onOpenChange)
 
   function changeOpen(nextOpen: boolean) {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
+    if (disabled) {
       return
     }
 
@@ -121,15 +119,12 @@ export function CollapsibleContent({
   style,
 }: CollapsibleContentProps) {
   const openFlags = useCollapsibleOpen()
-  const isClosed = openFlags.isOpen == false
 
-  if (isClosed) {
+  if (openFlags.isOpen == false) {
     return null
   }
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
+  if (style == null) {
     return <View>{children}</View>
   }
 
@@ -165,9 +160,7 @@ type Looks = ReturnType<typeof describeLooks>
 function useCollapsibleOpen(): CollapsibleOpen {
   const openFlags = useContext(SharedCollapsibleOpen)
 
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
+  if (openFlags == null) {
     throw new Error('Collapsible parts must sit inside Collapsible')
   }
 
@@ -179,9 +172,7 @@ function pickTriggerLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ) {
-  const isPressBlocked = isDisabled
-
-  if (isPressBlocked) {
+  if (isDisabled) {
     return [looks.trigger, looks.disabled, style]
   }
 

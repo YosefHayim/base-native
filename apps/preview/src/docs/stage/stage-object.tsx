@@ -53,8 +53,7 @@ export function StageObject(props: StageObjectProps) {
   const { playground, device } = props
   const { size: measuredRoom, viewRef, measure } = useDrawnSize()
 
-  const isScreen = playground?.isScreen == true
-  const isOnDevice = device != 'web' || isScreen
+  const isOnDevice = device != 'web' || playground?.isScreen == true
 
   return (
     <WindowBox

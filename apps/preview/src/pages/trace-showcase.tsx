@@ -17,9 +17,7 @@ export function TraceShowcase() {
   const [isSent, setIsSent] = useState(false)
 
   function handleToggle() {
-    const willBeSent = isSent == false
-
-    setIsSent(willBeSent)
+    setIsSent(isSent == false)
   }
 
   return (

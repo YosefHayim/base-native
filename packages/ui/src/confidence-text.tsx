@@ -130,7 +130,6 @@ export function ConfidenceText({
   const dimming = useMovingNumber(Number(isDimmed), DIM_MILLISECONDS)
 
   const shownPart = findMarkedPart(parts, openPartIndex)
-  const hasMarkedPart = parts.some(isMarked)
   const wholeText = parts.map(readText).join('')
   const direction = readTextDirection(wholeText)
   const textLook = [looks.text, pickTextSize(size, looks)]
@@ -238,7 +237,7 @@ export function ConfidenceText({
           part={shownPart}
         />
 
-        {hasFilter && hasMarkedPart && (
+        {hasFilter && parts.some(isMarked) && (
           <FilterSwitch
             isOn={isDimmed}
             label={words.dimWhatIsSure}

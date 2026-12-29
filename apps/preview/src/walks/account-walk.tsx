@@ -616,9 +616,10 @@ export function AccountWalk({
             insets={insets}
             member={member}
             onBack={function returnToApp() {
-              const isAllowed = member.notifications == 'allowed'
-
-              if (isAllowed && screen.openedFrom == 'first-days') {
+              if (
+                member.notifications == 'allowed' &&
+                screen.openedFrom == 'first-days'
+              ) {
                 moves.replace({ name: 'privacy', openedFrom: 'first-days' })
                 return
               }

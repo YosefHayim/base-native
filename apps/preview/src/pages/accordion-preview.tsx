@@ -77,9 +77,7 @@ interface AccordionSampleProps {
 }
 
 function AccordionSample({ kind }: AccordionSampleProps) {
-  const isMultiple = kind == 'multiple'
-
-  if (isMultiple) {
+  if (kind == 'multiple') {
     return (
       <View style={looks.multiple}>
         <Text style={looks.caption}>{copy.severalOpen}</Text>

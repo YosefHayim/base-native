@@ -49,7 +49,6 @@ const RESIZABLE_PARTS: readonly ResizablePart[] = [
 
 const frameHeight = 176
 const frameWidth = 320
-const frameBorderWidth = 1
 
 function pickPanelLook(tone: PanelTone): ViewStyle {
   switch (tone) {
@@ -106,7 +105,7 @@ const looks = StyleSheet.create({
     maxWidth: frameWidth,
     height: frameHeight,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },

@@ -41,9 +41,7 @@ function Service({ brand, title, startsConnected }: ServiceProps) {
   const [isConnected, setIsConnected] = useState(startsConnected)
 
   function handlePress() {
-    const willConnect = isConnected == false
-
-    setIsConnected(willConnect)
+    setIsConnected(isConnected == false)
   }
 
   return (

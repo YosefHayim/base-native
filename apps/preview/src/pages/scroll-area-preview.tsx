@@ -6,7 +6,6 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const frameHeight = 176
 const frameWidth = 240
-const frameBorderWidth = 1
 
 function showScrollLine(line: string) {
   return (
@@ -35,7 +34,7 @@ const looks = StyleSheet.create({
     height: frameHeight,
     width: frameWidth,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: design.border,
     borderRadius: design.radiusMedium,
   },
