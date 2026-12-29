@@ -205,6 +205,50 @@ describe('a folder outside the app', function describeOutside() {
     expect(run(['add', 'button', '--path', 'shared/ui']).status).toBe(2)
     expect(readdirSync(otherFolder)).toEqual([])
   })
+
+  test.each([
+    ['one folder of the components', 'components/ui/buttons', 'other'],
+    ['one file', BUTTON, 'other/button.tsx'],
+    ['a folder that is gone', 'components/ui/buttons', 'gone'],
+  ])('is refused when %s is a link', function refusesDeepLink(_, link, target) {
+    const otherFolder = join(workFolder, 'other')
+
+    mkdirSync(otherFolder)
+    mkdirSync(dirname(join(app, link)), { recursive: true })
+    symlinkSync(join(workFolder, target), join(app, link))
+
+    const filesBefore = listAppFiles()
+    const { status, stderr } = run(['add', 'button', '--overwrite'])
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('Nothing was written')
+    expect(readdirSync(otherFolder)).toEqual([])
+    expect(listAppFiles()).toEqual(filesBefore)
+  })
+
+  test('is refused when a kit would go through a link', function refusesKitLink() {
+    const otherFolder = join(workFolder, 'other')
+    const code = writeKitCode({
+      picks: ['button'],
+      settings: settingsOfEmptyCode,
+    })
+
+    mkdirSync(otherFolder)
+    symlinkSync(otherFolder, join(app, 'kit'))
+
+    expect(run(['add', '--kit', code]).status).toBe(2)
+    expect(readdirSync(otherFolder)).toEqual([])
+  })
+})
+
+test('a file in the place of a folder is named, and nothing is written', function namesFile() {
+  writeAppFile('components/ui/buttons', 'mine')
+
+  const { status, stderr } = run(['add', 'button'])
+
+  expect(status).toBe(2)
+  expect(stderr).toContain('components/ui/buttons is a file')
+  expect(readAppFile('components/ui/buttons')).toBe('mine')
 })
 
 describe('looking before you add', function describeLooking() {
@@ -299,7 +343,19 @@ describe('looking before you add', function describeLooking() {
 
   test('--diff counts other formatting as no change of yours', function ignoresFormat() {
     run(['add', 'button'])
-    writeAppFile(BUTTON, readAppFile(BUTTON).replaceAll("'", '"'))
+
+    // A formatter changes the quotes of the code, and no comment.
+    const formattedLines = readAppFile(BUTTON)
+      .split('\n')
+      .map(function changeQuotes(line) {
+        if (line.includes('//')) {
+          return line
+        }
+
+        return line.replaceAll("'", '"')
+      })
+
+    writeAppFile(BUTTON, formattedLines.join('\n'))
 
     const { stdout } = run(['add', 'button', '--diff'])
 
@@ -343,6 +399,16 @@ describe('taking the new version', function describeOverwriting() {
     expect(stdout).toContain(
       'npx touchmade add button --path "my kit" --cwd "my-app" --overwrite',
     )
+  })
+
+  test('the command it suggests goes beside the old files again', function keepsBeside() {
+    writeAppFile('components/ui/button.tsx', readFileSync(kitButton, 'utf8'))
+    run(['add', 'button', '--beside'])
+    changeButton()
+
+    const { stdout } = run(['add', 'button', '--beside'])
+
+    expect(stdout).toContain('npx touchmade add button --beside --overwrite')
   })
 
   test('--all brings every component', function bringsAll() {

@@ -8,6 +8,7 @@ import { styleText } from 'node:util'
 import { findAppRoot } from './app-files.mjs'
 import {
   copyEveryComponent,
+  listDestinations,
   pickComponentFile,
   planComponentCopies,
 } from './component-files.mjs'
@@ -24,6 +25,7 @@ import {
 import {
   findComponentsPlace,
   findSettingsFile,
+  findWriteProblem,
   pickPlaceForNewApp,
   writeSettingsFile,
 } from './kit-command/components-place.mjs'
@@ -346,6 +348,16 @@ function stopWithProblem(problem) {
   process.exit(2)
 }
 
+// Before the first file is written, so an app never gets half of a component.
+function stopAtWriteProblem(copyRequest) {
+  const destinations = listDestinations(copyRequest)
+  const problem = findWriteProblem(process.cwd(), destinations)
+
+  if (problem != null) {
+    stopWithProblem(problem)
+  }
+}
+
 function stopAtUnknownNames(names) {
   const unknownNames = names.filter(function isUnknown(name) {
     return pickComponentFile(name, readSourceDirectory()) == null
@@ -417,6 +429,10 @@ function writeSameCommand({ words, options }) {
     parts.push(`--cwd "${options.cwd}"`)
   }
 
+  if (options.beside) {
+    parts.push('--beside')
+  }
+
   return parts.join(' ')
 }
 
@@ -454,6 +470,8 @@ function addComponents({ names: words, options }) {
   if (options.beside != true) {
     stopAtOldCopies(sameCommand, oldCopies)
   }
+
+  stopAtWriteProblem(copyRequest)
 
   if (isOnlyLooking) {
     const copies = planComponentCopies(copyRequest)
@@ -625,6 +643,7 @@ function initApp({ names, options }) {
   const { oldCopies } = findSameNames(copyRequest)
 
   stopAtOldCopies('npx touchmade init', oldCopies)
+  stopAtWriteProblem(copyRequest)
 
   const settingsFile = writeSettingsFile({ appRoot, place })
   const { written } = copyEveryComponent({ ...copyRequest, isReplacing: false })
