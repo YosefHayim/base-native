@@ -21,6 +21,13 @@ test('another site that is written like a page still leaves the app', function s
   expect(readLinkPlace('/\\example.com/orders')).toBe('outside')
 })
 
+test('another site can not hide behind a tab or a line break', function refusesHiddenSigns() {
+  expect(readLinkPlace('/\t/example.com')).toBe('refused')
+  expect(readLinkPlace('/\n/example.com')).toBe('refused')
+  expect(readLinkPlace('\u0001//example.com')).toBe('refused')
+  expect(readLinkPlace('/orders/12\n')).toBe('in-app')
+})
+
 test('an address that runs code is never opened', function refusesCode() {
   expect(readLinkPlace('javascript:alert(1)')).toBe('refused')
   expect(readLinkPlace('  JavaScript:alert(1)')).toBe('refused')

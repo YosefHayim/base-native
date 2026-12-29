@@ -7,7 +7,7 @@ const OUTSIDE_STARTS = ['https:', 'http:', 'mailto:', 'tel:', 'sms:']
 export function readLinkPlace(href: string): LinkPlace {
   const address = href.trim().toLowerCase()
 
-  if (address == '') {
+  if (address == '' || hasInvisibleSign(address)) {
     return 'refused'
   }
 
@@ -24,6 +24,14 @@ export function readLinkPlace(href: string): LinkPlace {
   }
 
   return 'in-app'
+}
+
+// A browser leaves out tabs and line breaks, so they can hide where a link
+// really leads. No real address has them.
+function hasInvisibleSign(address: string): boolean {
+  return Array.from(address).some(function isInvisible(sign) {
+    return sign < ' '
+  })
 }
 
 // A browser reads //example.com as another site, and a backslash as a slash.

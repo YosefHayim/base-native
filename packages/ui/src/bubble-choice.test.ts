@@ -61,6 +61,7 @@ function listOutside({ width, height, bubbles }: BubbleDrawing) {
 function describeBubbleChoice() {
   test.each([
     { width: 280, pickedPlaces: [] },
+    { width: 120, pickedPlaces: [2, 12] },
     {
       width: 280,
       pickedPlaces: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],

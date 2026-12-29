@@ -127,6 +127,38 @@ async function makeOfficeTheDefault({ canvas, userEvent, args }: PlayStep) {
   ).toBeInTheDocument()
 }
 
+let answerOfTheServer: Promise<void> | undefined
+
+function answerSlowly() {
+  answerOfTheServer = new Promise<void>(function waitForAnswer(answer) {
+    setTimeout(answer, 1500)
+  })
+
+  return answerOfTheServer
+}
+
+async function chooseAnotherDefaultMeanwhile(step: PlayStep) {
+  const { canvas, userEvent, args } = step
+
+  await removeHome(step)
+  await userEvent.click(canvas.getByText(copy.sampleLabel))
+  await waitFor(async function waitForTheServer() {
+    await expect(args.onRemove).toHaveBeenCalledExactlyOnceWith(home.id)
+  }, WAITING_TIME)
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'More for Mum and Dad' }),
+  )
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Make default: Mum and Dad' }),
+  )
+
+  await answerOfTheServer
+  await expect(args.onDefaultAddressChange).toHaveBeenCalledExactlyOnceWith(
+    parents.id,
+  )
+}
+
 export const Keyboard: Story = { play: chooseWithTheKeyboard }
 
 export const Undo: Story = { play: removeAndUndo }
@@ -149,6 +181,14 @@ export const FailedRemoval: Story = {
     }),
   },
   play: failToRemove,
+}
+
+export const DefaultChosenWhileTheServerAnswers: Story = {
+  args: {
+    undoSeconds: 1,
+    onRemove: fn(answerSlowly),
+  },
+  play: chooseAnotherDefaultMeanwhile,
 }
 
 export const MakeDefault: Story = { play: makeOfficeTheDefault }

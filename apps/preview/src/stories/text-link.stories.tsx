@@ -43,7 +43,8 @@ async function sayThatItLeaves({ canvas }: PlayStep) {
   })
 
   await expect(link).toHaveAttribute('target', '_blank')
-  await expect(link).toHaveTextContent('↗')
+  // The space never breaks, so the arrow is never alone on a line.
+  await expect(link.textContent).toContain('house rules\u00A0↗')
 }
 
 async function stayPlainWords({ canvas }: PlayStep) {

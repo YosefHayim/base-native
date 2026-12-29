@@ -239,8 +239,9 @@ function gather({ width, height, bubbles }: BubbleDrawing): BubblePlace[] {
 // Pushes bubbles apart until none touches another. When there is no room for
 // that, all of them get a little smaller.
 function makeRoom({ width, height, bubbles }: BubbleDrawing): BubblePlace[] {
-  let placedBubbles = bubbles.map(function copyBubble(bubble) {
-    return { ...bubble }
+  const largestRadius = Math.max(Math.min(width, height) / 2 - SWAY_DISTANCE, 1)
+  let placedBubbles = bubbles.map(function fitInBox(bubble) {
+    return { ...bubble, radius: Math.min(bubble.radius, largestRadius) }
   })
 
   while (separate(placedBubbles, width, height) == false) {

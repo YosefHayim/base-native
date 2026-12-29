@@ -22,8 +22,8 @@
       "needsSvg": true
     },
     "npx touchmade add address-book": {
-      "files": 74,
-      "kilobytes": 302,
+      "files": 75,
+      "kilobytes": 303,
       "needsSvg": true
     },
     "npx touchmade add address-search": {
@@ -1498,7 +1498,7 @@
     },
     "npx touchmade add text-link": {
       "files": 21,
-      "kilobytes": 73,
+      "kilobytes": 74,
       "needsSvg": false
     },
     "npx touchmade add textarea": {

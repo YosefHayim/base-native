@@ -24,6 +24,7 @@ import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import { Text } from './text'
+import { useDefaultAddress } from './use-default-address'
 import { useRadioKeys } from './use-radio-keys'
 import { useStillRows } from './use-still-rows'
 import { useUndoRemoval } from './use-undo-removal'
@@ -92,21 +93,17 @@ export function AddressBook({
   const title = label ?? labels.sendTo
 
   const [storedId, setStoredId] = useState(defaultValue)
-  const [storedDefaultId, setStoredDefaultId] = useState<string | null>(null)
   const [unfoldedId, setUnfoldedId] = useState<string | null>(null)
   // The chosen address that was removed. Undo chooses it again.
   const [unchosenId, setUnchosenId] = useState<string | null>(null)
   const [spokenWords, setSpokenWords] = useState('')
+  const { wantedDefaultId, changeDefault, countDefaultChanges } =
+    useDefaultAddress({ defaultAddressId, onDefaultAddressChange })
 
   let chosenId = storedId
-  let wantedDefaultId = storedDefaultId
 
   if (value !== undefined) {
     chosenId = value
-  }
-
-  if (defaultAddressId !== undefined) {
-    wantedDefaultId = defaultAddressId
   }
 
   const removal = useUndoRemoval({
@@ -154,11 +151,6 @@ export function AddressBook({
     }
   }
 
-  function changeDefault(addressId: string | null) {
-    setStoredDefaultId(addressId)
-    onDefaultAddressChange?.(addressId)
-  }
-
   function makeDefault(address: SavedAddress) {
     setUnfoldedId(null)
     setSpokenWords(labels.nextDefault(address.name))
@@ -197,12 +189,15 @@ export function AddressBook({
   }
 
   async function removeAddress(addressId: string) {
+    const changesBefore = countDefaultChanges()
+
     await onRemove?.(addressId)
 
     const wasDefault =
       readDefaultAddress(addresses, wantedDefaultId)?.id == addressId
+    const isChosenMeanwhile = countDefaultChanges() != changesBefore
 
-    if (wasDefault) {
+    if (wasDefault && isChosenMeanwhile == false) {
       const nextDefault = readDefaultAddress(stayingAddresses, null)
 
       changeDefault(nextDefault?.id ?? null)
