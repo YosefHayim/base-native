@@ -1,4 +1,4 @@
-import { readContrast } from '../../../../packages/ui/src/brand-colors'
+import { readContrast } from '../../../../packages/ui/src/design/brand-colors'
 
 interface PictureOfPage {
   // The page without its words, so only what lies behind them is measured.

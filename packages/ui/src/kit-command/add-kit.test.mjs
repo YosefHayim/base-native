@@ -369,7 +369,7 @@ describe('a kit in an app you already have', function describeExisting() {
   test('never overwrites a file you changed', function keepChanges() {
     const appFolder = makeExistingApp({ dependencies: { expo: '58.1.5' } })
     const cartData = join(appFolder, 'kit/data/cart-screen.ts')
-    const button = join(appFolder, 'components/ui/button.tsx')
+    const button = join(appFolder, 'components/ui/buttons/button.tsx')
 
     runTouchmade(['add', '--kit', shopCode], appFolder)
     writeFileSync(cartData, 'my server')

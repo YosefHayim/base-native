@@ -28,8 +28,8 @@ import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 import { Switch } from 'touchmade/switch'
 import { TextField } from 'touchmade/text-field'
 
-import { readContrast } from '../../../../packages/ui/src/brand-colors'
-import { EmailCodeField } from '../../../../packages/ui/src/email-code-field'
+import { readContrast } from '../../../../packages/ui/src/design/brand-colors'
+import { EmailCodeField } from '../../../../packages/ui/src/screens/email-code-field'
 
 // What the web accessibility rules (WCAG AA) ask of a line that shows a control.
 const VISIBLE_LINE_CONTRAST = 3

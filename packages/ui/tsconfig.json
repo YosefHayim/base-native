@@ -22,7 +22,36 @@
     "verbatimModuleSyntax": true,
     "customConditions": ["react-native"],
     "paths": {
-      "touchmade/*": ["./src/*"]
+      "touchmade/*": [
+        "./src/*",
+        "./src/design/*",
+        "./src/hooks/*",
+        "./src/device/*",
+        "./src/motion/*",
+        "./src/buttons/*",
+        "./src/theme/*",
+        "./src/fields/*",
+        "./src/choices/*",
+        "./src/sliders/*",
+        "./src/dates-and-times/*",
+        "./src/navigation/*",
+        "./src/overlays/*",
+        "./src/feedback/*",
+        "./src/lists-and-tables/*",
+        "./src/charts/*",
+        "./src/maps-and-places/*",
+        "./src/shop/*",
+        "./src/people/*",
+        "./src/words-and-labels/*",
+        "./src/icons/*",
+        "./src/illustrations/*",
+        "./src/media/*",
+        "./src/layout/*",
+        "./src/chat/*",
+        "./src/ai/*",
+        "./src/play/*",
+        "./src/screens/*"
+      ]
     }
   },
   "include": ["src", "whole-kit"]

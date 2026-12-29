@@ -25,7 +25,7 @@ Films (make-films.mjs, films.glsl, films-choreography.mjs)
   the films themselves.
 
 Land of the map and the globe (make-land.mjs)
-  ../../../packages/ui/src/land-outlines.ts, 14 KB, or 7 KB packed
+  ../../../packages/ui/src/maps-and-places/land-outlines.ts, 14 KB, or 7 KB packed
   Made with Natural Earth 5.1.2, "Land" at 1:110 million. Natural Earth is in
   the public domain and asks for no permission and no credit:
   https://www.naturalearthdata.com/about/terms-of-use/

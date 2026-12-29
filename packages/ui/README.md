@@ -18,7 +18,7 @@ npm install touchmade
 npx touchmade add day-ring
 ```
 
-`components/ui/day-ring.tsx` is now in your project. Read it, change it, keep it.
+`components/ui/dates-and-times/day-ring.tsx` is now in your project. Read it, change it, keep it.
 
 ## Why I built it
 
@@ -39,8 +39,8 @@ So this one is plain: `StyleSheet`, `Animated`, and source you can read.
 <img alt="The same bedtime screen in three brands: clay and round, green and square, violet and dark" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/brands.webp">
 
 ```tsx
-import { createDesign } from './components/ui/design'
-import { DesignProvider } from './components/ui/design-provider'
+import { createDesign } from './components/ui/design/design'
+import { DesignProvider } from './components/ui/design/design-provider'
 
 const design = createDesign({ brand: '#b4532a', corners: 'round' })
 

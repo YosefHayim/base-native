@@ -1,0 +1,320 @@
+import { type ReactNode, useEffect, useReducer, useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  ScrollView,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import { Button } from '../buttons/button'
+import type { Design } from '../design/design'
+import { prepareLooks, useLooks } from '../design/design-provider'
+import { drawInsideRing } from '../design/inside-ring'
+import type { SomeWords } from '../design/language'
+import { Text } from '../design/text'
+import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useWords } from '../hooks/use-words'
+import { Icon } from '../icons/icon'
+import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { countFittingLanes, FlyingLine } from './flying-comments-flight'
+import {
+  createTraffic,
+  type FlyingComment,
+  followTraffic,
+} from './flying-comments-traffic'
+import {
+  englishFlyingCommentsWords,
+  type FlyingCommentsWords,
+} from './flying-comments-words'
+
+export type { FlyingComment }
+
+interface FlyingCommentsProps {
+  // The video or picture below the comments.
+  children: ReactNode
+  // All of them, with the newest at the end. Add one and it flies.
+  comments: readonly FlyingComment[]
+  paused?: boolean
+  defaultPaused?: boolean
+  onPausedChange?: (isPaused: boolean) => void
+  // At most. A low picture has room for fewer.
+  lanes?: number
+  // In points per second.
+  speed?: number
+  // How many comments wait for a free lane when many arrive at once. The older
+  // ones are then only in the list.
+  waitingLimit?: number
+  words?: SomeWords<FlyingCommentsWords>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface FrameSize {
+  width: number
+  height: number
+}
+
+export function FlyingComments({
+  children,
+  comments,
+  paused,
+  defaultPaused = false,
+  onPausedChange,
+  lanes = 4,
+  speed = 70,
+  waitingLimit = 12,
+  words: ownWords,
+  style,
+  entrance,
+}: FlyingCommentsProps) {
+  const looks = useLooks(describeLooks)
+  const words = useWords('flyingComments', englishFlyingCommentsWords, ownWords)
+  const isMotionReduced = useReducedMotion()
+  const [isPausedHere, setIsPausedHere] = useState(defaultPaused)
+  const [isListWanted, setIsListWanted] = useState(false)
+  const [frame, setFrame] = useState<FrameSize | null>(null)
+
+  const isPaused = paused ?? isPausedHere
+  const isList = isMotionReduced || isListWanted
+
+  function togglePause() {
+    setIsPausedHere(isPaused == false)
+    onPausedChange?.(isPaused == false)
+  }
+
+  function toggleList() {
+    setIsListWanted(isListWanted == false)
+  }
+
+  function measureFrame({ nativeEvent }: LayoutChangeEvent) {
+    const { width, height } = nativeEvent.layout
+
+    setFrame({ width, height })
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.group, style]}>
+      <View onLayout={measureFrame} style={looks.frame}>
+        {children}
+
+        {frame != null && frame.width > 0 && isList == false && (
+          <FlyingLayer
+            comments={comments}
+            frame={frame}
+            isPaused={isPaused}
+            lanes={lanes}
+            speed={speed}
+            waitingLimit={waitingLimit}
+          />
+        )}
+      </View>
+
+      {isMotionReduced == false && (
+        <View style={looks.controls}>
+          {isList == false && isPaused && (
+            <Button
+              entrance="none"
+              icon={<Icon height={16} name="play" width={16} />}
+              label={words.goOn}
+              size="sm"
+              variant="outline"
+              onPress={togglePause}
+            />
+          )}
+          {isList == false && isPaused == false && (
+            <Button
+              entrance="none"
+              icon={<Icon height={16} name="pause" width={16} />}
+              label={words.pause}
+              size="sm"
+              variant="outline"
+              onPress={togglePause}
+            />
+          )}
+          {isList == false && (
+            <Button
+              entrance="none"
+              icon={<Icon height={16} name="list" width={16} />}
+              label={words.showList}
+              size="sm"
+              variant="outline"
+              onPress={toggleList}
+            />
+          )}
+          {isList && (
+            <Button
+              entrance="none"
+              icon={<Icon height={16} name="comment" width={16} />}
+              label={words.showFlying}
+              size="sm"
+              variant="outline"
+              onPress={toggleList}
+            />
+          )}
+        </View>
+      )}
+
+      {isList && <CommentList comments={comments} words={words} />}
+    </Entrance>
+  )
+}
+
+interface FlyingLayerProps {
+  comments: readonly FlyingComment[]
+  frame: FrameSize
+  isPaused: boolean
+  lanes: number
+  speed: number
+  waitingLimit: number
+}
+
+// A screen reader hears nothing of it, because words that fly by would never
+// let it finish. The same comments wait in the list.
+function FlyingLayer({
+  comments,
+  frame,
+  isPaused,
+  lanes,
+  speed,
+  waitingLimit,
+}: FlyingLayerProps) {
+  const looks = useLooks(describeLooks)
+  const [traffic, sendTraffic] = useReducer(
+    followTraffic,
+    waitingLimit,
+    createTraffic,
+  )
+  const laneCount = countFittingLanes(frame.height, lanes)
+
+  useEffect(
+    function openLanes() {
+      sendTraffic({ kind: 'measured', laneCount })
+    },
+    [laneCount],
+  )
+
+  useEffect(
+    function letNewCommentsFly() {
+      sendTraffic({ kind: 'arrived', comments })
+    },
+    [comments],
+  )
+
+  return (
+    <View
+      accessibilityElementsHidden
+      aria-hidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+      style={looks.layer}
+    >
+      {traffic.flights.map(function drawFlight(flight) {
+        return (
+          <FlyingLine
+            flight={flight}
+            frameWidth={frame.width}
+            isPaused={isPaused}
+            key={flight.comment.id}
+            speed={speed}
+            onTraffic={sendTraffic}
+          />
+        )
+      })}
+    </View>
+  )
+}
+
+interface CommentListProps {
+  comments: readonly FlyingComment[]
+  words: FlyingCommentsWords
+}
+
+// The newest stands first, so nobody has to scroll for it, and nothing moves by
+// itself. New comments are not read out.
+function CommentList({ comments, words }: CommentListProps) {
+  const looks = useLooks(describeLooks)
+  const newestComments = comments.slice(-MOST_LISTED).reverse()
+
+  if (newestComments.length == 0) {
+    return (
+      <View style={looks.list}>
+        <Text style={looks.quietWords}>{words.noComments}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <ScrollView
+      aria-label={words.comments}
+      contentContainerStyle={looks.listContent}
+      role="list"
+      style={looks.list}
+      tabIndex={0}
+    >
+      {newestComments.map(function drawComment({ id, name, text }) {
+        return (
+          <View key={id} role="listitem">
+            {name != null && <Text style={looks.quietWords}>{name}</Text>}
+            <Text style={looks.words}>{text}</Text>
+          </View>
+        )
+      })}
+    </ScrollView>
+  )
+}
+
+const MOST_LISTED = 100
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    group: {
+      width: '100%',
+      gap: design.dialogGap,
+    },
+    frame: {
+      width: '100%',
+      overflow: 'hidden',
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+    },
+    layer: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      overflow: 'hidden',
+    },
+    controls: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: design.actionGap,
+    },
+    list: {
+      maxHeight: 220,
+      borderWidth: 1,
+      borderColor: design.border,
+      ...drawInsideRing(design.radiusLarge),
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+    },
+    listContent: {
+      gap: 12,
+      padding: 14,
+    },
+    words: {
+      color: design.foreground,
+      fontSize: design.labelSize,
+      lineHeight: Math.round(design.labelSize * 1.45),
+    },
+    quietWords: {
+      color: design.mutedForeground,
+      fontSize: 13,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

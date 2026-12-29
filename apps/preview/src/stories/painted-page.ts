@@ -2,7 +2,7 @@ import {
   type PageCanvas,
   type PagePart,
   paintPage,
-} from '../../../../packages/ui/src/page-painting'
+} from '../../../../packages/ui/src/theme/page-painting'
 
 export const PAGE_WIDTH = 200
 export const PAGE_HEIGHT = 100
