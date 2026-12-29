@@ -457,6 +457,13 @@ function showWaitingWithoutLight() {
         platform="slack"
         status="loading"
       />
+      <SocialButton
+        entrance="none"
+        label={copy.twitch}
+        loadingEffect="voice"
+        platform="twitch"
+        status="loading"
+      />
     </View>
   )
 }
@@ -473,23 +480,39 @@ function readShadows(button: HTMLElement): string[] {
   })
 }
 
+// The light comes one moment after the button is measured.
+async function expectShadow(button: HTMLElement, shadow: string) {
+  await waitFor(async function expectDrawn() {
+    await expect(readShadows(button)[0]).toContain(shadow)
+  })
+}
+
 async function waitWithoutLight({ canvas }: PlayStep) {
   const buttonWithoutLight = await canvas.findByRole('button', {
     name: `${copy.discord}, Loading`,
   })
 
-  const movingLight = buttonWithoutLight.querySelector('svg:not([width="20"])')
+  await waitFor(async function expectMovingLight() {
+    const movingLight = buttonWithoutLight.querySelector(
+      'svg:not([width="20"])',
+    )
+
+    await expect(movingLight).toBeInTheDocument()
+  })
 
   await expect(readShadows(buttonWithoutLight)).toHaveLength(0)
-  await expect(movingLight).toBeInTheDocument()
 
   const buttonWithSharpLight = await canvas.findByRole('button', {
     name: `${copy.slack}, Loading`,
   })
 
-  const [sharpLight] = readShadows(buttonWithSharpLight)
+  await expectShadow(buttonWithSharpLight, '0px 0px 0px 3px')
 
-  await expect(sharpLight).toContain('0px 0px 0px 3px')
+  const buttonWithUsualLight = await canvas.findByRole('button', {
+    name: `${copy.twitch}, Loading`,
+  })
+
+  await expectShadow(buttonWithUsualLight, '0px 0px 7px 1px')
 }
 
 const BLUE_WORDS = createDesign({ light: { foreground: '#1d4ed8' } })

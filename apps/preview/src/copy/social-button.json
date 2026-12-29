@@ -15,7 +15,7 @@
   "waitingTitle": "While you wait",
   "waitingNote": "status=\"loading\" plays the effect that suits the logo. loadingEffect picks another one.",
   "glowTitle": "The light around it",
-  "glowNote": "While they wait, Google and Discord shine onto the page. glow changes that light, or turns it off. Keep one glow beside your buttons and give it to all of them, and they match.",
+  "glowNote": "While they wait, Google and Discord shine onto the page. glow changes that light, or turns it off. Write one glow and give it to all your buttons. Only the effects edge and voice use it. On its own plate Discord shines white, which only shows on a dark page.",
   "glowUsual": "As it comes",
   "glowCalm": "Calm",
   "glowSharp": "A sharp line",
@@ -89,7 +89,7 @@
     {
       "name": "glow",
       "kind": "none | { opacity?, blur?, spread? }",
-      "notes": "The light around the button while it waits. opacity goes from 0 to 1, blur and spread from 0 to 24. What you leave out stays as it is. none turns it off, also behind the check mark. Of the loading effects, edge and voice have such a light."
+      "notes": "The light around the button while it waits. opacity goes from 0 to 1, blur and spread from 0 to 24. What you leave out stays as the effect has it. none turns it off, also behind the check mark. Of the loading effects, edge and voice have such a light."
     },
     {
       "name": "words",

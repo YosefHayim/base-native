@@ -139,18 +139,18 @@ function showGlowExample({ name, api, glow }: GlowExample) {
 }
 
 const GLOW_EXAMPLES: readonly GlowExample[] = [
-  { name: copy.glowUsual, api: 'status="loading"', glow: {} },
+  { name: copy.glowUsual, api: 'variant="color"', glow: {} },
   {
     name: copy.glowCalm,
-    api: 'glow={{ opacity: 0.25, blur: 6 }}',
+    api: 'variant="color"\nglow={{ opacity: 0.25, blur: 6 }}',
     glow: { opacity: 0.25, blur: 6 },
   },
   {
     name: copy.glowSharp,
-    api: 'glow={{ opacity: 1, blur: 0, spread: 1 }}',
+    api: 'variant="color"\nglow={{ opacity: 1, blur: 0, spread: 1 }}',
     glow: { opacity: 1, blur: 0, spread: 1 },
   },
-  { name: copy.glowNone, api: 'glow="none"', glow: 'none' },
+  { name: copy.glowNone, api: 'variant="color"\nglow="none"', glow: 'none' },
 ]
 
 const WAITING_PLATFORMS: readonly SocialPlatform[] = [

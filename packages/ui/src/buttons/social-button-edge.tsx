@@ -77,9 +77,20 @@ function EdgeGlow({
     opacity,
   }
 
+  const inset = measureCornerInset(blur, radius + spread)
+
   return (
     <View style={[looks.glow, place]}>
-      {blur > 0 && <LightRibbon {...ribbon} spread={blur} />}
+      {blur > 0 && (
+        <View style={[looks.glow, { left: inset, top: inset }]}>
+          <LightRibbon
+            {...ribbon}
+            height={ribbon.height - inset * 2}
+            spread={blur + inset}
+            width={ribbon.width - inset * 2}
+          />
+        </View>
+      )}
 
       {spread > 0 && (
         <View style={[looks.rim, { borderRadius: radius + spread }]}>
@@ -88,6 +99,14 @@ function EdgeGlow({
       )}
     </View>
   )
+}
+
+// The light runs around square corners, and the button has round ones. A short
+// light would stand loose beside them, so it starts a little further inside.
+function measureCornerInset(blur: number, radius: number): number {
+  const cornerGap = radius * (Math.SQRT2 - 1)
+
+  return Math.max(0, cornerGap - blur)
 }
 
 const RIM_WIDTH = 2
