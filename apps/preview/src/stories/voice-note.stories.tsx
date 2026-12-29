@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
@@ -157,20 +157,38 @@ function showInterruptedRecorder() {
   return <InterruptedRecorder />
 }
 
-// The app's recorder delivers two levels and then starts over.
+// The app's recorder delivers two more levels and then starts over. Each one
+// comes after the one before was drawn, also on a slow computer.
 function RestartedRecorder() {
+  const [isStarted, setIsStarted] = useState(false)
   const [levels, setLevels] = useState([0.5])
 
-  function deliverThenReset() {
-    setTimeout(function deliverMore() {
-      setLevels([0.5, 0.6])
-    }, 30)
-    setTimeout(function deliverEvenMore() {
-      setLevels([0.5, 0.6, 0.7])
-    }, 60)
-    setTimeout(function startOver() {
-      setLevels([])
-    }, 90)
+  useEffect(
+    function deliverTheNextLevel() {
+      const isStartedOver = levels.length == 0
+
+      if (isStarted == false || isStartedOver) {
+        return
+      }
+
+      const timer = setTimeout(function deliver() {
+        if (levels.length == 3) {
+          setLevels([])
+          return
+        }
+
+        setLevels([...levels, 0.6])
+      }, 30)
+
+      return function stopDelivering() {
+        clearTimeout(timer)
+      }
+    },
+    [isStarted, levels],
+  )
+
+  function startDelivering() {
+    setIsStarted(true)
   }
 
   return (
@@ -178,7 +196,7 @@ function RestartedRecorder() {
       levels={levels}
       onCancel={heardCancel}
       onSend={heardSend}
-      onStart={deliverThenReset}
+      onStart={startDelivering}
       onStop={heardStop}
       seconds={1}
     />
