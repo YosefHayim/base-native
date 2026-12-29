@@ -134,7 +134,7 @@ export function MiniPlayer({
   defaultOpen = false,
   onOpenChange,
   panel,
-  words: ownWords,
+  words: passedWords,
   panelOpen,
   defaultPanelOpen = false,
   onPanelOpenChange,
@@ -144,7 +144,7 @@ export function MiniPlayer({
   bottomInset = 0,
   style,
 }: MiniPlayerProps) {
-  const words = useWords('miniPlayer', englishWords, ownWords)
+  const words = useWords('miniPlayer', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

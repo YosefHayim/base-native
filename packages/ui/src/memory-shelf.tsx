@@ -27,6 +27,7 @@ import {
   type MemoryShelfWords,
 } from './memory-shelf-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { Memory } from './memory-shelf-list'
@@ -59,20 +60,26 @@ export function MemoryShelf({
   defaultAllPaused = false,
   onAllPausedChange,
   title,
-  words: ownWords,
+  words: passedWords,
   style,
 }: MemoryShelfProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('memoryShelf', englishMemoryShelfWords, ownWords)
-  const [ownMemories, setOwnMemories] = useState(defaultValue)
-  const [isOwnAllPaused, setIsOwnAllPaused] = useState(defaultAllPaused)
+  const words = useWords('memoryShelf', englishMemoryShelfWords, passedWords)
+  const [memories, changeMemories] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [isAllPaused, changeAllPaused] = useOwnValue(
+    allPaused,
+    defaultAllPaused,
+    onAllPausedChange,
+  )
   const [openId, setOpenId] = useState<string | null>(null)
   const [returnId, setReturnId] = useState<string | null>(null)
   const [removed, setRemoved] = useState<RemovedMemory | null>(null)
   const [drafts, setDrafts] = useState(new Map<string, Draft>())
   const [notesPerShelf, setNotesPerShelf] = useState(2)
-  const memories = value ?? ownMemories
-  const isAllPaused = allPaused ?? isOwnAllPaused
   const [firstIds] = useState(function rememberFirstIds() {
     return new Set(
       memories.map(function readId(memory) {
@@ -91,22 +98,10 @@ export function MemoryShelf({
     thrownMemory = removed.memory
   }
 
-  function changeMemories(changed: Memory[]) {
-    setOwnMemories(changed)
-
-    if (onValueChange != null) {
-      onValueChange(changed)
-    }
-  }
-
   function toggleAllPaused() {
     const isNowPaused = isAllPaused == false
 
-    setIsOwnAllPaused(isNowPaused)
-
-    if (onAllPausedChange != null) {
-      onAllPausedChange(isNowPaused)
-    }
+    changeAllPaused(isNowPaused)
   }
 
   function closeNote() {

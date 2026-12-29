@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -13,6 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -80,14 +81,17 @@ export function FlipCard({
   onFlippedChange,
   direction = 'horizontal',
   pressable: isPressable = true,
-  words: ownWords,
+  words: passedWords,
   style,
 }: FlipCardProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const words = useWords('flipCard', englishWords, ownWords)
-  const [isTurnedByPress, setIsTurnedByPress] = useState(defaultFlipped)
-  const isFlipped = flipped ?? isTurnedByPress
+  const words = useWords('flipCard', englishWords, passedWords)
+  const [isFlipped, changeFlipped] = useOwnValue(
+    flipped,
+    defaultFlipped,
+    onFlippedChange,
+  )
   const turn = useAnimatedValue(Number(isFlipped))
 
   useEffect(
@@ -107,11 +111,7 @@ export function FlipCard({
   function handlePress() {
     const isNowFlipped = isFlipped == false
 
-    setIsTurnedByPress(isNowFlipped)
-
-    if (onFlippedChange != null) {
-      onFlippedChange(isNowFlipped)
-    }
+    changeFlipped(isNowFlipped)
   }
 
   return (

@@ -75,14 +75,14 @@ export function SheetContent({
   stop,
   defaultStop,
   onStopChange,
-  words: ownWords,
+  words: passedWords,
   showCloseButton = true,
   label,
   topInset = 0,
   bottomInset = 0,
   style,
 }: SheetContentProps) {
-  const words = useWords('sheet', englishSheetWords, ownWords)
+  const words = useWords('sheet', englishSheetWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen, panelStyle } = useSheet()

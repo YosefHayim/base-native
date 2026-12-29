@@ -11,6 +11,7 @@ import {
   readPassedSeconds,
   sumSeconds,
 } from './interval-timer-plan'
+import { useOwnValue } from './use-own-value'
 
 interface IntervalRunSettings {
   steps: readonly IntervalStep[]
@@ -33,12 +34,11 @@ export function useIntervalRun({
   onPlaceChange,
   onSecond,
 }: IntervalRunSettings) {
-  const [storedRun, setStoredRun] = useState(defaultValue)
+  const [run, setRun] = useOwnValue(value, defaultValue, onValueChange)
   // Unknown until the first look at the clock, so the first picture is the same
   // on every device.
   const [now, setNow] = useState<number | null>(null)
 
-  const run = value ?? storedRun
   const total = sumSeconds(steps)
   const passedSeconds = Math.min(readPassed(run, now), total)
   const place = findPlace(steps, passedSeconds)
@@ -53,9 +53,8 @@ export function useIntervalRun({
   })
 
   function changeRun(nextRun: IntervalRun) {
-    setStoredRun(nextRun)
     setNow(nextRun.startedAt)
-    onValueChange?.(nextRun)
+    setRun(nextRun)
   }
 
   function start() {

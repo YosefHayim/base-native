@@ -71,7 +71,7 @@ export function SourcePeek({
   defaultOpen = false,
   onOpenChange,
   onSourcePress = openInBrowser,
-  words: ownWords,
+  words: passedWords,
   style,
 }: SourcePeekProps) {
   const looks = useLooks(describeLooks)
@@ -89,7 +89,7 @@ export function SourcePeek({
   const [isOnlyHovered, setIsOnlyHovered] = useState(false)
 
   const isPinned = isOpen && isOnlyHovered == false
-  const words = useWords('sourcePeek', englishWords, ownWords)
+  const words = useWords('sourcePeek', englishWords, passedWords)
   const spokenName = words.sourceNumber(label)
 
   // A card that the mouse only visits lets the page scroll on without it.

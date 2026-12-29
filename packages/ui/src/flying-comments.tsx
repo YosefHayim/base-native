@@ -25,6 +25,7 @@ import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -64,23 +65,29 @@ export function FlyingComments({
   lanes = 4,
   speed = 70,
   waitingLimit = 12,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: FlyingCommentsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('flyingComments', englishFlyingCommentsWords, ownWords)
+  const words = useWords(
+    'flyingComments',
+    englishFlyingCommentsWords,
+    passedWords,
+  )
   const isMotionReduced = useReducedMotion()
-  const [isPausedHere, setIsPausedHere] = useState(defaultPaused)
+  const [isPaused, changePaused] = useOwnValue(
+    paused,
+    defaultPaused,
+    onPausedChange,
+  )
   const [isListWanted, setIsListWanted] = useState(false)
   const [frame, setFrame] = useState<FrameSize | null>(null)
 
-  const isPaused = paused ?? isPausedHere
   const isList = isMotionReduced || isListWanted
 
   function togglePause() {
-    setIsPausedHere(isPaused == false)
-    onPausedChange?.(isPaused == false)
+    changePaused(isPaused == false)
   }
 
   function toggleList() {

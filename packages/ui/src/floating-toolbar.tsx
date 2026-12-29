@@ -51,6 +51,7 @@ import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useMarkerChoices } from './use-marker-choices'
 import { useMovingPose } from './use-moving-pose'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength } from './use-selection-motion'
 import { useWords } from './use-words'
@@ -126,14 +127,14 @@ export function FloatingToolbar({
   onOpenChange,
   side = 'bottom',
   label,
-  words: ownWords,
+  words: passedWords,
   entrance,
   style,
 }: FloatingToolbarProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('floatingToolbar', englishWords, {
-    ...ownWords,
-    tools: label ?? ownWords?.tools,
+    ...passedWords,
+    tools: label ?? passedWords?.tools,
   })
   const vibrate = useVibration()
   const strength = useMarkerStrength()
@@ -141,7 +142,11 @@ export function FloatingToolbar({
   const folding = useControlledOpen(folded, defaultFolded, onFoldedChange)
   const growing = useControlledOpen(open, defaultOpen, onOpenChange)
   const [roomWidth, setRoomWidth] = useState<number | null>(null)
-  const [storedId, setStoredId] = useState(defaultValue)
+  const [chosenId, changeChosenId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const nodes = useRef(new Map<string, ViewInstance>())
   const focusedSlot = useRef<string | null>(null)
 
@@ -156,7 +161,6 @@ export function FloatingToolbar({
 
   useBackButton(isOpen, closeMore)
 
-  const chosenId = readChosenId(value, storedId)
   const rowTools = shownGroups.flatMap(function listTools(group) {
     return group.tools
   })
@@ -247,8 +251,7 @@ export function FloatingToolbar({
     }
 
     vibrate('tick')
-    setStoredId(tool.id)
-    onValueChange?.(tool.id)
+    changeChosenId(tool.id)
   }
 
   function pressSlot(slot: string) {
@@ -552,18 +555,6 @@ export function useToolbarFold() {
     toolbar: { folded: isFolded, onFoldedChange: changeFolded },
     page: { onScroll: followPage, scrollEventThrottle: 16 },
   }
-}
-
-function readChosenId(
-  value: string | null | undefined,
-  storedId: string | null,
-) {
-  // Null is a choice of the app: no tool.
-  if (value === undefined) {
-    return storedId
-  }
-
-  return value
 }
 
 function readToolId(tool: FloatingTool) {

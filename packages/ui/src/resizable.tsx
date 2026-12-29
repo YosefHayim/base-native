@@ -344,12 +344,12 @@ export function ResizablePanel({ children, style }: ResizablePanelProps) {
 export function ResizableHandle({
   withHandle = false,
   label,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ResizableHandleProps) {
   const words = useWords('resizable', englishWords, {
-    ...ownWords,
-    panelSize: label ?? ownWords?.panelSize,
+    ...passedWords,
+    panelSize: label ?? passedWords?.panelSize,
   })
   const looks = useLooks(describeLooks)
   const design = useDesign()

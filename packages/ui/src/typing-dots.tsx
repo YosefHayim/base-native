@@ -47,11 +47,11 @@ export function TypingDots({
   people,
   layout = 'bubble',
   avatars: hasAvatars = true,
-  words: ownWords,
+  words: passedWords,
   style,
 }: TypingDotsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('typingDots', englishTypingDotsWords, ownWords)
+  const words = useWords('typingDots', englishTypingDotsWords, passedWords)
   const isWriting = people.length > 0
 
   // The last ones stay drawn while the row folds away.

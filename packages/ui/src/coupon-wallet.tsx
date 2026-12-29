@@ -17,6 +17,7 @@ import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useToday } from './use-today'
 import { useWords } from './use-words'
 import { isSameDay, writeDay } from './valid-days'
@@ -84,20 +85,23 @@ export function CouponWallet({
   canCombine = neverCombine,
   today,
   label,
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: CouponWalletProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const locale = useLocale(ownLocale)
-  const words = useWords('couponWallet', englishWords, ownWords)
+  const locale = useLocale(passedLocale)
+  const words = useWords('couponWallet', englishWords, passedWords)
   const shownDay = useToday(today)
-  const [storedIds, setStoredIds] = useState(defaultValue)
+  const [chosenIds, changeChosenIds] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [spokenWords, setSpokenWords] = useState('')
 
-  const chosenIds = value ?? storedIds
   const title = label ?? words.coupons
   const sortedCoupons = sortByEnd(coupons)
 
@@ -127,8 +131,7 @@ export function CouponWallet({
   function changeCoupons(nextCoupons: readonly WalletCoupon[]) {
     const nextIds = nextCoupons.map(readId)
 
-    setStoredIds(nextIds)
-    onValueChange?.(nextIds)
+    changeChosenIds(nextIds)
   }
 
   function writeAmount(cents: number) {

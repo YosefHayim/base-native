@@ -31,7 +31,9 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -111,9 +113,9 @@ interface PressState {
 
 export function CameraCapture({
   children,
-  modes: ownModes,
+  modes: passedModes,
   mode,
-  defaultMode = ownModes?.[0]?.id ?? 'picture',
+  defaultMode = passedModes?.[0]?.id ?? 'picture',
   onModeChange,
   onCapture,
   recording,
@@ -130,32 +132,37 @@ export function CameraCapture({
   onFlip,
   lastPicture,
   onLastPicturePress,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
   entrance,
 }: CameraCaptureProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const [storedMode, setStoredMode] = useState(defaultMode)
-  const [storedRecording, setStoredRecording] = useState(false)
-  const [storedZoom, setStoredZoom] = useState(defaultZoom)
-  const [storedGrid, setStoredGrid] = useState(defaultGrid)
+  const [currentMode, changeMode] = useOwnValue(mode, defaultMode, onModeChange)
+  const [isRecording, setIsRecording] = useOwnValue(
+    recording,
+    false,
+    onRecordingChange,
+  )
+  const [shownZoom, changeZoom] = useOwnValue(zoom, defaultZoom, onZoomChange)
+  const [isGridShown, changeGridShown] = useOwnValue(
+    grid,
+    defaultGrid,
+    onGridChange,
+  )
   const [pictureCount, setPictureCount] = useState(0)
 
-  const words = useWords('cameraCapture', englishWords, ownWords)
+  const words = useWords('cameraCapture', englishWords, passedWords)
   const defaultModes: readonly CameraCaptureMode[] = [
     { id: 'picture', label: words.photo },
     { id: 'video', label: words.video, films: true },
   ]
-  const modes = ownModes ?? defaultModes
-  const isGridShown = grid ?? storedGrid
-  const isRecording = recording ?? storedRecording
-  const shownZoom = zoom ?? storedZoom
+  const modes = passedModes ?? defaultModes
   const zoomPlace = readZoomPlace(shownZoom, zoomSteps)
 
   const chosenMode = modes.find(function isChosen(possibleMode) {
-    return possibleMode.id == (mode ?? storedMode)
+    return possibleMode.id == currentMode
   })
   const isFilmMode = chosenMode?.films == true
 
@@ -175,18 +182,12 @@ export function CameraCapture({
     [isTimeUp],
   )
 
-  function changeMode(nextMode: string) {
-    setStoredMode(nextMode)
-    onModeChange?.(nextMode)
-  }
-
   function changeRecording(nextRecording: boolean) {
     if (nextRecording == isRecording) {
       return
     }
 
-    setStoredRecording(nextRecording)
-    onRecordingChange?.(nextRecording)
+    setIsRecording(nextRecording)
   }
 
   function takePicture() {
@@ -197,13 +198,11 @@ export function CameraCapture({
   function changeZoomPlace(place: number) {
     const nextZoom = readZoomAtPlace(place, zoomSteps)
 
-    setStoredZoom(nextZoom)
-    onZoomChange?.(nextZoom)
+    changeZoom(nextZoom)
   }
 
   function switchGrid() {
-    setStoredGrid(isGridShown == false)
-    onGridChange?.(isGridShown == false)
+    changeGridShown(isGridShown == false)
   }
 
   function pickShutterLabel() {
@@ -560,14 +559,6 @@ function ModeRow({
       </Animated.View>
     </View>
   )
-}
-
-function pickImportance(isHidden: boolean) {
-  if (isHidden) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 function describeLooks(design: Design) {

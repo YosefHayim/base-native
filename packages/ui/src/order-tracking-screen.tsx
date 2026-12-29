@@ -149,14 +149,14 @@ export function OrderTrackingScreen({
   onHelp,
   onCopy,
   onBack,
-  words: ownWords,
+  words: passedWords,
   insets,
   style,
 }: OrderTrackingScreenProps) {
   const words = useWords(
     'orderTrackingScreen',
     englishOrderTrackingScreenWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.refreshFailed)

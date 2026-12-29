@@ -79,12 +79,12 @@ interface UncoveredProps {
 
 interface ShapeBarProps {
   bar: DrawnBar
-  ownColor: string | undefined
+  passedColor: string | undefined
 }
 
 interface ShapeDotProps {
   dot: ChartDot
-  ownColor: string | undefined
+  passedColor: string | undefined
   dotGrowth: number
   isSmall: boolean
 }
@@ -288,7 +288,7 @@ function ShapeDots({ moment, colors, size, isSmall }: ShapePartProps) {
             dot={dot}
             dotGrowth={moment.dotGrowth}
             isSmall={isSmall}
-            ownColor={colors[dot.seriesIndex]}
+            passedColor={colors[dot.seriesIndex]}
           />
         )
       })}
@@ -296,9 +296,9 @@ function ShapeDots({ moment, colors, size, isSmall }: ShapePartProps) {
   )
 }
 
-function ShapeDot({ dot, ownColor, dotGrowth, isSmall }: ShapeDotProps) {
+function ShapeDot({ dot, passedColor, dotGrowth, isSmall }: ShapeDotProps) {
   const design = useDesign()
-  const color = readSeriesColor(dot.seriesIndex, design, ownColor)
+  const color = readSeriesColor(dot.seriesIndex, design, passedColor)
   const form = readSeriesForm(dot.seriesIndex)
   const { onLine, alone } = pickDotRadii(isSmall)
   const radius = (onLine + (alone - onLine) * dotGrowth) * dot.growth
@@ -360,7 +360,7 @@ function ShapeBars({ moment, colors, size, axis, isSmall }: ShapeBarsProps) {
           <ShapeBar
             key={bar.name}
             bar={bar}
-            ownColor={colors[bar.seriesIndex]}
+            passedColor={colors[bar.seriesIndex]}
           />
         )
       })}
@@ -368,13 +368,13 @@ function ShapeBars({ moment, colors, size, axis, isSmall }: ShapeBarsProps) {
   )
 }
 
-function ShapeBar({ bar, ownColor }: ShapeBarProps) {
+function ShapeBar({ bar, passedColor }: ShapeBarProps) {
   const design = useDesign()
 
   return (
     <SeriesBox
       box={bar}
-      color={readSeriesColor(bar.seriesIndex, design, ownColor)}
+      color={readSeriesColor(bar.seriesIndex, design, passedColor)}
       seriesIndex={bar.seriesIndex}
     />
   )

@@ -60,7 +60,7 @@ interface SignUpScreenProps {
 
 export function SignUpScreen({
   onSignUp,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets = NO_INSETS,
   style,
@@ -71,7 +71,7 @@ export function SignUpScreen({
   onApple,
   onGoogle,
 }: SignUpScreenProps) {
-  const words = useWords('signUpScreen', englishSignUpScreenWords, ownWords)
+  const words = useWords('signUpScreen', englishSignUpScreenWords, passedWords)
   const looks = useLooks(describeLooks)
   const nameField = useRef<TextInputInstance>(null)
   const emailField = useRef<TextInputInstance>(null)
@@ -282,7 +282,7 @@ export function SignUpScreen({
           ref={passwordField}
           rules={passwordRules}
           sendingProblem={sendingProblem}
-          words={ownWords}
+          words={passedWords}
           onChangePassword={typePassword}
           onSubmit={createAccount}
         />
@@ -311,7 +311,7 @@ export function SignUpScreen({
       <View style={{ paddingBottom: insets.bottom }}>
         <OtherWays
           disabled={isSending}
-          words={ownWords}
+          words={passedWords}
           onApple={onApple}
           onGoogle={onGoogle}
         />

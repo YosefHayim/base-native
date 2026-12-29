@@ -35,6 +35,7 @@ import { Icon } from './icon'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -93,7 +94,7 @@ export function CodeScanner({
   code = null,
   status = 'searching',
   label,
-  words: ownWords,
+  words: passedWords,
   torch,
   defaultTorch = false,
   onTorchChange,
@@ -103,13 +104,16 @@ export function CodeScanner({
 }: CodeScannerProps) {
   const looks = useLooks(describeLooks)
   const [size, setSize] = useState<ViewSize | null>(null)
-  const [storedTorch, setStoredTorch] = useState(defaultTorch)
+  const [isTorchOn, changeTorchOn] = useOwnValue(
+    torch,
+    defaultTorch,
+    onTorchChange,
+  )
   const codeInSight = useCodeInSight(code, status)
 
-  const isTorchOn = torch ?? storedTorch
   const words = useWords('codeScanner', englishWords, {
-    ...ownWords,
-    scannerName: label ?? ownWords?.scannerName,
+    ...passedWords,
+    scannerName: label ?? passedWords?.scannerName,
   })
   const messages = {
     searching: words.searching,
@@ -124,8 +128,7 @@ export function CodeScanner({
   }
 
   function switchTorch() {
-    setStoredTorch(isTorchOn == false)
-    onTorchChange?.(isTorchOn == false)
+    changeTorchOn(isTorchOn == false)
   }
 
   return (

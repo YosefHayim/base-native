@@ -55,6 +55,7 @@ import {
   type GridMove,
   type SortableGridWords,
 } from './sortable-grid-words'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -132,16 +133,20 @@ export function SortableGrid<Item extends SortableGridItem>({
   onItemPress,
   onLiftedChange,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: SortableGridProps<Item>) {
   const looks = useLooks(describeLooks)
-  const words = useWords('sortableGrid', englishSortableGridWords, ownWords)
+  const words = useWords('sortableGrid', englishSortableGridWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 
-  const [storedItems, setStoredItems] = useState(defaultItems)
+  const [givenItems, changeItems] = useOwnValue(
+    items,
+    defaultItems,
+    onItemsChange,
+  )
   const [storedLift, setStoredLift] = useState<Lift | null>(null)
   const [leaving, setLeaving] = useState<LeavingItem<Item> | null>(null)
   const [pressedId, setPressedId] = useState<string | null>(null)
@@ -152,7 +157,6 @@ export function SortableGrid<Item extends SortableGridItem>({
   const tiles = useRef(new Map<string, GridTileActions>())
   const drag = useRef<FingerDrag | null>(null)
 
-  const givenItems = items ?? storedItems
   const itemCount = givenItems.length
   const canAdd =
     onAdd != null && disabled == false && itemCount < (maxItems ?? Infinity)
@@ -321,11 +325,6 @@ export function SortableGrid<Item extends SortableGridItem>({
     if (pressedItem != null) {
       onItemPress?.(pressedItem)
     }
-  }
-
-  function changeItems(nextItems: Item[]) {
-    setStoredItems(nextItems)
-    onItemsChange?.(nextItems)
   }
 
   function placeItem(id: string, toIndex: number) {

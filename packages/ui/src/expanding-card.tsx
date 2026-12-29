@@ -51,12 +51,12 @@ export function ExpandingCard({
   onOpenChange,
   layout = 'column',
   ratio = 1.5,
-  words: ownWords,
+  words: passedWords,
   topInset = 0,
   bottomInset = 0,
   style,
 }: ExpandingCardProps) {
-  const closeLabel = useSharedWords(ownWords).close
+  const closeLabel = useSharedWords(passedWords).close
   const looks = useLooks(describeLooks)
   const isOnScreen = useIsOnScreen()
   const { isOpen, changeOpen } = useControlledOpen(

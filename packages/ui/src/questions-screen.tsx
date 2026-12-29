@@ -83,7 +83,7 @@ export function QuestionsScreen({
   questions,
   defaultAnswers = {},
   preview,
-  words: ownWords,
+  words: passedWords,
   autoFocus = true,
   insets = NO_INSETS,
   style,
@@ -94,7 +94,7 @@ export function QuestionsScreen({
   const words = useWords(
     'questionsScreen',
     englishQuestionsScreenWords,
-    ownWords,
+    passedWords,
   )
   const looks = useLooks(describeLooks)
   const [answers, setAnswers] = useState(defaultAnswers)

@@ -39,6 +39,7 @@ import {
 import { pickSkyLight } from './sun-path-light'
 import { SunPathSky } from './sun-path-sky'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -122,24 +123,28 @@ export function SunPath({
   step = 5,
   size = 'md',
   label,
-  words: ownWords,
+  words: passedWords,
   formatTime = writeTime,
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
   style,
 }: SunPathProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect)
+  const numberEffect = useNumberEffect(passedNumberEffect)
   const words = useWords('sunPath', englishWords, {
-    ...ownWords,
-    timeOfDay: label ?? ownWords?.timeOfDay,
+    ...passedWords,
+    timeOfDay: label ?? passedWords?.timeOfDay,
   })
   const direction = useDirection()
-  const [heldMinute, setHeldMinute] = useState(defaultValue)
+  const [currentMinute, setCurrentMinute] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [width, setWidth] = useState(FIRST_WIDTH)
   const [isDragging, setIsDragging] = useState(false)
   const touch = useRef<SunTouch | null>(null)
 
-  const minute = keepInDay(value ?? heldMinute)
+  const minute = keepInDay(currentMinute)
   const shownMinute = useGlidingMinute(minute, isDragging)
   const spokenTime = formatTime(minute)
 
@@ -174,8 +179,7 @@ export function SunPath({
       return
     }
 
-    setHeldMinute(keptMinute)
-    onValueChange?.(keptMinute)
+    setCurrentMinute(keptMinute)
   }
 
   function moveToStep(nextMinute: number) {

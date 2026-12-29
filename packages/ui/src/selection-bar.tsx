@@ -101,10 +101,10 @@ export function SelectionBar({
   count,
   actions,
   onClear,
-  words: ownWords,
+  words: passedWords,
   style,
 }: SelectionBarProps) {
-  const words = useWords('selectionBar', englishWords, ownWords)
+  const words = useWords('selectionBar', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

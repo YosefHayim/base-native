@@ -111,8 +111,8 @@ interface RightClick {
 
 export function ThumbMenu(props: ThumbMenuProps) {
   const { children, actions, onAction, label, style } = props
-  const { words: ownWords, disabled = false } = props
-  const words = useWords('thumbMenu', englishWords, ownWords)
+  const { words: passedWords, disabled = false } = props
+  const words = useWords('thumbMenu', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const screen = useModalSize()

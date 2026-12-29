@@ -32,7 +32,9 @@ import type { SharedWords, SomeWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
@@ -129,24 +131,24 @@ export function WeekStrip({
   defaultValue = null,
   onValueChange,
   marks = [],
-  words: ownWords,
+  words: passedWords,
   minDate,
   maxDate,
-  weekStartsOn: ownWeekStart,
-  locale: ownLocale,
+  weekStartsOn: passedWeekStart,
+  locale: passedLocale,
   style,
 }: WeekStripProps) {
-  const words = useWords('weekStrip', englishWords, ownWords)
+  const words = useWords('weekStrip', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const locale = useLocale(ownLocale)
-  const weekStartsOn = useWeekStart(ownWeekStart)
+  const locale = useLocale(passedLocale)
+  const weekStartsOn = useWeekStart(passedWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
-  const [storedDay, setStoredDay] = useState(defaultValue)
+  const [chosenDay, setChosenDay] = useOwnValue(value, defaultValue)
   const [browsed, setBrowsed] = useState<Browsed | null>(null)
   const [width, setWidth] = useState(0)
   // The server has no today, so the first picture never reads the clock.
@@ -156,12 +158,6 @@ export function WeekStrip({
 
   if (todayKey != '') {
     today = new Date(`${todayKey}T00:00`)
-  }
-
-  let chosenDay = storedDay
-
-  if (value !== undefined) {
-    chosenDay = value
   }
 
   let chosenKey = ''
@@ -259,7 +255,7 @@ export function WeekStrip({
 
   function chooseDay(day: Date) {
     setBrowsed(null)
-    setStoredDay(day)
+    setChosenDay(day)
 
     if (readDayKey(day) != chosenKey) {
       vibrate('tick')
@@ -519,7 +515,7 @@ export function WeekStrip({
       <View
         accessibilityElementsHidden={isOnScreen == false}
         aria-hidden={isOnScreen == false}
-        importantForAccessibility={pickReach(isOnScreen)}
+        importantForAccessibility={pickImportance(isOnScreen == false)}
         key={readDayKey(pageStart)}
         style={[looks.page, pickPageSize(width)]}
       >
@@ -737,14 +733,6 @@ function pickPageSize(width: number) {
   }
 
   return { width }
-}
-
-function pickReach(isOnScreen: boolean) {
-  if (isOnScreen) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 function drawArrow(pointsRight: boolean, ink: string) {

@@ -198,7 +198,7 @@ function PlacedToaster({
   position = 'bottom-center',
   duration = USUAL_STAY_MILLISECONDS,
   showCloseButton = true,
-  words: ownWords,
+  words: passedWords,
   topInset = 0,
   bottomInset = 0,
   toasterId,
@@ -207,7 +207,7 @@ function PlacedToaster({
 }: ToasterProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords(ownWords)
+  const words = useSharedWords(passedWords)
   const key = useId()
   const shownToasts = useShownToasts()
   const dialog = useDialogPlaces()

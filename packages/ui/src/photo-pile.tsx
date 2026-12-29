@@ -29,6 +29,7 @@ import {
 } from './photo-pile-places'
 import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
@@ -77,13 +78,13 @@ export function PhotoPile({
   description,
   defaultSpread = false,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
 }: PhotoPileProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('photoPile', englishWords, ownWords)
+  const words = useWords('photoPile', englishWords, passedWords)
   const timeScale = useTimeScale()
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [chosenId, choose] = useOwnValue(value, defaultValue, onValueChange)
   const [stageWidth, setStageWidth] = useState(FIRST_WIDTH)
   const [isLeftOpen, setIsLeftOpen] = useState(defaultSpread)
   const [isUnderPointer, setIsUnderPointer] = useState(false)
@@ -95,13 +96,6 @@ export function PhotoPile({
   const isOpenAtStart = useRef(false)
   const isDragging = useRef(false)
   const shownId = useRef<string>(undefined)
-
-  let chosenId = storedValue
-
-  if (value !== undefined) {
-    // null is a real answer from the app: nothing is open.
-    chosenId = value
-  }
 
   const openItem = items.find(function isChosen(item) {
     return item.id == chosenId
@@ -133,14 +127,6 @@ export function PhotoPile({
     },
     [isOneOpen, pull],
   )
-
-  function choose(nextId: string | null) {
-    setStoredValue(nextId)
-
-    if (onValueChange != null) {
-      onValueChange(nextId)
-    }
-  }
 
   function putBack() {
     glide({ moving: pull, toValue: 0, timeScale })

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Announcement } from './announcement'
@@ -19,6 +18,7 @@ import {
   type StackedMeterWords,
 } from './stacked-meter-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { StackedMeterPart }
@@ -60,13 +60,11 @@ export function StackedMeter({
   const shownWords = useWords('stackedMeter', englishStackedMeterWords, words)
   const vibrate = useVibration()
   const locale = useLocale()
-  const [storedValue, setStoredValue] = useState(defaultValue)
-
-  let chosenId = storedValue
-
-  if (value !== undefined) {
-    chosenId = value
-  }
+  const [chosenId, changeChosenId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
 
   function writeAmount(amount: number): string {
     if (formatAmount != null) {
@@ -114,8 +112,7 @@ export function StackedMeter({
     }
 
     vibrate('tick')
-    setStoredValue(nextId)
-    onValueChange?.(nextId)
+    changeChosenId(nextId)
   }
 
   return (

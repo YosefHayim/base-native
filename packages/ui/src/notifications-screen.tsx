@@ -110,8 +110,8 @@ export function NotificationsScreen({
   onRetry,
   onBack,
   footer,
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: NotificationsScreenProps) {
@@ -119,9 +119,9 @@ export function NotificationsScreen({
   const words = useWords(
     'notificationsScreen',
     englishNotificationsScreenWords,
-    ownWords,
+    passedWords,
   )
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const [filter, setFilter] = useState(defaultFilter)
   const [openRowId, setOpenRowId] = useState<string | null>(null)
   const [answeredIds, setAnsweredIds] = useState<readonly string[]>([])

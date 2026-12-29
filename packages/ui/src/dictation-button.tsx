@@ -24,6 +24,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -73,7 +74,7 @@ export function DictationButton({
   listening,
   onListeningChange,
   label,
-  words: ownWords,
+  words: passedWords,
   hidesWhileTyping = false,
   disabled = false,
   style,
@@ -81,13 +82,17 @@ export function DictationButton({
 }: DictationButtonProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('dictationButton', englishWords, {
-    ...ownWords,
-    dictate: label ?? ownWords?.dictate,
+    ...passedWords,
+    dictate: label ?? passedWords?.dictate,
   })
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [ownListening, setOwnListening] = useState(false)
-  const isListening = (listening ?? ownListening) && disabled == false
+  const [wantsListening, changeListening] = useOwnValue(
+    listening,
+    false,
+    onListeningChange,
+  )
+  const isListening = wantsListening && disabled == false
 
   const [seenText, setSeenText] = useState(text)
   const [wasListening, setWasListening] = useState(isListening)
@@ -119,11 +124,6 @@ export function DictationButton({
   const voice = useAnimatedValue(0)
   const glow = useAnimatedValue(0)
   const presence = useAnimatedValue(1)
-
-  function changeListening(isNowListening: boolean) {
-    setOwnListening(isNowListening)
-    onListeningChange?.(isNowListening)
-  }
 
   useEffect(function followField() {
     if (isListening && hasStarted.current == false) {

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -12,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 
 export interface ProgressStep {
   id: string
@@ -340,13 +340,11 @@ export function ProgressSteps({
   entrance,
 }: ProgressStepsProps) {
   const looks = useLooks(describeLooks)
-  const [storedId, setStoredId] = useState(defaultValue ?? steps[0]?.id)
-  const currentId = value ?? storedId
-
-  function chooseStep(stepId: string) {
-    setStoredId(stepId)
-    onValueChange?.(stepId)
-  }
+  const [currentId, chooseStep] = useOwnValue(
+    value,
+    defaultValue ?? steps[0]?.id,
+    onValueChange,
+  )
 
   const currentIndex = readStepIndex(steps, currentId)
   const currentStep = readStepAt(steps, currentIndex)

@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useRef,
-  useState,
-} from 'react'
+import { createContext, type ReactNode, useContext, useRef } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -24,6 +18,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 import { useArrowKeys } from './use-arrow-keys'
+import { useOwnValue } from './use-own-value'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -86,7 +81,7 @@ function ChoiceWords({ children }: ChoiceWordsProps) {
 
 export function RadioGroup({
   label,
-  value: controlledChoice,
+  value,
   defaultValue,
   onValueChange,
   disabled = false,
@@ -98,8 +93,11 @@ export function RadioGroup({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const vibrate = useVibration()
-  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
-  const selectedChoice = controlledChoice ?? storedChoice
+  const [selectedChoice, changeChoice] = useOwnValue(
+    value,
+    defaultValue ?? null,
+    onValueChange,
+  )
   const groupRef = useRef<ViewInstance | null>(null)
 
   useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both' })
@@ -109,19 +107,7 @@ export function RadioGroup({
       vibrate('tick')
     }
 
-    const isUncontrolled = controlledChoice == null
-
-    if (isUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const isThereNoListener = onValueChange == null
-
-    if (isThereNoListener) {
-      return
-    }
-
-    onValueChange(choice)
+    changeChoice(choice)
   }
 
   const selection: RadioGroupSelection = {

@@ -80,13 +80,13 @@ export function WaveProgress({
   paused = false,
   size = 'md',
   label,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: WaveProgressProps) {
   const words = useWords('waveProgress', englishWords, {
-    ...ownWords,
-    progress: label ?? ownWords?.progress,
+    ...passedWords,
+    progress: label ?? passedWords?.progress,
   })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()

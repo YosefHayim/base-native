@@ -30,6 +30,7 @@ import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -90,12 +91,12 @@ export function ApprovalCard({
   description,
   icon = <PencilMark />,
   risk = 'low',
-  riskLabel: ownRiskLabel,
+  riskLabel: passedRiskLabel,
   value,
   defaultValue = 'waiting',
   onValueChange,
   timeLabel,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ApprovalCardProps) {
   const design = useDesign()
@@ -103,13 +104,16 @@ export function ApprovalCard({
   const locale = useLocale()
   const timeScale = useTimeScale()
 
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownValue, changeValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [pressTime, setPressTime] = useState('')
   const [buttonsWidth, setButtonsWidth] = useState(0)
 
-  const shownValue = value ?? storedValue
-  const shownLabels = useWords('approvalCard', englishWords, ownWords)
-  const riskLabel = ownRiskLabel ?? pickRiskWords(risk, shownLabels)
+  const shownLabels = useWords('approvalCard', englishWords, passedWords)
+  const riskLabel = passedRiskLabel ?? pickRiskWords(risk, shownLabels)
   const answerWords = pickAnswerWords(shownValue, shownLabels)
   const isWaiting = shownValue == 'waiting'
   const isApproved = shownValue == 'approved'
@@ -160,12 +164,9 @@ export function ApprovalCard({
   }
 
   function answer(nextValue: ApprovalValue) {
-    setStoredValue(nextValue)
     setPressTime(readClock(locale))
 
-    if (onValueChange != null) {
-      onValueChange(nextValue)
-    }
+    changeValue(nextValue)
   }
 
   function handleApprove() {

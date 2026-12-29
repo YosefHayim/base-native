@@ -96,13 +96,13 @@ type Count = 'resting' | 'counting' | 'following'
 // a Text takes, and with the effect none it is a plain Text.
 export function MovingNumber({
   children: text,
-  effect: ownEffect,
+  effect: passedEffect,
   usualEffect,
   frameStyle,
   ...textProps
 }: MovingNumberProps) {
   const isMotionReduced = useReducedMotion()
-  const effect = useNumberEffect(ownEffect, usualEffect)
+  const effect = useNumberEffect(passedEffect, usualEffect)
 
   if (effect == 'none') {
     return <Text {...textProps}>{text}</Text>
@@ -134,12 +134,12 @@ export function MovingNumber({
 // Without an effect of its own a number moves as the design says, and without a
 // word in the design the way it usually does.
 export function useNumberEffect(
-  ownEffect: NumberEffect | undefined,
+  passedEffect: NumberEffect | undefined,
   usualEffect: NumberEffect = 'none',
 ): NumberEffect {
   const { motion } = useDesign()
 
-  return ownEffect ?? motion.numbers ?? usualEffect
+  return passedEffect ?? motion.numbers ?? usualEffect
 }
 
 // The real text keeps its place and is what a screen reader hears. While the

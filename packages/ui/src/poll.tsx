@@ -16,6 +16,7 @@ import {
 } from './poll-rules'
 import { englishPollWords, type PollWords } from './poll-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { PollCount, PollOption } from './poll-rules'
@@ -54,18 +55,17 @@ export function Poll({
   secondsLeft,
   onFinish,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
 }: PollProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('poll', englishPollWords, ownWords)
-  const [storedAnswer, setStoredAnswer] = useState(defaultValue)
+  const words = useWords('poll', englishPollWords, passedWords)
+  const [answer, changeAnswer] = useOwnValue(value, defaultValue, onValueChange)
 
   // Several answers are collected first and given all at once.
   const [draft, setDraft] = useState<readonly string[] | null>(null)
   const shownSecondsLeft = usePollClock({ secondsLeft, onFinish })
 
-  const answer = value ?? storedAnswer
   const hasVoted = answer.length > 0
   const isClosed = closed || shownSecondsLeft == 0
   const isFinal = isClosed || (hasVoted && changeable == false)
@@ -91,8 +91,7 @@ export function Poll({
 
   function giveAnswer(nextAnswer: string[]) {
     setDraft(null)
-    setStoredAnswer(nextAnswer)
-    onValueChange?.(nextAnswer)
+    changeAnswer(nextAnswer)
   }
 
   function pressOption(pressedId: string) {

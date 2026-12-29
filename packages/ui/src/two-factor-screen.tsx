@@ -101,14 +101,14 @@ export function TwoFactorScreen({
   defaultPhone = '',
   defaultCountry = 'US',
   autoFocus = true,
-  words: ownWords,
+  words: passedWords,
   insets,
   style,
 }: TwoFactorScreenProps) {
   const words = useWords(
     'twoFactorScreen',
     englishTwoFactorScreenWords,
-    ownWords,
+    passedWords,
   )
   const vibrate = useVibration()
   const [step, setStep] = useState<TwoFactorStep>('ways')

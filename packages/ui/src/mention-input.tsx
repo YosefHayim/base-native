@@ -33,6 +33,7 @@ import {
   trimMessage,
 } from './mention-input-rules'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { Mention, MentionMessage, MentionPerson }
@@ -84,21 +85,25 @@ export function MentionInput({
   disabled = false,
   label,
   placeholder,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: MentionInputProps) {
   const words = useWords('mentionInput', englishWords, {
-    ...ownWords,
-    messageField: label ?? ownWords?.messageField,
-    writeMessage: placeholder ?? ownWords?.writeMessage,
+    ...passedWords,
+    messageField: label ?? passedWords?.messageField,
+    writeMessage: placeholder ?? passedWords?.writeMessage,
   })
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const listId = useId()
   const frameRef = useRef<ViewInstance | null>(null)
   const fieldRef = useRef<TextInputInstance | null>(null)
-  const [storedMessage, setStoredMessage] = useState(defaultValue)
+  const [message, changeMessage] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isFocused, setIsFocused] = useState(false)
   const [caret, setCaret] = useState(0)
   const [wantedCaret, setWantedCaret] = useState<number | null>(null)
@@ -107,7 +112,6 @@ export function MentionInput({
   // The @ whose list was closed by the person stays closed.
   const [closedSearchStart, setClosedSearchStart] = useState(-1)
 
-  const message = value ?? storedMessage
   const search = findSearch(message, caret)
   let foundPeople: readonly MentionPerson[] = []
 
@@ -117,11 +121,6 @@ export function MentionInput({
 
   const activePerson = foundPeople[activePlace]
   const canSend = disabled == false && message.text.trim() != ''
-
-  function changeMessage(nextMessage: MentionMessage) {
-    setStoredMessage(nextMessage)
-    onValueChange?.(nextMessage)
-  }
 
   function takeChange(change: MentionChange) {
     changeMessage(change.message)

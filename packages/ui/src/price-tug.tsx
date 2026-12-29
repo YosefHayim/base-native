@@ -32,6 +32,7 @@ import {
   useRopePose,
 } from './price-tug-rope'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -100,41 +101,44 @@ export function PriceTug({
   likelyFrom,
   likelyTo,
   currency = '',
-  formatPrice: ownFormatPrice,
+  formatPrice: passedFormatPrice,
   numberEffect,
   label,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: PriceTugProps) {
   const words = useWords('priceTug', englishWords, {
-    ...ownWords,
-    price: label ?? ownWords?.price,
+    ...passedWords,
+    price: label ?? passedWords?.price,
   })
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURING)
-  const [heldPrice, setHeldPrice] = useState(function pickFirstPrice() {
-    return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
-  })
+  const [wantedPrice, setWantedPrice] = useOwnValue(
+    value,
+    function pickFirstPrice() {
+      return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
+    },
+  )
 
-  const priceKnownToApp = useRef(heldPrice)
+  const priceKnownToApp = useRef(wantedPrice)
 
   const price = keepBetweenPrices({
-    price: value ?? heldPrice,
+    price: wantedPrice,
     yourPrice,
     theirPrice,
   })
 
-  if (value == null && heldPrice != price) {
-    setHeldPrice(price)
+  if (wantedPrice != price) {
+    setWantedPrice(price)
   }
 
   function formatPrice(amount: number): string {
-    if (ownFormatPrice != null) {
-      return ownFormatPrice(amount)
+    if (passedFormatPrice != null) {
+      return passedFormatPrice(amount)
     }
 
     return `${currency}${amount.toLocaleString(locale)}`
@@ -189,7 +193,7 @@ export function PriceTug({
     }
 
     priceKnownToApp.current = nextPrice
-    setHeldPrice(nextPrice)
+    setWantedPrice(nextPrice)
     onValueChange?.(nextPrice)
   }
 

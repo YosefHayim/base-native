@@ -98,10 +98,10 @@ export function Peek({
   defaultOpen = false,
   onOpenChange,
   textStyle,
-  words: ownWords,
+  words: passedWords,
   style,
 }: PeekProps) {
-  const words = useWords('peek', englishWords, ownWords)
+  const words = useWords('peek', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()

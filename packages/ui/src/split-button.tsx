@@ -72,7 +72,7 @@ export function SplitButton({
   label,
   onPress,
   actions,
-  words: ownWords,
+  words: passedWords,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -84,7 +84,7 @@ export function SplitButton({
 }: SplitButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('splitButton', englishWords, ownWords)
+  const words = useWords('splitButton', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
   const buttonRef = useRef<ViewInstance>(null)
   const arrowRef = useRef<ViewInstance>(null)

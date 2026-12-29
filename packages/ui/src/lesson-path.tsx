@@ -87,10 +87,10 @@ export function LessonPath({
   steps,
   doneCount,
   onStepPress,
-  words: ownWords,
+  words: passedWords,
   style,
 }: LessonPathProps) {
-  const words = useWords('lessonPath', englishWords, ownWords)
+  const words = useWords('lessonPath', englishWords, passedWords)
   const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(EXPECTED_WIDTH)
 

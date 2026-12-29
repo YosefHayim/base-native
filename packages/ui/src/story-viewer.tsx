@@ -56,6 +56,7 @@ import {
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import {
   useFadeScale,
   useReducedMotion,
@@ -134,20 +135,19 @@ export function StoryViewer({
   seen = NOTHING_SEEN,
   onSeen,
   stage = 'screen',
-  words: ownWords,
+  words: passedWords,
   style,
 }: StoryViewerProps) {
-  const words = useWords('storyViewer', englishStoryViewerWords, ownWords)
+  const words = useWords('storyViewer', englishStoryViewerWords, passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
     onOpenChange,
   )
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownId, changeStory] = useOwnValue(value, defaultValue, onValueChange)
   const [isThere, setIsThere] = useState(isOpen)
   const [wasClosed, setWasClosed] = useState(isOpen == false)
 
-  const shownId = value ?? storedValue
   const storiesWithSlides = listStoriesWithSlides(stories)
   const chosenStory = storiesWithSlides.find(function isChosen(story) {
     return story.id == shownId
@@ -156,11 +156,6 @@ export function StoryViewer({
 
   if (isOpen && isThere == false) {
     setIsThere(true)
-  }
-
-  function changeStory(storyId: string) {
-    setStoredValue(storyId)
-    onValueChange?.(storyId)
   }
 
   function close() {

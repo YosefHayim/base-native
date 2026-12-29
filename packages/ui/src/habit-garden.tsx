@@ -119,12 +119,12 @@ export function HabitGarden({
   onHabitPress,
   variant = 'natural',
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   numberEffect,
   style,
 }: HabitGardenProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('habitGarden', englishWords, ownWords)
+  const words = useWords('habitGarden', englishWords, passedWords)
   const scale = pickScale(size)
   const soilPlace = { top: PLANT_HEIGHT * scale }
 

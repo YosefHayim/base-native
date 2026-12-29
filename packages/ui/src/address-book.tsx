@@ -26,6 +26,7 @@ import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import { Text } from './text'
 import { useAddressBookNow, useDefaultAddress } from './use-default-address'
 import { useMovedRowGuard } from './use-moved-row-guard'
+import { useOwnValue } from './use-own-value'
 import { useRadioKeys } from './use-radio-keys'
 import { useUndoRemoval } from './use-undo-removal'
 import { useWords } from './use-words'
@@ -83,16 +84,20 @@ export function AddressBook({
   onRemove,
   undoSeconds = 8,
   label,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: AddressBookProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('addressBook', englishWords, ownWords)
+  const words = useWords('addressBook', englishWords, passedWords)
   const title = label ?? words.sendTo
 
-  const [storedId, setStoredId] = useState(defaultValue)
+  const [chosenId, changeChoice] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [unfoldedId, setUnfoldedId] = useState<string | null>(null)
   // The chosen address that was removed. Undo chooses it again.
   const [unchosenId, setUnchosenId] = useState<string | null>(null)
@@ -101,12 +106,6 @@ export function AddressBook({
     defaultAddressId,
     onDefaultAddressChange,
   })
-
-  let chosenId = storedId
-
-  if (value !== undefined) {
-    chosenId = value
-  }
 
   const removal = useUndoRemoval({
     undoSeconds,
@@ -142,11 +141,6 @@ export function AddressBook({
     chosenId,
     onChoose: chooseAddress,
   })
-
-  function changeChoice(addressId: string | null) {
-    setStoredId(addressId)
-    onValueChange?.(addressId)
-  }
 
   function chooseAddress(addressId: string) {
     setUnchosenId(null)

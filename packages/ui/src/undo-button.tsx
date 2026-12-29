@@ -28,6 +28,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { UndoButtonLine } from './undo-button-line'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -99,24 +100,27 @@ export function UndoButton({
   onCountingChange,
   seconds = 5,
   paused = false,
-  words: ownWords,
+  words: passedWords,
   variant = 'primary',
   size = 'md',
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
   disabled = false,
   style,
 }: UndoButtonProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect)
+  const numberEffect = useNumberEffect(passedNumberEffect)
   const design = useDesign()
-  const words = useWords('undoButton', englishWords, ownWords)
+  const words = useWords('undoButton', englishWords, passedWords)
   const startedWords = words.secondsToUndo(seconds)
-  const [storedCounting, setStoredCounting] = useState(false)
+  const [isCounting, changeCounting] = useOwnValue(
+    counting,
+    false,
+    onCountingChange,
+  )
   const [isDone, setIsDone] = useState(false)
   const [spokenWords, setSpokenWords] = useState('')
   const pressedAt = useRef(0)
 
-  const isCounting = counting ?? storedCounting
   const phase = pickPhase(isCounting, isDone)
   const isTimeRunning = phase == 'counting' && paused == false
   const secondsLeft = useSecondsLeft({
@@ -156,11 +160,6 @@ export function UndoButton({
     },
     [isCounting, isDone],
   )
-
-  function changeCounting(isNowCounting: boolean) {
-    setStoredCounting(isNowCounting)
-    onCountingChange?.(isNowCounting)
-  }
 
   function finish() {
     setIsDone(true)

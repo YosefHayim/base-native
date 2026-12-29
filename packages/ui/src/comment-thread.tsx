@@ -33,6 +33,7 @@ import { Icon } from './icon'
 import type { SomeWords } from './language'
 import { Text } from './text'
 import { useMovedRowGuard } from './use-moved-row-guard'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export { CommentMark } from './comment-thread-mark'
@@ -69,7 +70,7 @@ interface CommentThreadProps {
 const NO_COMMENTS: readonly ThreadComment[] = []
 
 export function CommentThread({
-  comments: givenComments,
+  comments: passedComments,
   defaultComments = NO_COMMENTS,
   onCommentsChange,
   user,
@@ -81,14 +82,18 @@ export function CommentThread({
   quote,
   onQuotePress,
   onRetry,
-  words: ownWords,
+  words: passedWords,
   style,
 }: CommentThreadProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('commentThread', englishCommentWords, ownWords)
+  const words = useWords('commentThread', englishCommentWords, passedWords)
 
-  const [ownComments, setOwnComments] = useState(defaultComments)
-  const [isOwnResolved, setIsOwnResolved] = useState(defaultResolved)
+  const [comments, setComments] = useOwnValue(passedComments, defaultComments)
+  const [isResolved, setIsResolved] = useOwnValue(
+    resolved,
+    defaultResolved,
+    onResolvedChange,
+  )
   const [isUnfolded, setIsUnfolded] = useState(false)
   // Kept while the thread is resolved, so half a sentence is never lost.
   const [draft, setDraft] = useState('')
@@ -97,8 +102,6 @@ export function CommentThread({
   const [leavingComments, setLeavingComments] = useState(NO_COMMENTS)
   const deletedIds = useRef(new Set<string>())
 
-  const comments = givenComments ?? ownComments
-  const isResolved = resolved ?? isOwnResolved
   const { opening, hiddenCount, answers } = foldThread(comments, isUnfolded)
 
   const commentIds = comments.map(function readId({ id }) {
@@ -123,14 +126,13 @@ export function CommentThread({
     nextComments: readonly ThreadComment[],
     change: CommentChange,
   ) {
-    setOwnComments(nextComments)
+    setComments(nextComments)
     onCommentsChange?.(nextComments, change)
   }
 
   function changeResolved(isNowResolved: boolean) {
-    setIsOwnResolved(isNowResolved)
     setIsUnfolded(false)
-    onResolvedChange?.(isNowResolved)
+    setIsResolved(isNowResolved)
   }
 
   function sendDraft() {

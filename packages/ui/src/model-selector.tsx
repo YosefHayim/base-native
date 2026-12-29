@@ -37,6 +37,7 @@ import {
 } from './model-selector-words'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useOwnValue } from './use-own-value'
 import { useRadioKeys } from './use-radio-keys'
 import { useWords } from './use-words'
 
@@ -79,14 +80,18 @@ export function ModelSelector({
   side = 'top',
   align = 'start',
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ModelSelectorProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const words = useWords('modelSelector', englishModelSelectorWords, ownWords)
+  const words = useWords(
+    'modelSelector',
+    englishModelSelectorWords,
+    passedWords,
+  )
   const buttonRef = useRef<ViewInstance | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -94,10 +99,13 @@ export function ModelSelector({
     onOpenChange,
   )
 
-  const [storedChoice, setStoredChoice] = useState(function readFirstChoice() {
-    return defaultValue ?? { modelId: models[0]?.id ?? '', thinking: null }
-  })
-  const choice = value ?? storedChoice
+  const [choice, changeChoice] = useOwnValue(
+    value,
+    function readFirstChoice() {
+      return defaultValue ?? { modelId: models[0]?.id ?? '', thinking: null }
+    },
+    onValueChange,
+  )
 
   // Somebody who wants deep thinking still wants it after a visit to a model
   // that can't think.
@@ -122,8 +130,7 @@ export function ModelSelector({
 
   function takeChoice(nextChoice: ModelChoice) {
     vibrate('tick')
-    setStoredChoice(nextChoice)
-    onValueChange?.(nextChoice)
+    changeChoice(nextChoice)
   }
 
   function chooseModel(modelId: string) {

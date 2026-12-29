@@ -66,9 +66,9 @@ const MOST_GROWING_MARKS = 300
 export function readGroupColor(
   groupIndex: number,
   design: Design,
-  ownColor: string | undefined,
+  passedColor: string | undefined,
 ): string {
-  return readSeriesColor(groupIndex, design, ownColor)
+  return readSeriesColor(groupIndex, design, passedColor)
 }
 
 // Touching draws other things on top, so these stay as they are.

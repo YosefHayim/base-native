@@ -408,13 +408,13 @@ export function MessageScrollerButton({
   children,
   direction = 'end',
   onPress,
-  words: ownWords,
+  words: passedWords,
   style,
 }: MessageScrollerButtonProps) {
   const looks = useLooks(describeLooks)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
-  const words = useWords('messageScroller', englishWords, ownWords)
+  const words = useWords('messageScroller', englishWords, passedWords)
   const buttonChildren = children ?? null
   const isHidden = readIsButtonHidden(direction, visibility)
 

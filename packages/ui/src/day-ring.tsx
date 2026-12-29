@@ -136,7 +136,7 @@ export function DayRing({
   longest = DAY_MINUTES - 30,
   startSign,
   endSign,
-  words: ownWords,
+  words: passedWords,
   formatTime = writeTime,
   formatLength,
   numberEffect,
@@ -156,7 +156,7 @@ export function DayRing({
   const ringRef = useRef<ComponentRef<typeof View>>(null)
   const appRange = value ?? ownValue
   const range = fitRange(appRange, limits)
-  const words = useWords('dayRing', englishDayRingWords, ownWords)
+  const words = useWords('dayRing', englishDayRingWords, passedWords)
   const length = readLength(range)
   let lengthWords = writeLength(length, words)
 

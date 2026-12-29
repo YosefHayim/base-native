@@ -90,13 +90,13 @@ export function ShowMore({
   open,
   defaultOpen = false,
   onOpenChange,
-  words: ownWords,
+  words: passedWords,
   fadeColor,
   seemsLong = false,
   style,
   entrance,
 }: ShowMoreProps) {
-  const words = useWords('showMore', englishWords, ownWords)
+  const words = useWords('showMore', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const phoneText = useWindowDimensions()

@@ -58,12 +58,12 @@ export function Leaderboard({
   layout = 'podium',
   maxHeight,
   onPlayerPress,
-  words: ownWords,
-  formatPoints: ownFormatPoints,
+  words: passedWords,
+  formatPoints: passedFormatPoints,
   style,
 }: LeaderboardProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('leaderboard', englishWords, ownWords)
+  const words = useWords('leaderboard', englishWords, passedWords)
   const locale = useLocale()
   const scrolled = useAnimatedValue(0)
 
@@ -85,8 +85,8 @@ export function Leaderboard({
   const ownPlayer = listPlayers[ownIndex]
 
   function formatPoints(points: number): string {
-    if (ownFormatPoints != null) {
-      return ownFormatPoints(points)
+    if (passedFormatPoints != null) {
+      return passedFormatPoints(points)
     }
 
     return points.toLocaleString(locale)

@@ -26,6 +26,7 @@ import {
   spreadLevels,
 } from './streak-map-weeks'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -122,22 +123,22 @@ export function StreakMap({
   onValueChange,
   levels,
   formatDay,
-  words: ownWords,
-  weekStartsOn: ownWeekStart,
-  locale: ownLocale,
+  words: passedWords,
+  weekStartsOn: passedWeekStart,
+  locale: passedLocale,
   size = 'md',
   label,
   style,
 }: StreakMapProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('streakMap', englishWords, {
-    ...ownWords,
-    activity: label ?? ownWords?.activity,
+    ...passedWords,
+    activity: label ?? passedWords?.activity,
   })
-  const locale = useLocale(ownLocale)
-  const weekStartsOn = useWeekStart(ownWeekStart)
+  const locale = useLocale(passedLocale)
+  const weekStartsOn = useWeekStart(passedWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
-  const [storedDay, setStoredDay] = useState(defaultValue)
+  const [chosenDay, setChosenDay] = useOwnValue(value, defaultValue)
   const [width, setWidth] = useState(0)
   const pressed = useRef<PressedDay | null>(null)
 
@@ -146,12 +147,6 @@ export function StreakMap({
 
   if (isRightToLeft) {
     endward = -1
-  }
-
-  let chosenDay = storedDay
-
-  if (value !== undefined) {
-    chosenDay = value
   }
 
   const recordedKeys = Object.keys(days).sort()
@@ -236,7 +231,7 @@ export function StreakMap({
   }
 
   function chooseDay(day: Date) {
-    setStoredDay(day)
+    setChosenDay(day)
 
     if (onValueChange != null && readDayKey(day) != chosenKey) {
       onValueChange(day)

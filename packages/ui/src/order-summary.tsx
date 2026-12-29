@@ -140,27 +140,27 @@ export function OrderSummary({
   tax,
   taxIncluded = false,
   currency,
-  locale: ownLocale,
-  title: ownTitle,
+  locale: passedLocale,
+  title: passedTitle,
   folding = 'phone',
   open,
   defaultOpen = false,
   onOpenChange,
   variant = 'outline',
-  words: ownWords,
+  words: passedWords,
   numberEffect,
   children,
   style,
   entrance,
 }: OrderSummaryProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
   const words = useWords('orderSummary', englishWords, {
-    ...ownWords,
-    title: ownTitle ?? ownWords?.title,
+    ...passedWords,
+    title: passedTitle ?? passedWords?.title,
   })
   const parts = listOrderParts({
     lines,

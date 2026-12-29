@@ -63,7 +63,7 @@ interface SwipeSession {
   timeScale: number
   sendRest: ((nextRest: SwipeRest) => void) | null
   sendPress: ((buttonName: string) => void) | null
-  setHeldRest: (nextRest: SwipeRest) => void
+  setOwnRest: (nextRest: SwipeRest) => void
   offset: Animated.Value
 }
 
@@ -130,7 +130,7 @@ export function SwipeAction({
   const wasSwipedRef = useRef(false)
   const lastPressedOpenRef = useRef<SwipeRest>('shut')
 
-  function createHeldRest(): SwipeRest {
+  function createOwnRest(): SwipeRest {
     const passedDefault = defaultRest ?? null
     const isMissingDefault = passedDefault == null
 
@@ -155,7 +155,7 @@ export function SwipeAction({
       extrapolate: 'extend',
     })
   })
-  const [heldRest, setHeldRest] = useState(createHeldRest)
+  const [ownRest, setOwnRest] = useState(createOwnRest)
   const [clipWidth, setClipWidth] = useState(0)
   const [leadingWidth, setLeadingWidth] = useState(0)
   const [trailingWidth, setTrailingWidth] = useState(0)
@@ -166,7 +166,7 @@ export function SwipeAction({
 
   const passedRest = rest ?? null
   const isControlled = passedRest != null
-  const shownRest = pickShownRest(passedRest, heldRest)
+  const shownRest = pickShownRest(passedRest, ownRest)
   const hasLeadingButtons = leadingButtons.length > 0
   const hasTrailingButtons = trailingButtons.length > 0
   const sendRest = onRestChange ?? null
@@ -321,7 +321,7 @@ export function SwipeAction({
 
       aimedOffsetRef.current = target
       glideFace(session.offset, target, session.timeScale)
-      session.setHeldRest(nextRest)
+      session.setOwnRest(nextRest)
       sendSessionRest(session, nextRest)
     }
 
@@ -353,7 +353,7 @@ export function SwipeAction({
         timeScale,
         sendRest,
         sendPress,
-        setHeldRest,
+        setOwnRest,
         offset,
       }
     },
@@ -451,7 +451,7 @@ export function SwipeAction({
 
     aimedOffsetRef.current = target
     glideFace(session.offset, target, session.timeScale)
-    session.setHeldRest(nextRest)
+    session.setOwnRest(nextRest)
     sendSessionRest(session, nextRest)
   }
 
@@ -759,7 +759,7 @@ function pickTrailingRest(
 
 function pickShownRest(
   passedRest: SwipeRest | null,
-  heldRest: SwipeRest,
+  ownRest: SwipeRest,
 ): SwipeRest {
   const isControlled = passedRest != null
 
@@ -767,7 +767,7 @@ function pickShownRest(
     return passedRest
   }
 
-  return heldRest
+  return ownRest
 }
 
 function pickButtonVariant(

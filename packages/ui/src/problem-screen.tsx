@@ -138,13 +138,13 @@ export function ProblemScreen({
   backAt,
   reference,
   onCopyReference,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
 }: ProblemScreenProps) {
   const appWords = useWords('problemScreen', englishProblemScreenWords)
-  const words = { ...pickProblemWords(kind, appWords), ...ownWords }
+  const words = { ...pickProblemWords(kind, appWords), ...passedWords }
   const looks = useLooks(describeLooks)
   // The good news belongs to one problem. The next kind starts again.
   const [fixedKind, setFixedKind] = useState<ProblemKind | null>(null)

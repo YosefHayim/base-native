@@ -29,6 +29,7 @@ import {
   type ProductOptionsWords,
 } from './product-options-words'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { ProductGuide, ProductGuideRow } from './product-options-guide'
@@ -81,24 +82,27 @@ export function ProductOptions({
   options,
   variants,
   currency,
-  locale: ownLocale,
+  locale: passedLocale,
   value,
   defaultValue = NOTHING_CHOSEN,
   onValueChange,
   onTellMe,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ProductOptionsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('productOptions', englishProductOptionsWords, ownWords)
-  const locale = useLocale(ownLocale)
+  const words = useWords(
+    'productOptions',
+    englishProductOptionsWords,
+    passedWords,
+  )
+  const locale = useLocale(passedLocale)
   const vibrate = useVibration()
-  const [storedChoice, setStoredChoice] = useState(defaultValue)
+  const [choice, setChoice] = useOwnValue(value, defaultValue)
   const [lastPressedId, setLastPressedId] = useState<string | null>(null)
   const [awaitedNames, setAwaitedNames] = useState<readonly string[]>([])
 
-  const choice = value ?? storedChoice
   const choiceName = writeChoice(options, choice)
   const state = readChoiceState({ options, variants, choice })
   const [missingOption] = listMissingOptions(options, choice)
@@ -122,7 +126,7 @@ export function ProductOptions({
     })
 
     vibrate('tick')
-    setStoredChoice(nextChoice)
+    setChoice(nextChoice)
 
     if (nextState.kind == 'incomplete' || nextState.kind == 'not-made') {
       onValueChange?.(nextChoice, null)

@@ -93,11 +93,11 @@ export function LivePill({
   open,
   defaultOpen = false,
   onOpenChange,
-  words: ownWords,
+  words: passedWords,
   numberEffect,
   style,
 }: LivePillProps) {
-  const words = useWords('livePill', englishWords, ownWords)
+  const words = useWords('livePill', englishWords, passedWords)
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

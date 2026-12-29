@@ -27,6 +27,7 @@ import { TimeSlotsTimes, TimeSlotsWaiting } from './time-slots-times'
 import { englishTimeSlotsWords, type TimeSlotsWords } from './time-slots-words'
 import { type SlotTimeZone, TimeSlotsZone } from './time-slots-zone'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 import { readDayKey } from './week-strip-days'
 
@@ -73,18 +74,22 @@ export function TimeSlots({
   busy = false,
   failed = false,
   onTryAgain,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: TimeSlotsProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('timeSlots', englishTimeSlotsWords, ownWords)
+  const words = useWords('timeSlots', englishTimeSlotsWords, passedWords)
   const format = useTimeFormat(clock)
   const vibrate = useVibration()
   const isInBuiltPage = useIsInBuiltPage()
 
-  const [storedStart, setStoredStart] = useState(defaultValue)
-  const [storedZone, setStoredZone] = useState(timeZones[0]?.id)
+  const [chosenStart, setChosenStart] = useOwnValue(value, defaultValue)
+  const [zoneId, changeZoneId] = useOwnValue(
+    timeZone,
+    timeZones[0]?.id,
+    onTimeZoneChange,
+  )
   const [openedKey, setOpenedKey] = useState(function openFirstDay() {
     if (defaultDay == null) {
       return ''
@@ -93,16 +98,9 @@ export function TimeSlots({
     return readDayKey(defaultDay)
   })
 
-  const zoneId = timeZone ?? storedZone
   const shownZone = timeZones.find(function isShown(zone) {
     return zone.id == zoneId
   })
-
-  let chosenStart = storedStart
-
-  if (value !== undefined) {
-    chosenStart = value
-  }
 
   const allSlots = useMemo(
     function placeAllSlots() {
@@ -163,7 +161,7 @@ export function TimeSlots({
   }
 
   function chooseTime({ slot, dayKey }: PlacedSlot) {
-    setStoredStart(slot.start)
+    setChosenStart(slot.start)
     setOpenedKey(dayKey)
 
     if (slot.start.getTime() != chosenTime) {
@@ -188,8 +186,7 @@ export function TimeSlots({
       setOpenedKey(placedThere?.dayKey ?? '')
     }
 
-    setStoredZone(id)
-    onTimeZoneChange?.(id)
+    changeZoneId(id)
   }
 
   function showTimes() {

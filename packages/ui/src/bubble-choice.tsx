@@ -25,6 +25,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { Text } from './text'
 import { useGlide } from './use-glide'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export interface BubbleChoiceOption {
@@ -58,18 +59,20 @@ export function BubbleChoice({
   limit,
   showLabel = true,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: BubbleChoiceProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('bubbleChoice', englishBubbleChoiceWords, ownWords)
+  const words = useWords('bubbleChoice', englishBubbleChoiceWords, passedWords)
   const vibrate = useVibration()
-  const [storedValues, setStoredValues] = useState(defaultValue)
+  const [pickedValues, changePickedValues] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [isRefused, setIsRefused] = useState(false)
   const [width, setWidth] = useState<number | null>(null)
-
-  const pickedValues = value ?? storedValues
 
   function pressBubble(pressedValue: string) {
     const nextValues = pressOneOfSeveral({
@@ -86,8 +89,7 @@ export function BubbleChoice({
 
     vibrate('tick')
     setIsRefused(false)
-    setStoredValues(nextValues)
-    onValueChange?.(nextValues)
+    changePickedValues(nextValues)
   }
 
   function measureWidth({ nativeEvent }: LayoutChangeEvent) {

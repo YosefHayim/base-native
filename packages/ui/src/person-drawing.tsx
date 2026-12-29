@@ -120,10 +120,10 @@ export function PersonOnCall({
   )
 }
 
-function usePeopleLook(ownLook: PeopleLook | undefined): PeopleLook {
+function usePeopleLook(passedLook: PeopleLook | undefined): PeopleLook {
   const design = useDesign()
 
-  return ownLook ?? design.people ?? defaultPeople
+  return passedLook ?? design.people ?? defaultPeople
 }
 
 const looks = StyleSheet.create({

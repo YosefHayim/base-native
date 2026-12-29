@@ -39,6 +39,7 @@ import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useBackButton } from './use-back-button'
 import { useCallSeconds } from './use-call-seconds'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -106,22 +107,21 @@ export function CallScreen({
   video: isFilming = yourVideo != null,
   onVideoChange,
   onFlipCamera,
-  small: heldSmall,
+  small: passedSmall,
   onSmallChange,
   onOpenPerson,
   onEnd,
   onCallAgain,
   onClose,
   flyingPictureId,
-  words: ownWords,
+  words: passedWords,
   insets = NO_INSETS,
   style,
 }: CallScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('callScreen', englishCallScreenWords, ownWords)
+  const words = useWords('callScreen', englishCallScreenWords, passedWords)
 
-  const [ownSmall, setOwnSmall] = useState(false)
-  const isSmall = heldSmall ?? ownSmall
+  const [isSmall, changeSmall] = useOwnValue(passedSmall, false, onSmallChange)
 
   const [room, setRoom] = useState({ width: 0, height: 0 })
   const [corner, setCorner] = useState(useFirstCorner())
@@ -158,11 +158,6 @@ export function CallScreen({
     const { width, height } = nativeEvent.layout
 
     setRoom({ width, height })
-  }
-
-  function changeSmall(nextSmall: boolean) {
-    setOwnSmall(nextSmall)
-    onSmallChange?.(nextSmall)
   }
 
   // Going back never hangs up. A small call leaves the button to the app below.

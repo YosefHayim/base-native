@@ -43,16 +43,16 @@ export function SavingsJar({
   max,
   label,
   markEvery = max / 4,
-  format: ownFormat,
-  numberEffect: ownNumberEffect,
+  format: passedFormat,
+  numberEffect: passedNumberEffect,
   showCaption: isCaptionShown = true,
   size = 'md',
   style,
 }: SavingsJarProps) {
   const looks = useLooks(describeLooks)
-  const numberEffect = useNumberEffect(ownNumberEffect, 'roll')
+  const numberEffect = useNumberEffect(passedNumberEffect, 'roll')
   const writeInLanguage = useNumberWriter()
-  const format = ownFormat ?? writeInLanguage
+  const format = passedFormat ?? writeInLanguage
   const filledShare = findFilledShare(value, max)
   const isFull = filledShare == 1
   const liquid = useLiquidMotion(filledShare)

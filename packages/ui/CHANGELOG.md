@@ -279,6 +279,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A wrong field keeps its red line and also shows the ring while somebody types in it
 - When signing in or signing up fails, the message stands under the last field and is shorter. No button moves
 - A command menu is a little taller, because its rows have air to the edge
+- When your app stops passing a value, a component goes back to its own last value, not to the last one you passed
 
 ### New components
 

@@ -93,15 +93,15 @@ export function GiftCard({
   defaultOpen = true,
   onOpenChange,
   today,
-  locale: ownLocale,
-  words: ownWords,
+  locale: passedLocale,
+  words: passedWords,
   style,
   entrance,
 }: GiftCardProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const locale = useLocale(ownLocale)
-  const words = useWords('giftCard', englishWords, ownWords)
+  const locale = useLocale(passedLocale)
+  const words = useWords('giftCard', englishWords, passedWords)
   const shownDay = useToday(today)
   const { isOpen, changeOpen } = useControlledOpen(
     open,

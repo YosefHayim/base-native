@@ -79,11 +79,11 @@ export function DevelopingPhoto({
   onRetry,
   ratio = 1,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
 }: DevelopingPhotoProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('developingPhoto', englishWords, ownWords)
+  const words = useWords('developingPhoto', englishWords, passedWords)
   const isMotionReduced = useReducedMotion()
 
   const pictureName = namePicture(source, children)

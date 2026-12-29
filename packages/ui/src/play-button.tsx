@@ -107,12 +107,12 @@ export function PlayButton({
   mark = 'play',
   size = 'md',
   onPress,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: PlayButtonProps) {
   const design = useDesign()
-  const words = useWords('playButton', englishWords, ownWords)
+  const words = useWords('playButton', englishWords, passedWords)
   const side = readPlayButtonSide(size)
   const radius = side / 2
   const press = onPress ?? null

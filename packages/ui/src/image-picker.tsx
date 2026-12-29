@@ -34,6 +34,7 @@ import { PhotoTools } from './image-picker-tools'
 import type { SomeWords } from './language'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -116,24 +117,28 @@ export function ImagePicker({
   defaultTool,
   ratio = 4 / 3,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: ImagePickerProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('imagePicker', englishWords, ownWords)
+  const words = useWords('imagePicker', englishWords, passedWords)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
 
-  const [storedAmounts, setStoredAmounts] = useState(defaultValue)
+  const [currentAmounts, changeAmounts] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [tool, setTool] = useState<PhotoTool | null>(defaultTool ?? null)
   const [isStripOpen, setIsStripOpen] = useState(defaultTool != null)
   const [isOriginalShown, setIsOriginalShown] = useState(false)
   const [photoWidth, setPhotoWidth] = useState(0)
   const [failedSource, setFailedSource] = useState<string | null>(null)
 
-  const amounts = fillAmounts(value ?? storedAmounts)
+  const amounts = fillAmounts(currentAmounts)
   const sourceName = JSON.stringify(source)
   const hasFailed = source != null && failedSource == sourceName
 
@@ -162,8 +167,7 @@ export function ImagePicker({
 
     const nextAmounts = { ...amounts, [tool]: amount }
 
-    setStoredAmounts(nextAmounts)
-    onValueChange?.(nextAmounts)
+    changeAmounts(nextAmounts)
   }
 
   function pickBand(amount: number) {

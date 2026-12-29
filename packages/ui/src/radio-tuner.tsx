@@ -34,6 +34,7 @@ import {
   TunerStrip,
 } from './radio-tuner-window'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -86,7 +87,7 @@ export type RadioTunerProps = StationTunerProps | NumberTunerProps
 interface TunerProps extends SharedProps {
   stations: readonly TunerStation[]
   // Without a station of that id there is nothing to rest on.
-  heldPosition: number | null
+  chosenPosition: number | null
   onTune: (position: number) => void
   hasNumbersOnly: boolean
   words?: SomeWords<typeof englishWords>
@@ -129,36 +130,38 @@ function StationTuner({
   ...tunerProps
 }: StationTunerProps) {
   const vibrate = useVibration()
-  const [storedId, setStoredId] = useState(defaultValue)
-  const heldId = value ?? storedId
+  const [tunedId, changeTunedId] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
 
-  const heldStation = options.find(function isHeld(option) {
-    return option.id == heldId
+  const tunedStation = options.find(function isTuned(option) {
+    return option.id == tunedId
   })
 
-  let heldPosition: number | null = null
+  let chosenPosition: number | null = null
 
-  if (heldStation != null) {
-    heldPosition = heldStation.position
+  if (tunedStation != null) {
+    chosenPosition = tunedStation.position
   }
 
   function tuneIn(position: number) {
     const station = findNearestStation(position, options)
 
-    if (station == null || station.id == heldId) {
+    if (station == null || station.id == tunedId) {
       return
     }
 
     vibrate('tick')
-    setStoredId(station.id)
-    onValueChange?.(station.id)
+    changeTunedId(station.id)
   }
 
   return (
     <Tuner
       {...tunerProps}
       hasNumbersOnly={false}
-      heldPosition={heldPosition}
+      chosenPosition={chosenPosition}
       onTune={tuneIn}
       stations={options}
     />
@@ -176,26 +179,26 @@ function NumberTuner({
   const vibrate = useVibration()
   const [storedValue, setStoredValue] = useState(defaultValue ?? min)
   const askedValue = value ?? storedValue
-  const heldValue = settleOnStep(askedValue, { min, max, step })
+  const tunedValue = settleOnStep(askedValue, { min, max, step })
   const lastMoved = useRef(askedValue)
 
   // New limits can move the value. The app has to hear where to, once.
   useEffect(
     function tellMovedValue() {
-      if (askedValue == heldValue || lastMoved.current == heldValue) {
+      if (askedValue == tunedValue || lastMoved.current == tunedValue) {
         lastMoved.current = askedValue
         return
       }
 
-      lastMoved.current = heldValue
-      setStoredValue(heldValue)
-      onValueChange?.(heldValue)
+      lastMoved.current = tunedValue
+      setStoredValue(tunedValue)
+      onValueChange?.(tunedValue)
     },
-    [askedValue, heldValue, onValueChange],
+    [askedValue, tunedValue, onValueChange],
   )
 
   function tuneIn(position: number) {
-    if (position == heldValue) {
+    if (position == tunedValue) {
       return
     }
 
@@ -208,7 +211,7 @@ function NumberTuner({
     <Tuner
       {...tunerProps}
       hasNumbersOnly={true}
-      heldPosition={heldValue}
+      chosenPosition={tunedValue}
       onTune={tuneIn}
       stations={NO_STATIONS}
     />
@@ -218,7 +221,7 @@ function NumberTuner({
 function Tuner({
   label,
   stations,
-  heldPosition,
+  chosenPosition,
   onTune,
   hasNumbersOnly,
   min = 0,
@@ -227,24 +230,24 @@ function Tuner({
   majorEvery = 10,
   unitLabel = '',
   formatMark = String,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: TunerProps) {
-  const words = useWords('radioTuner', englishWords, ownWords)
+  const words = useWords('radioTuner', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const scale = { min, max, step }
 
-  const [position, setPosition] = useState(heldPosition ?? (min + max) / 2)
+  const [position, setPosition] = useState(chosenPosition ?? (min + max) / 2)
   const [motion, setMotion] = useState<StripMotion>('still')
   const [width, setWidth] = useState(300)
 
   const strip = useAnimatedValue(position)
 
-  const lastTold = useRef(heldPosition)
+  const lastTold = useRef(chosenPosition)
   const drag = useRef({
     // Where the finger has pulled the scale to, before any station holds it.
     pulledPosition: position,
@@ -310,20 +313,20 @@ function Tuner({
 
   useEffect(
     function followHeldPosition() {
-      if (motion != 'still' || heldPosition == null) {
+      if (motion != 'still' || chosenPosition == null) {
         return
       }
 
-      lastTold.current = heldPosition
+      lastTold.current = chosenPosition
 
-      runStrip({ strip, target: heldPosition, step, timeScale })
+      runStrip({ strip, target: chosenPosition, step, timeScale })
     },
-    [strip, heldPosition, step, motion, timeScale],
+    [strip, chosenPosition, step, motion, timeScale],
   )
 
   function readTunedPosition(): number | null {
     if (motion == 'still') {
-      return heldPosition
+      return chosenPosition
     }
 
     if (hasNumbersOnly) {

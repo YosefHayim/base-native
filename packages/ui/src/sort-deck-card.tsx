@@ -20,6 +20,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import {
   readThrownSide,
   type SortDeckSide,
@@ -299,7 +300,7 @@ export function SortDeckCard({
   return (
     <Animated.View
       aria-hidden={isTop == false}
-      importantForAccessibility={pickImportance(isTop)}
+      importantForAccessibility={pickImportance(isTop == false)}
       pointerEvents={pickPointerEvents(isTop)}
       style={[looks.slot, layerStyle, depthStyle]}
     >
@@ -416,14 +417,6 @@ function showWholly(clearness: Animated.AnimatedInterpolation<number>) {
     outputRange: [0, 1],
     extrapolate: 'clamp',
   })
-}
-
-function pickImportance(isTop: boolean) {
-  if (isTop) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 function pickPointerEvents(isTop: boolean) {

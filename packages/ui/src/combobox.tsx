@@ -451,7 +451,7 @@ export function Combobox(props: ComboboxProps) {
 
 export function ComboboxInput({
   label,
-  words: ownWords,
+  words: passedWords,
   children,
   disabled = false,
   showTrigger = true,
@@ -467,7 +467,7 @@ export function ComboboxInput({
   const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
   const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
-  const words = useWords('combobox', englishWords, ownWords)
+  const words = useWords('combobox', englishWords, passedWords)
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
@@ -818,11 +818,11 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
-  words: ownWords,
+  words: passedWords,
   showRemove = true,
   style,
 }: ComboboxChipProps) {
-  const words = useWords('combobox', englishWords, ownWords)
+  const words = useWords('combobox', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useComboboxShared()

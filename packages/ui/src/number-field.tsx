@@ -31,6 +31,7 @@ import {
   typeNumber,
 } from './number-field-rules'
 import { Text, TextInput } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 interface NumberFieldWords {
@@ -97,24 +98,28 @@ export function NumberField({
   step = 1,
   decimals = countDecimals(step),
   unit,
-  locale: ownLocale,
+  locale: passedLocale,
   placeholder,
   description,
   error,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: NumberFieldProps) {
-  const words = useWords('numberField', englishWords, ownWords)
+  const words = useWords('numberField', englishWords, passedWords)
   const looks = useLooks(describeLooks)
-  const locale = useLocale(ownLocale)
+  const locale = useLocale(passedLocale)
   const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
 
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [shownValue, setShownValue] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [draft, setDraft] = useState<string | null>(null)
   const [isFocused, setIsFocused] = useState(false)
   const [passedLimit, setPassedLimit] = useState<'min' | 'max' | null>(null)
@@ -128,7 +133,6 @@ export function NumberField({
   )
 
   const limits = { min, max }
-  const shownValue = pickShownValue(value, storedValue)
   const shownText = pickShownText()
 
   function pickShownText() {
@@ -154,8 +158,7 @@ export function NumberField({
       return
     }
 
-    setStoredValue(nextValue)
-    onValueChange?.(nextValue)
+    setShownValue(nextValue)
   }
 
   function handleType(event: TextInputChangeEvent) {
@@ -444,17 +447,6 @@ function describeLooks(design: Design) {
   })
 
   return looks
-}
-
-function pickShownValue(
-  value: number | null | undefined,
-  storedValue: number | null,
-): number | null {
-  if (value === undefined) {
-    return storedValue
-  }
-
-  return value
 }
 
 function pickStepIcon(direction: StepDirection) {

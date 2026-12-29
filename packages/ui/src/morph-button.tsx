@@ -94,7 +94,7 @@ export function MorphButton({
   confirmLabel,
   confirmDisabled = false,
   onConfirm,
-  words: ownWords,
+  words: passedWords,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -109,7 +109,7 @@ export function MorphButton({
 }: MorphButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords(ownWords)
+  const words = useSharedWords(passedWords)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,

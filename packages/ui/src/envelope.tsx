@@ -34,6 +34,7 @@ import {
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -96,21 +97,20 @@ export function Envelope({
   defaultOpen = false,
   onOpenChange,
   sealLetter = '',
-  label: ownLabel,
-  words: ownWords,
+  label: passedLabel,
+  words: passedWords,
   style,
 }: EnvelopeProps) {
   const words = useWords('envelope', englishWords, {
-    ...ownWords,
-    open: ownLabel ?? ownWords?.open,
+    ...passedWords,
+    open: passedLabel ?? passedWords?.open,
   })
   const label = words.open
   const closeLabel = words.putBack
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [isOpenByPress, setIsOpenByPress] = useState(defaultOpen)
+  const [isOpen, changeOpen] = useOwnValue(open, defaultOpen, onOpenChange)
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
-  const isOpen = open ?? isOpenByPress
 
   const openingTime = useAnimatedValue(Number(isOpen))
 
@@ -139,11 +139,7 @@ export function Envelope({
   function handlePress() {
     const isNowOpen = isOpen == false
 
-    setIsOpenByPress(isNowOpen)
-
-    if (onOpenChange != null) {
-      onOpenChange(isNowOpen)
-    }
+    changeOpen(isNowOpen)
   }
 
   function movePressDepth(depth: number) {

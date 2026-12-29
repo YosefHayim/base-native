@@ -379,7 +379,7 @@ function PictureShell({
 
 export function ImageViewer({
   pictures,
-  words: ownWords,
+  words: passedWords,
   open: isOpen,
   defaultOpen = false,
   onOpenChange,
@@ -391,7 +391,7 @@ export function ImageViewer({
   entrance,
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('imageViewer', englishWords, ownWords)
+  const words = useWords('imageViewer', englishWords, passedWords)
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)

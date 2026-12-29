@@ -115,7 +115,7 @@ export function EmojiPicker({
   recent,
   skinTone,
   onSkinToneChange,
-  words: ownWords,
+  words: passedWords,
   style,
 }: EmojiPickerProps) {
   const design = useDesign()
@@ -140,7 +140,7 @@ export function EmojiPicker({
 
   const tone = skinTone || ownTone
   const recentEmoji = recent || shownOwnRecent
-  const words = useWords('emojiPicker', englishEmojiPickerWords, ownWords)
+  const words = useWords('emojiPicker', englishEmojiPickerWords, passedWords)
   const toneNames: Record<EmojiSkinTone, string> = {
     none: words.defaultTone,
     light: words.lightTone,

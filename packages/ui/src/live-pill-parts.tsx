@@ -38,10 +38,10 @@ interface ProgressRingProps {
 export function ChangingWords({
   words,
   textStyle,
-  numberEffect: ownNumberEffect,
+  numberEffect: passedNumberEffect,
   onWidthChange,
 }: ChangingWordsProps) {
-  const numberEffect = useNumberEffect(ownNumberEffect)
+  const numberEffect = useNumberEffect(passedNumberEffect)
   const timeScale = useTimeScale()
   const [shownWords, setShownWords] = useState(words)
   const presence = useAnimatedValue(1)

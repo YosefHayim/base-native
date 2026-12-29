@@ -71,13 +71,13 @@ export function WhatsNewScreen({
   version,
   changes,
   onDone,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
   onBack,
 }: WhatsNewScreenProps) {
-  const words = useWords('whatsNewScreen', englishWords, ownWords)
+  const words = useWords('whatsNewScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
 
   return (

@@ -128,7 +128,7 @@ export function Button({
   icon,
   status,
   onStatusChange,
-  words: ownWords,
+  words: passedWords,
   failedReason,
   confirm,
   disabledReason,
@@ -161,8 +161,12 @@ export function Button({
     onStatusChange,
     staysFailed: failedReason != null,
   })
-  const words = useWords('button', englishWords, ownWords)
-  const unreadWords = useWords('unreadCount', englishUnreadCountWords, ownWords)
+  const words = useWords('button', englishWords, passedWords)
+  const unreadWords = useWords(
+    'unreadCount',
+    englishUnreadCountWords,
+    passedWords,
+  )
   const statusWords = {
     loadingLabel: words.loading,
     doneLabel: words.finished,

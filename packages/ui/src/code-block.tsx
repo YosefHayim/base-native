@@ -327,7 +327,7 @@ export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
 }
 
 export function CodeBlockCopyButton({
-  value: heldCode,
+  value: passedCode,
   label,
   copiedLabel,
   onCopy,
@@ -362,7 +362,7 @@ export function CodeBlockCopyButton({
   )
 
   async function handleCopyPress() {
-    const didCopy = await copyText(heldCode, onCopy)
+    const didCopy = await copyText(passedCode, onCopy)
 
     if (didCopy) {
       setIsCopied(true)
@@ -376,7 +376,7 @@ export function CodeBlockCopyButton({
     <Pressable
       accessibilityLabel={shownLabel}
       accessibilityRole="button"
-      accessibilityValue={{ text: heldCode }}
+      accessibilityValue={{ text: passedCode }}
       onPress={handleCopyPress}
       style={copyLook}
     >

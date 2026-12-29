@@ -26,6 +26,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -90,16 +91,19 @@ export function BreathPacer({
   pressable: isPressable = true,
   quiet: isQuiet = false,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
 }: BreathPacerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [isStartedByPress, setIsStartedByPress] = useState(defaultRunning)
+  const [isRunning, changeRunning] = useOwnValue(
+    running,
+    defaultRunning,
+    onRunningChange,
+  )
   const [isPressed, setIsPressed] = useState(false)
 
-  const isRunning = running ?? isStartedByPress
-  const words = useWords('breathPacer', englishWords, ownWords)
+  const words = useWords('breathPacer', englishWords, passedWords)
   const labels: Record<BreathPhase, string> = {
     in: words.in,
     holdFull: words.holdFull,
@@ -126,14 +130,6 @@ export function BreathPacer({
     },
     [parts, place],
   )
-
-  function changeRunning(isNowRunning: boolean) {
-    setIsStartedByPress(isNowRunning)
-
-    if (onRunningChange != null) {
-      onRunningChange(isNowRunning)
-    }
-  }
 
   function tellRoundEnd(finishedRounds: number) {
     if (onRoundEnd != null) {

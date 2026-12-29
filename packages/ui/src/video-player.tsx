@@ -197,7 +197,7 @@ function Poster({
   showVeil,
   size,
   thumbnailUrl,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
@@ -207,7 +207,7 @@ function Poster({
   thumbnailUrl: string | null
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -252,7 +252,7 @@ function ProgressTrack({
   trackWidth,
   onSeek,
   onTrackWidth,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   durationSeconds: number
@@ -263,7 +263,7 @@ function ProgressTrack({
   onTrackWidth: (width: number) => void
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -312,7 +312,7 @@ function VolumeButton({
   isVisible,
   onPress,
   volume,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   isVisible: boolean
@@ -320,7 +320,7 @@ function VolumeButton({
   volume: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
 
   if (isVisible == false) {
     return null
@@ -381,7 +381,7 @@ function ControlBar({
   size,
   trackWidth,
   volume,
-  words: ownWords,
+  words: passedWords,
 }: {
   words: SomeWords<WordsOfControls['videoPlayer']> | undefined
   volume: number
@@ -402,7 +402,7 @@ function ControlBar({
   trackWidth: number
 }) {
   const looks = useLooks(describeLooks)
-  const words = useWords('videoPlayer', englishWords, ownWords)
+  const words = useWords('videoPlayer', englishWords, passedWords)
   const showsTime = readShowsTime(size)
   let muteLabel = words.mute
 
@@ -420,7 +420,7 @@ function ControlBar({
     <PlayButton
       mark={mark}
       size="sm"
-      words={{ play: ownWords?.play }}
+      words={{ play: passedWords?.play }}
       onPress={onPlay}
     />
   )
@@ -433,7 +433,7 @@ function ControlBar({
         isVisible={showsTime}
         ratio={ratio}
         trackWidth={trackWidth}
-        words={ownWords}
+        words={passedWords}
         onSeek={onSeek}
         onTrackWidth={onTrackWidth}
       />
@@ -454,7 +454,7 @@ function ControlBar({
       <VolumeButton
         isVisible={showsVolume}
         volume={volume}
-        words={ownWords}
+        words={passedWords}
         onPress={onVolume}
       />
       <SpeedButton
@@ -505,7 +505,7 @@ export function VideoPlayer({
   seconds = 0,
   preload = 'metadata',
   renderVideo,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: VideoPlayerProps) {
@@ -653,7 +653,7 @@ export function VideoPlayer({
             showVeil={showThumbnailOverlay}
             size={size}
             thumbnailUrl={posterUrl}
-            words={ownWords}
+            words={passedWords}
             onPlay={handlePlayPress}
           />
 
@@ -668,7 +668,7 @@ export function VideoPlayer({
             size={size}
             trackWidth={trackWidth}
             volume={volume}
-            words={ownWords}
+            words={passedWords}
             onFullscreen={handleFullscreenPress}
             onMute={handleMutePress}
             onPlay={handlePlayPress}

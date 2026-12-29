@@ -116,7 +116,7 @@ export function DayAgenda({
   step = 15,
   size = 'md',
   formatTime = writeTime,
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   style,
 }: DayAgendaProps) {
@@ -127,7 +127,7 @@ export function DayAgenda({
   const [lastStep, setLastStep] = useState({ id: '', count: 0 })
   const [news, setNews] = useState('')
 
-  const allLabels = useWords('dayAgenda', englishWords, ownWords)
+  const allLabels = useWords('dayAgenda', englishWords, passedWords)
   const day = readDay(fromHour, toHour)
   const hours = listHours(day)
   const minuteHeight = HOUR_HEIGHTS[size] / 60

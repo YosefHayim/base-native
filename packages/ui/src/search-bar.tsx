@@ -107,7 +107,7 @@ export function SearchBar({
   onCancel,
   showCancel = true,
   autoFocus = false,
-  words: ownWords,
+  words: passedWords,
   busy = false,
   disabled = false,
   size = 'md',
@@ -115,8 +115,8 @@ export function SearchBar({
   style,
 }: SearchBarProps) {
   const words = useWords('searchBar', englishWords, {
-    ...ownWords,
-    search: placeholder ?? ownWords?.search,
+    ...passedWords,
+    search: placeholder ?? passedWords?.search,
   })
   const spokenLabel = label ?? words.search
   const design = useDesign()

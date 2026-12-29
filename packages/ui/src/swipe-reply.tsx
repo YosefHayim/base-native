@@ -278,12 +278,12 @@ export function ReplyQuote({
   picture,
   onPress,
   onRemove,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ReplyQuoteProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('swipeReply', englishWords, ownWords)
+  const words = useWords('swipeReply', englishWords, passedWords)
 
   // The last one stays drawn while it folds away.
   const [drawnMessage, setDrawnMessage] = useState(message)

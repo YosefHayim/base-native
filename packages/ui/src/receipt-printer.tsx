@@ -84,12 +84,12 @@ export function ReceiptPrinter({
   speed = 7,
   onTear,
   label,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ReceiptPrinterProps) {
   const words = useWords('receiptPrinter', englishWords, {
-    ...ownWords,
-    receipt: label ?? ownWords?.receipt,
+    ...passedWords,
+    receipt: label ?? passedWords?.receipt,
   })
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

@@ -67,12 +67,12 @@ export function SuccessScreen({
   onDone,
   onMore,
   onCopy,
-  words: ownWords,
+  words: passedWords,
   picture,
   insets,
   style,
 }: SuccessScreenProps) {
-  const words = useWords('successScreen', englishWords, ownWords)
+  const words = useWords('successScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
   // The large drawing would push the news out of sight there.

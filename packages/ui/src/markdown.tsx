@@ -44,10 +44,10 @@ export function Markdown({
   onLinkPress,
   onCopy,
   size = 'md',
-  words: ownWords,
+  words: passedWords,
   style,
 }: MarkdownProps) {
-  const words = useWords('markdown', englishWords, ownWords)
+  const words = useWords('markdown', englishWords, passedWords)
 
   const blocks = useMemo(
     function readText() {

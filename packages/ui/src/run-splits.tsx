@@ -29,6 +29,7 @@ import {
   readSplitUnderFinger,
 } from './run-splits-route'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -73,15 +74,19 @@ export function RunSplits({
   value,
   defaultValue = WHOLE_RUN,
   onValueChange,
-  words: ownWords,
+  words: passedWords,
   formatPace = formatClock,
   style,
   entrance,
 }: RunSplitsProps) {
   const looks = useLooks(describeLooks)
-  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [wantedNumber, changeWantedNumber] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
 
-  const words = useWords('runSplits', englishWords, ownWords)
+  const words = useWords('runSplits', englishWords, passedWords)
   const run = measureRun({
     points,
     metersPerSplit,
@@ -91,7 +96,6 @@ export function RunSplits({
   })
   const replay = useReplay(run.seconds)
 
-  const wantedNumber = value ?? storedValue
   const chosenSplit = run.splits.find(function isChosen(split) {
     return split.number == wantedNumber
   })
@@ -103,8 +107,7 @@ export function RunSplits({
     }
 
     replay.finish()
-    setStoredValue(nextNumber)
-    onValueChange?.(nextNumber)
+    changeWantedNumber(nextNumber)
   }
 
   if (run.splits.length == 0) {

@@ -98,10 +98,10 @@ export function FeedbackScreen({
   onDone,
   onClose,
   insets = NO_INSETS,
-  words: ownWords,
+  words: passedWords,
   style,
 }: FeedbackScreenProps) {
-  const words = useWords('feedbackScreen', englishWords, ownWords)
+  const words = useWords('feedbackScreen', englishWords, passedWords)
   const looks = useLooks(describeLooks)
 
   const [mood, setMood] = useState<number | null>(null)

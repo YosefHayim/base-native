@@ -103,11 +103,11 @@ export function SectionFooter({
   onUndo,
   onSave,
   note,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: SectionFooterProps) {
-  const words = useWords('sectionFooter', englishWords, ownWords)
+  const words = useWords('sectionFooter', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const barRef = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)

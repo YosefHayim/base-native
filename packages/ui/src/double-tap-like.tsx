@@ -23,6 +23,7 @@ import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -86,18 +87,17 @@ export function DoubleTapLike({
   size = 'md',
   color = HEART_RED,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: DoubleTapLikeProps) {
-  const words = useWords('doubleTapLike', englishWords, ownWords)
+  const words = useWords('doubleTapLike', englishWords, passedWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
-  const [storedLiked, setStoredLiked] = useState(defaultLiked)
+  const [isLiked, setIsLiked] = useOwnValue(liked, defaultLiked, onLikedChange)
   const [isHeartOnItsWay, setIsHeartOnItsWay] = useState(false)
   const frameSize = useRef({ width: 0, height: 0 })
 
-  const isLiked = liked ?? storedLiked
   const opens = onPress != null && disabled == false
   const hasCornerButton = button == 'corner'
 
@@ -113,8 +113,7 @@ export function DoubleTapLike({
       return
     }
 
-    setStoredLiked(nextLiked)
-    onLikedChange?.(nextLiked)
+    setIsLiked(nextLiked)
   }
 
   function toggleLiked() {

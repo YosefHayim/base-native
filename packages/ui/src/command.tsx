@@ -171,11 +171,11 @@ export function Command({
 function CommandDialogClose({
   isShown,
   onPress,
-  words: ownWords,
+  words: passedWords,
 }: CommandDialogCloseProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords(ownWords)
+  const words = useSharedWords(passedWords)
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -200,7 +200,7 @@ export function CommandDialog({
   onOpenChange,
   open,
   showCloseButton = true,
-  words: ownWords,
+  words: passedWords,
   style,
   title,
 }: CommandDialogProps) {
@@ -251,7 +251,7 @@ export function CommandDialog({
 
             <CommandDialogClose
               isShown={showCloseButton}
-              words={ownWords}
+              words={passedWords}
               onPress={handleClosePress}
             />
           </View>

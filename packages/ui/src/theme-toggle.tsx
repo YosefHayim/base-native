@@ -71,13 +71,13 @@ export function ThemeToggle({
   onColorModeChange,
   spread,
   duration,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const stateLabelId = useId()
-  const words = useWords('themeToggle', englishWords, ownWords)
+  const words = useWords('themeToggle', englishWords, passedWords)
   const stateLabels = {
     light: words.lightThemeIsOn,
     dark: words.darkThemeIsOn,

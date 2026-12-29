@@ -39,6 +39,7 @@ import type { SomeWords } from './language'
 import { SelectionBar } from './selection-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { FileLayout } from './file-browser-entry'
@@ -87,43 +88,46 @@ export function FileBrowser({
   onUpload,
   onUploadRetry,
   onUploadCancel,
-  folderId: givenFolderId,
+  folderId: passedFolderId,
   defaultFolderId = null,
   onFolderChange,
-  layout: givenLayout,
+  layout: passedLayout,
   defaultLayout = 'list',
   onLayoutChange,
-  order: givenOrder,
+  order: passedOrder,
   defaultOrder = 'name',
   onOrderChange,
   status = 'ready',
   onRetry,
-  words: ownWords,
+  words: passedWords,
   style,
 }: FileBrowserProps) {
   const looks = useLooks(describeLooks)
-  const kitWords = useWords('fileBrowser', englishFileBrowserWords, ownWords)
-  const formatBytes = ownWords?.formatBytes ?? readByteLabel
+  const kitWords = useWords('fileBrowser', englishFileBrowserWords, passedWords)
+  const formatBytes = passedWords?.formatBytes ?? readByteLabel
   const words = { ...kitWords, formatBytes }
 
-  const [ownFolderId, setOwnFolderId] = useState(defaultFolderId)
-  const [ownLayout, setOwnLayout] = useState(defaultLayout)
-  const [ownOrder, setOwnOrder] = useState(defaultOrder)
+  const [askedFolderId, changeFolderId] = useOwnValue(
+    passedFolderId,
+    defaultFolderId,
+    onFolderChange,
+  )
+  const [layout, setLayout] = useOwnValue(
+    passedLayout,
+    defaultLayout,
+    onLayoutChange,
+  )
+  const [order, setOrder] = useOwnValue(
+    passedOrder,
+    defaultOrder,
+    onOrderChange,
+  )
   const [isChoosing, setIsChoosing] = useState(false)
   const [chosenIds, setChosenIds] = useState<readonly string[]>([])
   const [leftFolderId, setLeftFolderId] = useState<string | null>(null)
   const [mostShown, setMostShown] = useState(ENTRIES_AT_ONCE)
   const [columnCount, setColumnCount] = useState(3)
   const lastChosenId = useRef<string | null>(null)
-
-  const layout = givenLayout ?? ownLayout
-  const order = givenOrder ?? ownOrder
-  let askedFolderId = ownFolderId
-
-  // Null is the top, so only a missing one leaves the choice to the browser.
-  if (givenFolderId !== undefined) {
-    askedFolderId = givenFolderId
-  }
 
   const path = readPath(entries, askedFolderId)
   // A folder that was deleted meanwhile leads back to the top.
@@ -153,23 +157,20 @@ export function FileBrowser({
       nextLeftId = pathIds[placeInPath + 1] ?? null
     }
 
-    setOwnFolderId(nextFolderId)
     setLeftFolderId(nextLeftId)
     setMostShown(ENTRIES_AT_ONCE)
     stopChoosing()
-    onFolderChange?.(nextFolderId)
+    changeFolderId(nextFolderId)
   }
 
   function changeLayout(nextLayout: FileLayout) {
-    setOwnLayout(nextLayout)
     setLeftFolderId(null)
-    onLayoutChange?.(nextLayout)
+    setLayout(nextLayout)
   }
 
   function changeOrder(nextOrder: FileOrder) {
-    setOwnOrder(nextOrder)
     setLeftFolderId(null)
-    onOrderChange?.(nextOrder)
+    setOrder(nextOrder)
   }
 
   function stopChoosing() {

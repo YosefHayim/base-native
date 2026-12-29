@@ -141,12 +141,12 @@ export function ImageCropper({
   maxZoom = 4,
   tools = true,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
 }: ImageCropperProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('imageCropper', englishWords, ownWords)
+  const words = useWords('imageCropper', englishWords, passedWords)
 
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
   const shapes = {

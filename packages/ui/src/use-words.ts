@@ -30,7 +30,7 @@ function keepWrittenWords(words: object = {}) {
 export function useWords<Control extends ControlName>(
   control: Control,
   englishWords: EnglishWords<Control>,
-  ownWords?: SomeWords<WordsOfControls[Control]>,
+  passedWords?: SomeWords<WordsOfControls[Control]>,
 ) {
   const { wordLists } = useLanguage()
 
@@ -47,15 +47,15 @@ export function useWords<Control extends ControlName>(
         Object.assign(words, sharedWords, controlWords)
       }
 
-      Object.assign(words, keepWrittenWords(ownWords))
+      Object.assign(words, keepWrittenWords(passedWords))
 
       return words
     },
-    [control, englishWords, ownWords, wordLists],
+    [control, englishWords, passedWords, wordLists],
   )
 }
 
 // For a control that has no words but the shared ones, such as "Close".
-export function useSharedWords(ownWords?: SomeWords<SharedWords>) {
-  return useWords('shared', englishSharedWords, ownWords)
+export function useSharedWords(passedWords?: SomeWords<SharedWords>) {
+  return useWords('shared', englishSharedWords, passedWords)
 }

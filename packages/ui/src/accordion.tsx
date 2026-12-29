@@ -20,6 +20,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -124,22 +125,17 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 export function Accordion(accordionProps: AccordionProps) {
   const looks = useLooks(describeLooks)
 
-  function createStoredKeys() {
+  function readStartingKeys() {
     return readInitialOpenKeys(accordionProps)
   }
 
-  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
+  const passedKeys = readPassedOpenKeys(accordionProps)
+  const [openKeys, setOpenKeys] = useOwnValue(passedKeys, readStartingKeys)
   const isAccordionDisabled = accordionProps.disabled == true
   const isCollapsible = readIsCollapsible(accordionProps)
-  const openKeys = readCurrentOpenKeys(accordionProps, storedKeys)
 
   function applyOpenKeys(nextOpenKeys: readonly string[]) {
-    const isUncontrolled = accordionProps.value == null
-
-    if (isUncontrolled) {
-      setStoredKeys(nextOpenKeys)
-    }
-
+    setOpenKeys(nextOpenKeys)
     publishOpenKeys(accordionProps, nextOpenKeys)
   }
 
@@ -477,59 +473,19 @@ function readInitialOpenKeys(
   }
 }
 
-function readControlledSingleKeys(
-  selectedKey: string | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selectedKey == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  return [selectedKey]
-}
-
-function readControlledMultipleKeys(
-  selectedKeys: readonly string[] | undefined,
-): readonly string[] | null {
-  const isUncontrolled = selectedKeys == null
-
-  if (isUncontrolled) {
-    return null
-  }
-
-  return selectedKeys
-}
-
-function pickShownOpenKeys(
-  controlledKeys: readonly string[] | null,
-  storedKeys: readonly string[],
-): readonly string[] {
-  const isUncontrolled = controlledKeys == null
-
-  if (isUncontrolled) {
-    return storedKeys
-  }
-
-  return controlledKeys
-}
-
-function readCurrentOpenKeys(
+function readPassedOpenKeys(
   accordionProps: AccordionProps,
-  storedKeys: readonly string[],
-): readonly string[] {
+): readonly string[] | undefined {
+  if (accordionProps.value == null) {
+    return undefined
+  }
+
   switch (accordionProps.type) {
-    case 'single': {
-      const controlledKeys = readControlledSingleKeys(accordionProps.value)
+    case 'single':
+      return [accordionProps.value]
 
-      return pickShownOpenKeys(controlledKeys, storedKeys)
-    }
-
-    case 'multiple': {
-      const controlledKeys = readControlledMultipleKeys(accordionProps.value)
-
-      return pickShownOpenKeys(controlledKeys, storedKeys)
-    }
+    case 'multiple':
+      return accordionProps.value
   }
 }
 
