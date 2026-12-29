@@ -186,14 +186,14 @@ jobs:
           retention-days: 7
 
   built-site:
-    name: Built site ${{ matrix.part }} of 4
+    name: Built site ${{ matrix.part }} of 6
     needs: website
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -221,7 +221,7 @@ jobs:
         run: tar --zstd -xf website.tar.zst -C apps/preview
 
       - name: The built site follows its rules
-        run: pnpm --filter preview exec vitest run --config built-site/vitest.config.mts --project rules --shard=${{ matrix.part }}/4
+        run: pnpm --filter preview exec vitest run --config built-site/vitest.config.mts --project rules --shard=${{ matrix.part }}/6
 
   new-app:
     name: New app
