@@ -179,6 +179,20 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2600 },
   ],
+  'toss-bin': [
+    { wait: 600 },
+    {
+      pull: 'Toss Gift for Noor',
+      through: [
+        { x: 0.5, y: 0.4 },
+        { x: 0.4, y: 1 },
+        { x: 0.2, y: 1.8 },
+      ],
+    },
+    { wait: 1700 },
+    { press: 'Take Gift for Noor back out' },
+    { wait: 1300 },
+  ],
   'shutter-wheel': [
     { wait: 600 },
     {

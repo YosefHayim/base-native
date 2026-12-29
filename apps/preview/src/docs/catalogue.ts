@@ -163,6 +163,7 @@ export type CatalogueHref =
   | '/components/offline-outbox'
   | '/components/permission-preview'
   | '/components/sort-deck'
+  | '/components/toss-bin'
   | '/components/receipt-printer'
   | '/components/photo-pile'
   | '/components/journey-line'
@@ -534,6 +535,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Offline outbox', '/components/offline-outbox'),
   createLiveCard('Permission preview', '/components/permission-preview'),
   createLiveCard('Sort deck', '/components/sort-deck'),
+  createLiveCard('Toss bin', '/components/toss-bin'),
   createLiveCard('Receipt printer', '/components/receipt-printer'),
   createLiveCard('Photo pile', '/components/photo-pile'),
   createLiveCard('Journey line', '/components/journey-line'),

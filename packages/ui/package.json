@@ -206,6 +206,7 @@
     "./offline-outbox": "./src/offline-outbox.tsx",
     "./permission-preview": "./src/permission-preview.tsx",
     "./sort-deck": "./src/sort-deck.tsx",
+    "./toss-bin": "./src/toss-bin.tsx",
     "./receipt-printer": "./src/receipt-printer.tsx",
     "./photo-pile": "./src/photo-pile.tsx",
     "./journey-line": "./src/journey-line.tsx",

@@ -230,6 +230,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/envelope',
       '/components/habit-garden',
       '/components/sort-deck',
+      '/components/toss-bin',
       '/components/receipt-printer',
       '/components/photo-pile',
       '/components/breath-pacer',

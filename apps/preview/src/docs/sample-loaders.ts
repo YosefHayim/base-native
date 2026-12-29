@@ -533,6 +533,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/sort-deck'() {
     return (await import('./samples/sort-deck-sample')).SortDeckSample
   },
+  async '/components/toss-bin'() {
+    return (await import('./samples/toss-bin-sample')).TossBinSample
+  },
   async '/components/receipt-printer'() {
     return (await import('./samples/receipt-printer-sample'))
       .ReceiptPrinterSample

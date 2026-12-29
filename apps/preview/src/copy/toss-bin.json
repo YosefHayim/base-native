@@ -1,0 +1,117 @@
+{
+  "title": "Toss bin",
+  "description": "Flick things into a waste paper bin, and pull one back out if you still need it.",
+  "showcase": {
+    "heading": "Notes to clear",
+    "line": "Flick them down into the bin",
+    "empty": "Empty the bin",
+    "again": "Bring all notes back",
+    "things": [
+      { "id": "gym", "name": "Gym code", "detail": "Locker 41" },
+      { "id": "paint", "name": "Paint for the hall", "detail": "2.5 l, matte" },
+      { "id": "gift", "name": "Gift for Noor", "detail": "Before Friday" },
+      { "id": "lamp", "name": "Lamp receipt", "detail": "€48.90" }
+    ]
+  },
+  "sample": [
+    { "id": "gym", "name": "Gym code" },
+    { "id": "gift", "name": "Gift for Noor" }
+  ],
+  "useTitle": "Use",
+  "useNote": "A flick or a press tosses a thing. Its empty place, the bin or the paper on top brings it back.",
+  "defaultName": "Some already tossed",
+  "defaultApi": "defaultTossedIds={['draft', 'list']}",
+  "defaultThings": [
+    { "id": "draft", "name": "First draft", "detail": "Edited 4 May" },
+    { "id": "list", "name": "Old packing list", "detail": "12 items" },
+    { "id": "map", "name": "Parking map", "detail": "Level 3" },
+    { "id": "quote", "name": "Quote for the roof", "detail": "€12,480.00" }
+  ],
+  "ownName": "Your own things",
+  "ownApi": "renderThing={showPhoto}",
+  "ownThings": [
+    { "id": "blurry", "name": "Blurry beach", "detail": "2.4 MB" },
+    { "id": "thumb", "name": "Thumb in the picture", "detail": "3.1 MB" },
+    { "id": "twice", "name": "Same again", "detail": "2.9 MB" },
+    { "id": "dark", "name": "Too dark", "detail": "1.8 MB" }
+  ],
+  "stateTitle": "State",
+  "stateNote": "The bin keeps what is tossed, or your app does with tossedIds.",
+  "appName": "Undo in your app",
+  "appApi": "tossedIds={tossedIds}\nonTossedIdsChange={setTossedIds}",
+  "appThings": [
+    { "id": "invite", "name": "Webinar invite", "detail": "Tue 9:00" },
+    { "id": "sale", "name": "Shoe sale", "detail": "Ends today" }
+  ],
+  "appUndo": "Undo all",
+  "longName": "Very long names",
+  "longApi": "things={[oneThing]}",
+  "longThings": [
+    {
+      "id": "long",
+      "name": "Donaudampfschifffahrtsgesellschaftskapitän and everything he wrote down that summer",
+      "detail": "Kept since 14 September 1998 in the second drawer"
+    }
+  ],
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledThings": [
+    { "id": "contract", "name": "Signed contract", "detail": "Locked" },
+    { "id": "tax", "name": "Tax letter 2026", "detail": "Locked" }
+  ],
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">\nlabels={{ emptyBin, countInBin }}",
+  "rtlThings": [
+    { "id": "milk", "name": "חלב וביצים", "detail": "למכולת" },
+    { "id": "call", "name": "להתקשר לרותם", "detail": "עד 17:00" }
+  ],
+  "rtlEmptyBin": "הפח ריק",
+  "rtlCount": "בפח:",
+  "rtlToss": "לזרוק",
+  "rtlTakeBack": "להוציא",
+  "installCommand": "npx touchmade add toss-bin",
+  "manualImport": "import { TossBin } from 'touchmade/toss-bin'",
+  "codeSample": "import { useState } from 'react'\nimport { TossBin } from 'touchmade/toss-bin'\n\nconst notes = [\n  { id: 'gym', name: 'Gym code', detail: 'Locker 41' },\n  { id: 'gift', name: 'Gift for Noor', detail: 'Before Friday' },\n]\n\nexport function NotesToClear() {\n  const [tossedIds, setTossedIds] = useState<readonly string[]>([])\n\n  return (\n    <TossBin\n      onTossedIdsChange={setTossedIds}\n      things={notes}\n      tossedIds={tossedIds}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "things",
+      "kind": "readonly TossBinThing[]",
+      "notes": "What can be tossed, each with an id, a name and, if you like, a detail. Leave a thing out and it is gone for good, also from the bin. Required."
+    },
+    {
+      "name": "tossedIds",
+      "kind": "readonly string[]",
+      "notes": "The ids of what lies in the bin, when your app keeps them. The last one is on top."
+    },
+    {
+      "name": "defaultTossedIds",
+      "kind": "readonly string[]",
+      "notes": "What lies in the bin at the start, when the bin keeps it. Default nothing."
+    },
+    {
+      "name": "onTossedIdsChange",
+      "kind": "(tossedIds: readonly string[]) => void",
+      "notes": "Runs when a thing goes in or comes back out. Delete nothing here: people pull things back out."
+    },
+    {
+      "name": "renderThing",
+      "kind": "(thing: TossBinThing) => ReactNode",
+      "notes": "Draws a thing your way, such as a photo. Default a small note with the name and the detail."
+    },
+    {
+      "name": "labels",
+      "kind": "object",
+      "notes": "Your own words: emptyBin, countInBin, toss, takeBack, isInBin and isBack. The ones you leave out follow the language of the app."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Nothing goes in or comes out. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

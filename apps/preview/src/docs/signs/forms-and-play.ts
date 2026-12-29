@@ -556,6 +556,16 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: tearOff(14, { x: 1 }),
     isInFront: true,
   },
+  'toss-bin': {
+    still: [
+      line(
+        'M4.5 11h15l-1.75 9.25a1.25 1.25 0 0 1-1.25 1H7.5a1.25 1.25 0 0 1-1.25-1z',
+      ),
+      line('M9.5 14.5l.5 3.5M14.5 14.5L14 18'),
+    ],
+    moving: [line('M10 3l3.5-.5L15.500 5l-1 3h-4L8.750 5.750z')],
+    movement: arriveFrom({ y: -3 }),
+  },
   'receipt-printer': {
     still: [
       line(

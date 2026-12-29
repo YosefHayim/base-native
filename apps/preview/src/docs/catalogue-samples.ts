@@ -306,6 +306,7 @@ import { ToastSample } from './samples/toast-sample'
 import { ToggleGroupSample } from './samples/toggle-group-sample'
 import { ToggleSample } from './samples/toggle-sample'
 import { TooltipSample } from './samples/tooltip-sample'
+import { TossBinSample } from './samples/toss-bin-sample'
 import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { TreemapSample } from './samples/treemap-sample'
@@ -496,6 +497,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/offline-outbox': OfflineOutboxSample,
   '/components/permission-preview': PermissionPreviewSample,
   '/components/sort-deck': SortDeckSample,
+  '/components/toss-bin': TossBinSample,
   '/components/receipt-printer': ReceiptPrinterSample,
   '/components/photo-pile': PhotoPileSample,
   '/components/journey-line': JourneyLineSample,

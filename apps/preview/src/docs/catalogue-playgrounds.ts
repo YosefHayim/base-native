@@ -304,6 +304,7 @@ import { toastPlayground } from './playgrounds/toast'
 import { togglePlayground } from './playgrounds/toggle'
 import { toggleGroupPlayground } from './playgrounds/toggle-group'
 import { tooltipPlayground } from './playgrounds/tooltip'
+import { tossBinPlayground } from './playgrounds/toss-bin'
 import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
 import { treemapPlayground } from './playgrounds/treemap'
@@ -615,6 +616,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/slider': sliderPlayground,
   '/components/social-button': socialButtonPlayground,
   '/components/sort-deck': sortDeckPlayground,
+  '/components/toss-bin': tossBinPlayground,
   '/components/data-table': dataTablePlayground,
   '/components/source-peek': sourcePeekPlayground,
   '/components/speed-dial': speedDialPlayground,
