@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { openBuiltSite } from './open-built-site.mjs'
 
 for (const name of ['main', '725-ready-on-a-slow-phone']) {
-  const site = await openBuiltSite(`${process.env.GITHUB_WORKSPACE}/${name}`, { isPacked: true })
+  const site = await openBuiltSite(`${process.env.GITHUB_WORKSPACE}/${name}`, { isLikeLive: true })
 
   await site.browser.close()
 
@@ -14,7 +14,7 @@ for (const name of ['main', '725-ready-on-a-slow-phone']) {
       const { spawn } = await import('node:child_process')
 
       await new Promise((resolve) => {
-        spawn('npx', ['--yes', 'lighthouse', `${site.address}${path}`, '--only-categories=performance', '--output=json', '--output-path=/tmp/out.json', '--quiet', '--chrome-flags=--headless --no-sandbox'], {
+        spawn('npx', ['--yes', 'lighthouse', `${site.address}${path}`, '--only-categories=performance', '--output=json', '--output-path=/tmp/out.json', '--quiet', '--chrome-flags=--headless --no-sandbox --ignore-certificate-errors'], {
           stdio: 'inherit',
         }).on('exit', resolve)
       })

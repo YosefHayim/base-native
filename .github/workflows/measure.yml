@@ -44,14 +44,14 @@ jobs:
           retention-days: 3
 
   measure:
-    name: Measure ${{ matrix.computer }}
+    name: Measure ${{ matrix.kind }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        computer: [1, 2]
+        kind: ['ready', 'google']
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v6.1.1
@@ -67,6 +67,7 @@ jobs:
           pattern: '*.tar.zst'
       - run: for site in main 725-ready-on-a-slow-phone; do f=$(find . -maxdepth 2 -name "$site.tar.zst" -type f | head -1); tar --zstd -xf "$f"; done
       - name: Ready times
+        if: matrix.kind == 'ready'
         working-directory: apps/preview
         run: |
           for site in main 725-ready-on-a-slow-phone main 725-ready-on-a-slow-phone; do
@@ -74,5 +75,6 @@ jobs:
             node built-site/measure-ready-time.mjs "$GITHUB_WORKSPACE/$site"
           done
       - name: Google's speed test
+        if: matrix.kind == 'google'
         working-directory: apps/preview
         run: node built-site/measure-google.mjs
