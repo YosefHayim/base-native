@@ -1,5 +1,12 @@
+import {
+  type LooseNotes,
+  narrowNotes,
+  noteCard,
+  noteContent,
+} from './page-painting-loose'
 import { paintSign, readLength, type SignElement } from './page-painting-signs'
 import { paintWords, paintWordsOfField } from './page-painting-words'
+import type { LoosePart } from './theme-scene'
 
 export interface PageCanvas {
   width: number
@@ -28,10 +35,17 @@ export interface PageBrush {
   save: () => void
   restore: () => void
   beginPath: () => void
+  // The first one after beginPath only sets where the line starts.
+  lineTo: (x: number, y: number) => void
+  closePath: () => void
   clip: () => void
   fill: (path?: OutlinePath) => void
   stroke: (path?: OutlinePath) => void
   scale: (x: number, y: number) => void
+  // Forgets all moves before it. transform goes on from them.
+  setTransform: (
+    ...matrix: [number, number, number, number, number, number]
+  ) => void
   transform: (
     ...matrix: [number, number, number, number, number, number]
   ) => void
@@ -82,6 +96,9 @@ interface PageToPaint {
   // How many pixels of the painting one pixel of the page gets.
   scale: number
   background: string
+  // Every letter, sign, picture and card is added to this list. Then the painting
+  // has only letters, signs and pictures, on a see-through ground.
+  looseParts?: LoosePart[]
 }
 
 export interface PartLook {
@@ -115,18 +132,36 @@ export function paintPage(page: PageToPaint): PageCanvas | null {
 
   painting.width = Math.ceil(page.width * page.scale)
   painting.height = Math.ceil(page.height * page.scale)
-  brush.fillStyle = page.background
-  brush.fillRect(0, 0, painting.width, painting.height)
+
+  let notes: LooseNotes | null = null
+
+  if (page.looseParts == null) {
+    brush.fillStyle = page.background
+    brush.fillRect(0, 0, painting.width, painting.height)
+  } else {
+    const { width, height } = page
+
+    notes = {
+      parts: page.looseParts,
+      seenBox: { left: 0, top: 0, width, height },
+      seenCorner: 0,
+    }
+  }
+
   brush.scale(page.scale, page.scale)
 
   for (const part of page.parts) {
-    paintPart(part, brush)
+    paintPart(part, brush, notes)
   }
 
   return painting
 }
 
-function paintPart(part: PagePart, brush: PageBrush) {
+function paintPart(
+  part: PagePart,
+  brush: PageBrush,
+  outerNotes: LooseNotes | null,
+) {
   const box = part.getBoundingClientRect()
 
   if (isOutsideWindow(box)) {
@@ -150,20 +185,46 @@ function paintPart(part: PagePart, brush: PageBrush) {
 
   const children = listSeenChildren(part, style)
   const zoom = measureZoom(part, box)
+  const isVisible = style['visibility'] == 'visible'
+  const corner = readCorner(placeInZoom(box, zoom), style) * zoom
+  let notes = outerNotes
+
+  if (notes != null && hidesWhatSticksOut(style)) {
+    notes = narrowNotes(notes, box, corner)
+  }
+
+  if (isVisible && notes != null) {
+    const border = readEvenBorder(style) * zoom
+
+    noteCard({ box, style, brush }, { corner, border }, notes)
+  }
 
   // A part in a small preview still tells its lengths as if it was large.
   brush.scale(zoom, zoom)
 
-  if (style['visibility'] == 'visible') {
+  if (isVisible) {
     const look = { box: placeInZoom(box, zoom), style, brush }
 
-    paintOwnLook(part, look)
+    if (notes == null) {
+      paintBox(look)
+    }
+
+    cutAtBox(look)
+    paintContent(part, look)
     paintOwnWords(children, { style, brush, zoom })
   }
 
+  if (isVisible && notes != null) {
+    noteContent(part, children, notes)
+  }
+
   brush.scale(1 / zoom, 1 / zoom)
-  paintChildren(children, brush)
+  paintChildren(children, brush, notes)
   brush.restore()
+}
+
+function hidesWhatSticksOut(style: Record<string, string>): boolean {
+  return style['overflowX'] != 'visible' || style['overflowY'] != 'visible'
 }
 
 // How large a part is seen, compared to its own lengths. A turned part gets
@@ -223,7 +284,9 @@ function isUnseen(style: Record<string, string>): boolean {
     return clipPath.startsWith(hidingClip)
   })
 
-  return display == 'none' || clip != 'auto' || isCutAway || isBackOfCard(style)
+  const isGone = display == 'none' || style['opacity'] == '0'
+
+  return isGone || clip != 'auto' || isCutAway || isBackOfCard(style)
 }
 
 // The 11th number of a matrix in space is below zero when a part looks away.
@@ -240,10 +303,8 @@ function isBackOfCard(style: Record<string, string>): boolean {
   return Number(transform.split(',')[10]) < 0
 }
 
-function paintOwnLook(part: PagePart, look: PartLook) {
+function paintContent(part: PagePart, look: PartLook) {
   const { box, brush } = look
-
-  paintBox(look)
 
   switch (part.localName) {
     case 'svg':
@@ -269,22 +330,15 @@ function paintOwnLook(part: PagePart, look: PartLook) {
 
 function paintBox({ box, style, brush }: PartLook) {
   const { left, top, width, height } = box
-  const borderWidth = readLength(style['borderTopWidth'], 0)
-  const roundness = readLength(style['borderTopLeftRadius'], 0)
-  const longestRoundness = Math.min(width, height) / 2
+  const borderWidth = readEvenBorder(style)
+  const corner = readCorner(box, style)
 
   brush.beginPath()
-  brush.roundRect(
-    left,
-    top,
-    width,
-    height,
-    Math.min(roundness, longestRoundness),
-  )
+  brush.roundRect(left, top, width, height, corner)
   brush.fillStyle = style['backgroundColor'] ?? 'transparent'
   brush.fill()
 
-  if (borderWidth > 0 && style['borderTopWidth'] == style['borderLeftWidth']) {
+  if (borderWidth > 0) {
     // A brush paints half of its width on each side of the line.
     brush.beginPath()
     brush.roundRect(
@@ -292,7 +346,7 @@ function paintBox({ box, style, brush }: PartLook) {
       top + borderWidth / 2,
       Math.max(width - borderWidth, 0),
       Math.max(height - borderWidth, 0),
-      Math.max(Math.min(roundness, longestRoundness) - borderWidth / 2, 0),
+      Math.max(corner - borderWidth / 2, 0),
     )
     brush.strokeStyle = style['borderTopColor'] ?? 'transparent'
     brush.lineWidth = borderWidth
@@ -300,10 +354,40 @@ function paintBox({ box, style, brush }: PartLook) {
   } else {
     paintSingleBorders({ box, style, brush })
   }
+}
 
-  if (style['overflowX'] != 'visible' || style['overflowY'] != 'visible') {
-    brush.clip()
+function cutAtBox({ box, style, brush }: PartLook) {
+  if (hidesWhatSticksOut(style) == false) {
+    return
   }
+
+  const { left, top, width, height } = box
+  const inset = readEvenBorder(style) / 2
+
+  brush.beginPath()
+  brush.roundRect(
+    left + inset,
+    top + inset,
+    Math.max(width - inset * 2, 0),
+    Math.max(height - inset * 2, 0),
+    Math.max(readCorner(box, style) - inset, 0),
+  )
+  brush.clip()
+}
+
+// 0 when a box has no border, or not the same one on all sides.
+function readEvenBorder(style: Record<string, string>): number {
+  if (style['borderTopWidth'] != style['borderLeftWidth']) {
+    return 0
+  }
+
+  return readLength(style['borderTopWidth'], 0)
+}
+
+function readCorner(box: PartBox, style: Record<string, string>): number {
+  const roundness = readLength(style['borderTopLeftRadius'], 0)
+
+  return Math.min(roundness, Math.min(box.width, box.height) / 2)
 }
 
 function paintSingleBorders({ box, style, brush }: PartLook) {
@@ -331,7 +415,11 @@ function paintOwnWords(children: readonly PagePart[], look: WordLook) {
   }
 }
 
-function paintChildren(children: readonly PagePart[], brush: PageBrush) {
+function paintChildren(
+  children: readonly PagePart[],
+  brush: PageBrush,
+  notes: LooseNotes | null,
+) {
   const childParts: { child: PagePart; order: number }[] = []
 
   for (const child of children) {
@@ -347,7 +435,7 @@ function paintChildren(children: readonly PagePart[], brush: PageBrush) {
   })
 
   for (const { child } of childParts) {
-    paintPart(child, brush)
+    paintPart(child, brush, notes)
   }
 }
 
@@ -396,7 +484,7 @@ function paintPicture(picture: PagePart, box: PartBox, brush: PageBrush) {
   )
 }
 
-function isOutsideWindow({ left, top, width, height }: PartBox) {
+export function isOutsideWindow({ left, top, width, height }: PartBox) {
   // Parts without a size can still have children that are seen.
   if (width == 0 || height == 0) {
     return false

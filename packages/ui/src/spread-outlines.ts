@@ -31,16 +31,20 @@ export function drawPolygon(points: readonly Point[]): string {
   return `M${corners.join('L')}Z`
 }
 
-export function drawBox({ left, top, width, height }: Box): string {
+export function drawBox(box: Box): string {
+  return drawPolygon(listCorners(box))
+}
+
+export function listCorners({ left, top, width, height }: Box): Point[] {
   const right = left + width
   const bottom = top + height
 
-  return drawPolygon([
+  return [
     { x: left, y: top },
     { x: right, y: top },
     { x: right, y: bottom },
     { x: left, y: bottom },
-  ])
+  ]
 }
 
 export function drawBoxes(boxes: readonly Box[]): string {
