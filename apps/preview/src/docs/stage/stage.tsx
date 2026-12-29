@@ -20,6 +20,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { statistics } from '@/statistics/statistics'
 
+import en from '../../en.json'
 import { CommandLine } from '../command-line'
 import { readStageColor } from '../docs-colors'
 import { Facts } from '../facts'
@@ -30,6 +31,7 @@ import type { Playground } from '../playground-section/playground'
 import { isEntrance, type SettingValues } from '../playground-section/settings'
 import { ThemeScope } from '../theme-scope'
 import { usePageTheme } from '../use-page-theme'
+import { usePartBehindButton } from '../use-part-behind-button'
 import { WindowBox, WindowText } from '../window-box'
 import type { WindowLook } from '../window-look'
 import {
@@ -45,6 +47,7 @@ import { EarlyChoices } from './early-choices'
 import { EarlyFit } from './early-fit'
 import { readExampleValues } from './example-values'
 import { createShownControl } from './first-control'
+import { settingsDrawers } from './late-settings-drawer'
 import {
   findUsualView,
   leaveOutDefaults,
@@ -59,7 +62,6 @@ import {
   savePhoneChoice,
   usePhoneChoice,
 } from './phone-choice'
-import { SettingsDrawer } from './settings-drawer'
 import {
   enterSettings,
   goBackToSettingsButton,
@@ -131,12 +133,17 @@ export function Stage({
     linkedChoices.changedValues,
   )
   const [shownControl] = useState(createShownControl)
+  const { Part: SettingsDrawer, openWithPart } = usePartBehindButton(
+    settingsDrawers,
+    'settings',
+  )
 
   // Chosen on this page or by its link, or else what this browser remembers.
   const device = ownDevice ?? savedDevice ?? firstDevice
   const phones = ownPhones ?? savedPhones
   const themeMode = ownTheme ?? pageTheme
-  const hasSettingsShown = isSettingsOpen && playground != null
+  const hasSettingsShown =
+    isSettingsOpen && playground != null && SettingsDrawer != null
   const { wordsBesideHeight, wordsRef, roomRef, measureWords, measureRoom } =
     useWordsBesideRoom()
 
@@ -393,6 +400,10 @@ export function Stage({
                 inert={view == 'code'}
                 style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
               >
+                {/* The headings of the app in the phone stand below this one. */}
+                <Text aria-level={2} role="heading" style={looks.onlyHeard}>
+                  {en.sectionPreview}
+                </Text>
                 <StageObject
                   chosenPhones={phones}
                   device={device}
@@ -448,7 +459,9 @@ export function Stage({
               onDeviceChange={changeDevice}
               onDirectionToggle={toggleDirection}
               onPlayAgain={playAgain}
-              onSettingsToggle={toggleSettings}
+              onSettingsToggle={function openOrClose() {
+                openWithPart(toggleSettings)
+              }}
               onViewChange={changeView}
             />
 
@@ -587,6 +600,13 @@ const looks = StyleSheet.create({
   objectSide: {
     flexGrow: 1,
     minWidth: 0,
+  },
+  onlyHeard: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    overflow: 'hidden',
+    opacity: 0,
   },
   // On the web it keeps its place and its size, so nothing in it starts over.
   hiddenObject: Platform.select({

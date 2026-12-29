@@ -185,6 +185,8 @@ export function MovingScreen({
   const wayAside = listWayAside(movingCover, movesLike, towardsEnd)
   const shade = pickShade(movingCover, movesLike)
   const isPulledSmaller = movesLike == 'android' && movement == 'push'
+  const isFullyCovered = isBehind && covering?.movement == 'push'
+  const isRoomKnown = room.width > 0
 
   return (
     <Animated.View
@@ -213,6 +215,8 @@ export function MovingScreen({
         },
       ]}
       {...swipe}
+      {...(isFullyCovered &&
+        isRoomKnown == false && { testID: 'covered-screen' })}
     >
       <InFrontContext value={isBehind == false}>{children}</InFrontContext>
 

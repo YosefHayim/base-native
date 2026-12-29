@@ -1,7 +1,7 @@
 const SOON_MILLISECONDS = 200
 const LONGEST_WAIT_MILLISECONDS = 1500
 
-// For whatever may come after the page itself.
+// For work that must not hold up the first drawing or a press.
 export function waitUntilIdle(run: () => void) {
   // Safari doesn't tell when it is idle.
   if (typeof requestIdleCallback == 'undefined') {

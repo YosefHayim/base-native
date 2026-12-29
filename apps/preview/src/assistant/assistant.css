@@ -15,14 +15,7 @@
   background: var(--tm-primary);
   box-shadow: var(--docs-floatShadow);
   color: var(--tm-primaryForeground);
-  font:
-    600 15px / 1 -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+  font: 600 15px / 1 var(--site-font);
   cursor: pointer;
   animation: assistant-come 0.3s ease-out backwards;
 }
@@ -40,9 +33,16 @@
 }
 
 /* The question about cookies, the settings of the stage, the open list of
-   components and the ticket of the offer come at the same edge. They go first. */
+   components, the ticket of the offer and the thank-you card come at the same
+   edge. They go first. */
 .assistant-button[data-open="true"],
-:root:has(.consent-card, #stage-settings, #close-list, .offer-ticket)
+:root:has(
+    .consent-card,
+    #stage-settings,
+    #close-list,
+    .offer-ticket,
+    .support-place
+  )
   .assistant-button {
   visibility: hidden;
 }
