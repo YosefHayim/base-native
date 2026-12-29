@@ -334,6 +334,18 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: slide({ x: 2 }),
     isInFront: true,
   },
+  'guest-picker': {
+    // An adult, and a child that comes along.
+    still: [
+      circle(8.5, 6.5, 2.75),
+      line('M3.5 19.5v-2.75a5 5 0 0 1 10 0v2.75'),
+    ],
+    moving: [
+      circle(17.5, 12, 2),
+      line('M16 19.5h4.75v-1.25a3.25 3.25 0 0 0-3.25-3.25'),
+    ],
+    movement: arriveFrom({ x: 3 }),
+  },
   'emoji-picker': {
     moving: readKitShapes('smile'),
     movement: turn(15),

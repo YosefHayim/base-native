@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+68 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -380,7 +380,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 ### New components
 
 - Ideas of our own, to press, pull and turn: drop to add, step tray, frozen card, shredder, turning medal, toss bin, ripple code, waiting shutter, shutter wheel, tide chart, task to hour, flying progress, passport stamps, punch card, weighing scale, teleprompter, moon dial
-- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, month picker, language picker, location picker, product options, model selector
+- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, guest picker, month picker, language picker, location picker, product options, model selector
 - For numbers: stacked meter, gauge, goal bar, hundred squares, ranked list, live chart, scatter chart, bars with a line, waterfall chart, money flow, treemap, review summary
 - For shops: buy bar, address book, coupon wallet, gift card
 - For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments

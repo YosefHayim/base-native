@@ -861,6 +861,13 @@
     "page": "https://touchmade.dev/components/weekly-hours"
   },
   {
+    "name": "guest-picker",
+    "title": "Guest picker",
+    "group": "Forms",
+    "description": "How many adults, children and rooms, for a hotel, a flight or a table. Every room keeps an adult, everybody has a place, and each child has an age.",
+    "page": "https://touchmade.dev/components/guest-picker"
+  },
+  {
     "name": "month-picker",
     "title": "Month picker",
     "group": "Forms",

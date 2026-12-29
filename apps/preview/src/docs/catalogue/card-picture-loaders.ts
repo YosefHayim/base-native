@@ -660,6 +660,11 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       )
     ).WeeklyHoursCardPicture
   },
+  async '/components/guest-picker'() {
+    return (
+      await import('@/docs/card-pictures/choices/guest-picker-card-picture')
+    ).GuestPickerCardPicture
+  },
   async '/components/month-picker'() {
     return (
       await import(

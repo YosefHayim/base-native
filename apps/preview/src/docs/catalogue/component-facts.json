@@ -763,6 +763,12 @@
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
     },
+    "npx touchmade add guest-picker": {
+      "files": 64,
+      "kilobytes": 267,
+      "needsSvg": true,
+      "sourceFile": "choices/guest-picker.tsx"
+    },
     "npx touchmade add habit-garden": {
       "files": 30,
       "kilobytes": 140,

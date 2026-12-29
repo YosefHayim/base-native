@@ -82,6 +82,7 @@ import { comboboxPlayground } from '@/docs/playgrounds/choices/combobox'
 import { emojiPickerPlayground } from '@/docs/playgrounds/choices/emoji-picker'
 import { filterBarPlayground } from '@/docs/playgrounds/choices/filter-bar'
 import { gradientPickerPlayground } from '@/docs/playgrounds/choices/gradient-picker'
+import { guestPickerPlayground } from '@/docs/playgrounds/choices/guest-picker'
 import { languagePickerPlayground } from '@/docs/playgrounds/choices/language-picker'
 import { multiSelectPlayground } from '@/docs/playgrounds/choices/multi-select'
 import { nativeSelectPlayground } from '@/docs/playgrounds/choices/native-select'
@@ -515,6 +516,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/video-trimmer': videoTrimmerPlayground,
   '/components/time-slots': timeSlotsPlayground,
   '/components/weekly-hours': weeklyHoursPlayground,
+  '/components/guest-picker': guestPickerPlayground,
   '/components/month-picker': monthPickerPlayground,
   '/components/language-picker': languagePickerPlayground,
   '/components/floating-toolbar': floatingToolbarPlayground,

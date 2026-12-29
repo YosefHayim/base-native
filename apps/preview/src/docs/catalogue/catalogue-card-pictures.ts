@@ -82,6 +82,7 @@ import { ComboboxCardPicture } from '@/docs/card-pictures/choices/combobox-card-
 import { EmojiPickerCardPicture } from '@/docs/card-pictures/choices/emoji-picker-card-picture'
 import { FilterBarCardPicture } from '@/docs/card-pictures/choices/filter-bar-card-picture'
 import { GradientPickerCardPicture } from '@/docs/card-pictures/choices/gradient-picker-card-picture'
+import { GuestPickerCardPicture } from '@/docs/card-pictures/choices/guest-picker-card-picture'
 import { LanguagePickerCardPicture } from '@/docs/card-pictures/choices/language-picker-card-picture'
 import { MultiSelectCardPicture } from '@/docs/card-pictures/choices/multi-select-card-picture'
 import { NativeSelectCardPicture } from '@/docs/card-pictures/choices/native-select-card-picture'
@@ -491,6 +492,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/video-trimmer': VideoTrimmerCardPicture,
   '/components/time-slots': TimeSlotsCardPicture,
   '/components/weekly-hours': WeeklyHoursCardPicture,
+  '/components/guest-picker': GuestPickerCardPicture,
   '/components/month-picker': MonthPickerCardPicture,
   '/components/language-picker': LanguagePickerCardPicture,
   '/components/floating-toolbar': FloatingToolbarCardPicture,
