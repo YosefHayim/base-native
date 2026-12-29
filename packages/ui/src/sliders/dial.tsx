@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSprungNumber } from '../hooks/use-sprung-number'
@@ -160,6 +161,8 @@ export function Dial({
     }
 
     turnKnob(startTurn)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

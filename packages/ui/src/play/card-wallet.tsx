@@ -12,6 +12,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -370,7 +371,7 @@ function usePullDown({ pull, isMotionReduced, onPutBack }: PullDown) {
   function startPull() {
     setIsPulling(true)
 
-    return true
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

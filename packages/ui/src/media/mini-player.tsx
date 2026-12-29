@@ -15,6 +15,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton } from '../hooks/use-back-button'
@@ -364,7 +365,7 @@ export function MiniPlayer({
     const finger = touch.current
 
     if (finger == null) {
-      return
+      return false
     }
 
     finger.isDragging = true
@@ -373,6 +374,8 @@ export function MiniPlayer({
       finger.startGrowth = stoppedGrowth
     })
     setIsGrown(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

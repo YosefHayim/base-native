@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { keepFinger } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -165,6 +166,7 @@ export function CallFloatingTile({
   const touches = {
     onStartShouldSetResponderCapture: rememberFirstTouch,
     onMoveShouldSetResponderCapture: isDragged,
+    onResponderGrant: keepFinger,
     onResponderMove: followFinger,
     onResponderRelease: letGo,
     onResponderTerminate: letGo,

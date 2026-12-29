@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
@@ -130,7 +131,7 @@ export function StepTrayWindow({
       downSpeed: 0,
     }
 
-    return true
+    return KEEP_FINGER
   }
 
   function pullTray(event: GestureResponderEvent) {

@@ -13,6 +13,7 @@ import Svg, { Circle } from 'react-native-svg'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -114,6 +115,8 @@ export function CameraShutter({
   function startPress(event: GestureResponderEvent) {
     press.current = { pageY: event.nativeEvent.pageY, zoomPlace }
     setIsPressed(true)
+
+    return KEEP_FINGER
   }
 
   function slideForZoom(event: GestureResponderEvent) {

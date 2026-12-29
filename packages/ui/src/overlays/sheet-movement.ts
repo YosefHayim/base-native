@@ -7,6 +7,7 @@ import {
   type LayoutChangeEvent,
   useWindowDimensions,
 } from 'react-native'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -197,6 +198,8 @@ export function useSheetMovement({
     if (isKeyboardUp) {
       Keyboard.dismiss()
     }
+
+    return KEEP_FINGER
   }
 
   function dragSheet(event: GestureResponderEvent) {

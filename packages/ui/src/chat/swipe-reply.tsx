@@ -20,6 +20,7 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { keepFinger } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -186,6 +187,7 @@ export function SwipeReply({
   const pullTouches = {
     onStartShouldSetResponderCapture: rememberFirstTouch,
     onMoveShouldSetResponder: canTakeMove,
+    onResponderGrant: keepFinger,
     onResponderMove: followFinger,
     onResponderRelease: letGo,
     onResponderTerminate: goBack,

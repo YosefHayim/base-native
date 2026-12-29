@@ -17,6 +17,7 @@ import { scrollsUpAndDown } from '../device/web-touches'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import {
   countBars,
   pickBarSizes,
@@ -284,7 +285,6 @@ export function VoiceNoteWaveTrack({
     const what = readGrabbed(pointSeconds)
 
     grab.current = { what, pageX, seconds: pointSeconds }
-    moveTo(what, pointSeconds)
   }
 
   function drag(event: GestureResponderEvent) {
@@ -307,84 +307,88 @@ export function VoiceNoteWaveTrack({
     return width > 0
   }
 
-  function keepTouch() {
-    return false
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: takeHold,
+    onMove: drag,
+    onEnd: drag,
+  })
 
   return (
-    <View
-      onLayout={rememberWidth}
-      onMoveShouldSetResponder={canTakeTouch}
-      onResponderGrant={takeHold}
-      onResponderMove={drag}
-      onResponderTerminationRequest={keepTouch}
-      onStartShouldSetResponder={canTakeTouch}
-      style={[looks.track, onTrim != null && looks.trimTrack]}
-    >
-      {/* The drawing takes no touches, so the place is measured on the track. */}
-      <View pointerEvents="none">
-        <VoiceNoteWave
-          from={start / length}
-          levels={levels}
-          played={position / length}
-          playing={playing}
-          to={end / length}
-        />
-
-        {position > start && (
-          <View
-            style={[looks.playhead, { start: `${(position / length) * 100}%` }]}
+    <View {...frameTouches} style={looks.trackFrame}>
+      <View
+        {...pictureTouches}
+        onLayout={rememberWidth}
+        style={[looks.track, onTrim != null && looks.trimTrack]}
+      >
+        {/* The drawing takes no touches, so the place is measured on the track. */}
+        <View pointerEvents="none">
+          <VoiceNoteWave
+            from={start / length}
+            levels={levels}
+            played={position / length}
+            playing={playing}
+            to={end / length}
           />
-        )}
 
-        {onTrim != null && (
-          <>
+          {position > start && (
             <View
-              style={[looks.handle, { start: `${(start / length) * 100}%` }]}
+              style={[
+                looks.playhead,
+                { start: `${(position / length) * 100}%` },
+              ]}
             />
-            <View
-              style={[looks.handle, { start: `${(end / length) * 100}%` }]}
-            />
-          </>
-        )}
+          )}
 
-        <VoiceNoteSlider
-          label={positionLabel}
-          most={seconds}
-          now={position}
-          onChange={function seekInside(wanted) {
-            moveTo('position', wanted)
-          }}
-          step={1}
-          valueText={describeSeconds(position)}
-        />
+          {onTrim != null && (
+            <>
+              <View
+                style={[looks.handle, { start: `${(start / length) * 100}%` }]}
+              />
+              <View
+                style={[looks.handle, { start: `${(end / length) * 100}%` }]}
+              />
+            </>
+          )}
 
-        {onTrim != null && (
-          <>
-            <VoiceNoteSlider
-              handleAt={start / length}
-              label={trimStartLabel}
-              most={seconds}
-              now={start}
-              onChange={function trimStart(wanted) {
-                moveTo('start', wanted)
-              }}
-              step={1}
-              valueText={describeSeconds(start)}
-            />
-            <VoiceNoteSlider
-              handleAt={end / length}
-              label={trimEndLabel}
-              most={seconds}
-              now={end}
-              onChange={function trimEnd(wanted) {
-                moveTo('end', wanted)
-              }}
-              step={1}
-              valueText={describeSeconds(end)}
-            />
-          </>
-        )}
+          <VoiceNoteSlider
+            label={positionLabel}
+            most={seconds}
+            now={position}
+            onChange={function seekInside(wanted) {
+              moveTo('position', wanted)
+            }}
+            step={1}
+            valueText={describeSeconds(position)}
+          />
+
+          {onTrim != null && (
+            <>
+              <VoiceNoteSlider
+                handleAt={start / length}
+                label={trimStartLabel}
+                most={seconds}
+                now={start}
+                onChange={function trimStart(wanted) {
+                  moveTo('start', wanted)
+                }}
+                step={1}
+                valueText={describeSeconds(start)}
+              />
+              <VoiceNoteSlider
+                handleAt={end / length}
+                label={trimEndLabel}
+                most={seconds}
+                now={end}
+                onChange={function trimEnd(wanted) {
+                  moveTo('end', wanted)
+                }}
+                step={1}
+                valueText={describeSeconds(end)}
+              />
+            </>
+          )}
+        </View>
       </View>
     </View>
   )
@@ -513,9 +517,12 @@ function describeLooks(design: Design) {
       width: HANDLE_REACH * 2,
       marginStart: -HANDLE_REACH,
     },
-    track: {
-      minHeight: 44,
+    trackFrame: {
       flex: 1,
+    },
+    track: {
+      flexGrow: 1,
+      minHeight: 44,
       justifyContent: 'center',
       ...scrollsUpAndDown,
       userSelect: 'none',

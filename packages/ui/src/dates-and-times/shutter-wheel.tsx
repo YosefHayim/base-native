@@ -14,6 +14,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { keepBetween } from '../device/keep-between'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
@@ -224,8 +225,7 @@ export function ShutterWheel({
 
     setHeldTurn(turn)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // The values lie on the wheel and follow the finger, so pulling them to the

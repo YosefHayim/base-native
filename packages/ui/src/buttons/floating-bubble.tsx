@@ -22,6 +22,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { keepFinger } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -469,6 +470,7 @@ function PlacedBubble({
 
       <View
         onMoveShouldSetResponderCapture={isDragged}
+        onResponderGrant={keepFinger}
         onResponderMove={followFinger}
         onResponderRelease={letGo}
         onResponderTerminate={comeBack}

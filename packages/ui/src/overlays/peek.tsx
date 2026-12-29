@@ -22,6 +22,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { readPoints } from '../device/read-points'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
@@ -266,8 +267,7 @@ export function Peek({
     onResponderGrant: function startPhoneTouch(event: GestureResponderEvent) {
       startTouch(readTouchPoint(event))
 
-      // On Android this keeps the page from scrolling under the finger.
-      return true
+      return KEEP_FINGER
     },
     onResponderMove: function followPhoneTouch(event: GestureResponderEvent) {
       followTouch(readTouchPoint(event))

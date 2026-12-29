@@ -13,6 +13,8 @@ import {
   useMessageScroller,
 } from 'touchmade/message-scroller'
 
+import { waitForTwoFrames } from '@/stories/steps/wait'
+
 interface ChatMessage {
   id: string
   text: string
@@ -155,7 +157,7 @@ const looks = StyleSheet.create({
 const meta = {
   title: 'Message scroller list',
   component: LongChat,
-  args: { messageCount: 5000 },
+  args: { messageCount: 5000, firstMessageIndex: 0 },
 } satisfies Meta<typeof LongChat>
 
 export default meta
@@ -331,6 +333,13 @@ export const KeepsThePlaceWhenOlderOnesLoad: Story = {
 
     // A browser scrolls to a button that gets the focus, so that comes first.
     earlierButton.focus()
+
+    // The list holds the first message it finds in sight. After this turn of the
+    // wheel that is the oldest one, the only one that gets a neighbor above.
+    scroller.dispatchEvent(
+      new WheelEvent('wheel', { deltaY: 20, bubbles: true, cancelable: true }),
+    )
+    await waitForTwoFrames()
 
     const oldestMessage = canvas.getByText('Cup 4970.', EXACT_NO)
     const topBefore = readTop(oldestMessage)

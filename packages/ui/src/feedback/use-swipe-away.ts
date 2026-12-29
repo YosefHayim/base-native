@@ -5,6 +5,7 @@ import {
   Platform,
   type PointerEvent,
 } from 'react-native'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -122,6 +123,8 @@ export function useSwipeAway({
     across.stopAnimation()
     down.stopAnimation()
     setIsSwiping(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

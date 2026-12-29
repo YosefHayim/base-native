@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Text } from '../words-and-labels/text'
@@ -79,6 +80,8 @@ export function DocumentRail({
     })
     setIsHeld(true)
     onFlyingChange(true)
+
+    return KEEP_FINGER
   }
 
   function moveGrip(event: GestureResponderEvent) {

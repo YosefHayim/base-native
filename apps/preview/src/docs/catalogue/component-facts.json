@@ -86,8 +86,13 @@
       "sourceFile": "chat/attachment.tsx"
     },
     "npx touchmade add audio-player": {
+<<<<<<< train-6
       "files": 48,
       "kilobytes": 202,
+=======
+      "files": 49,
+      "kilobytes": 206,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/audio-player.tsx"
     },
@@ -122,8 +127,13 @@
       "sourceFile": "charts/bars-with-line.tsx"
     },
     "npx touchmade add bill-splitter": {
+<<<<<<< train-6
       "files": 61,
       "kilobytes": 276,
+=======
+      "files": 62,
+      "kilobytes": 279,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "shop/bill-splitter.tsx"
     },
@@ -194,8 +204,13 @@
       "sourceFile": "screens/call-screen.tsx"
     },
     "npx touchmade add camera-capture": {
+<<<<<<< train-6
       "files": 38,
       "kilobytes": 159,
+=======
+      "files": 39,
+      "kilobytes": 163,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/camera-capture.tsx"
     },
@@ -237,7 +252,11 @@
     },
     "npx touchmade add cascade-picker": {
       "files": 52,
+<<<<<<< train-6
       "kilobytes": 191,
+=======
+      "kilobytes": 190,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "choices/cascade-picker.tsx"
     },
@@ -459,7 +478,11 @@
     },
     "npx touchmade add developing-photo": {
       "files": 56,
+<<<<<<< train-6
       "kilobytes": 245,
+=======
+      "kilobytes": 244,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/developing-photo.tsx"
     },
@@ -500,8 +523,13 @@
       "sourceFile": "words-and-labels/dot.tsx"
     },
     "npx touchmade add dot-globe": {
+<<<<<<< train-6
       "files": 39,
       "kilobytes": 145,
+=======
+      "files": 40,
+      "kilobytes": 149,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/dot-globe.tsx"
     },
@@ -596,8 +624,13 @@
       "sourceFile": "icons/featured-icon.tsx"
     },
     "npx touchmade add feedback-screen": {
+<<<<<<< train-6
       "files": 40,
       "kilobytes": 147,
+=======
+      "files": 41,
+      "kilobytes": 150,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "screens/feedback-screen.tsx"
     },
@@ -638,8 +671,13 @@
       "sourceFile": "icons/flag.tsx"
     },
     "npx touchmade add flashcards": {
+<<<<<<< train-6
       "files": 75,
       "kilobytes": 347,
+=======
+      "files": 76,
+      "kilobytes": 350,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/flashcards.tsx"
     },
@@ -711,7 +749,11 @@
     },
     "npx touchmade add frozen-card": {
       "files": 62,
+<<<<<<< train-6
       "kilobytes": 247,
+=======
+      "kilobytes": 246,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/frozen-card.tsx"
     },
@@ -758,8 +800,13 @@
       "sourceFile": "choices/gradient-picker.tsx"
     },
     "npx touchmade add grouped-bars": {
+<<<<<<< train-6
       "files": 48,
       "kilobytes": 191,
+=======
+      "files": 49,
+      "kilobytes": 195,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "charts/grouped-bars.tsx"
     },
@@ -830,20 +877,35 @@
       "sourceFile": "illustrations/illustration.tsx"
     },
     "npx touchmade add image-comparison": {
+<<<<<<< train-6
       "files": 24,
       "kilobytes": 80,
+=======
+      "files": 25,
+      "kilobytes": 83,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/image-comparison.tsx"
     },
     "npx touchmade add image-cropper": {
+<<<<<<< train-6
       "files": 37,
       "kilobytes": 150,
+=======
+      "files": 36,
+      "kilobytes": 149,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/image-cropper.tsx"
     },
     "npx touchmade add image-picker": {
+<<<<<<< train-6
       "files": 44,
       "kilobytes": 160,
+=======
+      "files": 45,
+      "kilobytes": 164,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/image-picker.tsx"
     },
@@ -855,7 +917,11 @@
     },
     "npx touchmade add inbox-screen": {
       "files": 119,
+<<<<<<< train-6
       "kilobytes": 506,
+=======
+      "kilobytes": 505,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "screens/inbox-screen.tsx"
     },
@@ -1011,7 +1077,11 @@
     },
     "npx touchmade add map-stops": {
       "files": 40,
+<<<<<<< train-6
       "kilobytes": 176,
+=======
+      "kilobytes": 175,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/map-stops.tsx"
     },
@@ -1094,8 +1164,13 @@
       "sourceFile": "charts/metric.tsx"
     },
     "npx touchmade add mini-player": {
+<<<<<<< train-6
       "files": 45,
       "kilobytes": 174,
+=======
+      "files": 46,
+      "kilobytes": 177,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/mini-player.tsx"
     },
@@ -1130,8 +1205,13 @@
       "sourceFile": "dates-and-times/month-picker.tsx"
     },
     "npx touchmade add mood-slider": {
+<<<<<<< train-6
       "files": 25,
       "kilobytes": 92,
+=======
+      "files": 26,
+      "kilobytes": 96,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "sliders/mood-slider.tsx"
     },
@@ -1197,7 +1277,11 @@
     },
     "npx touchmade add notifications-screen": {
       "files": 147,
+<<<<<<< train-6
       "kilobytes": 652,
+=======
+      "kilobytes": 651,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "screens/notifications-screen.tsx"
     },
@@ -1299,7 +1383,11 @@
     },
     "npx touchmade add photo-grid": {
       "files": 71,
+<<<<<<< train-6
       "kilobytes": 305,
+=======
+      "kilobytes": 304,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/photo-grid.tsx"
     },
@@ -1323,13 +1411,21 @@
     },
     "npx touchmade add pill-pack": {
       "files": 30,
+<<<<<<< train-6
       "kilobytes": 134,
+=======
+      "kilobytes": 133,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/pill-pack.tsx"
     },
     "npx touchmade add places-map": {
       "files": 52,
+<<<<<<< train-6
       "kilobytes": 197,
+=======
+      "kilobytes": 196,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/places-map.tsx"
     },
@@ -1358,14 +1454,24 @@
       "sourceFile": "overlays/popover.tsx"
     },
     "npx touchmade add price-range": {
+<<<<<<< train-6
       "files": 37,
       "kilobytes": 142,
+=======
+      "files": 38,
+      "kilobytes": 146,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "sliders/price-range.tsx"
     },
     "npx touchmade add price-tug": {
+<<<<<<< train-6
       "files": 34,
       "kilobytes": 129,
+=======
+      "files": 35,
+      "kilobytes": 133,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "sliders/price-tug.tsx"
     },
@@ -1466,8 +1572,13 @@
       "sourceFile": "choices/radio-group.tsx"
     },
     "npx touchmade add radio-tuner": {
+<<<<<<< train-6
       "files": 25,
       "kilobytes": 102,
+=======
+      "files": 26,
+      "kilobytes": 106,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "sliders/radio-tuner.tsx"
     },
@@ -1478,14 +1589,24 @@
       "sourceFile": "charts/ranked-list.tsx"
     },
     "npx touchmade add rating-stars\nnpx touchmade add rating-badge": {
+<<<<<<< train-6
       "files": 35,
       "kilobytes": 122,
+=======
+      "files": 36,
+      "kilobytes": 126,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "words-and-labels/rating-badge.tsx"
     },
     "npx touchmade add reaction-picker": {
+<<<<<<< train-6
       "files": 43,
       "kilobytes": 180,
+=======
+      "files": 44,
+      "kilobytes": 181,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "chat/reaction-picker.tsx"
     },
@@ -1497,7 +1618,11 @@
     },
     "npx touchmade add reorder-list": {
       "files": 34,
+<<<<<<< train-6
       "kilobytes": 145,
+=======
+      "kilobytes": 144,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "lists-and-tables/reorder-list.tsx"
     },
@@ -1514,14 +1639,23 @@
       "sourceFile": "layout/resizable.tsx"
     },
     "npx touchmade add review-summary": {
+<<<<<<< train-6
       "files": 53,
       "kilobytes": 174,
+=======
+      "files": 54,
+      "kilobytes": 177,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "shop/review-summary.tsx"
     },
     "npx touchmade add ripple-code": {
       "files": 30,
+<<<<<<< train-6
       "kilobytes": 141,
+=======
+      "kilobytes": 140,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "words-and-labels/ripple-code.tsx"
     },
@@ -1532,8 +1666,13 @@
       "sourceFile": "motion/rotating-words.tsx"
     },
     "npx touchmade add run-splits": {
+<<<<<<< train-6
       "files": 31,
       "kilobytes": 121,
+=======
+      "files": 32,
+      "kilobytes": 125,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/run-splits.tsx"
     },
@@ -1563,7 +1702,11 @@
     },
     "npx touchmade add scratch-card": {
       "files": 58,
+<<<<<<< train-6
       "kilobytes": 244,
+=======
+      "kilobytes": 243,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/scratch-card.tsx"
     },
@@ -1599,7 +1742,11 @@
     },
     "npx touchmade add seat-map": {
       "files": 27,
+<<<<<<< train-6
       "kilobytes": 105,
+=======
+      "kilobytes": 104,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/seat-map.tsx"
     },
@@ -1677,7 +1824,11 @@
     },
     "npx touchmade add shredder": {
       "files": 61,
+<<<<<<< train-6
       "kilobytes": 254,
+=======
+      "kilobytes": 253,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/shredder.tsx"
     },
@@ -1707,7 +1858,11 @@
     },
     "npx touchmade add signature-pad": {
       "files": 55,
+<<<<<<< train-6
       "kilobytes": 231,
+=======
+      "kilobytes": 230,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "fields/signature-pad.tsx"
     },
@@ -1730,14 +1885,24 @@
       "sourceFile": "buttons/social-button.tsx"
     },
     "npx touchmade add sort-deck": {
+<<<<<<< train-6
       "files": 29,
       "kilobytes": 123,
+=======
+      "files": 30,
+      "kilobytes": 126,
+>>>>>>> train-5-in-folders
       "needsSvg": false,
       "sourceFile": "play/sort-deck.tsx"
     },
     "npx touchmade add sortable-grid": {
+<<<<<<< train-6
       "files": 81,
       "kilobytes": 347,
+=======
+      "files": 80,
+      "kilobytes": 345,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "layout/sortable-grid.tsx"
     },
@@ -1779,7 +1944,11 @@
     },
     "npx touchmade add step-tray": {
       "files": 76,
+<<<<<<< train-6
       "kilobytes": 291,
+=======
+      "kilobytes": 290,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "overlays/step-tray.tsx"
     },
@@ -1796,8 +1965,13 @@
       "sourceFile": "play/sticker-peel.tsx"
     },
     "npx touchmade add story-viewer": {
+<<<<<<< train-6
       "files": 70,
       "kilobytes": 305,
+=======
+      "files": 71,
+      "kilobytes": 309,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/story-viewer.tsx"
     },
@@ -1820,8 +1994,13 @@
       "sourceFile": "screens/success-screen.tsx"
     },
     "npx touchmade add sun-path": {
+<<<<<<< train-6
       "files": 33,
       "kilobytes": 130,
+=======
+      "files": 34,
+      "kilobytes": 134,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "maps-and-places/sun-path.tsx"
     },
@@ -1874,14 +2053,23 @@
       "sourceFile": "fields/tags-input.tsx"
     },
     "npx touchmade add tape-measure": {
+<<<<<<< train-6
       "files": 30,
       "kilobytes": 121,
+=======
+      "files": 31,
+      "kilobytes": 124,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "sliders/tape-measure.tsx"
     },
     "npx touchmade add task-to-hour": {
       "files": 39,
+<<<<<<< train-6
       "kilobytes": 184,
+=======
+      "kilobytes": 183,
+>>>>>>> train-5-in-folders
       "needsSvg": false,
       "sourceFile": "dates-and-times/task-to-hour.tsx"
     },
@@ -1934,14 +2122,24 @@
       "sourceFile": "ai/thinking-trail.tsx"
     },
     "npx touchmade add thumb-menu": {
+<<<<<<< train-6
       "files": 28,
       "kilobytes": 102,
+=======
+      "files": 29,
+      "kilobytes": 103,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "buttons/thumb-menu.tsx"
     },
     "npx touchmade add tide-chart": {
+<<<<<<< train-6
       "files": 33,
       "kilobytes": 126,
+=======
+      "files": 34,
+      "kilobytes": 130,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "charts/tide-chart.tsx"
     },
@@ -1964,8 +2162,13 @@
       "sourceFile": "dates-and-times/time-slots.tsx"
     },
     "npx touchmade add time-zone-ribbon": {
+<<<<<<< train-6
       "files": 26,
       "kilobytes": 97,
+=======
+      "files": 27,
+      "kilobytes": 101,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "dates-and-times/time-zone-ribbon.tsx"
     },
@@ -2001,7 +2204,11 @@
     },
     "npx touchmade add toss-bin": {
       "files": 36,
+<<<<<<< train-6
       "kilobytes": 146,
+=======
+      "kilobytes": 147,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/toss-bin.tsx"
     },
@@ -2030,14 +2237,23 @@
       "sourceFile": "charts/trend-line.tsx"
     },
     "npx touchmade add turning-medal": {
+<<<<<<< train-6
       "files": 38,
       "kilobytes": 155,
+=======
+      "files": 39,
+      "kilobytes": 158,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "play/turning-medal.tsx"
     },
     "npx touchmade add two-factor-screen": {
       "files": 128,
+<<<<<<< train-6
       "kilobytes": 861,
+=======
+      "kilobytes": 860,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "screens/two-factor-screen.tsx"
     },
@@ -2084,14 +2300,24 @@
       "sourceFile": "media/video-player.tsx"
     },
     "npx touchmade add video-trimmer": {
+<<<<<<< train-6
       "files": 41,
       "kilobytes": 165,
+=======
+      "files": 42,
+      "kilobytes": 168,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "media/video-trimmer.tsx"
     },
     "npx touchmade add voice-note": {
+<<<<<<< train-6
       "files": 34,
       "kilobytes": 143,
+=======
+      "files": 35,
+      "kilobytes": 147,
+>>>>>>> train-5-in-folders
       "needsSvg": true,
       "sourceFile": "chat/voice-note.tsx"
     },
@@ -2184,6 +2410,7 @@
     "use-selection-motion.ts",
     "use-moving-pose.ts",
     "use-marker-drag.ts",
+    "keep-finger.ts",
     "web-touches.ts",
     "spoken-name.ts"
   ]

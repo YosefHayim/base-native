@@ -28,6 +28,7 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -231,6 +232,8 @@ export function TearTicket({
     hasHandTorn.current = false
     setIsHeld(true)
     setIsHeldStill(true)
+
+    return KEEP_FINGER
   }
 
   // An app may refuse, and then the same finger must not ask again.

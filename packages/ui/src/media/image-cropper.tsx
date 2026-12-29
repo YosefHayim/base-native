@@ -23,6 +23,7 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -322,8 +323,7 @@ export function ImageCropper({
       stageY: pageY - locationY,
     })
 
-    // Tells Android that the list around the photo may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // A finger that lands or leaves starts a new measure from where the photo is.

@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import type { GestureResponderEvent } from 'react-native'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { readPageElement } from '../lists-and-tables/reorder-list-page'
 import type { DeskPoint } from './document-viewer-rules'
 
@@ -36,6 +37,8 @@ export function usePinch(answers: PinchAnswers) {
   function rememberStart(event: GestureResponderEvent) {
     startFingers.current = readFingers(event)
     lastTap.current = null
+
+    return KEEP_FINGER
   }
 
   function stretch(event: GestureResponderEvent) {

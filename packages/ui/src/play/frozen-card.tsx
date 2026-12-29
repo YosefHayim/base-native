@@ -11,6 +11,7 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -203,8 +204,7 @@ export function FrozenCard({
     addToRubbed(`M${finger.x} ${finger.y}l0.1 0`)
     rubTo(finger)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function growRub(event: GestureResponderEvent) {

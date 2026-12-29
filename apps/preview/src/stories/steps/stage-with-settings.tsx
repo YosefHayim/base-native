@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { expect, waitFor, within } from 'storybook/test'
+import { settingsDrawers } from '@/docs/component-page/stage/late-settings-drawer'
 import { Stage } from '@/docs/component-page/stage/stage'
 import type { Playground } from '@/docs/playground-section/playground'
 
@@ -45,6 +46,8 @@ export async function showWithoutPhones() {
     expect(document.getElementById('stage-phones')).toBeNull()
   })
 
-  // The settings are loaded only when somebody opens them.
+  // A press on "Settings" loads them at once. Here nobody presses, and a busy
+  // browser would load them later than a story waits.
+  await settingsDrawers.load('settings')
   await bar.findByRole('complementary', { name: en.playgroundSettings })
 }

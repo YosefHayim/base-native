@@ -43,6 +43,8 @@ export type {
   SeatState,
 } from './seat-map-rules'
 
+import { keepFinger } from '../device/keep-finger'
+
 interface SeatMapProps {
   rows: readonly SeatRow[]
   value?: readonly string[]
@@ -471,6 +473,7 @@ export function SeatMap({
         style={[looks.window, windowPlace, pickTouchStyle()]}
         onMoveShouldSetResponder={isPinchOrPan}
         onMoveShouldSetResponderCapture={isPinchOrPan}
+        onResponderGrant={keepFinger}
         onResponderMove={moveAround}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={noteTouchStart}

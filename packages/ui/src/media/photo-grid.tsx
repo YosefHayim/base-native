@@ -25,6 +25,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -476,7 +477,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     if (spread > 0) {
       beginFingerPinch(event, spread)
-      return
+
+      return KEEP_FINGER
     }
 
     if (sweep.current == null) {
@@ -484,6 +486,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
       beginSweep(touched?.index ?? 0)
     }
+
+    return KEEP_FINGER
   }
 
   function beginFingerPinch(event: GestureResponderEvent, spread: number) {

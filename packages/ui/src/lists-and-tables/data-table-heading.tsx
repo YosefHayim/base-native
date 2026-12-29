@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon } from '../icons/icon'
@@ -259,6 +260,8 @@ function ResizeEdge({ column }: ResizeEdgeProps) {
       width: table.readColumnWidth(column),
     }
     setIsHeld(true)
+
+    return KEEP_FINGER
   }
 
   function resize(event: GestureResponderEvent) {

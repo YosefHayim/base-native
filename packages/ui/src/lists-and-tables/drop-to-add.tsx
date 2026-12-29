@@ -31,6 +31,7 @@ import {
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useBackButton } from '../hooks/use-back-button'
@@ -432,8 +433,7 @@ export function DropToAdd<Item extends DropToAddItem>({
 
     drag.current = { pageX, pageY, hasMoved: false }
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function carryPlus(event: GestureResponderEvent) {

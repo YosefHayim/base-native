@@ -11,6 +11,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -102,8 +103,7 @@ export function FilmLine({
     setScrubShare(progress)
     onScrubbingChange(true)
 
-    // Tells Android that the feed may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function scrub(event: GestureResponderEvent) {

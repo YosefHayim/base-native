@@ -20,6 +20,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { keepBetween } from '../device/keep-between'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -708,6 +709,8 @@ function HoldButton({
     if (isLocked == false) {
       onHoldStart()
     }
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {

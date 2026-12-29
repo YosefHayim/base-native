@@ -23,6 +23,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -252,6 +253,8 @@ export function ExpandingCardPage({
     if (touchRef.current != null) {
       touchRef.current.isPulling = true
     }
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

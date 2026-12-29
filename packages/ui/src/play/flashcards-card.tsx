@@ -19,6 +19,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { FlipCard } from '../motion/flip-card'
 import { Text } from '../words-and-labels/text'
 import { readThrownSide } from './sort-deck-rules'
@@ -246,14 +247,13 @@ export function FlashcardsCard({
     return isTop && disabled == false
   }
 
-  // A finger that moves up or down is scrolling the page.
-  function mayScrollInstead() {
-    const { start, latest } = finger.current
-    const movedDown = Math.abs(latest.pageY - start.pageY)
-    const movedAcross = Math.abs(latest.pageX - start.pageX)
-
-    return movedDown > movedAcross
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTake,
+    onStart: takeHold,
+    onMove: follow,
+    onEnd: letGo,
+    onLose: giveBack,
+  })
 
   const turn = across.interpolate({
     inputRange: [-width, width],
@@ -316,41 +316,38 @@ export function FlashcardsCard({
 
   return (
     <Animated.View
-      onResponderGrant={takeHold}
-      onResponderMove={follow}
-      onResponderRelease={letGo}
-      onResponderTerminate={giveBack}
-      onResponderTerminationRequest={mayScrollInstead}
-      onStartShouldSetResponder={canTake}
       style={[looks.card, isTop && DRAG_LOOK, layer, place]}
+      {...frameTouches}
     >
       {depth == 0 && (
         <Animated.View style={[looks.shadow, { opacity: shade }]} />
       )}
 
-      <FlipCard
-        back={
-          card.backContent ?? (
-            <AnswerSide
-              answer={card.back}
-              note={card.note}
-              question={card.front}
-            />
-          )
-        }
-        flipped={isTurned}
-        front={
-          <View style={looks.face}>
-            {card.frontContent ?? (
-              <Text style={[looks.words, pickWordSize(card.front, looks)]}>
-                {card.front}
-              </Text>
-            )}
-          </View>
-        }
-        pressable={false}
-        style={{ height }}
-      />
+      <View {...pictureTouches}>
+        <FlipCard
+          back={
+            card.backContent ?? (
+              <AnswerSide
+                answer={card.back}
+                note={card.note}
+                question={card.front}
+              />
+            )
+          }
+          flipped={isTurned}
+          front={
+            <View style={looks.face}>
+              {card.frontContent ?? (
+                <Text style={[looks.words, pickWordSize(card.front, looks)]}>
+                  {card.front}
+                </Text>
+              )}
+            </View>
+          }
+          pressable={false}
+          style={{ height }}
+        />
+      </View>
 
       {missedWords != null && isTurned == false && (
         <View pointerEvents="none" style={looks.top}>

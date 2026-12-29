@@ -12,6 +12,7 @@ import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -122,6 +123,8 @@ export function MapStopsSheet({
     shift.stopAnimation(function rememberShift(startShift) {
       drag.current = { pageY, startShift, movedDown: 0 }
     })
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

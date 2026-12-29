@@ -421,6 +421,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The type check passes in a new Expo 58 and Expo 59 app. In 3.0.0 it failed in up to 50 files, for example on `dir` in `email-code-field.tsx`
 - The day agenda, event calendar, project timeline and image cropper work in the browser of an Expo 58 app. In 3.0.0 they stopped it with an error
 - Dragging is never the only way. Swiped rows, sortable lists, split panes, the confirm slider and the ticket that tears also work with single presses
+- On Android, the page no longer scrolls away while you drag a control. On a wide control, such as the stars, a song or the tide chart, a finger that moves up or down still scrolls the page and changes nothing
 - A slider reaches its highest value, and its two ends never cross
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader

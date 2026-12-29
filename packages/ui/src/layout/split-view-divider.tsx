@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { isKeyboardFocus } from '../device/undo-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { showResizeCursor } from './split-view-focus'
@@ -59,6 +60,8 @@ export function SplitViewDivider({
       width: listWidth,
     }
     setIsHeld(true)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

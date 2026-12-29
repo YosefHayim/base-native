@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { keepFinger } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -115,11 +116,6 @@ export function WeightBlock({
     return disabled == false && Math.hypot(movedToEnd, movedUp) > DRAG_DISTANCE
   }
 
-  // On Android, a list around it would take the finger away without this.
-  function stopNativeScrolling() {
-    return true
-  }
-
   function followFinger(event: GestureResponderEvent) {
     const { movedToEnd, movedUp } = readMove(event)
     const wayBetweenPans = stageWidth / 2
@@ -171,7 +167,7 @@ export function WeightBlock({
   return (
     <View
       onMoveShouldSetResponderCapture={claimDrag}
-      onResponderGrant={stopNativeScrolling}
+      onResponderGrant={keepFinger}
       onResponderMove={followFinger}
       onResponderRelease={drop}
       onResponderTerminate={putBack}

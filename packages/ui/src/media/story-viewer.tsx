@@ -36,6 +36,7 @@ import {
   useTimeScale,
 } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { WindowTop } from '../overlays/window-top'
@@ -566,9 +567,15 @@ function StoryStage({
     setIsSettling(touch == 'turn' && isMotionReduced == false)
   }
 
-  function mayTakeTouchAway() {
-    return stage == 'frame' && touch == 'press'
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // On the whole screen a finger pulls the story away. In a page it scrolls.
+    alsoGoesUpOrDown: stage == 'screen',
+    canStart: takeTouch,
+    onStart: startTouch,
+    onMove: followTouch,
+    onEnd: endTouch,
+    onLose: dropTouch,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const { key } = event.nativeEvent
@@ -694,17 +701,13 @@ function StoryStage({
             ],
           },
         ]}
+        {...frameTouches}
       >
         <View
           onLayout={rememberCard}
-          onResponderGrant={startTouch}
-          onResponderMove={followTouch}
-          onResponderRelease={endTouch}
-          onResponderTerminate={dropTouch}
-          onResponderTerminationRequest={mayTakeTouchAway}
-          onStartShouldSetResponder={takeTouch}
           ref={cardRef}
           style={[looks.touch, stage == 'screen' && looks.wholeTouch]}
+          {...pictureTouches}
         >
           {shownPlaces.map(function showFace(story) {
             const storyPlace = stories.indexOf(story)

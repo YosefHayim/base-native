@@ -23,6 +23,7 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -306,6 +307,8 @@ export function DevelopingPhoto({
     dragStart.current = { pageX, pageY }
     shakeTrack.current = startShakeTrack(pageX)
     hasJustDragged.current = true
+
+    return KEEP_FINGER
   }
 
   function shake(event: GestureResponderEvent) {

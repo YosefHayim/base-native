@@ -21,6 +21,7 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -96,8 +97,7 @@ export function ThumbWheel({
     drag.current = { startPageY: event.nativeEvent.pageY, startValue: value }
     setHeldValue(value)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function roll(event: GestureResponderEvent) {

@@ -12,6 +12,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { Text } from '../words-and-labels/text'
 import {
   findNeighborLetter,
@@ -87,6 +88,8 @@ export function IndexBarRail({
     upperEdge.current = nativeEvent.pageY - nativeEvent.locationY
     touchedLetter.current = null
     selectLetterUnderFinger(nativeEvent.pageY)
+
+    return KEEP_FINGER
   }
 
   function keepSliding({ nativeEvent }: GestureResponderEvent) {

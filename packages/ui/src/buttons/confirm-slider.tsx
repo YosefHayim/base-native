@@ -20,6 +20,7 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -301,6 +302,8 @@ export function ConfirmSlider({
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
       dragStart.current = { pageX, progress: stoppedProgress }
     })
+
+    return KEEP_FINGER
   }
 
   function readProgress(event: GestureResponderEvent) {

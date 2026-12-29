@@ -11,6 +11,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -205,8 +206,7 @@ export function MoonDial({
 
     turnTo(drag.current)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {
@@ -314,7 +314,11 @@ export function MoonDial({
         </SeenOnly>
         <View style={looks.lastLine}>
           <SeenOnly>
-            <Text style={looks.line}>{`${litWords} · `}</Text>
+            <Text style={looks.line}>{litWords}</Text>
+          </SeenOnly>
+          {/* On its own, or a phone puts it at the wrong end from right to left. */}
+          <SeenOnly>
+            <Text style={looks.line}>·</Text>
           </SeenOnly>
           <Text numberOfLines={2} style={looks.line}>
             {fullMoonWords}
@@ -454,6 +458,7 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'center',
+      columnGap: 4,
     },
     line: {
       color: design.mutedForeground,

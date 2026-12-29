@@ -26,6 +26,7 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
+import { useHeldFinger } from '../hooks/use-held-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -440,6 +441,13 @@ export function ReactionPicker({
     return readStyleLeft({ left, width, screenWidth: screen.width })
   }
 
+  const { contentTouches, frameTouches } = useHeldFinger({
+    isHeldOpen: function isOpenedByHold() {
+      return isHeldOpen.current
+    },
+    onLose: close,
+  })
+
   function showPicker({ message, row, isWholeChoice }: OpenPicker) {
     const isLeaving = flight != null
     const liftedPlace = {
@@ -532,18 +540,12 @@ export function ReactionPicker({
   }
 
   return (
-    <View style={[looks.outside, style]} {...watchers}>
+    <View style={[looks.outside, style]} {...watchers} {...frameTouches}>
       <View
         accessibilityActions={spokenActions}
         accessibilityLabel={label}
         onAccessibilityAction={runSpokenAction}
-        onMoveShouldSetResponderCapture={function takeOverFromChild() {
-          return isHeldOpen.current
-        }}
-        onResponderTerminate={close}
-        onResponderTerminationRequest={function giveTouchToScrolling() {
-          return isHeldOpen.current == false
-        }}
+        {...contentTouches}
         onStartShouldSetResponder={function takeTouch() {
           return disabled == false
         }}

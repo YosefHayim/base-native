@@ -3,7 +3,6 @@ import {
   type AccessibilityActionEvent,
   type GestureResponderEvent,
   type KeyDownEvent,
-  Platform,
   StyleSheet,
   View,
 } from 'react-native'
@@ -11,6 +10,7 @@ import { design } from '../design/design'
 import { useVibration } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import {
   keepAmount,
   MOST_AMOUNT,
@@ -69,11 +69,6 @@ export function PhotoSlideArea({
 
   function canTakeTouch() {
     return disabled == false
-  }
-
-  // A page that scrolls may still take a finger that has not moved sideways.
-  function canLoseTouch() {
-    return Platform.OS != 'web' && slide.current.hasMoved == false
   }
 
   function startTouch(event: GestureResponderEvent) {
@@ -174,54 +169,59 @@ export function PhotoSlideArea({
     }
   }
 
-  const touches = {
-    onStartShouldSetResponder: canTakeTouch,
-    onResponderGrant: startTouch,
-    onResponderMove: followTouch,
-    onResponderRelease: finishTouch,
-    onResponderTerminate: finishTouch,
-    onResponderTerminationRequest: canLoseTouch,
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: startTouch,
+    onMove: followTouch,
+    onEnd: finishTouch,
+    onLose: finishTouch,
+  })
 
   if (label == null) {
     return (
-      <View
-        {...touches}
-        aria-hidden={true}
-        style={[looks.area, scrollsUpAndDown]}
-      />
+      <View {...frameTouches} style={looks.wholePhoto}>
+        <View
+          {...pictureTouches}
+          aria-hidden={true}
+          style={[looks.wholePhoto, looks.area, scrollsUpAndDown]}
+        />
+      </View>
     )
   }
 
   return (
-    <View
-      {...touches}
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={{
-        min: -MOST_AMOUNT,
-        max: MOST_AMOUNT,
-        now: amount,
-        text: writeAmount(amount),
-      }}
-      accessible
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      style={[looks.area, scrollsUpAndDown]}
-      tabIndex={0}
-    />
+    <View {...frameTouches} style={looks.wholePhoto}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessibilityValue={{
+          min: -MOST_AMOUNT,
+          max: MOST_AMOUNT,
+          now: amount,
+          text: writeAmount(amount),
+        }}
+        accessible
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        style={[looks.wholePhoto, looks.area, scrollsUpAndDown]}
+        tabIndex={0}
+      />
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
-  area: {
+  wholePhoto: {
     position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
     right: 0,
+  },
+  area: {
     cursor: 'pointer',
     userSelect: 'none',
     outlineColor: design.viewerInk,

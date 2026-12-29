@@ -16,6 +16,7 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -173,6 +174,8 @@ export function InboxSwipe({
     touch.current.speed = 0
     onPulledChange(true)
     setIsUncovered(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger({ nativeEvent }: GestureResponderEvent) {

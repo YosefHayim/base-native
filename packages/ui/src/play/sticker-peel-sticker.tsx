@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 
 import { isScreenReaderClick } from '../buttons/confirm-slider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -257,6 +258,8 @@ export function LooseSticker({
     gripTimer.current = setTimeout(grip, GRIP_MILLISECONDS)
 
     onGrab()
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {
