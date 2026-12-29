@@ -30,9 +30,8 @@ interface MarkerChildProps {
 
 function MarkerChild({ children }: MarkerChildProps) {
   const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
 
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={looks.words}>{children}</Text>
   }
 
@@ -110,8 +109,6 @@ export function MarkerContent({ children, style }: MarkerContentProps) {
   )
 }
 
-const MARKER_RULE_THICKNESS = 1
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
@@ -121,14 +118,14 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
     },
     border: {
-      borderBottomWidth: MARKER_RULE_THICKNESS,
+      borderBottomWidth: 1,
       borderBottomColor: design.border,
       paddingBottom: design.actionGap,
     },
     rule: {
       flex: 1,
       minWidth: 0,
-      height: MARKER_RULE_THICKNESS,
+      height: 1,
       backgroundColor: design.border,
     },
     icon: {

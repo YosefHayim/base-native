@@ -70,9 +70,8 @@ function ChoiceDot({ isSelected }: ChoiceDotProps) {
 
 function ChoiceWords({ children }: ChoiceWordsProps) {
   const looks = useLooks(describeLooks)
-  const isWords = typeof children == 'string'
 
-  if (isWords) {
+  if (typeof children == 'string') {
     return <Text style={looks.words}>{children}</Text>
   }
 
@@ -156,16 +155,12 @@ export function RadioGroupItem({
   )
 
   function handleChoicePress() {
-    const isPressBlocked = isChoiceBlocked
-
-    if (isPressBlocked) {
+    if (isChoiceBlocked) {
       return
     }
 
     selection.pickChoice(choice)
   }
-
-  const chosenChoiceLook = pickChoiceLook(isChoiceBlocked, looks)
 
   return (
     <Pressable
@@ -173,7 +168,7 @@ export function RadioGroupItem({
       accessibilityState={{ checked: isSelected, disabled: isChoiceBlocked }}
       aria-checked={isSelected}
       disabled={isChoiceBlocked}
-      style={[looks.choice, chosenChoiceLook, style]}
+      style={[looks.choice, isChoiceBlocked && looks.blocked, style]}
       onPress={handleChoicePress}
     >
       <View style={looks.circle}>
@@ -250,9 +245,7 @@ export function isRadioSelected(
   groupValue: string | null,
   itemValue: string,
 ): boolean {
-  const isNothingSelected = groupValue == null
-
-  if (isNothingSelected) {
+  if (groupValue == null) {
     return false
   }
 
@@ -280,23 +273,11 @@ function readIsChoiceBlocked(
   isGroupDisabled: boolean,
   isChoiceDisabled: boolean,
 ) {
-  const isBlockedByGroup = isGroupDisabled
-
-  if (isBlockedByGroup) {
+  if (isGroupDisabled) {
     return true
   }
 
   return isChoiceDisabled
-}
-
-function pickChoiceLook(isChoiceBlocked: boolean, looks: Looks) {
-  const isLookBlocked = isChoiceBlocked
-
-  if (isLookBlocked) {
-    return looks.blocked
-  }
-
-  return null
 }
 
 const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)

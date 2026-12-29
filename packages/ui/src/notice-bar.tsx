@@ -65,13 +65,11 @@ interface NoticeRepeatProps {
 }
 
 const NOTICE_MARK_SIZE = 16
-const NOTICE_BORDER_WIDTH = 1
 const NOTICE_PIXELS_EACH_SECOND = 48
 const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
 // The lane rests on the opening before the message travels.
 const NOTICE_OPENING_HOLD_MILLISECONDS = 8000
 const MILLISECONDS_EACH_SECOND = 1000
-const MESSAGE_LINE_COUNT = 1
 const ANY_LINE_COUNT = 0
 
 export function NoticeBar({
@@ -102,9 +100,8 @@ export function NoticeBar({
 
   function handleLaneLayout(layoutEvent: LayoutChangeEvent) {
     const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
-    const isSameWidth = nextWidth == laneWidth
 
-    if (isSameWidth) {
+    if (nextWidth == laneWidth) {
       return
     }
 
@@ -113,9 +110,8 @@ export function NoticeBar({
 
   function handleMessageLayout(layoutEvent: LayoutChangeEvent) {
     const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
-    const isSameWidth = nextWidth == messageWidth
 
-    if (isSameWidth) {
+    if (nextWidth == messageWidth) {
       return
     }
 
@@ -125,9 +121,7 @@ export function NoticeBar({
   function hideNotice() {
     setIsNoticeShown(false)
 
-    const isCloseMissing = onClose == null
-
-    if (isCloseMissing) {
+    if (onClose == null) {
       return
     }
 
@@ -152,9 +146,7 @@ export function NoticeBar({
     [isTraveling, travelDistance],
   )
 
-  const isNoticeHidden = isNoticeShown == false
-
-  if (isNoticeHidden) {
+  if (isNoticeShown == false) {
     return null
   }
 
@@ -193,9 +185,8 @@ export function NoticeBar({
 
 function NoticeMark({ icon, inkColor }: NoticeMarkProps) {
   const looks = useLooks(describeLooks)
-  const isMissing = icon == null
 
-  if (isMissing) {
+  if (icon == null) {
     return null
   }
 
@@ -216,9 +207,7 @@ function NoticeCloseSlot({
   inkColor,
   onCloseNotice,
 }: NoticeCloseSlotProps) {
-  const isMissingLabel = closeLabel == null
-
-  if (isMissingLabel) {
+  if (closeLabel == null) {
     return null
   }
 
@@ -256,9 +245,8 @@ function NoticeClose({
 
 function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
   const looks = useLooks(describeLooks)
-  const isStill = scrolls == false
 
-  if (isStill) {
+  if (scrolls == false) {
     return null
   }
 
@@ -268,7 +256,7 @@ function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
       importantForAccessibility="no-hide-descendants"
       style={looks.repeatMessage}
     >
-      <Text numberOfLines={MESSAGE_LINE_COUNT} style={[looks.message, inkLook]}>
+      <Text numberOfLines={1} style={[looks.message, inkLook]}>
         {message}
       </Text>
     </View>
@@ -289,7 +277,7 @@ function describeLooks(design: Design) {
       minHeight: design.controlHeight,
       paddingHorizontal: design.buttonPaddingHorizontal,
       paddingVertical: design.buttonPaddingExtraSmall,
-      borderWidth: NOTICE_BORDER_WIDTH,
+      borderWidth: 1,
       borderRadius: design.radiusNotice,
     },
     noticeMark: {
@@ -392,9 +380,7 @@ export function pickNoticeTravel(
     return { distance: 0, scrolls: false }
   }
 
-  const isWiderThanTheLane = messageWidth > laneWidth
-
-  if (isWiderThanTheLane) {
+  if (messageWidth > laneWidth) {
     return {
       distance: messageWidth + repeatGap,
       scrolls: true,
@@ -464,15 +450,14 @@ function pickMessageRoom(isMotionReduced: boolean, looks: Looks) {
     return { lineCount: ANY_LINE_COUNT, shrinkLook: looks.wrappingMessage }
   }
 
-  return { lineCount: MESSAGE_LINE_COUNT, shrinkLook: null }
+  return { lineCount: 1, shrinkLook: null }
 }
 
 function readNoticeScrollDuration(distance: number): number {
   const duration =
     (distance / NOTICE_PIXELS_EACH_SECOND) * MILLISECONDS_EACH_SECOND
-  const isShorterThanShortest = duration < NOTICE_SHORTEST_SCROLL_MILLISECONDS
 
-  if (isShorterThanShortest) {
+  if (duration < NOTICE_SHORTEST_SCROLL_MILLISECONDS) {
     return NOTICE_SHORTEST_SCROLL_MILLISECONDS
   }
 
