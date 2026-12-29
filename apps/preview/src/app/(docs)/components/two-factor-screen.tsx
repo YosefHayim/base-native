@@ -1,15 +1,34 @@
 import copy from '@/copy/two-factor-screen.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TwoFactorScreenPage } from '@/pages/two-factor-screen-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { twoFactorScreenPlayground } from '@/docs/playgrounds/screens/two-factor-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { TwoFactorScreenExamples } from '@/examples/screens/two-factor-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Two-factor screen',
+    copy.title,
     '/components/two-factor-screen',
     copy.description,
   )
 }
 
-export default function TwoFactorScreenRoute() {
-  return <TwoFactorScreenPage />
+export default function TwoFactorScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={twoFactorScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('TwoFactorWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AccountPhone startsAt="two-factor" />}
+      title={copy.title}
+    >
+      <TwoFactorScreenExamples />
+    </ComponentPage>
+  )
 }

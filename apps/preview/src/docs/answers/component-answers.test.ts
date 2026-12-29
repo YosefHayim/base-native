@@ -1,8 +1,8 @@
 import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
-import { catalogueEntries, pickLiveEntries } from '../catalogue'
-import { appFolder, listTypeProblems } from '../list-type-problems'
+import { catalogueEntries } from '@/docs/catalogue/catalogue'
+import { appFolder, listTypeProblems } from '@/docs/checks/list-type-problems'
 import { readAnswerPieces } from './answer-pieces'
 import type { Answers } from './component-answers'
 
@@ -49,8 +49,7 @@ function namesEveryLinkInItsWords(_name: string, answers: Answers) {
 }
 
 function leadsToRealPages(_name: string, { links }: Answers) {
-  const liveEntries = pickLiveEntries(catalogueEntries)
-  const componentPaths = liveEntries.map(function readPath(entry): string {
+  const componentPaths = catalogueEntries.map(function readPath(entry): string {
     return entry.href
   })
 

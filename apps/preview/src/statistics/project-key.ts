@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { siteUrl } from '@/docs/docs-urls'
+import { siteUrl } from '@/docs/shell/docs-urls'
 
 import { PROJECT_KEY } from './settings'
 

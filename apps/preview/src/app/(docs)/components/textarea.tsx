@@ -1,15 +1,33 @@
 import copy from '@/copy/textarea.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TextareaPage } from '@/pages/textarea-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { textareaPlayground } from '@/docs/playgrounds/fields/textarea'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TextareaExamples } from '@/examples/fields/textarea-examples'
+import { TextareaShowcase } from '@/examples/fields/textarea-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Textarea',
+    copy.title,
     '/components/textarea',
     copy.description,
   )
 }
 
-export default function TextareaRoute() {
-  return <TextareaPage />
+export default function TextareaPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={textareaPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TextareaShowcase />}
+      title={copy.title}
+    >
+      <TextareaExamples />
+    </ComponentPage>
+  )
 }

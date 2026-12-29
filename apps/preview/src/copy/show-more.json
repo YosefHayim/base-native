@@ -21,7 +21,7 @@
   "linesApi": "lines={2}",
   "linesWords": "The museum opens at 10:00 and lets the last visitors in at 17:15. On Thursdays it stays open until 21:00, and the evening hours are free for students with a card. The roof garden closes when it rains.",
   "heightName": "Your own content",
-  "heightApi": "height={92}\nmoreLabel\nlessLabel",
+  "heightApi": "height={92}\nwords={{ showMore: …, showLess: … }}",
   "heightMore": "All 7 ingredients",
   "heightLess": "Fewer",
   "ingredients": [
@@ -81,14 +81,9 @@
       "notes": "Called when the button is pressed."
     },
     {
-      "name": "moreLabel",
-      "kind": "string",
-      "notes": "Default Show more."
-    },
-    {
-      "name": "lessLabel",
-      "kind": "string",
-      "notes": "Default Show less."
+      "name": "words",
+      "kind": "Partial<ShowMoreWords>",
+      "notes": "Replace only the words you want: showMore and showLess. The others stay English."
     },
     {
       "name": "fadeColor",

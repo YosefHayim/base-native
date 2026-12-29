@@ -1,15 +1,33 @@
 import copy from '@/copy/tab-bar.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TabBarPage } from '@/pages/tab-bar-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tabBarPlayground } from '@/docs/playgrounds/navigation/tab-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TabBarExamples } from '@/examples/navigation/tab-bar-examples'
+import { TabBarShowcase } from '@/examples/navigation/tab-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Tab bar',
+    copy.title,
     '/components/tab-bar',
     copy.description,
   )
 }
 
-export default function TabBarRoute() {
-  return <TabBarPage />
+export default function TabBarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tabBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TabBarShowcase />}
+      title={copy.title}
+    >
+      <TabBarExamples />
+    </ComponentPage>
+  )
 }

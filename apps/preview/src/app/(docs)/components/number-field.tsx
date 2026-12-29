@@ -1,15 +1,33 @@
 import copy from '@/copy/number-field.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { NumberFieldPage } from '@/pages/number-field-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { numberFieldPlayground } from '@/docs/playgrounds/fields/number-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NumberFieldExamples } from '@/examples/fields/number-field-examples'
+import { NumberFieldShowcase } from '@/examples/fields/number-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Number field',
+    copy.title,
     '/components/number-field',
     copy.description,
   )
 }
 
-export default function NumberFieldRoute() {
-  return <NumberFieldPage />
+export default function NumberFieldPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={numberFieldPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<NumberFieldShowcase />}
+      title={copy.title}
+    >
+      <NumberFieldExamples />
+    </ComponentPage>
+  )
 }

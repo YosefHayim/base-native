@@ -2,10 +2,10 @@ import { useEffect, useEffectEvent, useLayoutEffect } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { CartScreen } from 'touchmade/cart-screen'
 import { type CheckoutChoice, CheckoutScreen } from 'touchmade/checkout-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { SearchScreen } from 'touchmade/search-screen'
 
-import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
 
 import { type MovesLike, pickOwnMoves } from './screen-movements'
 import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'

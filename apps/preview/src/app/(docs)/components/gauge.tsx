@@ -1,11 +1,29 @@
 import copy from '@/copy/gauge.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { GaugePage } from '@/pages/gauge-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { gaugePlayground } from '@/docs/playgrounds/charts/gauge'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GaugeExamples } from '@/examples/charts/gauge-examples'
+import { GaugeShowcase } from '@/examples/charts/gauge-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Gauge', '/components/gauge', copy.description)
+  return writeControlMetadata(copy.title, '/components/gauge', copy.description)
 }
 
-export default function GaugeRoute() {
-  return <GaugePage />
+export default function GaugePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={gaugePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<GaugeShowcase />}
+      title={copy.title}
+    >
+      <GaugeExamples />
+    </ComponentPage>
+  )
 }

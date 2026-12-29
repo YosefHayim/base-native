@@ -1,15 +1,33 @@
 import copy from '@/copy/resizable.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ResizablePage } from '@/pages/resizable-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { resizablePlayground } from '@/docs/playgrounds/layout/resizable'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ResizableExamples } from '@/examples/layout/resizable-examples'
+import { ResizableShowcase } from '@/examples/layout/resizable-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Resizable',
+    copy.title,
     '/components/resizable',
     copy.description,
   )
 }
 
-export default function ResizableRoute() {
-  return <ResizablePage />
+export default function ResizablePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={resizablePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ResizableShowcase />}
+      title={copy.title}
+    >
+      <ResizableExamples />
+    </ComponentPage>
+  )
 }

@@ -1,0 +1,207 @@
+import { useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
+import type { Design } from '../design/design'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { Text } from '../design/text'
+import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Icon } from '../icons/icon'
+import { EndlessMove } from '../motion/endless-move'
+import type { MoveStop } from '../motion/endless-move-stops'
+import { type BubblePlace, SWAY_DISTANCE } from './bubble-choice-places'
+
+interface BubbleProps {
+  label: string
+  place: BubblePlace
+  fontSize: number
+  // At most. One word alone is never broken into two lines.
+  lineCount: number
+  isPicked: boolean
+  // The limit is reached, so this one can't be added now.
+  isMuted: boolean
+  isDisabled: boolean
+  swayNumber: number
+  onPress: () => void
+}
+
+export function Bubble({
+  label,
+  place,
+  fontSize,
+  lineCount,
+  isPicked,
+  isMuted,
+  isDisabled,
+  swayNumber,
+  onPress,
+}: BubbleProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const isMotionReduced = useReducedMotion()
+  const [isPressed, setIsPressed] = useState(false)
+  const side = place.radius * 2
+
+  function sinkIn() {
+    setIsPressed(true)
+  }
+
+  function comeBack() {
+    setIsPressed(false)
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="checkbox"
+      aria-checked={isPicked}
+      aria-disabled={isDisabled}
+      disabled={isDisabled}
+      onPress={onPress}
+      onPressIn={sinkIn}
+      onPressOut={comeBack}
+      style={[
+        looks.touchArea,
+        {
+          start: place.x - place.radius,
+          top: place.y - place.radius,
+          width: side,
+          height: side,
+          borderRadius: place.radius,
+        },
+        isDisabled && looks.disabled,
+      ]}
+    >
+      <EndlessMove
+        stops={pickSway(swayNumber, isMotionReduced)}
+        style={looks.sway}
+      >
+        <View
+          style={[
+            looks.skin,
+            { borderRadius: place.radius },
+            isMuted && looks.skinMuted,
+            isPressed && looks.skinPressed,
+            isPicked && looks.skinPicked,
+          ]}
+        >
+          {isPicked && (
+            <Icon
+              color={design.primaryForeground}
+              height={CHECK_SIZE}
+              name="check"
+              strokeWidth={2}
+              width={CHECK_SIZE}
+            />
+          )}
+
+          <Text
+            numberOfLines={lineCount}
+            style={[
+              looks.words,
+              { fontSize, lineHeight: Math.round(fontSize * 1.25) },
+              isMuted && looks.wordsMuted,
+              isPicked && looks.wordsPicked,
+            ]}
+          >
+            {label}
+          </Text>
+        </View>
+      </EndlessMove>
+    </Pressable>
+  )
+}
+
+const CHECK_SIZE = 14
+
+const stillSway: readonly MoveStop[] = [{ translateX: 0 }]
+
+// Neighbors sway at another pace, so they never move like one plate.
+const sways: readonly (readonly MoveStop[])[] = [5200, 6100, 7300, 8300].map(
+  function planSway(milliseconds, swayNumber) {
+    let firstSide = SWAY_DISTANCE
+
+    if (swayNumber % 2 == 1) {
+      firstSide = -SWAY_DISTANCE
+    }
+
+    return [
+      { translateX: 0 },
+      {
+        translateX: firstSide,
+        milliseconds: milliseconds / 4,
+        curve: 'sineOut',
+      },
+      {
+        translateX: -firstSide,
+        milliseconds: milliseconds / 2,
+        curve: 'sineInOut',
+      },
+      { translateX: 0, milliseconds: milliseconds / 4, curve: 'sineIn' },
+    ]
+  },
+)
+
+function pickSway(
+  swayNumber: number,
+  isMotionReduced: boolean,
+): readonly MoveStop[] {
+  if (isMotionReduced) {
+    return stillSway
+  }
+
+  return sways[swayNumber % sways.length] ?? stillSway
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    touchArea: {
+      position: 'absolute',
+    },
+    disabled: {
+      opacity: design.disabledOpacity,
+    },
+    sway: {
+      flex: 1,
+    },
+    // Light from above: the lower edge of a bubble is a little darker.
+    skin: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 1,
+      paddingHorizontal: 5,
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: design.border,
+      backgroundColor: design.background,
+      boxShadow: `inset 0 -7px 14px ${design.secondary}`,
+    },
+    skinMuted: {
+      borderStyle: 'dashed',
+      boxShadow: 'none',
+    },
+    skinPressed: {
+      backgroundColor: design.secondary,
+    },
+    skinPicked: {
+      borderColor: design.primary,
+      backgroundColor: design.primary,
+      boxShadow: 'none',
+    },
+    words: {
+      maxWidth: '100%',
+      color: design.foreground,
+      fontWeight: '500',
+      textAlign: 'center',
+    },
+    wordsMuted: {
+      color: design.mutedForeground,
+    },
+    wordsPicked: {
+      color: design.primaryForeground,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

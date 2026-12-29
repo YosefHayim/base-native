@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface TileChoice<Id> {
   id: Id

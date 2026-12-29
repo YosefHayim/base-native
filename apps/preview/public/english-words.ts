@@ -4,7 +4,7 @@
 // - A word you leave out stays English.
 // - Words under "Only heard" are read aloud by a screen reader, never shown.
 // - Did you copy the controls? Then import from your own folder, such as
-//   './components/ui/language'.
+//   './components/ui/design/language'.
 import { createLanguage } from 'touchmade/language'
 
 export const language = createLanguage({
@@ -38,6 +38,26 @@ export const language = createLanguage({
       showLess: 'Show less',
       // Only heard, with a screen reader.
       unread: 'New',
+    },
+    addressBook: {
+      sendTo: 'Send to',
+      add: 'Add an address',
+      defaultAddress: 'Default',
+      edit: 'Edit',
+      makeDefault: 'Make default',
+      remove: 'Remove',
+      empty: 'No saved addresses yet',
+      notRemoved: 'This address could not be removed. Try again.',
+      removed(name: string) {
+        return `${name} removed.`
+      },
+      nextDefault(name: string) {
+        return `${name} is the default now.`
+      },
+      // Only heard, with a screen reader.
+      moreFor(name: string) {
+        return `More for ${name}`
+      },
     },
     addressSearch: {
       address: 'Address',
@@ -123,6 +143,11 @@ export const language = createLanguage({
       mute: 'Mute',
       unmute: 'Unmute',
     },
+    barsWithLine: {
+      empty: 'No numbers yet',
+      // Only heard, with a screen reader.
+      noNumber: 'no number',
+    },
     billSplitter: {
       total: 'Total',
       even: 'Even',
@@ -170,6 +195,14 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       pause: 'Pause',
     },
+    bubbleChoice: {
+      chosenCount(count, limit) {
+        return `${count} of ${limit}`
+      },
+      limitReached(limit) {
+        return `${limit} at most`
+      },
+    },
     button: {
       // Seen for a moment on a button that has the room for it, and heard.
       finished: 'Done',
@@ -178,6 +211,28 @@ export const language = createLanguage({
       // The two answers to `confirm`.
       yes: 'Yes',
       no: 'No',
+    },
+    buyBar: {
+      buy: 'Add to cart',
+      added: 'Added',
+      soldOut: 'Sold out',
+      tellMe: "Tell me when it's back",
+      willTell: "We'll tell you when it's back",
+      failed: 'That did not work. Try again.',
+      cartHasAll: 'Your cart has all you can get',
+      onlyLeft(count: number) {
+        return `Only ${count} left`
+      },
+      limit(count: number) {
+        return `At most ${count} for each customer`
+      },
+      each(price: string) {
+        return `${price} each`
+      },
+      // Only heard, with a screen reader.
+      priceBefore(price: string) {
+        return `Before ${price}`
+      },
     },
     calendar: {
       // Only heard, with a screen reader.
@@ -268,15 +323,6 @@ export const language = createLanguage({
         return `1 candle = ${dayCount} days`
       },
     },
-    cardHeader: {
-      // Only heard, with a screen reader.
-      stateAt(state: string, step: number, stepCount: number) {
-        return `${state}, step ${step} of ${stepCount}`
-      },
-      moreActions: 'More actions',
-      // On the screen, when the app couldn't change the state.
-      notChanged: 'Not changed, please try again',
-    },
     cardWallet: {
       putBack: 'Put back',
     },
@@ -332,6 +378,12 @@ export const language = createLanguage({
       nothingChosen: 'Nothing chosen yet',
       nothingFound: 'Nothing found',
       listFailed: 'This list did not load',
+    },
+    categoryTree: {
+      empty: 'No categories yet',
+      pickedOf(pickedCount: number, count: number) {
+        return `${pickedCount} of ${count}`
+      },
     },
     chatInput: {
       writeAMessage: 'Write a message',
@@ -457,6 +509,28 @@ export const language = createLanguage({
       },
       // Only heard, with a screen reader.
       resolve: 'Resolve',
+    },
+    compareChanges: {
+      before: 'Before',
+      after: 'After',
+      noChanges: 'No changes',
+      removedCount(count) {
+        return `${count} removed`
+      },
+      addedCount(count) {
+        return `${count} added`
+      },
+      // The button in place of lines that are the same in both versions.
+      unchangedCount(count) {
+        return `${count} lines without a change`
+      },
+      // Only heard, with a screen reader.
+      removedLine(text) {
+        return `Removed: ${text}`
+      },
+      addedLine(text) {
+        return `Added: ${text}`
+      },
     },
     confidenceText: {
       fairlySure: 'Fairly sure',
@@ -590,6 +664,38 @@ export const language = createLanguage({
         return `${code} removed`
       },
     },
+    couponWallet: {
+      coupons: 'Your coupons',
+      notNow: 'Can’t be used now',
+      empty: 'No coupons yet',
+      use: 'Use',
+      inUse: 'In use',
+      used: 'Already used',
+      noEnd: 'No end date',
+      endsToday: 'Ends today',
+      until(day: string) {
+        return `Until ${day}`
+      },
+      ended(day: string) {
+        return `Ended ${day}`
+      },
+      startsOn(day: string) {
+        return `Starts ${day}`
+      },
+      spendMore(amount: string) {
+        return `Add ${amount} more to use it`
+      },
+      replaces(coupons: string) {
+        return `Takes the place of ${coupons}`
+      },
+      // Only heard, with a screen reader.
+      nowInUse(coupon: string) {
+        return `${coupon} is in use`
+      },
+      putBack(coupon: string) {
+        return `${coupon} is not in use any more`
+      },
+    },
     dashboardScreen: {
       toDo(count: number) {
         if (count == 1) {
@@ -707,6 +813,19 @@ export const language = createLanguage({
       previousPage: 'Previous page',
       nextPage: 'Next page',
     },
+    datePicker: {
+      openCalendar: 'Open calendar',
+      placeholder: 'Pick a day',
+      timeLabel: 'Time',
+      startCaption: 'Start',
+      endCaption: 'End',
+      emptyDay: 'No day yet',
+      lastSevenDays: 'Last 7 days',
+      lastThirtyDays: 'Last 30 days',
+      // Only heard, with a screen reader: "Chosen preset, None".
+      presetCaption: 'Chosen preset',
+      noPreset: 'None',
+    },
     dayAgenda: {
       add: 'New event',
       // Only heard, with a screen reader.
@@ -729,6 +848,14 @@ export const language = createLanguage({
       lengthHoursAndMinutes: function writeBoth(hours: number, minutes: string) {
         return `${hours} h ${minutes}`
       },
+    },
+    deepCarousel: {
+      position(cardNumber, count) {
+        return `${cardNumber} of ${count}`
+      },
+      // Only heard, with a screen reader.
+      previous: 'Previous card',
+      next: 'Next card',
     },
     deleteAccountScreen: {
       title: 'Delete your account',
@@ -787,10 +914,42 @@ export const language = createLanguage({
       hidePages: 'Hide small pages',
       openingDocument: 'Opening the document',
     },
+    dotGlobe: {
+      // The button that opens the list of all places.
+      allPlaces(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      showMore: 'Show more',
+      // Only heard, with a screen reader.
+      globe: 'Globe, turn it with the arrow keys',
+      pause: 'Stop the globe',
+      play: 'Turn the globe',
+    },
     doubleTapLike: {
       // Only heard, with a screen reader.
       like: 'Like',
       unlike: 'Unlike',
+    },
+    dropToAdd: {
+      hint: 'Drag the plus to where it belongs',
+      placeHint: 'Above which row?',
+      empty: 'Nothing here yet',
+      // Only heard, with a screen reader.
+      add: 'Add a row',
+      addHere: 'Press again to add it here',
+      moveUp: 'One place up',
+      moveDown: 'One place down',
+      notAdded: 'Nothing added',
+      describePlace({ position, count }) {
+        return `Place ${position} of ${count}`
+      },
+      describeAdded({ position, count }) {
+        return `Added at place ${position} of ${count}`
+      },
     },
     editProfileScreen: {
       title: 'Edit profile',
@@ -1032,6 +1191,37 @@ export const language = createLanguage({
         return `light ${Math.round(level * 100)}%`
       },
     },
+    flyingComments: {
+      pause: 'Pause',
+      goOn: 'Go on',
+      showList: 'Show as a list',
+      // From the list back to the comments that fly over the picture.
+      showFlying: 'Let them fly',
+      noComments: 'No comments yet',
+      // Only heard, with a screen reader: the name of the list.
+      comments: 'Comments',
+    },
+    flyingProgress: {
+      running(count: number) {
+        return `${count} in progress`
+      },
+      percent(percent: number) {
+        return `${percent}%`
+      },
+      ready(count: number) {
+        return `${count} ready`
+      },
+      failed(count: number) {
+        return `${count} failed`
+      },
+      tryAgainHint: 'Tries what failed again',
+      jobReady(name: string) {
+        return `${name} is ready`
+      },
+      jobFailed(name: string) {
+        return `${name} failed`
+      },
+    },
     forgotPasswordScreen: {
       title: 'Forgot your password?',
       line: 'Type your email and we’ll send you a link to choose a new one.',
@@ -1055,11 +1245,49 @@ export const language = createLanguage({
       emailIncomplete: 'This email isn’t complete, like name@example.com',
       failed: 'That didn’t go through. Check your connection and try again.',
     },
+    frozenCard: {
+      freeze: 'Freeze card',
+      thaw: 'Unfreeze card',
+      // Only heard, with a screen reader.
+      frozen: 'Frozen',
+      thawed: 'No longer frozen',
+    },
     funnelChart: {
       ofEveryone: 'of everyone',
       ofStepBefore: 'of the step before',
       leftBeforeThis: 'left before this',
       biggestDrop: 'Biggest drop',
+    },
+    giftCard: {
+      giftCard: 'Gift card',
+      open: 'Open',
+      scratchForCode: 'Scratch here',
+      showCode: 'Show code',
+      empty: 'Nothing left',
+      forName(name: string) {
+        return `For ${name}`
+      },
+      fromName(name: string) {
+        return `From ${name}`
+      },
+      leftOf(amount: string) {
+        return `left of ${amount}`
+      },
+      until(day: string) {
+        return `Until ${day}`
+      },
+      ended(day: string) {
+        return `Ended ${day}`
+      },
+    },
+    goalBar: {
+      now: 'Now',
+      goal: 'Goal',
+      left: 'To go',
+      over: 'Over the goal',
+      earlier: 'Earlier',
+      noGoal: 'No goal yet',
+      empty: 'No goals yet',
     },
     gradientPicker: {
       canAdd: 'Press the thread to add',
@@ -1140,6 +1368,23 @@ export const language = createLanguage({
         }
 
         return `We'll see “${search}” and the ${count} answers you read`
+      },
+    },
+    hundredSquares: {
+      eachSquare: 'Each square is 1%',
+      tooSmall: 'Too small for a square',
+      belowZero: 'Below zero, so not part of the whole',
+      empty: 'Nothing to share yet',
+      others(count: number) {
+        return `${count} others`
+      },
+      // Only heard, with a screen reader.
+      squares(count: number) {
+        if (count == 1) {
+          return '1 square'
+        }
+
+        return `${count} squares`
       },
     },
     identityCheckScreen: {
@@ -1230,6 +1475,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       chooseAnother: 'Choose another photo',
       showOriginal: 'Show the photo as it was',
+    },
+    imageViewer: {
+      // Stands between two numbers, such as "1 of 3".
+      joinWord: 'of',
+      // Stands behind a number, such as "2×".
+      zoomMark: '×',
+      // Only heard, with a screen reader.
+      earlier: 'Previous',
+      later: 'Next',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
     },
     inboxScreen: {
       title: 'Messages',
@@ -1695,6 +1951,24 @@ export const language = createLanguage({
       speed: 'speed {score} of 4',
       cost: 'cost {score} of 4',
     },
+    moneyFlow: {
+      moneyIn: 'Money in',
+      moneyOut: 'Money out',
+      leftOver: 'Left over',
+      missing: 'Missing',
+      ofEverything: 'of everything',
+      // Beside the amounts that are left over and missing.
+      moreIn: 'more in than out',
+      moreOut: 'more out than in',
+      empty: 'No money in or out yet',
+      // Under a cost below zero, which is money that came back.
+      cameBack: 'This cost is below zero, so it counts as money in',
+      // Under income below zero.
+      wentBack: 'This income is below zero, so it counts as money out',
+      others(count: number) {
+        return `${count} others`
+      },
+    },
     monthPicker: {
       chooseMonth: 'Choose a month',
       chooseMonths: 'Choose the months',
@@ -1720,6 +1994,23 @@ export const language = createLanguage({
       okay: 'Okay',
       good: 'Good',
       great: 'Great',
+    },
+    moonDial: {
+      moon: 'Moon',
+      newMoon: 'New moon',
+      waxingCrescent: 'Waxing crescent',
+      firstQuarter: 'First quarter',
+      waxingGibbous: 'Waxing gibbous',
+      fullMoon: 'Full moon',
+      waningGibbous: 'Waning gibbous',
+      lastQuarter: 'Last quarter',
+      waningCrescent: 'Waning crescent',
+      lit: function writeLit(percent) {
+        return `${percent} lit`
+      },
+      nextFullMoon: function writeNextFullMoon(day) {
+        return `Next full moon ${day}`
+      },
     },
     multiSelect: {
       selectAll: 'Select all',
@@ -1880,6 +2171,25 @@ export const language = createLanguage({
       goToNextPage: 'Go to next page',
       morePages: 'More pages',
     },
+    passportStamps: {
+      stampCount(count: number) {
+        if (count == 1) {
+          return '1 stamp'
+        }
+
+        return `${count} stamps`
+      },
+      pageOf(page: number, total: number) {
+        return `Page ${page} of ${total}`
+      },
+      noStamps: 'No stamps yet',
+      // Only heard, with a screen reader.
+      nextPage: 'Next page',
+      previousPage: 'Previous page',
+      newStamp(stamp: string) {
+        return `New stamp: ${stamp}`
+      },
+    },
     passwordField: {
       password: 'Password',
       weak: 'Weak',
@@ -1975,6 +2285,37 @@ export const language = createLanguage({
       dueNow: 'due now, not taken',
       missed: 'missed, not taken',
       notYetDue: 'not yet due',
+    },
+    placesMap: {
+      // The button that opens the list of what the map shows now.
+      placesInView(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place in view'
+        }
+
+        return `${shownCount} places in view`
+      },
+      // Several at one address, or so close that they share one pin.
+      placesTogether(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      noPlacesInView: 'No places in view',
+      showAllPlaces: 'Show all places',
+      showMore: 'Show more',
+      // Such as when the phone may not tell where it is.
+      myPlaceFailed: 'Your place could not be found',
+      // In a browser on a phone, where one finger scrolls the page.
+      useTwoFingers: 'Use two fingers to move the map',
+      // Only heard, with a screen reader.
+      map: 'Map, move it with the arrow keys, zoom with plus and minus',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      myPlace: 'Go to my place',
+      youAreHere: 'You are here',
     },
     planComparison: {
       onlyDifferences: 'Only differences',
@@ -2135,6 +2476,15 @@ export const language = createLanguage({
       valueSoldOut: '{value}, sold out',
       valueNotMade: "{value}, isn't made like this",
     },
+    profileHeader: {
+      // Only heard, with a screen reader.
+      stateAt(state: string, step: number, stepCount: number) {
+        return `${state}, step ${step} of ${stepCount}`
+      },
+      moreActions: 'More actions',
+      // On the screen, when the app couldn't change the state.
+      notChanged: 'Not changed, please try again',
+    },
     profileScreen: {
       edit: 'Edit',
       addLine: 'Add a few words about you',
@@ -2190,6 +2540,17 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       suggestionList: 'Suggestions',
     },
+    punchCard: {
+      punchesLeft(count: number) {
+        return `${count} to go`
+      },
+      cardFull: 'Card full',
+      // Only heard, with a screen reader.
+      punchesOf(count: number, total: number) {
+        return `${count} of ${total} punched`
+      },
+      howToPunch: 'Punches the next hole',
+    },
     questionsScreen: {
       skip: 'Skip',
       next: 'Continue',
@@ -2208,6 +2569,20 @@ export const language = createLanguage({
     radioTuner: {
       // Only heard, with a screen reader.
       betweenStations: 'Between stations',
+    },
+    rankedList: {
+      ofEverything: 'of everything',
+      behindNext: 'behind the next one up',
+      aheadOfNext: 'ahead of the next one',
+      empty: 'Nothing to compare yet',
+      showFewer: 'Show fewer',
+      showAll(count: number) {
+        return `Show all ${count}`
+      },
+      // Only heard, with a screen reader.
+      place(place: number) {
+        return `Place ${place}`
+      },
     },
     ratingBadge: {
       // Only heard, with a screen reader.
@@ -2246,8 +2621,9 @@ export const language = createLanguage({
       moveUp: 'Move up',
       moveDown: 'Move down',
       keyboardHint:
-        'Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
-      touchHint: 'Hold and drag, or use the actions to move it',
+        'Press it, then press its new place. With keys, Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
+      touchHint:
+        'Press it, then press its new place. Or hold and drag, or use the actions',
       describeMove({ step, label, position, count }) {
         switch (step) {
           case 'resting':
@@ -2324,6 +2700,10 @@ export const language = createLanguage({
         return `${stars} stars, ${reviews}`
       },
       topicSpoken: '{topic}, {reviews}, {percent} of them happy',
+    },
+    rippleCode: {
+      // Only heard, with a screen reader.
+      qrCode: 'QR code',
     },
     runSplits: {
       unit: 'km',
@@ -2527,6 +2907,19 @@ export const language = createLanguage({
       showMore: 'Show more',
       showLess: 'Show less',
     },
+    shredder: {
+      hint: 'Hold it, then pull it into the slot',
+      letGoToKeep: 'Let go to take it back',
+      letGoToShred: 'Let go to shred it',
+      takeOut: 'Take it out',
+      shred: 'Shred',
+      shredded: 'Shredded',
+    },
+    shutterWheel: {
+      // Only heard, with a screen reader.
+      start: 'Start',
+      stop: 'Stop',
+    },
     sidebar: {
       // Only heard, with a screen reader.
       toggleSidebar: 'Toggle sidebar',
@@ -2669,6 +3062,12 @@ export const language = createLanguage({
       },
       freeLabel: 'Free',
     },
+    stepTray: {
+      // Only heard, with a screen reader.
+      describeStep({ position, count }) {
+        return `Step ${position} of ${count}`
+      },
+    },
     stepper: {
       // Only heard, with a screen reader.
       decrease: 'Decrease',
@@ -2767,10 +3166,52 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       length: 'Length',
     },
+    taskToHour: {
+      openTasks: 'Open tasks',
+      howToPlace: 'Drag one onto the day, or press it and pick an hour',
+      chooseHour(title: string) {
+        return `Pick an hour for ${title}`
+      },
+      noOpenTasks: 'Every task has its hour',
+      backToList: 'Back to the list',
+      writeLength(minutes: number) {
+        const hours = Math.floor(minutes / 60)
+        const minutesLeft = minutes % 60
+
+        if (hours == 0) {
+          return `${minutesLeft} min`
+        }
+
+        if (minutesLeft == 0) {
+          return `${hours} h`
+        }
+
+        return `${hours} h ${minutesLeft} min`
+      },
+      // Only heard, with a screen reader.
+      backInList(title: string) {
+        return `${title} is back in the list`
+      },
+    },
     tearTicket: {
       used: 'Used',
       // Only heard, with a screen reader.
       tearOffStub: 'Tear off the stub',
+    },
+    teleprompter: {
+      empty: 'No text yet',
+      paceUnit: 'wpm',
+      play: 'Play',
+      pause: 'Pause',
+      startAgain: 'Start again',
+      pace: 'Pace',
+      spokenPace: function writePace(wordsPerMinute) {
+        return `${wordsPerMinute} words per minute`
+      },
+      place: 'Place in the text',
+      timeLeft: function writeTimeLeft(time) {
+        return `${time} left`
+      },
     },
     textEditors: {
       heading: 'Heading',
@@ -2793,6 +3234,10 @@ export const language = createLanguage({
       removeLink: 'Remove link',
       closeLink: 'Close without a link',
     },
+    textLink: {
+      // Only heard, with a screen reader, after the words of the link.
+      leavesApp: 'opens outside the app',
+    },
     themeToggle: {
       // Only heard, with a screen reader.
       lightThemeIsOn: 'Light theme is on',
@@ -2814,6 +3259,23 @@ export const language = createLanguage({
     thumbMenu: {
       // Only heard, with a screen reader.
       actions: 'Actions',
+    },
+    tideChart: {
+      highTide: 'High tide',
+      lowTide: 'Low tide',
+      rising: 'Rising',
+      falling: 'Falling',
+      steady: 'Steady',
+      risingUntil(time: string) {
+        return `Rising until ${time}`
+      },
+      fallingUntil(time: string) {
+        return `Falling until ${time}`
+      },
+      noHeight: 'No reading for this time',
+      noTides: 'No tide times for this day',
+      // Only heard, with a screen reader.
+      tideOfDay: 'Tide of the day',
     },
     timePicker: {
       open: 'Choose a time',
@@ -2855,6 +3317,25 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       time: 'Time',
     },
+    tossBin: {
+      emptyBin: 'The bin is empty',
+      countInBin(count: number) {
+        return `${count} in the bin`
+      },
+      // Only heard, with a screen reader.
+      toss(name: string) {
+        return `Toss ${name}`
+      },
+      takeBack(name: string) {
+        return `Take ${name} back out`
+      },
+      tossedNews(name: string) {
+        return `${name} is in the bin`
+      },
+      backNews(name: string) {
+        return `${name} is back`
+      },
+    },
     treemap: {
       tooSmall: 'Too small for a name',
       empty: 'Nothing to show yet',
@@ -2862,6 +3343,20 @@ export const language = createLanguage({
       partsInside(count: number) {
         return `${count} parts inside`
       },
+    },
+    trendLine: {
+      // Only heard, with a screen reader.
+      up(change: string) {
+        return `up ${change}`
+      },
+      down(change: string) {
+        return `down ${change}`
+      },
+      unchanged: 'unchanged',
+    },
+    turningMedal: {
+      // Only heard, with a screen reader.
+      turn: 'Turn the medal over',
     },
     twoFactorScreen: {
       title: 'Add a second step',
@@ -3032,6 +3527,34 @@ export const language = createLanguage({
       trimStart: 'Start of the note',
       trimEnd: 'End of the note',
     },
+    waitingShutter: {
+      question(name: string) {
+        return `Do you still want ${name}?`
+      },
+      opensIn(seconds: number) {
+        return `Opens in ${seconds} s`
+      },
+      notNow: 'Not now',
+      pullHint: 'Or pull the shutter down',
+      pushHint: 'Or push the shutter up',
+      staysClosed(name: string) {
+        return `${name} stays closed`
+      },
+      closedNote: 'Take your time',
+      waitAgain: 'Open after a wait',
+      // Only heard, with a screen reader.
+      openNews(name: string) {
+        return `${name} is open`
+      },
+    },
+    waterfallChart: {
+      end: 'End',
+      change: 'Change',
+      sinceStart: 'Since the start',
+      // Only heard, with a screen reader.
+      balance: 'balance',
+      empty: 'No changes yet',
+    },
     waveProgress: {
       // Only heard, with a screen reader.
       progress: 'Progress',
@@ -3043,6 +3566,62 @@ export const language = createLanguage({
       nextWeek: 'Next week',
       marked: function writeMarked(count: number) {
         return `${count} marked`
+      },
+    },
+    weeklyHours: {
+      closed: 'Closed',
+      wholeDay: 'Open 24 hours',
+      addHours: 'Add hours',
+      copyHours: 'Copy to other days',
+      copyTo(day: string) {
+        return `Copy ${day} to`
+      },
+      closesNextDay(nextDay: string) {
+        return `Closes on ${nextDay}`
+      },
+      sameTime: 'Opens and closes at the same time',
+      overlap: 'Overlaps other hours of this day',
+      runsIntoNextDay(nextDay: string) {
+        return `Still open when ${nextDay} opens`
+      },
+      openUntil(time: string) {
+        return `Open until ${time}`
+      },
+      openUntilDay(day: string, time: string) {
+        return `Open until ${day}, ${time}`
+      },
+      opensToday(time: string) {
+        return `Closed, opens at ${time}`
+      },
+      opensOnDay(day: string, time: string) {
+        return `Closed, opens ${day} at ${time}`
+      },
+      alwaysOpen: 'Always open',
+      alwaysClosed: 'Closed all week',
+      // Only heard, with a screen reader.
+      week: 'Opening hours',
+      dayCopied(day: string) {
+        return `${day} is copied`
+      },
+      opens(day: string, place: number) {
+        return `${day}, hours ${place}, opens`
+      },
+      closes(day: string, place: number) {
+        return `${day}, hours ${place}, closes`
+      },
+      removeHours(day: string, hours: string) {
+        return `Remove ${hours} from ${day}`
+      },
+    },
+    weighingScale: {
+      empty: 'Nothing on the scale',
+      level: 'Both sides weigh the same',
+      heavier: function writeHeavier(sideName, amount) {
+        return `${sideName} weighs ${amount} more`
+      },
+      scale: 'Scale',
+      block: function writeBlock({ label, amount, sideName, otherSideName }) {
+        return `${label}, weighs ${amount}, on ${sideName}. Move to ${otherSideName}`
       },
     },
     welcomeScreen: {
@@ -3057,6 +3636,10 @@ export const language = createLanguage({
       open: 'Show me',
       opened: 'Seen',
       goOn: 'Continue',
+    },
+    wheelPicker: {
+      title: 'Choose',
+      confirm: 'Confirm',
     },
   },
 })

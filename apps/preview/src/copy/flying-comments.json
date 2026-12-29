@@ -1,0 +1,92 @@
+{
+  "title": "Flying comments",
+  "description": "Short comments that cross a video or a picture in lanes, and never cover each other. With a pause, a limit for the big moments and a calm list for who wants no movement.",
+  "showcaseTitle": "Sunset from the lighthouse",
+  "showcaseLine": "Live, 214 people are watching",
+  "fieldLabel": "Your comment",
+  "fieldPlaceholder": "Say something nice",
+  "send": "Send",
+  "ownName": "You",
+  "comments": [
+    { "id": "ines", "name": "Ines", "text": "That light!" },
+    { "id": "jonas", "name": "Jonas", "text": "Where is this?" },
+    { "id": "amara", "name": "Amara", "text": "I was there last summer" },
+    { "id": "theo", "name": "Theo", "text": "Wow" },
+    { "id": "lucia", "name": "Lucia", "text": "Greetings from Porto" },
+    { "id": "sam", "name": "Sam", "text": "The sky turns pink now" },
+    { "id": "noor", "name": "Noor", "text": "So calm" },
+    { "id": "emil", "name": "Emil", "text": "Is it cold up there?" },
+    { "id": "mia", "name": "Mia", "text": "Look, a boat" },
+    { "id": "oskar", "name": "Oskar", "text": "Best part of my day" }
+  ],
+  "previewTitle": "Lanes, crowds and calm",
+  "previewNote": "All comments of one lane are equally fast, so none catches up with another. With less motion on the phone, the list takes their place by itself.",
+  "pausedName": "Two lanes",
+  "pausedApi": "lanes={2}",
+  "crowdName": "Three hundred at once",
+  "crowdApi": "waitingLimit={6}",
+  "crowdComment": "Goal!",
+  "crowdLongComment": "What a goal, and from that far away, I can't believe what I just saw here",
+  "emptyName": "No comments yet",
+  "emptyLine": "The picture stays free",
+  "installCommand": "npx touchmade add flying-comments",
+  "manualImport": "import { FlyingComments } from 'touchmade/flying-comments'",
+  "codeSample": "import { Image } from 'react-native'\nimport { FlyingComments } from 'touchmade/flying-comments'\n\nconst comments = [\n  { id: '1', name: 'Ines', text: 'That light!' },\n  { id: '2', name: 'Jonas', text: 'Where is this?' },\n  { id: '3', name: 'Amara', text: 'I was there last summer' },\n]\n\nexport function Sunset() {\n  return (\n    <FlyingComments comments={comments}>\n      <Image\n        source={{ uri: 'https://example.com/sunset.jpg' }}\n        style={{ width: '100%', height: 220 }}\n      />\n    </FlyingComments>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The video or picture below the comments. It keeps every press, because the comments take none."
+    },
+    {
+      "name": "comments",
+      "kind": "readonly FlyingComment[]",
+      "notes": "All comments, the newest at the end. Each one takes id, text, an optional name and own. Add one and it flies. A video adds each comment at its moment."
+    },
+    {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "Optional. Stops the comments where they are, such as together with your video."
+    },
+    {
+      "name": "defaultPaused",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onPausedChange",
+      "kind": "(isPaused: boolean) => void",
+      "notes": "Called when the person presses pause or goes on."
+    },
+    {
+      "name": "lanes",
+      "kind": "number",
+      "notes": "Default 4. At most this many. A low picture has room for fewer."
+    },
+    {
+      "name": "speed",
+      "kind": "number",
+      "notes": "Default 70. In points per second."
+    },
+    {
+      "name": "waitingLimit",
+      "kind": "number",
+      "notes": "Default 12. How many wait for a free lane when many arrive at once. Older ones are then only in the list. The person's own comment always flies."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<FlyingCommentsWords>",
+      "notes": "Other words for the buttons and the empty list."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around it."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

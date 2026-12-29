@@ -1,12 +1,11 @@
 import { Link, usePathname } from 'expo-router'
 import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
-
+import { docsColors } from '@/docs/theme/docs-colors'
+import { WindowBox } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
 import en from '../../en.json'
-import { docsColors } from '../docs-colors'
-import { useCurrentSection } from '../section-bar.web'
-import { WindowBox } from '../window-box'
-import type { WindowLook } from '../window-look'
+import { useCurrentSection } from '../component-page/section-bar.web'
 import type { GuideContentsProps } from './guide-contents'
 
 export const GUIDE_CONTENTS_ID = 'guide-contents'

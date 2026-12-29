@@ -1,15 +1,33 @@
 import copy from '@/copy/tooltip.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TooltipPage } from '@/pages/tooltip-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tooltipPlayground } from '@/docs/playgrounds/overlays/tooltip'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TooltipExamples } from '@/examples/overlays/tooltip-examples'
+import { TooltipShowcase } from '@/examples/overlays/tooltip-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Tooltip',
+    copy.title,
     '/components/tooltip',
     copy.description,
   )
 }
 
-export default function TooltipRoute() {
-  return <TooltipPage />
+export default function TooltipPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tooltipPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TooltipShowcase />}
+      title={copy.title}
+    >
+      <TooltipExamples />
+    </ComponentPage>
+  )
 }

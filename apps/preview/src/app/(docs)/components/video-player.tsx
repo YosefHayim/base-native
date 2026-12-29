@@ -1,15 +1,33 @@
 import copy from '@/copy/video-player.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { VideoPlayerPage } from '@/pages/video-player-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { videoPlayerPlayground } from '@/docs/playgrounds/media/video-player'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VideoPlayerExamples } from '@/examples/media/video-player-examples'
+import { VideoPlayerShowcase } from '@/examples/media/video-player-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Video player',
+    copy.title,
     '/components/video-player',
     copy.description,
   )
 }
 
-export default function VideoPlayerRoute() {
-  return <VideoPlayerPage />
+export default function VideoPlayerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={videoPlayerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<VideoPlayerShowcase />}
+      title={copy.title}
+    >
+      <VideoPlayerExamples />
+    </ComponentPage>
+  )
 }

@@ -1,7 +1,7 @@
 import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
-import { exampleApp } from '@/docs/example-app'
+import { exampleApp } from '@/docs/example-apps/example-app'
 
 import { RowPhone } from './row-phone'
 

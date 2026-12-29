@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/why.json'
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 const words = copy.parts
 

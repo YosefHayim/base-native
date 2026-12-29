@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
-import { docsColors } from '../docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface MenuBoardProps {
   // The part that can be tried.

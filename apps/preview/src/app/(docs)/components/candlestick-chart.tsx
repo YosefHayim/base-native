@@ -1,15 +1,33 @@
 import copy from '@/copy/candlestick-chart.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CandlestickChartPage } from '@/pages/candlestick-chart-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { candlestickChartPlayground } from '@/docs/playgrounds/charts/candlestick-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CandlestickChartExamples } from '@/examples/charts/candlestick-chart-examples'
+import { CandlestickChartShowcase } from '@/examples/charts/candlestick-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Candlestick chart',
+    copy.title,
     '/components/candlestick-chart',
     copy.description,
   )
 }
 
-export default function CandlestickChartRoute() {
-  return <CandlestickChartPage />
+export default function CandlestickChartPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={candlestickChartPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CandlestickChartShowcase />}
+      title={copy.title}
+    >
+      <CandlestickChartExamples />
+    </ComponentPage>
+  )
 }

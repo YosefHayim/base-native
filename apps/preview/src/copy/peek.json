@@ -75,19 +75,9 @@
       "notes": "Size, weight and color of the words. The soft shapes take the same color."
     },
     {
-      "name": "hiddenLabel",
-      "kind": "string",
-      "notes": "What a screen reader says before the label while the words are hidden. Default Hidden."
-    },
-    {
-      "name": "revealLabel",
-      "kind": "string",
-      "notes": "What a screen reader says a press will do while the words are hidden. Default Reveal."
-    },
-    {
-      "name": "hideLabel",
-      "kind": "string",
-      "notes": "The same while the words show. Default Hide."
+      "name": "words",
+      "kind": "Partial<PeekControlWords>",
+      "notes": "Replace only the words you want: hidden, reveal and hide. The others stay English."
     },
     {
       "name": "style",

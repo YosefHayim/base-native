@@ -8,7 +8,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { readDeviceColor } from '@/docs/docs-colors'
+import { readDeviceColor } from '@/docs/theme/docs-colors'
 
 export interface ColorStop {
   at: number

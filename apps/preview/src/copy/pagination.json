@@ -129,7 +129,12 @@
     {
       "name": "PaginationLink active",
       "kind": "boolean",
-      "notes": "Outlines the link as the current page. Off by default."
+      "notes": "Marks the link as the current page. Off by default."
+    },
+    {
+      "name": "PaginationLink passed",
+      "kind": "boolean",
+      "notes": "Comes before the current page, so the ink runs under it too. Off by default."
     },
     {
       "name": "PaginationLink size",
@@ -154,7 +159,7 @@
     {
       "name": "PaginationPrevious active",
       "kind": "boolean",
-      "notes": "Outlines the button as selected. Off by default."
+      "notes": "Marks the button as selected. Off by default."
     },
     {
       "name": "PaginationPrevious size",
@@ -179,7 +184,7 @@
     {
       "name": "PaginationNext active",
       "kind": "boolean",
-      "notes": "Outlines the button as selected. Off by default."
+      "notes": "Marks the button as selected. Off by default."
     },
     {
       "name": "PaginationNext size",
@@ -190,6 +195,11 @@
       "name": "PaginationNext style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationEllipsis passed",
+      "kind": "boolean",
+      "notes": "The current page comes after the hidden ones, so the ink runs under it too. Off by default."
     },
     {
       "name": "PaginationEllipsis style",
@@ -209,7 +219,7 @@
     {
       "name": "PaginationNumbered nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. Required."
+      "notes": "Words on the next button. On a phone only its arrow shows. Required."
     },
     {
       "name": "PaginationNumbered onPageChange",
@@ -224,7 +234,7 @@
     {
       "name": "PaginationNumbered previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. Required."
+      "notes": "Words on the previous button. On a phone only its arrow shows. Required."
     },
     {
       "name": "PaginationNumbered showBreak",

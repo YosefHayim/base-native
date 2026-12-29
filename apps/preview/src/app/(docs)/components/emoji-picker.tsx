@@ -1,15 +1,33 @@
 import copy from '@/copy/emoji-picker.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { EmojiPickerPage } from '@/pages/emoji-picker-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { emojiPickerPlayground } from '@/docs/playgrounds/choices/emoji-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EmojiPickerExamples } from '@/examples/choices/emoji-picker-examples'
+import { EmojiPickerShowcase } from '@/examples/choices/emoji-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Emoji picker',
+    copy.title,
     '/components/emoji-picker',
     copy.description,
   )
 }
 
-export default function EmojiPickerRoute() {
-  return <EmojiPickerPage />
+export default function EmojiPickerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={emojiPickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<EmojiPickerShowcase />}
+      title={copy.title}
+    >
+      <EmojiPickerExamples />
+    </ComponentPage>
+  )
 }

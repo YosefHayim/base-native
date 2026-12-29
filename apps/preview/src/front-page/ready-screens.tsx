@@ -1,14 +1,9 @@
 import type { InboxStatus } from 'touchmade/inbox-screen'
 
-import {
-  type CatalogueLiveEntry,
-  catalogueEntries,
-  pickLiveEntries,
-} from '@/docs/catalogue'
-import { componentGroups } from '@/docs/component-groups'
-import { HoverLink } from '@/docs/hover-link'
-import { writeWithKitCounts } from '@/docs/kit-counts'
-import { PhoneStage } from '@/docs/phone-stage'
+import { componentGroups } from '@/docs/catalogue/component-groups'
+import { writeWithKitCounts } from '@/docs/catalogue/kit-counts'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { PhoneStage } from '@/docs/stages/phone-stage'
 
 import { LateInbox } from './late-inbox'
 import { WhenNear } from './when-near'
@@ -30,18 +25,9 @@ const shownStates: readonly ShownState[] = [
   { name: ready.states.failed, status: 'failed', isEmpty: true },
 ]
 
-const screenEntries = listScreens()
-
-function listScreens(): readonly CatalogueLiveEntry[] {
-  const screenGroup = componentGroups.find(function holdsScreens({ id }) {
-    return id == 'screens'
-  })
-  const entries = pickLiveEntries(catalogueEntries)
-
-  return entries.filter(function isScreen({ href }) {
-    return screenGroup?.hrefs.includes(href) == true
-  })
-}
+const screenGroup = componentGroups.find(function holdsScreens({ id }) {
+  return id == 'screens'
+})
 
 // The four moments of a screen that usually are forgotten, side by side.
 export function ReadyScreens() {
@@ -71,7 +57,7 @@ export function ReadyScreens() {
       </div>
 
       <nav aria-label={ready.list} id="rows-screen-names">
-        {screenEntries.map(function showScreen({ name, href }) {
+        {screenGroup?.components.map(function showScreen({ name, href }) {
           return (
             <HoverLink key={href} href={href} hoveredStyle={null} style={null}>
               <span>{name}</span>

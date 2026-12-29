@@ -1,15 +1,33 @@
 import copy from '@/copy/choice-card.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ChoiceCardPage } from '@/pages/choice-card-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { choiceCardPlayground } from '@/docs/playgrounds/choices/choice-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ChoiceCardExamples } from '@/examples/choices/choice-card-examples'
+import { ChoiceCardShowcase } from '@/examples/choices/choice-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Choice card',
+    copy.title,
     '/components/choice-card',
     copy.description,
   )
 }
 
-export default function ChoiceCardRoute() {
-  return <ChoiceCardPage />
+export default function ChoiceCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={choiceCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ChoiceCardShowcase />}
+      title={copy.title}
+    >
+      <ChoiceCardExamples />
+    </ComponentPage>
+  )
 }

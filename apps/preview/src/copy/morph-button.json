@@ -105,9 +105,9 @@
       "notes": "The person pressed the last button. It closes then. To keep it open, hold open in your app."
     },
     {
-      "name": "cancelLabel",
-      "kind": "string",
-      "notes": "The words of the button that only closes. Default 'Cancel'."
+      "name": "words",
+      "kind": "Partial<SharedWords>",
+      "notes": "Replace only the words you want: cancel. The others stay English."
     },
     {
       "name": "open",

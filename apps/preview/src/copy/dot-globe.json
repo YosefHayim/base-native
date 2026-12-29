@@ -1,0 +1,164 @@
+{
+  "title": "Dot globe",
+  "description": "A turning globe of dots with your places on it and arcs between them, for trips or for customers. Turn it with a finger, and press a place to read about it.",
+  "installCommand": "npx touchmade add dot-globe",
+  "manualImport": "import { DotGlobe } from 'touchmade/dot-globe'",
+  "showcaseTitle": "Coffee, sent from Lisbon",
+  "showcaseLine": "8 cities had a parcel this week",
+  "cities": [
+    {
+      "id": "lisbon",
+      "title": "Lisbon",
+      "description": "The roastery",
+      "latitude": 38.72,
+      "longitude": -9.14
+    },
+    {
+      "id": "reykjavik",
+      "title": "Reykjavik",
+      "description": "12 parcels",
+      "latitude": 64.15,
+      "longitude": -21.94
+    },
+    {
+      "id": "new-york",
+      "title": "New York",
+      "description": "86 parcels",
+      "latitude": 40.71,
+      "longitude": -74.01
+    },
+    {
+      "id": "sao-paulo",
+      "title": "São Paulo",
+      "description": "31 parcels",
+      "latitude": -23.55,
+      "longitude": -46.63
+    },
+    {
+      "id": "cape-town",
+      "title": "Cape Town",
+      "description": "24 parcels",
+      "latitude": -33.92,
+      "longitude": 18.42
+    },
+    {
+      "id": "mumbai",
+      "title": "Mumbai",
+      "description": "47 parcels",
+      "latitude": 19.08,
+      "longitude": 72.88
+    },
+    {
+      "id": "tokyo",
+      "title": "Tokyo",
+      "description": "63 parcels",
+      "latitude": 35.68,
+      "longitude": 139.69
+    },
+    {
+      "id": "sydney",
+      "title": "Sydney",
+      "description": "18 parcels",
+      "latitude": -33.87,
+      "longitude": 151.21
+    },
+    {
+      "id": "los-angeles",
+      "title": "Los Angeles",
+      "description": "52 parcels",
+      "latitude": 34.05,
+      "longitude": -118.24
+    }
+  ],
+  "parcels": [
+    { "from": "lisbon", "to": "reykjavik" },
+    { "from": "lisbon", "to": "new-york" },
+    { "from": "lisbon", "to": "sao-paulo" },
+    { "from": "lisbon", "to": "cape-town" },
+    { "from": "lisbon", "to": "mumbai" },
+    { "from": "lisbon", "to": "tokyo" },
+    { "from": "lisbon", "to": "sydney" },
+    { "from": "lisbon", "to": "los-angeles" }
+  ],
+  "journey": [
+    { "from": "tokyo", "to": "los-angeles" },
+    { "from": "los-angeles", "to": "new-york" }
+  ],
+  "placesTitle": "Places and trips",
+  "placesNote": "An arc takes the shortest way over the globe and rises higher the longer it is. A press on a place turns the globe to it.",
+  "customersName": "Only places",
+  "customersApi": "places={cities}",
+  "journeyName": "Over the Pacific",
+  "journeyApi": "arcs={[{ from: 'tokyo', to: 'los-angeles' }]}",
+  "chosenName": "A chosen place",
+  "chosenApi": "defaultValue=\"mumbai\"",
+  "stillTitle": "Quiet",
+  "stillNote": "The globe stands still with less motion, while a place is open, and after a press on the button.",
+  "stillName": "Turns only by hand",
+  "stillApi": "turnsAlone={false}",
+  "emptyName": "Without places",
+  "emptyApi": "places={[]}",
+  "codeSample": "import { DotGlobe } from 'touchmade/dot-globe'\n\nconst places = [\n  { id: 'lisbon', title: 'Lisbon', description: 'The roastery', latitude: 38.72, longitude: -9.14 },\n  { id: 'tokyo', title: 'Tokyo', description: '63 parcels', latitude: 35.68, longitude: 139.69 },\n]\n\nexport function Parcels() {\n  return <DotGlobe places={places} arcs={[{ from: 'lisbon', to: 'tokyo' }]} />\n}",
+  "api": [
+    {
+      "name": "places",
+      "kind": "MapPlace[]",
+      "notes": "Each has id, title, latitude and longitude, and may have a description. The same places work in a places map. Required."
+    },
+    {
+      "name": "arcs",
+      "kind": "GlobeArc[]",
+      "notes": "Such as trips: from and to are the ids of two places. An arc to a place that isn't there is left out. A screen reader hears the places and not the arcs, so say in the description of a place what the trip is about."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen place, when your app decides. The globe turns to it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The place chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | null) => void",
+      "notes": "Runs when a place is chosen on the globe or in the list, and with null when its card closes."
+    },
+    {
+      "name": "defaultCenter",
+      "kind": "MapPoint",
+      "notes": "What faces you at the start, as latitude and longitude. Europe and Africa by default."
+    },
+    {
+      "name": "turnsAlone",
+      "kind": "boolean",
+      "notes": "Default true. It turns while nobody touches it, small dots travel along the arcs, and a button stops both. It stands still while a place is open, and when the phone asks for less motion."
+    },
+    {
+      "name": "renderPlace",
+      "kind": "(place: MapPlace) => ReactNode",
+      "notes": "More about the chosen place, under its title, such as a button."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a finger starts to turn the globe sideways and when it lets go. On an iPhone, set scrollEnabled of the ScrollView around the globe to false while it is true. Android and the web need nothing."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<DotGlobeWords>",
+      "notes": "All words: allPlaces, showMore, close, globe, pause and play. English by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. It is 440 high on its own, and the globe fills the shorter side."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

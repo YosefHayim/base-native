@@ -1,11 +1,29 @@
 import copy from '@/copy/table.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TablePage } from '@/pages/table-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tablePlayground } from '@/docs/playgrounds/lists-and-tables/table'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TableExamples } from '@/examples/lists-and-tables/table-examples'
+import { TableShowcase } from '@/examples/lists-and-tables/table-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Table', '/components/table', copy.description)
+  return writeControlMetadata(copy.title, '/components/table', copy.description)
 }
 
-export default function TableRoute() {
-  return <TablePage />
+export default function TablePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tablePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TableShowcase />}
+      title={copy.title}
+    >
+      <TableExamples />
+    </ComponentPage>
+  )
 }

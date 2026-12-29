@@ -1,15 +1,33 @@
-import { writeControlMetadata } from '@/docs/page-metadata'
-import en from '@/en.json'
-import { TextFieldPage } from '@/pages/text-field-page'
+import copy from '@/copy/text-field.json'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { textFieldPlayground } from '@/docs/playgrounds/fields/text-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TextFieldExamples } from '@/examples/fields/text-field-examples'
+import { TextFieldShowcase } from '@/examples/fields/text-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Text field',
+    copy.title,
     '/components/text-field',
-    en.textFieldDescription,
+    copy.description,
   )
 }
 
-export default function TextFieldRoute() {
-  return <TextFieldPage />
+export default function TextFieldPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={textFieldPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TextFieldShowcase />}
+      title={copy.title}
+    >
+      <TextFieldExamples />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/document-viewer.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { DocumentViewerPage } from '@/pages/document-viewer-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { documentViewerPlayground } from '@/docs/playgrounds/media/document-viewer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DocumentViewerExamples } from '@/examples/media/document-viewer-examples'
+import { DocumentViewerShowcase } from '@/examples/media/document-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Document viewer',
+    copy.title,
     '/components/document-viewer',
     copy.description,
   )
 }
 
-export default function DocumentViewerRoute() {
-  return <DocumentViewerPage />
+export default function DocumentViewerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={documentViewerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DocumentViewerShowcase />}
+      title={copy.title}
+    >
+      <DocumentViewerExamples />
+    </ComponentPage>
+  )
 }

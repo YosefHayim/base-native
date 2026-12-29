@@ -1,15 +1,33 @@
 import copy from '@/copy/collapsible.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CollapsiblePage } from '@/pages/collapsible-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { collapsiblePlayground } from '@/docs/playgrounds/layout/collapsible'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CollapsibleExamples } from '@/examples/layout/collapsible-examples'
+import { CollapsibleShowcase } from '@/examples/layout/collapsible-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Collapsible',
+    copy.title,
     '/components/collapsible',
     copy.description,
   )
 }
 
-export default function CollapsibleRoute() {
-  return <CollapsiblePage />
+export default function CollapsiblePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={collapsiblePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CollapsibleShowcase />}
+      title={copy.title}
+    >
+      <CollapsibleExamples />
+    </ComponentPage>
+  )
 }

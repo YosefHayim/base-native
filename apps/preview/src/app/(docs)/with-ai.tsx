@@ -1,5 +1,5 @@
 import copy from '@/copy/with-ai.json'
-import { writePageMetadata } from '@/docs/page-metadata'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
 import { WithAiGuide } from '@/pages/guides/with-ai'
 
 export function generateMetadata() {

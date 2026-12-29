@@ -1,11 +1,29 @@
 import copy from '@/copy/empty.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { EmptyPage } from '@/pages/empty-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { emptyPlayground } from '@/docs/playgrounds/feedback/empty'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EmptyExamples } from '@/examples/feedback/empty-examples'
+import { EmptyShowcase } from '@/examples/feedback/empty-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Empty', '/components/empty', copy.description)
+  return writeControlMetadata(copy.title, '/components/empty', copy.description)
 }
 
-export default function EmptyRoute() {
-  return <EmptyPage />
+export default function EmptyPage() {
+  return (
+    <ComponentPage
+      showcase={<EmptyShowcase />}
+      description={copy.description}
+      playground={emptyPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      title={copy.title}
+    >
+      <EmptyExamples />
+    </ComponentPage>
+  )
 }

@@ -47,7 +47,7 @@
     { "name": "Started", "amount": 0 }
   ],
   "keepName": "Hardly a fall",
-  "keepApi": "lostLabel=\"stopped here\"",
+  "keepApi": "words={{ leftBeforeThis: 'stopped here' }}",
   "keepLabel": "First lesson",
   "keepLost": "stopped here",
   "keepOfFirst": "of all pupils",
@@ -92,24 +92,9 @@
       "notes": "Writes an amount. Default is the plain number."
     },
     {
-      "name": "ofFirstLabel",
-      "kind": "string",
-      "notes": "Below the share of the first step. Default of everyone."
-    },
-    {
-      "name": "ofBeforeLabel",
-      "kind": "string",
-      "notes": "Below the share of the step before. Default of the step before."
-    },
-    {
-      "name": "lostLabel",
-      "kind": "string",
-      "notes": "Below how many did not come this far. Default left before this."
-    },
-    {
-      "name": "biggestDropLabel",
-      "kind": "string",
-      "notes": "Marks the step that keeps the smallest share. Default Biggest drop."
+      "name": "words",
+      "kind": "Partial<FunnelChartWords>",
+      "notes": "Replace only the words you want: ofEveryone, ofStepBefore, leftBeforeThis and biggestDrop. The others stay English."
     },
     {
       "name": "style",

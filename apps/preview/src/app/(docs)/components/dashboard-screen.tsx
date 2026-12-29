@@ -1,15 +1,34 @@
 import copy from '@/copy/dashboard-screen.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { DashboardScreenPage } from '@/pages/dashboard-screen-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { dashboardScreenPlayground } from '@/docs/playgrounds/screens/dashboard-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DashboardScreenExamples } from '@/examples/screens/dashboard-screen-examples'
+import { DashboardScreenShowcase } from '@/examples/screens/dashboard-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Dashboard screen',
+    copy.title,
     '/components/dashboard-screen',
     copy.description,
   )
 }
 
-export default function DashboardScreenRoute() {
-  return <DashboardScreenPage />
+export default function DashboardScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={dashboardScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('DashboardWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DashboardScreenShowcase />}
+      title={copy.title}
+    >
+      <DashboardScreenExamples />
+    </ComponentPage>
+  )
 }

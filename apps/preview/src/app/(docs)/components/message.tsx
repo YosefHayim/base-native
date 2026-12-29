@@ -1,15 +1,33 @@
 import copy from '@/copy/message.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { MessagePage } from '@/pages/message-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { messagePlayground } from '@/docs/playgrounds/chat/message'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessageExamples } from '@/examples/chat/message-examples'
+import { MessageShowcase } from '@/examples/chat/message-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Message',
+    copy.title,
     '/components/message',
     copy.description,
   )
 }
 
-export default function MessageRoute() {
-  return <MessagePage />
+export default function MessagePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={messagePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MessageShowcase />}
+      title={copy.title}
+    >
+      <MessageExamples />
+    </ComponentPage>
+  )
 }

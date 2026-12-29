@@ -1,15 +1,33 @@
 import copy from '@/copy/stacked-meter.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { StackedMeterPage } from '@/pages/stacked-meter-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { stackedMeterPlayground } from '@/docs/playgrounds/charts/stacked-meter'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StackedMeterExamples } from '@/examples/charts/stacked-meter-examples'
+import { StackedMeterShowcase } from '@/examples/charts/stacked-meter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Stacked meter',
+    copy.title,
     '/components/stacked-meter',
     copy.description,
   )
 }
 
-export default function StackedMeterRoute() {
-  return <StackedMeterPage />
+export default function StackedMeterPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={stackedMeterPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<StackedMeterShowcase />}
+      title={copy.title}
+    >
+      <StackedMeterExamples />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/audio-player.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { AudioPlayerPage } from '@/pages/audio-player-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { audioPlayerPlayground } from '@/docs/playgrounds/media/audio-player'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AudioPlayerExamples } from '@/examples/media/audio-player-examples'
+import { AudioPlayerShowcase } from '@/examples/media/audio-player-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Audio player',
+    copy.title,
     '/components/audio-player',
     copy.description,
   )
 }
 
-export default function AudioPlayerRoute() {
-  return <AudioPlayerPage />
+export default function AudioPlayerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={audioPlayerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AudioPlayerShowcase />}
+      title={copy.title}
+    >
+      <AudioPlayerExamples />
+    </ComponentPage>
+  )
 }

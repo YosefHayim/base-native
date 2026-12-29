@@ -1,15 +1,33 @@
 import copy from '@/copy/saved-cards.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SavedCardsPage } from '@/pages/saved-cards-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { savedCardsPlayground } from '@/docs/playgrounds/shop/saved-cards'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SavedCardsExamples } from '@/examples/shop/saved-cards-examples'
+import { SavedCardsShowcase } from '@/examples/shop/saved-cards-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Saved cards',
+    copy.title,
     '/components/saved-cards',
     copy.description,
   )
 }
 
-export default function SavedCardsRoute() {
-  return <SavedCardsPage />
+export default function SavedCardsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={savedCardsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SavedCardsShowcase />}
+      title={copy.title}
+    >
+      <SavedCardsExamples />
+    </ComponentPage>
+  )
 }

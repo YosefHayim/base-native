@@ -35,7 +35,7 @@
   "playgroundBack": "Start over",
   "installCommand": "npx touchmade add streaming-text",
   "manualImport": "import { StreamingText } from 'touchmade/streaming-text'",
-  "codeSample": "import {\n  StreamingText,\n  type StreamingTextStatus,\n} from 'touchmade/streaming-text'\n\ninterface AnswerProps {\n  text: string\n  status: StreamingTextStatus\n  onEnd: (shownText: string) => void\n}\n\nexport function Answer({ text, status, onEnd }: AnswerProps) {\n  return <StreamingText status={status} text={text} onEnd={onEnd} />\n}",
+  "codeSample": "import {\n  StreamingText,\n  type StreamingTextStatus,\n} from 'touchmade/streaming-text'\n\ninterface AnswerProps {\n  text: string\n  status: StreamingTextStatus\n  onFinish: (shownText: string) => void\n}\n\nexport function Answer({ text, status, onFinish }: AnswerProps) {\n  return <StreamingText status={status} text={text} onFinish={onFinish} />\n}",
   "api": [
     {
       "name": "text",
@@ -58,7 +58,7 @@
       "notes": "The usual pace. It speeds up by itself when many words are waiting. Default 14."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "(shownText: string) => void",
       "notes": "Runs when the last word is out or the text was stopped, with the words that are shown."
     },

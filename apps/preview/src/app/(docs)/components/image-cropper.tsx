@@ -1,15 +1,33 @@
 import copy from '@/copy/image-cropper.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ImageCropperPage } from '@/pages/image-cropper-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imageCropperPlayground } from '@/docs/playgrounds/media/image-cropper'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImageCropperExamples } from '@/examples/media/image-cropper-examples'
+import { ImageCropperShowcase } from '@/examples/media/image-cropper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Image cropper',
+    copy.title,
     '/components/image-cropper',
     copy.description,
   )
 }
 
-export default function ImageCropperRoute() {
-  return <ImageCropperPage />
+export default function ImageCropperPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={imageCropperPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ImageCropperShowcase />}
+      title={copy.title}
+    >
+      <ImageCropperExamples />
+    </ComponentPage>
+  )
 }

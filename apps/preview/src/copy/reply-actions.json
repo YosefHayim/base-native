@@ -88,49 +88,9 @@
       "notes": "What a screen reader calls the row. Default About this answer."
     },
     {
-      "name": "copyLabel",
-      "kind": "string",
-      "notes": "Default Copy."
-    },
-    {
-      "name": "copiedLabel",
-      "kind": "string",
-      "notes": "Default Copied."
-    },
-    {
-      "name": "retryLabel",
-      "kind": "string",
-      "notes": "Default Try again."
-    },
-    {
-      "name": "shareLabel",
-      "kind": "string",
-      "notes": "Default Share."
-    },
-    {
-      "name": "goodLabel",
-      "kind": "string",
-      "notes": "Default Good answer."
-    },
-    {
-      "name": "badLabel",
-      "kind": "string",
-      "notes": "Default Bad answer."
-    },
-    {
-      "name": "reasonsLabel",
-      "kind": "string",
-      "notes": "The question above the reasons. Default What was wrong with it?"
-    },
-    {
-      "name": "thanksLabel",
-      "kind": "string",
-      "notes": "Shown for a moment after a reason. Default Thank you. That helps."
-    },
-    {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the button that closes the reasons. Default Close."
+      "name": "words",
+      "kind": "Partial<ReplyActionsWords>",
+      "notes": "Replace only the words you want: copy, copied, tryAgain, share, goodAnswer, badAnswer, whatWasWrong, thanks and close. The others stay English."
     },
     {
       "name": "style",

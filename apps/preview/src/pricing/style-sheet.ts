@@ -1,4 +1,4 @@
-import { SCROLLER_ID } from '@/docs/section-glide'
+import { SCROLLER_ID } from '@/docs/component-page/section-glide'
 import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
 const TOP_BAR = 60
@@ -58,7 +58,7 @@ function writePhoneSizes(room: StageRoom) {
 export const pricingStyleSheet = `
 #${SCROLLER_ID}:has(#pricing-page){container-type:size}
 @property --yours{syntax:'<color>';inherits:true;initial-value:#2b50e2}
-#pricing-page{--letter-ground:color-mix(in oklab,var(--yours) 16%,var(--tm-background));--ink:var(--yours);--tint:5%;color:var(--tm-foreground);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background-color:color-mix(in oklab,var(--yours) var(--tint),var(--docs-page))}
+#pricing-page{--letter-ground:color-mix(in oklab,var(--yours) 16%,var(--tm-background));--ink:var(--yours);--tint:5%;color:var(--tm-foreground);font-family:var(--site-font);background-color:color-mix(in oklab,var(--yours) var(--tint),var(--docs-page))}
 :root[data-theme=dark] #pricing-page{--ink:color-mix(in oklab,var(--yours) 52%,white);--tint:7%}
 
 #pricing-stage{--fit:${windowRoom.smallest};--open:${windowRoom.smallest};--gap:46px;--above:${windowRoom.above}px;--below:${windowRoom.below}px;--step:calc(${PHONE_WIDTH}px*var(--fit) + var(--gap));position:relative;height:max(100cqh,calc(var(--above) + var(--below) + ${PHONE_HEIGHT}px*var(--fit)));overflow-x:clip}

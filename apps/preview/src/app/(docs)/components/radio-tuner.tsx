@@ -1,15 +1,33 @@
 import copy from '@/copy/radio-tuner.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { RadioTunerPage } from '@/pages/radio-tuner-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { radioTunerPlayground } from '@/docs/playgrounds/sliders/radio-tuner'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RadioTunerExamples } from '@/examples/sliders/radio-tuner-examples'
+import { RadioTunerShowcase } from '@/examples/sliders/radio-tuner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Radio tuner',
+    copy.title,
     '/components/radio-tuner',
     copy.description,
   )
 }
 
-export default function RadioTunerRoute() {
-  return <RadioTunerPage />
+export default function RadioTunerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={radioTunerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<RadioTunerShowcase />}
+      title={copy.title}
+    >
+      <RadioTunerExamples />
+    </ComponentPage>
+  )
 }

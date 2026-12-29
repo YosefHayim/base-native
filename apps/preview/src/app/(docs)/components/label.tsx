@@ -1,11 +1,29 @@
 import copy from '@/copy/label.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { LabelPage } from '@/pages/label-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { labelPlayground } from '@/docs/playgrounds/fields/label'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LabelExamples } from '@/examples/fields/label-examples'
+import { LabelShowcase } from '@/examples/fields/label-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Label', '/components/label', copy.description)
+  return writeControlMetadata(copy.title, '/components/label', copy.description)
 }
 
-export default function LabelRoute() {
-  return <LabelPage />
+export default function LabelPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={labelPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<LabelShowcase />}
+      title={copy.title}
+    >
+      <LabelExamples />
+    </ComponentPage>
+  )
 }

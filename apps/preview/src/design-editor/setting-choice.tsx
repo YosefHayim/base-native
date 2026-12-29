@@ -2,8 +2,8 @@ import { StyleSheet, View } from 'react-native'
 import { entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/design-editor.json'
-import { EntranceTiles } from '@/docs/entrance-tiles'
-import { PeopleRow } from '@/docs/people-row'
+import { PeopleRow } from '@/docs/example-apps/people-row'
+import { EntranceTiles } from '@/docs/stages/entrance-tiles'
 
 import { BrandChoice } from './brand-choice'
 import { ChoiceTiles } from './choice-tiles'

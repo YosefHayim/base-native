@@ -1,15 +1,33 @@
 import copy from '@/copy/checkbox.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CheckboxPage } from '@/pages/checkbox-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { checkboxPlayground } from '@/docs/playgrounds/choices/checkbox'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CheckboxExamples } from '@/examples/choices/checkbox-examples'
+import { CheckboxShowcase } from '@/examples/choices/checkbox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Checkbox',
+    copy.title,
     '/components/checkbox',
     copy.description,
   )
 }
 
-export default function CheckboxRoute() {
-  return <CheckboxPage />
+export default function CheckboxPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={checkboxPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CheckboxShowcase />}
+      title={copy.title}
+    >
+      <CheckboxExamples />
+    </ComponentPage>
+  )
 }

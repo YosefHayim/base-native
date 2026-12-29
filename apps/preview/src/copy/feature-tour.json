@@ -83,7 +83,7 @@
     }
   ],
   "wordsName": "Other words",
-  "wordsApi": "nextLabel=\"Weiter\"\ndescribeProgress={writeProgress}",
+  "wordsApi": "words={{ next: 'Weiter', progress: writeProgress }}",
   "german": {
     "start": "Rundgang starten",
     "parts": ["Suche", "Konto"],
@@ -153,29 +153,9 @@
       "notes": "Runs after Next and Back, and when the tour closes and returns to its first step."
     },
     {
-      "name": "nextLabel",
-      "kind": "string",
-      "notes": "Default Next."
-    },
-    {
-      "name": "backLabel",
-      "kind": "string",
-      "notes": "Default Back. Not shown on the first step."
-    },
-    {
-      "name": "skipLabel",
-      "kind": "string",
-      "notes": "Default Skip. Not shown on the last step."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "Default Done. Replaces Next on the last step."
-    },
-    {
-      "name": "describeProgress",
-      "kind": "(stepNumber: number, stepCount: number) => string",
-      "notes": "Default 2 of 4."
+      "name": "words",
+      "kind": "Partial<FeatureTourWords>",
+      "notes": "Replace only the words you want: next, back, skip, done and progress. The others stay English."
     },
     {
       "name": "style",

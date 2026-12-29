@@ -1,15 +1,34 @@
 import copy from '@/copy/wheel-picker.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { WheelPickerPage } from '@/pages/wheel-picker-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { wheelPickerPlayground } from '@/docs/playgrounds/sliders/wheel-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WheelPickerExamples } from '@/examples/sliders/wheel-picker-examples'
+import { WheelPickerShowcase } from '@/examples/sliders/wheel-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Wheel picker',
+    copy.title,
     '/components/wheel-picker',
     copy.description,
   )
 }
 
-export default function WheelPickerRoute() {
-  return <WheelPickerPage />
+export default function WheelPickerPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={wheelPickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<WheelPickerShowcase />}
+      title={copy.title}
+    >
+      <WheelPickerExamples />
+    </ComponentPage>
+  )
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { legalFacts } from '../src/legal/facts.ts'
 import { PROJECT_KEY } from '../src/statistics/settings.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
@@ -39,6 +39,13 @@ async function answerForms(page, status) {
         status: 204,
         headers: { ...ownWebsite, 'Access-Control-Allow-Headers': '*' },
       })
+
+      return
+    }
+
+    // Every page asks once whether the assistant is on. That is no form.
+    if (request.method() == 'GET') {
+      await route.fulfill({ status: 404, headers: ownWebsite })
 
       return
     }

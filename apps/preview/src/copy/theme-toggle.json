@@ -42,7 +42,11 @@
     "fishing": "It fishes for the night",
     "astronaut": "An eclipse, pushed by hand",
     "air-cushion": "Somebody pumps it up",
-    "pixels": "The page falls into pixels"
+    "pixels": "The page falls into pixels",
+    "magnet": "A magnet pulls in iron dust",
+    "station-board": "It turns like a station board",
+    "paper-bird": "It folds into a paper bird",
+    "falling-letters": "Every letter falls down"
   },
   "timeTitle": "How long it takes",
   "timeNote": "duration is in milliseconds. The default is 800, and a scene takes its own time of about two seconds.",
@@ -121,14 +125,9 @@
       "notes": "How long the spread takes, in milliseconds. Default 800, and a scene has its own time. With reduce motion the theme changes at once."
     },
     {
-      "name": "lightLabel",
-      "kind": "string",
-      "notes": "What a screen reader adds while the light theme is on. Default Light theme is on."
-    },
-    {
-      "name": "darkLabel",
-      "kind": "string",
-      "notes": "The same for the dark theme. Default Dark theme is on."
+      "name": "words",
+      "kind": "Partial<ThemeToggleWords>",
+      "notes": "Replace only the words you want: lightThemeIsOn and darkThemeIsOn. The others stay English."
     },
     {
       "name": "style",

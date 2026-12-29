@@ -8,10 +8,8 @@ interface QuestionProps {
 }
 
 export function Question({ consent }: QuestionProps) {
-  const isAnswered = consent.answer != null
-
   return (
-    <div className="consent-question" inert={isAnswered}>
+    <div className="consent-question" inert={consent.answer != null}>
       <h2>{words.question}</h2>
       <button
         aria-expanded={consent.isSettingsOpen}

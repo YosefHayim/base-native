@@ -1,6 +1,6 @@
 import copy from '@/copy/getting-started.json'
-import { writePageMetadata } from '@/docs/page-metadata'
-import { GettingStartedScreen } from '@/pages/getting-started-screen'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
+import { GettingStartedScreen } from '@/pages/site/getting-started-screen'
 
 export function generateMetadata() {
   return writePageMetadata({

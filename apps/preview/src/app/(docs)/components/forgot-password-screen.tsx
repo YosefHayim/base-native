@@ -1,15 +1,37 @@
 import copy from '@/copy/forgot-password-screen.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ForgotPasswordScreenPage } from '@/pages/forgot-password-screen-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { forgotPasswordScreenPlayground } from '@/docs/playgrounds/screens/forgot-password-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { ForgotPasswordScreenExamples } from '@/examples/screens/forgot-password-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Forgot password screen',
+    copy.title,
     '/components/forgot-password-screen',
     copy.description,
   )
 }
 
-export default function ForgotPasswordScreenRoute() {
-  return <ForgotPasswordScreenPage />
+export default function ForgotPasswordScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={forgotPasswordScreenPlayground}
+      reference={{
+        apiRows: [
+          ...copy.api,
+          ...describeWords('ForgotPasswordWords', copy.words),
+        ],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AccountPhone startsAt="forgot-password" />}
+      title={copy.title}
+    >
+      <ForgotPasswordScreenExamples />
+    </ComponentPage>
+  )
 }

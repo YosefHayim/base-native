@@ -5,10 +5,9 @@ import copy from '@/copy/site-header.json'
 
 import {
   catalogueEntries,
-  pickLiveEntries,
   writeWithComponentCount,
-} from '../catalogue'
-import { componentGroups } from '../component-groups'
+} from '@/docs/catalogue/catalogue'
+import { componentGroups } from '@/docs/catalogue/component-groups'
 import { groupPreviews } from './group-previews'
 import { GroupSign } from './group-sign'
 import { MenuBoard, MenuEndLink, MenuLink, MenuLive } from './menu-parts'
@@ -21,11 +20,11 @@ export function ComponentsPanel() {
 
   return (
     <MenuBoard live={<GroupPreview groupId={markedId} />}>
-      {componentGroups.map(function showGroup({ id, title, line, hrefs }) {
+      {componentGroups.map(function showGroup({ id, title, line, components }) {
         return (
           <MenuLink
             key={id}
-            count={hrefs.length}
+            count={components.length}
             href={`/components#${id}`}
             isMarked={id == markedId}
             line={line}
@@ -62,8 +61,8 @@ function GroupPreview({ groupId }: { groupId: string }) {
 }
 
 function findGroupId(pathname: string) {
-  const openGroup = componentGroups.find(function holdsPage({ hrefs }) {
-    return hrefs.some(function isOpenPage(href) {
+  const openGroup = componentGroups.find(function holdsPage({ components }) {
+    return components.some(function isOpenPage({ href }) {
       return href == pathname
     })
   })
@@ -72,11 +71,9 @@ function findGroupId(pathname: string) {
 }
 
 function findName(href: string) {
-  const entry = pickLiveEntries(catalogueEntries).find(
-    function leadsHere(live) {
-      return live.href == href
-    },
-  )
+  const entry = catalogueEntries.find(function leadsHere(component) {
+    return component.href == href
+  })
 
   return entry?.name ?? ''
 }

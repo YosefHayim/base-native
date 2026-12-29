@@ -1,15 +1,34 @@
 import copy from '@/copy/seat-map.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SeatMapPage } from '@/pages/seat-map-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { seatMapPlayground } from '@/docs/playgrounds/maps-and-places/seat-map'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SeatMapExamples } from '@/examples/maps-and-places/seat-map-examples'
+import { SeatMapShowcase } from '@/examples/maps-and-places/seat-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Seat map',
+    copy.title,
     '/components/seat-map',
     copy.description,
   )
 }
 
-export default function SeatMapRoute() {
-  return <SeatMapPage />
+export default function SeatMapPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={seatMapPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SeatMapShowcase />}
+      title={copy.title}
+    >
+      <SeatMapExamples />
+    </ComponentPage>
+  )
 }

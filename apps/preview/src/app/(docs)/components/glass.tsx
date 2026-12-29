@@ -1,11 +1,29 @@
 import copy from '@/copy/glass.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { GlassPage } from '@/pages/glass-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { glassPlayground } from '@/docs/playgrounds/layout/glass'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GlassExamples } from '@/examples/layout/glass-examples'
+import { GlassShowcase } from '@/examples/layout/glass-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Glass', '/components/glass', copy.description)
+  return writeControlMetadata(copy.title, '/components/glass', copy.description)
 }
 
-export default function GlassRoute() {
-  return <GlassPage />
+export default function GlassPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={glassPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<GlassShowcase />}
+      title={copy.title}
+    >
+      <GlassExamples />
+    </ComponentPage>
+  )
 }

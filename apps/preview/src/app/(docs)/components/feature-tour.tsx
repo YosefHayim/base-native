@@ -1,15 +1,34 @@
 import copy from '@/copy/feature-tour.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { FeatureTourPage } from '@/pages/feature-tour-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { featureTourPlayground } from '@/docs/playgrounds/overlays/feature-tour'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FeatureTourExamples } from '@/examples/overlays/feature-tour-examples'
+import { FeatureTourShowcase } from '@/examples/overlays/feature-tour-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Feature tour',
+    copy.title,
     '/components/feature-tour',
     copy.description,
   )
 }
 
-export default function FeatureTourRoute() {
-  return <FeatureTourPage />
+export default function FeatureTourPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={featureTourPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FeatureTourShowcase />}
+      title={copy.title}
+    >
+      <FeatureTourExamples />
+    </ComponentPage>
+  )
 }

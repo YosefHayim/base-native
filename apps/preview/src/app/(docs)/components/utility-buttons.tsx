@@ -1,15 +1,33 @@
 import copy from '@/copy/utility-buttons.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { UtilityButtonsPage } from '@/pages/utility-buttons-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { utilityButtonsPlayground } from '@/docs/playgrounds/buttons/utility-buttons'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { UtilityButtonsExamples } from '@/examples/buttons/utility-buttons-examples'
+import { UtilityButtonsShowcase } from '@/examples/buttons/utility-buttons-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Utility buttons',
+    copy.title,
     '/components/utility-buttons',
     copy.description,
   )
 }
 
-export default function UtilityButtonsRoute() {
-  return <UtilityButtonsPage />
+export default function UtilityButtonsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={utilityButtonsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<UtilityButtonsShowcase />}
+      title={copy.title}
+    >
+      <UtilityButtonsExamples />
+    </ComponentPage>
+  )
 }

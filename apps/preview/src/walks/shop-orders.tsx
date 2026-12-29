@@ -11,15 +11,16 @@ import {
 } from 'touchmade/order-tracking-screen'
 import { type ReceiptLine, ReceiptPrinter } from 'touchmade/receipt-printer'
 import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { ScreenTextArea } from 'touchmade/screen-text-area'
 import { SuccessScreen } from 'touchmade/success-screen'
 import { Text } from 'touchmade/text'
 import { useScreenSend } from 'touchmade/use-screen-send'
 
-import { waitLikeANetwork } from '@/docs/example-app'
-import { DeliveryMapPicture } from '@/docs/shop-pictures'
+import { waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { DeliveryMapPicture } from '@/docs/example-apps/shop-pictures'
 
 import {
   deliveries,

@@ -1,15 +1,33 @@
 import copy from '@/copy/pull-to-refresh.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { PullToRefreshPage } from '@/pages/pull-to-refresh-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { pullToRefreshPlayground } from '@/docs/playgrounds/feedback/pull-to-refresh'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PullToRefreshExamples } from '@/examples/feedback/pull-to-refresh-examples'
+import { PullToRefreshShowcase } from '@/examples/feedback/pull-to-refresh-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Pull to refresh',
+    copy.title,
     '/components/pull-to-refresh',
     copy.description,
   )
 }
 
-export default function PullToRefreshRoute() {
-  return <PullToRefreshPage />
+export default function PullToRefreshPage() {
+  return (
+    <ComponentPage
+      showcase={<PullToRefreshShowcase />}
+      description={copy.description}
+      playground={pullToRefreshPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      title={copy.title}
+    >
+      <PullToRefreshExamples />
+    </ComponentPage>
+  )
 }

@@ -2,9 +2,9 @@ import type { Preview } from '@storybook/react-native-web-vite'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { installThemeColors } from '@/docs/theme-document'
-import { expectOwnFocusMarks } from '@/stories/focus-marks'
-import { startWithoutPlace } from '@/stories/pretended-location'
+import { installThemeColors } from '@/docs/theme/theme-document'
+import { expectOwnFocusMarks } from '@/stories/steps/focus-marks'
+import { startWithoutPlace } from '@/stories/steps/pretended-location'
 
 installThemeColors()
 
@@ -25,9 +25,20 @@ async function checkFocusMarks() {
   }
 }
 
+// A test run gives the window its size right before the story, and the window
+// tells React Native about it in the next frame. A story that draws sooner still
+// has the layout of the window before it.
+async function waitForTheNewWindowSize() {
+  if ('__vitest_browser__' in window) {
+    await new Promise(function waitForTheNextFrame(resolve) {
+      requestAnimationFrame(resolve)
+    })
+  }
+}
+
 const preview: Preview = {
   afterEach: checkFocusMarks,
-  beforeEach: startWithoutPlace,
+  beforeEach: [waitForTheNewWindowSize, startWithoutPlace],
   decorators: [padStory],
 }
 

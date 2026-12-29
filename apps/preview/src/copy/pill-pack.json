@@ -95,29 +95,9 @@
       "notes": "Only shows the pack. Off by default."
     },
     {
-      "name": "dueLabel",
-      "kind": "string",
-      "notes": "What a screen reader says after a dose that is due. Default due now, not taken."
-    },
-    {
-      "name": "missedLabel",
-      "kind": "string",
-      "notes": "The same for a missed dose. Default missed, not taken."
-    },
-    {
-      "name": "waitingLabel",
-      "kind": "string",
-      "notes": "The same for a dose that is still to come. Default not yet due."
-    },
-    {
-      "name": "takenLabel",
-      "kind": "string",
-      "notes": "The word after a taken dose, spoken and shown on the lower edge. Default taken."
-    },
-    {
-      "name": "putBackLabel",
-      "kind": "string",
-      "notes": "The button that puts the last pill back. Default Put back."
+      "name": "words",
+      "kind": "Partial<PillPackWords>",
+      "notes": "Replace only the words you want: dueNow, missed, notYetDue, taken and putBack. The others stay English."
     },
     {
       "name": "style",

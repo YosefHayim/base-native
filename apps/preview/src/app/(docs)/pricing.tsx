@@ -1,7 +1,7 @@
 import words from '@/copy/pricing.json'
-import { writePageMetadata } from '@/docs/page-metadata'
-import { PageTitle } from '@/docs/page-title'
-import { PricingScreen } from '@/pages/pricing-screen'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
+import { PageTitle } from '@/docs/shell/page-title'
+import { PricingScreen } from '@/pages/site/pricing-screen'
 import { screenCount } from '@/pricing/booking-app/screens'
 
 export function generateMetadata() {

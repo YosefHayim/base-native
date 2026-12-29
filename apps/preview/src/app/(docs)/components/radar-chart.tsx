@@ -1,15 +1,33 @@
 import copy from '@/copy/radar-chart.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { RadarChartPage } from '@/pages/radar-chart-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { radarChartPlayground } from '@/docs/playgrounds/charts/radar-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RadarChartExamples } from '@/examples/charts/radar-chart-examples'
+import { RadarChartShowcase } from '@/examples/charts/radar-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Radar chart',
+    copy.title,
     '/components/radar-chart',
     copy.description,
   )
 }
 
-export default function RadarChartRoute() {
-  return <RadarChartPage />
+export default function RadarChartPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={radarChartPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<RadarChartShowcase />}
+      title={copy.title}
+    >
+      <RadarChartExamples />
+    </ComponentPage>
+  )
 }

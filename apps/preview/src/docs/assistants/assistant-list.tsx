@@ -8,10 +8,9 @@ import { drawInsideRing } from 'touchmade/inside-ring'
 import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/site-header.json'
+import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
+import { docsColors } from '@/docs/theme/docs-colors'
 import en from '@/en.json'
-
-import { writeClipboardSample } from '../copy-code-button'
-import { docsColors } from '../docs-colors'
 import {
   type Assistant,
   findAssistants,
@@ -26,7 +25,7 @@ const words = copy.assistants
 // A Link passes its own target to a child that drops it, so the child says it.
 const newTab = { hrefAttrs: { rel: 'noreferrer', target: 'blank' } }
 
-interface AssistantListProps {
+export interface AssistantListProps {
   question: string
 }
 
@@ -50,7 +49,7 @@ export function AssistantList({ question }: AssistantListProps) {
 
       <View style={looks.search}>
         <SearchBar
-          clearLabel={words.clear}
+          words={{ clearSearch: words.clear }}
           entrance="none"
           label={words.search}
           placeholder={words.search}

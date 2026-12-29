@@ -31,19 +31,9 @@
       "notes": "Read by a screen reader before the lines. Receipt by default."
     },
     {
-      "name": "tearLabel",
-      "kind": "string",
-      "notes": "The button that tears it off. Tear off by default."
-    },
-    {
-      "name": "tornLabel",
-      "kind": "string",
-      "notes": "Shown and said after tearing. Torn off by default."
-    },
-    {
-      "name": "printingLabel",
-      "kind": "string",
-      "notes": "Said while it prints. Printing by default."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['receiptPrinter']>",
+      "notes": "Replace only the words you want: tearOff, tornOff and printing. The others stay English."
     },
     {
       "name": "style",
@@ -136,7 +126,7 @@
     }
   ],
   "shortName": "A queue ticket",
-  "shortApi": "printing={false}\ntearLabel=\"Take ticket\"",
+  "shortApi": "printing={false}\nwords={{ tearOff: 'Take ticket' }}",
   "shortTear": "Take ticket",
   "shortTorn": "Ticket taken",
   "shortLines": [

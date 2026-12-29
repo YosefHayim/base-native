@@ -1,15 +1,33 @@
 import copy from '@/copy/coupon-field.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CouponFieldPage } from '@/pages/coupon-field-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { couponFieldPlayground } from '@/docs/playgrounds/shop/coupon-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CouponFieldExamples } from '@/examples/shop/coupon-field-examples'
+import { CouponFieldShowcase } from '@/examples/shop/coupon-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Coupon field',
+    copy.title,
     '/components/coupon-field',
     copy.description,
   )
 }
 
-export default function CouponFieldRoute() {
-  return <CouponFieldPage />
+export default function CouponFieldPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={couponFieldPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CouponFieldShowcase />}
+      title={copy.title}
+    >
+      <CouponFieldExamples />
+    </ComponentPage>
+  )
 }

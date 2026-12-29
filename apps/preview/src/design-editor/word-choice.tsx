@@ -10,7 +10,7 @@ import {
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 export interface NamedChoice<Id> {
   id: Id

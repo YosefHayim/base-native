@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { guideLinks } from '../src/docs/docs-groups.ts'
+import { guideLinks } from '../src/docs/shell/docs-groups.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
 // Five pages, one after the other, on a computer that may be busy.

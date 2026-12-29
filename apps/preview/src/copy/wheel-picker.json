@@ -43,7 +43,7 @@
   "threeApi": "columns={hour, minute, period}",
   "installCommand": "npx touchmade add wheel-picker",
   "manualImport": "import { WheelPicker } from 'touchmade/wheel-picker'",
-  "codeSample": "import { WheelPicker } from 'touchmade/wheel-picker'\n\nexport function WheelPickerSample() {\n  return (\n    <WheelPicker\n      columns={[\n        {\n          id: 'fruit',\n          choices: [{ id: 'apple', label: 'Apple' }],\n        },\n      ]}\n      defaultOpen\n      labels={{ title: 'Fruit', cancel: 'Cancel', confirm: 'Confirm' }}\n    />\n  )\n}",
+  "codeSample": "import { WheelPicker } from 'touchmade/wheel-picker'\n\nexport function WheelPickerSample() {\n  return (\n    <WheelPicker\n      columns={[\n        {\n          id: 'fruit',\n          choices: [{ id: 'apple', label: 'Apple' }],\n        },\n      ]}\n      defaultOpen\n      words={{ title: 'Fruit' }}\n    />\n  )\n}",
   "answers": {
     "goodFor": "Short lists where people know what comes next, such as 5, 10 or 15 minutes, or a size and a color in two columns. Turning the wheel changes nothing in your app until somebody presses confirm, so people can look around in it.",
     "betterElsewhere": "The iPhone has its own wheel. The Picker of `Expo UI` shows it on iOS, a dropdown on Android and a normal select on the web. A country with its cities belongs in the `Cascade picker`, because here you only hear about the choice at the end and can't change the second column while people turn the first. With hundreds of rows take `@quidone/react-native-wheel-picker`, which can draw only the rows in sight. Dates have their own `Date picker`.",
@@ -62,9 +62,9 @@
       "notes": "One or more columns. Each column has an id and choices with an id and a label."
     },
     {
-      "name": "labels",
-      "kind": "WheelPickerLabels",
-      "notes": "Title, cancel, and confirm."
+      "name": "words",
+      "kind": "Partial<WheelPickerWords>",
+      "notes": "Replace only the words you want: title, cancel and confirm. The others stay English."
     },
     {
       "name": "value",

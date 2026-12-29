@@ -1,4 +1,4 @@
-import { topBarHeight } from '@/docs/docs-top-bar'
+import { topBarHeight } from '@/docs/shell/docs-top-bar'
 
 import { COLUMN_GAP } from './row-places'
 import { SHOWCASE_ID_START } from './row-slot'
@@ -72,7 +72,7 @@ const sceneWords = [
 
 const control = [
   '#rows-control{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:6px;height:84px}',
-  '#rows-hint{position:absolute;inset-inline-start:48px;margin:0;color:var(--tm-mutedForeground);font:15px/22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
+  '#rows-hint{position:absolute;inset-inline-start:48px;margin:0;color:var(--tm-mutedForeground);font:15px/22px var(--site-font)}',
   '@media (width < 1200px){#rows-hint{display:none}}',
   '.rows-choices{display:flex;align-items:center;padding-inline-end:6px;border-inline-end:1px solid var(--docs-hairline)}',
   '#rows-control button,.rows-own-color{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--tm-foreground);cursor:pointer}',
@@ -97,7 +97,7 @@ const names = [
   '.rows-line[data-line="1"]{animation-direction:reverse}',
   '#rows-names:hover .rows-line{animation-play-state:paused}',
   '.rows-names{display:flex;flex:none;gap:34px;padding-right:34px}',
-  '.rows-names a{color:var(--tm-mutedForeground);font:600 34px/48px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-1px;white-space:nowrap;text-decoration:none}',
+  '.rows-names a{color:var(--tm-mutedForeground);font:var(--site-title-weight) 34px/48px var(--site-font);letter-spacing:-1px;white-space:nowrap;text-decoration:none}',
   '.rows-names a:hover{color:var(--tm-foreground)}',
   '@keyframes rows-names{to{transform:translateX(-50%)}}',
   '@media (width < 860px){#rows-names{padding:44px 0 60px}#rows-names-words{padding-inline:20px}.rows-names a{font-size:26px;line-height:40px}}',

@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 
-import type { ApiRow } from '../api-parts'
+import type { ApiRow } from '@/docs/component-page/api-parts'
 import type { SettingKind } from './settings'
 
 type NameOf<Props> = Extract<keyof Props, string>

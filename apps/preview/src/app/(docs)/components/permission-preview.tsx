@@ -1,15 +1,33 @@
 import copy from '@/copy/permission-preview.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { PermissionPreviewPage } from '@/pages/permission-preview-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { permissionPreviewPlayground } from '@/docs/playgrounds/feedback/permission-preview'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PermissionPreviewExamples } from '@/examples/feedback/permission-preview-examples'
+import { PermissionPreviewShowcase } from '@/examples/feedback/permission-preview-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Permission preview',
+    copy.title,
     '/components/permission-preview',
     copy.description,
   )
 }
 
-export default function PermissionPreviewRoute() {
-  return <PermissionPreviewPage />
+export default function PermissionPreviewPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={permissionPreviewPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PermissionPreviewShowcase />}
+      title={copy.title}
+    >
+      <PermissionPreviewExamples />
+    </ComponentPage>
+  )
 }

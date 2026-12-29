@@ -1,15 +1,33 @@
 import copy from '@/copy/background-pattern.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { BackgroundPatternPage } from '@/pages/background-pattern-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { backgroundPatternPlayground } from '@/docs/playgrounds/layout/background-pattern'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BackgroundPatternExamples } from '@/examples/layout/background-pattern-examples'
+import { BackgroundPatternShowcase } from '@/examples/layout/background-pattern-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Background pattern',
+    copy.title,
     '/components/background-pattern',
     copy.description,
   )
 }
 
-export default function BackgroundPatternRoute() {
-  return <BackgroundPatternPage />
+export default function BackgroundPatternPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={backgroundPatternPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BackgroundPatternShowcase />}
+      title={copy.title}
+    >
+      <BackgroundPatternExamples />
+    </ComponentPage>
+  )
 }

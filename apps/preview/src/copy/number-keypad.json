@@ -100,19 +100,9 @@
       "notes": "Default Number keypad. The name a screen reader says."
     },
     {
-      "name": "decimalLabel",
-      "kind": "string",
-      "notes": "Default Decimal sign. What a screen reader says for that key."
-    },
-    {
-      "name": "deleteLabel",
-      "kind": "string",
-      "notes": "Default Delete. What a screen reader says for the delete key."
-    },
-    {
-      "name": "clearLabel",
-      "kind": "string",
-      "notes": "Default Delete everything. The screen reader action that does what holding the delete key does."
+      "name": "words",
+      "kind": "Partial<NumberKeypadWords>",
+      "notes": "Replace only the words you want: decimalSign, delete and deleteEverything. The others stay English."
     },
     {
       "name": "style",

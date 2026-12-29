@@ -104,7 +104,7 @@
       "notes": "How far an arrow key moves the map, and five times as far with Shift. Default 10."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<LocationPickerWords>",
       "notes": "Other words, such as for the button."
     },

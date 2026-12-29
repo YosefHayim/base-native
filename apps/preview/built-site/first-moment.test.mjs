@@ -28,7 +28,7 @@ const WATCHED_PARTS = [
   '#section-bar',
   '#stage-middle',
   '#stage-phones [data-testid=stage-phone]:not([inert]) [data-testid=device]',
-  '#examples [data-testid=sample-well]',
+  '#examples [data-testid=example-well]',
   '#api-reference',
   '#similar',
 ]
@@ -146,6 +146,29 @@ function describeFirstMoment() {
 
     expect(await redButton.evaluate(readGroundColor)).toBe('rgb(220, 38, 38)')
   }, 30000)
+
+  test('before the page wakes up, the phones make room when the words beside them take one more line', async function makesRoomForWords() {
+    const page = await openPage(windows[1], 'button', false)
+    const words = page.locator('#stage-heading-beside #stage-description')
+    const phone = page.locator('#stage-phones [data-testid=device]').first()
+
+    const phoneBefore = await phone.boundingBox()
+
+    // Letters that load late can break a line elsewhere.
+    await words.evaluate(function addLine(element) {
+      element.style.paddingBottom = '23px'
+    })
+
+    await expect
+      .poll(async function readPhoneTop() {
+        const phoneAfter = await phone.boundingBox()
+
+        return phoneAfter.y
+      })
+      .toBeGreaterThan(phoneBefore.y + 20)
+
+    await page.close()
+  })
 
   describe.each(windows)(
     'in the window of $name',

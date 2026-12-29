@@ -32,7 +32,7 @@
   "lineName": "A line of words",
   "lineApi": "layout=\"line\"",
   "ownWordsName": "Your own words",
-  "ownWordsApi": "avatars={false}\ndescribe={describeCourier}",
+  "ownWordsApi": "avatars={false}\nwords={{ oneIsWriting: describeCourier }}",
   "courierWords": "The courier is answering",
   "foldTitle": "Coming and going",
   "foldNote": "An empty list folds it away and gives the room back.",
@@ -61,9 +61,9 @@
       "notes": "Whether the faces show, three at most. On by default."
     },
     {
-      "name": "describe",
-      "kind": "(names: readonly string[]) => string",
-      "notes": "Makes the words that are shown and read aloud. By default Noa and Daan are writing."
+      "name": "words",
+      "kind": "Partial<TypingDotsWords>",
+      "notes": "Replace only the words you want: oneIsWriting, twoAreWriting, twoAndOneOtherAreWriting and twoAndOthersAreWriting. The others stay English."
     },
     {
       "name": "style",

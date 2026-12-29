@@ -54,7 +54,7 @@
   "showcaseManyLate": "stops would be late",
   "showcaseAgain": "First plan",
   "layoutTitle": "Layout",
-  "layoutNote": "A handle for rows that hold buttons, or the whole row to hold. Only a handle can be moved with two presses.",
+  "layoutNote": "A handle for rows that hold buttons, or the whole row to hold. Without dragging, press one and then press its new place.",
   "handleName": "Handle",
   "handleApi": "layout=\"handle\"",
   "handleLabel": "Sections of the home screen",
@@ -159,7 +159,7 @@
     {
       "name": "layout",
       "kind": "handle | row",
-      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Without a drag, press a handle and then the handle of its new place. A whole row has no handle, so by touch it can only be dragged: keep the handles for people who can't drag. Default handle."
+      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Without a drag, press a handle or a whole row, and then press its new place. The same press again puts it back. Default handle."
     },
     {
       "name": "maxHeight",
@@ -174,22 +174,12 @@
     {
       "name": "hint",
       "kind": "string",
-      "notes": "How to move a row, for a screen reader. By default it names the keys on the web and the hold on a phone."
+      "notes": "How to move a row, for a screen reader. By default it names the two presses, and then the keys on the web or the hold on a phone."
     },
     {
-      "name": "moveUpLabel",
-      "kind": "string",
-      "notes": "The name of the screen reader action that moves a row up. Default Move up."
-    },
-    {
-      "name": "moveDownLabel",
-      "kind": "string",
-      "notes": "The name of the screen reader action that moves a row down. Default Move down."
-    },
-    {
-      "name": "describeMove",
-      "kind": "(move: ReorderMove) => string",
-      "notes": "Everything the list says. move has the step (resting, lifted, moved, placed or returned), the label, the position and the count. Default English, such as Moved to 3 of 6."
+      "name": "words",
+      "kind": "Partial<WordsOfControls['reorderList']>",
+      "notes": "Replace only the words you want: moveUp, moveDown and describeMove. The others stay English."
     },
     {
       "name": "style",

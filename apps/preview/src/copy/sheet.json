@@ -169,19 +169,14 @@
       "notes": "Runs with the new stop after a drag, a press on the handle or an arrow key."
     },
     {
-      "name": "SheetContent handleLabel",
-      "kind": "string",
-      "notes": "Default Sheet height. What a screen reader calls the handle when there are stops."
+      "name": "SheetContent words",
+      "kind": "Partial<SheetWords>",
+      "notes": "Replace only the words you want: sheetHeight and close. The others stay English."
     },
     {
       "name": "SheetContent showCloseButton",
       "kind": "boolean",
       "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button."
-    },
-    {
-      "name": "SheetContent closeLabel",
-      "kind": "string",
-      "notes": "Default Close. What a screen reader calls the cross."
     },
     {
       "name": "SheetContent label",
@@ -277,11 +272,6 @@
       "name": "SheetOverlay style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "The dim area behind the panel. SheetContent already draws one."
-    },
-    {
-      "name": "SheetPortal children",
-      "kind": "ReactNode",
-      "notes": "Draws its children. SheetContent already opens above the page."
     }
   ]
 }

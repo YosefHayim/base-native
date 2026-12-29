@@ -1,10 +1,9 @@
 import { usePathname } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-
-import { useIsInDevice } from '@/docs/device-page'
+import type { AddressWord } from '@/docs/component-page/stage/page-choices'
 import { useIsInPreviewRoom } from '@/docs/list-preview/preview-room'
-import type { AddressWord } from '@/docs/stage/page-choices'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
+import { useIsInDevice } from '@/docs/window/device-page'
 import { useIsStatisticsOn } from '@/statistics/project-key'
 import { statistics } from '@/statistics/statistics'
 import { useCampaignWords } from '@/statistics/use-campaign-words'

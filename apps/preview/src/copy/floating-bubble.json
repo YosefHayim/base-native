@@ -118,29 +118,9 @@
       "notes": "In the color of your app, or quiet. Default 'primary'."
     },
     {
-      "name": "otherSideLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls going to the other side. Default 'Move to the other side'."
-    },
-    {
-      "name": "higherLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls going up a step. Default 'Move up'."
-    },
-    {
-      "name": "lowerLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls going down a step. Default 'Move down'."
-    },
-    {
-      "name": "removeLabel",
-      "kind": "string",
-      "notes": "What a screen reader calls taking it away. Default 'Remove'."
-    },
-    {
-      "name": "describeUnread",
-      "kind": "(count: number | null) => string",
-      "notes": "What a screen reader says after the label. Gets null for a dot. Default '3 unread' or 'new'."
+      "name": "words",
+      "kind": "Partial<FloatingBubbleWords & UnreadCountWords>",
+      "notes": "Replace only the words you want: otherSide, higher, lower, removeBubble and unread. The others stay English."
     },
     {
       "name": "entrance",

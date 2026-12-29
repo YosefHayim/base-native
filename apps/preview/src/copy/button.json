@@ -1,4 +1,6 @@
 {
+  "title": "Button",
+  "description": "Something you press to do an action, in six looks and eight sizes.",
   "showcaseDeleting": "Deleting the album",
   "showcaseDeleted": "Album deleted",
   "statusTitle": "While it works",
@@ -49,7 +51,45 @@
   "newMessageLabel": "New message",
   "iconLabelName": "Icon and label",
   "iconLabelApi": "icon={…}",
+  "installCommand": "npx touchmade add button",
+  "manualImport": "import { Button } from 'touchmade/button'",
+  "codeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
   "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Words on the button. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when the button is pressed."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | destructive | outline | secondary | ghost | link",
+      "notes": "Default primary."
+    },
+    {
+      "name": "size",
+      "kind": "xs | sm | md | lg | icon | icon-xs | icon-sm | icon-lg",
+      "notes": "Default md. Icon sizes are square."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when the button mounts."
+    },
     {
       "name": "icon",
       "kind": "ReactNode",
@@ -66,19 +106,9 @@
       "notes": "Called with idle when done or failed has turned back. Not needed for the button itself."
     },
     {
-      "name": "loadingLabel",
-      "kind": "string",
-      "notes": "Default Loading. A screen reader says it when the status changes."
-    },
-    {
-      "name": "doneLabel",
-      "kind": "string",
-      "notes": "Default Done. Said for done, and shown beside the check when the button is wide enough. Words in place of the label also stand before it in the button's name, so voice control finds what it shows."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Default Failed. Said for failed."
+      "name": "words",
+      "kind": "Partial<ButtonWords>",
+      "notes": "Replace only the words you want: loading, finished, failed and unread. The others stay English."
     },
     {
       "name": "failedReason",
@@ -104,11 +134,6 @@
       "name": "hasDot",
       "kind": "boolean",
       "notes": "Default false. A plain dot for something new, when there is no count."
-    },
-    {
-      "name": "describeUnread",
-      "kind": "(count: number | null) => string",
-      "notes": "Words a screen reader says after the label. Default 3 unread, or new for the dot."
     }
   ]
 }

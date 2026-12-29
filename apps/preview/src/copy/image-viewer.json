@@ -48,7 +48,7 @@
   "boardApi": "stage=\"frame\"\nindex={1}",
   "installCommand": "npx touchmade add image-viewer",
   "manualImport": "import { ImageViewer } from 'touchmade/image-viewer'",
-  "codeSample": "import { ImageViewer } from 'touchmade/image-viewer'\n\nexport function ImageViewerSample() {\n  return (\n    <ImageViewer\n      defaultOpen\n      labels={{\n        close: 'Close',\n        earlier: 'Previous',\n        later: 'Next',\n        zoomIn: 'Zoom in',\n        zoomOut: 'Zoom out',\n        joinWord: 'of',\n        zoomMark: '×'\n      }}\n      pictures={[\n        { address: 'https://example.com/shore.jpg', label: 'Shore' },\n        { address: 'https://example.com/meadow.jpg', label: 'Meadow' }\n      ]}\n    />\n  )\n}",
+  "codeSample": "import { ImageViewer } from 'touchmade/image-viewer'\n\nexport function ImageViewerSample() {\n  return (\n    <ImageViewer\n      defaultOpen\n      pictures={[\n        { address: 'https://example.com/shore.jpg', label: 'Shore' },\n        { address: 'https://example.com/meadow.jpg', label: 'Meadow' }\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "pictures",
@@ -56,9 +56,9 @@
       "notes": "Required. Each picture has an address and a label. Give it a drawing to show something that your app draws itself, in the place of the address."
     },
     {
-      "name": "labels",
-      "kind": "ImageViewerLabels",
-      "notes": "Required. Words for close, previous, next, and zoom."
+      "name": "words",
+      "kind": "Partial<ImageViewerWords>",
+      "notes": "Replace only the words you want: close, earlier, later, zoomIn, zoomOut, joinWord and zoomMark. The others stay English."
     },
     {
       "name": "open",

@@ -24,6 +24,15 @@ Films (make-films.mjs, films.glsl, films-choreography.mjs)
   ffmpeg. The sounds come from make_music.py. The .jpg files are pictures of
   the films themselves.
 
+Land of the map and the globe (make-land.mjs)
+  ../../../packages/ui/src/maps-and-places/land-outlines.ts, 14 KB, or 7 KB packed
+  Made with Natural Earth 5.1.2, "Land" at 1:110 million. Natural Earth is in
+  the public domain and asks for no permission and no credit:
+  https://www.naturalearthdata.com/about/terms-of-use/
+  The file ne_110m_land.geojson comes from
+  https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson
+  node make-land.mjs <folder>/ne_110m_land.geojson
+
 Make them again
   python3 make_music.py <folder>
   python3 save_tracks.py <folder>

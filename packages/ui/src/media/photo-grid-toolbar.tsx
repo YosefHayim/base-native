@@ -1,0 +1,183 @@
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  View,
+} from 'react-native'
+import { Button } from '../buttons/button'
+import type { Design } from '../design/design'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { drawInsideRing } from '../design/inside-ring'
+import { Text } from '../design/text'
+import { Icon, type IconName } from '../icons/icon'
+import type { ZoomStep } from './photo-grid-zoom'
+
+interface PhotoGridToolbarProps {
+  words: string | undefined
+  isSelecting: boolean
+  canGoCloser: boolean
+  canGoFurther: boolean
+  chooseLabel: string
+  doneLabel: string
+  largerLabel: string
+  smallerLabel: string
+  onStep: (step: ZoomStep) => void
+  onSelectingPress: () => void
+}
+
+interface StepButtonProps {
+  icon: IconName
+  label: string
+  disabled: boolean
+  onPress: () => void
+}
+
+export function PhotoGridToolbar({
+  words,
+  isSelecting,
+  canGoCloser,
+  canGoFurther,
+  chooseLabel,
+  doneLabel,
+  largerLabel,
+  smallerLabel,
+  onStep,
+  onSelectingPress,
+}: PhotoGridToolbarProps) {
+  const looks = useLooks(describeLooks)
+
+  function goCloser() {
+    onStep('closer')
+  }
+
+  function goFurther() {
+    onStep('further')
+  }
+
+  function pickLabel() {
+    if (isSelecting) {
+      return doneLabel
+    }
+
+    return chooseLabel
+  }
+
+  // The count is worth saying aloud, the days that scroll by are not.
+  function pickLiveRegion() {
+    if (isSelecting) {
+      return 'polite'
+    }
+
+    return 'none'
+  }
+
+  return (
+    <View style={looks.bar}>
+      <Text
+        accessibilityLiveRegion={pickLiveRegion()}
+        numberOfLines={1}
+        style={looks.words}
+      >
+        {words}
+      </Text>
+
+      <View style={looks.steps}>
+        <StepButton
+          disabled={canGoFurther == false}
+          icon="minus"
+          label={smallerLabel}
+          onPress={goFurther}
+        />
+        <View style={looks.stepLine} />
+        <StepButton
+          disabled={canGoCloser == false}
+          icon="plus"
+          label={largerLabel}
+          onPress={goCloser}
+        />
+      </View>
+
+      <Button
+        entrance="none"
+        label={pickLabel()}
+        onPress={onSelectingPress}
+        size="sm"
+        variant="outline"
+      />
+    </View>
+  )
+}
+
+function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
+  const design = useDesign()
+  const looks = useLooks(describeLooks)
+
+  function pickLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.step,
+      pressed && looks.pressedStep,
+      disabled && looks.disabledStep,
+    ]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      disabled={disabled}
+      onPress={onPress}
+      style={pickLook}
+    >
+      <Icon color={design.foreground} height={16} name={icon} width={16} />
+    </Pressable>
+  )
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    bar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      paddingBottom: 10,
+    },
+    words: {
+      flex: 1,
+      color: design.foreground,
+      fontSize: 15,
+      fontWeight: '600',
+      letterSpacing: -0.2,
+    },
+    steps: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      overflow: 'hidden',
+      height: design.controlHeightSmall,
+      borderRadius: design.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: design.secondary,
+    },
+    step: {
+      width: 36,
+      height: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+      ...drawInsideRing(design.radiusMedium),
+    },
+    pressedStep: {
+      backgroundColor: design.secondaryPressed,
+    },
+    disabledStep: {
+      opacity: 0.35,
+    },
+    stepLine: {
+      width: 1,
+      height: 14,
+      backgroundColor: design.border,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

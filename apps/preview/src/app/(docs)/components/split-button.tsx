@@ -1,15 +1,33 @@
 import copy from '@/copy/split-button.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SplitButtonPage } from '@/pages/split-button-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { splitButtonPlayground } from '@/docs/playgrounds/buttons/split-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SplitButtonExamples } from '@/examples/buttons/split-button-examples'
+import { SplitButtonShowcase } from '@/examples/buttons/split-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Split button',
+    copy.title,
     '/components/split-button',
     copy.description,
   )
 }
 
-export default function SplitButtonRoute() {
-  return <SplitButtonPage />
+export default function SplitButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={splitButtonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SplitButtonShowcase />}
+      title={copy.title}
+    >
+      <SplitButtonExamples />
+    </ComponentPage>
+  )
 }

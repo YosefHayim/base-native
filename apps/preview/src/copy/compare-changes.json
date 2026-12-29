@@ -1,0 +1,76 @@
+{
+  "title": "Compare changes",
+  "description": "Two versions of a text, with what went and what came. A sign and a line show every change, not only a color. One column on a phone, two beside each other where there is room.",
+  "showcaseTitle": "Your rental agreement changed",
+  "showcaseLine": "Valid from 1 February",
+  "showcaseLabel": "Changes in the rental agreement",
+  "showcaseButton": "Agree to the changes",
+  "agreementBefore": "The apartment has two rooms and a balcony.\nThe rent is €980 a month.\nHeating and water are part of the rent.\nPlease pay before the third working day.\nPets are allowed after asking the owner.\nYou can leave with three months notice.",
+  "agreementAfter": "The apartment has two rooms and a balcony.\nThe rent is €1,015 a month.\nHeating and water are part of the rent.\nPlease pay before the third working day.\nCats and dogs are allowed.\nYou can leave with three months notice.\nThe bike room is open to everyone.",
+  "layoutTitle": "One column or two",
+  "layoutNote": "By itself it takes two columns from 620 points on. A changed line stands next to the line it replaced, and only the words that differ are marked.",
+  "columnName": "One column",
+  "columnApi": "layout=\"column\"",
+  "besideName": "Beside each other",
+  "besideApi": "layout=\"beside\"",
+  "recipeLabel": "Changes in the recipe",
+  "recipeBefore": "Tomato soup for four\n\nHeat the oil in a large pan.\nCook two onions until they are soft.\nAdd one kilo of tomatoes.\nPour in 500 ml of stock.\nCook it for 20 minutes.\nStir now and then.\nAdd salt and pepper.\nServe it with bread.",
+  "recipeAfter": "Tomato soup for four\n\nHeat the oil in a large pan.\nCook two onions until they are soft.\nAdd one kilo of tomatoes.\nPour in 750 ml of stock.\nCook it for 35 minutes.\nStir now and then.\nAdd salt and pepper.\nAdd a spoon of cream.\nServe it with bread.",
+  "foldTitle": "Long texts",
+  "foldNote": "Lines without a change fold away, and one press brings them back. A few stay around every change, so you see where it stands.",
+  "foldName": "Forty lines, one change",
+  "foldApi": "linesAround={1}",
+  "foldLabel": "Changes in the house rules",
+  "sameName": "Nothing changed",
+  "sameLine": "Two texts that are the same",
+  "sameLabel": "Changes in the opening hours",
+  "hours": "Monday to Friday, 9 to 18\nSaturday, 10 to 14",
+  "newName": "A text that is new",
+  "newLine": "The version before was empty",
+  "newLabel": "Changes in the note",
+  "installCommand": "npx touchmade add compare-changes",
+  "manualImport": "import { CompareChanges } from 'touchmade/compare-changes'",
+  "codeSample": "import { CompareChanges } from 'touchmade/compare-changes'\n\nconst before = 'The rent is €980 a month.\\nPets are not allowed.'\nconst after = 'The rent is €1,015 a month.\\nPets are not allowed.'\n\nexport function AgreementChanges() {\n  return (\n    <CompareChanges\n      after={after}\n      before={before}\n      label=\"Changes in the rental agreement\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the comparison."
+    },
+    {
+      "name": "before",
+      "kind": "string",
+      "notes": "The version from before. Every line break starts a new line."
+    },
+    {
+      "name": "after",
+      "kind": "string",
+      "notes": "The version from now."
+    },
+    {
+      "name": "layout",
+      "kind": "'auto' | 'column' | 'beside'",
+      "notes": "Default auto. Beside each other from 620 points on, one column below that."
+    },
+    {
+      "name": "linesAround",
+      "kind": "number",
+      "notes": "Default 2. How many lines without a change stay in sight on both sides of a change."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CompareChangesWords>",
+      "notes": "Other words, such as Draft and Final for the two versions."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the frame."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

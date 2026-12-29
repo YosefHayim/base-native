@@ -1,15 +1,33 @@
 import copy from '@/copy/inline-cta.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { InlineCtaPage } from '@/pages/inline-cta-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { inlineCtaPlayground } from '@/docs/playgrounds/layout/inline-cta'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { InlineCtaExamples } from '@/examples/layout/inline-cta-examples'
+import { InlineCtaShowcase } from '@/examples/layout/inline-cta-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Inline call to action',
+    copy.title,
     '/components/inline-cta',
     copy.description,
   )
 }
 
-export default function InlineCtaRoute() {
-  return <InlineCtaPage />
+export default function InlineCtaPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={inlineCtaPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<InlineCtaShowcase />}
+      title={copy.title}
+    >
+      <InlineCtaExamples />
+    </ComponentPage>
+  )
 }

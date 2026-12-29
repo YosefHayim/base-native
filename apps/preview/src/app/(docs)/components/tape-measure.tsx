@@ -1,15 +1,34 @@
 import copy from '@/copy/tape-measure.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TapeMeasurePage } from '@/pages/tape-measure-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tapeMeasurePlayground } from '@/docs/playgrounds/sliders/tape-measure'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TapeMeasureExamples } from '@/examples/sliders/tape-measure-examples'
+import { TapeMeasureShowcase } from '@/examples/sliders/tape-measure-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Tape measure',
+    copy.title,
     '/components/tape-measure',
     copy.description,
   )
 }
 
-export default function TapeMeasureRoute() {
-  return <TapeMeasurePage />
+export default function TapeMeasurePage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={tapeMeasurePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TapeMeasureShowcase />}
+      title={copy.title}
+    >
+      <TapeMeasureExamples />
+    </ComponentPage>
+  )
 }

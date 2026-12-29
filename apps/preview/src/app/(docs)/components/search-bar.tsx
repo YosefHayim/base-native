@@ -1,15 +1,33 @@
 import copy from '@/copy/search-bar.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SearchBarPage } from '@/pages/search-bar-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { searchBarPlayground } from '@/docs/playgrounds/fields/search-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SearchBarExamples } from '@/examples/fields/search-bar-examples'
+import { SearchBarShowcase } from '@/examples/fields/search-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Search bar',
+    copy.title,
     '/components/search-bar',
     copy.description,
   )
 }
 
-export default function SearchBarRoute() {
-  return <SearchBarPage />
+export default function SearchBarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={searchBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SearchBarShowcase />}
+      title={copy.title}
+    >
+      <SearchBarExamples />
+    </ComponentPage>
+  )
 }

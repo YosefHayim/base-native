@@ -1,15 +1,33 @@
 import copy from '@/copy/envelope.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { EnvelopePage } from '@/pages/envelope-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { envelopePlayground } from '@/docs/playgrounds/play/envelope'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EnvelopeExamples } from '@/examples/play/envelope-examples'
+import { EnvelopeShowcase } from '@/examples/play/envelope-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Envelope',
+    copy.title,
     '/components/envelope',
     copy.description,
   )
 }
 
-export default function EnvelopeRoute() {
-  return <EnvelopePage />
+export default function EnvelopePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={envelopePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<EnvelopeShowcase />}
+      title={copy.title}
+    >
+      <EnvelopeExamples />
+    </ComponentPage>
+  )
 }

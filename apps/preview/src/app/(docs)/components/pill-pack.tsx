@@ -1,15 +1,33 @@
 import copy from '@/copy/pill-pack.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { PillPackPage } from '@/pages/pill-pack-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { pillPackPlayground } from '@/docs/playgrounds/play/pill-pack'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PillPackExamples } from '@/examples/play/pill-pack-examples'
+import { PillPackShowcase } from '@/examples/play/pill-pack-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Pill pack',
+    copy.title,
     '/components/pill-pack',
     copy.description,
   )
 }
 
-export default function PillPackRoute() {
-  return <PillPackPage />
+export default function PillPackPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={pillPackPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PillPackShowcase />}
+      title={copy.title}
+    >
+      <PillPackExamples />
+    </ComponentPage>
+  )
 }

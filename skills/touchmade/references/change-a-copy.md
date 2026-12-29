@@ -6,7 +6,7 @@ The commands here run in the folder that holds `components/`, such as `src`. The
 
 ## Before you change one
 
-- Many components share files, such as `text.tsx`, `icon.tsx` and `design.ts`. A change there changes them all. Colors, sizes and corners of the whole app belong in `createDesign`, not in `design.ts`.
+- Many components share files, such as `design/text.tsx`, `icons/icon.tsx` and `design/design.ts`. A change there changes them all. Colors, sizes and corners of the whole app belong in `createDesign`, not in `design.ts`.
 - For something new around a component, write your own file outside `components/ui/` that uses it.
 - For another look, add a new `variant` next to the ones that are there. Keep the old ones, the prop names and the exports.
 - Colors come from `design`, inside `describeLooks`, as in the rest of the file.
@@ -17,7 +17,7 @@ The untouched version is in the package, so keep `touchmade` in `package.json`:
 
 ```sh
 npx touchmade add button
-git diff --no-index ../node_modules/touchmade/src/button.tsx components/ui/button.tsx
+git diff --no-index ../node_modules/touchmade/src/buttons/button.tsx components/ui/buttons/button.tsx
 ```
 
 The first command never overwrites a changed file. It lists the ones that differ from the installed version. The second shows the change.
@@ -38,11 +38,11 @@ Update **all** components of the app together. They share files, and a mix of ol
    npx touchmade add card
    ```
 
-3. For each file listed under `Kept`, keep the app's file and the old original:
+3. For each file listed under `Kept`, keep the app's file and the old original. In version 3 neither has a folder, so leave out `buttons/`:
 
    ```sh
-   cp components/ui/button.tsx button.mine.tsx
-   cp ../node_modules/touchmade/src/button.tsx button.old.tsx
+   cp components/ui/buttons/button.tsx button.mine.tsx
+   cp ../node_modules/touchmade/src/buttons/button.tsx button.old.tsx
    ```
 
 4. Install the new version. Go on only when `npm ls touchmade` shows it:
@@ -52,18 +52,25 @@ Update **all** components of the app together. They share files, and a mix of ol
    npm ls touchmade
    ```
 
-5. Take the new files. From version 4 on, one command takes all names:
+5. Only from version 3: move the app's files into the folders of version 4. This also corrects the imports in the folder you are in:
+
+   ```sh
+   npx touchmade move
+   ```
+
+6. Take the new files. From version 4 on, one command takes all names:
 
    ```sh
    npx touchmade add button card --replace
    ```
 
-6. Put the app's changes back into each file from step 3:
+7. Put the app's changes back into each file from step 3:
 
    ```sh
-   git merge-file button.mine.tsx button.old.tsx components/ui/button.tsx
-   mv button.mine.tsx components/ui/button.tsx
+   git merge-file button.mine.tsx button.old.tsx components/ui/buttons/button.tsx
+   mv button.mine.tsx components/ui/buttons/button.tsx
    rm button.old.tsx
    ```
 
-7. Solve what is marked with `<<<<<<<`, if anything. Look through `git diff` for lines of the app that are gone: the commit from step 1 still has them. Then check the types and look at the components.
+8. Solve what is marked with `<<<<<<<`, if anything. Look through `git diff` for lines of the app that are gone: the commit from step 1 still has them. Then correct what the type check finds with the tables of the changelog, and look at the components.
+9. A file of version 3 that still lies directly in `components/ui/` got another name or isn't needed any more. Add the component under its new name and correct its imports. Ask the user before you delete an old file: one there can be theirs.

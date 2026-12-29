@@ -10,9 +10,8 @@ import {
   useState,
 } from 'react'
 import type { ThemeMode } from 'touchmade/theme-toggle'
-
-import { useLatePartsTogether } from '@/docs/late-part'
-import { useWasBuiltAhead } from '@/docs/stage/use-was-built-ahead'
+import { useWasBuiltAhead } from '@/docs/component-page/stage/use-was-built-ahead'
+import { useLatePartsTogether } from '@/docs/window/late-part'
 
 import { happenedInside } from './happened-inside'
 import { loadedRowParts } from './loaded-row-parts'
@@ -166,9 +165,7 @@ export function MovingRow({
 
   function handlePointerEnter(event: PointerEvent<HTMLElement>) {
     // A mouse over the part in the middle isn't over its row.
-    const isOverRow = event.currentTarget.matches(':hover')
-
-    if (event.pointerType == 'mouse' && isOverRow) {
+    if (event.pointerType == 'mouse' && event.currentTarget.matches(':hover')) {
       motionRef.current?.hold('pointed')
     }
   }
@@ -206,8 +203,6 @@ export function MovingRow({
   }
 
   function showPart(part: RowPart, position: number) {
-    const isAwake = awakeColumns.includes(position)
-    const isShownFirst = firstColumns.includes(position)
     const partIndex = parts.indexOf(part)
 
     return (
@@ -215,9 +210,9 @@ export function MovingRow({
         key={part.name}
         chosen={{ side, partIndex }}
         isAwaited={awaited?.side == side && awaited.partIndex == partIndex}
-        isAwake={isAwake}
+        isAwake={awakeColumns.includes(position)}
         isReachable={partIndex == reachableIndex}
-        isShownFirst={isShownFirst}
+        isShownFirst={firstColumns.includes(position)}
         part={part}
         themeMode={themeMode}
       />

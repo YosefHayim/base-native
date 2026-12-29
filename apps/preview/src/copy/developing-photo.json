@@ -90,29 +90,9 @@
       "notes": "160, 240 or 320 wide, and never wider than its place. Default md."
     },
     {
-      "name": "shakeLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the press that shakes. Default Shake the print."
-    },
-    {
-      "name": "developedLabel",
-      "kind": "string",
-      "notes": "Said once when the picture is finished. Default The picture is ready."
-    },
-    {
-      "name": "failedLabel",
-      "kind": "string",
-      "notes": "Shown on the grey surface when the picture failed. Default The picture didn’t come through."
-    },
-    {
-      "name": "retryLabel",
-      "kind": "string",
-      "notes": "Words on the button under it. Default Try again."
-    },
-    {
-      "name": "describeDeveloping",
-      "kind": "(percent: number) => string",
-      "notes": "What follows the label while the picture comes up. Default Still developing, 40 percent."
+      "name": "words",
+      "kind": "Partial<DevelopingPhotoWords>",
+      "notes": "Replace only the words you want: shake, developed, failed, tryAgain and developing. The others stay English."
     },
     {
       "name": "style",

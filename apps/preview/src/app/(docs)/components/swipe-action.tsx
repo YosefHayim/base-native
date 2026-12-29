@@ -1,15 +1,33 @@
 import copy from '@/copy/swipe-action.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SwipeActionPage } from '@/pages/swipe-action-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { swipeActionPlayground } from '@/docs/playgrounds/lists-and-tables/swipe-action'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SwipeActionExamples } from '@/examples/lists-and-tables/swipe-action-examples'
+import { SwipeActionShowcase } from '@/examples/lists-and-tables/swipe-action-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Swipe actions',
+    copy.title,
     '/components/swipe-action',
     copy.description,
   )
 }
 
-export default function SwipeActionRoute() {
-  return <SwipeActionPage />
+export default function SwipeActionPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={swipeActionPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SwipeActionShowcase />}
+      title={copy.title}
+    >
+      <SwipeActionExamples />
+    </ComponentPage>
+  )
 }

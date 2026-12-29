@@ -65,9 +65,9 @@
       "notes": "The name of what is held, for screen readers. Required."
     },
     {
-      "name": "menuLabel",
-      "kind": "string",
-      "notes": "The word on the button for keyboards and screen readers. Default Actions."
+      "name": "words",
+      "kind": "Partial<ThumbMenuWords>",
+      "notes": "Replace only the words you want: actions. The others stay English."
     },
     {
       "name": "disabled",

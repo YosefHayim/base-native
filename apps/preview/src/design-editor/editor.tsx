@@ -3,12 +3,14 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
+import type { AppKit } from '@/app-kit/kit-address'
+import { KitView } from '@/app-kit/kit-view'
+import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
-import { CodeBox } from '@/docs/code-box'
+import { CodeBox } from '@/docs/component-page/code-box'
 
 import { writeDesignCode } from './code'
 import { EveryWord } from './every-word'
-import type { SettingsControl } from './setting-choice'
 import { type DesignSettings, findAdjustedBrand } from './settings'
 import { SettingsBoard } from './settings-board'
 import { SettingsDock } from './settings-dock'
@@ -17,13 +19,33 @@ import { SettingsWall } from './settings-wall'
 import { StickyBox } from './sticky-box'
 import { TextTabs } from './text-tabs'
 
-type EditorView = 'controls' | 'wall' | 'code'
+type EditorView = 'app' | 'controls' | 'wall' | 'code'
+
+interface DesignEditorProps {
+  kit: AppKit
+  onKitChange: (kit: AppKit) => void
+}
 
 const narrowestWindowWithSidePanel = 1180
 
-export function DesignEditor({ settings, onSettingsChange }: SettingsControl) {
+export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
   const looks = useLooks(describeLooks)
-  const [shownView, setShownView] = useState<EditorView>('controls')
+  const [shownView, setShownView] = useState<EditorView>('app')
+  const [wasBoardOpened, setBoardOpened] = useState(false)
+
+  const { settings } = kit
+
+  function handleSettingsChange(nextSettings: DesignSettings) {
+    onKitChange({ ...kit, settings: nextSettings })
+  }
+
+  function handleChooseView(view: EditorView) {
+    setShownView(view)
+
+    if (view == 'controls') {
+      setBoardOpened(true)
+    }
+  }
 
   const viewport = useWindowDimensions()
   const hasSidePanel = viewport.width >= narrowestWindowWithSidePanel
@@ -34,7 +56,7 @@ export function DesignEditor({ settings, onSettingsChange }: SettingsControl) {
         <StickyBox place="side">
           <SettingsPanel
             settings={settings}
-            onSettingsChange={onSettingsChange}
+            onSettingsChange={handleSettingsChange}
           />
         </StickyBox>
       )}
@@ -43,7 +65,7 @@ export function DesignEditor({ settings, onSettingsChange }: SettingsControl) {
         <StickyBox place="top">
           <SettingsDock
             settings={settings}
-            onSettingsChange={onSettingsChange}
+            onSettingsChange={handleSettingsChange}
           />
         </StickyBox>
       )}
@@ -56,15 +78,21 @@ export function DesignEditor({ settings, onSettingsChange }: SettingsControl) {
           <TextTabs
             chosenName={shownView}
             tabs={editorViews}
-            onChoose={setShownView}
+            onChoose={handleChooseView}
           />
           <Text style={looks.line}>{writeAdjustedLine(settings)}</Text>
         </View>
 
-        {/* The board only hides, so what was typed in it is still there. */}
-        <View style={shownView != 'controls' && looks.hidden}>
-          <SettingsBoard settings={settings} />
+        {/* These two only hide, so what was typed or locked is still there. */}
+        <View style={shownView != 'app' && looks.hidden}>
+          <KitView kit={kit} onKitChange={onKitChange} />
         </View>
+
+        {wasBoardOpened && (
+          <View style={shownView != 'controls' && looks.hidden}>
+            <SettingsBoard settings={settings} />
+          </View>
+        )}
 
         {shownView == 'wall' && <SettingsWall settings={settings} />}
 
@@ -88,6 +116,7 @@ export function DesignEditor({ settings, onSettingsChange }: SettingsControl) {
 }
 
 const editorViews: readonly { name: EditorView; title: string }[] = [
+  { name: 'app', title: kitCopy.tab },
   { name: 'controls', title: copy.controlsTab },
   { name: 'wall', title: copy.wallTab },
   { name: 'code', title: copy.codeTab },

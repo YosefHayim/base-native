@@ -154,34 +154,9 @@
       "notes": "Over the whole screen, or inside your page. In a frame a swipe down scrolls the page. Default screen."
     },
     {
-      "name": "closeLabel",
-      "kind": "string",
-      "notes": "The words of the close button. Default Close."
-    },
-    {
-      "name": "pauseLabel",
-      "kind": "string",
-      "notes": "The words of the pause button. Default Pause."
-    },
-    {
-      "name": "playLabel",
-      "kind": "string",
-      "notes": "The same button while the story is paused. Default Play."
-    },
-    {
-      "name": "earlierLabel",
-      "kind": "string",
-      "notes": "The words of the button that goes back. Default Back."
-    },
-    {
-      "name": "laterLabel",
-      "kind": "string",
-      "notes": "The words of the button that goes on. Default Next."
-    },
-    {
-      "name": "formatPlace",
-      "kind": "(slideNumber: number, slideCount: number) => string",
-      "notes": "What a screen reader says for the place, such as 2 of 4."
+      "name": "words",
+      "kind": "Partial<StoryViewerLabels>",
+      "notes": "Replace only the words you want: close, pause, play, previousSlide, nextSlide and slidePlace. The others stay English."
     },
     {
       "name": "style",
@@ -209,14 +184,9 @@
       "notes": "Rings of 56, 72 or 88. Default md."
     },
     {
-      "name": "StoryRings newLabel",
-      "kind": "string",
-      "notes": "Said after the name while a slide is new. Default New."
-    },
-    {
-      "name": "StoryRings seenLabel",
-      "kind": "string",
-      "notes": "Said after the name when all slides were seen. Default Seen."
+      "name": "StoryRings words",
+      "kind": "Partial<StoryViewerLabels>",
+      "notes": "Replace only the words you want: newStory and seenStory. The others stay English."
     },
     {
       "name": "StoryRings style",

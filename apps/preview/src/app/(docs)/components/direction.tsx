@@ -1,15 +1,33 @@
 import copy from '@/copy/direction.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { DirectionPage } from '@/pages/direction-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { directionPlayground } from '@/docs/playgrounds/design/direction'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DirectionExamples } from '@/examples/design/direction-examples'
+import { DirectionShowcase } from '@/examples/design/direction-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Direction',
+    copy.title,
     '/components/direction',
     copy.description,
   )
 }
 
-export default function DirectionRoute() {
-  return <DirectionPage />
+export default function DirectionPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={directionPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DirectionShowcase />}
+      title={copy.title}
+    >
+      <DirectionExamples />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/thumb-menu.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ThumbMenuPage } from '@/pages/thumb-menu-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { thumbMenuPlayground } from '@/docs/playgrounds/buttons/thumb-menu'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ThumbMenuExamples } from '@/examples/buttons/thumb-menu-examples'
+import { ThumbMenuShowcase } from '@/examples/buttons/thumb-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Thumb menu',
+    copy.title,
     '/components/thumb-menu',
     copy.description,
   )
 }
 
-export default function ThumbMenuRoute() {
-  return <ThumbMenuPage />
+export default function ThumbMenuPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={thumbMenuPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ThumbMenuShowcase />}
+      title={copy.title}
+    >
+      <ThumbMenuExamples />
+    </ComponentPage>
+  )
 }

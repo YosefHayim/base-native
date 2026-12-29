@@ -18,7 +18,7 @@
   "guestsLabel": "Invite to the May 14 tasting",
   "guests": ["noa@harborwine.com", "daniel@harborwine.com"],
   "limitName": "Three at most",
-  "limitApi": "maxTags={3}\nlimitMessage",
+  "limitApi": "maxTags={3}\nwords={{ listIsFull: … }}",
   "limitLabel": "Top skills",
   "limitTags": ["Pottery", "Glazing", "Firing"],
   "limitWords": "Three skills are enough. Remove one to add another.",
@@ -35,7 +35,7 @@
   "languageTitle": "Another language",
   "languageNote": "Every word can be replaced, and the field follows the reading direction.",
   "languageName": "Hebrew, right to left",
-  "languageApi": "doubleMessage\nremoveLabel",
+  "languageApi": "words={{ alreadyOnList: …, removeTag: … }}",
   "languageLabel": "מצרכים",
   "languagePlaceholder": "עגבניות, בצל",
   "languageTags": ["עגבניות", "בזיליקום", "שמן זית"],
@@ -86,19 +86,9 @@
       "notes": "Default false. Draws the red border."
     },
     {
-      "name": "doubleMessage",
-      "kind": "(tag: string) => string",
-      "notes": "What to say when the tag is already there. Capitals make no difference."
-    },
-    {
-      "name": "limitMessage",
-      "kind": "string",
-      "notes": "What to say when maxTags is reached."
-    },
-    {
-      "name": "removeLabel",
-      "kind": "(tag: string) => string",
-      "notes": "What a screen reader says for the cross on a tag. Default Remove and the tag."
+      "name": "words",
+      "kind": "Partial<TagsInputWords>",
+      "notes": "Replace only the words you want: alreadyOnList, listIsFull and removeTag. The others stay English."
     },
     {
       "name": "style",

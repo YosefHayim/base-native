@@ -5,7 +5,7 @@ import { type PurposeId, purposeIds } from './purposes'
 export type GivenAnswer = 'no' | 'ok' | 'some'
 
 // What the banner shows, one after the other.
-export type ConsentStep = 'question' | 'answered' | 'support' | 'leaving'
+export type ConsentStep = 'question' | 'answered' | 'leaving'
 
 export type Consent = ReturnType<typeof useConsent>
 
@@ -15,8 +15,6 @@ interface ConsentSettings {
   // out that changes nothing.
   isReopened: boolean
   onAnswer: (acceptedIds: readonly PurposeId[]) => void
-  // Says whether this is the one moment to ask for support.
-  takeSupportMoment: () => boolean
 }
 
 // What a visitor can do with the banner. Nothing is accepted before somebody
@@ -25,7 +23,6 @@ export function useConsent({
   savedIds,
   isReopened,
   onAnswer,
-  takeSupportMoment,
 }: ConsentSettings) {
   const [step, setStep] = useState<ConsentStep>('question')
   const [answer, setAnswer] = useState<GivenAnswer | null>(null)
@@ -84,17 +81,6 @@ export function useConsent({
     setStep('leaving')
   }
 
-  // There was time to read what the banner says now.
-  function goOn() {
-    if (step == 'answered' && answer == 'ok' && takeSupportMoment()) {
-      setStep('support')
-
-      return
-    }
-
-    close()
-  }
-
   return {
     step,
     answer,
@@ -106,7 +92,6 @@ export function useConsent({
     saveChoice,
     toggleSettings,
     togglePurpose,
-    goOn,
     close,
   }
 }

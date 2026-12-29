@@ -1,0 +1,143 @@
+{
+  "title": "Address book",
+  "description": "Saved addresses to pick, change and remove, each written as its own country writes it. There is always one default.",
+  "sampleLabel": "Send to",
+  "home": {
+    "name": "Home",
+    "lines": ["Noa Lindqvist", "Lindenstraße 14", "10969 Berlin", "Germany"]
+  },
+  "office": {
+    "name": "Office",
+    "lines": [
+      "Hanabi Studio, 4F",
+      "1-9-1 Marunouchi, Chiyoda-ku",
+      "Tokyo 100-0005",
+      "Japan"
+    ]
+  },
+  "parents": {
+    "name": "Mum and Dad",
+    "lines": ["12 Orchard Lane", "Galway", "H91 E2K3", "Ireland"]
+  },
+  "cabin": {
+    "name": "Cabin",
+    "lines": ["Fjellveien 3", "9170 Longyearbyen", "Svalbard"],
+    "problem": "We don’t deliver there yet"
+  },
+  "longOne": {
+    "name": "The summer house of Aunt Wilhelmina and Uncle Bartholomew",
+    "lines": [
+      "Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch",
+      "Isle of Anglesey, second gate after the old railway station",
+      "LL61 5UJ",
+      "United Kingdom"
+    ]
+  },
+  "chooseTitle": "Choosing",
+  "chooseNote": "The three dots open what can be done with an address. Each handler brings its own button.",
+  "allName": "Three countries",
+  "allApi": "onEditPress={…}\nonRemove={…}",
+  "blockedName": "Somewhere you don’t deliver",
+  "blockedApi": "problem: '…'",
+  "plainName": "Only choose",
+  "plainApi": "addresses={…}",
+  "longName": "Very long words",
+  "longApi": "lines: […]",
+  "emptyName": "No addresses yet",
+  "emptyApi": "addresses={[]}\nonAddPress={…}",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "hebrewLabel": "לאן לשלוח",
+  "hebrewHome": {
+    "name": "בית",
+    "lines": ["נועה לוי", "רחוב הגפן 14, דירה 3", "חיפה 3295014"]
+  },
+  "hebrewWords": {
+    "add": "הוספת כתובת",
+    "defaultAddress": "ברירת מחדל",
+    "edit": "עריכה",
+    "makeDefault": "הפיכה לברירת מחדל",
+    "remove": "הסרה",
+    "undo": "ביטול",
+    "empty": "אין עדיין כתובות שמורות",
+    "notRemoved": "לא הצלחנו להסיר את הכתובת. נסו שוב."
+  },
+  "hebrewRemoved": "הכתובת {name} הוסרה.",
+  "hebrewNextDefault": "ברירת המחדל עכשיו: {name}.",
+  "hebrewMore": "עוד אפשרויות: {name}",
+  "installCommand": "npx touchmade add address-book",
+  "manualImport": "import { AddressBook } from 'touchmade/address-book'",
+  "codeSample": "import { useState } from 'react'\nimport { AddressBook, type SavedAddress } from 'touchmade/address-book'\n\n// The lines stand as the country writes them. Your server keeps the parts.\nconst addresses: SavedAddress[] = [\n  {\n    id: 'home',\n    name: 'Home',\n    lines: ['Lindenstraße 14', '10969 Berlin', 'Germany'],\n  },\n  {\n    id: 'parents',\n    name: 'Mum and Dad',\n    lines: ['12 Orchard Lane', 'Galway', 'H91 E2K3', 'Ireland'],\n  },\n]\n\nasync function removeAddress(addressId: string) {\n  await fetch(`https://example.com/addresses/${addressId}`, {\n    method: 'DELETE',\n  })\n}\n\nexport function DeliveryAddress() {\n  const [addressId, setAddressId] = useState<string | null>('home')\n  const [defaultId, setDefaultId] = useState<string | null>('home')\n\n  return (\n    <AddressBook\n      addresses={addresses}\n      defaultAddressId={defaultId}\n      value={addressId}\n      onDefaultAddressChange={setDefaultId}\n      onRemove={removeAddress}\n      onValueChange={setAddressId}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "addresses",
+      "kind": "SavedAddress[]",
+      "notes": "id, name, and the lines in the order of their country. Nothing is reordered and no line is expected. With a problem, such as a country you don't deliver to, it can't be chosen. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the address for this order, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The address that is chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(addressId: string | null) => void",
+      "notes": "Runs when an address is chosen, and with null when the chosen one is removed. A parcel never moves to another address by itself."
+    },
+    {
+      "name": "defaultAddressId",
+      "kind": "string | null",
+      "notes": "The address that new orders start with. When it is not among the addresses, the first one is the default."
+    },
+    {
+      "name": "onDefaultAddressChange",
+      "kind": "(addressId: string | null) => void",
+      "notes": "Shows Make default. Also runs when the default is removed: with the first address left, or with null after the last one."
+    },
+    {
+      "name": "onAddPress",
+      "kind": "() => void",
+      "notes": "Shows a last row that adds an address. Open your form here."
+    },
+    {
+      "name": "onEditPress",
+      "kind": "(addressId: string) => void",
+      "notes": "Shows Edit for each address. Open your form with it."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(addressId: string) => Promise<void> | void",
+      "notes": "Shows Remove. Runs once the time to undo is over, or when the screen is left before. If it fails, the address comes back."
+    },
+    {
+      "name": "undoSeconds",
+      "kind": "number",
+      "notes": "How long a removed address can be brought back. Default 8, and ten times as long with a screen reader."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the addresses. Default Send to."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<AddressBookWords>",
+      "notes": "Other words for add, defaultAddress, edit, makeDefault, remove, undo, empty, notRemoved, removed, nextDefault and moreFor."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

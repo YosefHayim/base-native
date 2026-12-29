@@ -1,15 +1,33 @@
 import copy from '@/copy/run-splits.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { RunSplitsPage } from '@/pages/run-splits-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { runSplitsPlayground } from '@/docs/playgrounds/maps-and-places/run-splits'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RunSplitsExamples } from '@/examples/maps-and-places/run-splits-examples'
+import { RunSplitsShowcase } from '@/examples/maps-and-places/run-splits-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Run splits',
+    copy.title,
     '/components/run-splits',
     copy.description,
   )
 }
 
-export default function RunSplitsRoute() {
-  return <RunSplitsPage />
+export default function RunSplitsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={runSplitsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<RunSplitsShowcase />}
+      title={copy.title}
+    >
+      <RunSplitsExamples />
+    </ComponentPage>
+  )
 }

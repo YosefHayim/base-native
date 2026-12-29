@@ -1,15 +1,33 @@
 import copy from '@/copy/hover-card.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { HoverCardPage } from '@/pages/hover-card-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { hoverCardPlayground } from '@/docs/playgrounds/overlays/hover-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HoverCardExamples } from '@/examples/overlays/hover-card-examples'
+import { HoverCardShowcase } from '@/examples/overlays/hover-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Hover card',
+    copy.title,
     '/components/hover-card',
     copy.description,
   )
 }
 
-export default function HoverCardRoute() {
-  return <HoverCardPage />
+export default function HoverCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={hoverCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<HoverCardShowcase />}
+      title={copy.title}
+    >
+      <HoverCardExamples />
+    </ComponentPage>
+  )
 }

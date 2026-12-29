@@ -1,15 +1,33 @@
 import copy from '@/copy/mini-player.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { MiniPlayerPage } from '@/pages/mini-player-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { miniPlayerPlayground } from '@/docs/playgrounds/media/mini-player'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MiniPlayerExamples } from '@/examples/media/mini-player-examples'
+import { MiniPlayerShowcase } from '@/examples/media/mini-player-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Mini player',
+    copy.title,
     '/components/mini-player',
     copy.description,
   )
 }
 
-export default function MiniPlayerRoute() {
-  return <MiniPlayerPage />
+export default function MiniPlayerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={miniPlayerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MiniPlayerShowcase />}
+      title={copy.title}
+    >
+      <MiniPlayerExamples />
+    </ComponentPage>
+  )
 }

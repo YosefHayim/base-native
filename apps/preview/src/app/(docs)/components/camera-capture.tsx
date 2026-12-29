@@ -1,15 +1,33 @@
 import copy from '@/copy/camera-capture.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CameraCapturePage } from '@/pages/camera-capture-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { cameraCapturePlayground } from '@/docs/playgrounds/media/camera-capture'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CameraCaptureExamples } from '@/examples/media/camera-capture-examples'
+import { CameraCaptureShowcase } from '@/examples/media/camera-capture-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Camera capture',
+    copy.title,
     '/components/camera-capture',
     copy.description,
   )
 }
 
-export default function CameraCaptureRoute() {
-  return <CameraCapturePage />
+export default function CameraCapturePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={cameraCapturePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CameraCaptureShowcase />}
+      title={copy.title}
+    >
+      <CameraCaptureExamples />
+    </ComponentPage>
+  )
 }

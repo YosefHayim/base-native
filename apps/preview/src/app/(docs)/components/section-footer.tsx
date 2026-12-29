@@ -1,15 +1,33 @@
 import copy from '@/copy/section-footer.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SectionFooterPage } from '@/pages/section-footer-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sectionFooterPlayground } from '@/docs/playgrounds/layout/section-footer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SectionFooterExamples } from '@/examples/layout/section-footer-examples'
+import { SectionFooterShowcase } from '@/examples/layout/section-footer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Section footer',
+    copy.title,
     '/components/section-footer',
     copy.description,
   )
 }
 
-export default function SectionFooterRoute() {
-  return <SectionFooterPage />
+export default function SectionFooterPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={sectionFooterPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SectionFooterShowcase />}
+      title={copy.title}
+    >
+      <SectionFooterExamples />
+    </ComponentPage>
+  )
 }

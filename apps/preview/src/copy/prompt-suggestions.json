@@ -105,6 +105,11 @@
       "notes": "Nothing can be pressed, for example while an answer is written. Off by default."
     },
     {
+      "name": "words",
+      "kind": "Partial<WordsOfControls['promptSuggestions']>",
+      "notes": "Replace the word: suggestionList."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a margin."

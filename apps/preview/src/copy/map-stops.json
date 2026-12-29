@@ -124,8 +124,8 @@
       "notes": "Writes a time of the day. Default 14:05."
     },
     {
-      "name": "labels",
-      "kind": "Partial<MapStopsLabels>",
+      "name": "words",
+      "kind": "Partial<MapStopsWords>",
       "notes": "All other words: count, ends, tooLate, closes, away, list, showList, hideList, moveUp, moveDown and describeMove. English by default."
     },
     {

@@ -1,15 +1,33 @@
 import copy from '@/copy/filter-bar.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { FilterBarPage } from '@/pages/filter-bar-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { filterBarPlayground } from '@/docs/playgrounds/choices/filter-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FilterBarExamples } from '@/examples/choices/filter-bar-examples'
+import { FilterBarShowcase } from '@/examples/choices/filter-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Filter bar',
+    copy.title,
     '/components/filter-bar',
     copy.description,
   )
 }
 
-export default function FilterBarRoute() {
-  return <FilterBarPage />
+export default function FilterBarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={filterBarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FilterBarShowcase />}
+      title={copy.title}
+    >
+      <FilterBarExamples />
+    </ComponentPage>
+  )
 }

@@ -8,7 +8,7 @@ import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 import { WelcomeScreen } from 'touchmade/welcome-screen'
 import words from '@/copy/pricing.json'
-import { exampleApp } from '@/docs/example-app'
+import { exampleApp } from '@/docs/example-apps/example-app'
 import { pickPlace } from '@/pricing/pick-place'
 import { AppIcon, IconPattern } from './app-icon'
 import { FactLine, phoneInsets, Sheet } from './screen-parts'
@@ -90,7 +90,6 @@ function FreeTimesPicture() {
   return (
     <View style={looks.times}>
       {shownTimes.map(function showTime(time) {
-        const isTaken = takenTimes.includes(time)
         const isChosen = time == chosenTime
 
         return (
@@ -98,7 +97,7 @@ function FreeTimesPicture() {
             <Text
               style={[
                 looks.timeWords,
-                isTaken && looks.takenWords,
+                takenTimes.includes(time) && looks.takenWords,
                 isChosen && looks.chosenWords,
               ]}
             >

@@ -33,7 +33,7 @@
   "quoteTitle": "The quote",
   "quoteNote": "ReplyQuote stands above the field, and inside the message that was sent.",
   "fieldQuoteName": "Above the field",
-  "fieldQuoteApi": "<ReplyQuote message={reply} onClose={forget} />",
+  "fieldQuoteApi": "<ReplyQuote message={reply} onRemove={forget} />",
   "bubbleQuoteName": "In a message",
   "bubbleQuoteApi": "<ReplyQuote message={reply} variant=\"primary\" />",
   "quotedName": "Noa",
@@ -41,7 +41,7 @@
   "sentText": "Lunch first, always",
   "installCommand": "npx touchmade add swipe-reply",
   "manualImport": "import { ReplyQuote, SwipeReply } from 'touchmade/swipe-reply'",
-  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Bubble, BubbleContent } from 'touchmade/bubble'\nimport { ChatInput } from 'touchmade/chat-input'\nimport {\n  type QuotedMessage,\n  ReplyQuote,\n  SwipeReply,\n} from 'touchmade/swipe-reply'\n\nconst message = { name: 'Noa', text: 'Museum opens at ten' }\n\nexport function Chat() {\n  const [reply, setReply] = useState<QuotedMessage | null>(null)\n\n  function startReply() {\n    setReply(message)\n  }\n\n  function forgetReply() {\n    setReply(null)\n  }\n\n  return (\n    <View>\n      <SwipeReply label=\"Reply to Noa\" onReply={startReply}>\n        <Bubble variant=\"muted\">\n          <BubbleContent>{message.text}</BubbleContent>\n        </Bubble>\n      </SwipeReply>\n\n      <ReplyQuote message={reply} onClose={forgetReply} />\n      <ChatInput onSend={forgetReply} />\n    </View>\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Bubble, BubbleContent } from 'touchmade/bubble'\nimport { ChatInput } from 'touchmade/chat-input'\nimport {\n  type QuotedMessage,\n  ReplyQuote,\n  SwipeReply,\n} from 'touchmade/swipe-reply'\n\nconst message = { name: 'Noa', text: 'Museum opens at ten' }\n\nexport function Chat() {\n  const [reply, setReply] = useState<QuotedMessage | null>(null)\n\n  function startReply() {\n    setReply(message)\n  }\n\n  function forgetReply() {\n    setReply(null)\n  }\n\n  return (\n    <View>\n      <SwipeReply label=\"Reply to Noa\" onReply={startReply}>\n        <Bubble variant=\"muted\">\n          <BubbleContent>{message.text}</BubbleContent>\n        </Bubble>\n      </SwipeReply>\n\n      <ReplyQuote message={reply} onRemove={forgetReply} />\n      <ChatInput onSend={forgetReply} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -104,14 +104,14 @@
       "notes": "Makes the quote a button, to go to the message it came from."
     },
     {
-      "name": "ReplyQuote onClose",
+      "name": "ReplyQuote onRemove",
       "kind": "() => void",
       "notes": "Shows a cross, for somebody who doesn’t want to answer it after all."
     },
     {
-      "name": "ReplyQuote closeLabel",
-      "kind": "string",
-      "notes": "What the cross says to a screen reader. Default Do not reply to this."
+      "name": "ReplyQuote words",
+      "kind": "Partial<SwipeReplyWords>",
+      "notes": "Replace only the words you want: stopReplying. The others stay English."
     },
     {
       "name": "ReplyQuote style",

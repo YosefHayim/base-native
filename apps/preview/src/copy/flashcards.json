@@ -108,7 +108,7 @@
       "notes": "Height of a card. Default 280."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<FlashcardsWords>",
       "notes": "Other words for the buttons and the summary."
     },

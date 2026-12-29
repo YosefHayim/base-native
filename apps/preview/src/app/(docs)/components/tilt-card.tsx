@@ -1,15 +1,33 @@
 import copy from '@/copy/tilt-card.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TiltCardPage } from '@/pages/tilt-card-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tiltCardPlayground } from '@/docs/playgrounds/motion/tilt-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TiltCardExamples } from '@/examples/motion/tilt-card-examples'
+import { TiltCardShowcase } from '@/examples/motion/tilt-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Tilt card',
+    copy.title,
     '/components/tilt-card',
     copy.description,
   )
 }
 
-export default function TiltCardRoute() {
-  return <TiltCardPage />
+export default function TiltCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tiltCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TiltCardShowcase />}
+      title={copy.title}
+    >
+      <TiltCardExamples />
+    </ComponentPage>
+  )
 }

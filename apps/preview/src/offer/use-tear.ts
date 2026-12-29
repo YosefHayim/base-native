@@ -4,7 +4,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 import { readPull, readPullProgress } from 'touchmade/tear-ticket-paper'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
@@ -30,9 +30,7 @@ const RESISTANCE = 0.25
 
 export function useTear({ stage, canTear, onTornByHand }: TearRequest) {
   const timeScale = useTimeScale()
-  const [motion] = useState(function createMotion() {
-    return new Animated.Value(0)
-  })
+  const motion = useAnimatedValue(0)
   const [progress, setProgress] = useState(0)
   const [isHeld, setIsHeld] = useState(false)
   const grab = useRef<Grab | null>(null)

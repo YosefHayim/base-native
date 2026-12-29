@@ -1,15 +1,33 @@
 import copy from '@/copy/one-line.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { OneLinePage } from '@/pages/one-line-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { oneLinePlayground } from '@/docs/playgrounds/ai/one-line'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { OneLineExamples } from '@/examples/ai/one-line-examples'
+import { OneLineShowcase } from '@/examples/ai/one-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'One line',
+    copy.title,
     '/components/one-line',
     copy.description,
   )
 }
 
-export default function OneLineRoute() {
-  return <OneLinePage />
+export default function OneLinePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={oneLinePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<OneLineShowcase />}
+      title={copy.title}
+    >
+      <OneLineExamples />
+    </ComponentPage>
+  )
 }

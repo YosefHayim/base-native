@@ -8,11 +8,11 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { availableParallelism } from 'node:os'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parentPort, Worker, workerData } from 'node:worker_threads'
 
-import { listComponentFiles } from './src/add-component.mjs'
+import { listComponentFiles } from './src/component-files.mjs'
 
 const kitFolder = dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)
@@ -126,7 +126,7 @@ function checkApps({ copiesFolder, configFile, apps }) {
       .getSourceFiles()
       .filter(function isForgotten({ fileName }) {
         return (
-          dirname(fileName) == copiesFolder &&
+          fileName.startsWith(join(copiesFolder, sep)) &&
           copiedFiles.includes(fileName) == false
         )
       })

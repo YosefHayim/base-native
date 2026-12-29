@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { builtFolder } from './open-built-site.mjs'
 
 export const NOINDEX_TAG = '<meta name="robots" content="noindex">'

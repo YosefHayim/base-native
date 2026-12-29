@@ -8,7 +8,7 @@
   "fullName": "A full day leads to the next free one",
   "fullApi": "slots={[{ start, taken: true }]}",
   "loadingName": "While the times load",
-  "loadingApi": "<TimeSlots loading minDate={first} maxDate={last} />",
+  "loadingApi": "<TimeSlots busy minDate={first} maxDate={last} />",
   "failedName": "The times didn't load",
   "failedApi": "<TimeSlots failed onTryAgain={loadAgain} />",
   "showcaseTitle": "Portuguese with Inês Duarte",
@@ -70,7 +70,7 @@
   "answers": {
     "goodFor": "Your server knows which times are still free, for a haircut or for viewing a flat, and people take one of them. They see under each day if there's room in the morning, the afternoon or the evening, and a full day leads them to the next free time.",
     "betterElsewhere": "When every time is fine, like for a reminder, a `Date picker` is less to look at. To show meetings of different lengths next to each other you need the `Event calendar`. And it doesn't reserve anything. Two people can press the same time in the same second, so your server has to check once more when the booking comes in.",
-    "realData": "Every slot carries the moment it starts. Send that from the server with its zone, like `2027-03-16T08:00:00Z`, and the component writes it in the time zone of the phone or in the one you choose. Set `loading` until the times are there. If you load day by day, use `onDayChange` to fetch the next day and set `minDate` and `maxDate`, otherwise the row of days ends at the last slot you have loaded.",
+    "realData": "Every slot carries the moment it starts. Send that from the server with its zone, like `2027-03-16T08:00:00Z`, and the component writes it in the time zone of the phone or in the one you choose. Set `busy` until the times are there. If you load day by day, use `onDayChange` to fetch the next day and set `minDate` and `maxDate`, otherwise the row of days ends at the last slot you have loaded.",
     "realDataCode": "import type { TimeSlot } from 'touchmade/time-slots'\n\ninterface FreeTime {\n  startsAt: string\n  placesLeft: number\n}\n\nexport function toSlot({ startsAt, placesLeft }: FreeTime): TimeSlot {\n  return { start: new Date(startsAt), left: placesLeft }\n}",
     "links": {
       "Date picker": "/components/date-picker",
@@ -139,7 +139,7 @@
       "notes": "By default the usual clock of the language."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Shows grey times instead of real ones. false by default."
     },
@@ -154,7 +154,7 @@
       "notes": "Adds a button to load the times again."
     },
     {
-      "name": "labels",
+      "name": "words",
       "kind": "Partial<TimeSlotsWords>",
       "notes": "Other words, such as morning or nextFree. The app's words by default."
     },

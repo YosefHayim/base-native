@@ -7,10 +7,10 @@ import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 const phone = { width: 390, height: 844 }
 
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
-const MOST_KILOBYTES_OF_SCRIPTS = 800
+const MOST_KILOBYTES_OF_SCRIPTS = 680
 // The phone at the top of a screen page is a small app of up to 12 screens, and
-// it can be used at once.
-const MOST_KILOBYTES_WITH_AN_APP = 950
+// it can be used at once. The design page shows a whole studio at work.
+const MOST_KILOBYTES_WITH_AN_APP = 880
 const SCREEN_PAGE_ENDING = '-screen'
 
 const SCRIPT_START = '<script defer="" src="'
@@ -78,13 +78,13 @@ function pickLimit(componentName) {
   return MOST_KILOBYTES_OF_SCRIPTS
 }
 
-// A script is named after the page or the sample it starts with, and ends with
+// A script is named after the page or the card picture it starts with, and ends with
 // letters and numbers that change with every build.
 function readScriptName(address) {
   const fileName = address.split('/').at(-1)
   const nameParts = fileName.split('-').slice(0, -1)
 
-  return nameParts.join('-').replace('-sample', '')
+  return nameParts.join('-').replace('-card-picture', '')
 }
 
 async function openPage(path) {
@@ -106,9 +106,9 @@ async function openPage(path) {
 
 // React leaves its marks on every element that it looks after. A picture from
 // the build has none.
-function countAwakeSamples() {
+function countAwakeCardPictures() {
   const samples = document.querySelectorAll(
-    '#similar-components [data-testid=gallery-sample] > *',
+    '#similar-components [data-testid=gallery-card-picture] > *',
   )
 
   return [...samples].filter(function isAwake(sample) {
@@ -142,13 +142,20 @@ function describePageWeight() {
     expect(heavyPages).toEqual([])
   }, 60000)
 
-  test.each(['index', 'components', 'why', 'pricing'])(
-    'the page %s stays below the limit too',
-    async function staysLight(path) {
+  test.each([
+    ['index', MOST_KILOBYTES_OF_SCRIPTS],
+    ['components', MOST_KILOBYTES_OF_SCRIPTS],
+    ['why', MOST_KILOBYTES_OF_SCRIPTS],
+    ['pricing', MOST_KILOBYTES_OF_SCRIPTS],
+    ['getting-started', MOST_KILOBYTES_OF_SCRIPTS],
+    ['design', MOST_KILOBYTES_WITH_AN_APP],
+  ])(
+    'the page %s stays below its limit of %i KB too',
+    async function staysLight(path, limit) {
       const { kilobytes, scriptCount } = await measurePage(path)
 
       expect(scriptCount).toBeGreaterThan(0)
-      expect(kilobytes).toBeLessThan(MOST_KILOBYTES_OF_SCRIPTS)
+      expect(kilobytes).toBeLessThan(limit)
     },
   )
 
@@ -175,14 +182,14 @@ function describePageWeight() {
     const similar = page.locator('#similar-components')
     const { height } = await similar.boundingBox()
 
-    expect(await page.evaluate(countAwakeSamples)).toBe(0)
+    expect(await page.evaluate(countAwakeCardPictures)).toBe(0)
 
     for (const link of await similar.getByRole('link').all()) {
       await link.scrollIntoViewIfNeeded()
     }
     await expect
       .poll(function countAwake() {
-        return page.evaluate(countAwakeSamples)
+        return page.evaluate(countAwakeCardPictures)
       })
       .toBe(4)
     expect((await similar.boundingBox()).height).toBe(height)
@@ -209,7 +216,7 @@ function describePageWeight() {
     })
     await expect
       .poll(function countAwake() {
-        return page.evaluate(countAwakeSamples)
+        return page.evaluate(countAwakeCardPictures)
       })
       .toBeGreaterThan(0)
 
@@ -221,7 +228,7 @@ function describePageWeight() {
     await page.close()
   }, 30000)
 
-  test('the way to all components ends once the first of them are there', async function showsFirstSamples() {
+  test('the way to all components ends once the first of them are there', async function showsFirstCardPictures() {
     const { page } = await openPage('/components/button')
 
     await page.evaluate(function pressLink() {
@@ -231,7 +238,9 @@ function describePageWeight() {
 
     const emptyCards = await page.evaluate(function countEmptyCards() {
       const samples = [
-        ...document.querySelectorAll('#docs-page [data-testid=gallery-sample]'),
+        ...document.querySelectorAll(
+          '#docs-page [data-testid=gallery-card-picture]',
+        ),
       ]
 
       return samples.slice(0, 9).filter(function isEmpty(sample) {

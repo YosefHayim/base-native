@@ -1,15 +1,33 @@
 import copy from '@/copy/rotating-words.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { RotatingWordsPage } from '@/pages/rotating-words-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { rotatingWordsPlayground } from '@/docs/playgrounds/motion/rotating-words'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RotatingWordsExamples } from '@/examples/motion/rotating-words-examples'
+import { RotatingWordsShowcase } from '@/examples/motion/rotating-words-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Rotating words',
+    copy.title,
     '/components/rotating-words',
     copy.description,
   )
 }
 
-export default function RotatingWordsRoute() {
-  return <RotatingWordsPage />
+export default function RotatingWordsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={rotatingWordsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<RotatingWordsShowcase />}
+      title={copy.title}
+    >
+      <RotatingWordsExamples />
+    </ComponentPage>
+  )
 }

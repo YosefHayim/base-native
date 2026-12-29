@@ -1,11 +1,33 @@
 import copy from '@/copy/bubble.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { BubblePage } from '@/pages/bubble-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { bubblePlayground } from '@/docs/playgrounds/chat/bubble'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BubbleExamples } from '@/examples/chat/bubble-examples'
+import { BubbleShowcase } from '@/examples/chat/bubble-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Bubble', '/components/bubble', copy.description)
+  return writeControlMetadata(
+    copy.title,
+    '/components/bubble',
+    copy.description,
+  )
 }
 
-export default function BubbleRoute() {
-  return <BubblePage />
+export default function BubblePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={bubblePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BubbleShowcase />}
+      title={copy.title}
+    >
+      <BubbleExamples />
+    </ComponentPage>
+  )
 }

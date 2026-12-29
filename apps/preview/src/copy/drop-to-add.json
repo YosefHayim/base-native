@@ -1,0 +1,166 @@
+{
+  "title": "Drop to add",
+  "description": "A list with a plus that you drag to where the new row belongs. A gap opens, and the plus grows into the row.",
+  "showcase": {
+    "heading": "Saturday in Ghent",
+    "line": "What do we do first?",
+    "listLabel": "Plans for Saturday",
+    "hint": "Drag the plus between two plans",
+    "again": "First plan",
+    "start": [
+      {
+        "id": "market",
+        "label": "Flower market",
+        "description": "Until 13:00"
+      },
+      {
+        "id": "boat",
+        "label": "Boat on the canal",
+        "description": "40 minutes"
+      },
+      {
+        "id": "dinner",
+        "label": "Dinner at Oona",
+        "description": "Table for 4"
+      }
+    ],
+    "ideas": [
+      {
+        "id": "waffles",
+        "label": "Waffles by the bridge",
+        "description": "Short queue"
+      },
+      {
+        "id": "tower",
+        "label": "Climb the belfry",
+        "description": "254 steps"
+      },
+      { "id": "books", "label": "Second-hand books", "description": "Quiet" }
+    ]
+  },
+  "sample": {
+    "label": "Packing list",
+    "items": [
+      { "id": "charger", "label": "Charger" },
+      { "id": "raincoat", "label": "Raincoat" }
+    ]
+  },
+  "listTitle": "List",
+  "listNote": "createItem makes the new row, and the list puts it where the plus was let go.",
+  "newRow": "New row",
+  "plainName": "Plain rows",
+  "plainApi": "createItem={createRow}",
+  "plainLabel": "Shopping",
+  "plainItems": [
+    { "id": "bread", "label": "Rye bread" },
+    { "id": "pears", "label": "Four pears", "description": "The green ones" },
+    { "id": "oil", "label": "Olive oil" }
+  ],
+  "emptyName": "Empty",
+  "emptyApi": "emptyLabel=\"No chores yet\"",
+  "emptyLabel": "No chores yet",
+  "emptyListLabel": "Chores",
+  "ownName": "Your own rows",
+  "ownApi": "renderItem={drawSong}",
+  "ownLabel": "Songs for the drive",
+  "songs": [
+    { "id": "harbour", "label": "Slow Harbour", "length": "3:42" },
+    { "id": "lanterns", "label": "Paper Lanterns", "length": "4:05" }
+  ],
+  "newSong": "Copper Rain",
+  "newSongLength": "3:31",
+  "longName": "Long words",
+  "longApi": "items={longItems}",
+  "longLabel": "Notes",
+  "longItems": [
+    {
+      "id": "lease",
+      "label": "Ask the landlord whether the new lease still includes the cellar and both bicycle places",
+      "description": "Before the first of March"
+    },
+    { "id": "word", "label": "Donaudampfschifffahrtsgesellschaft" }
+  ],
+  "stateTitle": "State",
+  "stateNote": "A press on the plus opens a gap at the end. Press a row to add above it, or the plus again.",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Closed list",
+  "disabledItems": [
+    { "id": "one", "label": "Opening words" },
+    { "id": "two", "label": "Results of the vote" }
+  ],
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlLabel": "קניות",
+  "rtlHint": "גוררים את הפלוס למקום הנכון",
+  "rtlNew": "שורה חדשה",
+  "rtlItems": [
+    { "id": "bread", "label": "לחם שיפון" },
+    { "id": "pears", "label": "ארבעה אגסים", "description": "הירוקים" }
+  ],
+  "installCommand": "npx touchmade add drop-to-add",
+  "manualImport": "import { DropToAdd } from 'touchmade/drop-to-add'",
+  "codeSample": "import { useState } from 'react'\nimport { DropToAdd } from 'touchmade/drop-to-add'\n\nconst firstPlans = [\n  { id: 'market', label: 'Flower market' },\n  { id: 'boat', label: 'Boat on the canal' },\n]\n\nexport function SaturdayPlans() {\n  const [plans, setPlans] = useState(firstPlans)\n\n  function createPlan() {\n    return { id: `plan-${plans.length + 1}`, label: 'New plan' }\n  }\n\n  return (\n    <DropToAdd\n      createItem={createPlan}\n      items={plans}\n      label=\"Saturday\"\n      onItemsChange={setPlans}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "createItem",
+      "kind": "(place: { index: number; items: Item[] }) => Item",
+      "notes": "Makes the new row when the plus has landed. Its id has to be new. The list puts it into the gap. Required."
+    },
+    {
+      "name": "items",
+      "kind": "DropToAddItem[]",
+      "notes": "The rows, each with an id, a label and a description if you like, when your app keeps them."
+    },
+    {
+      "name": "defaultItems",
+      "kind": "DropToAddItem[]",
+      "notes": "The rows at the start, when the list keeps them. Empty by default."
+    },
+    {
+      "name": "onItemsChange",
+      "kind": "(items: Item[]) => void",
+      "notes": "Runs with all rows once a new one is in."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when the plus is carried and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the list. Required."
+    },
+    {
+      "name": "renderItem",
+      "kind": "(item: Item) => ReactNode",
+      "notes": "What stands in a row instead of its label."
+    },
+    {
+      "name": "addLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the plus. Default Add a row."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "The words beside the plus."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "The words in a list without rows. Default Nothing here yet."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the plus where it is. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

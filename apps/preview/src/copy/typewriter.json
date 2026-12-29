@@ -72,7 +72,7 @@
       "notes": "How fast it types. Default 28. Erasing is twice as fast."
     },
     {
-      "name": "onEnd",
+      "name": "onFinish",
       "kind": "() => void",
       "notes": "Runs once, when the last letter is there. Never with loop."
     },

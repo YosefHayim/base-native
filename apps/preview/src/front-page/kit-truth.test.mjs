@@ -11,7 +11,7 @@ import {
 } from './track-lines'
 
 const switchSource = new URL(
-  '../../../../packages/ui/src/switch.tsx',
+  '../../../../packages/ui/src/choices/switch.tsx',
   import.meta.url,
 )
 

@@ -1,15 +1,34 @@
 import copy from '@/copy/price-range.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { PriceRangePage } from '@/pages/price-range-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { priceRangePlayground } from '@/docs/playgrounds/sliders/price-range'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PriceRangeExamples } from '@/examples/sliders/price-range-examples'
+import { PriceRangeShowcase } from '@/examples/sliders/price-range-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Price range',
+    copy.title,
     '/components/price-range',
     copy.description,
   )
 }
 
-export default function PriceRangeRoute() {
-  return <PriceRangePage />
+export default function PriceRangePage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={priceRangePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PriceRangeShowcase />}
+      title={copy.title}
+    >
+      <PriceRangeExamples />
+    </ComponentPage>
+  )
 }

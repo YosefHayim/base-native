@@ -1,15 +1,33 @@
 import copy from '@/copy/message-scroller.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { MessageScrollerPage } from '@/pages/message-scroller-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { messageScrollerPlayground } from '@/docs/playgrounds/chat/message-scroller'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessageScrollerExamples } from '@/examples/chat/message-scroller-examples'
+import { MessageScrollerShowcase } from '@/examples/chat/message-scroller-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Message scroller',
+    copy.title,
     '/components/message-scroller',
     copy.description,
   )
 }
 
-export default function MessageScrollerRoute() {
-  return <MessageScrollerPage />
+export default function MessageScrollerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={messageScrollerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<MessageScrollerShowcase />}
+      title={copy.title}
+    >
+      <MessageScrollerExamples />
+    </ComponentPage>
+  )
 }

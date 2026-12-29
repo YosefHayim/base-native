@@ -1,7 +1,7 @@
-import { writeWithComponentCount } from '@/docs/catalogue'
-import { writePageMetadata } from '@/docs/page-metadata'
+import { writeWithComponentCount } from '@/docs/catalogue/catalogue'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
 import en from '@/en.json'
-import { ComponentsScreen } from '@/pages/components-screen'
+import { ComponentsScreen } from '@/pages/site/components-screen'
 
 export function generateMetadata() {
   return writePageMetadata({

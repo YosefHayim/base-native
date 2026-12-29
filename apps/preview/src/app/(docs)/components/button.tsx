@@ -1,15 +1,33 @@
-import { writeControlMetadata } from '@/docs/page-metadata'
-import en from '@/en.json'
-import { ButtonPage } from '@/pages/button-page'
+import copy from '@/copy/button.json'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { buttonPlayground } from '@/docs/playgrounds/buttons/button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ButtonExamples } from '@/examples/buttons/button-examples'
+import { ButtonShowcase } from '@/examples/buttons/button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Button',
+    copy.title,
     '/components/button',
-    en.buttonDescription,
+    copy.description,
   )
 }
 
-export default function ButtonRoute() {
-  return <ButtonPage />
+export default function ButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={buttonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ButtonShowcase />}
+      title={copy.title}
+    >
+      <ButtonExamples />
+    </ComponentPage>
+  )
 }

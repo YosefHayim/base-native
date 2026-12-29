@@ -1,15 +1,33 @@
 import copy from '@/copy/carousel.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CarouselPage } from '@/pages/carousel-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { carouselPlayground } from '@/docs/playgrounds/layout/carousel'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CarouselExamples } from '@/examples/layout/carousel-examples'
+import { CarouselShowcase } from '@/examples/layout/carousel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Carousel',
+    copy.title,
     '/components/carousel',
     copy.description,
   )
 }
 
-export default function CarouselRoute() {
-  return <CarouselPage />
+export default function CarouselPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={carouselPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CarouselShowcase />}
+      title={copy.title}
+    >
+      <CarouselExamples />
+    </ComponentPage>
+  )
 }

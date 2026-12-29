@@ -93,29 +93,14 @@
       "notes": "What a screen reader calls the candle. Default Candle timer."
     },
     {
-      "name": "lightLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for the press while it is out. Default Light the candle."
-    },
-    {
-      "name": "blowOutLabel",
-      "kind": "string",
-      "notes": "The same while it burns. Default Blow out the candle."
-    },
-    {
-      "name": "finishedLabel",
-      "kind": "string",
-      "notes": "What is spoken at the end. Default The candle has burned down."
+      "name": "words",
+      "kind": "Partial<CandleTimerWords>",
+      "notes": "Replace only the words you want: light, blowOut, burnedDown, minutesLeft and lessThanAMinuteLeft. The others stay English."
     },
     {
       "name": "formatTime",
       "kind": "(secondsLeft: number) => string",
       "notes": "Writes the figures under the candle. Default 24:59, or 1:04:59 from an hour on."
-    },
-    {
-      "name": "describeTimeLeft",
-      "kind": "(secondsLeft: number) => string",
-      "notes": "Writes the spoken time. Default 18 minutes left."
     },
     {
       "name": "showTime",

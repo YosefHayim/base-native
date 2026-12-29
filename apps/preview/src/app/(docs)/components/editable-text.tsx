@@ -1,15 +1,33 @@
 import copy from '@/copy/editable-text.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { EditableTextPage } from '@/pages/editable-text-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { editableTextPlayground } from '@/docs/playgrounds/fields/editable-text'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EditableTextExamples } from '@/examples/fields/editable-text-examples'
+import { EditableTextShowcase } from '@/examples/fields/editable-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Editable text',
+    copy.title,
     '/components/editable-text',
     copy.description,
   )
 }
 
-export default function EditableTextRoute() {
-  return <EditableTextPage />
+export default function EditableTextPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={editableTextPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<EditableTextShowcase />}
+      title={copy.title}
+    >
+      <EditableTextExamples />
+    </ComponentPage>
+  )
 }

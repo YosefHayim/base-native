@@ -1,15 +1,33 @@
 import copy from '@/copy/cascade-picker.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CascadePickerPage } from '@/pages/cascade-picker-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { cascadePickerPlayground } from '@/docs/playgrounds/choices/cascade-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CascadePickerExamples } from '@/examples/choices/cascade-picker-examples'
+import { CascadePickerShowcase } from '@/examples/choices/cascade-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Cascade picker',
+    copy.title,
     '/components/cascade-picker',
     copy.description,
   )
 }
 
-export default function CascadePickerRoute() {
-  return <CascadePickerPage />
+export default function CascadePickerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={cascadePickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CascadePickerShowcase />}
+      title={copy.title}
+    >
+      <CascadePickerExamples />
+    </ComponentPage>
+  )
 }

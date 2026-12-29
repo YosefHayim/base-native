@@ -1,4 +1,4 @@
-const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
+const FONT = 'var(--site-font)'
 const CODE_FONT = 'ui-monospace,SFMono-Regular,Menlo,monospace'
 
 const shared = [
@@ -69,7 +69,7 @@ const booking = [
   '#rows-booking-words p{max-width:440px}',
   '#rows-booking dl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px;padding:14px 0 10px}',
   '#rows-booking dl div{display:flex;flex-direction:column-reverse}',
-  `#rows-booking dd{margin:0;color:var(--tm-foreground);font:600 92px/92px ${FONT};letter-spacing:-5px}`,
+  `#rows-booking dd{margin:0;color:var(--tm-foreground);font:var(--site-title-weight) 92px/92px ${FONT};letter-spacing:-5px}`,
   `#rows-booking dt{padding-top:8px;color:var(--tm-mutedForeground);font:15px/22px ${FONT}}`,
   '#rows-booking [data-later] dd{color:var(--docs-faint);font-size:44px;line-height:52px;letter-spacing:-2px}',
   '#rows-booking-phones{display:flex;gap:28px}',

@@ -1,15 +1,33 @@
 import copy from '@/copy/toggle-group.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ToggleGroupPage } from '@/pages/toggle-group-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { toggleGroupPlayground } from '@/docs/playgrounds/buttons/toggle-group'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ToggleGroupExamples } from '@/examples/buttons/toggle-group-examples'
+import { ToggleGroupShowcase } from '@/examples/buttons/toggle-group-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Toggle group',
+    copy.title,
     '/components/toggle-group',
     copy.description,
   )
 }
 
-export default function ToggleGroupRoute() {
-  return <ToggleGroupPage />
+export default function ToggleGroupPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={toggleGroupPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ToggleGroupShowcase />}
+      title={copy.title}
+    >
+      <ToggleGroupExamples />
+    </ComponentPage>
+  )
 }

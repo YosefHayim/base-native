@@ -1,11 +1,29 @@
 import copy from '@/copy/badge.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { BadgePage } from '@/pages/badge-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { badgePlayground } from '@/docs/playgrounds/words-and-labels/badge'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BadgeExamples } from '@/examples/words-and-labels/badge-examples'
+import { BadgeShowcase } from '@/examples/words-and-labels/badge-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Badge', '/components/badge', copy.description)
+  return writeControlMetadata(copy.title, '/components/badge', copy.description)
 }
 
-export default function BadgeRoute() {
-  return <BadgePage />
+export default function BadgePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={badgePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<BadgeShowcase />}
+      title={copy.title}
+    >
+      <BadgeExamples />
+    </ComponentPage>
+  )
 }

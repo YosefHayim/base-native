@@ -1,5 +1,5 @@
-import { BuiltPicture, useLatePart } from '@/docs/late-part'
-import { createLateParts } from '@/docs/late-parts'
+import { BuiltPicture, useLatePart } from '@/docs/window/late-part'
+import { createLateParts } from '@/docs/window/late-parts'
 
 import type { ReadyInboxProps } from './ready-inbox'
 

@@ -1,15 +1,34 @@
 import copy from '@/copy/date-picker.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { DatePickerPage } from '@/pages/date-picker-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { datePickerPlayground } from '@/docs/playgrounds/dates-and-times/date-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DatePickerExamples } from '@/examples/dates-and-times/date-picker-examples'
+import { DatePickerShowcase } from '@/examples/dates-and-times/date-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Date picker',
+    copy.title,
     '/components/date-picker',
     copy.description,
   )
 }
 
-export default function DatePickerRoute() {
-  return <DatePickerPage />
+export default function DatePickerPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={datePickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DatePickerShowcase />}
+      title={copy.title}
+    >
+      <DatePickerExamples />
+    </ComponentPage>
+  )
 }

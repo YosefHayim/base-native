@@ -1,11 +1,33 @@
 import copy from '@/copy/avatar.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { AvatarPage } from '@/pages/avatar-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { avatarPlayground } from '@/docs/playgrounds/people/avatar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AvatarExamples } from '@/examples/people/avatar-examples'
+import { AvatarShowcase } from '@/examples/people/avatar-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Avatar', '/components/avatar', copy.description)
+  return writeControlMetadata(
+    copy.title,
+    '/components/avatar',
+    copy.description,
+  )
 }
 
-export default function AvatarRoute() {
-  return <AvatarPage />
+export default function AvatarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={avatarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AvatarShowcase />}
+      title={copy.title}
+    >
+      <AvatarExamples />
+    </ComponentPage>
+  )
 }

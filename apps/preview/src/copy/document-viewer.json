@@ -132,8 +132,8 @@
       "notes": "Opens a failed document again."
     },
     {
-      "name": "labels",
-      "kind": "Partial<DocumentViewerLabels>",
+      "name": "words",
+      "kind": "Partial<DocumentViewerWords>",
       "notes": "The viewer's own words, for another language."
     },
     {

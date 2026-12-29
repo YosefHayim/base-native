@@ -23,12 +23,10 @@ export const words = {
   change: 'You can change this any time',
   privacy: 'Privacy',
   answers: {
-    no: { title: 'Fine, nothing is counted', line: changeLine },
+    no: { title: 'Fine, we keep no note', line: changeLine },
     ok: { title: 'Thank you for helping us', line: changeLine },
     some: { title: 'Your choice is saved', line: changeLine },
   },
-  supportQuestion: 'Want to help us keep building?',
-  support: 'Support us',
   browserTitle: 'Your browser already said no',
-  browserLine: 'It asks websites not to track you, so nothing is counted here',
+  browserLine: 'It asks websites not to track you, so we keep no note here',
 }

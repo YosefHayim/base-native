@@ -1,15 +1,33 @@
 import copy from '@/copy/approval-card.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ApprovalCardPage } from '@/pages/approval-card-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { approvalCardPlayground } from '@/docs/playgrounds/ai/approval-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ApprovalCardExamples } from '@/examples/ai/approval-card-examples'
+import { ApprovalCardShowcase } from '@/examples/ai/approval-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Approval card',
+    copy.title,
     '/components/approval-card',
     copy.description,
   )
 }
 
-export default function ApprovalCardRoute() {
-  return <ApprovalCardPage />
+export default function ApprovalCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={approvalCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ApprovalCardShowcase />}
+      title={copy.title}
+    >
+      <ApprovalCardExamples />
+    </ComponentPage>
+  )
 }

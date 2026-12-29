@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { usePageTheme } from '../use-page-theme'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { type CardRoom, type CardSize, fitCard } from './card-size'
 import { PhoneFront } from './phone-front'
 import {

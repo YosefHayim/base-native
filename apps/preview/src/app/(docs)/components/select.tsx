@@ -1,11 +1,33 @@
 import copy from '@/copy/select.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SelectPage } from '@/pages/select-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { selectPlayground } from '@/docs/playgrounds/choices/select'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SelectExamples } from '@/examples/choices/select-examples'
+import { SelectShowcase } from '@/examples/choices/select-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Select', '/components/select', copy.description)
+  return writeControlMetadata(
+    copy.title,
+    '/components/select',
+    copy.description,
+  )
 }
 
-export default function SelectRoute() {
-  return <SelectPage />
+export default function SelectPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={selectPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SelectShowcase />}
+      title={copy.title}
+    >
+      <SelectExamples />
+    </ComponentPage>
+  )
 }

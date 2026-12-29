@@ -75,19 +75,14 @@
       "notes": "Makes everybody a button. Runs with the id of the pressed one."
     },
     {
-      "name": "ownLabel",
-      "kind": "string",
-      "notes": "The word beside the own name, and in its place on the podium. Default You."
+      "name": "words",
+      "kind": "Partial<LeaderboardWords>",
+      "notes": "Replace only the words you want: you, player, playerWhoWentUp and playerWhoWentDown. The others stay English."
     },
     {
       "name": "formatPoints",
       "kind": "(points: number) => string",
       "notes": "Writes the points. By default in the app's language, such as 9,200."
-    },
-    {
-      "name": "describePlayer",
-      "kind": "(player: RankedPlayer) => string",
-      "notes": "What a screen reader says for one person."
     },
     {
       "name": "style",

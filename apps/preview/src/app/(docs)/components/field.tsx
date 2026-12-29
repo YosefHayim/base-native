@@ -1,11 +1,29 @@
 import copy from '@/copy/field.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { FieldPage } from '@/pages/field-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { fieldPlayground } from '@/docs/playgrounds/fields/field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FieldExamples } from '@/examples/fields/field-examples'
+import { FieldShowcase } from '@/examples/fields/field-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Field', '/components/field', copy.description)
+  return writeControlMetadata(copy.title, '/components/field', copy.description)
 }
 
-export default function FieldRoute() {
-  return <FieldPage />
+export default function FieldPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={fieldPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FieldShowcase />}
+      title={copy.title}
+    >
+      <FieldExamples />
+    </ComponentPage>
+  )
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/header-navigation.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { HeaderNavigationPage } from '@/pages/header-navigation-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { headerNavigationPlayground } from '@/docs/playgrounds/navigation/header-navigation'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HeaderNavigationExamples } from '@/examples/navigation/header-navigation-examples'
+import { HeaderNavigationShowcase } from '@/examples/navigation/header-navigation-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Header navigation',
+    copy.title,
     '/components/header-navigation',
     copy.description,
   )
 }
 
-export default function HeaderNavigationRoute() {
-  return <HeaderNavigationPage />
+export default function HeaderNavigationPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={headerNavigationPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<HeaderNavigationShowcase />}
+      title={copy.title}
+    >
+      <HeaderNavigationExamples />
+    </ComponentPage>
+  )
 }

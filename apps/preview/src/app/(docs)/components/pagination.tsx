@@ -1,15 +1,33 @@
 import copy from '@/copy/pagination.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { PaginationPage } from '@/pages/pagination-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { paginationPlayground } from '@/docs/playgrounds/navigation/pagination'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PaginationExamples } from '@/examples/navigation/pagination-examples'
+import { PaginationShowcase } from '@/examples/navigation/pagination-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Pagination',
+    copy.title,
     '/components/pagination',
     copy.description,
   )
 }
 
-export default function PaginationRoute() {
-  return <PaginationPage />
+export default function PaginationPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={paginationPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PaginationShowcase />}
+      title={copy.title}
+    >
+      <PaginationExamples />
+    </ComponentPage>
+  )
 }

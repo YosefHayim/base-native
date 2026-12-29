@@ -1,15 +1,34 @@
 import copy from '@/copy/image-comparison.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ImageComparisonPage } from '@/pages/image-comparison-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imageComparisonPlayground } from '@/docs/playgrounds/media/image-comparison'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImageComparisonExamples } from '@/examples/media/image-comparison-examples'
+import { ImageComparisonShowcase } from '@/examples/media/image-comparison-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Image comparison',
+    copy.title,
     '/components/image-comparison',
     copy.description,
   )
 }
 
-export default function ImageComparisonRoute() {
-  return <ImageComparisonPage />
+export default function ImageComparisonPage() {
+  return (
+    <ComponentPage
+      answers={copy.answers}
+      description={copy.description}
+      playground={imageComparisonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ImageComparisonShowcase />}
+      title={copy.title}
+    >
+      <ImageComparisonExamples />
+    </ComponentPage>
+  )
 }

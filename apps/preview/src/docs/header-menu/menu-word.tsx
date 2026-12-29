@@ -1,7 +1,7 @@
 import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { HoverLink } from '../hover-link'
+import { HoverLink } from '@/docs/shell/hover-link'
 import type { Menu, pricingWord } from './menus'
 
 interface MenuWordProps {

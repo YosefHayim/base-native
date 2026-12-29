@@ -1,11 +1,11 @@
 # The settings of the whole app
 
-Every component follows them. `components/ui/design.ts` holds the full list of choices, colors and sizes.
+Every component follows them. `components/ui/design/design.ts` holds the full list of choices, colors and sizes.
 
 ## The look
 
 ```tsx
-import { createDesign } from '@/components/ui/design'
+import { createDesign } from '@/components/ui/design/design'
 
 const design = createDesign({
   brand: '#0f766e',
@@ -24,14 +24,14 @@ const design = createDesign({
 - `density`: `compact`, `regular` (default) or `roomy`.
 - `font`: the name of a font that the app has loaded, or `{ regular, medium, semibold, bold }` with one name each. Without it, the font of the phone.
 - `shadows`: `none`, `soft` (default) or `deep`.
-- `motion.entrance`: how things appear, `rise` by default. `none` for no entrance.
+- `motion.entrance`: how things appear. Without it most of them rise. `none` for no entrance.
 - `motion.selection`: `liquid` (default) or `classic`.
 - `motion.speed`: `calm`, `normal` (default), `quick` or `off`.
 - `light`, `dark`: single colors. Change `brand` first, and set only what still differs.
 
 A part of the app with another look gets its own `DesignProvider` inside the first one. It takes over what it doesn't say.
 
-When pages are built ahead of time (Expo Router with static output, Next.js), call `prepareDesign(design)` from `components/ui/design-provider` once, right after `createDesign`.
+When pages are built ahead of time (Expo Router with static output, Next.js), call `prepareDesign(design)` from `components/ui/design/design-provider` once, right after `createDesign`.
 
 ## Light and dark
 
@@ -42,7 +42,7 @@ When pages are built ahead of time (Expo Router with static output, Next.js), ca
 Your own sentences are translated the way the app already does it. The few words that a component says by itself go here:
 
 ```tsx
-import { createLanguage } from '@/components/ui/language'
+import { createLanguage } from '@/components/ui/design/language'
 
 const german = createLanguage({
   locale: 'de-DE',
@@ -62,7 +62,7 @@ Without this nothing vibrates. Install `expo-haptics`, then hand the function ov
 
 ```tsx
 import * as Haptics from 'expo-haptics'
-import type { Feeling } from '@/components/ui/vibration'
+import type { Feeling } from '@/components/ui/design/vibration'
 
 function vibrate(feeling: Feeling) {
   switch (feeling) {

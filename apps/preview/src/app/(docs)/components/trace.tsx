@@ -1,11 +1,29 @@
 import copy from '@/copy/trace.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TracePage } from '@/pages/trace-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tracePlayground } from '@/docs/playgrounds/ai/trace'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TraceExamples } from '@/examples/ai/trace-examples'
+import { TraceShowcase } from '@/examples/ai/trace-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Trace', '/components/trace', copy.description)
+  return writeControlMetadata(copy.title, '/components/trace', copy.description)
 }
 
-export default function TraceRoute() {
-  return <TracePage />
+export default function TracePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tracePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TraceShowcase />}
+      title={copy.title}
+    >
+      <TraceExamples />
+    </ComponentPage>
+  )
 }

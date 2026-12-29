@@ -137,14 +137,9 @@
       "notes": "The words above the total. Default Total."
     },
     {
-      "name": "evenLabel",
-      "kind": "string",
-      "notes": "The button that splits equally. Default Even."
-    },
-    {
-      "name": "borderLabel",
-      "kind": "string",
-      "notes": "What a screen reader says for a border, before the two names. Default Move money between."
+      "name": "words",
+      "kind": "Partial<BillSplitterWords>",
+      "notes": "Replace only the words you want: even and moveMoneyBetween. The others stay English."
     },
     {
       "name": "formatAmount",

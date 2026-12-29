@@ -1,15 +1,33 @@
 import copy from '@/copy/savings-jar.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { SavingsJarPage } from '@/pages/savings-jar-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { savingsJarPlayground } from '@/docs/playgrounds/play/savings-jar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SavingsJarExamples } from '@/examples/play/savings-jar-examples'
+import { SavingsJarShowcase } from '@/examples/play/savings-jar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Savings jar',
+    copy.title,
     '/components/savings-jar',
     copy.description,
   )
 }
 
-export default function SavingsJarRoute() {
-  return <SavingsJarPage />
+export default function SavingsJarPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={savingsJarPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SavingsJarShowcase />}
+      title={copy.title}
+    >
+      <SavingsJarExamples />
+    </ComponentPage>
+  )
 }

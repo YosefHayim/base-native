@@ -1,15 +1,33 @@
 import copy from '@/copy/questionnaire.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { QuestionnairePage } from '@/pages/questionnaire-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { questionnairePlayground } from '@/docs/playgrounds/choices/questionnaire'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { QuestionnaireExamples } from '@/examples/choices/questionnaire-examples'
+import { QuestionnaireShowcase } from '@/examples/choices/questionnaire-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Questionnaire',
+    copy.title,
     '/components/questionnaire',
     copy.description,
   )
 }
 
-export default function QuestionnaireRoute() {
-  return <QuestionnairePage />
+export default function QuestionnairePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={questionnairePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<QuestionnaireShowcase />}
+      title={copy.title}
+    >
+      <QuestionnaireExamples />
+    </ComponentPage>
+  )
 }

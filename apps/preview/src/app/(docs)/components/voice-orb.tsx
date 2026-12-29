@@ -1,15 +1,33 @@
 import copy from '@/copy/voice-orb.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { VoiceOrbPage } from '@/pages/voice-orb-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { voiceOrbPlayground } from '@/docs/playgrounds/ai/voice-orb'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VoiceOrbExamples } from '@/examples/ai/voice-orb-examples'
+import { VoiceOrbShowcase } from '@/examples/ai/voice-orb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Voice orb',
+    copy.title,
     '/components/voice-orb',
     copy.description,
   )
 }
 
-export default function VoiceOrbRoute() {
-  return <VoiceOrbPage />
+export default function VoiceOrbPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={voiceOrbPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<VoiceOrbShowcase />}
+      title={copy.title}
+    >
+      <VoiceOrbExamples />
+    </ComponentPage>
+  )
 }

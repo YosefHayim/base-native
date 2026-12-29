@@ -3,8 +3,8 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { AppDesign } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
-import { WindowBox } from '@/docs/window-box'
-import type { WindowLook } from '@/docs/window-look'
+import { WindowBox } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
 import { WhenNear } from '@/front-page/when-near'
 
 import { BankApp, firstBank } from './bank-app'

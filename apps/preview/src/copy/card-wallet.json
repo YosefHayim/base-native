@@ -111,9 +111,9 @@
       "notes": "The color of the pocket. Default secondary."
     },
     {
-      "name": "putBackLabel",
-      "kind": "string",
-      "notes": "The words on the pocket while a card is out. Default Put back."
+      "name": "words",
+      "kind": "Partial<CardWalletWords>",
+      "notes": "Replace only the words you want: putBack. The others stay English."
     },
     {
       "name": "style",

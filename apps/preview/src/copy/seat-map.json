@@ -97,64 +97,9 @@
       "notes": "How a screen reader says a price. Default two decimals."
     },
     {
-      "name": "stageLabel",
-      "kind": "string",
-      "notes": "Word under the arc. Default Stage."
-    },
-    {
-      "name": "rowLabel",
-      "kind": "string",
-      "notes": "Spoken before a row's name. Default Row."
-    },
-    {
-      "name": "seatLabel",
-      "kind": "string",
-      "notes": "Spoken before a seat's name. Default seat."
-    },
-    {
-      "name": "freeLabel",
-      "kind": "string",
-      "notes": "Default free."
-    },
-    {
-      "name": "takenLabel",
-      "kind": "string",
-      "notes": "Default taken."
-    },
-    {
-      "name": "chosenLabel",
-      "kind": "string",
-      "notes": "Default chosen."
-    },
-    {
-      "name": "legroomLabel",
-      "kind": "string",
-      "notes": "Default extra legroom."
-    },
-    {
-      "name": "wheelchairLabel",
-      "kind": "string",
-      "notes": "Default wheelchair place."
-    },
-    {
-      "name": "closerLabel",
-      "kind": "string",
-      "notes": "The button that brings the room closer. Default Closer."
-    },
-    {
-      "name": "wholeLabel",
-      "kind": "string",
-      "notes": "The same button while closer. Default Whole room."
-    },
-    {
-      "name": "fullLabel",
-      "kind": "string",
-      "notes": "Shown past max. Default No more seats can be chosen."
-    },
-    {
-      "name": "noRoomLabel",
-      "kind": "string",
-      "notes": "Shown when the neighbours are not free. Default No free seats together here."
+      "name": "words",
+      "kind": "Partial<SeatMapWords>",
+      "notes": "Replace only the words you want: stage, rowName, seatName, free, taken, chosen, extraLegroom, wheelchairPlace, closer, wholeRoom, noMoreSeats and noRoomTogether. The others stay English."
     },
     {
       "name": "style",

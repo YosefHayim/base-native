@@ -18,7 +18,7 @@ import {
   BowlPicture,
   CupPicture,
   VasePicture,
-} from '@/docs/shop-pictures'
+} from '@/docs/example-apps/shop-pictures'
 
 import { type DrawingName, readFileSize, type SentFile } from './file-rules'
 import { messagesWords } from './messages-data'

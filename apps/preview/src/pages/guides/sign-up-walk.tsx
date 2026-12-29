@@ -6,9 +6,9 @@ import { SignUpScreen } from 'touchmade/sign-up-screen'
 import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/first-screen.json'
-import { waitLikeANetwork } from '@/docs/example-app'
-import { useIsWakingUp } from '@/docs/stage/use-was-built-ahead'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { useIsWakingUp } from '@/docs/component-page/stage/use-was-built-ahead'
+import { waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 const RIGHT_CODE = '204060'
 const TAKEN_EMAIL = 'taken@example.com'

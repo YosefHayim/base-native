@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { createDesign } from 'touchmade/design'
 
-import { usePageTheme } from '@/docs/use-page-theme'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import type { DesignChoices } from './design-control'
 import { ForwardStage } from './forward-stage'

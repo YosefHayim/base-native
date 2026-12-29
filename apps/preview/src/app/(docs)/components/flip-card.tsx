@@ -1,15 +1,33 @@
 import copy from '@/copy/flip-card.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { FlipCardPage } from '@/pages/flip-card-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flipCardPlayground } from '@/docs/playgrounds/motion/flip-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlipCardExamples } from '@/examples/motion/flip-card-examples'
+import { FlipCardShowcase } from '@/examples/motion/flip-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Flip card',
+    copy.title,
     '/components/flip-card',
     copy.description,
   )
 }
 
-export default function FlipCardRoute() {
-  return <FlipCardPage />
+export default function FlipCardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={flipCardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FlipCardShowcase />}
+      title={copy.title}
+    >
+      <FlipCardExamples />
+    </ComponentPage>
+  )
 }

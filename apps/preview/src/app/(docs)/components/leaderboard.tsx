@@ -1,15 +1,33 @@
 import copy from '@/copy/leaderboard.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { LeaderboardPage } from '@/pages/leaderboard-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { leaderboardPlayground } from '@/docs/playgrounds/play/leaderboard'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LeaderboardExamples } from '@/examples/play/leaderboard-examples'
+import { LeaderboardShowcase } from '@/examples/play/leaderboard-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Leaderboard',
+    copy.title,
     '/components/leaderboard',
     copy.description,
   )
 }
 
-export default function LeaderboardRoute() {
-  return <LeaderboardPage />
+export default function LeaderboardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={leaderboardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<LeaderboardShowcase />}
+      title={copy.title}
+    >
+      <LeaderboardExamples />
+    </ComponentPage>
+  )
 }

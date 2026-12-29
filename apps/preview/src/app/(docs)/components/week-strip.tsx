@@ -1,15 +1,33 @@
 import copy from '@/copy/week-strip.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { WeekStripPage } from '@/pages/week-strip-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { weekStripPlayground } from '@/docs/playgrounds/dates-and-times/week-strip'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WeekStripExamples } from '@/examples/dates-and-times/week-strip-examples'
+import { WeekStripShowcase } from '@/examples/dates-and-times/week-strip-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Week strip',
+    copy.title,
     '/components/week-strip',
     copy.description,
   )
 }
 
-export default function WeekStripRoute() {
-  return <WeekStripPage />
+export default function WeekStripPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={weekStripPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<WeekStripShowcase />}
+      title={copy.title}
+    >
+      <WeekStripExamples />
+    </ComponentPage>
+  )
 }

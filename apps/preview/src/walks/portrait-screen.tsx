@@ -4,7 +4,7 @@ import type { AvatarDrawingFamily } from 'touchmade/avatar'
 import { useDesign } from 'touchmade/design-provider'
 import { FlyingPicture } from 'touchmade/flying-picture'
 import { ImageViewer } from 'touchmade/image-viewer'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenPicture } from 'touchmade/screen-picture'
 import { useScreenHeight } from 'touchmade/use-screen-height'
 
@@ -60,7 +60,7 @@ export function PortraitScreen({
       <ImageViewer
         defaultOpen={true}
         entrance="none"
-        labels={pictureWords}
+        words={pictureWords}
         pictures={[
           {
             address: '',

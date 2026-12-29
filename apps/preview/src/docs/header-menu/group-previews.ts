@@ -1,18 +1,17 @@
 import type { ComponentType } from 'react'
-
-import type { CatalogueHref } from '../catalogue'
-import { ActionSheetSample } from '../samples/action-sheet-sample'
-import { AudioPlayerSample } from '../samples/audio-player-sample'
-import { ConfirmSliderSample } from '../samples/confirm-slider-sample'
-import { FlipCardSample } from '../samples/flip-card-sample'
-import { LiveChartSample } from '../samples/live-chart-sample'
-import { MoodSliderSample } from '../samples/mood-slider-sample'
-import { PaywallScreenSample } from '../samples/paywall-screen-sample'
-import { ScratchCardSample } from '../samples/scratch-card-sample'
-import { SwipeActionSample } from '../samples/swipe-action-sample'
-import { TabBarSample } from '../samples/tab-bar-sample'
-import { VoiceOrbSample } from '../samples/voice-orb-sample'
-import { WaveProgressSample } from '../samples/wave-progress-sample'
+import { VoiceOrbCardPicture } from '@/docs/card-pictures/ai/voice-orb-card-picture'
+import { ConfirmSliderCardPicture } from '@/docs/card-pictures/buttons/confirm-slider-card-picture'
+import { LiveChartCardPicture } from '@/docs/card-pictures/charts/live-chart-card-picture'
+import { WaveProgressCardPicture } from '@/docs/card-pictures/feedback/wave-progress-card-picture'
+import { SwipeActionCardPicture } from '@/docs/card-pictures/lists-and-tables/swipe-action-card-picture'
+import { AudioPlayerCardPicture } from '@/docs/card-pictures/media/audio-player-card-picture'
+import { FlipCardCardPicture } from '@/docs/card-pictures/motion/flip-card-card-picture'
+import { TabBarCardPicture } from '@/docs/card-pictures/navigation/tab-bar-card-picture'
+import { ActionSheetCardPicture } from '@/docs/card-pictures/overlays/action-sheet-card-picture'
+import { ScratchCardCardPicture } from '@/docs/card-pictures/play/scratch-card-card-picture'
+import { PaywallScreenCardPicture } from '@/docs/card-pictures/screens/paywall-screen-card-picture'
+import { MoodSliderCardPicture } from '@/docs/card-pictures/sliders/mood-slider-card-picture'
+import type { CatalogueHref } from '@/docs/catalogue/component-groups'
 
 interface GroupPreview {
   href: CatalogueHref
@@ -23,23 +22,29 @@ interface GroupPreview {
 export const groupPreviews: Readonly<Record<string, GroupPreview>> = {
   screens: {
     href: '/components/paywall-screen',
-    Sample: PaywallScreenSample,
+    Sample: PaywallScreenCardPicture,
   },
   actions: {
     href: '/components/confirm-slider',
-    Sample: ConfirmSliderSample,
+    Sample: ConfirmSliderCardPicture,
   },
-  forms: { href: '/components/mood-slider', Sample: MoodSliderSample },
-  navigation: { href: '/components/tab-bar', Sample: TabBarSample },
-  overlays: { href: '/components/action-sheet', Sample: ActionSheetSample },
-  feedback: { href: '/components/wave-progress', Sample: WaveProgressSample },
-  play: { href: '/components/scratch-card', Sample: ScratchCardSample },
-  motion: { href: '/components/flip-card', Sample: FlipCardSample },
-  data: { href: '/components/live-chart', Sample: LiveChartSample },
-  layout: { href: '/components/swipe-action', Sample: SwipeActionSample },
-  chat: { href: '/components/voice-orb', Sample: VoiceOrbSample },
+  forms: { href: '/components/mood-slider', Sample: MoodSliderCardPicture },
+  navigation: { href: '/components/tab-bar', Sample: TabBarCardPicture },
+  overlays: {
+    href: '/components/action-sheet',
+    Sample: ActionSheetCardPicture,
+  },
+  feedback: {
+    href: '/components/wave-progress',
+    Sample: WaveProgressCardPicture,
+  },
+  play: { href: '/components/scratch-card', Sample: ScratchCardCardPicture },
+  motion: { href: '/components/flip-card', Sample: FlipCardCardPicture },
+  data: { href: '/components/live-chart', Sample: LiveChartCardPicture },
+  layout: { href: '/components/swipe-action', Sample: SwipeActionCardPicture },
+  chat: { href: '/components/voice-orb', Sample: VoiceOrbCardPicture },
   'icons-and-media': {
     href: '/components/audio-player',
-    Sample: AudioPlayerSample,
+    Sample: AudioPlayerCardPicture,
   },
 }

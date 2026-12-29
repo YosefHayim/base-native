@@ -1,15 +1,33 @@
 import copy from '@/copy/button-group.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ButtonGroupPage } from '@/pages/button-group-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { buttonGroupPlayground } from '@/docs/playgrounds/buttons/button-group'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ButtonGroupExamples } from '@/examples/buttons/button-group-examples'
+import { ButtonGroupShowcase } from '@/examples/buttons/button-group-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Button group',
+    copy.title,
     '/components/button-group',
     copy.description,
   )
 }
 
-export default function ButtonGroupRoute() {
-  return <ButtonGroupPage />
+export default function ButtonGroupPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={buttonGroupPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ButtonGroupShowcase />}
+      title={copy.title}
+    >
+      <ButtonGroupExamples />
+    </ComponentPage>
+  )
 }

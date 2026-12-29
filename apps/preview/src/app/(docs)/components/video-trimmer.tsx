@@ -1,15 +1,33 @@
 import copy from '@/copy/video-trimmer.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { VideoTrimmerPage } from '@/pages/video-trimmer-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { videoTrimmerPlayground } from '@/docs/playgrounds/media/video-trimmer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VideoTrimmerExamples } from '@/examples/media/video-trimmer-examples'
+import { VideoTrimmerShowcase } from '@/examples/media/video-trimmer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Video trimmer',
+    copy.title,
     '/components/video-trimmer',
     copy.description,
   )
 }
 
-export default function VideoTrimmerRoute() {
-  return <VideoTrimmerPage />
+export default function VideoTrimmerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={videoTrimmerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<VideoTrimmerShowcase />}
+      title={copy.title}
+    >
+      <VideoTrimmerExamples />
+    </ComponentPage>
+  )
 }

@@ -1,11 +1,29 @@
 import copy from '@/copy/tabs.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { TabsPage } from '@/pages/tabs-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tabsPlayground } from '@/docs/playgrounds/navigation/tabs'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TabsExamples } from '@/examples/navigation/tabs-examples'
+import { TabsShowcase } from '@/examples/navigation/tabs-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Tabs', '/components/tabs', copy.description)
+  return writeControlMetadata(copy.title, '/components/tabs', copy.description)
 }
 
-export default function TabsRoute() {
-  return <TabsPage />
+export default function TabsPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={tabsPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TabsShowcase />}
+      title={copy.title}
+    >
+      <TabsExamples />
+    </ComponentPage>
+  )
 }

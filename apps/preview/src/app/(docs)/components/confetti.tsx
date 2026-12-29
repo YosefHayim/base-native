@@ -1,15 +1,32 @@
 import copy from '@/copy/confetti.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { ConfettiPage } from '@/pages/confetti-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ConfettiExamples } from '@/examples/feedback/confetti-examples'
+import { ConfettiShowcase } from '@/examples/feedback/confetti-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Confetti',
+    copy.title,
     '/components/confetti',
     copy.description,
   )
 }
 
-export default function ConfettiRoute() {
-  return <ConfettiPage />
+export default function ConfettiPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={null}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ConfettiShowcase />}
+      title={copy.title}
+    >
+      <ConfettiExamples />
+    </ComponentPage>
+  )
 }

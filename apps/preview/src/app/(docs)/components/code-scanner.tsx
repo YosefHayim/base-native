@@ -1,15 +1,33 @@
 import copy from '@/copy/code-scanner.json'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { CodeScannerPage } from '@/pages/code-scanner-page'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { codeScannerPlayground } from '@/docs/playgrounds/media/code-scanner'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CodeScannerExamples } from '@/examples/media/code-scanner-examples'
+import { CodeScannerShowcase } from '@/examples/media/code-scanner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Code scanner',
+    copy.title,
     '/components/code-scanner',
     copy.description,
   )
 }
 
-export default function CodeScannerRoute() {
-  return <CodeScannerPage />
+export default function CodeScannerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={codeScannerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CodeScannerShowcase />}
+      title={copy.title}
+    >
+      <CodeScannerExamples />
+    </ComponentPage>
+  )
 }
