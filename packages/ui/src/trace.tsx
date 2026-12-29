@@ -22,6 +22,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
@@ -239,7 +240,7 @@ function TraceMark() {
       Animated.timing(turn, {
         toValue: nextTurn,
         duration: markTurnMilliseconds * timeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start()
     },
     [openFlags.isOpen, turn, timeScale],

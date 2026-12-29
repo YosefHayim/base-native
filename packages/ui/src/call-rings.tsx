@@ -7,13 +7,13 @@ import {
   useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
-
 import {
   RING_GROWTH,
   RING_MILLISECONDS,
   RING_NUMBERS,
   RING_OPACITY,
 } from './call-rings-plan'
+import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
 
 export interface CallRingsProps {
@@ -50,7 +50,7 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
           toValue: 1,
           duration: RING_MILLISECONDS,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: canUseNativeDriver(),
         }),
       )
 

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Animated, useAnimatedValue } from 'react-native'
+import { canUseNativeDriver } from './native-driver'
 
 import type { SwitchPlaces } from './switch-places'
 import { useTimeScale } from './use-reduced-motion'
@@ -15,7 +16,7 @@ export function useThumbSlide(isOn: boolean, places: SwitchPlaces) {
       const slide = Animated.timing(onShare, {
         toValue: readOnShare(isOn),
         duration: SLIDE_MILLISECONDS * timeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       slide.start()
