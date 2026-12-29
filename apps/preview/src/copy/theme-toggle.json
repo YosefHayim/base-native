@@ -42,7 +42,11 @@
     "fishing": "It fishes for the night",
     "astronaut": "An eclipse, pushed by hand",
     "air-cushion": "Somebody pumps it up",
-    "pixels": "The page falls into pixels"
+    "pixels": "The page falls into pixels",
+    "magnet": "A magnet pulls in iron dust",
+    "station-board": "It turns like a station board",
+    "paper-bird": "It folds into a paper bird",
+    "falling-letters": "Every letter falls down"
   },
   "timeTitle": "How long it takes",
   "timeNote": "duration is in milliseconds. The default is 800, and a scene takes its own time of about two seconds.",

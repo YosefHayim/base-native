@@ -3,11 +3,12 @@ import type { AppDesign } from './design'
 import { useAppDesign } from './design-provider'
 import type { Point } from './spread-outlines'
 import {
-  type PagePixels,
+  type PagePainter,
+  type PaintedPage,
+  type PaintedPages,
   placePieces,
   type ScenePicture,
   type SceneScreen,
-  type SquarePainter,
 } from './theme-scene'
 import {
   describePiece,
@@ -90,6 +91,7 @@ declare const document: {
 declare const window: {
   innerWidth: number
   innerHeight: number
+  devicePixelRatio: number
   scrollY: number
   matchMedia: (question: string) => { matches: boolean }
   addEventListener: (name: string, listener: PointerListener) => void
@@ -143,13 +145,14 @@ export function createTheatre(
 ): SceneTheatre {
   let layer: PageElement | null = null
   let copyLayer: PageElement | null = null
-  let squareCanvas: PageElement | null = null
+  let paintedCanvas: PageElement | null = null
   let drawing: PageElement | null = null
   let ropeHandle: PageElement | null = null
   let stillColors: PageElement | null = null
   let openPages: OpenPages | null = null
-  let pixels: { old: PagePixels | null; new: PagePixels | null } = NO_PIXELS
-  let squarePainter: SquarePainter | undefined
+  let paintedPages: PaintedPages = NO_PAINTINGS
+  let looseParts: SceneScreen['looseParts']
+  let pagePainter: PagePainter | undefined
   let opening: Opening | null = null
   // Only while a rope shows a theme that the app hasn't saved.
   let themeBeforeRope: ThemeOfScene | null = null
@@ -174,7 +177,8 @@ export function createTheatre(
       width: window.innerWidth,
       height: window.innerHeight,
       button: { x: left + width / 2, y: top + height / 2 },
-      hasPagePixels: pixels.old != null && pixels.new != null,
+      hasPagePixels: paintedPages.old != null && paintedPages.new != null,
+      looseParts,
     }
   }
 
@@ -185,7 +189,7 @@ export function createTheatre(
 
     layer = document.createElement('div')
     copyLayer = document.createElement('div')
-    squareCanvas = document.createElement('canvas')
+    paintedCanvas = document.createElement('canvas')
     drawing = document.createElement('div')
     ropeHandle = document.createElement('div')
 
@@ -198,9 +202,13 @@ export function createTheatre(
     layer.setAttribute('aria-hidden', 'true')
     drawing.setAttribute('data-scene-drawing', '')
     Object.assign(copyLayer.style, WHOLE_LAYER_LOOK, { isolation: 'isolate' })
-    Object.assign(squareCanvas.style, WHOLE_LAYER_LOOK, { display: 'none' })
+    Object.assign(paintedCanvas.style, WHOLE_LAYER_LOOK, {
+      display: 'none',
+      width: '100%',
+      height: '100%',
+    })
     Object.assign(drawing.style, WHOLE_LAYER_LOOK)
-    layer.append(pageStyle, copyLayer, squareCanvas, drawing, ropeHandle)
+    layer.append(pageStyle, copyLayer, paintedCanvas, drawing, ropeHandle)
     connectRope(ropeHandle)
     document.body.append(layer)
 
@@ -227,7 +235,7 @@ export function createTheatre(
 
     layer = null
     copyLayer = null
-    squareCanvas = null
+    paintedCanvas = null
     drawing = null
     ropeHandle = null
   }
@@ -269,46 +277,69 @@ export function createTheatre(
     }
 
     showPieces(picture, width, openPages)
-    showSquares(frame)
+    paintPicture(frame)
   }
 
-  function showSquares({ picture, screen }: SceneFrame) {
+  function paintPicture({ picture, screen }: SceneFrame) {
+    const hasPaintedPieces = picture.squares != null || picture.tiles != null
+
     if (
-      squareCanvas == null ||
-      squarePainter == null ||
-      picture.squares == null
+      paintedCanvas == null ||
+      pagePainter == null ||
+      hasPaintedPieces == false
     ) {
       return
     }
 
-    const { width, height } = screen
+    const sharpness = readSharpness(pagePainter)
+    const width = Math.round(screen.width * sharpness)
+    const height = Math.round(screen.height * sharpness)
 
     // A new size also empties a canvas, so it's only set when it changed.
-    if (squareCanvas.width != width || squareCanvas.height != height) {
-      Object.assign(squareCanvas, { width, height })
-      squareCanvas.style['display'] = 'block'
+    if (paintedCanvas.width != width || paintedCanvas.height != height) {
+      Object.assign(paintedCanvas, { width, height })
+      paintedCanvas.style['display'] = 'block'
     }
 
-    squarePainter.drawSquares(squareCanvas, picture.squares, pixels)
+    paintedCanvas.style['opacity'] = `${picture.tileStrength ?? 1}`
+    pagePainter.drawPicture(paintedCanvas, picture, paintedPages)
   }
 
-  function readPixels(theme: ThemeOfScene): PagePixels | null {
-    if (squarePainter == null) {
+  function readPixels(theme: ThemeOfScene): PaintedPage | null {
+    if (pagePainter == null) {
       return null
     }
 
     try {
-      return squarePainter.readPage({
+      return pagePainter.readPage({
         parts: listPageParts(),
         width: window.innerWidth,
         height: window.innerHeight,
         background: latest.current.appDesign[theme].background,
+        sharpness: readSharpness(pagePainter),
       })
     } catch (error) {
       // The scene goes on with plain squares, and the theme still changes.
       console.error({ error })
 
       return null
+    }
+  }
+
+  function takePagesApart(): SceneScreen['looseParts'] {
+    const { old: oldPage, new: newPage } = paintedPages
+
+    if (pagePainter?.listLooseParts == null) {
+      return
+    }
+
+    if (oldPage == null || newPage == null) {
+      return
+    }
+
+    return {
+      old: pagePainter.listLooseParts(oldPage),
+      new: pagePainter.listLooseParts(newPage),
     }
   }
 
@@ -414,7 +445,7 @@ export function createTheatre(
     const ownOpening: Opening = { isCancelled: false, answer: null }
 
     opening = ownOpening
-    squarePainter = request.squarePainter
+    pagePainter = request.pagePainter
     themeBeforeRope = null
 
     if (request.isOnlyShown) {
@@ -448,7 +479,7 @@ export function createTheatre(
     copies.old = makeCopies(furtherCopies.old, function copyOldPage() {
       return copyPage(oldTheme)
     })
-    pixels = { old: readPixels(oldTheme), new: null }
+    paintedPages = { old: readPixels(oldTheme), new: null }
 
     const movement = document.startViewTransition?.(
       async function showNewTheme() {
@@ -466,7 +497,8 @@ export function createTheatre(
         copies.new = makeCopies(furtherCopies.new, function copyNewPage() {
           return copyPage(newTheme)
         })
-        pixels = { ...pixels, new: readPixels(newTheme) }
+        paintedPages = { ...paintedPages, new: readPixels(newTheme) }
+        looseParts = takePagesApart()
       },
     )
 
@@ -533,7 +565,8 @@ export function createTheatre(
     const lastPages = openPages
 
     openPages = null
-    pixels = NO_PIXELS
+    paintedPages = NO_PAINTINGS
+    looseParts = undefined
     document.documentElement.removeAttribute(PLAYING_MARK)
     lastPages?.newPage.cancel()
     lastPages?.oldPage.cancel()
@@ -831,7 +864,17 @@ function holdPage(page: string, look: PageLook): PageInMotion {
   return held
 }
 
-const NO_PIXELS = { old: null, new: null }
+// A phone may have three pixels in a row for each one of the page. Nobody sees
+// the third one while everything moves.
+function readSharpness({ isSharp }: PagePainter): number {
+  if (isSharp) {
+    return Math.min(window.devicePixelRatio, 2)
+  }
+
+  return 1
+}
+
+const NO_PAINTINGS = { old: null, new: null }
 
 const ELEMENT_NODE = 1
 

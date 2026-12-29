@@ -161,7 +161,7 @@ test('a page that cannot be painted still changes its theme', async function pla
     newTheme: 'dark',
     furtherCopies: NO_COPIES,
     isOnlyShown: false,
-    squarePainter: pixelsScene.squarePainter,
+    pagePainter: pixelsScene.pagePainter,
   })
 
   await vi.advanceTimersByTimeAsync(10)
