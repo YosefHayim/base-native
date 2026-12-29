@@ -249,10 +249,12 @@ describe('the one to pay', function describePaymentToPay() {
     expect(readIdToPay([paid, second, failed])).toBe('third')
   })
 
-  test('is nothing while one is on its way, so nobody pays twice', function waits() {
+  test('is not the next one while another is on its way, so nobody pays twice', function waits() {
     const processing: PlanPayment = { ...second, status: 'processing' }
+    const failed: PlanPayment = { ...third, status: 'failed' }
 
     expect(readIdToPay([paid, processing, third])).toBeNull()
+    expect(readIdToPay([paid, processing, failed])).toBe('third')
   })
 
   test('is nothing when all are paid', function isDone() {

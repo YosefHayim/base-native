@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fn, waitFor, within } from 'storybook/test'
 import { PayInParts } from 'touchmade/pay-in-parts'
 
 import copy from '@/copy/pay-in-parts.json'
@@ -40,6 +40,11 @@ const PAY = { name: 'Pay now' }
 async function payTheNextOne({ canvas, userEvent, args }: PlayStep) {
   await expect(canvas.getByText('Due in 11 days')).toBeVisible()
   await expect(canvas.getByText('$120.00 of $480.00 paid')).toBeVisible()
+
+  const lastRow = within(canvas.getAllByRole('listitem')[3] ?? document.body)
+
+  await expect(lastRow.getByText('Apr 20, 2027')).toBeVisible()
+  await expect(lastRow.getByText('$120.00')).toBeVisible()
   await userEvent.click(canvas.getByRole('button', PAY))
   await expect(args.onPay).toHaveBeenCalledExactlyOnceWith(onePaid[1])
 }

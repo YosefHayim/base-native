@@ -200,8 +200,8 @@ function readStage({ payment, today, isNext }: PaymentMoment): PaymentStage {
   return { kind: 'later' }
 }
 
-// One button at a time: first what went wrong, then the next one. Nothing while
-// a payment is on its way, so nobody pays twice.
+// One button at a time: first what went wrong, then the next one. The next one
+// waits while a payment is on its way, so nobody pays twice.
 export function findPaymentToPay(
   placedPayments: readonly PlacedPayment[],
 ): PlanPayment | null {
