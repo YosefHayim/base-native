@@ -160,11 +160,27 @@ function describeEarlyScroll() {
         viewport: lowDesktop,
       })
 
+      const start = Date.now()
+      const say = (text) => console.log(`NOTE ${Date.now() - start} ${text}`)
+
+      page.on('console', (message) => say(`console ${message.text().slice(0, 500)}`))
+      page.on('pageerror', (error) => say(`error ${error.message.slice(0, 500)}`))
       await scrollWithWheel({ page, selector: PAGE, distance: 500 })
+      say('scrolled')
 
       const placeBefore = await readPlace(page, PAGE)
 
       letScriptsArrive()
+      for (let look = 0; look < 24; look += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 500))
+        say(await Promise.race([new Promise((resolve) => setTimeout(() => resolve('HANGS'), 1000)), page.evaluate(() => JSON.stringify({
+          awake: ['docs-top-bar', 'docs-list', 'docs-list-groups', 'docs-footer', 'docs-page', 'forms'].filter((id) => Object.keys(document.getElementById(id) ?? {}).some((key) => key.startsWith('__react'))),
+          lists: document.querySelectorAll('#docs-list-groups').length,
+          scripts: performance.getEntriesByType('resource').filter((entry) => entry.initiatorType == 'script').length,
+          list: performance.getEntriesByType('resource').some((entry) => entry.name.includes('website-list')),
+          alive: document.querySelectorAll('[data-testid=gallery-card-picture] > *').length,
+        }))]))
+      }
       await waitUntilListIsAwake(page)
       await page.waitForTimeout(TIME_TO_JUMP_BACK)
 
