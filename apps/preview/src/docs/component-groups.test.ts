@@ -1,34 +1,43 @@
+import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
-import { catalogueEntries, pickLiveEntries } from './catalogue'
+import { catalogueEntries } from './catalogue'
 import { componentGroups } from './component-groups'
 import { componentLinks } from './docs-groups'
+import { appFolder } from './list-type-problems'
 
-function listsEveryControlInExactlyOneGroup() {
-  const catalogueHrefs = pickLiveEntries(catalogueEntries).map(
-    function readHref(entry) {
-      return entry.href
-    },
-  )
+const pagesFolder = `${appFolder}/src/app/(docs)/components`
 
-  const groupedHrefs = componentGroups.flatMap(function readHrefs(group) {
-    return group.hrefs
+function listsEveryPageInExactlyOneGroup() {
+  const pageHrefs = ts.sys
+    .readDirectory(pagesFolder, ['.tsx'])
+    .map(function readHref(filePath) {
+      const name = filePath.replace(`${pagesFolder}/`, '').replace('.tsx', '')
+
+      return `/components/${name}`
+    })
+    .filter(function leadsToOneComponent(href) {
+      return href != '/components/index'
+    })
+
+  const groupedHrefs = catalogueEntries.map(function readHref({ href }) {
+    return href
   })
 
-  expect(groupedHrefs.toSorted()).toEqual(catalogueHrefs.toSorted())
+  expect(groupedHrefs.toSorted()).toEqual(pageHrefs.toSorted())
 }
 
 function walksTheControlsInTheOrderOfTheMenu() {
   const firstGroup = componentGroups[0]
   const firstLink = componentLinks[0]
 
-  expect(firstLink?.href).toBe(firstGroup?.hrefs[0])
+  expect(firstLink?.href).toBe(firstGroup?.components[0]?.href)
 }
 
 describe('component groups', function describeComponentGroups() {
   test(
-    'lists every control in exactly one group',
-    listsEveryControlInExactlyOneGroup,
+    'lists the page of every control in exactly one group',
+    listsEveryPageInExactlyOneGroup,
   )
   test(
     'walks the controls in the order of the menu',

@@ -77,9 +77,9 @@ export function PhotoPrint({
 }: PhotoPrintProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const opening = useGlide(open)
-  const veil = useGlide(dimmed)
-  const rise = useGlide(raised && open == false && dimmed == false)
+  const opening = usePrintGlide(open)
+  const veil = usePrintGlide(dimmed)
+  const rise = usePrintGlide(raised && open == false && dimmed == false)
   const [isStillAbove, setIsStillAbove] = useState(open)
 
   if (open && isStillAbove == false) {
@@ -195,7 +195,7 @@ export function PhotoPrint({
 }
 
 // Runs from 0 to 1 and back as something becomes true or false.
-function useGlide(isOn: boolean): Animated.Value {
+function usePrintGlide(isOn: boolean): Animated.Value {
   const timeScale = useTimeScale()
   const [glide] = useState(function createGlide() {
     return new Animated.Value(Number(isOn))

@@ -69,10 +69,6 @@ interface ContextMenuContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface ContextMenuPortalProps {
-  children: ReactNode
-}
-
 export function ContextMenu({
   open,
   defaultOpen = false,
@@ -171,10 +167,6 @@ export function ContextMenuContent({
       </sharedCloseMenu.Provider>
     </FloatingPanel>
   )
-}
-
-export function ContextMenuPortal({ children }: ContextMenuPortalProps) {
-  return children
 }
 
 function useMenuOpen(): MenuOpen {

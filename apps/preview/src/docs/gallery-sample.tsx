@@ -1,5 +1,5 @@
-import type { CatalogueHref } from './catalogue'
 import { catalogueSamples } from './catalogue-samples'
+import type { CatalogueHref } from './component-groups'
 import { SampleFrame } from './samples/sample-frame'
 
 export interface GallerySampleProps {

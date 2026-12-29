@@ -90,7 +90,7 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     moving: [line('M8.75 12.25l2.25 2.25 4.25-4.5')],
     movement: draw,
   },
-  'badge-group': {
+  'badge-link': {
     still: [
       box({ x: 2.75, y: 7.5, width: 9, height: 9, corner: 2.5 }),
       line('M14 12h2.5'),

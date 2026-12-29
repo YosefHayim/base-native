@@ -73,10 +73,6 @@ interface MenubarProps {
   entrance?: EntrancePreset
 }
 
-interface MenubarPortalProps {
-  children: ReactNode
-}
-
 interface MenubarMenuProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
@@ -282,10 +278,6 @@ export function MenubarContent({
       </sharedCloseMenu.Provider>
     </FloatingPanel>
   )
-}
-
-export function MenubarPortal({ children }: MenubarPortalProps) {
-  return children
 }
 
 const BAR_INSET = 2

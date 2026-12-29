@@ -38,7 +38,7 @@
     },
     "npx touchmade add alert-dialog": {
       "files": 29,
-      "kilobytes": 114,
+      "kilobytes": 113,
       "needsSvg": false
     },
     "npx touchmade add app-bar": {
@@ -91,7 +91,7 @@
       "kilobytes": 71,
       "needsSvg": false
     },
-    "npx touchmade add badge-group": {
+    "npx touchmade add badge-link": {
       "files": 18,
       "kilobytes": 69,
       "needsSvg": true
@@ -180,11 +180,6 @@
       "files": 18,
       "kilobytes": 69,
       "needsSvg": false
-    },
-    "npx touchmade add card-header": {
-      "files": 88,
-      "kilobytes": 375,
-      "needsSvg": true
     },
     "npx touchmade add card-wallet": {
       "files": 22,
@@ -1123,7 +1118,12 @@
     },
     "npx touchmade add product-options": {
       "files": 97,
-      "kilobytes": 435,
+      "kilobytes": 436,
+      "needsSvg": true
+    },
+    "npx touchmade add profile-header": {
+      "files": 88,
+      "kilobytes": 375,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
@@ -1353,7 +1353,7 @@
     },
     "npx touchmade add sidebar": {
       "files": 39,
-      "kilobytes": 172,
+      "kilobytes": 171,
       "needsSvg": true
     },
     "npx touchmade add sign-in-screen": {

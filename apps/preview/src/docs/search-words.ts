@@ -1,4 +1,4 @@
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 
 // Search results cut off a longer description.
 const LONGEST_DESCRIPTION = 160

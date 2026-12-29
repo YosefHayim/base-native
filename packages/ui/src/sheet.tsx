@@ -37,10 +37,6 @@ interface SheetTriggerProps extends SheetPartProps {
   label?: string
 }
 
-interface SheetPortalProps {
-  children: ReactNode
-}
-
 interface SheetWordsProps {
   children: ReactNode
   style?: StyleProp<TextStyle>
@@ -91,10 +87,6 @@ export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
       </Pressable>
     </Entrance>
   )
-}
-
-export function SheetPortal({ children }: SheetPortalProps) {
-  return children
 }
 
 export function SheetHeader({ children, style }: SheetPartProps) {

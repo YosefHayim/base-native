@@ -15,11 +15,11 @@ import chipCopy from '@/copy/chip-group.json'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
 import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
-import { CardHeaderShowcase } from '@/pages/card-header-showcase'
 import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
 import { FloatingToolbarShowcase } from '@/pages/floating-toolbar-showcase'
 import { InlineCtaShowcase } from '@/pages/inline-cta-showcase'
 import { PageHeaderShowcase } from '@/pages/page-header-showcase'
+import { ProfileHeaderShowcase } from '@/pages/profile-header-showcase'
 import { ReviewSummaryShowcase } from '@/pages/review-summary-showcase'
 import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
 import { ScrollProgressShowcase } from '@/pages/scroll-progress-showcase'
@@ -313,9 +313,9 @@ export const SectionHeaderStays: Story = {
   }),
 }
 
-export const CardHeaderStays: Story = {
+export const ProfileHeaderStays: Story = {
   play: staysInPlace({
-    example: <CardHeaderShowcase />,
+    example: <ProfileHeaderShowcase />,
     width: PHONE_CARD_WIDTH,
     steady: ['Maya Stein', 'Pickup 14:20'],
   }),
