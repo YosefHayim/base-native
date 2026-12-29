@@ -13,7 +13,7 @@ import {
 
 import { listFoldersUpwards, readJson, readPackageName } from './app-files.mjs'
 
-const QUOTES = ["'", '"', '`']
+export const QUOTES = ["'", '"', '`']
 
 export const ENDINGS_AN_IMPORT_LEAVES_OUT = [
   '',
@@ -30,6 +30,7 @@ export const ENDINGS_AN_IMPORT_LEAVES_OUT = [
   '.jsx',
   '.js',
   '.json',
+  '.d.ts',
 ]
 
 // What stands between two quotes of the same kind, and where it starts. A path
@@ -51,7 +52,7 @@ export function listQuotedParts(code) {
   })
 }
 
-export function isRelative(text) {
+function isRelative(text) {
   return (
     text == '.' ||
     text == '..' ||
@@ -60,8 +61,32 @@ export function isRelative(text) {
   )
 }
 
+// "@/components/ui/button.tsx" imports "button".
+export function readImportedName(path) {
+  return basename(path).split('.')[0]
+}
+
 function dropEnding(path, ending) {
   return path.slice(0, path.length - ending.length)
+}
+
+// Every way to write an old place: ".../button.tsx", ".../button", ".../button.js".
+export function listWaysToWrite(oldPlace) {
+  const withoutEnding = ENDINGS_AN_IMPORT_LEAVES_OUT.filter(
+    function hasEnding(ending) {
+      return ending != '' && oldPlace.endsWith(ending)
+    },
+  ).map(function writeWithout(ending) {
+    return dropEnding(oldPlace, ending)
+  })
+
+  return [
+    oldPlace,
+    ...withoutEnding,
+    ...withoutEnding.map(function addEnding(path) {
+      return `${path}.js`
+    }),
+  ]
 }
 
 function isFile(path) {
@@ -354,7 +379,11 @@ export function isInstalled(text, folder) {
   const packageName = text.startsWith('@') ? join(scope, name ?? '') : scope
 
   return listFoldersUpwards(folder).some(function hasPackage(above) {
-    return existsSync(join(above, 'node_modules', packageName))
+    const { dependencies, devDependencies } =
+      readJson(join(above, 'package.json')) ?? {}
+    const isListed = packageName in { ...dependencies, ...devDependencies }
+
+    return isListed || existsSync(join(above, 'node_modules', packageName))
   })
 }
 
@@ -377,7 +406,7 @@ function splitUnfinishedPath(text) {
 
 // What a path has to be after the move. Null when it stays as it is.
 function correctPath(part, move) {
-  const { file, newFile, code, newPlaces, readShortcuts } = move
+  const { file, newFile, code, newPlaces, oldPaths, readShortcuts } = move
   const folder = dirname(file)
   const newFolder = dirname(newFile)
 
@@ -404,6 +433,14 @@ function correctPath(part, move) {
   }
 
   const meantPaths = listMeantPaths(part.text, { folder, readShortcuts })
+  const leadsToOldPlace = meantPaths.some(function isOldPath({ path }) {
+    return oldPaths.has(path)
+  })
+
+  // Asking the disk about every path would take minutes in a large app.
+  if (newFolder == folder && leadsToOldPlace == false) {
+    return null
+  }
 
   for (const { path, shortcut } of meantPaths) {
     let place = findPlace(path, newPlaces)
