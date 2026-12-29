@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-31 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -36,7 +36,7 @@ Take the new files of all your components together. They share files such as `de
 
 If you keep a complete `WordsOfControls` object, these groups you already have need new words too: `button.yes`, `button.no`, `button.tryAgain`, `confirmSlider.pressAgain`, `audioPlayer.volume`, `audioPlayer.mute`, `audioPlayer.unmute`, `videoPlayer.play` and `profileScreen.openPicture`.
 
-These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more.
+These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more. `readStoreButtonPalette` of the app store buttons has no `design` argument any more.
 
 ### New names, and parts that did nothing
 
@@ -369,9 +369,12 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 
 ### New components
 
-- For choosing: chip group, time slots, month picker, language picker, location picker, product options, model selector
-- For numbers: stacked meter, gauge, live chart, scatter chart, treemap, review summary
-- For pictures and video: picture, sortable grid, video trimmer
+- Ideas of our own, to press, pull and turn: drop to add, step tray, frozen card, shredder, turning medal, toss bin, ripple code, waiting shutter, shutter wheel, tide chart, task to hour, flying progress, passport stamps, punch card, weighing scale, teleprompter, moon dial
+- For choosing: chip group, bubble choice, category tree, time slots, weekly hours, month picker, language picker, location picker, product options, model selector
+- For numbers: stacked meter, gauge, goal bar, hundred squares, ranked list, live chart, scatter chart, bars with a line, waterfall chart, money flow, treemap, review summary
+- For shops: buy bar, address book, coupon wallet, gift card
+- For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments
+- For text: text link, compare changes
 - For getting around: menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
 - For places: places map, dot globe
 - For movement: glow border, tilt card, rotating words
@@ -390,7 +393,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - `npx touchmade add button card` copies both. In 3.0.0 it copied only the first and said nothing about the other
 - A name that doesn't exist stops the command before anything is copied, and it answers with the closest names. An option it doesn't know, such as `--replcae`, stops it too
 - A button can ask before it acts, and say why it failed or why it is disabled
-- The theme button can bring the new theme with a small scene, such as an archer, a cat or a falling page. You copy only the scene you use
+- The theme button can bring the new theme with a small scene, such as an archer, a cat, a magnet, a paper bird, falling letters or the flaps of a station board. You copy only the scene you use
 - Drawn people can be described, with hair, skin and clothes, in the avatar and in 18 other components
 - 20 more logos, among them Claude, ChatGPT, Gemini, Cursor, npm and pnpm, and a cookie icon
 - Color picker, image picker, gradient picker, filter bar, progress steps and the choices of a questionnaire tell your app what was chosen

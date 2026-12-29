@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -33,6 +33,7 @@ import {
 } from './tape-measure-drawing'
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
+import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -123,8 +124,13 @@ export function TapeMeasure({
   const scale = { min, max, step }
   const isVertical = layout == 'vertical'
 
-  const [storedValue, setStoredValue] = useState(defaultValue ?? min)
-  const settledValue = settleOnStep(value ?? storedValue, scale)
+  const [asked, changeLength] = useOwnValue(
+    value,
+    defaultValue ?? min,
+    onValueChange,
+  )
+  const changeLengthInEffect = useEffectEvent(changeLength)
+  const settledValue = settleOnStep(asked, scale)
   const [position, setPosition] = useState(settledValue)
   const [motion, setMotion] = useState<TapeMotion>('still')
   const [width, setWidth] = useState(320)
@@ -171,10 +177,9 @@ export function TapeMeasure({
 
       reported.current = shownValue
       vibrate('tick')
-      setStoredValue(shownValue)
-      onValueChange?.(shownValue)
+      changeLengthInEffect(shownValue)
     },
-    [motion, shownValue, onValueChange, vibrate],
+    [motion, shownValue, vibrate],
   )
 
   // One frame later, so the app has taken the last step before it is read back.
@@ -216,7 +221,6 @@ export function TapeMeasure({
     [settledValue, step, motion, tape, timeScale],
   )
 
-  const asked = value ?? storedValue
   const toldMove = useRef('')
 
   // New limits or a new step can move the measure. The app has to hear where.
@@ -235,10 +239,9 @@ export function TapeMeasure({
 
       toldMove.current = move
       reported.current = settledValue
-      setStoredValue(settledValue)
-      onValueChange?.(settledValue)
+      changeLengthInEffect(settledValue)
     },
-    [asked, settledValue, motion, onValueChange],
+    [asked, settledValue, motion],
   )
 
   // Pixels counted away from the case, which is the way that pulls the tape out.
@@ -352,8 +355,7 @@ export function TapeMeasure({
     }
 
     reported.current = target
-    setStoredValue(target)
-    onValueChange?.(target)
+    changeLength(target)
   }
 
   function handleKeyDown(event: KeyDownEvent) {

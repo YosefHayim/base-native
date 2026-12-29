@@ -21,7 +21,7 @@ import {
   MILLISECONDS_IN_DAY,
   type MoonPhase,
   readDateAfterKey,
-  readLitShare,
+  readLitShareOfDay,
   readMoment,
   readMoonAngle,
   readPhaseOfDay,
@@ -138,7 +138,7 @@ export function MoonDial({
   const moonAngle = readMoonAngle(shownDay * MILLISECONDS_IN_DAY)
 
   const phase = readPhaseOfDay(date, isInBuiltPage)
-  const litShare = readLitShare(readMoonAngle(moment))
+  const litShare = readLitShareOfDay(date, isInBuiltPage)
   const fullMoonDay = findPhaseDay({
     from: date,
     direction: 'forward',

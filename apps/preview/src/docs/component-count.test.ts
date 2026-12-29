@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 
 import kit from '../../../../packages/ui/package.json'
 import copy from '../copy/getting-started.json'
-import { writeWithComponentCount } from './catalogue'
+import { catalogueEntries, writeWithComponentCount } from './catalogue'
 import componentFacts from './component-facts.json'
 
 const pagesFolder = 'src/app/(docs)/components'
@@ -24,6 +24,33 @@ test('npm says the same number as the site', function countsTheSameOnNpm() {
   const sentence = writeWithComponentCount('{count} components')
 
   expect(kit.description).toContain(` ${sentence},`)
+})
+
+// The pages at the tag v3.0.0. None went away, and two only got a new name.
+const COMPONENTS_IN_3_0_0 = 292
+
+function readNewComponentsInChangelog(changelog: string): string[] {
+  const [, afterHeading = ''] = changelog.split('\n### New components\n')
+  const [section = ''] = afterHeading.split('\n### ')
+
+  const groups = section.split('\n').filter(function isGroup(line) {
+    return line.startsWith('- ')
+  })
+
+  return groups.flatMap(function listNames(group) {
+    const [, names = ''] = group.split(': ')
+
+    return names.split(', ')
+  })
+}
+
+test('the list of changes counts and names every component since 3.0.0', function countsNewComponents() {
+  const changelog = ts.sys.readFile('../../packages/ui/CHANGELOG.md') ?? ''
+  const newNames = new Set(readNewComponentsInChangelog(changelog))
+  const newCount = catalogueEntries.length - COMPONENTS_IN_3_0_0
+
+  expect(newNames.size).toBe(newCount)
+  expect(changelog).toContain(`\n${newCount} new components, `)
 })
 
 test('the first steps say how many components need no other package', function countsStandaloneComponents() {
