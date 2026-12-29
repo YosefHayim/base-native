@@ -119,7 +119,7 @@
     ],
     "supportPoint": {
       "name": "The question for support",
-      "text": "That you were asked once, so nobody asks you again."
+      "text": "When you were last asked, so nobody asks you again for 90 days."
     }
   },
   "waitingList": {

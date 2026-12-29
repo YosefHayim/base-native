@@ -54,16 +54,13 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
       isPageBusy: isPageBusy(),
     })
 
-    // Whoever was asked for support in this visit gets no ticket as well.
-    if (place == 'nowhere' || takeInvitation('ticket') == false) {
-      return
-    }
-
+    // Only a way back to a ticket of another visit, so it asks nobody anything.
     if (place == 'tab') {
       offer.showTab(memory.savedEmail)
     }
 
-    if (place == 'popup') {
+    // Whoever was asked for support in this visit gets no ticket as well.
+    if (place == 'popup' && takeInvitation('ticket')) {
       offer.open()
     }
   })

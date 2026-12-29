@@ -10,6 +10,7 @@ import { DocsShell } from '@/docs/docs-shell'
 import { LostPage } from '@/docs/lost-page'
 import { installDocsDocument } from '@/docs/theme-document'
 import { WebsiteOffer } from '@/offer/website-offer'
+import { WebsiteSupport } from '@/support/website-support'
 
 installDocsDocument()
 
@@ -27,6 +28,7 @@ export default function DocsLayout() {
         <Slot />
       </DocsShell>
       <WebsiteOffer />
+      <WebsiteSupport />
     </SafeAreaView>
   )
 }
