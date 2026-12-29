@@ -190,7 +190,7 @@ export function NavigationMenu({
     })
   }
 
-  const sharedMenu: NavigationMenuShared = {
+  const SharedMenu: NavigationMenuShared = {
     addTrigger,
     changeSectionAt,
     close,
@@ -206,12 +206,12 @@ export function NavigationMenu({
 
   return (
     <Entrance preset={entrance}>
-      <sharedNavigationMenu.Provider value={sharedMenu}>
+      <SharedNavigationMenu value={SharedMenu}>
         <View style={[looks.root, style]}>
           {children}
           {viewport && <NavigationMenuViewport />}
         </View>
-      </sharedNavigationMenu.Provider>
+      </SharedNavigationMenu>
     </Entrance>
   )
 }
@@ -252,9 +252,9 @@ export function NavigationMenuItem({
   const triggerRef = useRef<ViewInstance | null>(null)
 
   return (
-    <sharedSection.Provider value={{ sectionName, triggerRef }}>
+    <SharedSection value={{ sectionName, triggerRef }}>
       <View style={[looks.section, style]}>{children}</View>
-    </sharedSection.Provider>
+    </SharedSection>
   )
 }
 
@@ -397,7 +397,7 @@ export function NavigationMenuIndicator({
 }: NavigationMenuIndicatorProps) {
   const looks = useLooks(describeLooks)
   const { openName } = useNavigationMenu()
-  const section = useContext(sharedSection)
+  const section = useContext(SharedSection)
   let isShown = openName != null
 
   if (section != null) {
@@ -518,7 +518,7 @@ function describeLooks(design: Design) {
 }
 
 function useNavigationMenu(): NavigationMenuShared {
-  const menu = useContext(sharedNavigationMenu)
+  const menu = useContext(SharedNavigationMenu)
 
   if (menu == null) {
     throw new Error('Navigation menu parts need to sit inside NavigationMenu')
@@ -528,7 +528,7 @@ function useNavigationMenu(): NavigationMenuShared {
 }
 
 function useSection(): NavigationMenuSection {
-  const section = useContext(sharedSection)
+  const section = useContext(SharedSection)
 
   if (section == null) {
     throw new Error(
@@ -540,7 +540,7 @@ function useSection(): NavigationMenuSection {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
-const sharedSection = createContext<NavigationMenuSection | null>(null)
+const SharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
+const SharedSection = createContext<NavigationMenuSection | null>(null)
 
 prepareLooks(describeLooks)

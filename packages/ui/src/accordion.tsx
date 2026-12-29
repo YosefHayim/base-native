@@ -155,11 +155,11 @@ export function Accordion(accordionProps: AccordionProps) {
   const entrance = accordionProps.entrance
 
   return (
-    <sharedAccordionOpen.Provider value={accordionOpen}>
+    <SharedAccordionOpen value={accordionOpen}>
       <Entrance preset={entrance} style={looks.root}>
         <View style={accordionProps.style}>{accordionProps.children}</View>
       </Entrance>
-    </sharedAccordionOpen.Provider>
+    </SharedAccordionOpen>
   )
 }
 
@@ -176,9 +176,9 @@ export function AccordionItem({
   }
 
   return (
-    <sharedAccordionSection.Provider value={section}>
+    <SharedAccordionSection value={section}>
       <View style={[looks.section, style]}>{children}</View>
-    </sharedAccordionSection.Provider>
+    </SharedAccordionSection>
   )
 }
 
@@ -633,7 +633,7 @@ function publishOpenKeys(
 }
 
 function useAccordionOpen(): AccordionOpen {
-  const accordionOpen = useContext(sharedAccordionOpen)
+  const accordionOpen = useContext(SharedAccordionOpen)
 
   const isAccordionMissing = accordionOpen == null
 
@@ -645,7 +645,7 @@ function useAccordionOpen(): AccordionOpen {
 }
 
 function useAccordionSection(): AccordionSection {
-  const section = useContext(sharedAccordionSection)
+  const section = useContext(SharedAccordionSection)
 
   const isSectionMissing = section == null
 
@@ -685,7 +685,7 @@ function pickTriggerLook(
 
 const CHEVRON_TURN_MILLISECONDS = 200
 
-const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
-const sharedAccordionSection = createContext<AccordionSection | null>(null)
+const SharedAccordionOpen = createContext<AccordionOpen | null>(null)
+const SharedAccordionSection = createContext<AccordionSection | null>(null)
 
 prepareLooks(describeLooks)

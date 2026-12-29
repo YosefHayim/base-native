@@ -18,7 +18,7 @@ interface MarkdownReading {
   changeTask: (line: number) => void
 }
 
-export const sharedReading = createContext<MarkdownReading>({
+export const SharedReading = createContext<MarkdownReading>({
   size: 'md',
   copyLabel: '',
   copiedLabel: undefined,
@@ -34,7 +34,7 @@ export const LINE_HEIGHT_SHARE = 1.55
 
 export function useLetterSize(): number {
   const design = useDesign()
-  const { size } = useContext(sharedReading)
+  const { size } = useContext(SharedReading)
 
   return pickLetterSize(size, design)
 }

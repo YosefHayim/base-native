@@ -21,7 +21,7 @@ import {
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
-import { sharedCloseMenu } from './panel-menu'
+import { SharedCloseMenu } from './panel-menu'
 import { PanelRow } from './panel-row'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -330,7 +330,7 @@ function Track({ stepCount, place }: TrackProps) {
 
 function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
   const looks = useLooks(describeLooks)
-  const closeMenu = useContext(sharedCloseMenu)
+  const closeMenu = useContext(SharedCloseMenu)
   const isNow = stepPlace == place
 
   function chooseState() {

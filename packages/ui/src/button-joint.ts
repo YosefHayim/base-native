@@ -17,7 +17,7 @@ interface JoinedLook {
   borderBottomEndRadius?: number
 }
 
-export const sharedButtonJoint = createContext<ButtonJoint | null>(null)
+export const SharedButtonJoint = createContext<ButtonJoint | null>(null)
 
 // The group draws the outline, so a joined part has no border of its own and
 // is round only where it touches the outside of the group.

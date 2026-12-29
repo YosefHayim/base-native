@@ -144,7 +144,7 @@ export function InputOTP({
 
   return (
     <Entrance preset={entrance} style={looks.field}>
-      <sharedCodeField.Provider value={shared}>
+      <SharedCodeField value={shared}>
         <View style={fieldStyle}>
           <TextInput
             accessibilityLabel={label}
@@ -172,7 +172,7 @@ export function InputOTP({
             {children}
           </View>
         </View>
-      </sharedCodeField.Provider>
+      </SharedCodeField>
     </Entrance>
   )
 }
@@ -211,7 +211,7 @@ function SlotCaret({ isShown }: SlotCaretProps) {
 
 export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
   const looks = useLooks(describeLooks)
-  const shared = useContext(sharedCodeField) ?? throwMissingCodeField()
+  const shared = useContext(SharedCodeField) ?? throwMissingCodeField()
   const character = readSlotCharacter(shared.code, index)
 
   const isCaretSlot = readIsCaretSlot({
@@ -412,6 +412,6 @@ function throwMissingCodeField(): never {
   throw new Error('InputOTPSlot must sit inside InputOTP')
 }
 
-const sharedCodeField = createContext<CodeFieldShared | null>(null)
+const SharedCodeField = createContext<CodeFieldShared | null>(null)
 
 prepareLooks(describeLooks)

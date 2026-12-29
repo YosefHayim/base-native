@@ -24,7 +24,7 @@ import {
   type WindowPoint,
 } from './floating-panel-page'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
-import { sharedCloseMenu } from './panel-menu'
+import { SharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
 import { useControlledOpen } from './use-controlled-open'
 
@@ -95,11 +95,11 @@ export function ContextMenu({
 
   return (
     <Entrance preset={entrance}>
-      <sharedMenuOpen.Provider
+      <SharedMenuOpen
         value={{ isOpen, changeOpen, triggerRef, pressPoint, openAt }}
       >
         {children}
-      </sharedMenuOpen.Provider>
+      </SharedMenuOpen>
     </Entrance>
   )
 }
@@ -166,9 +166,7 @@ export function ContextMenuContent({
       scrolls
       style={[rows, style]}
     >
-      <sharedCloseMenu.Provider value={closeMenu}>
-        {children}
-      </sharedCloseMenu.Provider>
+      <SharedCloseMenu value={closeMenu}>{children}</SharedCloseMenu>
     </FloatingPanel>
   )
 }
@@ -178,7 +176,7 @@ export function ContextMenuPortal({ children }: ContextMenuPortalProps) {
 }
 
 function useMenuOpen(): MenuOpen {
-  const menuOpen = useContext(sharedMenuOpen)
+  const menuOpen = useContext(SharedMenuOpen)
 
   if (menuOpen == null) {
     throw new Error('Context menu parts must sit inside ContextMenu')
@@ -188,4 +186,4 @@ function useMenuOpen(): MenuOpen {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedMenuOpen = createContext<MenuOpen | null>(null)
+const SharedMenuOpen = createContext<MenuOpen | null>(null)

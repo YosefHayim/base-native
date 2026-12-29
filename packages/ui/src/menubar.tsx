@@ -32,7 +32,7 @@ import {
 import { useIsRightToLeft } from './moving-marker'
 import { opensPanel, type SidewaysStep } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
-import { sharedCloseMenu } from './panel-menu'
+import { SharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
 
 export {
@@ -162,7 +162,7 @@ export function Menubar({ children, style, entrance }: MenubarProps) {
 
   return (
     <Entrance preset={entrance}>
-      <sharedBar.Provider value={barShare}>
+      <SharedBar value={barShare}>
         <View
           accessibilityRole="menubar"
           ref={barRef}
@@ -170,7 +170,7 @@ export function Menubar({ children, style, entrance }: MenubarProps) {
         >
           {children}
         </View>
-      </sharedBar.Provider>
+      </SharedBar>
     </Entrance>
   )
 }
@@ -181,9 +181,9 @@ export function MenubarMenu({ children, style }: MenubarMenuProps) {
   const triggerRef = useRef<ViewInstance | null>(null)
 
   return (
-    <sharedMenu.Provider value={{ menuKey, triggerRef }}>
+    <SharedMenu value={{ menuKey, triggerRef }}>
       <View style={[looks.menu, style]}>{children}</View>
-    </sharedMenu.Provider>
+    </SharedMenu>
   )
 }
 
@@ -277,9 +277,7 @@ export function MenubarContent({
       scrolls
       style={[rows, style]}
     >
-      <sharedCloseMenu.Provider value={closeMenu}>
-        {children}
-      </sharedCloseMenu.Provider>
+      <SharedCloseMenu value={closeMenu}>{children}</SharedCloseMenu>
     </FloatingPanel>
   )
 }
@@ -328,7 +326,7 @@ function describeLooks(design: Design) {
 }
 
 function useBar(): BarShare {
-  const bar = useContext(sharedBar)
+  const bar = useContext(SharedBar)
 
   if (bar == null) {
     throw new Error('Menubar parts must sit inside Menubar')
@@ -338,7 +336,7 @@ function useBar(): BarShare {
 }
 
 function useMenu(): MenuShare {
-  const menu = useContext(sharedMenu)
+  const menu = useContext(SharedMenu)
 
   if (menu == null) {
     throw new Error('Menubar parts must sit inside MenubarMenu')
@@ -348,7 +346,7 @@ function useMenu(): MenuShare {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedBar = createContext<BarShare | null>(null)
-const sharedMenu = createContext<MenuShare | null>(null)
+const SharedBar = createContext<BarShare | null>(null)
+const SharedMenu = createContext<MenuShare | null>(null)
 
 prepareLooks(describeLooks)

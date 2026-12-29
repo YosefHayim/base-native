@@ -272,9 +272,9 @@ export function Tabs({
 
     return (
       <Entrance preset={entrance}>
-        <TabsSelection.Provider value={shared}>
+        <TabsSelection value={shared}>
           <View style={tabsLook}>{children}</View>
-        </TabsSelection.Provider>
+        </TabsSelection>
       </Entrance>
     )
   }
@@ -292,7 +292,7 @@ export function Tabs({
 
   return (
     <Entrance preset={entrance} style={[looks.wide, isFilling && looks.fill]}>
-      <TabsSelection.Provider value={shared}>
+      <TabsSelection value={shared}>
         <View style={tabsLook}>
           {listPartsBesidePages(children)}
 
@@ -308,7 +308,7 @@ export function Tabs({
             />
           </View>
         </View>
-      </TabsSelection.Provider>
+      </TabsSelection>
     </Entrance>
   )
 }
@@ -584,7 +584,7 @@ export function TabsList({
   // The other direction puts every tab in a new place, and a browser only
   // reports a new size. Drawn anew, they are all measured again.
   return (
-    <TabsListSelection.Provider value={listFields}>
+    <TabsListSelection value={listFields}>
       <View
         accessibilityRole="tablist"
         key={String(isRightToLeft)}
@@ -605,7 +605,7 @@ export function TabsList({
 
         {children}
       </View>
-    </TabsListSelection.Provider>
+    </TabsListSelection>
   )
 }
 
