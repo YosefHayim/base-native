@@ -1,6 +1,5 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright'
 import { openBuiltSite } from './open-built-site.mjs'
 
 for (const name of ['main', '725-ready-on-a-slow-phone']) {
@@ -16,7 +15,7 @@ for (const name of ['main', '725-ready-on-a-slow-phone']) {
 
       await new Promise((resolve) => {
         spawn('npx', ['--yes', 'lighthouse', `${site.address}${path}`, '--only-categories=performance', '--output=json', '--output-path=/tmp/out.json', '--quiet', '--chrome-flags=--headless --no-sandbox'], {
-          env: { ...process.env, CHROME_PATH: chromium.executablePath() }, stdio: 'inherit',
+          stdio: 'inherit',
         }).on('exit', resolve)
       })
       const { categories, audits } = JSON.parse(readFileSync('/tmp/out.json', 'utf8'))
