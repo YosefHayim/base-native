@@ -3,27 +3,28 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { type KitAddress, readKitAddress } from '@/app-kit/kit-address'
+import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
 import studio from '@/copy/pottery-studio.json'
-import { type DesignAddress, readDesignAddress } from '@/design-editor/address'
 import { DesignEditor } from '@/design-editor/editor'
 import { storeThemeMode } from '@/docs/theme-document'
 
 interface SharedEditorProps {
-  address: DesignAddress
+  address: KitAddress
 }
 
 const docsButton = 'A button of the docs'
 
 function SharedEditor({ address }: SharedEditorProps) {
-  const [settings, setSettings] = useState(function readFirstSettings() {
-    return readDesignAddress(address)
+  const [kit, setKit] = useState(function readFirstKit() {
+    return readKitAddress(address).kit
   })
 
   return (
     <View>
       <Button entrance="none" label={docsButton} />
-      <DesignEditor settings={settings} onSettingsChange={setSettings} />
+      <DesignEditor kit={kit} onKitChange={setKit} />
     </View>
   )
 }
@@ -168,31 +169,65 @@ async function goesBackToTheDefault(step: PlayStep) {
   await showsTheDefaultDesign(step)
 }
 
+// The page opens with Your app, and these look at the tab beside it.
+function inControls(play: (step: PlayStep) => Promise<void>) {
+  return async function playInControls(step: PlayStep) {
+    const controlsTab = await step.canvas.findByRole('tab', {
+      name: copy.controlsTab,
+    })
+
+    await step.userEvent.click(controlsTab)
+    await play(step)
+  }
+}
+
+async function takesPicksToTheCommand({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText(kitCopy.takeEmpty)).toBeVisible()
+
+  await userEvent.click(
+    await canvas.findByRole('button', { name: kitCopy.sets.shop }),
+  )
+
+  await expect(canvas.queryByText(kitCopy.takeEmpty)).toBeNull()
+
+  const phone = within(canvas.getByRole('region', { name: kitCopy.phone }))
+  const cartRow = await phone.findByRole('button', { name: 'Cart' })
+
+  await userEvent.click(cartRow)
+  await expect(
+    await phone.findByRole('heading', { name: 'Cart' }),
+  ).toBeVisible()
+}
+
+export const YourApp: Story = {
+  play: takesPicksToTheCommand,
+}
+
 export const ChangesEveryControl: Story = {
-  play: repaintsEveryControl,
+  play: inControls(repaintsEveryControl),
 }
 
 export const SharedAddress: Story = {
   args: {
     address: { brand: '9f1239', corners: 'round', density: 'compact' },
   },
-  play: showsTheSharedDesign,
+  play: inControls(showsTheSharedDesign),
 }
 
 export const WrongAddress: Story = {
   args: {
     address: { brand: 'nope', corners: 'bananas', density: 'huge' },
   },
-  play: showsTheDefaultDesign,
+  play: inControls(showsTheDefaultDesign),
 }
 
 export const DarkSite: Story = {
-  play: followsTheSite,
+  play: inControls(followsTheSite),
 }
 
 export const DocsKeepTheirColors: Story = {
   args: { address: { brand: '9f1239', density: 'roomy' } },
-  play: leavesTheDocsAlone,
+  play: inControls(leavesTheDocsAlone),
 }
 
 export const CodeOfTheDesign: Story = {
@@ -201,10 +236,10 @@ export const CodeOfTheDesign: Story = {
 }
 
 export const OwnColor: Story = {
-  play: waitsForAFullColor,
+  play: inControls(waitsForAFullColor),
 }
 
 export const Reset: Story = {
   args: { address: { brand: '9f1239', corners: 'round', mode: 'dark' } },
-  play: goesBackToTheDefault,
+  play: inControls(goesBackToTheDefault),
 }
