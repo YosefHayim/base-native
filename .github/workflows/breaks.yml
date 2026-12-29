@@ -19,7 +19,8 @@ jobs:
           - name: nothing broken
             change: 'true'
           - name: React is not told that a part is there
-            change: perl -0pi -e 's/  const ArrivedPart = use\(/  const KnownPart = parts.find(name)\n\n  if (KnownPart != null) {\n    return { Part: KnownPart }\n  }\n\n  const ArrivedPart = use(/' src/docs/window/waking-part.tsx
+            change: >-
+              perl -0pi -e 's/  const ArrivedPart = use\(/  const KnownPart = parts.find(name)\n\n  if (KnownPart != null) {\n    return { Part: KnownPart }\n  }\n\n  const ArrivedPart = use(/' src/docs/window/waking-part.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
