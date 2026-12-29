@@ -18,8 +18,8 @@ jobs:
         include:
           - name: nothing broken
             change: 'true'
-          - name: main
-            change: git fetch -q --depth=1 origin main && git rm -rq src && git checkout -q FETCH_HEAD -- src metro.config.js && rm -f left-out-parts.js
+          - name: React is not told that a part is there
+            change: perl -0pi -e 's/  const ArrivedPart = use\(/  const KnownPart = parts.find(name)\n\n  if (KnownPart != null) {\n    return { Part: KnownPart }\n  }\n\n  const ArrivedPart = use(/' src/docs/window/waking-part.tsx
     env:
       EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
@@ -44,4 +44,4 @@ jobs:
           git diff --stat -- .
       - run: pnpm --filter preview build:site
       - working-directory: apps/preview
-        run: pnpm exec vitest run --config built-site/vitest.config.mts marker --retry=0
+        run: pnpm exec vitest run --config built-site/vitest.config.mts marker first-moment waking-parts --retry=0

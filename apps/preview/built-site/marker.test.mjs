@@ -7,7 +7,7 @@ afterAll(async () => { await site.close() })
 
 test('marker', async () => {
   let lost = 0
-  for (let time = 0; time < 16; time += 1) {
+  for (let time = 0; time < 24; time += 1) {
     const page = await site.browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
     const words = []
     await page.addInitScript(() => {
