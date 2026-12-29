@@ -14,6 +14,7 @@ export type CatalogueHref =
   | '/components/badge-group'
   | '/components/brand-icon'
   | '/components/breadcrumb'
+  | '/components/text-link'
   | '/components/bubble'
   | '/components/button'
   | '/components/button-group'
@@ -109,6 +110,7 @@ export type CatalogueHref =
   | '/components/sortable-grid'
   | '/components/video-trimmer'
   | '/components/time-slots'
+  | '/components/weekly-hours'
   | '/components/month-picker'
   | '/components/language-picker'
   | '/components/floating-toolbar'
@@ -145,6 +147,7 @@ export type CatalogueHref =
   | '/components/choice-card'
   | '/components/password-field'
   | '/components/cascade-picker'
+  | '/components/category-tree'
   | '/components/emoji-picker'
   | '/components/week-strip'
   | '/components/image-cropper'
@@ -373,6 +376,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Badge group', '/components/badge-group'),
   createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
+  createLiveCard('Text link', '/components/text-link'),
   createLiveCard('Bubble', '/components/bubble'),
   {
     kind: 'live',
@@ -478,6 +482,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Sortable grid', '/components/sortable-grid'),
   createLiveCard('Video trimmer', '/components/video-trimmer'),
   createLiveCard('Time slots', '/components/time-slots'),
+  createLiveCard('Weekly hours', '/components/weekly-hours'),
   createLiveCard('Month picker', '/components/month-picker'),
   createLiveCard('Language picker', '/components/language-picker'),
   createLiveCard('Floating toolbar', '/components/floating-toolbar'),
@@ -514,6 +519,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Choice card', '/components/choice-card'),
   createLiveCard('Password field', '/components/password-field'),
   createLiveCard('Cascade picker', '/components/cascade-picker'),
+  createLiveCard('Category tree', '/components/category-tree'),
   createLiveCard('Emoji picker', '/components/emoji-picker'),
   createLiveCard('Week strip', '/components/week-strip'),
   createLiveCard('Image cropper', '/components/image-cropper'),

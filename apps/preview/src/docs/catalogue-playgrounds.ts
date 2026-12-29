@@ -37,6 +37,7 @@ import { cardWalletPlayground } from './playgrounds/card-wallet'
 import { carouselPlayground } from './playgrounds/carousel'
 import { cartScreenPlayground } from './playgrounds/cart-screen'
 import { cascadePickerPlayground } from './playgrounds/cascade-picker'
+import { categoryTreePlayground } from './playgrounds/category-tree'
 import { chartPlayground } from './playgrounds/chart'
 import { chatInputPlayground } from './playgrounds/chat-input'
 import { checkEmailScreenPlayground } from './playgrounds/check-email-screen'
@@ -289,6 +290,7 @@ import { tapeMeasurePlayground } from './playgrounds/tape-measure'
 import { tearTicketPlayground } from './playgrounds/tear-ticket'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
+import { textLinkPlayground } from './playgrounds/text-link'
 import { textareaPlayground } from './playgrounds/textarea'
 import { themeTogglePlayground } from './playgrounds/theme-toggle'
 import { thinkingTrailPlayground } from './playgrounds/thinking-trail'
@@ -319,6 +321,7 @@ import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
+import { weeklyHoursPlayground } from './playgrounds/weekly-hours'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
 import { whatsNewScreenPlayground } from './playgrounds/whats-new-screen'
 import { wheelPickerPlayground } from './playgrounds/wheel-picker'
@@ -346,6 +349,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/body-map': bodyMapPlayground,
   '/components/brand-icon': brandIconPlayground,
   '/components/breadcrumb': breadcrumbPlayground,
+  '/components/text-link': textLinkPlayground,
   '/components/breath-pacer': breathPacerPlayground,
   '/components/bubble': bubblePlayground,
   '/components/button': buttonPlayground,
@@ -357,6 +361,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/card-wallet': cardWalletPlayground,
   '/components/carousel': carouselPlayground,
   '/components/cascade-picker': cascadePickerPlayground,
+  '/components/category-tree': categoryTreePlayground,
   '/components/chart': chartPlayground,
   '/components/chat-input': chatInputPlayground,
   '/components/checkbox': checkboxPlayground,
@@ -459,6 +464,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/sortable-grid': sortableGridPlayground,
   '/components/video-trimmer': videoTrimmerPlayground,
   '/components/time-slots': timeSlotsPlayground,
+  '/components/weekly-hours': weeklyHoursPlayground,
   '/components/month-picker': monthPickerPlayground,
   '/components/language-picker': languagePickerPlayground,
   '/components/floating-toolbar': floatingToolbarPlayground,

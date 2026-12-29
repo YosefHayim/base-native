@@ -333,6 +333,12 @@ export const language = createLanguage({
       nothingFound: 'Nothing found',
       listFailed: 'This list did not load',
     },
+    categoryTree: {
+      empty: 'No categories yet',
+      pickedOf(pickedCount: number, count: number) {
+        return `${pickedCount} of ${count}`
+      },
+    },
     chatInput: {
       writeAMessage: 'Write a message',
       // Only heard, with a screen reader.
@@ -2794,6 +2800,10 @@ export const language = createLanguage({
       removeLink: 'Remove link',
       closeLink: 'Close without a link',
     },
+    textLink: {
+      // Only heard, with a screen reader, after the words of the link.
+      leavesApp: 'opens outside the app',
+    },
     themeToggle: {
       // Only heard, with a screen reader.
       lightThemeIsOn: 'Light theme is on',
@@ -3044,6 +3054,51 @@ export const language = createLanguage({
       nextWeek: 'Next week',
       marked: function writeMarked(count: number) {
         return `${count} marked`
+      },
+    },
+    weeklyHours: {
+      closed: 'Closed',
+      wholeDay: 'Open 24 hours',
+      addHours: 'Add hours',
+      copyHours: 'Copy to other days',
+      copyTo(day: string) {
+        return `Copy ${day} to`
+      },
+      closesNextDay(nextDay: string) {
+        return `Closes on ${nextDay}`
+      },
+      sameTime: 'Opens and closes at the same time',
+      overlap: 'Overlaps other hours of this day',
+      runsIntoNextDay(nextDay: string) {
+        return `Still open when ${nextDay} opens`
+      },
+      openUntil(time: string) {
+        return `Open until ${time}`
+      },
+      openUntilDay(day: string, time: string) {
+        return `Open until ${day}, ${time}`
+      },
+      opensToday(time: string) {
+        return `Closed, opens at ${time}`
+      },
+      opensOnDay(day: string, time: string) {
+        return `Closed, opens ${day} at ${time}`
+      },
+      alwaysOpen: 'Always open',
+      alwaysClosed: 'Closed all week',
+      // Only heard, with a screen reader.
+      week: 'Opening hours',
+      dayCopied(day: string) {
+        return `${day} is copied`
+      },
+      opens(day: string, place: number) {
+        return `${day}, hours ${place}, opens`
+      },
+      closes(day: string, place: number) {
+        return `${day}, hours ${place}, closes`
+      },
+      removeHours(day: string, hours: string) {
+        return `Remove ${hours} from ${day}`
       },
     },
     welcomeScreen: {

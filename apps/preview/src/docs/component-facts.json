@@ -186,6 +186,11 @@
       "kilobytes": 190,
       "needsSvg": true
     },
+    "npx touchmade add category-tree": {
+      "files": 30,
+      "kilobytes": 115,
+      "needsSvg": true
+    },
     "npx touchmade add chart": {
       "files": 36,
       "kilobytes": 148,
@@ -1451,6 +1456,11 @@
       "kilobytes": 72,
       "needsSvg": false
     },
+    "npx touchmade add text-link": {
+      "files": 21,
+      "kilobytes": 73,
+      "needsSvg": false
+    },
     "npx touchmade add textarea": {
       "files": 19,
       "kilobytes": 72,
@@ -1599,6 +1609,11 @@
     "npx touchmade add week-strip": {
       "files": 36,
       "kilobytes": 133,
+      "needsSvg": true
+    },
+    "npx touchmade add weekly-hours": {
+      "files": 114,
+      "kilobytes": 516,
       "needsSvg": true
     },
     "npx touchmade add welcome-screen": {

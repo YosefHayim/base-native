@@ -52,6 +52,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/breadcrumb'() {
     return (await import('./samples/breadcrumb-sample')).BreadcrumbSample
   },
+  async '/components/text-link'() {
+    return (await import('./samples/text-link-sample')).TextLinkSample
+  },
   async '/components/bubble'() {
     return (await import('./samples/bubble-sample')).BubbleSample
   },
@@ -360,6 +363,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/time-slots'() {
     return (await import('./samples/time-slots-sample')).TimeSlotsSample
   },
+  async '/components/weekly-hours'() {
+    return (await import('./samples/weekly-hours-sample')).WeeklyHoursSample
+  },
   async '/components/month-picker'() {
     return (await import('./samples/month-picker-sample')).MonthPickerSample
   },
@@ -477,6 +483,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/cascade-picker'() {
     return (await import('./samples/cascade-picker-sample')).CascadePickerSample
+  },
+  async '/components/category-tree'() {
+    return (await import('./samples/category-tree-sample')).CategoryTreeSample
   },
   async '/components/emoji-picker'() {
     return (await import('./samples/emoji-picker-sample')).EmojiPickerSample
