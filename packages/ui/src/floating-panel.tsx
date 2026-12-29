@@ -662,9 +662,7 @@ function OpenPanel({
         ref={cardNode}
         style={shownLooks.card}
       >
-        <sharedMarkedRow.Provider value={markedRow}>
-          {rows}
-        </sharedMarkedRow.Provider>
+        <SharedMarkedRow value={markedRow}>{rows}</SharedMarkedRow>
       </Animated.View>
     </View>
   )
@@ -759,7 +757,7 @@ function PressBeside({ standing, onPress }: PressBesideProps) {
 }
 
 // The row that the keys chose while the focus stays in a field.
-export const sharedMarkedRow = createContext<string | null>(null)
+export const SharedMarkedRow = createContext<string | null>(null)
 
 function isSameStanding(one: Standing, other: Standing): boolean {
   return (

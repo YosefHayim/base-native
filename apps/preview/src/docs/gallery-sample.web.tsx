@@ -6,7 +6,7 @@ import {
   useRef,
 } from 'react'
 
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 import type { GallerySampleProps } from './gallery-sample'
 import { BuiltPicture, useLatePart, useLatePartsTogether } from './late-part'
 import { loadedSamples } from './loaded-samples'

@@ -6,6 +6,7 @@ import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 import { DayAgendaShowcase } from '@/pages/day-agenda-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Day agenda',
@@ -26,17 +27,6 @@ interface MouseDrag {
 
 const HALF_HOUR = 40
 const reportChange = fn()
-
-function waitForFrame() {
-  return new Promise(function resolveLater(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
-async function waitForDrawing() {
-  await waitForFrame()
-  await waitForFrame()
-}
 
 function readMiddle(element: HTMLElement) {
   const place = element.getBoundingClientRect()
@@ -69,7 +59,7 @@ function describeDrag({ target, startY, movedDown }: MouseDrag) {
 }
 
 async function movesAClient({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const leo = canvas.getByRole('button', { name: /^Leo Brandt/ })
   const drag = describeDrag({
@@ -92,7 +82,7 @@ async function movesAClient({ canvas, userEvent }: PlayStep) {
 }
 
 async function makesAnAppointmentShorter({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const ada = canvas.getByRole('button', { name: /^Ada Novak/ })
   const lowerEdge = canvas.getByRole('slider', { name: 'End, Ada Novak' })
@@ -110,7 +100,7 @@ async function makesAnAppointmentShorter({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const iris = canvas.getByRole('button', { name: /^Iris Lam/ })
 
@@ -130,7 +120,7 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function addsWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const freeTime = canvas.getByRole('slider', { name: copy.showcaseAdd })
 
@@ -144,7 +134,7 @@ async function addsWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function tellsAboutAPressedClient({ canvas, userEvent }: PlayStep) {
-  await waitForDrawing()
+  await waitForTwoFrames()
   await userEvent.click(canvas.getByRole('button', { name: /^Iris Lam/ }))
 
   await expect(
@@ -184,7 +174,7 @@ function showChangingApp() {
 
 async function letsTheAppInterrupt({ canvas, userEvent }: PlayStep) {
   reportChange.mockClear()
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   const fitting = canvas.getByRole('button', { name: /^Fitting/ })
   const drag = describeDrag({
@@ -197,7 +187,7 @@ async function letsTheAppInterrupt({ canvas, userEvent }: PlayStep) {
   await expect(fitting).toHaveAccessibleName('Fitting, 10:30 – 11:30')
 
   canvas.getByRole('button', { name: 'Replan' }).click()
-  await waitForDrawing()
+  await waitForTwoFrames()
   await expect(fitting).toHaveAccessibleName('Fitting, 12:00 – 13:00')
 
   await userEvent.pointer(drag.release)

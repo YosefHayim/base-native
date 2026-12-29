@@ -12,7 +12,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { WEB_DRAG_LOOK } from './sheet-content'
-import { sharedSheet, useSheet, useSheetPanel } from './sheet-shared'
+import { SharedSheetContext, useSheet, useSheetPanel } from './sheet-shared'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 
@@ -35,10 +35,6 @@ interface SheetPartProps {
 
 interface SheetTriggerProps extends SheetPartProps {
   label?: string
-}
-
-interface SheetPortalProps {
-  children: ReactNode
 }
 
 interface SheetWordsProps {
@@ -67,7 +63,7 @@ export function Sheet({
     panelStyle: style,
   }
 
-  return <sharedSheet.Provider value={sheet}>{children}</sharedSheet.Provider>
+  return <SharedSheetContext value={sheet}>{children}</SharedSheetContext>
 }
 
 export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
@@ -91,10 +87,6 @@ export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
       </Pressable>
     </Entrance>
   )
-}
-
-export function SheetPortal({ children }: SheetPortalProps) {
-  return children
 }
 
 export function SheetHeader({ children, style }: SheetPartProps) {

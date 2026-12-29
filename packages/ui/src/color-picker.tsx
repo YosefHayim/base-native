@@ -149,9 +149,7 @@ export function ColorPicker({
 
   return (
     <Entrance preset={entrance} style={[looks.picker, style]}>
-      <sharedColorPicker.Provider value={share}>
-        {children}
-      </sharedColorPicker.Provider>
+      <SharedColorPicker value={share}>{children}</SharedColorPicker>
     </Entrance>
   )
 }
@@ -431,7 +429,7 @@ function describeLooks(design: Design) {
 type Looks = ReturnType<typeof describeLooks>
 
 function useColorPicker(): ColorPickerShare {
-  const share = useContext(sharedColorPicker)
+  const share = useContext(SharedColorPicker)
 
   const isMissingShare = share == null
 
@@ -541,7 +539,7 @@ function pickFormatText(
   return looks.formatTextResting
 }
 
-const sharedColorPicker = createContext<ColorPickerShare | null>(null)
+const SharedColorPicker = createContext<ColorPickerShare | null>(null)
 
 const CHANNEL_TOP = 255
 

@@ -4,8 +4,8 @@ import { expect, fn, waitFor } from 'storybook/test'
 
 import { takeTurn } from '@/sound/one-at-a-time'
 import { useFilmsTakeTurns } from '@/sound/use-films-take-turns'
+import { wait } from '@/stories/wait'
 import { MessagesWalk } from '@/walks/messages-walk'
-
 import {
   changePageVisibility,
   findInFront,
@@ -678,9 +678,7 @@ export const TwoFastPressesTakeOnePhoto: Story = {
 
     await findInFront(step, 'button', 'Remove photo.jpg')
     // A second photo would come a little later than the first.
-    await new Promise(function waitForAnother(finish) {
-      setTimeout(finish, DEVELOP_MILLISECONDS)
-    })
+    await wait(DEVELOP_MILLISECONDS)
     await expect(
       step.canvas.getAllByRole('button', { name: 'Remove photo.jpg' }),
     ).toHaveLength(1)

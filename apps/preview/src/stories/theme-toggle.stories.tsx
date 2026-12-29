@@ -7,7 +7,7 @@ import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
-
+import { wait } from '@/stories/wait'
 import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const quickMilliseconds = 300
@@ -75,9 +75,7 @@ function TwoToggles({ onThemeChange }: TwoTogglesProps) {
 async function waitForMovementToEnd() {
   // Nothing moves yet right after a press, so an early look would see no
   // movement. A slow computer needs longer than this time.
-  await new Promise(function endMovement(resolve) {
-    setTimeout(resolve, longerThanTheMovement)
-  })
+  await wait(longerThanTheMovement)
 
   await waitFor(expectNothingLeft, { timeout: longestMovementOnASlowComputer })
 }
@@ -112,9 +110,7 @@ async function pressAgainInTheMiddle({ canvas, userEvent }: PlayStep) {
 
   toggle.focus()
   await userEvent.keyboard('{Enter}')
-  await new Promise(function reachTheMiddle(resolve) {
-    setTimeout(resolve, quickMilliseconds / 2)
-  })
+  await wait(quickMilliseconds / 2)
   toggle.click()
   await waitForMovementToEnd()
 

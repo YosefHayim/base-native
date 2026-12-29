@@ -4,6 +4,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { CheckEmailScreen } from 'touchmade/check-email-screen'
 
 import copy from '@/copy/check-email-screen.json'
+import { wait } from '@/stories/wait'
 
 const meta: Meta<typeof CheckEmailScreen> = {
   title: 'Check email screen',
@@ -60,9 +61,7 @@ async function keepTheTitleInItsPlace({ canvas, userEvent }: PlayStep) {
   expect(titleTop).toBeGreaterThan(100)
 
   // Nobody presses before the first drawing is measured.
-  await new Promise(function waitForTheFirstLayout(goOn) {
-    setTimeout(goOn, 100)
-  })
+  await wait(100)
 
   for (const mailCount of [2, 3]) {
     await userEvent.click(canvas.getByRole('button', { name: 'Send it again' }))

@@ -6,6 +6,7 @@ import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 import { MovingNumber, type NumberEffect } from 'touchmade/moving-number'
+import { waitForFrame } from '@/stories/wait'
 
 interface ChangingNumberProps {
   effect: NumberEffect
@@ -78,12 +79,6 @@ function writeShown(pieces: HTMLElement): string {
   return (pieces.textContent ?? '').replaceAll('\u00a0', ' ')
 }
 
-function waitForNextFrame() {
-  return new Promise(function waitForFrame(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
 export const RestsAsPlainText: Story = {
   args: { effect: 'slide', texts: ['€1,240.50', '€986.25'] },
   async play({ canvas, userEvent }) {
@@ -118,16 +113,16 @@ export const ShowsTheNewestNumberUnderAFastFinger: Story = {
     const next = canvas.getByRole('button', { name: 'Next' })
 
     next.click()
-    await waitForNextFrame()
+    await waitForFrame()
     next.click()
-    await waitForNextFrame()
+    await waitForFrame()
 
     await expect(writeShown(readPieces(canvas.getByText('8 h 15')))).toBe(
       '8 h 15',
     )
 
     next.click()
-    await waitForNextFrame()
+    await waitForFrame()
 
     await expect(writeShown(readPieces(canvas.getByText('8 h 30')))).toBe(
       '8 h 30',
@@ -169,7 +164,7 @@ export const MovesWhereTheTextStandsFromTheRight: Story = {
   render: WideNumberFromTheRight,
   async play({ canvas }) {
     canvas.getByRole('button', { name: 'Next' }).click()
-    await waitForNextFrame()
+    await waitForFrame()
 
     const amount = canvas.getByText('$1,325')
     const [movingRow] = readPieces(amount).children

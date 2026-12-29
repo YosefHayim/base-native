@@ -7,6 +7,7 @@ import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 import { RadioTunerShowcase } from '@/pages/radio-tuner-showcase'
+import { wait, waitForFrame, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Radio tuner',
@@ -19,24 +20,15 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function waitForFrame() {
-  return new Promise(function waitForPaint(resolve) {
-    requestAnimationFrame(resolve)
-  })
-}
-
 // A finger that rested throws nothing.
 function letFingerRest() {
-  return new Promise(function waitForRest(resolve) {
-    setTimeout(resolve, 120)
-  })
+  return wait(120)
 }
 
 async function pressBesideTheNeedle({ canvas }: PlayStep) {
   const tuner = canvas.getByRole('slider', { name: copy.showcaseLabel })
 
-  await waitForFrame()
-  await waitForFrame()
+  await waitForTwoFrames()
 
   const place = tuner.getBoundingClientRect()
   const clientY = place.top + place.height / 2
@@ -56,8 +48,7 @@ interface StripPull {
 }
 
 async function holdStrip({ tuner, pixelsRight }: StripPull) {
-  await waitForFrame()
-  await waitForFrame()
+  await waitForTwoFrames()
 
   const place = tuner.getBoundingClientRect()
   const startX = place.left + place.width / 2

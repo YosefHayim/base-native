@@ -8,6 +8,7 @@ import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 import copy from '@/copy/swipe-action.json'
 import { SwipeActionPreview } from '@/pages/swipe-action-preview'
 import { dragSlowly } from '@/stories/drag'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Swipe action',
@@ -62,14 +63,6 @@ function readOverhang({ canvas }: PlayStep, label: string) {
 
 const INSIDE_THE_ROW = { pastLeft: 0, pastRight: 0 }
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 // The row stays unseen until it has measured its buttons, and a swipe needs them.
 async function waitForTheMeasure(title: HTMLElement) {
   await waitFor(function rowIsMeasured() {
@@ -88,12 +81,12 @@ async function pullTheRowToTheLeft(step: PlayStep) {
   const end = { ...taken, clientX: taken.clientX - PULL_DISTANCE }
 
   await fireEvent.mouseDown(words, { button: 0, buttons: 1, ...start })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   // The row takes the finger on this move, and follows it from here.
   await fireEvent.mouseMove(words, { buttons: 1, ...taken })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseMove(words, { buttons: 1, ...end })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseUp(words, end)
 
   // The first button stands at the start of the row, which is on the right.

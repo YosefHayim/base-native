@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   AccessibilityInfo,
   Animated,
@@ -93,6 +99,8 @@ export function ExpandingCardPage({
 
   const [travel, setTravel] = useState<Travel | null>(null)
   const [scrolledAway, setScrolledAway] = useState(0)
+  // The same height as in stageSize, for drawing: a ref must not be read there.
+  const [stageHeight, setStageHeight] = useState(0)
 
   // 0 is the card in its place, 1 the open page.
   const [growth] = useState(function createGrowth() {
@@ -121,10 +129,14 @@ export function ExpandingCardPage({
     const { width, height } = event.nativeEvent.layout
 
     stageSize.current = { width, height }
+    setStageHeight(height)
     measureTravel().then(onLeave)
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only opening, closing and the first measure start a move
+  const tellReturned = useEffectEvent(onReturn)
+  const letGoOfPull = useEffectEvent(settlePull)
+  const measureAgain = useEffectEvent(measureTravel)
+
   useEffect(
     function growOrReturn() {
       if (open && isMeasured) {
@@ -136,7 +148,7 @@ export function ExpandingCardPage({
       }
 
       if (isMeasured == false) {
-        onReturn()
+        tellReturned()
         return
       }
 
@@ -144,7 +156,7 @@ export function ExpandingCardPage({
 
       function finishReturn({ finished }: { finished: boolean }) {
         if (finished) {
-          onReturn()
+          tellReturned()
         }
       }
 
@@ -153,7 +165,7 @@ export function ExpandingCardPage({
           return
         }
 
-        settlePull()
+        letGoOfPull()
         glide({ value: growth, toValue: 0, isMotionReduced }).start(
           finishReturn,
         )
@@ -161,26 +173,28 @@ export function ExpandingCardPage({
 
       // The page behind can have scrolled or changed since the card left it.
       setScrolledAway(scrolledBy.current)
-      measureTravel().then(flyHome)
+      measureAgain().then(flyHome)
 
       return function stopReturn() {
         isStillClosing = false
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [open, isMeasured, isMotionReduced],
+    [open, isMeasured, isMotionReduced, growth],
   )
+
+  const measureForNewWords = useEffectEvent(function measureForNewWords() {
+    if (open && isMeasured) {
+      measureTravel()
+    }
+  })
 
   // The page gives the words the room of their line on the card, so other words
   // need another measure.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only new words count
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the words are not read here, they are measured on the screen
   useEffect(
     function fitNewWords() {
-      if (open && isMeasured) {
-        measureTravel()
-      }
+      measureForNewWords()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [title, description],
   )
 
@@ -399,7 +413,7 @@ export function ExpandingCardPage({
 
   const pageDirection = pickDirection(isRightToLeft)
   const scrimLight = pull.y.interpolate({
-    inputRange: [0, stageSize.current.height + 1],
+    inputRange: [0, stageHeight + 1],
     outputRange: [1, 0.2],
     extrapolate: 'clamp',
   })

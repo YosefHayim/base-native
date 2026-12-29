@@ -10,14 +10,14 @@ import {
 } from 'react-native'
 import type { DesignFont, FontPerWeight } from './design'
 import { useDesign } from './design-provider'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { useFieldFocus } from './use-field-focus'
 
-const sharedIsInsideText = createContext(false)
+const SharedIsInsideText = createContext(false)
 
 // A web page has one main heading. A whole screen that is only shown inside
 // such a page takes a lower level for its own title.
-export const sharedHeadingLevel = createContext<number | undefined>(undefined)
+export const SharedHeadingLevel = createContext<number | undefined>(undefined)
 
 // React Native's Text in the font of the design. Every text of the kit is one.
 export function Text({
@@ -26,9 +26,9 @@ export function Text({
   ...textProps
 }: ComponentProps<typeof PhoneText>) {
   const { font } = useDesign()
-  const direction = useContext(sharedDirection)
-  const isInsideText = useContext(sharedIsInsideText)
-  const pageHeadingLevel = useContext(sharedHeadingLevel)
+  const direction = useContext(SharedDirection)
+  const isInsideText = useContext(SharedIsInsideText)
+  const pageHeadingLevel = useContext(SharedHeadingLevel)
   const look = addSide(direction, style)
   let headingLevel: number | undefined
 
@@ -50,9 +50,7 @@ export function Text({
       style={addFont({ font, style: look, isInsideText })}
       {...textProps}
     >
-      <sharedIsInsideText.Provider value={true}>
-        {children}
-      </sharedIsInsideText.Provider>
+      <SharedIsInsideText value={true}>{children}</SharedIsInsideText>
     </PhoneText>
   )
 }
@@ -74,7 +72,7 @@ export function TextInput({
   ...otherProps
 }: TextInputProps) {
   const { font } = useDesign()
-  const direction = useContext(sharedDirection)
+  const direction = useContext(SharedDirection)
   const { isFocused, enterField, leaveField } = useFieldFocus()
   const look = [
     addSide(direction, style),

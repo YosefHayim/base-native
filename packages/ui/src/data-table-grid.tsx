@@ -21,7 +21,7 @@ import {
   DataTableRowLine,
   describeOnWeb,
   RowCheck,
-  sharedFocusWish,
+  SharedFocusWish,
   type TableRowActions,
 } from './data-table-row'
 import {
@@ -282,7 +282,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
   }
 
   return (
-    <sharedFocusWish.Provider value={takeFocusWish}>
+    <SharedFocusWish value={takeFocusWish}>
       {table.status == 'error' && table.view == 'rows' && <OldRowsNotice />}
 
       <View
@@ -324,7 +324,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
 
         <Announcement words={spokenWait} />
       </View>
-    </sharedFocusWish.Provider>
+    </SharedFocusWish>
   )
 }
 

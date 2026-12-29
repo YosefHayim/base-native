@@ -2,6 +2,7 @@ import {
   type ComponentRef,
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -130,41 +131,43 @@ export function LooseSticker({
   const handAngle = leanWhileCarried(carriedAngle, pull.x)
   const shownAngle = angle + (handAngle - angle) * raised.shown
 
+  const land = useEffectEvent(function land() {
+    if (arrival?.takesFocus) {
+      view.current?.focus()
+    }
+
+    moveTo({
+      ...LYING,
+      lifted: restingLift,
+      milliseconds: LANDING_MILLISECONDS,
+    })
+  })
+
   // Runs once, when the sticker appears in its new place.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
-  useEffect(
-    function arrive() {
-      if (arrival?.takesFocus) {
-        view.current?.focus()
-      }
+  useEffect(function arrive() {
+    land()
+  }, [])
 
-      moveTo({
-        ...LYING,
-        lifted: restingLift,
-        milliseconds: LANDING_MILLISECONDS,
-      })
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  )
+  const liftLyingCorner = useEffectEvent(function liftLyingCorner(
+    nextLift: number,
+  ) {
+    if (grab.current.isHeld || raised.value.current > 0) {
+      return
+    }
 
-  // moveTo is new on every picture and must not restart the movement.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+    moveTo({ ...LYING, lifted: nextLift, milliseconds: CORNER_MILLISECONDS })
+  })
+
   useEffect(
     function liftCornerUnderPointer() {
-      if (grab.current.isHeld || raised.value.current > 0) {
-        return
-      }
-
       let nextLift = restingLift
 
       if (isTouched && locked == false) {
         nextLift = TOUCHED_LIFT
       }
 
-      moveTo({ ...LYING, lifted: nextLift, milliseconds: CORNER_MILLISECONDS })
+      liftLyingCorner(nextLift)
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isTouched, locked, restingLift],
   )
 

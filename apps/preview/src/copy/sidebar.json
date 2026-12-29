@@ -86,7 +86,7 @@
     },
     {
       "name": "Sidebar layout",
-      "kind": "simple | dualTier | slim | sectionDividers | sectionSubheadings",
+      "kind": "simple | dualTier | slim",
       "notes": "Default simple."
     },
     {
@@ -310,9 +310,9 @@
       "notes": "What the control draws."
     },
     {
-      "name": "SidebarMenuAction showOnHover",
+      "name": "SidebarMenuAction inRow",
       "kind": "boolean",
-      "notes": "Default false."
+      "notes": "Takes its own place in the row. Default false: it lies over the end of the row."
     },
     {
       "name": "SidebarMenuAction onPress",

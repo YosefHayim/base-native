@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 import { takeTurn } from '@/sound/one-at-a-time'
+import { wait } from '@/stories/wait'
 import { MessagesWalk } from '@/walks/messages-walk'
-
 import {
   changePageVisibility,
   findInFront,
@@ -370,9 +370,7 @@ async function letGoWhileWordsLoad(step: PlayStep) {
   await waitFor(async function browserLooksForWords() {
     await expect(askForWords).toHaveBeenCalledTimes(2)
   })
-  await new Promise(function holdOn(finish) {
-    setTimeout(finish, HOLD_MILLISECONDS)
-  })
+  await wait(HOLD_MILLISECONDS)
   await step.userEvent.pointer({ keys: '[/MouseLeft]', target: button })
   finishAsking('available')
 
@@ -390,9 +388,7 @@ async function letGoWhileListening(step: PlayStep) {
   await waitFor(async function hearsAgain() {
     await expect(startHearing).toHaveBeenCalledTimes(2)
   })
-  await new Promise(function holdOn(finish) {
-    setTimeout(finish, HOLD_MILLISECONDS)
-  })
+  await wait(HOLD_MILLISECONDS)
   await findInFront(step, 'button', 'Stop dictating')
   await step.userEvent.pointer({ keys: '[/MouseLeft]', target: button })
   await expect(await findInFront(step, 'button', 'Dictate')).toBeVisible()

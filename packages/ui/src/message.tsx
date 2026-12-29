@@ -109,9 +109,9 @@ export function Message({
 
   return (
     <Entrance preset={entrance} style={looks.message}>
-      <sharedMessageAlign.Provider value={share}>
+      <SharedMessageAlign value={share}>
         <View style={messageStyle}>{children}</View>
-      </sharedMessageAlign.Provider>
+      </SharedMessageAlign>
     </Entrance>
   )
 }
@@ -144,7 +144,7 @@ export function MessageHeader({ children, style }: MessageHeaderProps) {
 
 export function MessageFooter({ children, style }: MessageFooterProps) {
   const looks = useLooks(describeLooks)
-  const share = useContext(sharedMessageAlign)
+  const share = useContext(SharedMessageAlign)
   const chosenPlacement = pickMessagePlacement(share.align, looks)
 
   return (
@@ -328,6 +328,6 @@ function pickReceiptLook(
 
 const messageAlignStart: MessageAlignShare = { align: 'start' }
 
-const sharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
+const SharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
 
 prepareLooks(describeLooks)

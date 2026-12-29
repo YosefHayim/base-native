@@ -9,7 +9,6 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
-  ContextMenuPortal,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
@@ -23,6 +22,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/context-menu.json'
 import { ContextMenuPreview } from '@/pages/context-menu-preview'
+import { wait } from '@/stories/wait'
 
 const MENU_CHOICES = [copy.smallChoice, copy.largeChoice] as const
 
@@ -71,47 +71,45 @@ function ContextMenuVariants() {
         <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
       </ContextMenuTrigger>
 
-      <ContextMenuPortal>
-        <ContextMenuContent>
-          <ContextMenuLabel>{copy.menuLabel}</ContextMenuLabel>
+      <ContextMenuContent>
+        <ContextMenuLabel>{copy.menuLabel}</ContextMenuLabel>
 
-          <ContextMenuGroup>
-            <ContextMenuItem>
-              {copy.firstAction}
+        <ContextMenuGroup>
+          <ContextMenuItem>
+            {copy.firstAction}
 
-              <ContextMenuShortcut>{copy.copyShortcut}</ContextMenuShortcut>
-            </ContextMenuItem>
+            <ContextMenuShortcut>{copy.copyShortcut}</ContextMenuShortcut>
+          </ContextMenuItem>
 
-            <ContextMenuItem variant="destructive">
-              {copy.deleteAction}
-            </ContextMenuItem>
-          </ContextMenuGroup>
+          <ContextMenuItem variant="destructive">
+            {copy.deleteAction}
+          </ContextMenuItem>
+        </ContextMenuGroup>
 
-          <ContextMenuSeparator />
+        <ContextMenuSeparator />
 
-          <ContextMenuCheckboxItem
-            checked={isShown}
-            onCheckedChange={handleCheckedChange}
-          >
-            {copy.checkboxLabel}
-          </ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem
+          checked={isShown}
+          onCheckedChange={handleCheckedChange}
+        >
+          {copy.checkboxLabel}
+        </ContextMenuCheckboxItem>
 
-          <ContextMenuRadioGroup
-            value={pickedChoice}
-            onValueChange={handleChoiceChange}
-          >
-            {MENU_CHOICES.map(showMenuChoice)}
-          </ContextMenuRadioGroup>
+        <ContextMenuRadioGroup
+          value={pickedChoice}
+          onValueChange={handleChoiceChange}
+        >
+          {MENU_CHOICES.map(showMenuChoice)}
+        </ContextMenuRadioGroup>
 
-          <ContextMenuSub>
-            <ContextMenuSubTrigger>{copy.moreAction}</ContextMenuSubTrigger>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>{copy.moreAction}</ContextMenuSubTrigger>
 
-            <ContextMenuSubContent>
-              <ContextMenuItem>{copy.shareAction}</ContextMenuItem>
-            </ContextMenuSubContent>
-          </ContextMenuSub>
-        </ContextMenuContent>
-      </ContextMenuPortal>
+          <ContextMenuSubContent>
+            <ContextMenuItem>{copy.shareAction}</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+      </ContextMenuContent>
     </ContextMenu>
   )
 }
@@ -138,9 +136,7 @@ async function openOnLongPress({ canvas, userEvent }: PlayStep) {
 
   const longPressWaitMilliseconds = 600
 
-  await new Promise(function waitForLongPress(finishWait) {
-    setTimeout(finishWait, longPressWaitMilliseconds)
-  })
+  await wait(longPressWaitMilliseconds)
 
   await expect(screen.getByText(copy.menuLabel)).toBeVisible()
 

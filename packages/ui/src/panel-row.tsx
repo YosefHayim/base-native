@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useLooks } from './design-provider'
-import { sharedMarkedRow } from './floating-panel'
+import { SharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
 import { describePanelLooks } from './panel-looks'
 import { Text } from './text'
@@ -62,7 +62,7 @@ export function PanelRow({
   const ownRef = useRef<ViewInstance | null>(null)
   const node = rowRef ?? ownRef
   const rowId = useId()
-  const isMarked = useContext(sharedMarkedRow) == rowId
+  const isMarked = useContext(SharedMarkedRow) == rowId
   const [isFocused, setIsFocused] = useState(false)
 
   useLayoutEffect(

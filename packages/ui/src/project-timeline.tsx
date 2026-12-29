@@ -1,5 +1,6 @@
 import {
   type ComponentRef,
+  useEffectEvent,
   useId,
   useLayoutEffect,
   useRef,
@@ -22,7 +23,6 @@ import { Announcement } from './announcement'
 import { Button } from './button'
 import { readWeekdayNumber } from './calendar-days'
 import { useIsRightToLeft } from './calendar-page-stack'
-import { type ChangeAction, ChangeLine } from './change-line'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -36,6 +36,7 @@ import { pickWeekStart } from './event-calendar-week'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
+import { MovedNotice, type MovedNoticeAction } from './moved-notice'
 import {
   BAR_HEIGHT,
   type BarPlace,
@@ -227,32 +228,34 @@ export function ProjectTimeline({
 
   const daysBefore = countDaysBetween(scale.firstDay, firstRange.from)
 
+  const scrollToMiddleDay = useEffectEvent(function scrollToMiddleDay() {
+    const firstShown = now ?? firstRange.from
+    const daysToMiddle =
+      (windowWidth * (0.5 - SHARE_BEFORE_DAY)) / scale.dayWidth
+    const firstMiddle =
+      countDaysBetween(firstRange.from, firstShown) + daysToMiddle
+    const middleDay = middleDayRef.current ?? firstMiddle
+
+    let offset = (daysBefore + middleDay) * scale.dayWidth - windowWidth / 2
+
+    if (isRightToLeft) {
+      offset = scale.width - windowWidth - offset
+    }
+
+    middleDayRef.current = middleDay
+    scrollInside(offset, false)
+  })
+
   // Every zoom keeps the day in the middle where it is. The first one begins
-  // shortly before today, or before the first task.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another zoom, width or first day may move the days, a moved task must not
+  // shortly before today, or before the first task. A moved task must not move
+  // the days.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only the width of the window is read here, a change of another one places the day again
   useLayoutEffect(
     function keepMiddleDay() {
-      if (windowWidth == 0) {
-        return
+      if (windowWidth > 0) {
+        scrollToMiddleDay()
       }
-
-      const firstShown = now ?? firstRange.from
-      const daysToMiddle =
-        (windowWidth * (0.5 - SHARE_BEFORE_DAY)) / scale.dayWidth
-      const firstMiddle =
-        countDaysBetween(firstRange.from, firstShown) + daysToMiddle
-      const middleDay = middleDayRef.current ?? firstMiddle
-
-      let offset = (daysBefore + middleDay) * scale.dayWidth - windowWidth / 2
-
-      if (isRightToLeft) {
-        offset = scale.width - windowWidth - offset
-      }
-
-      middleDayRef.current = middleDay
-      scrollInside(offset, false)
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [shownZoom, windowWidth, isRightToLeft, daysBefore, scale.width],
   )
 
@@ -523,7 +526,7 @@ export function ProjectTimeline({
     }
 
     const pushedCount = listPushedTasks(allTasks, task.id).length
-    const undo: ChangeAction = { label: allLabels.undo, onPress: takeBack }
+    const undo: MovedNoticeAction = { label: allLabels.undo, onPress: takeBack }
 
     if (pushedCount == 0) {
       const words = writeSpanWithDays(task, writer, allLabels)
@@ -531,7 +534,7 @@ export function ProjectTimeline({
       return { task, words, actions: [undo] }
     }
 
-    const moveToo: ChangeAction = {
+    const moveToo: MovedNoticeAction = {
       label: allLabels.moveFollowers,
       onPress: moveTheOthers,
     }
@@ -709,7 +712,7 @@ export function ProjectTimeline({
         </View>
 
         {change != null && (
-          <ChangeLine
+          <MovedNotice
             actions={change.actions}
             key={change.task.id}
             title={change.task.title}

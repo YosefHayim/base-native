@@ -16,7 +16,7 @@ import {
 import { ButtonCountDrop, type CountDropWay } from './button-count-drop'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { UnreadCount } from './unread-count'
 import { hasRoomBeside, readCountOverhang } from './unread-count-room'
 import { useTimeScale } from './use-reduced-motion'
@@ -187,7 +187,7 @@ const DROP_MILLISECONDS = 420
 
 // A phone follows its own language, the web follows the DirectionProvider.
 function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
+  const direction = useContext(SharedDirection)
 
   if (Platform.OS == 'web') {
     return direction == 'rtl'

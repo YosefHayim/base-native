@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test'
 import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
 
 import copy from '@/copy/forgot-password-screen.json'
+import { wait } from '@/stories/wait'
 
 const meta: Meta<typeof ForgotPasswordScreen> = {
   title: 'Forgot password screen',
@@ -137,12 +138,6 @@ function moveClock(milliseconds: number) {
 
 const HALF_A_MINUTE = 31 * 1000
 const LONG_WAIT = { timeout: 4000 }
-
-function wait(milliseconds: number) {
-  return new Promise(function startWaiting(finishWaiting) {
-    setTimeout(finishWaiting, milliseconds)
-  })
-}
 
 const SEND = 'Send the link'
 const ANSWER_TIME = 200

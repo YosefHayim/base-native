@@ -4,7 +4,7 @@ import { DataTableGrid } from './data-table-grid'
 import {
   type DataTableRow,
   type DataTableSettings,
-  sharedDataTable,
+  SharedDataTable,
   useDataTable,
   useDataTableState,
 } from './data-table-state'
@@ -65,9 +65,9 @@ export function DataTable<Row extends DataTableRow>({
 
   return (
     <Entrance preset={entrance} style={[looks.table, style]}>
-      <sharedDataTable.Provider value={state}>
+      <SharedDataTable value={state}>
         {children ?? <WholeTable />}
-      </sharedDataTable.Provider>
+      </SharedDataTable>
     </Entrance>
   )
 }

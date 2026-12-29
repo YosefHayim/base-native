@@ -4,7 +4,7 @@ import { CopyButton } from './copy-button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { type CodeTone, readCodePieces } from './markdown-code'
-import { CODE_FONT, sharedReading } from './markdown-reading'
+import { CODE_FONT, SharedReading } from './markdown-reading'
 import { Text } from './text'
 
 interface MarkdownCodeProps {
@@ -19,7 +19,7 @@ interface CodeLineProps {
 
 export function MarkdownCode({ code, language }: MarkdownCodeProps) {
   const looks = useLooks(describeLooks)
-  const { copyLabel, copiedLabel, copying } = useContext(sharedReading)
+  const { copyLabel, copiedLabel, copying } = useContext(SharedReading)
   const lines = code.split('\n')
 
   return (

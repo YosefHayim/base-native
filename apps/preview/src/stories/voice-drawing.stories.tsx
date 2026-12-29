@@ -17,6 +17,7 @@ import { Listener } from 'touchmade/listener'
 import { Mercury } from 'touchmade/mercury'
 import { OneLine } from 'touchmade/one-line'
 import { SandPlate } from 'touchmade/sand-plate'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Voice drawing',
@@ -104,12 +105,6 @@ function readLine(canvasElement: HTMLElement): string {
   const line = canvasElement.querySelector('[role="button"] svg path')
 
   return line?.getAttribute('d') ?? ''
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function endWait(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 async function expectMoving(canvasElement: HTMLElement) {
