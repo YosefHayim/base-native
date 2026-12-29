@@ -322,6 +322,7 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaitingShutterSample } from './samples/waiting-shutter-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
@@ -474,6 +475,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/floor-plan': FloorPlanSample,
   '/components/breath-pacer': BreathPacerSample,
   '/components/candle-timer': CandleTimerSample,
+  '/components/waiting-shutter': WaitingShutterSample,
   '/components/developing-photo': DevelopingPhotoSample,
   '/components/sticker-peel': StickerPeelSample,
   '/components/choice-card': ChoiceCardSample,

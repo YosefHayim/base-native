@@ -462,6 +462,10 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/candle-timer'() {
     return (await import('./samples/candle-timer-sample')).CandleTimerSample
   },
+  async '/components/waiting-shutter'() {
+    return (await import('./samples/waiting-shutter-sample'))
+      .WaitingShutterSample
+  },
   async '/components/developing-photo'() {
     return (await import('./samples/developing-photo-sample'))
       .DevelopingPhotoSample

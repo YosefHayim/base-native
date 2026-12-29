@@ -183,6 +183,7 @@
     "./floor-plan": "./src/floor-plan.tsx",
     "./breath-pacer": "./src/breath-pacer.tsx",
     "./candle-timer": "./src/candle-timer.tsx",
+    "./waiting-shutter": "./src/waiting-shutter.tsx",
     "./developing-photo": "./src/developing-photo.tsx",
     "./sticker-peel": "./src/sticker-peel.tsx",
     "./choice-card": "./src/choice-card.tsx",

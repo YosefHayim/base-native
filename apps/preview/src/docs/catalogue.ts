@@ -140,6 +140,7 @@ export type CatalogueHref =
   | '/components/floor-plan'
   | '/components/breath-pacer'
   | '/components/candle-timer'
+  | '/components/waiting-shutter'
   | '/components/developing-photo'
   | '/components/sticker-peel'
   | '/components/choice-card'
@@ -512,6 +513,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Floor plan', '/components/floor-plan'),
   createLiveCard('Breath pacer', '/components/breath-pacer'),
   createLiveCard('Candle timer', '/components/candle-timer'),
+  createLiveCard('Waiting shutter', '/components/waiting-shutter'),
   createLiveCard('Developing photo', '/components/developing-photo'),
   createLiveCard('Sticker peel', '/components/sticker-peel'),
   createLiveCard('Choice card', '/components/choice-card'),

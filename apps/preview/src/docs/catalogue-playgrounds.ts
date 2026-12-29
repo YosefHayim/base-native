@@ -320,6 +320,7 @@ import { videoPlayerPlayground } from './playgrounds/video-player'
 import { videoTrimmerPlayground } from './playgrounds/video-trimmer'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
+import { waitingShutterPlayground } from './playgrounds/waiting-shutter'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
@@ -355,6 +356,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/button-group': buttonGroupPlayground,
   '/components/calendar': calendarPlayground,
   '/components/candle-timer': candleTimerPlayground,
+  '/components/waiting-shutter': waitingShutterPlayground,
   '/components/card': cardPlayground,
   '/components/card-header': cardHeaderPlayground,
   '/components/card-wallet': cardWalletPlayground,

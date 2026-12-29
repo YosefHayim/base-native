@@ -603,6 +603,16 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: growFrom({ x: 12, y: 9.5 }),
   },
+  // Slats that roll up in a doorway.
+  'waiting-shutter': {
+    still: [
+      line(
+        'M3.500 21.250V4A1.250 1.250 0 0 1 4.750 2.750h14.500A1.250 1.250 0 0 1 20.500 4v17.250',
+      ),
+    ],
+    moving: [line('M6.750 7h10.500M6.750 10.500h10.500M6.750 14h10.500')],
+    movement: slide({ y: -2 }),
+  },
   'developing-photo': {
     still: [box({ x: 4, y: 2.75, width: 16, height: 18.5, corner: 2.5 })],
     moving: [

@@ -193,6 +193,13 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { press: 'Take Gift for Noor back out' },
     { wait: 1300 },
   ],
+  'waiting-shutter': [
+    { wait: 2600 },
+    { press: 'Not now' },
+    { wait: 1800 },
+    { press: 'Open after a wait' },
+    { wait: 10200 },
+  ],
   'shutter-wheel': [
     { wait: 600 },
     {

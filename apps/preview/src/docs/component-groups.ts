@@ -235,6 +235,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/photo-pile',
       '/components/breath-pacer',
       '/components/candle-timer',
+      '/components/waiting-shutter',
       '/components/developing-photo',
       '/components/sticker-peel',
       '/components/poll',
