@@ -2,10 +2,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { writeDesignFile } from './design-file.mjs'
+import { readFirstSettings, writeDesignFile } from './design-file.mjs'
 import { kitComponents, kitScreens } from './kit-list.mjs'
 import { writePickedFile } from './picked-file.mjs'
 import { listRouteFiles } from './route-files.mjs'
+import { isSameCode } from './same-code.mjs'
 
 const templateFolder = fileURLToPath(new URL('../kit', import.meta.url))
 
@@ -142,6 +143,22 @@ function connectImports({ path, content }) {
       .replaceAll(" from 'touchmade/", ` from '${componentsFolder}/`)
       .replaceAll(" from '#kit/", ` from '${kitFolder}/`),
   }
+}
+
+// Whether a design file is still what the command wrote, for whatever code.
+export function isUntouchedDesign(designContent) {
+  const firstSettings = readFirstSettings(designContent)
+
+  if (firstSettings == null) {
+    return false
+  }
+
+  const firstFile = connectImports({
+    path: DESIGN_FILE,
+    content: writeDesignFile(firstSettings),
+  })
+
+  return isSameCode(designContent, firstFile.content)
 }
 
 function writeWay(path, folder) {
