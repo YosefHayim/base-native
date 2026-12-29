@@ -186,6 +186,7 @@ import { moneyFieldPlayground } from './playgrounds/money-field'
 import { moneyFlowPlayground } from './playgrounds/money-flow'
 import { monthPickerPlayground } from './playgrounds/month-picker'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
+import { moonDialPlayground } from './playgrounds/moon-dial'
 import { morphButtonPlayground } from './playgrounds/morph-button'
 import { movingBackgroundPlayground } from './playgrounds/moving-background'
 import { multiSelectPlayground } from './playgrounds/multi-select'
@@ -308,6 +309,7 @@ import { tagPlayground } from './playgrounds/tag'
 import { tagsInputPlayground } from './playgrounds/tags-input'
 import { tapeMeasurePlayground } from './playgrounds/tape-measure'
 import { tearTicketPlayground } from './playgrounds/tear-ticket'
+import { teleprompterPlayground } from './playgrounds/teleprompter'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
 import { textLinkPlayground } from './playgrounds/text-link'
@@ -347,6 +349,7 @@ import { waterfallChartPlayground } from './playgrounds/waterfall-chart'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
 import { weeklyHoursPlayground } from './playgrounds/weekly-hours'
+import { weighingScalePlayground } from './playgrounds/weighing-scale'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
 import { whatsNewScreenPlayground } from './playgrounds/whats-new-screen'
 import { wheelPickerPlayground } from './playgrounds/wheel-picker'
@@ -706,5 +709,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/voice-note': voiceNotePlayground,
   '/components/voice-orb': voiceOrbPlayground,
   '/components/week-strip': weekStripPlayground,
+  '/components/weighing-scale': weighingScalePlayground,
+  '/components/teleprompter': teleprompterPlayground,
+  '/components/moon-dial': moonDialPlayground,
   '/components/wheel-picker': wheelPickerPlayground,
 }
