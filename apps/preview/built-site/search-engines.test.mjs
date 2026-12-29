@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer'
 import { existsSync, readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
+import { guideLinks } from '../src/docs/shell/docs-groups.ts'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listBuiltPages } from './built-pages.mjs'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
@@ -166,6 +167,19 @@ function isWindowInsideTheSite(address) {
   return WINDOW_ADDRESSES.includes(address)
 }
 
+// A guide has a text of its own, so there the overview leads to that text.
+function writeOverviewAddress(address) {
+  const isGuide = guideLinks.some(function isSamePage({ href }) {
+    return address == `${siteUrl}${href}`
+  })
+
+  if (isGuide) {
+    return `${address}.md`
+  }
+
+  return address
+}
+
 function describeSearchEngines() {
   beforeAll(openSite, 240_000)
   afterAll(closeSite)
@@ -283,7 +297,9 @@ function describeSearchEngines() {
     expect(otherPages.length).toBeGreaterThan(0)
 
     for (const { address, description } of otherPages) {
-      expect(overview).toContain(`](${address}): ${description}`)
+      expect(overview).toContain(
+        `](${writeOverviewAddress(address)}): ${description}`,
+      )
     }
   })
 
