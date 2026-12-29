@@ -126,6 +126,20 @@ export const ClosesWithEscape: Story = {
   },
 }
 
+// The visitor went on working after the invitation came, and only then walked
+// into it with the keyboard.
+export const ClosingGoesBackToTheLastPlace: Story = {
+  async play({ canvas, userEvent }) {
+    const lastPlace = canvas.getByRole('button', { name: 'Play it again' })
+    const closeButton = await canvas.findByRole('button', { name: words.close })
+
+    lastPlace.focus()
+    closeButton.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(lastPlace).toHaveFocus()
+  },
+}
+
 interface WebsiteStoryProps {
   hasCookieQuestion: boolean
 }

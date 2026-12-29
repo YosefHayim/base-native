@@ -29,6 +29,7 @@ export function ArrivingSupport({ supportPage }: ArrivingSupportProps) {
       copiedCount,
       isConsentOpen: isConsentOpen(),
       isPageBusy: isPageBusy(),
+      windowHeight: window.innerHeight,
     })
 
     // Whoever copied something often leaves for the editor. A page in a hidden
