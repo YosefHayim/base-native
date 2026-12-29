@@ -45,6 +45,17 @@ describe('how far it is to the goal', function describeDistance() {
     })
   })
 
+  test('an amount that adds up to the goal is exactly 100%', function run() {
+    const reachedGoals = measureGoals([
+      { name: 'More than 0.3 for a computer', amount: 0.1 + 0.2, goal: 0.3 },
+      { name: 'Less than 0.8 for a computer', amount: 0.7 + 0.1, goal: 0.8 },
+    ])
+
+    for (const reachedGoal of reachedGoals) {
+      expect(reachedGoal).toMatchObject({ share: 1, left: 0, over: 0 })
+    }
+  })
+
   test('a loss is further away than the whole goal', function run() {
     expect(measureOne({ amount: -200, goal: 1000 })).toMatchObject({
       share: -0.2,

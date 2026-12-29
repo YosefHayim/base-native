@@ -77,6 +77,11 @@ function divideByGoal(amount: number | undefined, goal: number): number | null {
     return null
   }
 
+  // 0.1 + 0.2 reaches a goal of 0.3, although a computer sees a little more.
+  if (sumAmounts([goal, -amount]) == 0) {
+    return 1
+  }
+
   return amount / goal
 }
 

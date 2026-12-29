@@ -29,6 +29,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const WAITING_TIME = { timeout: 5000 }
+const ROWS_ARE_STILL = 800
 const HOME = 'Home, Noa Lindqvist, Lindenstraße 14, 10969 Berlin, Germany'
 const OFFICE =
   'Office, Hanabi Studio, 4F, 1-9-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005, Japan'
@@ -127,14 +128,13 @@ async function makeOfficeTheDefault({ canvas, userEvent, args }: PlayStep) {
   ).toBeInTheDocument()
 }
 
-let answerOfTheServer: Promise<void> | undefined
+let answerFromTheServer: (() => void) | undefined
 
-function answerSlowly() {
-  answerOfTheServer = new Promise<void>(function waitForAnswer(answer) {
-    setTimeout(answer, 1500)
+// The story decides when the server answers.
+function waitForAnswer() {
+  return new Promise<void>(function keepAnswer(answer) {
+    answerFromTheServer = answer
   })
-
-  return answerOfTheServer
 }
 
 async function chooseAnotherDefaultMeanwhile(step: PlayStep) {
@@ -153,10 +153,39 @@ async function chooseAnotherDefaultMeanwhile(step: PlayStep) {
     canvas.getByRole('button', { name: 'Make default: Mum and Dad' }),
   )
 
-  await answerOfTheServer
+  answerFromTheServer?.()
+  // Everything that follows the answer runs first.
+  await new Promise(requestAnimationFrame)
   await expect(args.onDefaultAddressChange).toHaveBeenCalledExactlyOnceWith(
     parents.id,
   )
+}
+
+async function removeTheNextOneMeanwhile(step: PlayStep) {
+  const { canvas, userEvent, args } = step
+
+  await removeHome(step)
+  await userEvent.click(canvas.getByText(copy.sampleLabel))
+  await waitFor(async function waitForTheServer() {
+    await expect(args.onRemove).toHaveBeenCalledExactlyOnceWith(home.id)
+  }, WAITING_TIME)
+
+  const answerAboutHome = answerFromTheServer
+
+  // The rows moved up, and for a moment they ignore every press.
+  await new Promise(function waitForStillRows(goOn) {
+    setTimeout(goOn, ROWS_ARE_STILL)
+  })
+  await userEvent.click(canvas.getByRole('button', { name: 'More for Office' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Remove: Office' }))
+  await expect(canvas.getByRole('button', { name: 'Undo' })).toBeVisible()
+
+  answerAboutHome?.()
+  await waitFor(async function hearTheNewDefault() {
+    await expect(args.onDefaultAddressChange).toHaveBeenCalledExactlyOnceWith(
+      cabin.id,
+    )
+  })
 }
 
 export const Keyboard: Story = { play: chooseWithTheKeyboard }
@@ -186,9 +215,17 @@ export const FailedRemoval: Story = {
 export const DefaultChosenWhileTheServerAnswers: Story = {
   args: {
     undoSeconds: 1,
-    onRemove: fn(answerSlowly),
+    onRemove: fn(waitForAnswer),
   },
   play: chooseAnotherDefaultMeanwhile,
+}
+
+export const NextOneRemovedWhileTheServerAnswers: Story = {
+  args: {
+    undoSeconds: 1,
+    onRemove: fn(waitForAnswer),
+  },
+  play: removeTheNextOneMeanwhile,
 }
 
 export const MakeDefault: Story = { play: makeOfficeTheDefault }

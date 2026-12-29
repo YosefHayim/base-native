@@ -24,7 +24,7 @@ import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import { Text } from './text'
-import { useDefaultAddress } from './use-default-address'
+import { useAddressBookNow, useDefaultAddress } from './use-default-address'
 import { useRadioKeys } from './use-radio-keys'
 import { useStillRows } from './use-still-rows'
 import { useUndoRemoval } from './use-undo-removal'
@@ -97,8 +97,10 @@ export function AddressBook({
   // The chosen address that was removed. Undo chooses it again.
   const [unchosenId, setUnchosenId] = useState<string | null>(null)
   const [spokenWords, setSpokenWords] = useState('')
-  const { wantedDefaultId, changeDefault, countDefaultChanges } =
-    useDefaultAddress({ defaultAddressId, onDefaultAddressChange })
+  const { wantedDefaultId, changeDefault } = useDefaultAddress({
+    defaultAddressId,
+    onDefaultAddressChange,
+  })
 
   let chosenId = storedId
 
@@ -120,6 +122,10 @@ export function AddressBook({
   })
   const stayingAddresses = addresses.filter(function isNotRemoved(address) {
     return removals[address.id] == null
+  })
+  const readAddressBookNow = useAddressBookNow({
+    wantedDefaultId,
+    stayingAddresses,
   })
   const defaultAddress = readDefaultAddress(stayingAddresses, wantedDefaultId)
   const usableIds = stayingAddresses
@@ -189,16 +195,14 @@ export function AddressBook({
   }
 
   async function removeAddress(addressId: string) {
-    const changesBefore = countDefaultChanges()
-
     await onRemove?.(addressId)
 
+    const now = readAddressBookNow()
     const wasDefault =
       readDefaultAddress(addresses, wantedDefaultId)?.id == addressId
-    const isChosenMeanwhile = countDefaultChanges() != changesBefore
 
-    if (wasDefault && isChosenMeanwhile == false) {
-      const nextDefault = readDefaultAddress(stayingAddresses, null)
+    if (wasDefault && now.wantedDefaultId == wantedDefaultId) {
+      const nextDefault = readDefaultAddress(now.stayingAddresses, null)
 
       changeDefault(nextDefault?.id ?? null)
     }
