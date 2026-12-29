@@ -1,0 +1,114 @@
+{
+  "title": "Weekly hours",
+  "description": "When a salon, clinic or café is open. Breaks, nights past midnight and copying a day to others are built in, and customers read the same week.",
+  "salonHours": {
+    "sunday": [],
+    "monday": [{ "opens": "09:00", "closes": "17:00" }],
+    "tuesday": [
+      { "opens": "09:00", "closes": "13:00" },
+      { "opens": "14:00", "closes": "18:00" }
+    ],
+    "wednesday": [{ "opens": "09:00", "closes": "17:00" }],
+    "thursday": [{ "opens": "12:00", "closes": "20:00" }],
+    "friday": [{ "opens": "20:00", "closes": "02:00" }],
+    "saturday": [{ "opens": "10:00", "closes": "15:00" }]
+  },
+  "problemHours": {
+    "thursday": [
+      { "opens": "09:00", "closes": "14:00" },
+      { "opens": "13:00", "closes": "18:00" }
+    ],
+    "friday": [{ "opens": "20:00", "closes": "04:00" }],
+    "saturday": [{ "opens": "03:00", "closes": "09:00" }],
+    "sunday": [{ "opens": "10:00", "closes": "10:00" }]
+  },
+  "wholeDay": { "opens": "00:00", "closes": "00:00" },
+  "showcaseTitle": "When are you open",
+  "showcaseLine": "Customers can book inside these hours.",
+  "save": "Save hours",
+  "saved": "Saved",
+  "fixFirst": "Fix the red hours first.",
+  "readTitle": "For customers",
+  "readNote": "The same week to read. The first line says until when it is open, or when it opens again.",
+  "openName": "Open now",
+  "openApi": "readOnly now={shopTime}",
+  "closedName": "Closed now",
+  "closedApi": "readOnly clock={12}",
+  "changeTitle": "For the owner",
+  "changeNote": "Press a day to change its hours. A day that closes keeps its hours for when it opens again.",
+  "mondayName": "From Monday",
+  "mondayApi": "weekStartsOn=\"monday\" clock={24}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "clearTitle": "Clear answers",
+  "clearNote": "Hours that share a minute, end when they start, or run into the next day are red. Your app asks hasHoursProblem before it saves.",
+  "problemName": "Hours that can't be",
+  "problemApi": "defaultValue={weekHours}",
+  "alwaysName": "Day and night",
+  "alwaysApi": "00:00 to 00:00",
+  "installCommand": "npx touchmade add weekly-hours",
+  "manualImport": "import { WeeklyHours } from 'touchmade/weekly-hours'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport {\n  hasHoursProblem,\n  type WeekHours,\n  WeeklyHours,\n} from 'touchmade/weekly-hours'\n\nexport function SalonHours() {\n  const [weekHours, setWeekHours] = useState<WeekHours>({\n    monday: [\n      { opens: '09:00', closes: '13:00' },\n      { opens: '14:00', closes: '18:00' },\n    ],\n    friday: [{ opens: '20:00', closes: '02:00' }],\n  })\n\n  return (\n    <>\n      <WeeklyHours onValueChange={setWeekHours} value={weekHours} />\n      <Button disabled={hasHoursProblem(weekHours)} label=\"Save hours\" />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "WeekHours",
+      "notes": "The hours of each day, when your app keeps them. An empty or missing day is closed."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "WeekHours",
+      "notes": "The hours at the start, when the control keeps them itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(weekHours: WeekHours) => void",
+      "notes": "Called with the whole week. Ask hasHoursProblem before you save it."
+    },
+    {
+      "name": "readOnly",
+      "kind": "boolean",
+      "notes": "Default false. The week for customers, with a line such as Open until 18:00."
+    },
+    {
+      "name": "now",
+      "kind": "Date",
+      "notes": "The moment on the shop's own clock. Default: the clock of the phone."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "'sunday' | 'monday' | 'saturday'",
+      "notes": "Default: the app's language, or else Sunday."
+    },
+    {
+      "name": "clock",
+      "kind": "12 | 24",
+      "notes": "Hours on the clock. The reader's language decides by default."
+    },
+    {
+      "name": "minuteStep",
+      "kind": "number",
+      "notes": "Default 15. The minutes between two times."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Nothing can be changed."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<WeeklyHoursWords>",
+      "notes": "Other words for closed, addHours, openUntil and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

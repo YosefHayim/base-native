@@ -1,0 +1,120 @@
+{
+  "title": "Bubble choice",
+  "description": "Pick what you like from bubbles that float. A picked one grows and pushes the others gently aside, and none ever covers another or leaves the box.",
+  "showcaseTitle": "What do you want to see in Lisbon?",
+  "showcaseLine": "We plan your three days around it.",
+  "showcaseLabel": "Your interests",
+  "showcaseButton": "Plan my days",
+  "interests": [
+    { "value": "food", "label": "Street food" },
+    { "value": "sea", "label": "Sea" },
+    { "value": "museums", "label": "Museums" },
+    { "value": "walks", "label": "Long walks" },
+    { "value": "music", "label": "Live music" },
+    { "value": "markets", "label": "Markets" },
+    { "value": "wine", "label": "Wine" },
+    { "value": "architecture", "label": "Architecture" },
+    { "value": "football", "label": "Football" },
+    { "value": "gardens", "label": "Gardens" },
+    { "value": "night", "label": "Night life" }
+  ],
+  "previewTitle": "How many",
+  "previewNote": "The box already has room for every bubble that can still grow, so nothing below it moves. The app's own value and its list of choices decide the rest.",
+  "limitName": "At most three",
+  "limitApi": "limit={3}",
+  "limitLabel": "Three things you love",
+  "manyName": "As many as you like",
+  "manyLine": "Without a limit there is no count",
+  "manyLabel": "Topics to follow",
+  "topics": [
+    { "value": "design", "label": "Design" },
+    { "value": "space", "label": "Space" },
+    { "value": "cooking", "label": "Cooking" },
+    { "value": "film", "label": "Film" },
+    { "value": "nature", "label": "Nature" },
+    { "value": "history", "label": "History" },
+    { "value": "money", "label": "Money" },
+    { "value": "books", "label": "Books" }
+  ],
+  "edgesTitle": "Words and choices of any kind",
+  "edgesNote": "Bubbles are as big as their words need. A very long word gets smaller letters, and a screen reader always hears all of it.",
+  "longName": "Very long words",
+  "longLine": "Smaller letters, the same place for a finger",
+  "longLabel": "Kurse",
+  "longWords": [
+    { "value": "ship", "label": "Donaudampfschifffahrt" },
+    { "value": "insurance", "label": "Krankenversicherung" },
+    { "value": "yoga", "label": "Yoga" },
+    { "value": "first", "label": "Erste Hilfe am Hund und an der Katze" },
+    { "value": "dance", "label": "Tanz" }
+  ],
+  "closedName": "One choice that is not available",
+  "closedApi": "{ value, label, disabled: true }",
+  "closedLabel": "Workshops",
+  "workshops": [
+    { "value": "clay", "label": "Clay" },
+    { "value": "print", "label": "Print making", "disabled": true },
+    { "value": "wood", "label": "Wood" },
+    { "value": "light", "label": "Light" }
+  ],
+  "installCommand": "npx touchmade add bubble-choice",
+  "manualImport": "import { BubbleChoice } from 'touchmade/bubble-choice'",
+  "codeSample": "import { useState } from 'react'\nimport { BubbleChoice } from 'touchmade/bubble-choice'\n\nconst interests = [\n  { value: 'food', label: 'Street food' },\n  { value: 'sea', label: 'Sea' },\n  { value: 'museums', label: 'Museums' },\n  { value: 'walks', label: 'Long walks' },\n  { value: 'music', label: 'Live music' },\n]\n\nexport function Interests() {\n  const [picked, setPicked] = useState<string[]>(['sea'])\n\n  return (\n    <BubbleChoice\n      choices={interests}\n      label=\"Your interests\"\n      limit={3}\n      value={picked}\n      onValueChange={setPicked}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The question. Shown above the bubbles, and what a screen reader calls the group."
+    },
+    {
+      "name": "choices",
+      "kind": "readonly BubbleChoiceOption[]",
+      "notes": "Each one takes value, label and an optional disabled. Keep the list outside your component, or it is measured again with every drawing."
+    },
+    {
+      "name": "value",
+      "kind": "readonly string[]",
+      "notes": "Optional. The picked values, when your app keeps them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly string[]",
+      "notes": "Default none. What is picked at the start."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(values: string[]) => void",
+      "notes": "Called with every picked value, in the order they were picked."
+    },
+    {
+      "name": "limit",
+      "kind": "number",
+      "notes": "Optional. How many can be picked at most. One more is refused and the words above say why."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Default true. Without it the label is only heard."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Turns off every bubble."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<BubbleChoiceWords>",
+      "notes": "Other words for the count and the refusal."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around it."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

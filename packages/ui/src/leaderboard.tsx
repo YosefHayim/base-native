@@ -10,7 +10,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { SomeWords } from './language'
 import { LeaderboardPodium } from './leaderboard-podium'
-import { LeaderboardRow, PlayerLine, useGlidingPlace } from './leaderboard-row'
+import { LeaderboardRow, PlayerLine } from './leaderboard-row'
 import {
   type LeaderboardPlayer,
   PODIUM_PLACES,
@@ -20,6 +20,7 @@ import {
 } from './leaderboard-rules'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
+import { useGlidingPlace } from './use-gliding-place'
 import { useWords } from './use-words'
 
 export type { LeaderboardPlayer, RankedPlayer } from './leaderboard-rules'

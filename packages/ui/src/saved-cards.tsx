@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
@@ -27,7 +21,8 @@ import {
   type SavedCard,
 } from './saved-cards-rules'
 import { Text } from './text'
-import { useStillRows } from './use-still-rows'
+import { useMovedRowGuard } from './use-moved-row-guard'
+import { useToday } from './use-today'
 import { useUndoSeconds } from './use-undo-hold'
 import { useWords } from './use-words'
 
@@ -118,7 +113,7 @@ export function SavedCards({
   const shownIds = shownCards.map(function readId(card) {
     return card.id
   })
-  const { areRowsStill, pressParts } = useStillRows(shownIds.join(' '))
+  const { areRowsStill, pressParts } = useMovedRowGuard(shownIds.join(' '))
   const usableCards = shownCards.filter(function isUsable(card) {
     const isRemoved = removals[card.id] == 'waiting'
 
@@ -430,33 +425,6 @@ function pickEditLabel(isEditing: boolean, labels: SavedCardsWords): string {
 
 function nameCard({ brand, lastDigits }: SavedCard): string {
   return `${brand} ${keepLastDigits(lastDigits)}`
-}
-
-// The server has no today, so the first picture never reads the clock.
-function useToday(givenDay: Date | undefined): Date | null {
-  const deviceDay = useSyncExternalStore(watchNothing, readToday, readNoDay)
-
-  if (givenDay != null) {
-    return givenDay
-  }
-
-  if (deviceDay == null) {
-    return null
-  }
-
-  return new Date(deviceDay)
-}
-
-function watchNothing() {
-  return function stopWatching() {}
-}
-
-function readToday(): number | null {
-  return new Date().setHours(0, 0, 0, 0)
-}
-
-function readNoDay(): number | null {
-  return null
 }
 
 function describeLooks(design: Design) {

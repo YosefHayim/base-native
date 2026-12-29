@@ -141,10 +141,10 @@ function SlimStory() {
   )
 }
 
-function SectionDividersStory() {
+function TwoGroupsWithALineBetweenStory() {
   return (
     <SidebarProvider style={looks.frame}>
-      <Sidebar layout="sectionDividers">
+      <Sidebar>
         <SidebarHeader>
           <Text style={looks.header}>{copy.header}</Text>
         </SidebarHeader>
@@ -170,7 +170,7 @@ function SectionDividersStory() {
   )
 }
 
-function SectionSubheadingsStory() {
+function NestedPagesUnderALabelStory() {
   const [chosenPage, setChosenPage] = useState(copy.pageTitle)
 
   function handleInboxPress() {
@@ -188,7 +188,7 @@ function SectionSubheadingsStory() {
 
   return (
     <SidebarProvider style={looks.frame}>
-      <Sidebar layout="sectionSubheadings">
+      <Sidebar>
         <SidebarHeader>
           <Text style={looks.header}>{copy.header}</Text>
         </SidebarHeader>
@@ -309,13 +309,13 @@ export const Slim: Story = {
   render: SlimStory,
 }
 
-export const SectionDividers: Story = {
-  render: SectionDividersStory,
+export const TwoGroupsWithALineBetween: Story = {
+  render: TwoGroupsWithALineBetweenStory,
 }
 
-export const SectionSubheadings: Story = {
+export const NestedPagesUnderALabel: Story = {
   play: pressTheNestedPage,
-  render: SectionSubheadingsStory,
+  render: NestedPagesUnderALabelStory,
 }
 
 const looks = StyleSheet.create({

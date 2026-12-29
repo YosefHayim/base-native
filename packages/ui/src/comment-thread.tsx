@@ -32,7 +32,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SomeWords } from './language'
 import { Text } from './text'
-import { useStillRows } from './use-still-rows'
+import { useMovedRowGuard } from './use-moved-row-guard'
 import { useWords } from './use-words'
 
 export { CommentMark } from './comment-thread-mark'
@@ -104,7 +104,7 @@ export function CommentThread({
   const commentIds = comments.map(function readId({ id }) {
     return id
   })
-  const { areRowsStill, pressParts } = useStillRows(commentIds.join(' '))
+  const { areRowsStill, pressParts } = useMovedRowGuard(commentIds.join(' '))
 
   const unseenDeletions = leavingComments.filter(function isUnseen({ id }) {
     const isAnswerSeen = answers.some(function hasId(answer) {

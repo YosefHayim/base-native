@@ -48,7 +48,7 @@ const wrappersAndIcons = [
   'ThemeScenePages',
 ]
 
-const wrapperAndIconEndings = ['Mark', 'Portal', 'Provider']
+const wrapperAndIconEndings = ['Mark', 'Provider']
 
 const settings = listSettings()
 

@@ -2,7 +2,10 @@ import { EmojiPicker } from 'touchmade/emoji-picker'
 
 import copy from '@/copy/emoji-picker.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
 
 const pickerWidth = { width: 320, maxWidth: '100%' } as const
 
@@ -12,5 +15,10 @@ export const emojiPickerPlayground = createPlayground({
   importsByPath: {
     'touchmade/emoji-picker': { EmojiPicker },
   },
-  start: <EmojiPicker style={pickerWidth} />,
+  start: (
+    <EmojiPicker
+      onSkinToneChange={changesSetting('skinTone')}
+      style={pickerWidth}
+    />
+  ),
 })

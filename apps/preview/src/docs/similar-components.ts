@@ -10,8 +10,8 @@ export function pickSimilarComponents(
   pathname: string,
   groups: readonly ComponentGroup[] = componentGroups,
 ) {
-  const group = groups.find(function holdsComponent({ hrefs }) {
-    return hrefs.some(function leadsThere(href) {
+  const group = groups.find(function holdsComponent({ components }) {
+    return components.some(function leadsThere({ href }) {
       return href == pathname
     })
   })
@@ -20,16 +20,16 @@ export function pickSimilarComponents(
     return []
   }
 
-  const place = group.hrefs.findIndex(function leadsThere(href) {
+  const place = group.components.findIndex(function leadsThere({ href }) {
     return href == pathname
   })
 
   const othersInOrder = [
-    ...group.hrefs.slice(place + 1),
-    ...group.hrefs.slice(0, place),
+    ...group.components.slice(place + 1),
+    ...group.components.slice(0, place),
   ]
 
-  const othersInACard = othersInOrder.filter(function staysInACard(href) {
+  const othersInACard = othersInOrder.filter(function staysInACard({ href }) {
     return href != FLOATING_SAMPLE
   })
 

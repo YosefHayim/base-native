@@ -1,0 +1,96 @@
+{
+  "title": "Deep carousel",
+  "description": "Cards that stand behind each other in depth. Swipe, press a card behind, or use the buttons and the arrow keys, and the next one comes to the front.",
+  "showcaseTitle": "Rooms for your weekend",
+  "showcaseLine": "Friday to Sunday, two guests",
+  "showcaseLabel": "Rooms",
+  "showcaseButton": "Choose this room",
+  "rooms": [
+    {
+      "name": "Attic room",
+      "line": "With a view of the sea",
+      "price": "€120"
+    },
+    {
+      "name": "Garden room",
+      "line": "Opens to the lemon trees",
+      "price": "€140"
+    },
+    {
+      "name": "Corner room",
+      "line": "Morning light from two sides",
+      "price": "€135"
+    },
+    {
+      "name": "Family room",
+      "line": "Four beds and a long table",
+      "price": "€190"
+    },
+    { "name": "Quiet room", "line": "To the courtyard", "price": "€110" }
+  ],
+  "previewTitle": "Few cards or many",
+  "previewNote": "Two cards on each side stay in sight. On a narrow screen the cards get narrower, so the ones behind still look out.",
+  "middleName": "Starts in the middle",
+  "middleApi": "defaultValue={2}",
+  "twoName": "Two cards",
+  "twoLine": "The first and the last one have nothing beyond them",
+  "oneName": "One card",
+  "oneLine": "No buttons, because there is nowhere to go",
+  "smallName": "Another size",
+  "smallApi": "cardWidth={150} cardHeight={200}",
+  "installCommand": "npx touchmade add deep-carousel",
+  "manualImport": "import { DeepCarousel, DeepCarouselCard } from 'touchmade/deep-carousel'",
+  "codeSample": "import { Text } from 'react-native'\nimport { DeepCarousel, DeepCarouselCard } from 'touchmade/deep-carousel'\n\nexport function Rooms() {\n  return (\n    <DeepCarousel label=\"Rooms\">\n      <DeepCarouselCard label=\"Attic room\">\n        <Text>Attic room</Text>\n      </DeepCarouselCard>\n      <DeepCarouselCard label=\"Garden room\">\n        <Text>Garden room</Text>\n      </DeepCarouselCard>\n      <DeepCarouselCard label=\"Corner room\">\n        <Text>Corner room</Text>\n      </DeepCarouselCard>\n    </DeepCarousel>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the carousel."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "One DeepCarouselCard for each card. It takes a label, which is said when the card comes to the front, and anything as its content."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "Optional. The place of the card in front, counted from 0, when your app keeps it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "Default 0. The card that is in front at the start."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(cardNumber: number) => void",
+      "notes": "Called when another card comes to the front."
+    },
+    {
+      "name": "cardWidth",
+      "kind": "number",
+      "notes": "Default 260. At most three quarters of the room there is."
+    },
+    {
+      "name": "cardHeight",
+      "kind": "number",
+      "notes": "Default 320. All cards are equally high."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<DeepCarouselWords>",
+      "notes": "Other words for the place and the two buttons."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around it."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

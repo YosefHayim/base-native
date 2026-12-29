@@ -1,0 +1,117 @@
+{
+  "title": "Coupon wallet",
+  "description": "Coupons to look through and use, the one that ends first on top. One that doesn’t work says why, or how much the order still needs.",
+  "locale": "en-US",
+  "titles": {
+    "kitchen": "Everything for the kitchen",
+    "welcome": "Your first order",
+    "delivery": "Free delivery",
+    "spring": "Spring sale",
+    "birthday": "A gift for your birthday",
+    "winter": "Winter clearance",
+    "long": "Handmade tableware, vases and candle holders from all of our small potteries along the Portuguese coast"
+  },
+  "orderLabel": "Your order",
+  "useTitle": "Using",
+  "useNote": "Your shop decides which coupons go together. A new one takes the place of those that don’t.",
+  "allName": "One at a time",
+  "allApi": "orderTotal={6400}",
+  "togetherName": "Two that go together",
+  "togetherApi": "canCombine={…}",
+  "smallName": "The order is too small",
+  "smallApi": "orderTotal={3800}",
+  "emptyName": "No coupons yet",
+  "emptyApi": "coupons={[]}",
+  "longName": "Very long words and large amounts",
+  "longApi": "savings: { amount: 12500000 }",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "hebrewLabel": "הקופונים שלך",
+  "hebrewKitchen": "כל מה שצריך למטבח",
+  "hebrewDelivery": "משלוח חינם",
+  "hebrewWinter": "מבצע חורף",
+  "hebrewWords": {
+    "notNow": "אי אפשר להשתמש עכשיו",
+    "empty": "אין עדיין קופונים",
+    "use": "שימוש",
+    "inUse": "בשימוש",
+    "used": "כבר נוצל",
+    "noEnd": "בלי תאריך סיום",
+    "endsToday": "מסתיים היום"
+  },
+  "hebrewUntil": "עד {day}",
+  "hebrewEnded": "הסתיים ב־{day}",
+  "hebrewStartsOn": "מתחיל ב־{day}",
+  "hebrewSpendMore": "חסרים עוד {amount} בהזמנה",
+  "hebrewReplaces": "במקום {coupons}",
+  "installCommand": "npx touchmade add coupon-wallet",
+  "manualImport": "import { CouponWallet } from 'touchmade/coupon-wallet'",
+  "codeSample": "import { useState } from 'react'\nimport { CouponWallet, type WalletCoupon } from 'touchmade/coupon-wallet'\n\nconst coupons: WalletCoupon[] = [\n  {\n    id: 'kitchen',\n    title: 'Everything for the kitchen',\n    savings: { percent: 15 },\n    minimumOrder: 5000,\n    validUntil: new Date(2027, 4, 31),\n  },\n  { id: 'delivery', title: 'Free delivery' },\n]\n\n// Your shop decides. Here free delivery goes with everything.\nfunction canCombine(coupon: WalletCoupon, couponInUse: WalletCoupon) {\n  return coupon.id == 'delivery' || couponInUse.id == 'delivery'\n}\n\nexport function OrderCoupons() {\n  const [couponIds, setCouponIds] = useState<string[]>([])\n\n  return (\n    <CouponWallet\n      canCombine={canCombine}\n      coupons={coupons}\n      currency=\"USD\"\n      orderTotal={6400}\n      value={couponIds}\n      onValueChange={setCouponIds}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "coupons",
+      "kind": "WalletCoupon[]",
+      "notes": "id and title, and if you like savings as { percent } or { amount } in cents, validFrom, validUntil, minimumOrder in cents and used. The last day counts in full. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "orderTotal",
+      "kind": "number",
+      "notes": "The cents of the order. Without it no minimum stands in the way."
+    },
+    {
+      "name": "value",
+      "kind": "readonly string[]",
+      "notes": "The ids of the coupons in use, when your app holds them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly string[]",
+      "notes": "The coupons in use at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(couponIds: string[]) => void",
+      "notes": "Runs when a coupon is used or put back, and when one in use stops working, such as after the order got too small."
+    },
+    {
+      "name": "canCombine",
+      "kind": "(coupon: WalletCoupon, couponInUse: WalletCoupon) => boolean",
+      "notes": "Whether a coupon in use may stay when another one is used. Without it one coupon is used at a time."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "Decides which coupons work. The device decides by default. Your server has the last word."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the coupons. Default Your coupons."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CouponWalletWords>",
+      "notes": "Other words for notNow, empty, use, inUse, used, noEnd, endsToday, until, ended, startsOn, spendMore, replaces, nowInUse and putBack."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

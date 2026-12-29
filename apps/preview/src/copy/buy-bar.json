@@ -1,0 +1,130 @@
+{
+  "title": "Buy bar",
+  "description": "Price, amount and the button to buy, always at the thumb. It stops at the stock and at the limit of a customer, and says why.",
+  "locale": "en-US",
+  "productName": "Speckled bowl",
+  "productNote": "Thrown by hand in Porto. Holds soup for one, or fruit for the table.",
+  "buyTitle": "Buying",
+  "buyNote": "The price follows the amount. The line under it says the one thing that matters most.",
+  "plainName": "Enough of them",
+  "plainApi": "price={3800}",
+  "saleName": "An old price",
+  "saleApi": "priceBefore={4800}\ndefaultAmount={2}",
+  "limitName": "A limit for each customer",
+  "limitApi": "limitPerCustomer={3}\namountInCart={1}",
+  "fewName": "Nearly gone",
+  "fewApi": "inStock={2}",
+  "stoppedTitle": "When it can’t be bought",
+  "stoppedNote": "The bar keeps its size, so the page above it never moves.",
+  "soldOutName": "Sold out",
+  "soldOutApi": "inStock={0}\nonTellMe={…}",
+  "closedName": "Sold out, nothing to offer",
+  "closedApi": "inStock={0}",
+  "cartName": "The cart has all",
+  "cartApi": "limitPerCustomer={2}\namountInCart={2}",
+  "failName": "No connection",
+  "failApi": "onBuy={…}",
+  "placeTitle": "Places",
+  "placeNote": "On a wide page everything stands in one row.",
+  "wideName": "Wide",
+  "wideApi": "bottomInset={0}",
+  "phoneName": "Over the edge of a phone",
+  "phoneApi": "bottomInset={34}",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "hebrewWords": {
+    "buy": "הוספה לסל",
+    "added": "נוסף",
+    "soldOut": "אזל מהמלאי",
+    "tellMe": "עדכנו אותי כשיחזור",
+    "willTell": "נעדכן אותך כשיחזור",
+    "failed": "זה לא הצליח. נסו שוב.",
+    "cartHasAll": "כל מה שאפשר כבר בסל"
+  },
+  "hebrewLimit": "עד {count} לכל לקוח",
+  "installCommand": "npx touchmade add buy-bar",
+  "manualImport": "import { BuyBar } from 'touchmade/buy-bar'",
+  "codeSample": "import { ScrollView, Text, View } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { BuyBar } from 'touchmade/buy-bar'\n\nasync function addToCart(amount: number) {\n  const response = await fetch('https://example.com/cart', {\n    method: 'POST',\n    body: JSON.stringify({ productId: 'bowl', amount }),\n  })\n\n  // The bar then says that it did not work.\n  if (response.ok == false) {\n    throw new Error('The bowl was not added.')\n  }\n}\n\nexport function ProductPage() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <View style={{ flex: 1 }}>\n      <ScrollView>\n        <Text>Speckled bowl</Text>\n      </ScrollView>\n\n      <BuyBar\n        bottomInset={insets.bottom}\n        currency=\"USD\"\n        inStock={8}\n        limitPerCustomer={3}\n        price={3800}\n        onBuy={addToCart}\n      />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "price",
+      "kind": "number",
+      "notes": "The price of one, in cents. The bar shows it times the amount. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "onBuy",
+      "kind": "(amount: number) => Promise<void> | void",
+      "notes": "Puts this many into the cart. The button waits for it, and the bar says so when it fails. Required."
+    },
+    {
+      "name": "onTellMe",
+      "kind": "() => Promise<void> | void",
+      "notes": "When it is sold out, the button offers to tell the customer when it is back. Without it the button is closed."
+    },
+    {
+      "name": "priceBefore",
+      "kind": "number",
+      "notes": "The old price of one, in cents. Only shown when it was higher."
+    },
+    {
+      "name": "amount",
+      "kind": "number",
+      "notes": "How many, when your app holds it."
+    },
+    {
+      "name": "defaultAmount",
+      "kind": "number",
+      "notes": "How many at the start. Default 1."
+    },
+    {
+      "name": "onAmountChange",
+      "kind": "(amount: number) => void",
+      "notes": "Runs when somebody changes the amount."
+    },
+    {
+      "name": "inStock",
+      "kind": "number",
+      "notes": "How many your shop has. At 0 it is sold out, and from 5 down the bar says how many are left."
+    },
+    {
+      "name": "limitPerCustomer",
+      "kind": "number",
+      "notes": "The most that one customer may have, together with the ones in the cart."
+    },
+    {
+      "name": "amountInCart",
+      "kind": "number",
+      "notes": "How many are in the cart already. Default 0."
+    },
+    {
+      "name": "bottomInset",
+      "kind": "number",
+      "notes": "The room at the lower edge of the phone, from your safe area. It is left out while the keyboard is open. Default 0."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of the price, such as de-DE. The app or the phone decides by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<BuyBarWords>",
+      "notes": "Other words for buy, added, soldOut, tellMe, willTell, failed, cartHasAll, onlyLeft, limit, each and priceBefore."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

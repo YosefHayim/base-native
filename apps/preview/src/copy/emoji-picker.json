@@ -17,8 +17,8 @@
     },
     {
       "name": "skinTone",
-      "kind": "'none' | 'light' | 'mediumLight' | 'medium' | 'mediumDark' | 'dark'",
-      "notes": "The tone of hands and people, when your app keeps it. Default 'none'."
+      "kind": "none | light | mediumLight | medium | mediumDark | dark",
+      "notes": "The tone of hands and people, when your app keeps it. Default none."
     },
     {
       "name": "onSkinToneChange",

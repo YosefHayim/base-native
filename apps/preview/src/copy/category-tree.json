@@ -1,0 +1,192 @@
+{
+  "title": "Category tree",
+  "description": "Categories inside categories, to open, close and pick. A parent that is picked in part says how much, and the arrow keys walk the tree.",
+  "treeLabel": "Categories",
+  "categories": [
+    {
+      "id": "clothing",
+      "label": "Clothing",
+      "children": [
+        { "id": "dresses", "label": "Dresses" },
+        { "id": "knitwear", "label": "Knitwear" },
+        {
+          "id": "outdoor",
+          "label": "Outdoor",
+          "children": [
+            { "id": "rain-jackets", "label": "Rain jackets" },
+            { "id": "down-jackets", "label": "Down jackets" },
+            { "id": "fleece", "label": "Fleece" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoes",
+      "label": "Shoes",
+      "children": [
+        { "id": "boots", "label": "Boots" },
+        { "id": "sandals", "label": "Sandals" }
+      ]
+    },
+    { "id": "bags", "label": "Bags" }
+  ],
+  "startPicked": ["rain-jackets", "fleece", "bags"],
+  "startOpen": ["clothing", "outdoor"],
+  "showcaseTitle": "Show me",
+  "showcaseLine": "Pick a whole department or only a part of it.",
+  "showNone": "Show everything",
+  "showOne": "Show 1 category",
+  "showSeveral": "Show {count} categories",
+  "partsTitle": "Picked in part",
+  "partsNote": "A parent is counted from what is in it. Press it to pick the rest, and again to let all of it go.",
+  "partlyName": "Some of it",
+  "partlyApi": "defaultValue={['fleece']}",
+  "disabledName": "Not to be picked",
+  "disabledApi": "disabled: true",
+  "disabledCategories": [
+    {
+      "id": "drinks",
+      "label": "Drinks",
+      "children": [
+        { "id": "juice", "label": "Juice" },
+        { "id": "coffee", "label": "Coffee" },
+        { "id": "wine", "label": "Wine", "disabled": true }
+      ]
+    },
+    { "id": "gift-boxes", "label": "Gift boxes", "disabled": true }
+  ],
+  "disabledPicked": ["juice", "coffee"],
+  "disabledOpen": ["drinks"],
+  "sizesTitle": "Real catalogues",
+  "sizesNote": "Long names wrap. After the seventh level the steps stop, so a deep name keeps its room.",
+  "deepName": "Nine levels and a long name",
+  "deepApi": "defaultOpen={openIds}",
+  "deepCategories": [
+    {
+      "id": "level-1",
+      "label": "Home and garden",
+      "children": [
+        {
+          "id": "level-2",
+          "label": "Kitchen",
+          "children": [
+            {
+              "id": "level-3",
+              "label": "Cooking",
+              "children": [
+                {
+                  "id": "level-4",
+                  "label": "Pans",
+                  "children": [
+                    {
+                      "id": "level-5",
+                      "label": "Frying pans",
+                      "children": [
+                        {
+                          "id": "level-6",
+                          "label": "Cast iron",
+                          "children": [
+                            {
+                              "id": "level-7",
+                              "label": "Round",
+                              "children": [
+                                {
+                                  "id": "level-8",
+                                  "label": "Large",
+                                  "children": [
+                                    {
+                                      "id": "level-9",
+                                      "label": "Enamelled cast iron frying pans for induction, gas and open fire"
+                                    },
+                                    { "id": "level-9b", "label": "Bare iron" }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deepOpen": [
+    "level-1",
+    "level-2",
+    "level-3",
+    "level-4",
+    "level-5",
+    "level-6",
+    "level-7",
+    "level-8"
+  ],
+  "deepPicked": ["level-9"],
+  "emptyName": "Nothing in it",
+  "emptyApi": "categories={[]}",
+  "installCommand": "npx touchmade add category-tree",
+  "manualImport": "import { CategoryTree } from 'touchmade/category-tree'",
+  "codeSample": "import { useState } from 'react'\nimport { type Category, CategoryTree } from 'touchmade/category-tree'\n\nconst categories: Category[] = [\n  {\n    id: 'shoes',\n    label: 'Shoes',\n    children: [\n      { id: 'boots', label: 'Boots' },\n      { id: 'sandals', label: 'Sandals' },\n    ],\n  },\n  { id: 'bags', label: 'Bags' },\n]\n\nexport function ShopCategories() {\n  const [pickedIds, setPickedIds] = useState<readonly string[]>(['boots'])\n\n  return (\n    <CategoryTree\n      categories={categories}\n      defaultOpen={['shoes']}\n      label=\"Categories\"\n      onValueChange={setPickedIds}\n      value={pickedIds}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the tree. Required."
+    },
+    {
+      "name": "categories",
+      "kind": "readonly Category[]",
+      "notes": "Each has an id, a label, and can have children and disabled. Required."
+    },
+    {
+      "name": "value",
+      "kind": "readonly string[]",
+      "notes": "The picked ids, when your app keeps them. Only categories without children count."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly string[]",
+      "notes": "The picked ids at the start, when the tree keeps them itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(pickedIds: readonly string[]) => void",
+      "notes": "Called with every picked id after a press."
+    },
+    {
+      "name": "open",
+      "kind": "readonly string[]",
+      "notes": "The ids of the open categories, when your app keeps them."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "readonly string[]",
+      "notes": "The categories that are open at the start. Default none."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(openIds: readonly string[]) => void",
+      "notes": "Called when a category opens or closes."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CategoryTreeWords>",
+      "notes": "Other words for empty and pickedOf."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

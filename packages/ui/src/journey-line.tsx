@@ -169,7 +169,7 @@ function Status({
 }
 
 // Starts at its first value, so a page built on a server matches the screen.
-function useGlide(target: number, stopsKey: string) {
+function useJourneyGlide(target: number, stopsKey: string) {
   const timeScale = useTimeScale()
   const [glide] = useState(function createGlide() {
     return new Animated.Value(target)
@@ -211,8 +211,8 @@ interface VerticalLineProps {
 
 function VerticalLine({ route, words }: VerticalLineProps) {
   const looks = useLooks(describeLooks)
-  const length = useGlide(route.length, route.stopsKey)
-  const travelled = useGlide(route.travelled, route.stopsKey)
+  const length = useJourneyGlide(route.length, route.stopsKey)
+  const travelled = useJourneyGlide(route.travelled, route.stopsKey)
   const trackSize = { height: length }
   const doneSize = { height: travelled }
   const travellerPlace = { transform: [{ translateY: travelled }] }
@@ -271,7 +271,7 @@ interface DotProps {
 
 function Dot({ row, isUpcoming, stopsKey }: DotProps) {
   const looks = useLooks(describeLooks)
-  const top = useGlide(row.top, stopsKey)
+  const top = useJourneyGlide(row.top, stopsKey)
   const dotPlace = { transform: [{ translateY: top }] }
 
   return (
@@ -304,7 +304,7 @@ function StopRow({
   words,
 }: StopRowProps) {
   const looks = useLooks(describeLooks)
-  const height = useGlide(row.height, stopsKey)
+  const height = useJourneyGlide(row.height, stopsKey)
   const { stop, leg, isPassed } = row
   const rowSize = { height }
   const timesSize = {
@@ -383,7 +383,7 @@ interface HorizontalLineProps {
 
 function HorizontalLine({ route, words }: HorizontalLineProps) {
   const looks = useLooks(describeLooks)
-  const travelled = useGlide(route.travelled, route.stopsKey)
+  const travelled = useJourneyGlide(route.travelled, route.stopsKey)
   const length = Math.max(1, route.length)
   const share = travelled.interpolate({
     inputRange: [0, length],

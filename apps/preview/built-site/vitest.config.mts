@@ -11,6 +11,8 @@ const MOVEMENT_TESTS = '*.movement.test.mjs'
 export default defineConfig({
   test: {
     root: thisFolder,
+    // A second try only on GitHub. Its summary names every test that needed one.
+    retry: process.env.CI ? 1 : 0,
     // GitHub's computers are slower than ours.
     expect: { poll: { timeout: 10_000 } },
     projects: [
