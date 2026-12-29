@@ -22,6 +22,7 @@ import {
   type MoonPhase,
   readDateAfterKey,
   readLitShare,
+  readMoment,
   readMoonAngle,
   readPhaseOfDay,
 } from './moon-dial-sky'
@@ -125,12 +126,13 @@ export function MoonDial({
   const shownDay = useTurningDay(chosenDay + clingToDay(pulledDays))
   const moonAngle = readMoonAngle(shownDay * MILLISECONDS_IN_DAY)
 
-  const phase = readPhaseOfDay(date)
+  const phase = readPhaseOfDay(date, isInBuiltPage)
   const litShare = readLitShare(readMoonAngle(moment))
   const fullMoonDay = findPhaseDay({
     from: date,
     direction: 'forward',
     phases: ['fullMoon'],
+    isInBuiltPage,
   })
 
   const dateWords = date.toLocaleDateString(locale, {
@@ -337,22 +339,6 @@ function clingToDay(pulledDays: number): number {
 
 function readDays(angle: number): number {
   return (angle / 360) * DAYS_IN_MOON_MONTH
-}
-
-// The page is built in another time zone than the one it is read in. Both then
-// draw the moon of the same hour in UTC, and the true one follows at once.
-function readMoment(date: Date, isInBuiltPage: boolean): number {
-  if (isInBuiltPage == false) {
-    return date.getTime()
-  }
-
-  return Date.UTC(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-    date.getHours(),
-    date.getMinutes(),
-  )
 }
 
 function pickFeeling(phase: MoonPhase) {
