@@ -6,6 +6,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import { type HourTask, TaskToHour } from 'touchmade/task-to-hour'
 
 import { TaskToHourShowcase } from '@/pages/task-to-hour-showcase'
+import { waitForFrame } from '@/stories/wait'
 
 const meta = {
   title: 'Task to hour',
@@ -422,9 +423,7 @@ async function waitForFrames(count: number) {
     return
   }
 
-  await new Promise(function resolveLater(resolve) {
-    requestAnimationFrame(resolve)
-  })
+  await waitForFrame()
   await waitForFrames(count - 1)
 }
 

@@ -84,11 +84,7 @@ async function waitForSize(paper: HTMLElement) {
   })
 
   // The control hears of the size one frame after the browser.
-  await new Promise(function waitForFrame(continueStory) {
-    requestAnimationFrame(function drawSize() {
-      requestAnimationFrame(continueStory)
-    })
-  })
+  await waitForTwoFrames()
 }
 
 interface Pull {

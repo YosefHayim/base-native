@@ -353,7 +353,7 @@
     },
     "npx touchmade add day-agenda": {
       "files": 25,
-      "kilobytes": 110,
+      "kilobytes": 116,
       "needsSvg": false
     },
     "npx touchmade add day-ring": {
@@ -387,7 +387,7 @@
       "needsSvg": true
     },
     "npx touchmade add dial": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 113,
       "needsSvg": true
     },
@@ -424,6 +424,11 @@
     "npx touchmade add double-tap-like": {
       "files": 30,
       "kilobytes": 109,
+      "needsSvg": true
+    },
+    "npx touchmade add drop-to-add": {
+      "files": 70,
+      "kilobytes": 305,
       "needsSvg": true
     },
     "npx touchmade add dropdown-menu": {
@@ -473,7 +478,7 @@
     },
     "npx touchmade add event-calendar": {
       "files": 90,
-      "kilobytes": 447,
+      "kilobytes": 448,
       "needsSvg": true
     },
     "npx touchmade add expanding-card": {
@@ -566,8 +571,13 @@
       "kilobytes": 259,
       "needsSvg": true
     },
+    "npx touchmade add flying-progress": {
+      "files": 43,
+      "kilobytes": 163,
+      "needsSvg": true
+    },
     "npx touchmade add folded-paper": {
-      "files": 33,
+      "files": 34,
       "kilobytes": 134,
       "needsSvg": true
     },
@@ -580,6 +590,11 @@
       "files": 21,
       "kilobytes": 73,
       "needsSvg": false
+    },
+    "npx touchmade add frozen-card": {
+      "files": 60,
+      "kilobytes": 244,
+      "needsSvg": true
     },
     "npx touchmade add funnel-chart": {
       "files": 35,
@@ -931,6 +946,11 @@
       "kilobytes": 90,
       "needsSvg": true
     },
+    "npx touchmade add moon-dial": {
+      "files": 31,
+      "kilobytes": 116,
+      "needsSvg": true
+    },
     "npx touchmade add morph-button": {
       "files": 83,
       "kilobytes": 381,
@@ -1029,6 +1049,11 @@
     "npx touchmade add parallax-header": {
       "files": 20,
       "kilobytes": 82,
+      "needsSvg": true
+    },
+    "npx touchmade add passport-stamps": {
+      "files": 68,
+      "kilobytes": 299,
       "needsSvg": true
     },
     "npx touchmade add password-field": {
@@ -1166,6 +1191,11 @@
       "kilobytes": 129,
       "needsSvg": true
     },
+    "npx touchmade add punch-card": {
+      "files": 30,
+      "kilobytes": 111,
+      "needsSvg": true
+    },
     "npx touchmade add qr-code": {
       "files": 19,
       "kilobytes": 93,
@@ -1234,6 +1264,11 @@
     "npx touchmade add review-summary": {
       "files": 51,
       "kilobytes": 171,
+      "needsSvg": true
+    },
+    "npx touchmade add ripple-code": {
+      "files": 28,
+      "kilobytes": 140,
       "needsSvg": true
     },
     "npx touchmade add rotating-words": {
@@ -1361,6 +1396,16 @@
       "kilobytes": 102,
       "needsSvg": true
     },
+    "npx touchmade add shredder": {
+      "files": 59,
+      "kilobytes": 251,
+      "needsSvg": true
+    },
+    "npx touchmade add shutter-wheel": {
+      "files": 34,
+      "kilobytes": 124,
+      "needsSvg": true
+    },
     "npx touchmade add sidebar": {
       "files": 39,
       "kilobytes": 169,
@@ -1436,6 +1481,11 @@
       "kilobytes": 117,
       "needsSvg": false
     },
+    "npx touchmade add step-tray": {
+      "files": 74,
+      "kilobytes": 288,
+      "needsSvg": true
+    },
     "npx touchmade add stepper": {
       "files": 23,
       "kilobytes": 107,
@@ -1467,8 +1517,8 @@
       "needsSvg": true
     },
     "npx touchmade add sun-path": {
-      "files": 29,
-      "kilobytes": 127,
+      "files": 31,
+      "kilobytes": 128,
       "needsSvg": true
     },
     "npx touchmade add swipe-action": {
@@ -1516,9 +1566,19 @@
       "kilobytes": 118,
       "needsSvg": true
     },
+    "npx touchmade add task-to-hour": {
+      "files": 37,
+      "kilobytes": 181,
+      "needsSvg": false
+    },
     "npx touchmade add tear-ticket": {
       "files": 26,
       "kilobytes": 130,
+      "needsSvg": true
+    },
+    "npx touchmade add teleprompter": {
+      "files": 36,
+      "kilobytes": 145,
       "needsSvg": true
     },
     "npx touchmade add text-editors": {
@@ -1543,7 +1603,7 @@
     },
     "npx touchmade add theme-toggle": {
       "files": 30,
-      "kilobytes": 118,
+      "kilobytes": 119,
       "needsSvg": true
     },
     "npx touchmade add thinking-trail": {
@@ -1554,6 +1614,11 @@
     "npx touchmade add thumb-menu": {
       "files": 27,
       "kilobytes": 101,
+      "needsSvg": true
+    },
+    "npx touchmade add tide-chart": {
+      "files": 31,
+      "kilobytes": 124,
       "needsSvg": true
     },
     "npx touchmade add tilt-card": {
@@ -1601,6 +1666,11 @@
       "kilobytes": 160,
       "needsSvg": false
     },
+    "npx touchmade add toss-bin": {
+      "files": 34,
+      "kilobytes": 144,
+      "needsSvg": true
+    },
     "npx touchmade add trace": {
       "files": 27,
       "kilobytes": 104,
@@ -1619,6 +1689,11 @@
     "npx touchmade add trend-line": {
       "files": 34,
       "kilobytes": 122,
+      "needsSvg": true
+    },
+    "npx touchmade add turning-medal": {
+      "files": 36,
+      "kilobytes": 152,
       "needsSvg": true
     },
     "npx touchmade add two-factor-screen": {
@@ -1676,6 +1751,11 @@
       "kilobytes": 86,
       "needsSvg": true
     },
+    "npx touchmade add waiting-shutter": {
+      "files": 57,
+      "kilobytes": 240,
+      "needsSvg": true
+    },
     "npx touchmade add waterfall-chart": {
       "files": 44,
       "kilobytes": 176,
@@ -1694,6 +1774,11 @@
     "npx touchmade add weekly-hours": {
       "files": 114,
       "kilobytes": 513,
+      "needsSvg": true
+    },
+    "npx touchmade add weighing-scale": {
+      "files": 28,
+      "kilobytes": 111,
       "needsSvg": true
     },
     "npx touchmade add welcome-screen": {

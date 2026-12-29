@@ -139,15 +139,6 @@ function readRows(canvas: PlayStep['canvas']) {
   })
 }
 
-// The list knows where its rows stand one frame after they are drawn.
-function waitForNextFrame() {
-  return new Promise(function waitForFrame(continueStory) {
-    requestAnimationFrame(function measureRows() {
-      requestAnimationFrame(continueStory)
-    })
-  })
-}
-
 async function carryPlusTo(canvas: PlayStep['canvas'], target: Element) {
   const plus = canvas.getByRole('button', { name: 'Add a row' })
   const from = plus.getBoundingClientRect()
@@ -177,7 +168,7 @@ async function dropBetweenRows({ canvas }: PlayStep) {
     expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
   })
 
-  await waitForNextFrame()
+  await waitForFirstLayout()
   await carryPlusTo(canvas, canvas.getByText('Pears'))
 
   await waitFor(function hasLanded() {
