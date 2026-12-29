@@ -11,6 +11,7 @@ import { Text } from 'touchmade/text'
 
 import copy from '@/copy/location-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { createTownAroundYou } from '@/pages/location-picker-around-you'
 import { findTownAddress, START_POINT } from '@/pages/location-picker-streets'
 import { renderTown } from '@/pages/location-picker-town'
@@ -33,7 +34,7 @@ export function LocationPickerShowcase() {
       <ShowcaseSheet view="chosen">
         <View style={looks.words}>
           <Text style={looks.line}>{copy.showcaseDone}</Text>
-          <Text style={looks.title}>{chosen.address?.title}</Text>
+          <ShowcaseTitle>{chosen.address?.title}</ShowcaseTitle>
           <Text style={looks.line}>{chosen.address?.description}</Text>
         </View>
         <Button
@@ -48,7 +49,7 @@ export function LocationPickerShowcase() {
 
   return (
     <ShowcaseSheet view="map">
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <UseMyLocation reason={copy.placeReason} />
 
@@ -105,12 +106,6 @@ function PickerInTown({ place, onConfirm }: PickerInTownProps) {
 const looks = StyleSheet.create({
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

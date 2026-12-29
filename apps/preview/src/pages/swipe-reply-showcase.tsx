@@ -17,6 +17,7 @@ import {
 
 import copy from '@/copy/swipe-reply.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface ChatLine extends QuotedMessage {
   id: string
@@ -50,7 +51,7 @@ export function SwipeReplyShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.hint}>{copy.showcaseHint}</Text>
       </View>
 
@@ -125,12 +126,6 @@ const SHEET_PADDING = 24
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   hint: {
     color: design.mutedForeground,

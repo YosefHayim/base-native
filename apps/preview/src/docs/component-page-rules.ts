@@ -16,7 +16,7 @@ const TIP_LOOK = [
   'border-radius:8px',
   'background:var(--tm-foreground)',
   'color:var(--tm-background)',
-  'font:500 12px/16px system-ui,sans-serif',
+  'font:500 12px/16px var(--site-font)',
   'white-space:nowrap',
   'opacity:0',
   'pointer-events:none',
@@ -127,7 +127,7 @@ const barRules = [
   `#section-marker{transition:transform .46s ${MOVE},width .46s ${MOVE}}`,
   `#section-title{transition:max-width .4s ${MOVE},margin .4s ${MOVE},opacity .3s}`,
   // The key that leads to a section shows while the mouse is over its name.
-  '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
+  '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px var(--site-font);opacity:0;transition:opacity .16s}',
   '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
   '#installation,#usage,#examples,#answers,#api-reference,#similar{scroll-margin-top:52px}',
   '#docs-scroller{overscroll-behavior:none}',

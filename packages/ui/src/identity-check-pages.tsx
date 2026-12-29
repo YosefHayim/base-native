@@ -18,7 +18,8 @@ import {
   nameShape,
 } from './identity-check-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'

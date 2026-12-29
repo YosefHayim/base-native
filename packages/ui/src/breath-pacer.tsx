@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -250,9 +251,7 @@ function useBreathParts(pattern: BreathPattern): BreathParts {
 // With less motion it stands open all the time.
 function useOpenness({ parts, place, isResting }: FlowerOptions) {
   const isMotionReduced = useReducedMotion()
-  const [rest] = useState(function createRest() {
-    return new Animated.Value(Number(isResting))
-  })
+  const rest = useAnimatedValue(Number(isResting))
 
   useEffect(
     function openAtRest() {

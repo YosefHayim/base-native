@@ -18,6 +18,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -57,6 +58,7 @@ import {
   englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
+import { keepBetween } from './keep-between'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
@@ -156,8 +158,8 @@ export function DocumentViewer({
   const stretchFocus = useRef<DeskPoint>({ across: 0, down: 0 })
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [progress] = useState(createStart)
-  const [scale] = useState(createWholeScale)
+  const progress = useAnimatedValue(0)
+  const scale = useAnimatedValue(1)
   const [stand, setStand] = useState<Stand | null>(null)
   const [frameWidth, setFrameWidth] = useState(FIRST_DESK.width)
   const [desk, setDesk] = useState<DeskSize>(FIRST_DESK)
@@ -217,14 +219,14 @@ export function DocumentViewer({
   const placedZoom = useRef(zoom)
   const contentWidth = Math.max(layout.width + LEAST_SIDE_ROOM * 2, desk.width)
   const deskMiddle = { across: desk.width / 2, down: desk.height / 2 }
-  let DrawnTop = windowTop
+  let drawnTop = windowTop
 
   if (isOpened == false) {
-    DrawnTop = readPageTop(layout, shownPage)
+    drawnTop = readPageTop(layout, shownPage)
   }
 
   const drawnRange = pickPagesToDraw(layout, {
-    offset: DrawnTop,
+    offset: drawnTop,
     height: desk.height,
   })
   const drawnPages = layout.pages.slice(drawnRange.first - 1, drawnRange.last)
@@ -854,14 +856,6 @@ export function DocumentViewer({
   )
 }
 
-function createStart() {
-  return new Animated.Value(0)
-}
-
-function createWholeScale() {
-  return new Animated.Value(1)
-}
-
 function settle(scale: Animated.Value, settleScale: number) {
   Animated.timing(scale, {
     toValue: 1,
@@ -872,7 +866,7 @@ function settle(scale: Animated.Value, settleScale: number) {
 }
 
 function readFitWidth(deskWidth: number): number {
-  return Math.min(Math.max(deskWidth - LEAST_SIDE_ROOM * 2, 1), WIDEST_PAGE)
+  return keepBetween(deskWidth - LEAST_SIDE_ROOM * 2, 1, WIDEST_PAGE)
 }
 
 function readPageTop(

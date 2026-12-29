@@ -7,6 +7,7 @@ import { TagsInput } from 'touchmade/tags-input'
 
 import copy from '@/copy/tags-input.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const MOST_WORDS = 6
 
@@ -28,7 +29,7 @@ export function TagsInputShowcase() {
     return (
       <ShowcaseSheet>
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcaseDone}</Text>
         </View>
 
@@ -47,7 +48,7 @@ export function TagsInputShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -83,12 +84,6 @@ function showTag(searchWord: string) {
 const looks = StyleSheet.create({
   words: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

@@ -7,6 +7,7 @@ import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface PackingRowProps {
   name: string
@@ -36,7 +37,7 @@ export function LabelShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <PackingRow
         isPacked={hasPassport}
@@ -76,12 +77,6 @@ function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

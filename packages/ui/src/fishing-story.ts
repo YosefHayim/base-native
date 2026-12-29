@@ -5,8 +5,9 @@ import {
   findRodTip,
   type Line,
 } from './fishing-rod'
+import { keepBetween } from './keep-between'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
-import { clamp, mix, mixPoints, readTrack, type Track } from './scene-motion'
+import { mix, mixPoints, readTrack, type Track } from './scene-motion'
 import { findNeck } from './skeleton-kid'
 import type { Point } from './spread-outlines'
 import type { StickPose } from './stick-figure'
@@ -373,7 +374,7 @@ function dangleFeet(
 ) {
   const story = pickFishingStory(isGettingDark)
   const { end } = story
-  const heave = clamp(readTrack(story.heave, seconds), 0, 1.2)
+  const heave = keepBetween(readTrack(story.heave, seconds), 0, 1.2)
   const kicked = heave * readTrack(story.weight, seconds)
   const dangling = readTrack(
     [
@@ -385,8 +386,8 @@ function dangleFeet(
     seconds,
   )
   const swing = Math.sin((seconds + clockSeconds) * 9)
-  const spread = 13 * clamp(out * 2 - 1, 0, 1)
-  const tucked = mix(-8, 5, clamp(out * 2 - 1, 0, 1))
+  const spread = 13 * keepBetween(out * 2 - 1, 0, 1)
+  const tucked = mix(-8, 5, keepBetween(out * 2 - 1, 0, 1))
 
   return {
     leftFoot: {

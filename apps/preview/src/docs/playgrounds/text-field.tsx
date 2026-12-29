@@ -1,5 +1,6 @@
 import { TextField } from 'touchmade/text-field'
 
+import copy from '@/copy/text-field.json'
 import en from '@/en.json'
 
 import {
@@ -11,7 +12,7 @@ const stageWidth = { width: 280, maxWidth: '100%' } as const
 
 export const textFieldPlayground = createPlayground({
   control: TextField,
-  apiRows: en.textFieldApi,
+  apiRows: copy.api,
   importsByPath: { 'touchmade/text-field': { TextField } },
   start: (
     <TextField

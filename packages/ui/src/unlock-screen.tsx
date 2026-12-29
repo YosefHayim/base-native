@@ -20,7 +20,8 @@ import { Icon } from './icon'
 import { NumberKeypad } from './number-keypad'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
 import {
@@ -57,8 +58,6 @@ interface UnlockScreenProps {
   words?: Partial<UnlockWords>
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function UnlockScreen({
   person,

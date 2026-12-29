@@ -2,11 +2,11 @@ import { useState } from 'react'
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -14,6 +14,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 import { AnimatedText, Text } from './text'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
@@ -245,9 +246,7 @@ function NavBarTrailing({
 function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   const looks = useLooks(describeLooks)
   const fadeScale = useFadeScale()
-  const [wash] = useState(function createWash() {
-    return new Animated.Value(washResting)
-  })
+  const wash = useAnimatedValue(washResting)
 
   function handlePressIn() {
     fadeNavBarWash(wash, washPressed, fadeScale)
@@ -382,12 +381,10 @@ function fadeNavBarWash(
   nextWash: number,
   fadeScale: number,
 ) {
-  const isWeb = Platform.OS == 'web'
-
   const fade = Animated.timing(wash, {
     toValue: nextWash,
     duration: washMilliseconds * fadeScale,
-    useNativeDriver: isWeb == false,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   fade.start()

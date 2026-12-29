@@ -7,6 +7,7 @@ import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import copy from '@/copy/tab-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface PlantScreenProps {
   isWatered: boolean
@@ -113,7 +114,7 @@ function TodayScreen({ isWatered, onToggleWatered }: PlantScreenProps) {
 
   return (
     <>
-      <Text style={looks.title}>{copy.showcasePlant}</Text>
+      <ShowcaseTitle>{copy.showcasePlant}</ShowcaseTitle>
       <CrossFade name={line}>
         <Text style={looks.line}>{line}</Text>
       </CrossFade>
@@ -143,12 +144,6 @@ const looks = StyleSheet.create({
   screen: {
     minHeight: 132,
     gap: 8,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

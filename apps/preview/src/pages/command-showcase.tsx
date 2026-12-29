@@ -14,6 +14,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/command.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Recipe {
   name: string
@@ -63,7 +64,7 @@ export function CommandShowcase() {
     <ShowcaseSheet>
       <View style={looks.words}>
         <Text style={looks.day}>{copy.showcaseDay}</Text>
-        <Text style={looks.headline}>{readHeadline()}</Text>
+        <ShowcaseTitle>{readHeadline()}</ShowcaseTitle>
       </View>
 
       <Command entrance="none">
@@ -96,12 +97,6 @@ const looks = StyleSheet.create({
   day: {
     color: design.mutedForeground,
     fontSize: 14,
-  },
-  headline: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   heading: {
     color: design.mutedForeground,

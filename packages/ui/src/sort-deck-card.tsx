@@ -12,6 +12,7 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -77,9 +78,7 @@ export function SortDeckCard({
     return new Animated.ValueXY(start)
   })
 
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
+  const sunk = useAnimatedValue(depth)
 
   const tellGone = useEffectEvent(onGone)
 

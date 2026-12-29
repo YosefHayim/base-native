@@ -15,6 +15,7 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 
@@ -87,9 +88,7 @@ export function DataTableScroller({
   const [tableWidth, setTableWidth] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isAtEnd, setIsAtEnd] = useState(false)
-  const [scrolledSideways] = useState(function createSidewaysScroll() {
-    return new Animated.Value(0)
-  })
+  const scrolledSideways = useAnimatedValue(0)
 
   const wholeWidth = Math.max(rowsWidth, tableWidth)
   let restingPlace = 0

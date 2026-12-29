@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type RatingStep = 0.5 | 1
 
 interface RatingTouch {
@@ -102,7 +104,5 @@ export function readStarFill(rating: number, starIndex: number): number {
 }
 
 export function keepRatingInRange(rating: number): number {
-  const ratingFromZero = Math.max(rating, 0)
-
-  return Math.min(ratingFromZero, STAR_COUNT)
+  return keepBetween(rating, 0, STAR_COUNT)
 }

@@ -1,15 +1,33 @@
 import copy from '@/copy/page-header.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { PageHeaderPage } from '@/pages/page-header-page'
+import { pageHeaderPlayground } from '@/docs/playgrounds/page-header'
+import { PageHeaderPreview } from '@/pages/page-header-preview'
+import { PageHeaderShowcase } from '@/pages/page-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Page header',
+    copy.title,
     '/components/page-header',
     copy.description,
   )
 }
 
-export default function PageHeaderRoute() {
-  return <PageHeaderPage />
+export default function PageHeaderPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={pageHeaderPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PageHeaderShowcase />}
+      title={copy.title}
+    >
+      <PageHeaderPreview />
+    </ComponentPage>
+  )
 }

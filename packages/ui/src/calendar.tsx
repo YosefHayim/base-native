@@ -30,7 +30,7 @@ import {
   readOpeningMonth,
 } from './calendar-days'
 import { CalendarMonthChoices } from './calendar-month-choices'
-import { CalendarPageStack, useIsRightToLeft } from './calendar-page-stack'
+import { CalendarPageStack } from './calendar-page-stack'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -64,6 +64,7 @@ import type { SomeWords } from './language'
 import { useLocale } from './locale'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export {
@@ -286,7 +287,7 @@ function CalendarPages({
 }: CalendarPagesProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
   const { weekStartsOn } = useLanguage()
   const locale = useLocale()

@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
 import { Button } from 'touchmade/button'
-import { design } from 'touchmade/design'
 import { Dot } from 'touchmade/dot'
 import { Marker, MarkerContent, MarkerIcon } from 'touchmade/marker'
 
 import copy from '@/copy/marker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 function showStep(step: string) {
   return (
@@ -29,7 +28,7 @@ export function MarkerShowcase() {
   return (
     <ShowcaseSheet>
       <Marker entrance="none" variant="border">
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
       </Marker>
 
       {showsEarlier && (
@@ -64,12 +63,3 @@ function pickToggleLabel(showsEarlier: boolean) {
 
   return copy.showcaseShow
 }
-
-const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
-})

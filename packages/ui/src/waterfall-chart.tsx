@@ -8,7 +8,6 @@ import {
 } from 'react-native'
 import Svg, { G, Line } from 'react-native-svg'
 import { MISSING_AMOUNT } from './chart-amounts'
-import { useIsRightToLeft } from './chart-axis'
 import { ChartAmount, countMostLetters } from './chart-details'
 import { ChartHeading } from './chart-heading'
 import { type FormatValue, ReadingArea } from './chart-reading'
@@ -20,6 +19,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import {
   describeWaterfallMoment,
@@ -155,7 +155,7 @@ function WaterfallFrame({
   words,
 }: WaterfallFrameProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [barsWidth, setBarsWidth] = useState(0)
   const rows = listWaterfallRows({ start, steps, endName: words.end })

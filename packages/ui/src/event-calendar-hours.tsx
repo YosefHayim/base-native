@@ -38,6 +38,7 @@ import {
   snapToStep,
 } from './event-calendar-times'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
+import { keepBetween } from './keep-between'
 import { Text } from './text'
 
 interface EventHoursProps {
@@ -574,7 +575,7 @@ function keepInShownDays(
   const earliest = Math.min(0, -column)
   const latest = Math.max(0, days.length - 1 - column)
 
-  return Math.max(earliest, Math.min(latest, dayCount))
+  return keepBetween(dayCount, earliest, latest)
 }
 
 // A long translation of "All day" goes over two lines and takes no more room.

@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/countdown.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function CountdownShowcase() {
   const [endsAt, setEndsAt] = useState(readSaleEnd)
@@ -29,7 +30,7 @@ export function CountdownShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcase.title}</Text>
+        <ShowcaseTitle>{copy.showcase.title}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcase.detail}</Text>
       </View>
 
@@ -100,12 +101,6 @@ function pickTicket(isOver: boolean) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

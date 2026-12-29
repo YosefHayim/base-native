@@ -15,7 +15,7 @@ import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
 import { countMinutesLeft, countWords } from './reading-time'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenReadingFrame } from './screen-reading-frame'
 import { Text } from './text'
 import { useReadingPlace } from './use-reading-place'
@@ -80,8 +80,6 @@ const englishWords = {
   letterSizeLarge: 'Large letters',
   letterSizeHuge: 'Huge letters',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 const letterSizeOrder = ['small', 'normal', 'large', 'huge'] as const
 

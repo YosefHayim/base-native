@@ -3,7 +3,6 @@ import {
   type AccessibilityActionEvent,
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
@@ -11,12 +10,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -25,6 +24,7 @@ import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type DoubleTapLikeSize = 'sm' | 'md' | 'lg'
@@ -92,7 +92,7 @@ export function DoubleTapLike({
 }: DoubleTapLikeProps) {
   const words = useWords('doubleTapLike', englishWords, ownWords)
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedLiked, setStoredLiked] = useState(defaultLiked)
   const [isHeartOnItsWay, setIsHeartOnItsWay] = useState(false)
   const frameSize = useRef({ width: 0, height: 0 })
@@ -284,9 +284,7 @@ function LikeButton({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [isFocused, setIsFocused] = useState(false)
-  const [fill] = useState(function createFill() {
-    return new Animated.Value(Number(isFilled))
-  })
+  const fill = useAnimatedValue(Number(isFilled))
 
   useEffect(
     function fillOrEmpty() {
@@ -354,17 +352,6 @@ function isScreenReaderClick(click: object): boolean {
   }
 
   return click.pointerType == '' && click.detail == 0
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 const HEART_SIDES = { sm: 64, md: 92, lg: 128 }

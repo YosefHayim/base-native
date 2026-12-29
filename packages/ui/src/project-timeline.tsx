@@ -18,11 +18,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { readWeekdayNumber } from './calendar-days'
-import { useIsRightToLeft } from './calendar-page-stack'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -87,6 +85,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { TimelineZoom } from './project-timeline-scale'
@@ -150,7 +149,7 @@ export function ProjectTimeline({
   const language = useLanguage()
   const locale = useLocale()
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const hintId = useId()
 

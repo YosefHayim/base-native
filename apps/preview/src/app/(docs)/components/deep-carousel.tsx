@@ -1,15 +1,33 @@
 import copy from '@/copy/deep-carousel.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DeepCarouselPage } from '@/pages/deep-carousel-page'
+import { deepCarouselPlayground } from '@/docs/playgrounds/deep-carousel'
+import { DeepCarouselPreview } from '@/pages/deep-carousel-preview'
+import { DeepCarouselShowcase } from '@/pages/deep-carousel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Deep carousel',
+    copy.title,
     '/components/deep-carousel',
     copy.description,
   )
 }
 
-export default function DeepCarouselRoute() {
-  return <DeepCarouselPage />
+export default function DeepCarouselPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={deepCarouselPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DeepCarouselShowcase />}
+      title={copy.title}
+    >
+      <DeepCarouselPreview />
+    </ComponentPage>
+  )
 }

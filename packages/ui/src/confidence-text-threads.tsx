@@ -6,6 +6,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
@@ -257,9 +258,7 @@ export function useMovingNumber(
   start = goal,
 ) {
   const timeScale = useTimeScale()
-  const [movingNumber] = useState(function createMovingNumber() {
-    return new Animated.Value(start)
-  })
+  const movingNumber = useAnimatedValue(start)
 
   useEffect(
     function moveToGoal() {

@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -286,9 +287,7 @@ function useSmoothNumber(target: number): number {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [shownNumber, setShownNumber] = useState(target)
-  const [moving] = useState(function createMoving() {
-    return new Animated.Value(target)
-  })
+  const moving = useAnimatedValue(target)
 
   useEffect(
     function redrawWhileMoving() {

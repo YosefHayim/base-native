@@ -10,7 +10,8 @@ import {
 import { FileIcon } from 'touchmade/file-icon'
 import { ImageViewer } from 'touchmade/image-viewer'
 import { ScreenButton } from 'touchmade/screen-button'
-import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { VideoPlayer } from 'touchmade/video-player'
 
 import { findInPages, LINES_ON_A_PAGE, type SentFile } from './file-rules'

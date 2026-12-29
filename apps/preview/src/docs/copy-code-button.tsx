@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
+import {
+  Animated,
+  Platform,
+  Pressable,
+  StyleSheet,
+  useAnimatedValue,
+} from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
+
+import { copiedComponents } from '@/support/copied-components'
 
 // Big enough for a finger. The margin gives back the room it takes, so the box
 // around it stays as small as its text.
@@ -116,10 +124,6 @@ export async function writeClipboardSample(sample: string): Promise<boolean> {
   }
 }
 
-function createHiddenMark() {
-  return new Animated.Value(0)
-}
-
 function bumpCopyCount(count: number) {
   return count + 1
 }
@@ -177,7 +181,7 @@ export function CopyCodeButton({
   copiedLabel,
   onCopied,
 }: CopyCodeButtonProps) {
-  const [markProgress] = useState(createHiddenMark)
+  const markProgress = useAnimatedValue(0)
   const [markPhase, setMarkPhase] = useState<MarkPhase>('idle')
   const [copyCount, setCopyCount] = useState(0)
   const isShowingMark = markPhase == 'shown'
@@ -264,6 +268,7 @@ export function CopyCodeButton({
 
       setMarkPhase('shown')
       setCopyCount(bumpCopyCount)
+      copiedComponents.note(window.location.pathname)
       onCopied?.()
     } catch (error) {
       console.error({ error })

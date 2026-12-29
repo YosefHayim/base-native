@@ -1,0 +1,49 @@
+{
+  "title": "Switch",
+  "description": "An on and off toggle for a setting that takes effect as soon as you press it, looking the same on every phone.",
+  "installCommand": "npx touchmade add switch",
+  "manualImport": "import { Switch } from 'touchmade/switch'",
+  "codeSample": "import { Switch } from 'touchmade/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the switch. Nothing is shown."
+    },
+    {
+      "name": "id",
+      "kind": "string",
+      "notes": "A Label with the same htmlFor names the switch. An iPhone needs label."
+    },
+    {
+      "name": "checked",
+      "kind": "boolean",
+      "notes": "Whether the switch is on. Required."
+    },
+    {
+      "name": "onCheckedChange",
+      "kind": "(nextIsOn: boolean) => void",
+      "notes": "Runs with true or false when someone flips it. Required."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md",
+      "notes": "Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

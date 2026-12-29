@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 import buttonCopy from '@/copy/button.json'
 import copy from '@/copy/showcases.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function ButtonShowcase() {
   const [isDeleted, setIsDeleted] = useState(false)
@@ -46,7 +47,7 @@ export function ButtonShowcase() {
     return (
       <ShowcaseSheet view="deleted">
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.albumDeleted}</Text>
+          <ShowcaseTitle>{copy.albumDeleted}</ShowcaseTitle>
           <Text style={looks.line}>{copy.albumDeletedLine}</Text>
         </View>
 
@@ -63,7 +64,7 @@ export function ButtonShowcase() {
   return (
     <ShowcaseSheet view="album">
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.albumTitle}</Text>
+        <ShowcaseTitle>{copy.albumTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.albumLine}</Text>
       </View>
 
@@ -97,12 +98,6 @@ const STEP_MILLISECONDS = 1400
 const looks = StyleSheet.create({
   words: {
     gap: 6,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

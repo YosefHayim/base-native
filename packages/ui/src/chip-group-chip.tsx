@@ -6,6 +6,7 @@ import {
   Pressable,
   type PressableProps,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { ChipGroupChip } from './chip-group-rules'
@@ -200,9 +201,7 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
 function ChipFill({ isVisible }: { isVisible: boolean }) {
   const looks = useLooks(describeLooks)
   const fadeScale = useFadeScale()
-  const [strength] = useState(function createStrength() {
-    return new Animated.Value(Number(isVisible))
-  })
+  const strength = useAnimatedValue(Number(isVisible))
 
   useEffect(
     function fadeFill() {
@@ -228,9 +227,7 @@ function ChipFill({ isVisible }: { isVisible: boolean }) {
 // The chosen chips swell once, all of them together.
 export function useRefusalPulse() {
   const timeScale = useTimeScale()
-  const [pulse] = useState(function createPulse() {
-    return new Animated.Value(0)
-  })
+  const pulse = useAnimatedValue(0)
 
   function playPulse() {
     if (timeScale == 0) {

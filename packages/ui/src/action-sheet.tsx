@@ -14,6 +14,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -22,6 +23,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { drawInsideRing } from './inside-ring'
 import { useModalRoom } from './modal-room'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
@@ -223,11 +225,7 @@ function useSlidingPanel(isOpen: boolean) {
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
-  function createFade() {
-    return new Animated.Value(0)
-  }
-
-  const [fade] = useState(createFade)
+  const fade = useAnimatedValue(0)
   const [isMounted, setIsMounted] = useState(false)
   const isOpenRef = useRef(isOpen)
   const isReadyToMount = shouldMountActionSheet(isOpen, isMounted)
@@ -262,7 +260,7 @@ function useSlidingPanel(isOpen: boolean) {
         Animated.timing(fade, {
           toValue: 1,
           duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-          useNativeDriver: true,
+          useNativeDriver: canUseNativeDriver(),
         }).start()
         return
       }
@@ -276,7 +274,7 @@ function useSlidingPanel(isOpen: boolean) {
       Animated.timing(fade, {
         toValue: 0,
         duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start(finishClose)
     },
     [isOpen, isMounted, fade, fadeScale],

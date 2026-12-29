@@ -16,7 +16,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import {
@@ -81,8 +81,6 @@ interface SearchScreenProps {
   onAsk?: ((text: string) => void) | undefined
   onBack?: (() => void) | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 const MOST_COMPLETIONS = 3
 
 export function SearchScreen({

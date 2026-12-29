@@ -1,15 +1,33 @@
 import copy from '@/copy/floating-button.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { FloatingButtonPage } from '@/pages/floating-button-page'
+import { floatingButtonPlayground } from '@/docs/playgrounds/floating-button'
+import { FloatingButtonPreview } from '@/pages/floating-button-preview'
+import { FloatingButtonShowcase } from '@/pages/floating-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Floating button',
+    copy.title,
     '/components/floating-button',
     copy.description,
   )
 }
 
-export default function FloatingButtonRoute() {
-  return <FloatingButtonPage />
+export default function FloatingButtonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={floatingButtonPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<FloatingButtonShowcase />}
+      title={copy.title}
+    >
+      <FloatingButtonPreview />
+    </ComponentPage>
+  )
 }

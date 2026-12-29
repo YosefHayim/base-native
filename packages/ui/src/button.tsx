@@ -16,7 +16,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { readJoinedLook, SharedButtonJoint } from './button-joint'
 import { ButtonLiquid, LockSign } from './button-liquid'
@@ -41,7 +40,6 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords, SomeWords } from './language'
-import { useIsRightToLeft } from './moving-marker'
 import { pressedButton } from './pressed-button'
 import { Text } from './text'
 import {
@@ -51,6 +49,7 @@ import {
 } from './unread-count-words'
 import { useButtonQuestion } from './use-button-question'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
 
@@ -145,7 +144,7 @@ export function Button({
   const joint = useContext(SharedButtonJoint)
   const isMotionReduced = useReducedMotion()
   const selectionMotion = useSelectionMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const buttonNode = useRef<ComponentRef<typeof View>>(null)
   const [split, setSplit] = useState<ButtonSplit | null>(null)
   const [touch, setTouch] = useState<ButtonTouch | null>(null)

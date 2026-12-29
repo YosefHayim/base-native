@@ -7,6 +7,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -305,9 +306,7 @@ export function Dial({
 function useSprungNumber({ target, isHeld }: SprungNumber): number {
   const isMotionReduced = useReducedMotion()
   const [shownNumber, setShownNumber] = useState(target)
-  const [movingNumber] = useState(function createMovingNumber() {
-    return new Animated.Value(target)
-  })
+  const movingNumber = useAnimatedValue(target)
 
   useEffect(
     function followMovement() {

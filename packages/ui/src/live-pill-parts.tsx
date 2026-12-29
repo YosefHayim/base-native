@@ -6,6 +6,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
@@ -43,9 +44,7 @@ export function ChangingWords({
   const numberEffect = useNumberEffect(ownNumberEffect)
   const timeScale = useTimeScale()
   const [shownWords, setShownWords] = useState(words)
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(1)
-  })
+  const presence = useAnimatedValue(1)
 
   useEffect(
     function changeWords() {
@@ -114,9 +113,7 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
   const timeScale = useTimeScale()
   const shownProgress = keepProgressInRange(progress)
   const [filledShare, setFilledShare] = useState(shownProgress)
-  const [filling] = useState(function createFilling() {
-    return new Animated.Value(shownProgress)
-  })
+  const filling = useAnimatedValue(shownProgress)
 
   useEffect(
     function fillRing() {

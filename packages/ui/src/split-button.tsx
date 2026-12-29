@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import {
   Animated,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -94,9 +95,7 @@ export function SplitButton({
   )
 
   // -1 is pressed at its start, 1 at its end.
-  const [lean] = useState(function createLean() {
-    return new Animated.Value(0)
-  })
+  const lean = useAnimatedValue(0)
 
   const paints = pickPaints(variant, design)
   const { height, padding } = readMeasures(size, design)

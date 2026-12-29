@@ -1,4 +1,5 @@
 import { Animated } from 'react-native'
+import { keepBetween } from './keep-between'
 
 export type VoiceOrbState = 'idle' | 'listening' | 'thinking' | 'speaking'
 
@@ -50,9 +51,7 @@ export function limitLevel(level: number): number {
     return 0
   }
 
-  const levelFromZero = Math.max(level, 0)
-
-  return Math.min(levelFromZero, 1)
+  return keepBetween(level, 0, 1)
 }
 
 // Every ring is a circle at 0. The more open, the longer and narrower it gets,

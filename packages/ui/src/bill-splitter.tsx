@@ -15,6 +15,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -156,9 +157,7 @@ export function BillSplitter({
   const [liftedBorder, setLiftedBorder] = useState<number | null>(null)
   const [isHolding, setIsHolding] = useState(false)
   const heldBorder = useRef<HeldBorder | null>(null)
-  const [hold] = useState(function createHold() {
-    return new Animated.Value(0)
-  })
+  const hold = useAnimatedValue(0)
 
   const wantedShares = value ?? storedShares
   const shares = useMemo(

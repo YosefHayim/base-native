@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
@@ -36,7 +35,8 @@ import {
 } from './order-tracking-stops'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Skeleton } from './skeleton'
 import { Text } from './text'

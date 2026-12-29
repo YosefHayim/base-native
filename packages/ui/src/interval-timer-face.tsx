@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import Svg, { Circle, G } from 'react-native-svg'
 import { formatClockTime } from './candle-timer-clock'
 import type { Design } from './design'
@@ -46,9 +46,7 @@ export function IntervalTimerFace({
   const middle = side / 2
   const discSide = side - (lineWidth + side * GAP_SHARE) * 2
 
-  const [solidness] = useState(function createSolidness() {
-    return new Animated.Value(Number(isWork))
-  })
+  const solidness = useAnimatedValue(Number(isWork))
 
   useEffect(
     function fillDisc() {

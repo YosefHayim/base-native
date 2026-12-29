@@ -15,6 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -195,12 +196,8 @@ export function WeekStrip({
     endward = -1
   }
 
-  const [pageShift] = useState(function startPages() {
-    return new Animated.Value(0)
-  })
-  const [pillPlace] = useState(function startPill() {
-    return new Animated.Value(Math.max(chosenIndex, 0))
-  })
+  const pageShift = useAnimatedValue(0)
+  const pillPlace = useAnimatedValue(Math.max(chosenIndex, 0))
   const [cells] = useState(function startCells() {
     return new Map<string, DayNode>()
   })

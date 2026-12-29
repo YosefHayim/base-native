@@ -12,6 +12,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -189,9 +190,7 @@ function ScratchCover({
   const lastPoint = useRef<ScratchPoint>({ x: 0, y: 0 })
   const scratchedCells = useRef(new Set<number>())
 
-  const [cover] = useState(function createCover() {
-    return new Animated.Value(Number(isRevealed == false))
-  })
+  const cover = useAnimatedValue(Number(isRevealed == false))
 
   const coinWidth = pickCoinWidth(cardSize)
 

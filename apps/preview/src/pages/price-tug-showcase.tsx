@@ -6,6 +6,7 @@ import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface AnswerProps {
   price: number
@@ -31,7 +32,7 @@ export function PriceTugShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{words.item}</Text>
+        <ShowcaseTitle>{words.item}</ShowcaseTitle>
         <Text style={looks.line}>{words.seller}</Text>
       </View>
 
@@ -90,12 +91,6 @@ function Answer({ price, isSent, onSend, onChange }: AnswerProps) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

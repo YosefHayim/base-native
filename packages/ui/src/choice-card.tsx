@@ -11,6 +11,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -207,12 +208,8 @@ function ChoiceCard({
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [progress] = useState(function startProgress() {
-    return new Animated.Value(Number(isChosen))
-  })
-  const [pressedScale] = useState(function startScale() {
-    return new Animated.Value(1)
-  })
+  const progress = useAnimatedValue(Number(isChosen))
+  const pressedScale = useAnimatedValue(1)
   const isGrid = layout == 'grid'
 
   useEffect(

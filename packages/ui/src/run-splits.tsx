@@ -2,7 +2,6 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
@@ -15,7 +14,6 @@ import {
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import type { SomeWords } from './language'
@@ -32,6 +30,7 @@ import {
 } from './run-splits-route'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -415,7 +414,7 @@ function SplitBars({
   onChoose,
 }: SplitBarsProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const press = useRef<BarPress | null>(null)
   const pressedAcross = useRef(0)
@@ -779,17 +778,6 @@ function useReplay(runSeconds: number) {
   }
 
   return { secondsShown, start, finish }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

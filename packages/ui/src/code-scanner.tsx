@@ -12,6 +12,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -494,9 +495,7 @@ const FIRST_STEP = 16
 function useBreath(isBreathing: boolean): Animated.Value {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [glow] = useState(function createGlow() {
-    return new Animated.Value(1)
-  })
+  const glow = useAnimatedValue(1)
 
   useEffect(
     function breathe() {

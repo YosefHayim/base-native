@@ -8,6 +8,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -179,9 +180,7 @@ export function ShowMore({
 
 function useOpenProgress(isOpen: boolean): Animated.Value {
   const timeScale = useTimeScale()
-  const [openProgress] = useState(function createOpenProgress() {
-    return new Animated.Value(readOpenProgress(isOpen))
-  })
+  const openProgress = useAnimatedValue(readOpenProgress(isOpen))
 
   useEffect(
     function slideOpenOrClosed() {

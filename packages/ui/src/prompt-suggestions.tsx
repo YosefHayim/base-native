@@ -12,6 +12,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -267,9 +268,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [ink] = useState(function createInk() {
-    return new Animated.Value(0)
-  })
+  const ink = useAnimatedValue(0)
 
   useEffect(
     function changeInk() {

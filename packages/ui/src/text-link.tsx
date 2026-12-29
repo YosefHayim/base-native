@@ -10,9 +10,9 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { SomeWords } from './language'
 import { openOnPhone, opensBesidePage } from './menu-button-link'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { type LinkPlace, readLinkPlace } from './text-link-address'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -54,7 +54,7 @@ export function TextLink({
 }: TextLinkProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('textLink', englishWords, ownWords)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [isPressed, setIsPressed] = useState(false)
   const place = pickPlace(readLinkPlace(href), leavesApp)
   const isOutside = place == 'outside'

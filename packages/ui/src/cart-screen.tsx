@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   type CartDelivery,
@@ -36,7 +35,8 @@ import {
   readPartsTotal,
 } from './order-summary-sums'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

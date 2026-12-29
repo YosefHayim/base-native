@@ -7,6 +7,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -115,15 +116,9 @@ export function DictationButton({
     hasFinger: false,
   })
 
-  const [voice] = useState(function createVoice() {
-    return new Animated.Value(0)
-  })
-  const [glow] = useState(function createGlow() {
-    return new Animated.Value(0)
-  })
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(1)
-  })
+  const voice = useAnimatedValue(0)
+  const glow = useAnimatedValue(0)
+  const presence = useAnimatedValue(1)
 
   function changeListening(isNowListening: boolean) {
     setOwnListening(isNowListening)

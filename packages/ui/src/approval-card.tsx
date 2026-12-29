@@ -5,6 +5,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -123,9 +124,7 @@ export function ApprovalCard({
   ])
 
   // How much of the hold is done. The button, the line and the ticks follow it.
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(Number(isApproved))
-  })
+  const progress = useAnimatedValue(Number(isApproved))
 
   useEffect(
     function followAnswer() {

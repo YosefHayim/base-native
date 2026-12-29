@@ -4,7 +4,7 @@ import type { CopyForApp } from './copy-text'
 import { useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PictureCover } from './identity-check-cover'
-import type { ScreenInsets } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import {
   findStepBefore,
   listTwoFactorWays,

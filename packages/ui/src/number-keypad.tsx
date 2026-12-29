@@ -1,7 +1,6 @@
 import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  I18nManager,
   type KeyDownEvent,
   Platform,
   Pressable,
@@ -13,10 +12,10 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 interface NumberKeypadWords {
@@ -109,7 +108,7 @@ export function NumberKeypad({
     keypad: label ?? ownWords?.keypad,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const keypadRef = useRef<ComponentRef<typeof View>>(null)
   const [storedValue, setStoredValue] = useState(defaultValue)
 
@@ -404,17 +403,6 @@ function listKeyActions(holdLabel: string | undefined) {
   }
 
   return [{ name: 'longpress', label: holdLabel }]
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

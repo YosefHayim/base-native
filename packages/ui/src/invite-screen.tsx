@@ -11,7 +11,8 @@ import {
   type InviteWords,
 } from './invite-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -42,8 +43,6 @@ interface InviteScreenProps {
   words?: Partial<InviteWords>
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function InviteScreen({
   person,

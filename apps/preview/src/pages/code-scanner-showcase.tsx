@@ -10,6 +10,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/code-scanner.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import {
   CodeScannerScene,
   findSceneCode,
@@ -83,7 +84,7 @@ export function CodeScannerShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text accessibilityLiveRegion="polite" style={looks.line}>
           <Text style={looks.count}>{insideCount}</Text>
           {` ${copy.showcaseOf}`}
@@ -162,12 +163,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

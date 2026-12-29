@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Animated, AppState, Easing } from 'react-native'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { Animated, AppState, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 
@@ -19,10 +19,6 @@ export interface SceneClock {
   playAnswer: () => void
 }
 
-function createClock() {
-  return new Animated.Value(0)
-}
-
 export function useSceneClock({
   isMoving,
   isOnScreen,
@@ -30,8 +26,8 @@ export function useSceneClock({
 }: SceneClockProps): SceneClock {
   const isAppShown = useIsAppShown()
   const isPlaying = isMoving && isOnScreen && isAppShown
-  const [story] = useState(createClock)
-  const [answer] = useState(createClock)
+  const story = useAnimatedValue(0)
+  const answer = useAnimatedValue(0)
   const stoppedAt = useRef(0)
   const isAnswering = useRef(false)
 

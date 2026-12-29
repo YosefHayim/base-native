@@ -10,6 +10,7 @@ import {
 
 import copy from '@/copy/list-footer.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Order {
   name: string
@@ -38,7 +39,7 @@ export function ListFooterShowcase() {
     <View style={looks.sheet}>
       <View style={looks.heading}>
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
           <Text style={looks.line}>{copy.showcaseHint}</Text>
         </View>
 
@@ -176,12 +177,6 @@ const looks = StyleSheet.create({
   words: {
     flex: 1,
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   orders: {
     height: 278,

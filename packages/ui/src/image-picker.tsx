@@ -32,9 +32,9 @@ import { PhotoSlideArea } from './image-picker-slide'
 import { PhotoStrip, SpreadingBand } from './image-picker-strip'
 import { PhotoTools } from './image-picker-tools'
 import type { SomeWords } from './language'
-import { useIsRightToLeft } from './moving-marker'
 import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { PhotoAmounts, PhotoTool } from './image-picker-amounts'
@@ -124,7 +124,7 @@ export function ImagePicker({
   const design = useDesign()
   const words = useWords('imagePicker', englishWords, ownWords)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   const [storedAmounts, setStoredAmounts] = useState(defaultValue)
   const [tool, setTool] = useState<PhotoTool | null>(defaultTool ?? null)

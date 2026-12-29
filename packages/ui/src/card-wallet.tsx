@@ -6,6 +6,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -103,13 +104,9 @@ export function CardWallet({
   // The card that is out, on its way out, or on its way back.
   const [raisedCardId, setRaisedCardId] = useState(openCardId)
 
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(Number(isWalletOpen))
-  })
+  const openness = useAnimatedValue(Number(isWalletOpen))
 
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
 
   if (raisedCardId == null && openCardId != null) {
     setRaisedCardId(openCardId)
@@ -248,9 +245,7 @@ function WalletCard({
   const [isTouched, setIsTouched] = useState(false)
   const isLifted = isTouched && isWalletOpen == false
 
-  const [lift] = useState(function createLift() {
-    return new Animated.Value(0)
-  })
+  const lift = useAnimatedValue(0)
 
   useEffect(
     function liftUnderFinger() {

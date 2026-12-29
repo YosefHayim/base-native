@@ -7,6 +7,7 @@ import { Entrance } from 'touchmade/entrance'
 
 import copy from '@/copy/dictation-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 import { usePlayedVoice } from './dictation-button-voice'
 
@@ -24,7 +25,7 @@ export function DictationButtonShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.hint}>{copy.showcaseHint}</Text>
       </View>
 
@@ -79,12 +80,6 @@ function Note({ text, time }: NoteProps) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   hint: {
     color: design.mutedForeground,

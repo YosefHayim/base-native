@@ -2,6 +2,8 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
+import { ShowcaseTitle } from '@/docs/showcase-title'
+
 interface ChartHeadingProps {
   title: string
   line: string
@@ -29,7 +31,7 @@ export function ChartHeading({
   return (
     <View style={looks.heading}>
       <View style={looks.words}>
-        <Text style={looks.title}>{title}</Text>
+        <ShowcaseTitle>{title}</ShowcaseTitle>
         <Text style={looks.line}>{line}</Text>
       </View>
 
@@ -61,12 +63,6 @@ const looks = StyleSheet.create({
   },
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

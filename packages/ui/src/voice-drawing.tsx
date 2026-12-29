@@ -13,6 +13,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -97,9 +98,7 @@ export function VoiceDrawingFrame({
   const [storedState, setStoredState] = useState(defaultState)
   const shownState = state ?? storedState
   const side = DRAWING_SIDES[size]
-  const [pressSize] = useState(function createPressSize() {
-    return new Animated.Value(1)
-  })
+  const pressSize = useAnimatedValue(1)
 
   function handlePress() {
     const nextState = pickStateAfterPress(shownState)

@@ -18,6 +18,7 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -120,9 +121,7 @@ export function Lyrics({
   const [height, setHeight] = useState(0)
   const [isFollowing, setIsFollowing] = useState(true)
   const [isBelow, setIsBelow] = useState(false)
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(0)
-  })
+  const glide = useAnimatedValue(0)
 
   // The empty room above the first row is half as high as the window, so a row
   // stands in the middle when everything above its own middle is scrolled away.

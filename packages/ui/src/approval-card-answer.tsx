@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
 import { CheckMark } from './check-mark'
 import type { Design } from './design'
@@ -94,9 +100,7 @@ function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
   const timeScale = useTimeScale()
   const rowSize = { width: rowWidth }
 
-  const [sweep] = useState(function createSweep() {
-    return new Animated.Value(0)
-  })
+  const sweep = useAnimatedValue(0)
 
   useEffect(
     function sweepOnce() {

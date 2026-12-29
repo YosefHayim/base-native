@@ -4,12 +4,14 @@ import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { design } from 'touchmade/design'
 
+import { WebsiteAssistant } from '@/assistant/website-assistant'
 import { WebsiteConsent } from '@/consent/website-consent'
 import { installCursors } from '@/docs/cursors'
 import { DocsShell } from '@/docs/docs-shell'
 import { LostPage } from '@/docs/lost-page'
 import { installDocsDocument } from '@/docs/theme-document'
 import { WebsiteOffer } from '@/offer/website-offer'
+import { WebsiteSupport } from '@/support/website-support'
 
 installDocsDocument()
 
@@ -27,6 +29,8 @@ export default function DocsLayout() {
         <Slot />
       </DocsShell>
       <WebsiteOffer />
+      <WebsiteSupport />
+      <WebsiteAssistant />
     </SafeAreaView>
   )
 }

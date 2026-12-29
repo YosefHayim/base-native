@@ -4,12 +4,12 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -20,7 +20,6 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
-import { useDirection } from './direction'
 import { drawInsideRing } from './inside-ring'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -35,6 +34,7 @@ import {
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
@@ -117,7 +117,7 @@ export function TapeMeasure({
     ...ownWords,
     length: label ?? ownWords?.length,
   })
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const scale = { min, max, step }
@@ -129,9 +129,7 @@ export function TapeMeasure({
   const [motion, setMotion] = useState<TapeMotion>('still')
   const [width, setWidth] = useState(320)
 
-  const [tape] = useState(function createTape() {
-    return new Animated.Value(held)
-  })
+  const tape = useAnimatedValue(held)
 
   const reported = useRef(held)
   const shownStep = useRef(step)
@@ -496,17 +494,6 @@ function glide({ tape, target, timeScale, whenThere }: Glide) {
 
 function keepTouch() {
   return false
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

@@ -14,7 +14,6 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import {
   ButtonLiquidBody,
   type ButtonPaint,
@@ -38,10 +37,10 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import { keepShare, readFade } from './liquid-body'
-import { useIsRightToLeft } from './moving-marker'
 import { Text } from './text'
 import { useMovingPose } from './use-moving-pose'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface ButtonInk {
   label: string
@@ -121,7 +120,7 @@ export function ButtonLiquid({
   onSplit,
   onRestChange,
 }: ButtonLiquidProps) {
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const place = useRef<ViewInstance>(null)
   const [width, setWidth] = useState(0)
   const box = { width, height, corner: Math.min(corner, height / 2) }
@@ -316,7 +315,7 @@ interface StatusFaceProps extends FaceProps {
 // A button too narrow for the word shows the sign alone.
 function StatusFace({ status, pose, box, ink, word }: StatusFaceProps) {
   const themedLooks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const wordNode = useRef<ViewInstance>(null)
   const [wordWidth, setWordWidth] = useState(0)
   const { springs } = pose
@@ -393,7 +392,7 @@ function Choices({
 }: ChoicesProps) {
   const themedLooks = useLooks(describeLooks)
   const { width: screenWidth } = useWindowDimensions()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const firstNode = useRef<ViewInstance>(null)
   const secondNode = useRef<ViewInstance>(null)
   const { springs } = pose

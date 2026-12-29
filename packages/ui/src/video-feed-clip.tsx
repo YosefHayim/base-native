@@ -8,6 +8,7 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
@@ -105,9 +106,7 @@ export function ClipPage({
   const [isScrubbing, setIsScrubbing] = useState(false)
   const columnPlace = useRef({ x: 0, y: 0 })
   const heartPlace = useRef<{ x: number; y: number } | null>(null)
-  const [calm] = useState(function createCalm() {
-    return new Animated.Value(1)
-  })
+  const calm = useAnimatedValue(1)
 
   const actions = clip.actions ?? NO_ACTIONS
 
@@ -380,9 +379,7 @@ function PlayMark({ isSeen }: { isSeen: boolean }) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [presence] = useState(function createPresence() {
-    return new Animated.Value(Number(isSeen))
-  })
+  const presence = useAnimatedValue(Number(isSeen))
 
   useEffect(
     function comeOrGo() {

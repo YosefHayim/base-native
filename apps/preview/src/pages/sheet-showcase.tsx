@@ -14,6 +14,7 @@ import {
 
 import copy from '@/copy/sheet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const CAFE_STOPS = [0.4, 0.9]
 
@@ -42,7 +43,7 @@ export function SheetShowcase() {
     <ShowcaseSheet>
       <View style={looks.words}>
         <Text style={looks.muted}>{copy.showcase.day}</Text>
-        <Text style={looks.title}>{copy.showcase.plan}</Text>
+        <ShowcaseTitle>{copy.showcase.plan}</ShowcaseTitle>
         <LunchPlan bookedCafe={bookedCafe} />
       </View>
 
@@ -140,12 +141,6 @@ const looks = StyleSheet.create({
   words: {
     gap: 4,
     minHeight: 104,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     marginTop: 8,

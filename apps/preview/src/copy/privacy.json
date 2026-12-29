@@ -140,8 +140,8 @@
       }
     ],
     "supportPoint": {
-      "name": "The question for support",
-      "text": "That you were asked once, so nobody asks you again."
+      "name": "The invitation to support us",
+      "text": "When you last saw it, so you don't see it again for 90 days."
     }
   },
   "waitingList": {
@@ -175,6 +175,36 @@
       {
         "name": "Leaving",
         "text": "Press the link at the end of any email after the first, then the button. The button in the first email opens the same page. We delete the address at once. Or write to us."
+      }
+    ]
+  },
+  "assistant": {
+    "title": "The assistant in the corner",
+    "line": "Only if you ask it something. Our own server at Cloudflare sends your question to Anthropic, a company in the United States whose AI writes the answer, and we save neither of them, not even in a log.",
+    "points": [
+      {
+        "name": "What Anthropic gets",
+        "text": "Your question, your last questions in the same chat and the names of the components we showed you. Not your internet address, your browser or the page you are on. Please don’t write anything private."
+      },
+      {
+        "name": "How long",
+        "text": "With us only until you have the answer. Anthropic says it deletes questions and answers within 30 days. If its checks find that one breaks its rules, it can keep that one for up to 2 years, and longer if the law asks for it."
+      },
+      {
+        "name": "In your browser",
+        "text": "The chat stays in the open page. It is gone when you close or reload it."
+      },
+      {
+        "name": "Your internet address",
+        "text": "Our server looks at it to stop somebody who asks too often. It isn’t kept."
+      },
+      {
+        "name": "Is it on",
+        "text": "A page asks our server whether the assistant is on. That tells it nothing you did or typed."
+      },
+      {
+        "name": "Legal ground",
+        "text": "Our legitimate interest in answering what you ask, Article 6(1)(f) of the GDPR."
       }
     ]
   },

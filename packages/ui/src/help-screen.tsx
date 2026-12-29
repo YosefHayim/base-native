@@ -21,15 +21,14 @@ import {
 } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
 import { Text, TextInput } from './text'
 import { useWords } from './use-words'
 
 export type { HelpWords } from './help-screen-words'
 export type { HelpQuestion } from './help-search'
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 // Everything this person already tried.
 export interface HelpTried {

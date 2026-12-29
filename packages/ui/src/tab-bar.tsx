@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -14,7 +14,8 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import type { SomeWords } from './language'
-import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MarkerLane, MovingMarker } from './moving-marker'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { UnreadCount } from './unread-count'
 import {
@@ -25,6 +26,7 @@ import {
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -95,7 +97,7 @@ export function TabBar({
   const looks = useLooks(describeLooks)
   const words = useWords('unreadCount', englishUnreadCountWords, ownWords)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   const startingName = readStartingName(defaultValue)
   const [keptName, setKeptName] = useState(startingName)
@@ -305,9 +307,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(readIndicatorShift(frame))
-  })
+  const shift = useAnimatedValue(readIndicatorShift(frame))
   const hasPlaced = useRef(false)
 
   useEffect(
@@ -485,16 +485,6 @@ function playIndicatorSlide(
   })
 
   slide.start()
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 function describeLooks(design: Design) {

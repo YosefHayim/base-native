@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  statSync,
   writeFileSync,
 } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -11,12 +12,20 @@ import { fileURLToPath } from 'node:url'
 
 import {
   copyEveryComponent,
+  listComponentFiles,
   pickComponentFile,
   readCopyState,
 } from '../component-files.mjs'
+import { readNewNames } from '../renamed-components.mjs'
 import { readKitCode } from './kit-code.mjs'
-import { planKitFiles } from './kit-files.mjs'
+import {
+  DESIGN_FILE,
+  isUntouchedDesign,
+  PICKED_FILE,
+  planKitFiles,
+} from './kit-files.mjs'
 import { listNewAppFiles } from './new-app-files.mjs'
+import { joinPickedFile } from './picked-file.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
 
@@ -42,22 +51,107 @@ export function addKitToApp({ code, appFolder, isReplacing }) {
   }
 
   const routesFolder = findRoutesFolder(appFolder, packages)
-  const plan = planKitFiles({ kit, routesFolder, isNewApp: false })
-  const outcome = writeKit({ plan, appFolder, isReplacing })
+  const isKitTheApp = startsWithKit(appFolder, routesFolder)
+  const plan = planKitFiles({ kit, routesFolder, isNewApp: isKitTheApp })
+  const { files, missingLines } = joinEarlierPicks({ plan, kit, appFolder })
+  const keptDesign = readKeptDesign({ plan, appFolder, isReplacing })
+  const outcome = writeKit({
+    plan: {
+      ...plan,
+      files: files.filter(function isToWrite({ path }) {
+        return path != DESIGN_FILE || keptDesign == null
+      }),
+    },
+    appFolder,
+    isReplacing,
+  })
+
   const neededPackages = ['react-native-svg']
 
-  if (kit.settings.vibration == 'on') {
+  if (kit.settings.vibration == 'on' && keptDesign == null) {
     neededPackages.push('expo-haptics')
   }
 
   return {
     ...outcome,
     problem: null,
+    missingLines,
+    keptDesign,
+    designFile: join(appFolder, DESIGN_FILE),
+    needsInstall: hasInstalledPackages(appFolder) == false,
+    pickedFile: join(appFolder, PICKED_FILE),
     hasRoutes: routesFolder != null,
+    isKitTheApp,
     picksWithoutExample: plan.picksWithoutExample,
     missingPackages: neededPackages.filter(function isMissing(name) {
       return packages[name] == null
     }),
+  }
+}
+
+// Null when the design of the kit can be written. Otherwise the app keeps its
+// own: 'edited' by a person, or 'untouched' since an earlier kit.
+function readKeptDesign({ plan, appFolder, isReplacing }) {
+  const designFile = join(appFolder, DESIGN_FILE)
+
+  if (existsSync(designFile) == false) {
+    return null
+  }
+
+  const earlierDesign = readFileSync(designFile, 'utf8')
+  const newDesign = plan.files.find(function isDesign({ path }) {
+    return path == DESIGN_FILE
+  })
+
+  if (earlierDesign == newDesign.content) {
+    return null
+  }
+
+  if (isUntouchedDesign(earlierDesign) == false) {
+    return 'edited'
+  }
+
+  if (isReplacing) {
+    return null
+  }
+
+  return 'untouched'
+}
+
+// An app in a bigger repository can have its packages in a folder above it.
+function hasInstalledPackages(appFolder) {
+  if (existsSync(join(appFolder, 'node_modules'))) {
+    return true
+  }
+
+  const folderAbove = dirname(appFolder)
+
+  return folderAbove != appFolder && hasInstalledPackages(folderAbove)
+}
+
+// An app shows what it had before and the new picks.
+function joinEarlierPicks({ plan, kit, appFolder }) {
+  const pickedFile = join(appFolder, PICKED_FILE)
+
+  if (existsSync(pickedFile) == false) {
+    return { files: plan.files, missingLines: [] }
+  }
+
+  const { content, missingLines } = joinPickedFile({
+    earlierContent: readFileSync(pickedFile, 'utf8'),
+    names: kit.picks,
+  })
+
+  return {
+    files: plan.files.map(function takeJoinedList(file) {
+      if (file.path == PICKED_FILE) {
+        // It holds everything that was there, so nothing is lost.
+        return { path: PICKED_FILE, content, isJoined: true }
+      }
+
+      return file
+    }),
+    missingLines,
   }
 }
 
@@ -69,31 +163,102 @@ export function createAppWithKit({ code, appFolder, packageManager }) {
     return { problem }
   }
 
-  if (existsSync(appFolder) && readdirSync(appFolder).length > 0) {
+  if (existsSync(appFolder) && statSync(appFolder).isDirectory() == false) {
     return {
-      problem: [
-        `The folder ${appFolder} already has files in it.`,
-        'Choose another name, or go into that app and add the kit to it:',
-        `npx touchmade add --kit ${code}`,
-      ].join('\n'),
+      problem: `${appFolder} is a file. Choose another name for your app.`,
     }
   }
 
-  const plan = planKitFiles({ kit, routesFolder: 'app', isNewApp: true })
+  const kitPlan = planKitFiles({ kit, routesFolder: 'app', isNewApp: true })
   const newAppFiles = listNewAppFiles({
     appName: basename(resolve(appFolder)),
     code: code.trim().toLowerCase(),
     settings: kit.settings,
     packageManager,
   })
+  const plan = { ...kitPlan, files: [...newAppFiles, ...kitPlan.files] }
 
-  writeKit({
-    plan: { ...plan, files: [...newAppFiles, ...plan.files] },
-    appFolder,
-    isReplacing: false,
-  })
+  if (hasOtherFiles(appFolder, plan)) {
+    return {
+      problem: [
+        `The folder ${appFolder} already has files in it.`,
+        'Choose another name. Is it an app already? Then go into it, and run:',
+        `npx touchmade add --kit ${code}`,
+      ].join('\n'),
+    }
+  }
+
+  writeKit({ plan, appFolder, isReplacing: false })
 
   return { problem: null, picksWithoutExample: plan.picksWithoutExample }
+}
+
+// Git, a Mac and an interrupted installation make these.
+const FILES_OF_OTHER_TOOLS = [
+  '.git',
+  '.DS_Store',
+  'node_modules',
+  'package-lock.json',
+  'pnpm-lock.yaml',
+  'yarn.lock',
+  '.yarn',
+  'bun.lock',
+  'bun.lockb',
+]
+
+// Files that this command wrote before it was interrupted don't count, so the
+// same command goes on where it stopped.
+function hasOtherFiles(appFolder, plan) {
+  if (existsSync(appFolder) == false) {
+    return false
+  }
+
+  const plannedFiles = new Map(
+    plan.files.map(function readContent({ path, content }) {
+      return [join(appFolder, path), Buffer.from(content)]
+    }),
+  )
+
+  for (const name of plan.componentNames) {
+    for (const sourceFile of listComponentFiles(sourceDirectory, name)) {
+      const destination = join(
+        appFolder,
+        'components',
+        'ui',
+        basename(sourceFile),
+      )
+
+      plannedFiles.set(destination, readFileSync(sourceFile))
+    }
+  }
+
+  const topEntries = readdirSync(appFolder).filter(function counts(name) {
+    return FILES_OF_OTHER_TOOLS.includes(name) == false
+  })
+
+  return topEntries.some(function hasAnotherFile(name) {
+    return listFilesIn(join(appFolder, name)).some(
+      function isAnother(filePath) {
+        const planned = plannedFiles.get(filePath)
+
+        return planned == null || readCopyState(filePath, planned) == 'changed'
+      },
+    )
+  })
+}
+
+function listFilesIn(path) {
+  if (statSync(path).isDirectory() == false) {
+    return [path]
+  }
+
+  return readdirSync(path, { recursive: true, withFileTypes: true })
+    .filter(function isNoFolder(entry) {
+      return entry.isDirectory() == false
+    })
+    .map(function writePath(entry) {
+      return join(entry.parentPath, entry.name)
+    })
 }
 
 // A choice keeps its place in every code, also when its component is gone.
@@ -104,13 +269,14 @@ function readKitForThisVersion(code) {
     return { kit, problem }
   }
 
-  const goneNames = kit.picks.filter(function isGone(name) {
+  const picks = readNewNames(kit.picks)
+  const goneNames = picks.filter(function isGone(name) {
     return pickComponentFile(name, sourceDirectory) == null
   })
 
   if (goneNames.length > 0) {
     const problemWithGoneNames = [
-      `This version of Touchmade has no ${goneNames.join(', ')} any more.`,
+      `This version of Touchmade has no ${goneNames.join(', ')}.`,
       'Open your kit, change these picks and copy the new code:',
       `https://touchmade.dev/design?kit=${code}`,
     ].join('\n')
@@ -118,7 +284,7 @@ function readKitForThisVersion(code) {
     return { kit: null, problem: problemWithGoneNames }
   }
 
-  return { kit, problem: null }
+  return { kit: { ...kit, picks }, problem: null }
 }
 
 function readPackagesOfApp(appFolder) {
@@ -152,17 +318,26 @@ function findRoutesFolder(appFolder, packages) {
   return folder ?? null
 }
 
-function writeKit({ plan, appFolder, isReplacing }) {
-  const components = copyEveryComponent({
-    names: plan.componentNames,
-    sourceDirectory,
-    destinationDirectory: join(appFolder, 'components', 'ui'),
-    isReplacing,
-  })
-  const written = [...components.written]
-  const kept = [...components.kept]
+// An app from `touchmade create` opens with its kit, not under /kit.
+function startsWithKit(appFolder, routesFolder) {
+  if (routesFolder == null) {
+    return false
+  }
 
-  for (const { path, content } of plan.files) {
+  const screenRoute = join(appFolder, routesFolder, '[screen].tsx')
+
+  return (
+    existsSync(screenRoute) &&
+    readFileSync(screenRoute, 'utf8').includes('/kit/picked')
+  )
+}
+
+function writeKit({ plan, appFolder, isReplacing }) {
+  const written = []
+  const kept = []
+  const keptData = []
+
+  for (const { path, content, isJoined } of plan.files) {
     const destination = join(appFolder, ...path.split('/'))
     const copyState = readCopyState(destination, Buffer.from(content))
 
@@ -170,7 +345,14 @@ function writeKit({ plan, appFolder, isReplacing }) {
       continue
     }
 
-    if (copyState == 'changed' && isReplacing == false) {
+    // The connection to a server is the work of a person, so no option replaces
+    // it.
+    if (copyState == 'changed' && path.startsWith('kit/data/')) {
+      keptData.push(destination)
+      continue
+    }
+
+    if (copyState == 'changed' && isReplacing == false && isJoined != true) {
       kept.push(destination)
       continue
     }
@@ -180,5 +362,16 @@ function writeKit({ plan, appFolder, isReplacing }) {
     written.push(destination)
   }
 
-  return { written, kept }
+  const components = copyEveryComponent({
+    names: plan.componentNames,
+    sourceDirectory,
+    destinationDirectory: join(appFolder, 'components', 'ui'),
+    isReplacing,
+  })
+
+  return {
+    written: [...written, ...components.written],
+    kept: [...kept, ...components.kept],
+    keptData,
+  }
 }

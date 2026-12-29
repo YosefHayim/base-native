@@ -1,5 +1,5 @@
-import { Component, useEffect, useId, useState } from 'react'
-import { Animated } from 'react-native'
+import { Component, useEffect, useId } from 'react'
+import { Animated, useAnimatedValue } from 'react-native'
 import { ClipPath, Defs, G, Path, Svg } from 'react-native-svg'
 
 import { BODY_AREAS, type BodyAreaId } from './body-map-areas'
@@ -148,9 +148,7 @@ export function BodyMapFigure({
 function AreaColor({ path, strength }: AreaColorProps) {
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(strength)
-  })
+  const opacity = useAnimatedValue(strength)
 
   useEffect(
     function fillArea() {

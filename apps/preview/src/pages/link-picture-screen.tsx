@@ -194,7 +194,7 @@ const looks = StyleSheet.create({
   title: {
     color: design.foreground,
     fontSize: 60,
-    fontWeight: '600',
+    fontWeight: '400',
     letterSpacing: -2,
     lineHeight: 66,
   },

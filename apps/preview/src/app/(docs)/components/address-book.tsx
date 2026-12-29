@@ -1,15 +1,33 @@
 import copy from '@/copy/address-book.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { AddressBookPage } from '@/pages/address-book-page'
+import { addressBookPlayground } from '@/docs/playgrounds/address-book'
+import { AddressBookPreview } from '@/pages/address-book-preview'
+import { AddressBookShowcase } from '@/pages/address-book-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Address book',
+    copy.title,
     '/components/address-book',
     copy.description,
   )
 }
 
-export default function AddressBookRoute() {
-  return <AddressBookPage />
+export default function AddressBookPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={addressBookPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<AddressBookShowcase />}
+      title={copy.title}
+    >
+      <AddressBookPreview />
+    </ComponentPage>
+  )
 }

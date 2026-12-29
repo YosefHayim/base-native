@@ -5,11 +5,11 @@ import {
   type GestureResponderHandlers,
   type LayoutChangeEvent,
   PanResponder,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -17,7 +17,9 @@ import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
+import { keepBetween } from './keep-between'
 import type { SomeWords } from './language'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -123,13 +125,9 @@ export function IndexBar({
     return readFirstLetter(groups)
   }
 
-  function createListOpacity() {
-    return new Animated.Value(1)
-  }
-
   const fadeScale = useFadeScale()
   const [heldLetter, setHeldLetter] = useState(createHeldLetter)
-  const [listOpacity] = useState(createListOpacity)
+  const listOpacity = useAnimatedValue(1)
   const [railPan, setRailPan] = useState<ReturnType<
     typeof PanResponder.create
   > | null>(null)
@@ -617,7 +615,7 @@ function readLetterAtDown(
   const slot = railHeight / letters.length
   const unclampedPlace = Math.floor(down / slot)
   const lastPlace = letters.length - 1
-  const place = clampLetterPlace(unclampedPlace, lastPlace)
+  const place = keepBetween(unclampedPlace, 0, lastPlace)
   const letter = letters[place]
   const isMissing = letter == null
 
@@ -626,22 +624,6 @@ function readLetterAtDown(
   }
 
   return letter
-}
-
-function clampLetterPlace(place: number, lastPlace: number): number {
-  const isBeforeStart = place < 0
-
-  if (isBeforeStart) {
-    return 0
-  }
-
-  const isAfterEnd = place > lastPlace
-
-  if (isAfterEnd) {
-    return lastPlace
-  }
-
-  return place
 }
 
 function pickRootLook(
@@ -708,16 +690,6 @@ function readRailHandlers(
   }
 
   return pan.panHandlers
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

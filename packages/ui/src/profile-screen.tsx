@@ -6,6 +6,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,7 +19,7 @@ import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { DrawnPerson } from './people-description'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenPicture } from './screen-picture'
 import { AnimatedText, Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
@@ -92,8 +93,6 @@ interface ProfileScreenProps {
   onBack?: (() => void) | undefined
 }
 
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
-
 export function ProfileScreen({
   person,
   picture,
@@ -114,9 +113,7 @@ export function ProfileScreen({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const [screenWidth, setScreenWidth] = useState(0)
-  const [scrolled] = useState(function createScrolled() {
-    return new Animated.Value(0)
-  })
+  const scrolled = useAnimatedValue(0)
   const [handleScroll] = useState(function createScrollHandler() {
     return Animated.event(
       [{ nativeEvent: { contentOffset: { y: scrolled } } }],

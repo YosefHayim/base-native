@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 
 export interface KitMoves {
   // The name of a screen, such as cart-screen, and which one of its kind.

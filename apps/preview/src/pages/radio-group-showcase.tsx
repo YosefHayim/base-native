@@ -5,6 +5,7 @@ import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 
 import copy from '@/copy/radio-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function RadioGroupShowcase() {
   const [shippingName, setShippingName] = useState('Standard')
@@ -16,7 +17,7 @@ export function RadioGroupShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <RadioGroup
         entrance="none"
@@ -52,12 +53,6 @@ export function RadioGroupShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   group: {
     alignItems: 'stretch',
   },

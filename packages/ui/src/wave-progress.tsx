@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
-  I18nManager,
   type LayoutChangeEvent,
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -14,13 +14,13 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { mixAmounts, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import {
   drawWave,
@@ -89,7 +89,7 @@ export function WaveProgress({
     progress: label ?? ownWords?.progress,
   })
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const frame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(frame)
@@ -255,9 +255,7 @@ function WaveEnd({ distance, travel, waveHeight, measures }: WaveEndProps) {
 }
 
 function useTravel(isMoving: boolean): Animated.Value {
-  const [travel] = useState(function createTravel() {
-    return new Animated.Value(0)
-  })
+  const travel = useAnimatedValue(0)
 
   useEffect(
     function keepTravelling() {
@@ -284,17 +282,6 @@ function useTravel(isMoving: boolean): Animated.Value {
   )
 
   return travel
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 // The whole line is mirrored once for right to left. Without this a phone would

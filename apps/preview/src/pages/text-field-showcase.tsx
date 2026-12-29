@@ -6,6 +6,7 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/text-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function TextFieldShowcase() {
   const [name, setName] = useState(copy.showcaseName)
@@ -26,7 +27,7 @@ export function TextFieldShowcase() {
   if (isSent) {
     return (
       <ShowcaseSheet view="sent">
-        <Text style={looks.title}>{copy.showcaseSent}</Text>
+        <ShowcaseTitle>{copy.showcaseSent}</ShowcaseTitle>
         <Text style={looks.line}>{email}</Text>
         <Button
           entrance="none"
@@ -40,7 +41,7 @@ export function TextFieldShowcase() {
 
   return (
     <ShowcaseSheet view="form">
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <TextField
         entrance="none"
@@ -75,12 +76,6 @@ export function TextFieldShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   line: {
     color: design.mutedForeground,
     fontSize: design.labelSize,

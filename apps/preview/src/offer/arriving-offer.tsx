@@ -37,6 +37,12 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
     offer.close()
   }
 
+  // Whoever opens the ticket from its tab is not asked for support as well.
+  function openFromTab() {
+    takeInvitation('ticket')
+    offer.open()
+  }
+
   const countSecond = useEffectEvent(function countSecond() {
     // A page in a hidden tab isn't being used, and the question about cookies
     // goes first.
@@ -54,16 +60,13 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
       isPageBusy: isPageBusy(),
     })
 
-    // Whoever was asked for support in this visit gets no ticket as well.
-    if (place == 'nowhere' || takeInvitation('ticket') == false) {
-      return
-    }
-
+    // Only a way back to a ticket of another visit, so it asks nobody anything.
     if (place == 'tab') {
       offer.showTab(memory.savedEmail)
     }
 
-    if (place == 'popup') {
+    // Whoever was asked for support in this visit gets no ticket as well.
+    if (place == 'popup' && takeInvitation('ticket')) {
       offer.open()
     }
   })
@@ -94,5 +97,9 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
     [isOpen],
   )
 
-  return <ShownOffer offer={{ ...offer, close: closeAndRemember }} />
+  return (
+    <ShownOffer
+      offer={{ ...offer, open: openFromTab, close: closeAndRemember }}
+    />
+  )
 }

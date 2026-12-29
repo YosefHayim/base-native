@@ -6,6 +6,7 @@ import { type Seat, SeatMap, type SeatRow } from 'touchmade/seat-map'
 
 import copy from '@/copy/seat-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 // In the plan: a dot is free, x taken, l legroom, w wheelchair, | an aisle.
 function readRow(marks: string, rowName: string): SeatRow {
@@ -90,7 +91,7 @@ export function SeatMapShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
@@ -137,12 +138,6 @@ export function SeatMapShowcase() {
 const looks = StyleSheet.create({
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

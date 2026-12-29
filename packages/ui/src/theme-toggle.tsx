@@ -6,6 +6,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -143,9 +144,7 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
   const timeScale = useTimeScale()
   const isSettled = useRef(false)
   const [turned, setTurned] = useState(Number(colorMode == 'dark'))
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(turned)
-  })
+  const turn = useAnimatedValue(turned)
 
   useEffect(
     function followTurn() {

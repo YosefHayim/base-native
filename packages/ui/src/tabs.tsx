@@ -17,11 +17,11 @@ import {
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -30,12 +30,13 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
-import { MarkerLane, useIsRightToLeft } from './moving-marker'
+import { MarkerLane } from './moving-marker'
 import {
   findNearestFrame,
   type MarkerFrame,
   readRestingGoal,
 } from './moving-marker-shape'
+import { canUseNativeDriver } from './native-driver'
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
@@ -49,6 +50,7 @@ import {
 } from './unread-count-words'
 import { useArrowKeys } from './use-arrow-keys'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
 
@@ -207,7 +209,7 @@ export function Tabs({
   entrance,
 }: TabsProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const tabsId = useId()
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
@@ -259,9 +261,7 @@ export function Tabs({
   })
   const selectedPage = Math.max(pageTabs.indexOf(selectedTab ?? ''), 0)
 
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(selectedPage)
-  })
+  const position = useAnimatedValue(selectedPage)
 
   if (swipeable == false) {
     const shared: TabsShared = {
@@ -365,12 +365,8 @@ function SlidingIndicator({
 }: SlidingIndicatorProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [shift] = useState(function createStoredShift() {
-    return createIndicatorAmount(readIndicatorShift(frame, orientation))
-  })
-  const [span] = useState(function createStoredSpan() {
-    return createIndicatorAmount(readIndicatorSpan(frame, orientation))
-  })
+  const shift = useAnimatedValue(readIndicatorShift(frame, orientation))
+  const span = useAnimatedValue(readIndicatorSpan(frame, orientation))
   const hasPlaced = useRef(false)
 
   useEffect(
@@ -528,7 +524,7 @@ export function TabsList({
 }: TabsListProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   const [frames, setFrames] = useState<TriggerFrames>({})
   const [passedTab, setPassedTab] = useState<string | null>(null)
@@ -769,7 +765,7 @@ export function TabsContent({
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
   const fadeScale = useFadeScale()
-  const [opacity] = useState(createHiddenOpacity)
+  const opacity = useAnimatedValue(0)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
 
   useEffect(
@@ -1412,10 +1408,6 @@ function readSlidingLook(
   }
 }
 
-function createIndicatorAmount(start: number) {
-  return new Animated.Value(start)
-}
-
 function playIndicatorSlide(motion: IndicatorMotion, timeScale: number) {
   const nextShift = readIndicatorShift(motion.frame, motion.orientation)
   const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
@@ -1470,20 +1462,6 @@ function placeIndicator(motion: IndicatorMotion) {
 
   motion.shift.setValue(nextShift)
   motion.span.setValue(nextSpan)
-}
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 function playPanelEntrance(opacity: Animated.Value, fadeScale: number) {

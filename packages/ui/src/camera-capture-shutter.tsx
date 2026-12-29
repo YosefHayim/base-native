@@ -7,6 +7,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
@@ -296,9 +297,7 @@ function pickRingOpacity(timeShare: number): number {
 
 function useMovingShare(isOn: boolean): Animated.Value {
   const timeScale = useTimeScale()
-  const [share] = useState(function createShare() {
-    return new Animated.Value(Number(isOn))
-  })
+  const share = useAnimatedValue(Number(isOn))
 
   useEffect(
     function moveShare() {

@@ -13,6 +13,7 @@ import {
   StyleSheet,
   type TextInputInstance,
   type TextInputKeyPressEvent,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -571,9 +572,7 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
   const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
   const [width, setWidth] = useState(0)
-  const [shift] = useState(function createShift() {
-    return new Animated.Value(0)
-  })
+  const shift = useAnimatedValue(0)
 
   const tabWidth = width / sections.length
   const currentPlace = sections.findIndex(function isCurrent(section) {

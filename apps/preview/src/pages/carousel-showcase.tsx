@@ -11,6 +11,7 @@ import { design } from 'touchmade/design'
 
 import copy from '@/copy/carousel.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Step {
   number: string
@@ -25,7 +26,7 @@ export function CarouselShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <Carousel entrance="none">
         <CarouselContent style={looks.track}>
@@ -54,12 +55,6 @@ function showStep(step: Step) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   track: {
     height: 168,
   },

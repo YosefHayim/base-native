@@ -14,7 +14,8 @@ import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { OtherWays } from './screen-other-ways'
 import {
   englishSignInScreenWords,
@@ -25,8 +26,6 @@ import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
 export type { SignInWords } from './sign-in-screen-words'
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 interface SignInScreenProps {
   defaultEmail?: string

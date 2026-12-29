@@ -4,6 +4,7 @@ import {
   readKitCode,
   writeKitCode,
 } from 'touchmade/kit-command/kit-code.mjs'
+import { readNewNames } from 'touchmade/renamed-components.mjs'
 
 import {
   type DesignAddress,
@@ -11,6 +12,8 @@ import {
   writeDesignAddress,
 } from '@/design-editor/address'
 import type { DesignSettings } from '@/design-editor/settings'
+
+import { basicPicks } from './starting-sets'
 
 export interface AppKit {
   settings: DesignSettings
@@ -33,7 +36,8 @@ export function readKitAddress(address: KitAddress) {
       return { kit: { ...kit, settings: readSettings(kit.settings) }, problem }
     }
 
-    return { kit: readKitWords(address), problem }
+    // Nobody should take the basics for the kit of a broken code.
+    return { kit: { ...readKitWords(address), picks: [] }, problem }
   }
 
   return { kit: readKitWords(address), problem: null }
@@ -56,23 +60,28 @@ function readSettings({ brand, colorMode, ...otherSettings }: KitSettings) {
 }
 
 function readPicks(words: KitAddress['picks']): string[] {
+  // A first visitor sees an app instead of an empty phone.
   if (typeof words != 'string') {
-    return []
+    return [...basicPicks]
   }
 
-  const names = words.split(NAME_SEPARATOR).filter(function isKnown(name) {
+  const names = readNewNames(words.split(NAME_SEPARATOR))
+
+  return names.filter(function isKnown(name) {
     return kitChoices.includes(name) && name.includes(':') == false
   })
-
-  return [...new Set(names)]
 }
 
-// An undefined word leaves the address, so an empty kit has a plain one.
+// An undefined word leaves the address, so the first kit has a plain one.
 export function writeKitAddress({ settings, picks }: AppKit) {
-  let pickedNames: string | undefined
+  let pickedNames: string | undefined = picks.join(NAME_SEPARATOR)
 
-  if (picks.length > 0) {
-    pickedNames = picks.join(NAME_SEPARATOR)
+  if (picks.length == 0) {
+    pickedNames = NOTHING_PICKED
+  }
+
+  if (pickedNames == basicPicks.join(NAME_SEPARATOR)) {
+    pickedNames = undefined
   }
 
   return {
@@ -88,3 +97,5 @@ export function writeCode({ settings, picks }: AppKit) {
 
 // It stays as it is in an address, and no name has one.
 const NAME_SEPARATOR = '.'
+
+const NOTHING_PICKED = 'none'

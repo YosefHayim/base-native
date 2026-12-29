@@ -9,7 +9,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, G, Path } from 'react-native-svg'
-import { useIsRightToLeft } from './chart-axis'
 import { useDesign } from './design-provider'
 import type { SomeWords } from './language'
 import { LessonPathStop } from './lesson-path-stop'
@@ -25,6 +24,7 @@ import {
   STEP_HEIGHT,
 } from './lesson-path-trail'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type {
@@ -91,7 +91,7 @@ export function LessonPath({
   style,
 }: LessonPathProps) {
   const words = useWords('lessonPath', englishWords, ownWords)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(EXPECTED_WIDTH)
 
   // The way goes from stop to stop, so it ends one short of their number.

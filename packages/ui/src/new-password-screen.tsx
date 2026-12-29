@@ -18,7 +18,8 @@ import {
 } from './new-password-screen-words'
 import type { PasswordRule } from './password-field-strength'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import {
   describeLengthRule,
   isEveryRuleMet,
@@ -45,8 +46,6 @@ interface NewPasswordScreenProps {
   // The button after saving. Without it, only the good news shows.
   onDone?: (() => void) | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function NewPasswordScreen({
   onSave,

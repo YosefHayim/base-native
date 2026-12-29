@@ -3,18 +3,17 @@ import {
   type AccessibilityActionEvent,
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { type Direction, useDirection } from './direction'
+import type { Direction } from './direction'
 import type { SomeWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -36,6 +35,7 @@ import {
   writeTime,
 } from './time-zone-ribbon-hours'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -137,9 +137,7 @@ export function TimeZoneRibbon({
   const value = passedValue ?? heldValue
   const latestValue = useRef(value)
   const drag = useRef<RibbonDrag | null>(null)
-  const [minutesAtLine] = useState(function createMinutesAtLine() {
-    return new Animated.Value(value)
-  })
+  const minutesAtLine = useAnimatedValue(value)
 
   const dayWidth = Math.max(width, SHORTEST_DAY)
   const slide = minutesAtLine.interpolate({
@@ -681,15 +679,10 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   return 0
 }
 
-// A phone follows its own language, the web follows the DirectionProvider.
 function useReadingDirection(): Direction {
-  const direction = useDirection()
+  const isRightToLeft = useRightToLeft()
 
-  if (Platform.OS == 'web') {
-    return direction
-  }
-
-  if (I18nManager.getConstants().isRTL) {
+  if (isRightToLeft) {
     return 'rtl'
   }
 

@@ -6,7 +6,6 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
 import { focusLostByPressing } from './checkout-screen-focus'
@@ -27,7 +26,8 @@ import { writeMoney } from './money-text'
 import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
 import { OrderSummary } from './order-summary'
 import { type OrderAmounts, readOrderTotal } from './order-summary-sums'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { ScreenRow } from './screen-row'
 import { Skeleton } from './skeleton'
 import { type SuccessFact, SuccessScreen } from './success-screen'

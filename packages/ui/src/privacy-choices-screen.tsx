@@ -34,7 +34,8 @@ import {
   type PrivacyChoicesWords,
 } from './privacy-choices-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { ScreenOfflineNote } from './screen-offline-note'
 import { ScreenRowGroup } from './screen-row'
 import { Skeleton } from './skeleton'

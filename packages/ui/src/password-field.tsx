@@ -5,6 +5,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputKeyPressEvent,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -278,9 +279,7 @@ export function PasswordField({
 // Moves from 0 to 1 when something becomes true, and back.
 function useProgress(isOn: boolean) {
   const timeScale = useTimeScale()
-  const [progress] = useState(function startProgress() {
-    return new Animated.Value(Number(isOn))
-  })
+  const progress = useAnimatedValue(Number(isOn))
 
   useEffect(
     function moveProgress() {

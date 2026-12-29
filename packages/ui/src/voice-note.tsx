@@ -13,33 +13,31 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { keepBetween } from './keep-between'
 import type { SomeWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
 import {
   CANCEL_DISTANCE,
   formatSeconds,
   type HoldMove,
-  keepBetween,
   keepTrimInside,
   LOCK_DISTANCE,
   readHoldEnd,
   type VoiceNoteTrim,
 } from './voice-note-rules'
-import {
-  useIsRightToLeft,
-  VoiceNoteWave,
-  VoiceNoteWaveTrack,
-} from './voice-note-wave'
+import { VoiceNoteWave, VoiceNoteWaveTrack } from './voice-note-wave'
 import { englishVoiceNoteWords, type VoiceNoteWords } from './voice-note-words'
 import { neverScrolls } from './web-touches'
 
@@ -135,10 +133,7 @@ export function VoiceNote({
   const [ownPlaying, setOwnPlaying] = useState(false)
   const [ownPosition, setOwnPosition] = useState(0)
   const [ownTrim, setOwnTrim] = useState({ start: 0, end: Infinity })
-  const [scatter] = useState(function createScatter() {
-    // Fallen, so the quiet recorder shows its words and no bars.
-    return new Animated.Value(Number(firstState != 'locked'))
-  })
+  const scatter = useAnimatedValue(Number(firstState != 'locked'))
 
   // Read by the handlers, so two events before the next drawing run once.
   const currentState = useRef(firstState)
@@ -661,13 +656,11 @@ function HoldButton({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const button = useRef<ComponentRef<typeof View>>(null)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const grab = useRef({ pageX: 0, pageY: 0, time: 0, wasLocked: false })
   const hasPointerPressed = useRef(false)
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
 
   useEffect(
     function takeFocus() {

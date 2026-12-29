@@ -4,11 +4,11 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
-import { useIsRightToLeft } from './chart-axis'
 import { type PlotSize, readAmountY } from './chart-scale'
 import { ChartShape } from './chart-shape'
 import type { Design } from './design'
@@ -28,6 +28,7 @@ import {
 } from './trend-line-rules'
 import { type GlideChange, mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 interface TrendLineWords {
@@ -100,7 +101,7 @@ export function TrendLine({
   const looks = useLooks(describeLooks)
   const words = useWords('trendLine', englishWords, ownWords)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const plot = PLOTS[size]
   const trend = readTrend(amounts)
   const tone = pickTrendTone(trend.direction, goodDirection)
@@ -205,9 +206,7 @@ function LastPoint({ height, size }: LastPointProps) {
   const timeScale = useTimeScale()
   const [knownHeight, setKnownHeight] = useState(height)
   const [changeCount, setChangeCount] = useState(0)
-  const [ring] = useState(function createRing() {
-    return new Animated.Value(1)
-  })
+  const ring = useAnimatedValue(1)
 
   const point = useGlide({
     start: { height, strength: 0 },

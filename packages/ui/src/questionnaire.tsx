@@ -11,18 +11,19 @@ import {
 } from 'react'
 import {
   Animated,
-  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
 import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -338,8 +339,8 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const stepIndex = useStepIndex()
   const timeScale = useTimeScale()
   const fadeScale = useFadeScale()
-  const [opacity] = useState(createHiddenOpacity)
-  const [slide] = useState(createStepSlide)
+  const opacity = useAnimatedValue(0)
+  const slide = useAnimatedValue(STEP_SLIDE_DISTANCE)
   const isCurrentStep = stepIndex == shared.stepIndex
 
   useEffect(
@@ -418,9 +419,7 @@ export function QuestionnaireChoice({
   const picked = shared.readAnswer(stepIndex) ?? choices.defaultValue
   const isChosen = (choices.value ?? picked) == choice
   const fadeScale = useFadeScale()
-  const [fill] = useState(function createStoredFill() {
-    return createChosenFill(isChosen)
-  })
+  const fill = useAnimatedValue(readChosenFill(isChosen))
 
   useEffect(
     function fadeChosenPlate() {
@@ -941,24 +940,6 @@ function callPress(onPress: (() => void) | undefined) {
   onPress()
 }
 
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function createStepSlide() {
-  return new Animated.Value(STEP_SLIDE_DISTANCE)
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
-}
-
 function playStepEntrance({
   opacity,
   slide,
@@ -992,12 +973,6 @@ function readChosenFill(isChosen: boolean): number {
   }
 
   return 0
-}
-
-function createChosenFill(startChosen: boolean) {
-  const startFill = readChosenFill(startChosen)
-
-  return new Animated.Value(startFill)
 }
 
 function fadeChosenFill(

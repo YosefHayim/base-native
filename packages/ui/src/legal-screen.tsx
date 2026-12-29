@@ -18,7 +18,7 @@ import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { countMinutesLeft, countWords } from './reading-time'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenReadingFrame } from './screen-reading-frame'
 import { Text } from './text'
 import { useReadingPlace } from './use-reading-place'
@@ -79,8 +79,6 @@ const englishWords = {
   // Only heard, with a screen reader.
   closeContents: 'Close contents',
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 type LegalVersion = 'short' | 'full'
 

@@ -1,5 +1,4 @@
-// Where our own backend answers. The only place that names it.
-const BACKEND_ADDRESS = 'https://api.touchmade.dev'
+import { BACKEND_ADDRESS } from '@/backend-address'
 
 const WRONG_FORM = 400
 const UNKNOWN_CODE = 404

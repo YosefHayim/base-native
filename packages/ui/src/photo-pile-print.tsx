@@ -12,6 +12,7 @@ import {
   type ImageSourcePropType,
   Pressable,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -197,9 +198,7 @@ export function PhotoPrint({
 // Runs from 0 to 1 and back as something becomes true or false.
 function usePrintGlide(isOn: boolean): Animated.Value {
   const timeScale = useTimeScale()
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(Number(isOn))
-  })
+  const glide = useAnimatedValue(Number(isOn))
 
   useEffect(
     function glideToState() {

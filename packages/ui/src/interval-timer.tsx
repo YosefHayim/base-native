@@ -31,9 +31,9 @@ import {
 } from './interval-timer-words'
 import type { SomeWords } from './language'
 import type { NumberEffect } from './moving-number'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useIntervalRun } from './use-interval-run'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type {
@@ -92,7 +92,7 @@ export function IntervalTimer({
 }: IntervalTimerProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const words = useWords('intervalTimer', englishIntervalTimerWords, ownWords)
   const [width, setWidth] = useState<number | null>(null)
   const [news, setNews] = useState('')

@@ -7,6 +7,7 @@ import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/number-ticker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function NumberTickerShowcase() {
   const [raisedDollars, setRaisedDollars] = useState(FIRST_RAISED)
@@ -20,7 +21,7 @@ export function NumberTickerShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>{copy.showcasePlace}</Text>
       </View>
 
@@ -85,12 +86,6 @@ const GOAL_DOLLARS = 60000
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

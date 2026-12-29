@@ -8,6 +8,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -115,12 +116,8 @@ export function SelectionBar({
   const [skipsRise, setSkipsRise] = useState(isOpen)
   const [barHeight, setBarHeight] = useState(0)
   const [shown, setShown] = useState<ShownCount>({ count, isRising: true })
-  const [rise] = useState(function createRise() {
-    return new Animated.Value(Number(isOpen))
-  })
-  const [settle] = useState(function createSettle() {
-    return new Animated.Value(1)
-  })
+  const rise = useAnimatedValue(Number(isOpen))
+  const settle = useAnimatedValue(1)
   const settledCount = useRef(count)
 
   if (isOpen && isMounted == false) {

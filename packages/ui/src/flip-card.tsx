@@ -5,6 +5,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -87,9 +88,7 @@ export function FlipCard({
   const words = useWords('flipCard', englishWords, ownWords)
   const [isTurnedByPress, setIsTurnedByPress] = useState(defaultFlipped)
   const isFlipped = flipped ?? isTurnedByPress
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(Number(isFlipped))
-  })
+  const turn = useAnimatedValue(Number(isFlipped))
 
   useEffect(
     function turnCard() {

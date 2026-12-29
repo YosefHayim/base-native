@@ -13,7 +13,7 @@ import { Icon, type IconName } from 'touchmade/icon'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { PhotoGrid } from 'touchmade/photo-grid'
 import { ProfileScreen, type ProfileSection } from 'touchmade/profile-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import { listSharedFiles, listSharedLinks } from './chat-rules'
@@ -146,7 +146,7 @@ export function PersonScreen({
     ),
   }
 
-  const SharedSection: ProfileSection = {
+  const sharedSection: ProfileSection = {
     id: 'shared',
     title: messagesWords.shared,
     children: (
@@ -247,10 +247,10 @@ export function PersonScreen({
     ),
   }
 
-  let sections = [talkSection, SharedSection, chatSection, troubleSection]
+  let sections = [talkSection, sharedSection, chatSection, troubleSection]
 
   if (isGroup) {
-    sections = [talkSection, membersSection, SharedSection, chatSection]
+    sections = [talkSection, membersSection, sharedSection, chatSection]
   }
 
   return (
