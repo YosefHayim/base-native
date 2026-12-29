@@ -1,9 +1,9 @@
 import copy from '@/copy/photo-grid.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { photoGridPlayground } from '@/docs/playgrounds/photo-grid'
-import { PhotoGridExamples } from '@/pages/photo-grid-examples'
-import { PhotoGridShowcase } from '@/pages/photo-grid-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { photoGridPlayground } from '@/docs/playgrounds/media/photo-grid'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PhotoGridExamples } from '@/examples/media/photo-grid-examples'
+import { PhotoGridShowcase } from '@/examples/media/photo-grid-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

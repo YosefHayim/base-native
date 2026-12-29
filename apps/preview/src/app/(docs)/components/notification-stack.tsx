@@ -1,9 +1,9 @@
 import copy from '@/copy/notification-stack.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { notificationStackPlayground } from '@/docs/playgrounds/notification-stack'
-import { NotificationStackExamples } from '@/pages/notification-stack-examples'
-import { NotificationStackShowcase } from '@/pages/notification-stack-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { notificationStackPlayground } from '@/docs/playgrounds/feedback/notification-stack'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NotificationStackExamples } from '@/examples/feedback/notification-stack-examples'
+import { NotificationStackShowcase } from '@/examples/feedback/notification-stack-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

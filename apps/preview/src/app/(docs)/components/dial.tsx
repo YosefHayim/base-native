@@ -1,9 +1,9 @@
 import copy from '@/copy/dial.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dialPlayground } from '@/docs/playgrounds/dial'
-import { DialExamples } from '@/pages/dial-examples'
-import { DialShowcase } from '@/pages/dial-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dialPlayground } from '@/docs/playgrounds/sliders/dial'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DialExamples } from '@/examples/sliders/dial-examples'
+import { DialShowcase } from '@/examples/sliders/dial-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/dial', copy.description)

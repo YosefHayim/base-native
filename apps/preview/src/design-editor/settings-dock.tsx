@@ -4,7 +4,7 @@ import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 import { ResetButton } from './reset-button'
 import {

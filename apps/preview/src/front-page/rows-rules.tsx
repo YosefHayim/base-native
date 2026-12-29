@@ -1,4 +1,4 @@
-import { topBarHeight } from '@/docs/docs-top-bar'
+import { topBarHeight } from '@/docs/shell/docs-top-bar'
 
 import { COLUMN_GAP } from './row-places'
 import { SHOWCASE_ID_START } from './row-slot'

@@ -8,9 +8,8 @@ import {
 import { Spinner } from 'touchmade/spinner'
 import { SharedHeadingLevel } from 'touchmade/text'
 import type { ThemeMode } from 'touchmade/theme-toggle'
-
-import { BuiltPicture, useLatePart } from '@/docs/late-part'
-import { SharedShowcaseId } from '@/docs/showcase-sheet'
+import { SharedShowcaseId } from '@/docs/component-page/showcase-sheet'
+import { BuiltPicture, useLatePart } from '@/docs/window/late-part'
 
 import { loadedRowParts } from './loaded-row-parts'
 import type { RowPart, RowSide } from './row-part'

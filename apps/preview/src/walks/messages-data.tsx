@@ -5,9 +5,12 @@ import type { DrawnPerson } from 'touchmade/people-description'
 
 import inbox from '@/copy/inbox-screen.json'
 import profile from '@/copy/profile-screen.json'
-import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
-import { facesByName } from '@/docs/example-people'
-import { BowlPicture } from '@/docs/shop-pictures'
+import {
+  NoaInHerStudio,
+  YouAtHome,
+} from '@/docs/example-apps/call-pictures-example'
+import { facesByName } from '@/docs/example-apps/example-people'
+import { BowlPicture } from '@/docs/example-apps/shop-pictures'
 
 import { type SentFile, splitIntoPages } from './file-rules'
 import copy from './messages.json'

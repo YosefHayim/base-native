@@ -1,9 +1,9 @@
 import copy from '@/copy/listener.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { listenerPlayground } from '@/docs/playgrounds/listener'
-import { ListenerExamples } from '@/pages/listener-examples'
-import { ListenerShowcase } from '@/pages/listener-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { listenerPlayground } from '@/docs/playgrounds/ai/listener'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ListenerExamples } from '@/examples/ai/listener-examples'
+import { ListenerShowcase } from '@/examples/ai/listener-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

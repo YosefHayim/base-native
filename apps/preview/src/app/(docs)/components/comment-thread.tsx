@@ -1,9 +1,9 @@
 import copy from '@/copy/comment-thread.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { commentThreadPlayground } from '@/docs/playgrounds/comment-thread'
-import { CommentThreadExamples } from '@/pages/comment-thread-examples'
-import { CommentThreadShowcase } from '@/pages/comment-thread-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { commentThreadPlayground } from '@/docs/playgrounds/chat/comment-thread'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CommentThreadExamples } from '@/examples/chat/comment-thread-examples'
+import { CommentThreadShowcase } from '@/examples/chat/comment-thread-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/swipe-action.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { swipeActionPlayground } from '@/docs/playgrounds/swipe-action'
-import { SwipeActionExamples } from '@/pages/swipe-action-examples'
-import { SwipeActionShowcase } from '@/pages/swipe-action-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { swipeActionPlayground } from '@/docs/playgrounds/lists-and-tables/swipe-action'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SwipeActionExamples } from '@/examples/lists-and-tables/swipe-action-examples'
+import { SwipeActionShowcase } from '@/examples/lists-and-tables/swipe-action-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

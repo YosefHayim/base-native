@@ -1,9 +1,9 @@
 import copy from '@/copy/loading-cover.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { loadingCoverPlayground } from '@/docs/playgrounds/loading-cover'
-import { LoadingCoverExamples } from '@/pages/loading-cover-examples'
-import { LoadingCoverShowcase } from '@/pages/loading-cover-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { loadingCoverPlayground } from '@/docs/playgrounds/feedback/loading-cover'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LoadingCoverExamples } from '@/examples/feedback/loading-cover-examples'
+import { LoadingCoverShowcase } from '@/examples/feedback/loading-cover-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/selection-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { selectionBarPlayground } from '@/docs/playgrounds/selection-bar'
-import { SelectionBarExamples } from '@/pages/selection-bar-examples'
-import { SelectionBarShowcase } from '@/pages/selection-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { selectionBarPlayground } from '@/docs/playgrounds/buttons/selection-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SelectionBarExamples } from '@/examples/buttons/selection-bar-examples'
+import { SelectionBarShowcase } from '@/examples/buttons/selection-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

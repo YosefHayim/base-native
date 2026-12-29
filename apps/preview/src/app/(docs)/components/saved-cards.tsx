@@ -1,9 +1,9 @@
 import copy from '@/copy/saved-cards.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { savedCardsPlayground } from '@/docs/playgrounds/saved-cards'
-import { SavedCardsExamples } from '@/pages/saved-cards-examples'
-import { SavedCardsShowcase } from '@/pages/saved-cards-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { savedCardsPlayground } from '@/docs/playgrounds/shop/saved-cards'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SavedCardsExamples } from '@/examples/shop/saved-cards-examples'
+import { SavedCardsShowcase } from '@/examples/shop/saved-cards-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

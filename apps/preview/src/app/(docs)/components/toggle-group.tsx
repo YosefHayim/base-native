@@ -1,9 +1,9 @@
 import copy from '@/copy/toggle-group.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { toggleGroupPlayground } from '@/docs/playgrounds/toggle-group'
-import { ToggleGroupExamples } from '@/pages/toggle-group-examples'
-import { ToggleGroupShowcase } from '@/pages/toggle-group-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { toggleGroupPlayground } from '@/docs/playgrounds/buttons/toggle-group'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ToggleGroupExamples } from '@/examples/buttons/toggle-group-examples'
+import { ToggleGroupShowcase } from '@/examples/buttons/toggle-group-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

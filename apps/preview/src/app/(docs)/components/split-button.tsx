@@ -1,9 +1,9 @@
 import copy from '@/copy/split-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { splitButtonPlayground } from '@/docs/playgrounds/split-button'
-import { SplitButtonExamples } from '@/pages/split-button-examples'
-import { SplitButtonShowcase } from '@/pages/split-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { splitButtonPlayground } from '@/docs/playgrounds/buttons/split-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SplitButtonExamples } from '@/examples/buttons/split-button-examples'
+import { SplitButtonShowcase } from '@/examples/buttons/split-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

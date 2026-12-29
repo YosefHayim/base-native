@@ -1,9 +1,9 @@
 import copy from '@/copy/countdown.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { countdownPlayground } from '@/docs/playgrounds/countdown'
-import { CountdownExamples } from '@/pages/countdown-examples'
-import { CountdownShowcase } from '@/pages/countdown-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { countdownPlayground } from '@/docs/playgrounds/dates-and-times/countdown'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CountdownExamples } from '@/examples/dates-and-times/countdown-examples'
+import { CountdownShowcase } from '@/examples/dates-and-times/countdown-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

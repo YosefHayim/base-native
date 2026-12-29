@@ -1,11 +1,10 @@
 import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 import type { ThemeMode } from 'touchmade/theme-toggle'
-
-import { ActionLink } from '@/docs/action-link'
-import { docsColors } from '@/docs/docs-colors'
-import { writeWithKitCounts } from '@/docs/kit-counts'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { writeWithKitCounts } from '@/docs/catalogue/kit-counts'
+import { ActionLink } from '@/docs/shell/action-link'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { CopyCommand } from '@/home/copy-command'
 
 import { type DesignChoices, DesignControl } from './design-control'

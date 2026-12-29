@@ -1,14 +1,13 @@
 import { useState } from 'react'
 import { design } from 'touchmade/design'
 import { Slider } from 'touchmade/slider'
-
+import componentFacts from '@/docs/catalogue/component-facts.json'
 import {
   type CodePiece,
   type CodeTone,
   readCodePieces,
-} from '@/docs/code-pieces'
-import componentFacts from '@/docs/component-facts.json'
-import { docsColors } from '@/docs/docs-colors'
+} from '@/docs/component-page/code-pieces'
+import { docsColors } from '@/docs/theme/docs-colors'
 import { CopyCommand } from '@/home/copy-command'
 import { OwnSwitch } from '@/home/own-switch'
 

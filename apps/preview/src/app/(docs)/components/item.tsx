@@ -1,9 +1,9 @@
 import copy from '@/copy/item.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { itemPlayground } from '@/docs/playgrounds/item'
-import { ItemExamples } from '@/pages/item-examples'
-import { ItemShowcase } from '@/pages/item-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { itemPlayground } from '@/docs/playgrounds/lists-and-tables/item'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ItemExamples } from '@/examples/lists-and-tables/item-examples'
+import { ItemShowcase } from '@/examples/lists-and-tables/item-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/item', copy.description)

@@ -1,4 +1,4 @@
-import { SCROLLER_ID } from '@/docs/section-glide'
+import { SCROLLER_ID } from '@/docs/component-page/section-glide'
 import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
 const TOP_BAR = 60

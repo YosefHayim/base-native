@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 

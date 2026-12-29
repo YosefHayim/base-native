@@ -1,9 +1,9 @@
 import copy from '@/copy/menu-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { menuButtonPlayground } from '@/docs/playgrounds/menu-button'
-import { MenuButtonExamples } from '@/pages/menu-button-examples'
-import { MenuButtonShowcase } from '@/pages/menu-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { menuButtonPlayground } from '@/docs/playgrounds/navigation/menu-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MenuButtonExamples } from '@/examples/navigation/menu-button-examples'
+import { MenuButtonShowcase } from '@/examples/navigation/menu-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

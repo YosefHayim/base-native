@@ -1,9 +1,9 @@
 import copy from '@/copy/marker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { markerPlayground } from '@/docs/playgrounds/marker'
-import { MarkerExamples } from '@/pages/marker-examples'
-import { MarkerShowcase } from '@/pages/marker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { markerPlayground } from '@/docs/playgrounds/words-and-labels/marker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MarkerExamples } from '@/examples/words-and-labels/marker-examples'
+import { MarkerShowcase } from '@/examples/words-and-labels/marker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

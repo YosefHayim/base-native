@@ -1,9 +1,9 @@
 import copy from '@/copy/gift-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { giftCardPlayground } from '@/docs/playgrounds/gift-card'
-import { GiftCardExamples } from '@/pages/gift-card-examples'
-import { GiftCardShowcase } from '@/pages/gift-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { giftCardPlayground } from '@/docs/playgrounds/shop/gift-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GiftCardExamples } from '@/examples/shop/gift-card-examples'
+import { GiftCardShowcase } from '@/examples/shop/gift-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

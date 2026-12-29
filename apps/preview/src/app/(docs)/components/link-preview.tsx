@@ -1,9 +1,9 @@
 import copy from '@/copy/link-preview.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { linkPreviewPlayground } from '@/docs/playgrounds/link-preview'
-import { LinkPreviewExamples } from '@/pages/link-preview-examples'
-import { LinkPreviewShowcase } from '@/pages/link-preview-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { linkPreviewPlayground } from '@/docs/playgrounds/chat/link-preview'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LinkPreviewExamples } from '@/examples/chat/link-preview-examples'
+import { LinkPreviewShowcase } from '@/examples/chat/link-preview-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/play-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { playButtonPlayground } from '@/docs/playgrounds/play-button'
-import { PlayButtonExamples } from '@/pages/play-button-examples'
-import { PlayButtonShowcase } from '@/pages/play-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { playButtonPlayground } from '@/docs/playgrounds/media/play-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PlayButtonExamples } from '@/examples/media/play-button-examples'
+import { PlayButtonShowcase } from '@/examples/media/play-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

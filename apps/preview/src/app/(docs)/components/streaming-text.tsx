@@ -1,9 +1,9 @@
 import copy from '@/copy/streaming-text.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { streamingTextPlayground } from '@/docs/playgrounds/streaming-text'
-import { StreamingTextExamples } from '@/pages/streaming-text-examples'
-import { StreamingTextShowcase } from '@/pages/streaming-text-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { streamingTextPlayground } from '@/docs/playgrounds/ai/streaming-text'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StreamingTextExamples } from '@/examples/ai/streaming-text-examples'
+import { StreamingTextShowcase } from '@/examples/ai/streaming-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

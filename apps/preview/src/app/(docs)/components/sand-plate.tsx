@@ -1,9 +1,9 @@
 import copy from '@/copy/sand-plate.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sandPlatePlayground } from '@/docs/playgrounds/sand-plate'
-import { SandPlateExamples } from '@/pages/sand-plate-examples'
-import { SandPlateShowcase } from '@/pages/sand-plate-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sandPlatePlayground } from '@/docs/playgrounds/ai/sand-plate'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SandPlateExamples } from '@/examples/ai/sand-plate-examples'
+import { SandPlateShowcase } from '@/examples/ai/sand-plate-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

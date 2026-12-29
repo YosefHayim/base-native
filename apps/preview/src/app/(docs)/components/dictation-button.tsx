@@ -1,9 +1,9 @@
 import copy from '@/copy/dictation-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dictationButtonPlayground } from '@/docs/playgrounds/dictation-button'
-import { DictationButtonExamples } from '@/pages/dictation-button-examples'
-import { DictationButtonShowcase } from '@/pages/dictation-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dictationButtonPlayground } from '@/docs/playgrounds/chat/dictation-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DictationButtonExamples } from '@/examples/chat/dictation-button-examples'
+import { DictationButtonShowcase } from '@/examples/chat/dictation-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

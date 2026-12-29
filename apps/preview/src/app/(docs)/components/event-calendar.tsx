@@ -1,9 +1,9 @@
 import copy from '@/copy/event-calendar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { eventCalendarPlayground } from '@/docs/playgrounds/event-calendar'
-import { EventCalendarExamples } from '@/pages/event-calendar-examples'
-import { EventCalendarShowcase } from '@/pages/event-calendar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { eventCalendarPlayground } from '@/docs/playgrounds/dates-and-times/event-calendar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EventCalendarExamples } from '@/examples/dates-and-times/event-calendar-examples'
+import { EventCalendarShowcase } from '@/examples/dates-and-times/event-calendar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

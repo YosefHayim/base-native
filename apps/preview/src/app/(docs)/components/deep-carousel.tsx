@@ -1,9 +1,9 @@
 import copy from '@/copy/deep-carousel.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { deepCarouselPlayground } from '@/docs/playgrounds/deep-carousel'
-import { DeepCarouselExamples } from '@/pages/deep-carousel-examples'
-import { DeepCarouselShowcase } from '@/pages/deep-carousel-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { deepCarouselPlayground } from '@/docs/playgrounds/layout/deep-carousel'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DeepCarouselExamples } from '@/examples/layout/deep-carousel-examples'
+import { DeepCarouselShowcase } from '@/examples/layout/deep-carousel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

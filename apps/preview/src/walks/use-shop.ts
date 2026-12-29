@@ -5,7 +5,7 @@ import type { CheckoutPayment } from 'touchmade/checkout-payment'
 import type { Coupon } from 'touchmade/coupon-field-rules'
 import type { OrderLine } from 'touchmade/order-summary-sums'
 
-import { waitLikeANetwork } from '@/docs/example-app'
+import { waitLikeANetwork } from '@/docs/example-apps/example-app'
 
 import {
   createCartItem,

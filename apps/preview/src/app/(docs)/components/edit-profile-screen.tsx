@@ -1,10 +1,10 @@
 import copy from '@/copy/edit-profile-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { editProfileScreenPlayground } from '@/docs/playgrounds/edit-profile-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SettingsPhone } from '@/docs/settings-phone'
-import { EditProfileScreenExamples } from '@/pages/edit-profile-screen-examples'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { editProfileScreenPlayground } from '@/docs/playgrounds/screens/edit-profile-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SettingsPhone } from '@/docs/stages/settings-phone'
+import { EditProfileScreenExamples } from '@/examples/screens/edit-profile-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

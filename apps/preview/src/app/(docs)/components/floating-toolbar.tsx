@@ -1,9 +1,9 @@
 import copy from '@/copy/floating-toolbar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { floatingToolbarPlayground } from '@/docs/playgrounds/floating-toolbar'
-import { FloatingToolbarExamples } from '@/pages/floating-toolbar-examples'
-import { FloatingToolbarShowcase } from '@/pages/floating-toolbar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { floatingToolbarPlayground } from '@/docs/playgrounds/buttons/floating-toolbar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FloatingToolbarExamples } from '@/examples/buttons/floating-toolbar-examples'
+import { FloatingToolbarShowcase } from '@/examples/buttons/floating-toolbar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

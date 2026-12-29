@@ -1,9 +1,9 @@
 import copy from '@/copy/month-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { monthPickerPlayground } from '@/docs/playgrounds/month-picker'
-import { MonthPickerExamples } from '@/pages/month-picker-examples'
-import { MonthPickerShowcase } from '@/pages/month-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { monthPickerPlayground } from '@/docs/playgrounds/dates-and-times/month-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MonthPickerExamples } from '@/examples/dates-and-times/month-picker-examples'
+import { MonthPickerShowcase } from '@/examples/dates-and-times/month-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

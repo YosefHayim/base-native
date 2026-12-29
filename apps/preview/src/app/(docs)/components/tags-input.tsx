@@ -1,9 +1,9 @@
 import copy from '@/copy/tags-input.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tagsInputPlayground } from '@/docs/playgrounds/tags-input'
-import { TagsInputExamples } from '@/pages/tags-input-examples'
-import { TagsInputShowcase } from '@/pages/tags-input-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tagsInputPlayground } from '@/docs/playgrounds/fields/tags-input'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TagsInputExamples } from '@/examples/fields/tags-input-examples'
+import { TagsInputShowcase } from '@/examples/fields/tags-input-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

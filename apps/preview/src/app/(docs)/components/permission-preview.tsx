@@ -1,9 +1,9 @@
 import copy from '@/copy/permission-preview.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { permissionPreviewPlayground } from '@/docs/playgrounds/permission-preview'
-import { PermissionPreviewExamples } from '@/pages/permission-preview-examples'
-import { PermissionPreviewShowcase } from '@/pages/permission-preview-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { permissionPreviewPlayground } from '@/docs/playgrounds/feedback/permission-preview'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PermissionPreviewExamples } from '@/examples/feedback/permission-preview-examples'
+import { PermissionPreviewShowcase } from '@/examples/feedback/permission-preview-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

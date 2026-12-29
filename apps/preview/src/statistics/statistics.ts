@@ -1,6 +1,6 @@
 import type { PurposeId } from '@/consent/purposes'
 
-import type { AddressWord } from '@/docs/stage/page-choices'
+import type { AddressWord } from '@/docs/component-page/stage/page-choices'
 
 import type { ActionDetails, CountedAction } from './rules'
 

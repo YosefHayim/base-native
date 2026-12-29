@@ -1,9 +1,9 @@
 import copy from '@/copy/dropdown-menu.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dropdownMenuPlayground } from '@/docs/playgrounds/dropdown-menu'
-import { DropdownMenuExamples } from '@/pages/dropdown-menu-examples'
-import { DropdownMenuShowcase } from '@/pages/dropdown-menu-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dropdownMenuPlayground } from '@/docs/playgrounds/overlays/dropdown-menu'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DropdownMenuExamples } from '@/examples/overlays/dropdown-menu-examples'
+import { DropdownMenuShowcase } from '@/examples/overlays/dropdown-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

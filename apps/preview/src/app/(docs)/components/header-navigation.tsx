@@ -1,9 +1,9 @@
 import copy from '@/copy/header-navigation.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { headerNavigationPlayground } from '@/docs/playgrounds/header-navigation'
-import { HeaderNavigationExamples } from '@/pages/header-navigation-examples'
-import { HeaderNavigationShowcase } from '@/pages/header-navigation-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { headerNavigationPlayground } from '@/docs/playgrounds/navigation/header-navigation'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HeaderNavigationExamples } from '@/examples/navigation/header-navigation-examples'
+import { HeaderNavigationShowcase } from '@/examples/navigation/header-navigation-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
 
 const kitFolder = fileURLToPath(new URL('.', import.meta.url))
-const pagesFolder = fileURLToPath(
-  new URL('../../../apps/preview/src/pages/', import.meta.url),
+const examplesFolder = fileURLToPath(
+  new URL('../../../apps/preview/src/examples/', import.meta.url),
 )
 
 function listSourceFiles(folder) {
-  const fileNames = readdirSync(folder).filter(function isSource(fileName) {
+  const paths = readdirSync(folder, { recursive: true })
+  const fileNames = paths.filter(function isSource(fileName) {
     const isTypeScript = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
 
     return isTypeScript && fileName.includes('.test.') == false
@@ -55,10 +56,8 @@ test('every movement of the kit asks if there is a native driver', function asks
 // as '50%' is none, so the whole app closes. This looks at one file at a time:
 // a share in one file that another file moves is not seen.
 test('nothing moves by a share of its size outside JavaScript, which closes the app on a phone', function movesInPoints() {
-  const sourceFiles = [
-    ...listSourceFiles(kitFolder),
-    ...listSourceFiles(pagesFolder),
-  ]
+  const exampleFiles = listSourceFiles(examplesFolder)
+  const sourceFiles = [...listSourceFiles(kitFolder), ...exampleFiles]
   const filesThatCloseTheApp = sourceFiles
     .filter(function closesTheApp({ source }) {
       return movesOutsideJavaScript(source) && movesByShares(source)
@@ -67,5 +66,7 @@ test('nothing moves by a share of its size outside JavaScript, which closes the 
       return fileName
     })
 
+  // An empty folder would pass without a look at any example.
+  expect(exampleFiles.length).toBeGreaterThan(600)
   expect(filesThatCloseTheApp).toEqual([])
 })

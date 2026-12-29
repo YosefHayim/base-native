@@ -1,9 +1,9 @@
 import copy from '@/copy/confirm-slider.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { confirmSliderPlayground } from '@/docs/playgrounds/confirm-slider'
-import { ConfirmSliderExamples } from '@/pages/confirm-slider-examples'
-import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { confirmSliderPlayground } from '@/docs/playgrounds/buttons/confirm-slider'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ConfirmSliderExamples } from '@/examples/buttons/confirm-slider-examples'
+import { ConfirmSliderShowcase } from '@/examples/buttons/confirm-slider-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

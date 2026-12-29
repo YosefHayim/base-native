@@ -1,9 +1,9 @@
 import copy from '@/copy/date-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { datePickerPlayground } from '@/docs/playgrounds/date-picker'
-import { DatePickerExamples } from '@/pages/date-picker-examples'
-import { DatePickerShowcase } from '@/pages/date-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { datePickerPlayground } from '@/docs/playgrounds/dates-and-times/date-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DatePickerExamples } from '@/examples/dates-and-times/date-picker-examples'
+import { DatePickerShowcase } from '@/examples/dates-and-times/date-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

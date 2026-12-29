@@ -1,9 +1,9 @@
 import copy from '@/copy/folded-paper.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { foldedPaperPlayground } from '@/docs/playgrounds/folded-paper'
-import { FoldedPaperExamples } from '@/pages/folded-paper-examples'
-import { FoldedPaperShowcase } from '@/pages/folded-paper-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { foldedPaperPlayground } from '@/docs/playgrounds/ai/folded-paper'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FoldedPaperExamples } from '@/examples/ai/folded-paper-examples'
+import { FoldedPaperShowcase } from '@/examples/ai/folded-paper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

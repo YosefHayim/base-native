@@ -1,9 +1,9 @@
 import copy from '@/copy/image-comparison.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { imageComparisonPlayground } from '@/docs/playgrounds/image-comparison'
-import { ImageComparisonExamples } from '@/pages/image-comparison-examples'
-import { ImageComparisonShowcase } from '@/pages/image-comparison-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imageComparisonPlayground } from '@/docs/playgrounds/media/image-comparison'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImageComparisonExamples } from '@/examples/media/image-comparison-examples'
+import { ImageComparisonShowcase } from '@/examples/media/image-comparison-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

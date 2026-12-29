@@ -1,9 +1,9 @@
 import copy from '@/copy/seat-map.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { seatMapPlayground } from '@/docs/playgrounds/seat-map'
-import { SeatMapExamples } from '@/pages/seat-map-examples'
-import { SeatMapShowcase } from '@/pages/seat-map-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { seatMapPlayground } from '@/docs/playgrounds/maps-and-places/seat-map'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SeatMapExamples } from '@/examples/maps-and-places/seat-map-examples'
+import { SeatMapShowcase } from '@/examples/maps-and-places/seat-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

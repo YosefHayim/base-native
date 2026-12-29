@@ -6,7 +6,7 @@ import { Icon, type IconName } from 'touchmade/icon'
 import { kitComponents, kitScreens } from 'touchmade/kit-command/kit-list.mjs'
 
 import copy from '@/copy/app-kit.json'
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface PickedListProps {
   picks: readonly string[]

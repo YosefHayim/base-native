@@ -5,10 +5,10 @@ import { Icon } from 'touchmade/icon'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import copy from '@/copy/theme-toggle.json'
-import { writeClipboardSample } from '@/docs/copy-code-button'
-import { docsColors } from '@/docs/docs-colors'
-import { storeThemeMode } from '@/docs/theme-document'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { storeThemeMode } from '@/docs/theme/theme-document'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import { EffectPicture, type EffectPictureProps } from './effect-picture'
 import {

@@ -1,9 +1,9 @@
 import copy from '@/copy/section-list.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sectionListPlayground } from '@/docs/playgrounds/section-list'
-import { SectionListExamples } from '@/pages/section-list-examples'
-import { SectionListShowcase } from '@/pages/section-list-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sectionListPlayground } from '@/docs/playgrounds/lists-and-tables/section-list'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SectionListExamples } from '@/examples/lists-and-tables/section-list-examples'
+import { SectionListShowcase } from '@/examples/lists-and-tables/section-list-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

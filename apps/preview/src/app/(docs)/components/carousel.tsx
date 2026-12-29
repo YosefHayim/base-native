@@ -1,9 +1,9 @@
 import copy from '@/copy/carousel.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { carouselPlayground } from '@/docs/playgrounds/carousel'
-import { CarouselExamples } from '@/pages/carousel-examples'
-import { CarouselShowcase } from '@/pages/carousel-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { carouselPlayground } from '@/docs/playgrounds/layout/carousel'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CarouselExamples } from '@/examples/layout/carousel-examples'
+import { CarouselShowcase } from '@/examples/layout/carousel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

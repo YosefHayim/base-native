@@ -1,9 +1,9 @@
 import copy from '@/copy/text-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { textFieldPlayground } from '@/docs/playgrounds/text-field'
-import { TextFieldExamples } from '@/pages/text-field-examples'
-import { TextFieldShowcase } from '@/pages/text-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { textFieldPlayground } from '@/docs/playgrounds/fields/text-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TextFieldExamples } from '@/examples/fields/text-field-examples'
+import { TextFieldShowcase } from '@/examples/fields/text-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

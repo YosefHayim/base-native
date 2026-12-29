@@ -1,9 +1,9 @@
 import copy from '@/copy/pill-pack.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { pillPackPlayground } from '@/docs/playgrounds/pill-pack'
-import { PillPackExamples } from '@/pages/pill-pack-examples'
-import { PillPackShowcase } from '@/pages/pill-pack-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { pillPackPlayground } from '@/docs/playgrounds/play/pill-pack'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PillPackExamples } from '@/examples/play/pill-pack-examples'
+import { PillPackShowcase } from '@/examples/play/pill-pack-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

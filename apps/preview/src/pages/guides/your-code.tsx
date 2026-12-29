@@ -3,10 +3,8 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/your-code.json'
-import { CommandLine } from '@/docs/command-line'
-import componentFacts from '@/docs/component-facts.json'
-import { docsColors, pickCodeFont } from '@/docs/docs-colors'
-import { githubUrl } from '@/docs/docs-urls'
+import componentFacts from '@/docs/catalogue/component-facts.json'
+import { CommandLine } from '@/docs/component-page/command-line'
 import { GuidePage } from '@/docs/guide/guide-page'
 import {
   GuideCode,
@@ -14,6 +12,8 @@ import {
   GuideSection,
   GuideText,
 } from '@/docs/guide/guide-text'
+import { githubUrl } from '@/docs/shell/docs-urls'
+import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 
 import { ChangePlaces } from './change-places'
 import { UpdateCases } from './update-cases'

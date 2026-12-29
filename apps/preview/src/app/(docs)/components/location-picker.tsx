@@ -1,10 +1,10 @@
 import copy from '@/copy/location-picker.json'
 import placeCopy from '@/copy/my-place.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { locationPickerPlayground } from '@/docs/playgrounds/location-picker'
-import { LocationPickerExamples } from '@/pages/location-picker-examples'
-import { LocationPickerShowcase } from '@/pages/location-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { locationPickerPlayground } from '@/docs/playgrounds/maps-and-places/location-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LocationPickerExamples } from '@/examples/maps-and-places/location-picker-examples'
+import { LocationPickerShowcase } from '@/examples/maps-and-places/location-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

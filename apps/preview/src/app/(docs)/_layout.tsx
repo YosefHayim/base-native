@@ -5,10 +5,10 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { design } from 'touchmade/design'
 
 import { WebsiteConsent } from '@/consent/website-consent'
-import { installCursors } from '@/docs/cursors'
-import { DocsShell } from '@/docs/docs-shell'
-import { LostPage } from '@/docs/lost-page'
-import { installDocsDocument } from '@/docs/theme-document'
+import { installCursors } from '@/docs/shell/cursors'
+import { DocsShell } from '@/docs/shell/docs-shell'
+import { LostPage } from '@/docs/shell/lost-page'
+import { installDocsDocument } from '@/docs/theme/theme-document'
 import { WebsiteOffer } from '@/offer/website-offer'
 
 installDocsDocument()

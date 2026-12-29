@@ -1,9 +1,9 @@
 import copy from '@/copy/candle-timer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { candleTimerPlayground } from '@/docs/playgrounds/candle-timer'
-import { CandleTimerExamples } from '@/pages/candle-timer-examples'
-import { CandleTimerShowcase } from '@/pages/candle-timer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { candleTimerPlayground } from '@/docs/playgrounds/dates-and-times/candle-timer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CandleTimerExamples } from '@/examples/dates-and-times/candle-timer-examples'
+import { CandleTimerShowcase } from '@/examples/dates-and-times/candle-timer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

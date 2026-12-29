@@ -1,10 +1,10 @@
 import copy from '@/copy/unlock-screen.json'
-import { AccountPhone } from '@/docs/account-phone'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { unlockScreenPlayground } from '@/docs/playgrounds/unlock-screen'
-import { describeWords } from '@/docs/screen-words'
-import { UnlockScreenExamples } from '@/pages/unlock-screen-examples'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { unlockScreenPlayground } from '@/docs/playgrounds/screens/unlock-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { UnlockScreenExamples } from '@/examples/screens/unlock-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

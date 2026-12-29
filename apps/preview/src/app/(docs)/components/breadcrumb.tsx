@@ -1,9 +1,9 @@
 import copy from '@/copy/breadcrumb.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { breadcrumbPlayground } from '@/docs/playgrounds/breadcrumb'
-import { BreadcrumbExamples } from '@/pages/breadcrumb-examples'
-import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { breadcrumbPlayground } from '@/docs/playgrounds/navigation/breadcrumb'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BreadcrumbExamples } from '@/examples/navigation/breadcrumb-examples'
+import { BreadcrumbShowcase } from '@/examples/navigation/breadcrumb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

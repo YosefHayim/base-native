@@ -1,9 +1,9 @@
 import copy from '@/copy/envelope.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { envelopePlayground } from '@/docs/playgrounds/envelope'
-import { EnvelopeExamples } from '@/pages/envelope-examples'
-import { EnvelopeShowcase } from '@/pages/envelope-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { envelopePlayground } from '@/docs/playgrounds/play/envelope'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EnvelopeExamples } from '@/examples/play/envelope-examples'
+import { EnvelopeShowcase } from '@/examples/play/envelope-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

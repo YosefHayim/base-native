@@ -1,9 +1,9 @@
 import copy from '@/copy/price-range.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { priceRangePlayground } from '@/docs/playgrounds/price-range'
-import { PriceRangeExamples } from '@/pages/price-range-examples'
-import { PriceRangeShowcase } from '@/pages/price-range-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { priceRangePlayground } from '@/docs/playgrounds/sliders/price-range'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PriceRangeExamples } from '@/examples/sliders/price-range-examples'
+import { PriceRangeShowcase } from '@/examples/sliders/price-range-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/badge-link.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { badgeLinkPlayground } from '@/docs/playgrounds/badge-link'
-import { BadgeLinkExamples } from '@/pages/badge-link-examples'
-import { BadgeLinkShowcase } from '@/pages/badge-link-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { badgeLinkPlayground } from '@/docs/playgrounds/words-and-labels/badge-link'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BadgeLinkExamples } from '@/examples/words-and-labels/badge-link-examples'
+import { BadgeLinkShowcase } from '@/examples/words-and-labels/badge-link-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

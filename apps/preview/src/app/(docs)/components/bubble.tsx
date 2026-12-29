@@ -1,9 +1,9 @@
 import copy from '@/copy/bubble.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { bubblePlayground } from '@/docs/playgrounds/bubble'
-import { BubbleExamples } from '@/pages/bubble-examples'
-import { BubbleShowcase } from '@/pages/bubble-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { bubblePlayground } from '@/docs/playgrounds/chat/bubble'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BubbleExamples } from '@/examples/chat/bubble-examples'
+import { BubbleShowcase } from '@/examples/chat/bubble-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

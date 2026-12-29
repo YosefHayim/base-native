@@ -1,9 +1,9 @@
 import copy from '@/copy/cascade-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { cascadePickerPlayground } from '@/docs/playgrounds/cascade-picker'
-import { CascadePickerExamples } from '@/pages/cascade-picker-examples'
-import { CascadePickerShowcase } from '@/pages/cascade-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { cascadePickerPlayground } from '@/docs/playgrounds/choices/cascade-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CascadePickerExamples } from '@/examples/choices/cascade-picker-examples'
+import { CascadePickerShowcase } from '@/examples/choices/cascade-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

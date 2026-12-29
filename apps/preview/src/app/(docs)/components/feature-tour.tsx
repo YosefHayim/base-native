@@ -1,9 +1,9 @@
 import copy from '@/copy/feature-tour.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { featureTourPlayground } from '@/docs/playgrounds/feature-tour'
-import { FeatureTourExamples } from '@/pages/feature-tour-examples'
-import { FeatureTourShowcase } from '@/pages/feature-tour-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { featureTourPlayground } from '@/docs/playgrounds/overlays/feature-tour'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FeatureTourExamples } from '@/examples/overlays/feature-tour-examples'
+import { FeatureTourShowcase } from '@/examples/overlays/feature-tour-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/mercury.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { mercuryPlayground } from '@/docs/playgrounds/mercury'
-import { MercuryExamples } from '@/pages/mercury-examples'
-import { MercuryShowcase } from '@/pages/mercury-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { mercuryPlayground } from '@/docs/playgrounds/ai/mercury'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MercuryExamples } from '@/examples/ai/mercury-examples'
+import { MercuryShowcase } from '@/examples/ai/mercury-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

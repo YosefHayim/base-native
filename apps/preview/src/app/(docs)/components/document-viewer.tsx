@@ -1,9 +1,9 @@
 import copy from '@/copy/document-viewer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { documentViewerPlayground } from '@/docs/playgrounds/document-viewer'
-import { DocumentViewerExamples } from '@/pages/document-viewer-examples'
-import { DocumentViewerShowcase } from '@/pages/document-viewer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { documentViewerPlayground } from '@/docs/playgrounds/media/document-viewer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DocumentViewerExamples } from '@/examples/media/document-viewer-examples'
+import { DocumentViewerShowcase } from '@/examples/media/document-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

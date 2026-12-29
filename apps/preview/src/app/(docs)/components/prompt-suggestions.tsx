@@ -1,9 +1,9 @@
 import copy from '@/copy/prompt-suggestions.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { promptSuggestionsPlayground } from '@/docs/playgrounds/prompt-suggestions'
-import { PromptSuggestionsExamples } from '@/pages/prompt-suggestions-examples'
-import { PromptSuggestionsShowcase } from '@/pages/prompt-suggestions-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { promptSuggestionsPlayground } from '@/docs/playgrounds/ai/prompt-suggestions'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PromptSuggestionsExamples } from '@/examples/ai/prompt-suggestions-examples'
+import { PromptSuggestionsShowcase } from '@/examples/ai/prompt-suggestions-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/filter-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { filterBarPlayground } from '@/docs/playgrounds/filter-bar'
-import { FilterBarExamples } from '@/pages/filter-bar-examples'
-import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { filterBarPlayground } from '@/docs/playgrounds/choices/filter-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FilterBarExamples } from '@/examples/choices/filter-bar-examples'
+import { FilterBarShowcase } from '@/examples/choices/filter-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/rotating-words.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { rotatingWordsPlayground } from '@/docs/playgrounds/rotating-words'
-import { RotatingWordsExamples } from '@/pages/rotating-words-examples'
-import { RotatingWordsShowcase } from '@/pages/rotating-words-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { rotatingWordsPlayground } from '@/docs/playgrounds/motion/rotating-words'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RotatingWordsExamples } from '@/examples/motion/rotating-words-examples'
+import { RotatingWordsShowcase } from '@/examples/motion/rotating-words-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

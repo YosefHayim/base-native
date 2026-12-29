@@ -1,9 +1,9 @@
 import copy from '@/copy/questionnaire.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { questionnairePlayground } from '@/docs/playgrounds/questionnaire'
-import { QuestionnaireExamples } from '@/pages/questionnaire-examples'
-import { QuestionnaireShowcase } from '@/pages/questionnaire-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { questionnairePlayground } from '@/docs/playgrounds/choices/questionnaire'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { QuestionnaireExamples } from '@/examples/choices/questionnaire-examples'
+import { QuestionnaireShowcase } from '@/examples/choices/questionnaire-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

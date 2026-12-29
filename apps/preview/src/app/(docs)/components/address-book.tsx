@@ -1,9 +1,9 @@
 import copy from '@/copy/address-book.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { addressBookPlayground } from '@/docs/playgrounds/address-book'
-import { AddressBookExamples } from '@/pages/address-book-examples'
-import { AddressBookShowcase } from '@/pages/address-book-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { addressBookPlayground } from '@/docs/playgrounds/maps-and-places/address-book'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AddressBookExamples } from '@/examples/maps-and-places/address-book-examples'
+import { AddressBookShowcase } from '@/examples/maps-and-places/address-book-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

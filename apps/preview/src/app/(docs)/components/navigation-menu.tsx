@@ -1,9 +1,9 @@
 import copy from '@/copy/navigation-menu.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { navigationMenuPlayground } from '@/docs/playgrounds/navigation-menu'
-import { NavigationMenuExamples } from '@/pages/navigation-menu-examples'
-import { NavigationMenuShowcase } from '@/pages/navigation-menu-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { navigationMenuPlayground } from '@/docs/playgrounds/navigation/navigation-menu'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NavigationMenuExamples } from '@/examples/navigation/navigation-menu-examples'
+import { NavigationMenuShowcase } from '@/examples/navigation/navigation-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

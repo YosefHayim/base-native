@@ -1,9 +1,9 @@
 import copy from '@/copy/stepper.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { stepperPlayground } from '@/docs/playgrounds/stepper'
-import { StepperExamples } from '@/pages/stepper-examples'
-import { StepperShowcase } from '@/pages/stepper-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { stepperPlayground } from '@/docs/playgrounds/navigation/stepper'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StepperExamples } from '@/examples/navigation/stepper-examples'
+import { StepperShowcase } from '@/examples/navigation/stepper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

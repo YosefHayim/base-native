@@ -1,9 +1,9 @@
 import copy from '@/copy/skeleton.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { skeletonPlayground } from '@/docs/playgrounds/skeleton'
-import { SkeletonExamples } from '@/pages/skeleton-examples'
-import { SkeletonShowcase } from '@/pages/skeleton-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { skeletonPlayground } from '@/docs/playgrounds/feedback/skeleton'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SkeletonExamples } from '@/examples/feedback/skeleton-examples'
+import { SkeletonShowcase } from '@/examples/feedback/skeleton-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

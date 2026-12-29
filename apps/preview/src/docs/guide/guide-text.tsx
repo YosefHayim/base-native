@@ -3,12 +3,11 @@ import type { ReactNode } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-
+import { CodeText } from '@/docs/component-page/code-box'
+import { CopyCodeButton } from '@/docs/component-page/copy-code-button'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 import en from '../../en.json'
-import { CodeText } from '../code-box'
-import { CopyCodeButton } from '../copy-code-button'
-import { docsColors, pickCodeFont } from '../docs-colors'
-import { HoverLink } from '../hover-link'
 import { readWrittenPieces, type WrittenPiece } from './written-words'
 
 interface GuideSectionProps {

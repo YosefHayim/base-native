@@ -1,9 +1,9 @@
 import copy from '@/copy/image-cropper.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { imageCropperPlayground } from '@/docs/playgrounds/image-cropper'
-import { ImageCropperExamples } from '@/pages/image-cropper-examples'
-import { ImageCropperShowcase } from '@/pages/image-cropper-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imageCropperPlayground } from '@/docs/playgrounds/media/image-cropper'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImageCropperExamples } from '@/examples/media/image-cropper-examples'
+import { ImageCropperShowcase } from '@/examples/media/image-cropper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

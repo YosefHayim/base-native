@@ -1,9 +1,9 @@
 import copy from '@/copy/tag.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tagPlayground } from '@/docs/playgrounds/tag'
-import { TagExamples } from '@/pages/tag-examples'
-import { TagShowcase } from '@/pages/tag-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tagPlayground } from '@/docs/playgrounds/words-and-labels/tag'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TagExamples } from '@/examples/words-and-labels/tag-examples'
+import { TagShowcase } from '@/examples/words-and-labels/tag-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/tag', copy.description)

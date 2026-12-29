@@ -1,9 +1,9 @@
 import copy from '@/copy/show-more.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { showMorePlayground } from '@/docs/playgrounds/show-more'
-import { ShowMoreExamples } from '@/pages/show-more-examples'
-import { ShowMoreShowcase } from '@/pages/show-more-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { showMorePlayground } from '@/docs/playgrounds/words-and-labels/show-more'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShowMoreExamples } from '@/examples/words-and-labels/show-more-examples'
+import { ShowMoreShowcase } from '@/examples/words-and-labels/show-more-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

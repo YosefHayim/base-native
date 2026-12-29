@@ -1,9 +1,9 @@
 import copy from '@/copy/flock.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { flockPlayground } from '@/docs/playgrounds/flock'
-import { FlockExamples } from '@/pages/flock-examples'
-import { FlockShowcase } from '@/pages/flock-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flockPlayground } from '@/docs/playgrounds/ai/flock'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlockExamples } from '@/examples/ai/flock-examples'
+import { FlockShowcase } from '@/examples/ai/flock-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/flock', copy.description)

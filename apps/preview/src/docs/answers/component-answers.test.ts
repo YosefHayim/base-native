@@ -1,8 +1,8 @@
 import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
-import { catalogueEntries } from '../catalogue'
-import { appFolder, listTypeProblems } from '../list-type-problems'
+import { catalogueEntries } from '@/docs/catalogue/catalogue'
+import { appFolder, listTypeProblems } from '@/docs/checks/list-type-problems'
 import { readAnswerPieces } from './answer-pieces'
 import type { Answers } from './component-answers'
 

@@ -4,7 +4,7 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
-import { readDeviceColor } from '@/docs/docs-colors'
+import { readDeviceColor } from '@/docs/theme/docs-colors'
 
 import { type ColorStop, Glass, GroundShadow, Metal } from './device-light'
 

@@ -1,9 +1,9 @@
 import copy from '@/copy/sortable-grid.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sortableGridPlayground } from '@/docs/playgrounds/sortable-grid'
-import { SortableGridExamples } from '@/pages/sortable-grid-examples'
-import { SortableGridShowcase } from '@/pages/sortable-grid-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sortableGridPlayground } from '@/docs/playgrounds/layout/sortable-grid'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SortableGridExamples } from '@/examples/layout/sortable-grid-examples'
+import { SortableGridShowcase } from '@/examples/layout/sortable-grid-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

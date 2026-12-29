@@ -1,9 +1,9 @@
 import copy from '@/copy/file-browser.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { fileBrowserPlayground } from '@/docs/playgrounds/file-browser'
-import { FileBrowserExamples } from '@/pages/file-browser-examples'
-import { FileBrowserShowcase } from '@/pages/file-browser-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { fileBrowserPlayground } from '@/docs/playgrounds/lists-and-tables/file-browser'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FileBrowserExamples } from '@/examples/lists-and-tables/file-browser-examples'
+import { FileBrowserShowcase } from '@/examples/lists-and-tables/file-browser-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

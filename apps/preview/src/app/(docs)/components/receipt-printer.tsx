@@ -1,9 +1,9 @@
 import copy from '@/copy/receipt-printer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { receiptPrinterPlayground } from '@/docs/playgrounds/receipt-printer'
-import { ReceiptPrinterExamples } from '@/pages/receipt-printer-examples'
-import { ReceiptPrinterShowcase } from '@/pages/receipt-printer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { receiptPrinterPlayground } from '@/docs/playgrounds/play/receipt-printer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ReceiptPrinterExamples } from '@/examples/play/receipt-printer-examples'
+import { ReceiptPrinterShowcase } from '@/examples/play/receipt-printer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

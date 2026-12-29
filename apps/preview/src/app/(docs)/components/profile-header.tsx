@@ -1,9 +1,9 @@
 import copy from '@/copy/profile-header.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { profileHeaderPlayground } from '@/docs/playgrounds/profile-header'
-import { ProfileHeaderExamples } from '@/pages/profile-header-examples'
-import { ProfileHeaderShowcase } from '@/pages/profile-header-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { profileHeaderPlayground } from '@/docs/playgrounds/layout/profile-header'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ProfileHeaderExamples } from '@/examples/layout/profile-header-examples'
+import { ProfileHeaderShowcase } from '@/examples/layout/profile-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

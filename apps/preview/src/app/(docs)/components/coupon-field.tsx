@@ -1,9 +1,9 @@
 import copy from '@/copy/coupon-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { couponFieldPlayground } from '@/docs/playgrounds/coupon-field'
-import { CouponFieldExamples } from '@/pages/coupon-field-examples'
-import { CouponFieldShowcase } from '@/pages/coupon-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { couponFieldPlayground } from '@/docs/playgrounds/shop/coupon-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CouponFieldExamples } from '@/examples/shop/coupon-field-examples'
+import { CouponFieldShowcase } from '@/examples/shop/coupon-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

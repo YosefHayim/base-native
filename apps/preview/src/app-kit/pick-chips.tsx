@@ -3,7 +3,7 @@ import type { Design } from 'touchmade/design'
 import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
 import { Icon } from 'touchmade/icon'
 
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface PickChoice {
   name: string

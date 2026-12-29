@@ -1,9 +1,9 @@
 import copy from '@/copy/reorder-list.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { reorderListPlayground } from '@/docs/playgrounds/reorder-list'
-import { ReorderListExamples } from '@/pages/reorder-list-examples'
-import { ReorderListShowcase } from '@/pages/reorder-list-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { reorderListPlayground } from '@/docs/playgrounds/lists-and-tables/reorder-list'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ReorderListExamples } from '@/examples/lists-and-tables/reorder-list-examples'
+import { ReorderListShowcase } from '@/examples/lists-and-tables/reorder-list-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

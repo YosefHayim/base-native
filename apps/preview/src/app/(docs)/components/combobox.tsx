@@ -1,9 +1,9 @@
 import copy from '@/copy/combobox.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { comboboxPlayground } from '@/docs/playgrounds/combobox'
-import { ComboboxExamples } from '@/pages/combobox-examples'
-import { ComboboxShowcase } from '@/pages/combobox-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { comboboxPlayground } from '@/docs/playgrounds/choices/combobox'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ComboboxExamples } from '@/examples/choices/combobox-examples'
+import { ComboboxShowcase } from '@/examples/choices/combobox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

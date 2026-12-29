@@ -1,10 +1,10 @@
 import copy from '@/copy/new-password-screen.json'
-import { AccountPhone } from '@/docs/account-phone'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { newPasswordScreenPlayground } from '@/docs/playgrounds/new-password-screen'
-import { describeWords } from '@/docs/screen-words'
-import { NewPasswordScreenExamples } from '@/pages/new-password-screen-examples'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { newPasswordScreenPlayground } from '@/docs/playgrounds/screens/new-password-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { NewPasswordScreenExamples } from '@/examples/screens/new-password-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

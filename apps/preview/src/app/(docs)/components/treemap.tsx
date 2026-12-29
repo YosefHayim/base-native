@@ -1,9 +1,9 @@
 import copy from '@/copy/treemap.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { treemapPlayground } from '@/docs/playgrounds/treemap'
-import { TreemapExamples } from '@/pages/treemap-examples'
-import { TreemapShowcase } from '@/pages/treemap-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { treemapPlayground } from '@/docs/playgrounds/charts/treemap'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TreemapExamples } from '@/examples/charts/treemap-examples'
+import { TreemapShowcase } from '@/examples/charts/treemap-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/flashcards.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { flashcardsPlayground } from '@/docs/playgrounds/flashcards'
-import { FlashcardsExamples } from '@/pages/flashcards-examples'
-import { FlashcardsShowcase } from '@/pages/flashcards-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flashcardsPlayground } from '@/docs/playgrounds/play/flashcards'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlashcardsExamples } from '@/examples/play/flashcards-examples'
+import { FlashcardsShowcase } from '@/examples/play/flashcards-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

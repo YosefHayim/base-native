@@ -1,9 +1,9 @@
 import copy from '@/copy/notice-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { noticeBarPlayground } from '@/docs/playgrounds/notice-bar'
-import { NoticeBarExamples } from '@/pages/notice-bar-examples'
-import { NoticeBarShowcase } from '@/pages/notice-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { noticeBarPlayground } from '@/docs/playgrounds/feedback/notice-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NoticeBarExamples } from '@/examples/feedback/notice-bar-examples'
+import { NoticeBarShowcase } from '@/examples/feedback/notice-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

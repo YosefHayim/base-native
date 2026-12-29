@@ -1,9 +1,9 @@
 import copy from '@/copy/social-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { socialButtonPlayground } from '@/docs/playgrounds/social-button'
-import { SocialButtonExamples } from '@/pages/social-button-examples'
-import { SocialButtonShowcase } from '@/pages/social-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { socialButtonPlayground } from '@/docs/playgrounds/buttons/social-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SocialButtonExamples } from '@/examples/buttons/social-button-examples'
+import { SocialButtonShowcase } from '@/examples/buttons/social-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

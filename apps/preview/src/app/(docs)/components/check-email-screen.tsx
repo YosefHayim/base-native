@@ -1,10 +1,10 @@
 import copy from '@/copy/check-email-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { checkEmailScreenPlayground } from '@/docs/playgrounds/check-email-screen'
-import { describeWords } from '@/docs/screen-words'
-import { CheckEmailScreenExamples } from '@/pages/check-email-screen-examples'
-import { CheckEmailScreenShowcase } from '@/pages/check-email-screen-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { checkEmailScreenPlayground } from '@/docs/playgrounds/screens/check-email-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CheckEmailScreenExamples } from '@/examples/screens/check-email-screen-examples'
+import { CheckEmailScreenShowcase } from '@/examples/screens/check-email-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

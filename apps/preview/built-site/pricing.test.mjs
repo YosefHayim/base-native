@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { legalFacts } from '../src/legal/facts.ts'
 import { PROJECT_KEY } from '../src/statistics/settings.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'

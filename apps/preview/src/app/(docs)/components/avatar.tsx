@@ -1,9 +1,9 @@
 import copy from '@/copy/avatar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { avatarPlayground } from '@/docs/playgrounds/avatar'
-import { AvatarExamples } from '@/pages/avatar-examples'
-import { AvatarShowcase } from '@/pages/avatar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { avatarPlayground } from '@/docs/playgrounds/people/avatar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AvatarExamples } from '@/examples/people/avatar-examples'
+import { AvatarShowcase } from '@/examples/people/avatar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

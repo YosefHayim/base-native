@@ -1,9 +1,9 @@
 import copy from '@/copy/one-line.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { oneLinePlayground } from '@/docs/playgrounds/one-line'
-import { OneLineExamples } from '@/pages/one-line-examples'
-import { OneLineShowcase } from '@/pages/one-line-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { oneLinePlayground } from '@/docs/playgrounds/ai/one-line'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { OneLineExamples } from '@/examples/ai/one-line-examples'
+import { OneLineShowcase } from '@/examples/ai/one-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/input-group.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { inputGroupPlayground } from '@/docs/playgrounds/input-group'
-import { InputGroupExamples } from '@/pages/input-group-examples'
-import { InputGroupShowcase } from '@/pages/input-group-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { inputGroupPlayground } from '@/docs/playgrounds/fields/input-group'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { InputGroupExamples } from '@/examples/fields/input-group-examples'
+import { InputGroupShowcase } from '@/examples/fields/input-group-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

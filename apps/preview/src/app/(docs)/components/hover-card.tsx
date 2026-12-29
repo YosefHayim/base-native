@@ -1,9 +1,9 @@
 import copy from '@/copy/hover-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { hoverCardPlayground } from '@/docs/playgrounds/hover-card'
-import { HoverCardExamples } from '@/pages/hover-card-examples'
-import { HoverCardShowcase } from '@/pages/hover-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { hoverCardPlayground } from '@/docs/playgrounds/overlays/hover-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HoverCardExamples } from '@/examples/overlays/hover-card-examples'
+import { HoverCardShowcase } from '@/examples/overlays/hover-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/floor-plan.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { floorPlanPlayground } from '@/docs/playgrounds/floor-plan'
-import { FloorPlanExamples } from '@/pages/floor-plan-examples'
-import { FloorPlanShowcase } from '@/pages/floor-plan-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { floorPlanPlayground } from '@/docs/playgrounds/maps-and-places/floor-plan'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FloorPlanExamples } from '@/examples/maps-and-places/floor-plan-examples'
+import { FloorPlanShowcase } from '@/examples/maps-and-places/floor-plan-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

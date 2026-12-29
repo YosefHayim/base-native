@@ -1,9 +1,9 @@
 import copy from '@/copy/text-editors.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { textEditorsPlayground } from '@/docs/playgrounds/text-editors'
-import { TextEditorsExamples } from '@/pages/text-editors-examples'
-import { TextEditorsShowcase } from '@/pages/text-editors-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { textEditorsPlayground } from '@/docs/playgrounds/fields/text-editors'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TextEditorsExamples } from '@/examples/fields/text-editors-examples'
+import { TextEditorsShowcase } from '@/examples/fields/text-editors-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

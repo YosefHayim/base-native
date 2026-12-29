@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { siteUrl } from '@/docs/docs-urls'
+import { siteUrl } from '@/docs/shell/docs-urls'
 
 import { chooseProjectKey } from './project-key'
 import { PROJECT_KEY } from './settings'

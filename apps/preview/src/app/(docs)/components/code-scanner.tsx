@@ -1,9 +1,9 @@
 import copy from '@/copy/code-scanner.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { codeScannerPlayground } from '@/docs/playgrounds/code-scanner'
-import { CodeScannerExamples } from '@/pages/code-scanner-examples'
-import { CodeScannerShowcase } from '@/pages/code-scanner-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { codeScannerPlayground } from '@/docs/playgrounds/media/code-scanner'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CodeScannerExamples } from '@/examples/media/code-scanner-examples'
+import { CodeScannerShowcase } from '@/examples/media/code-scanner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

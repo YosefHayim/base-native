@@ -7,7 +7,7 @@ import { Text } from 'touchmade/text'
 import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/home.json'
-import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 
 import { rowLooks } from './row-looks'
 

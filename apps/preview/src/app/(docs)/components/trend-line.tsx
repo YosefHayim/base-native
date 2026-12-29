@@ -1,9 +1,9 @@
 import copy from '@/copy/trend-line.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { trendLinePlayground } from '@/docs/playgrounds/trend-line'
-import { TrendLineExamples } from '@/pages/trend-line-examples'
-import { TrendLineShowcase } from '@/pages/trend-line-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { trendLinePlayground } from '@/docs/playgrounds/charts/trend-line'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TrendLineExamples } from '@/examples/charts/trend-line-examples'
+import { TrendLineShowcase } from '@/examples/charts/trend-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

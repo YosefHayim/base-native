@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 
-import { githubUrl, siteUrl } from '../src/docs/docs-urls.ts'
+import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 

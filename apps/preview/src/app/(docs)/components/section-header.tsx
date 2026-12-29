@@ -1,9 +1,9 @@
 import copy from '@/copy/section-header.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sectionHeaderPlayground } from '@/docs/playgrounds/section-header'
-import { SectionHeaderExamples } from '@/pages/section-header-examples'
-import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sectionHeaderPlayground } from '@/docs/playgrounds/layout/section-header'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SectionHeaderExamples } from '@/examples/layout/section-header-examples'
+import { SectionHeaderShowcase } from '@/examples/layout/section-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

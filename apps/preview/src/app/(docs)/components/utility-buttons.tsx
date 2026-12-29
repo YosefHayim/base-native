@@ -1,9 +1,9 @@
 import copy from '@/copy/utility-buttons.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { utilityButtonsPlayground } from '@/docs/playgrounds/utility-buttons'
-import { UtilityButtonsExamples } from '@/pages/utility-buttons-examples'
-import { UtilityButtonsShowcase } from '@/pages/utility-buttons-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { utilityButtonsPlayground } from '@/docs/playgrounds/buttons/utility-buttons'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { UtilityButtonsExamples } from '@/examples/buttons/utility-buttons-examples'
+import { UtilityButtonsShowcase } from '@/examples/buttons/utility-buttons-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

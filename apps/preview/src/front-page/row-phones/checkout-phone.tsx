@@ -1,4 +1,4 @@
-import { ExampleCheckout } from '@/docs/shop-example'
+import { ExampleCheckout } from '@/docs/example-apps/shop-example'
 
 import { RowPhone } from './row-phone'
 

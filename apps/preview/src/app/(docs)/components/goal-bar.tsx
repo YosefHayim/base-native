@@ -1,9 +1,9 @@
 import copy from '@/copy/goal-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { goalBarPlayground } from '@/docs/playgrounds/goal-bar'
-import { GoalBarExamples } from '@/pages/goal-bar-examples'
-import { GoalBarShowcase } from '@/pages/goal-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { goalBarPlayground } from '@/docs/playgrounds/charts/goal-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GoalBarExamples } from '@/examples/charts/goal-bar-examples'
+import { GoalBarShowcase } from '@/examples/charts/goal-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

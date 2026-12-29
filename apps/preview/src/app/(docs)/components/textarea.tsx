@@ -1,9 +1,9 @@
 import copy from '@/copy/textarea.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { textareaPlayground } from '@/docs/playgrounds/textarea'
-import { TextareaExamples } from '@/pages/textarea-examples'
-import { TextareaShowcase } from '@/pages/textarea-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { textareaPlayground } from '@/docs/playgrounds/fields/textarea'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TextareaExamples } from '@/examples/fields/textarea-examples'
+import { TextareaShowcase } from '@/examples/fields/textarea-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

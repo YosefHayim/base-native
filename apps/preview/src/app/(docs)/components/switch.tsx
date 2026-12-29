@@ -1,9 +1,9 @@
 import copy from '@/copy/switch.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { switchPlayground } from '@/docs/playgrounds/switch'
-import { SwitchExamples } from '@/pages/switch-examples'
-import { SwitchShowcase } from '@/pages/switch-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { switchPlayground } from '@/docs/playgrounds/choices/switch'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SwitchExamples } from '@/examples/choices/switch-examples'
+import { SwitchShowcase } from '@/examples/choices/switch-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

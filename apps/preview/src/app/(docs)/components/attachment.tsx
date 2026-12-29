@@ -1,9 +1,9 @@
 import copy from '@/copy/attachment.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { attachmentPlayground } from '@/docs/playgrounds/attachment'
-import { AttachmentExamples } from '@/pages/attachment-examples'
-import { AttachmentShowcase } from '@/pages/attachment-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { attachmentPlayground } from '@/docs/playgrounds/chat/attachment'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AttachmentExamples } from '@/examples/chat/attachment-examples'
+import { AttachmentShowcase } from '@/examples/chat/attachment-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

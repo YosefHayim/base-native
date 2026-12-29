@@ -1,9 +1,9 @@
 import copy from '@/copy/credit-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { creditCardPlayground } from '@/docs/playgrounds/credit-card'
-import { CreditCardExamples } from '@/pages/credit-card-examples'
-import { CreditCardShowcase } from '@/pages/credit-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { creditCardPlayground } from '@/docs/playgrounds/shop/credit-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CreditCardExamples } from '@/examples/shop/credit-card-examples'
+import { CreditCardShowcase } from '@/examples/shop/credit-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

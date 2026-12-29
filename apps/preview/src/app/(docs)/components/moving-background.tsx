@@ -1,9 +1,9 @@
 import copy from '@/copy/moving-background.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { movingBackgroundPlayground } from '@/docs/playgrounds/moving-background'
-import { MovingBackgroundExamples } from '@/pages/moving-background-examples'
-import { MovingBackgroundShowcase } from '@/pages/moving-background-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { movingBackgroundPlayground } from '@/docs/playgrounds/motion/moving-background'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MovingBackgroundExamples } from '@/examples/motion/moving-background-examples'
+import { MovingBackgroundShowcase } from '@/examples/motion/moving-background-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

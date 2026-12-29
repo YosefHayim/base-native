@@ -1,9 +1,9 @@
 import copy from '@/copy/eclipse.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { eclipsePlayground } from '@/docs/playgrounds/eclipse'
-import { EclipseExamples } from '@/pages/eclipse-examples'
-import { EclipseShowcase } from '@/pages/eclipse-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { eclipsePlayground } from '@/docs/playgrounds/ai/eclipse'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EclipseExamples } from '@/examples/ai/eclipse-examples'
+import { EclipseShowcase } from '@/examples/ai/eclipse-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

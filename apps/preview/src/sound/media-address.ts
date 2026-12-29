@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 
-import { siteUrl } from '@/docs/docs-urls'
+import { siteUrl } from '@/docs/shell/docs-urls'
 
 // The files are part of the website. A phone gets them from there.
 export function findMedia(fileName: string) {

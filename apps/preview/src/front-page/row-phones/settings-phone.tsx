@@ -1,4 +1,7 @@
-import { SettingsExample, useExampleSettings } from '@/docs/settings-example'
+import {
+  SettingsExample,
+  useExampleSettings,
+} from '@/docs/example-apps/settings-example'
 
 import { RowPhone } from './row-phone'
 

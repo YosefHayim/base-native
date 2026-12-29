@@ -1,9 +1,9 @@
 import copy from '@/copy/masonry.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { masonryPlayground } from '@/docs/playgrounds/masonry'
-import { MasonryExamples } from '@/pages/masonry-examples'
-import { MasonryShowcase } from '@/pages/masonry-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { masonryPlayground } from '@/docs/playgrounds/layout/masonry'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MasonryExamples } from '@/examples/layout/masonry-examples'
+import { MasonryShowcase } from '@/examples/layout/masonry-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/editable-text.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { editableTextPlayground } from '@/docs/playgrounds/editable-text'
-import { EditableTextExamples } from '@/pages/editable-text-examples'
-import { EditableTextShowcase } from '@/pages/editable-text-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { editableTextPlayground } from '@/docs/playgrounds/fields/editable-text'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EditableTextExamples } from '@/examples/fields/editable-text-examples'
+import { EditableTextShowcase } from '@/examples/fields/editable-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

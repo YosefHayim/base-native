@@ -1,9 +1,9 @@
 import copy from '@/copy/photo-pile.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { photoPilePlayground } from '@/docs/playgrounds/photo-pile'
-import { PhotoPileExamples } from '@/pages/photo-pile-examples'
-import { PhotoPileShowcase } from '@/pages/photo-pile-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { photoPilePlayground } from '@/docs/playgrounds/play/photo-pile'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PhotoPileExamples } from '@/examples/play/photo-pile-examples'
+import { PhotoPileShowcase } from '@/examples/play/photo-pile-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

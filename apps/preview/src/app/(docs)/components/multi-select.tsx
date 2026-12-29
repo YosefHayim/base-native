@@ -1,9 +1,9 @@
 import copy from '@/copy/multi-select.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { multiSelectPlayground } from '@/docs/playgrounds/multi-select'
-import { MultiSelectExamples } from '@/pages/multi-select-examples'
-import { MultiSelectShowcase } from '@/pages/multi-select-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { multiSelectPlayground } from '@/docs/playgrounds/choices/multi-select'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MultiSelectExamples } from '@/examples/choices/multi-select-examples'
+import { MultiSelectShowcase } from '@/examples/choices/multi-select-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

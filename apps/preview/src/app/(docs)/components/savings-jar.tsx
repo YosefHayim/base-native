@@ -1,9 +1,9 @@
 import copy from '@/copy/savings-jar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { savingsJarPlayground } from '@/docs/playgrounds/savings-jar'
-import { SavingsJarExamples } from '@/pages/savings-jar-examples'
-import { SavingsJarShowcase } from '@/pages/savings-jar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { savingsJarPlayground } from '@/docs/playgrounds/play/savings-jar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SavingsJarExamples } from '@/examples/play/savings-jar-examples'
+import { SavingsJarShowcase } from '@/examples/play/savings-jar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

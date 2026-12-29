@@ -4,15 +4,18 @@ import {
 } from 'expo-router/html'
 import type { ReactNode } from 'react'
 
-import { catalogueCardPictures } from '@/docs/catalogue-card-pictures'
-import { siteUrl } from '@/docs/docs-urls'
-import { loadedCardPictures } from '@/docs/loaded-card-pictures'
-import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
+import { catalogueCardPictures } from '@/docs/catalogue/catalogue-card-pictures'
+import { loadedCardPictures } from '@/docs/catalogue/loaded-card-pictures'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
+import { siteUrl } from '@/docs/shell/docs-urls'
+import {
+  LostScriptsMessage,
+  watchScriptsEarly,
+} from '@/docs/shell/lost-scripts'
 import {
   applyStoredThemeEarly,
   createPageStyleSheet,
-} from '@/docs/theme-document'
+} from '@/docs/theme/theme-document'
 import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { builtScreens } from '@/pricing/booking-app/built-screens'

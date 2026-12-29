@@ -1,9 +1,9 @@
 import copy from '@/copy/weekly-hours.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { weeklyHoursPlayground } from '@/docs/playgrounds/weekly-hours'
-import { WeeklyHoursExamples } from '@/pages/weekly-hours-examples'
-import { WeeklyHoursShowcase } from '@/pages/weekly-hours-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { weeklyHoursPlayground } from '@/docs/playgrounds/dates-and-times/weekly-hours'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WeeklyHoursExamples } from '@/examples/dates-and-times/weekly-hours-examples'
+import { WeeklyHoursShowcase } from '@/examples/dates-and-times/weekly-hours-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

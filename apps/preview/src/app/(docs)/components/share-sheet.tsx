@@ -1,9 +1,9 @@
 import copy from '@/copy/share-sheet.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { shareSheetPlayground } from '@/docs/playgrounds/share-sheet'
-import { ShareSheetExamples } from '@/pages/share-sheet-examples'
-import { ShareSheetShowcase } from '@/pages/share-sheet-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { shareSheetPlayground } from '@/docs/playgrounds/overlays/share-sheet'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShareSheetExamples } from '@/examples/overlays/share-sheet-examples'
+import { ShareSheetShowcase } from '@/examples/overlays/share-sheet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -5,7 +5,7 @@ import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { useDirection } from 'touchmade/direction'
 
-import { usePageTheme } from '@/docs/use-page-theme'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import { OfferPopup } from './popup'
 import type { Offer } from './use-offer'

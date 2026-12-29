@@ -1,9 +1,9 @@
 import copy from '@/copy/tree-view.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { treeViewPlayground } from '@/docs/playgrounds/tree-view'
-import { TreeViewExamples } from '@/pages/tree-view-examples'
-import { TreeViewShowcase } from '@/pages/tree-view-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { treeViewPlayground } from '@/docs/playgrounds/lists-and-tables/tree-view'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TreeViewExamples } from '@/examples/lists-and-tables/tree-view-examples'
+import { TreeViewShowcase } from '@/examples/lists-and-tables/tree-view-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

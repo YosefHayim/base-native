@@ -1,9 +1,9 @@
 import copy from '@/copy/flying-comments.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { flyingCommentsPlayground } from '@/docs/playgrounds/flying-comments'
-import { FlyingCommentsExamples } from '@/pages/flying-comments-examples'
-import { FlyingCommentsShowcase } from '@/pages/flying-comments-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flyingCommentsPlayground } from '@/docs/playgrounds/chat/flying-comments'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlyingCommentsExamples } from '@/examples/chat/flying-comments-examples'
+import { FlyingCommentsShowcase } from '@/examples/chat/flying-comments-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

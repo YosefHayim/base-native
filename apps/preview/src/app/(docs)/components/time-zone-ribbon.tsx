@@ -1,9 +1,9 @@
 import copy from '@/copy/time-zone-ribbon.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { timeZoneRibbonPlayground } from '@/docs/playgrounds/time-zone-ribbon'
-import { TimeZoneRibbonExamples } from '@/pages/time-zone-ribbon-examples'
-import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { timeZoneRibbonPlayground } from '@/docs/playgrounds/dates-and-times/time-zone-ribbon'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TimeZoneRibbonExamples } from '@/examples/dates-and-times/time-zone-ribbon-examples'
+import { TimeZoneRibbonShowcase } from '@/examples/dates-and-times/time-zone-ribbon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

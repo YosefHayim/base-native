@@ -1,9 +1,9 @@
 import copy from '@/copy/flag.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { flagPlayground } from '@/docs/playgrounds/flag'
-import { FlagExamples } from '@/pages/flag-examples'
-import { FlagShowcase } from '@/pages/flag-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flagPlayground } from '@/docs/playgrounds/icons/flag'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlagExamples } from '@/examples/icons/flag-examples'
+import { FlagShowcase } from '@/examples/icons/flag-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/flag', copy.description)

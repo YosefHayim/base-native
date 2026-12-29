@@ -1,9 +1,9 @@
 import copy from '@/copy/category-tree.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { categoryTreePlayground } from '@/docs/playgrounds/category-tree'
-import { CategoryTreeExamples } from '@/pages/category-tree-examples'
-import { CategoryTreeShowcase } from '@/pages/category-tree-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { categoryTreePlayground } from '@/docs/playgrounds/lists-and-tables/category-tree'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CategoryTreeExamples } from '@/examples/lists-and-tables/category-tree-examples'
+import { CategoryTreeShowcase } from '@/examples/lists-and-tables/category-tree-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

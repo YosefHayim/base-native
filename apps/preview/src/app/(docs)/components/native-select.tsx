@@ -1,9 +1,9 @@
 import copy from '@/copy/native-select.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { nativeSelectPlayground } from '@/docs/playgrounds/native-select'
-import { NativeSelectExamples } from '@/pages/native-select-examples'
-import { NativeSelectShowcase } from '@/pages/native-select-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { nativeSelectPlayground } from '@/docs/playgrounds/choices/native-select'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NativeSelectExamples } from '@/examples/choices/native-select-examples'
+import { NativeSelectShowcase } from '@/examples/choices/native-select-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

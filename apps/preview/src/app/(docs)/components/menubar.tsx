@@ -1,9 +1,9 @@
 import copy from '@/copy/menubar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { menubarPlayground } from '@/docs/playgrounds/menubar'
-import { MenubarExamples } from '@/pages/menubar-examples'
-import { MenubarShowcase } from '@/pages/menubar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { menubarPlayground } from '@/docs/playgrounds/navigation/menubar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MenubarExamples } from '@/examples/navigation/menubar-examples'
+import { MenubarShowcase } from '@/examples/navigation/menubar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

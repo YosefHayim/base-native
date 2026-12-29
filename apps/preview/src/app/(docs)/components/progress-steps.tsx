@@ -1,9 +1,9 @@
 import copy from '@/copy/progress-steps.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { progressStepsPlayground } from '@/docs/playgrounds/progress-steps'
-import { ProgressStepsExamples } from '@/pages/progress-steps-examples'
-import { ProgressStepsShowcase } from '@/pages/progress-steps-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { progressStepsPlayground } from '@/docs/playgrounds/navigation/progress-steps'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ProgressStepsExamples } from '@/examples/navigation/progress-steps-examples'
+import { ProgressStepsShowcase } from '@/examples/navigation/progress-steps-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

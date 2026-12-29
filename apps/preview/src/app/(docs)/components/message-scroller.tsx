@@ -1,9 +1,9 @@
 import copy from '@/copy/message-scroller.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { messageScrollerPlayground } from '@/docs/playgrounds/message-scroller'
-import { MessageScrollerExamples } from '@/pages/message-scroller-examples'
-import { MessageScrollerShowcase } from '@/pages/message-scroller-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { messageScrollerPlayground } from '@/docs/playgrounds/chat/message-scroller'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessageScrollerExamples } from '@/examples/chat/message-scroller-examples'
+import { MessageScrollerShowcase } from '@/examples/chat/message-scroller-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

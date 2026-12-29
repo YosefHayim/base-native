@@ -1,9 +1,9 @@
 import copy from '@/copy/reaction-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { reactionPickerPlayground } from '@/docs/playgrounds/reaction-picker'
-import { ReactionPickerExamples } from '@/pages/reaction-picker-examples'
-import { ReactionPickerShowcase } from '@/pages/reaction-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { reactionPickerPlayground } from '@/docs/playgrounds/chat/reaction-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ReactionPickerExamples } from '@/examples/chat/reaction-picker-examples'
+import { ReactionPickerShowcase } from '@/examples/chat/reaction-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

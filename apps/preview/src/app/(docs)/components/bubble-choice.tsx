@@ -1,9 +1,9 @@
 import copy from '@/copy/bubble-choice.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { bubbleChoicePlayground } from '@/docs/playgrounds/bubble-choice'
-import { BubbleChoiceExamples } from '@/pages/bubble-choice-examples'
-import { BubbleChoiceShowcase } from '@/pages/bubble-choice-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { bubbleChoicePlayground } from '@/docs/playgrounds/choices/bubble-choice'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BubbleChoiceExamples } from '@/examples/choices/bubble-choice-examples'
+import { BubbleChoiceShowcase } from '@/examples/choices/bubble-choice-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,5 +1,5 @@
-import { SCROLLER_ID } from '../section-glide'
-import { copyAsPicture } from '../stage/copy-as-picture'
+import { SCROLLER_ID } from '@/docs/component-page/section-glide'
+import { copyAsPicture } from '@/docs/component-page/stage/copy-as-picture'
 
 const FRONT_PAGE_ID = 'front-page'
 const SCREEN = '[data-testid=app-screen]'

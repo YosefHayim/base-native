@@ -19,8 +19,8 @@ import { SuccessScreen } from 'touchmade/success-screen'
 import { Text } from 'touchmade/text'
 import { useScreenSend } from 'touchmade/use-screen-send'
 
-import { waitLikeANetwork } from '@/docs/example-app'
-import { DeliveryMapPicture } from '@/docs/shop-pictures'
+import { waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { DeliveryMapPicture } from '@/docs/example-apps/shop-pictures'
 
 import {
   deliveries,

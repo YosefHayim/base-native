@@ -14,7 +14,7 @@ import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { Textarea } from 'touchmade/textarea'
 import { TimeSlots } from 'touchmade/time-slots'
 import words from '@/copy/pricing.json'
-import { exampleApp } from '@/docs/example-app'
+import { exampleApp } from '@/docs/example-apps/example-app'
 import { IconPattern } from './app-icon'
 import { listOfferedSlots, salonZone } from './salon'
 import {

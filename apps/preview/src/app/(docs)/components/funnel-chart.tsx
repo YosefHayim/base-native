@@ -1,9 +1,9 @@
 import copy from '@/copy/funnel-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { funnelChartPlayground } from '@/docs/playgrounds/funnel-chart'
-import { FunnelChartExamples } from '@/pages/funnel-chart-examples'
-import { FunnelChartShowcase } from '@/pages/funnel-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { funnelChartPlayground } from '@/docs/playgrounds/charts/funnel-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FunnelChartExamples } from '@/examples/charts/funnel-chart-examples'
+import { FunnelChartShowcase } from '@/examples/charts/funnel-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

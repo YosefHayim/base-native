@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { waitLikeANetwork } from '@/docs/example-app'
+import { waitLikeANetwork } from '@/docs/example-apps/example-app'
 
 import copy from './account.json'
 import {

@@ -1,9 +1,9 @@
 import copy from '@/copy/image-viewer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { imageViewerPlayground } from '@/docs/playgrounds/image-viewer'
-import { ImageViewerExamples } from '@/pages/image-viewer-examples'
-import { ImageViewerShowcase } from '@/pages/image-viewer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imageViewerPlayground } from '@/docs/playgrounds/media/image-viewer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImageViewerExamples } from '@/examples/media/image-viewer-examples'
+import { ImageViewerShowcase } from '@/examples/media/image-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

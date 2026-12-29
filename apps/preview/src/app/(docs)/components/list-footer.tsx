@@ -1,9 +1,9 @@
 import copy from '@/copy/list-footer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { listFooterPlayground } from '@/docs/playgrounds/list-footer'
-import { ListFooterExamples } from '@/pages/list-footer-examples'
-import { ListFooterShowcase } from '@/pages/list-footer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { listFooterPlayground } from '@/docs/playgrounds/lists-and-tables/list-footer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ListFooterExamples } from '@/examples/lists-and-tables/list-footer-examples'
+import { ListFooterShowcase } from '@/examples/lists-and-tables/list-footer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

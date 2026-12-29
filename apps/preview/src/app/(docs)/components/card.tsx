@@ -1,9 +1,9 @@
 import copy from '@/copy/card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { cardPlayground } from '@/docs/playgrounds/card'
-import { CardExamples } from '@/pages/card-examples'
-import { CardShowcase } from '@/pages/card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { cardPlayground } from '@/docs/playgrounds/layout/card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CardExamples } from '@/examples/layout/card-examples'
+import { CardShowcase } from '@/examples/layout/card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/card', copy.description)

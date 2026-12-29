@@ -1,9 +1,9 @@
 import copy from '@/copy/swipe-reply.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { swipeReplyPlayground } from '@/docs/playgrounds/swipe-reply'
-import { SwipeReplyExamples } from '@/pages/swipe-reply-examples'
-import { SwipeReplyShowcase } from '@/pages/swipe-reply-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { swipeReplyPlayground } from '@/docs/playgrounds/chat/swipe-reply'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SwipeReplyExamples } from '@/examples/chat/swipe-reply-examples'
+import { SwipeReplyShowcase } from '@/examples/chat/swipe-reply-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

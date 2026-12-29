@@ -2,9 +2,9 @@ import type { Preview } from '@storybook/react-native-web-vite'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { installThemeColors } from '@/docs/theme-document'
-import { expectOwnFocusMarks } from '@/stories/focus-marks'
-import { startWithoutPlace } from '@/stories/pretended-location'
+import { installThemeColors } from '@/docs/theme/theme-document'
+import { expectOwnFocusMarks } from '@/stories/steps/focus-marks'
+import { startWithoutPlace } from '@/stories/steps/pretended-location'
 
 installThemeColors()
 

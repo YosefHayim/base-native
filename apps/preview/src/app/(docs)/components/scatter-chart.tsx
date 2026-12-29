@@ -1,9 +1,9 @@
 import copy from '@/copy/scatter-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { scatterChartPlayground } from '@/docs/playgrounds/scatter-chart'
-import { ScatterChartExamples } from '@/pages/scatter-chart-examples'
-import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { scatterChartPlayground } from '@/docs/playgrounds/charts/scatter-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ScatterChartExamples } from '@/examples/charts/scatter-chart-examples'
+import { ScatterChartShowcase } from '@/examples/charts/scatter-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

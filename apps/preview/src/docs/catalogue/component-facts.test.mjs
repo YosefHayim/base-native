@@ -1,0 +1,75 @@
+import { execFileSync } from 'node:child_process'
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { describe, expect, test } from 'vitest'
+
+import {
+  factsFile,
+  writeComponentFacts,
+} from '../../../built-site/component-facts.mjs'
+import facts from './component-facts.json'
+
+const addCommand = fileURLToPath(
+  new URL('../../../../../packages/ui/src/add-component.mjs', import.meta.url),
+)
+
+// Copies the component into an empty app, as a person would.
+function addToEmptyApp(name) {
+  const app = mkdtempSync(join(tmpdir(), 'touchmade-facts-'))
+
+  try {
+    execFileSync(process.execPath, [addCommand, 'add', name], {
+      cwd: app,
+      stdio: 'pipe',
+    })
+
+    const folder = join(app, 'components', 'ui')
+    const files = readdirSync(folder).map(function addFolder(fileName) {
+      return join(folder, fileName)
+    })
+
+    let bytes = 0
+
+    for (const file of files) {
+      bytes += statSync(file).size
+    }
+
+    return {
+      files: files.length,
+      kilobytes: Math.round(bytes / 1024),
+      needsSvg: files.some(function drawsWithSvg(file) {
+        return readFileSync(file, 'utf8').includes("from 'react-native-svg'")
+      }),
+    }
+  } finally {
+    rmSync(app, { recursive: true })
+  }
+}
+
+function describeFacts() {
+  test.each(['button', 'date-picker', 'cart-screen'])(
+    '%s: the facts on its page are what the add command really copies',
+    function matchesTheCommand(name) {
+      const shownFacts = facts.byInstallCommand[`npx touchmade add ${name}`]
+
+      expect(shownFacts).toEqual(addToEmptyApp(name))
+    },
+  )
+
+  // Failed? Run `pnpm --filter preview facts` to count again.
+  test('the facts of every component are up to date with the kit', function isUpToDate() {
+    expect(readFileSync(factsFile, 'utf8')).toBe(writeComponentFacts())
+    // It reads every file of the kit, which takes a while on a busy computer.
+  }, 30000)
+}
+
+describe('facts about a component', describeFacts)

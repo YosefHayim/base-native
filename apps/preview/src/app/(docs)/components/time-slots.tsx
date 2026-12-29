@@ -1,9 +1,9 @@
 import copy from '@/copy/time-slots.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { timeSlotsPlayground } from '@/docs/playgrounds/time-slots'
-import { TimeSlotsExamples } from '@/pages/time-slots-examples'
-import { TimeSlotsShowcase } from '@/pages/time-slots-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { timeSlotsPlayground } from '@/docs/playgrounds/dates-and-times/time-slots'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TimeSlotsExamples } from '@/examples/dates-and-times/time-slots-examples'
+import { TimeSlotsShowcase } from '@/examples/dates-and-times/time-slots-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

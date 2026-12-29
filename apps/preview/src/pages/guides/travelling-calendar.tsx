@@ -9,10 +9,10 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import copy from '@/copy/why.json'
 import { readLanguageChoices } from '@/design-editor/languages'
-import { docsColors } from '@/docs/docs-colors'
+import { Segments } from '@/docs/component-page/segments'
 import { GuideScene } from '@/docs/guide/guide-scene'
-import { Segments } from '@/docs/segments'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 type Visitor = 'london' | 'tel-aviv' | 'at-night'
 

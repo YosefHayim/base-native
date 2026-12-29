@@ -1,9 +1,9 @@
 import copy from '@/copy/timeline.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { timelinePlayground } from '@/docs/playgrounds/timeline'
-import { TimelineExamples } from '@/pages/timeline-examples'
-import { TimelineShowcase } from '@/pages/timeline-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { timelinePlayground } from '@/docs/playgrounds/lists-and-tables/timeline'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TimelineExamples } from '@/examples/lists-and-tables/timeline-examples'
+import { TimelineShowcase } from '@/examples/lists-and-tables/timeline-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

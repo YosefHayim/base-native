@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { PhoneStage } from '../phone-stage'
+import { PhoneStage } from '@/docs/stages/phone-stage'
 
 interface ScreenCardPictureProps {
   children: ReactNode

@@ -4,11 +4,14 @@ import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/app-kit.json'
-import { CommandLine, PackageManagers } from '@/docs/command-line'
+import {
+  CommandLine,
+  PackageManagers,
+} from '@/docs/component-page/command-line'
 import {
   type PackageManager,
   writeInstallCommand,
-} from '@/docs/install-command'
+} from '@/docs/component-page/install-command'
 
 export function KitCommands({ code }: { code: string }) {
   const looks = useLooks(describeLooks)

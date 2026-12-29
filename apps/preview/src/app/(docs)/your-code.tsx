@@ -1,5 +1,5 @@
 import copy from '@/copy/your-code.json'
-import { writePageMetadata } from '@/docs/page-metadata'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
 import { YourCodeGuide } from '@/pages/guides/your-code'
 
 export function generateMetadata() {

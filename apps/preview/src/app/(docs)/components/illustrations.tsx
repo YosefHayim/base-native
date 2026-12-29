@@ -1,9 +1,9 @@
 import copy from '@/copy/illustrations.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { illustrationsPlayground } from '@/docs/playgrounds/illustrations'
-import { IllustrationsExamples } from '@/pages/illustrations-examples'
-import { IllustrationsShowcase } from '@/pages/illustrations-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { illustrationsPlayground } from '@/docs/playgrounds/illustrations/illustrations'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { IllustrationsExamples } from '@/examples/illustrations/illustrations-examples'
+import { IllustrationsShowcase } from '@/examples/illustrations/illustrations-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

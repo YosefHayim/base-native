@@ -1,9 +1,9 @@
 import copy from '@/copy/copy-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { copyButtonPlayground } from '@/docs/playgrounds/copy-button'
-import { CopyButtonExamples } from '@/pages/copy-button-examples'
-import { CopyButtonShowcase } from '@/pages/copy-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { copyButtonPlayground } from '@/docs/playgrounds/buttons/copy-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CopyButtonExamples } from '@/examples/buttons/copy-button-examples'
+import { CopyButtonShowcase } from '@/examples/buttons/copy-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

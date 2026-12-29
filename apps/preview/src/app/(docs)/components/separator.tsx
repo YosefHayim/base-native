@@ -1,9 +1,9 @@
 import copy from '@/copy/separator.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { separatorPlayground } from '@/docs/playgrounds/separator'
-import { SeparatorExamples } from '@/pages/separator-examples'
-import { SeparatorShowcase } from '@/pages/separator-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { separatorPlayground } from '@/docs/playgrounds/layout/separator'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SeparatorExamples } from '@/examples/layout/separator-examples'
+import { SeparatorShowcase } from '@/examples/layout/separator-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

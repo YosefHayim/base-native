@@ -1,10 +1,10 @@
 import copy from '@/copy/delete-account-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { deleteAccountScreenPlayground } from '@/docs/playgrounds/delete-account-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SettingsPhone } from '@/docs/settings-phone'
-import { DeleteAccountScreenExamples } from '@/pages/delete-account-screen-examples'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { deleteAccountScreenPlayground } from '@/docs/playgrounds/screens/delete-account-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SettingsPhone } from '@/docs/stages/settings-phone'
+import { DeleteAccountScreenExamples } from '@/examples/screens/delete-account-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

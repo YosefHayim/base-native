@@ -1,9 +1,9 @@
 import copy from '@/copy/slider.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sliderPlayground } from '@/docs/playgrounds/slider'
-import { SliderExamples } from '@/pages/slider-examples'
-import { SliderShowcase } from '@/pages/slider-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sliderPlayground } from '@/docs/playgrounds/sliders/slider'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SliderExamples } from '@/examples/sliders/slider-examples'
+import { SliderShowcase } from '@/examples/sliders/slider-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/masked-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { maskedFieldPlayground } from '@/docs/playgrounds/masked-field'
-import { MaskedFieldExamples } from '@/pages/masked-field-examples'
-import { MaskedFieldShowcase } from '@/pages/masked-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { maskedFieldPlayground } from '@/docs/playgrounds/fields/masked-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MaskedFieldExamples } from '@/examples/fields/masked-field-examples'
+import { MaskedFieldShowcase } from '@/examples/fields/masked-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

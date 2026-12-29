@@ -1,9 +1,9 @@
 import copy from '@/copy/ranked-list.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { rankedListPlayground } from '@/docs/playgrounds/ranked-list'
-import { RankedListExamples } from '@/pages/ranked-list-examples'
-import { RankedListShowcase } from '@/pages/ranked-list-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { rankedListPlayground } from '@/docs/playgrounds/charts/ranked-list'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RankedListExamples } from '@/examples/charts/ranked-list-examples'
+import { RankedListShowcase } from '@/examples/charts/ranked-list-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

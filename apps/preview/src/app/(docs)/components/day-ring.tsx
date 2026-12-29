@@ -1,9 +1,9 @@
 import copy from '@/copy/day-ring.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dayRingPlayground } from '@/docs/playgrounds/day-ring'
-import { DayRingExamples } from '@/pages/day-ring-examples'
-import { DayRingShowcase } from '@/pages/day-ring-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dayRingPlayground } from '@/docs/playgrounds/dates-and-times/day-ring'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DayRingExamples } from '@/examples/dates-and-times/day-ring-examples'
+import { DayRingShowcase } from '@/examples/dates-and-times/day-ring-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,15 +1,14 @@
 import type { ComponentType } from 'react'
-
+import { VoiceOrbShowcase } from '@/examples/ai/voice-orb-showcase'
+import { CandlestickChartShowcase } from '@/examples/charts/candlestick-chart-showcase'
+import { DayRingShowcase } from '@/examples/dates-and-times/day-ring-showcase'
+import { KanbanBoardShowcase } from '@/examples/lists-and-tables/kanban-board-showcase'
+import { MapStopsShowcase } from '@/examples/maps-and-places/map-stops-showcase'
+import { SeatMapShowcase } from '@/examples/maps-and-places/seat-map-showcase'
+import { AudioPlayerShowcase } from '@/examples/media/audio-player-showcase'
+import { SavingsJarShowcase } from '@/examples/play/savings-jar-showcase'
+import { DialShowcase } from '@/examples/sliders/dial-showcase'
 import { TeamPiece } from '@/home/team-piece'
-import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
-import { CandlestickChartShowcase } from '@/pages/candlestick-chart-showcase'
-import { DayRingShowcase } from '@/pages/day-ring-showcase'
-import { DialShowcase } from '@/pages/dial-showcase'
-import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
-import { MapStopsShowcase } from '@/pages/map-stops-showcase'
-import { SavingsJarShowcase } from '@/pages/savings-jar-showcase'
-import { SeatMapShowcase } from '@/pages/seat-map-showcase'
-import { VoiceOrbShowcase } from '@/pages/voice-orb-showcase'
 
 import {
   BareCard,

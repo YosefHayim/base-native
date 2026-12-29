@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import { useWindowDimensions } from 'react-native'
 
-import { topBarHeight } from '../docs-top-bar'
+import { topBarHeight } from '@/docs/shell/docs-top-bar'
 import { Sign } from '../signs/sign'
 import { cardRules } from './card-rules'
 import { type CardRoom, fitCard } from './card-size'

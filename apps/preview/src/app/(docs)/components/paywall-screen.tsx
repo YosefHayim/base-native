@@ -1,10 +1,10 @@
 import copy from '@/copy/paywall-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { paywallScreenPlayground } from '@/docs/playgrounds/paywall-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SettingsPhone } from '@/docs/settings-phone'
-import { PaywallScreenExamples } from '@/pages/paywall-screen-examples'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { paywallScreenPlayground } from '@/docs/playgrounds/screens/paywall-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SettingsPhone } from '@/docs/stages/settings-phone'
+import { PaywallScreenExamples } from '@/examples/screens/paywall-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

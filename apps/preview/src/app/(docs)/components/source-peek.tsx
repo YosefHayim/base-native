@@ -1,9 +1,9 @@
 import copy from '@/copy/source-peek.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sourcePeekPlayground } from '@/docs/playgrounds/source-peek'
-import { SourcePeekExamples } from '@/pages/source-peek-examples'
-import { SourcePeekShowcase } from '@/pages/source-peek-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sourcePeekPlayground } from '@/docs/playgrounds/ai/source-peek'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SourcePeekExamples } from '@/examples/ai/source-peek-examples'
+import { SourcePeekShowcase } from '@/examples/ai/source-peek-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,9 +1,9 @@
 import copy from '@/copy/hundred-squares.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { hundredSquaresPlayground } from '@/docs/playgrounds/hundred-squares'
-import { HundredSquaresExamples } from '@/pages/hundred-squares-examples'
-import { HundredSquaresShowcase } from '@/pages/hundred-squares-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { hundredSquaresPlayground } from '@/docs/playgrounds/charts/hundred-squares'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HundredSquaresExamples } from '@/examples/charts/hundred-squares-examples'
+import { HundredSquaresShowcase } from '@/examples/charts/hundred-squares-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

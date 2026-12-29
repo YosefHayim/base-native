@@ -1,9 +1,9 @@
 import copy from '@/copy/journey-line.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { journeyLinePlayground } from '@/docs/playgrounds/journey-line'
-import { JourneyLineExamples } from '@/pages/journey-line-examples'
-import { JourneyLineShowcase } from '@/pages/journey-line-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { journeyLinePlayground } from '@/docs/playgrounds/maps-and-places/journey-line'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { JourneyLineExamples } from '@/examples/maps-and-places/journey-line-examples'
+import { JourneyLineShowcase } from '@/examples/maps-and-places/journey-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

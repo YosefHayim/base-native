@@ -1,9 +1,9 @@
 import copy from '@/copy/grouped-bars.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { groupedBarsPlayground } from '@/docs/playgrounds/grouped-bars'
-import { GroupedBarsExamples } from '@/pages/grouped-bars-examples'
-import { GroupedBarsShowcase } from '@/pages/grouped-bars-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { groupedBarsPlayground } from '@/docs/playgrounds/charts/grouped-bars'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GroupedBarsExamples } from '@/examples/charts/grouped-bars-examples'
+import { GroupedBarsShowcase } from '@/examples/charts/grouped-bars-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

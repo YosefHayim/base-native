@@ -1,9 +1,9 @@
 import copy from '@/copy/featured-icon.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { featuredIconPlayground } from '@/docs/playgrounds/featured-icon'
-import { FeaturedIconExamples } from '@/pages/featured-icon-examples'
-import { FeaturedIconShowcase } from '@/pages/featured-icon-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { featuredIconPlayground } from '@/docs/playgrounds/icons/featured-icon'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FeaturedIconExamples } from '@/examples/icons/featured-icon-examples'
+import { FeaturedIconShowcase } from '@/examples/icons/featured-icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
