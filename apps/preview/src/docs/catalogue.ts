@@ -173,6 +173,7 @@ export type CatalogueHref =
   | '/components/reorder-list'
   | '/components/streak-map'
   | '/components/day-agenda'
+  | '/components/task-to-hour'
   | '/components/tape-measure'
   | '/components/day-ring'
   | '/components/seat-map'
@@ -559,6 +560,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Reorder list', '/components/reorder-list'),
   createLiveCard('Streak map', '/components/streak-map'),
   createLiveCard('Day agenda', '/components/day-agenda'),
+  createLiveCard('Task to hour', '/components/task-to-hour'),
   createLiveCard('Tape measure', '/components/tape-measure'),
   createLiveCard('Day ring', '/components/day-ring'),
   createLiveCard('Seat map', '/components/seat-map'),

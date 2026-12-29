@@ -187,6 +187,11 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     moving: readKitShapes('flame'),
     movement: growFrom({ x: 12, y: 20 }),
   },
+  'task-to-hour': {
+    still: [line('M12 4.5h9M12 12h9M12 19.5h9')],
+    moving: [box({ x: 3, y: 8.25, width: 12, height: 7.5, corner: 2 })],
+    movement: arriveFrom({ x: -6, y: -5 }),
+  },
   'day-agenda': {
     still: [
       line('M3 4.5h2M8.5 4.5H21'),

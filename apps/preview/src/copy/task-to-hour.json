@@ -1,0 +1,120 @@
+{
+  "title": "Task to hour",
+  "description": "Open tasks on paper slips beside a day. Lift one over the day and a gap opens under it with the time, and it lands with its length.",
+  "showcaseTitle": "Plan your Tuesday",
+  "showcaseTasks": [
+    { "id": "invoice", "title": "Send the March invoices", "minutes": 45 },
+    { "id": "dentist", "title": "Call the dentist", "minutes": 15 },
+    { "id": "portfolio", "title": "Photos for the portfolio", "minutes": 90 },
+    { "id": "standup", "title": "Team call", "minutes": 30, "from": 570 },
+    { "id": "review", "title": "Review with Inês", "minutes": 60, "from": 660 }
+  ],
+  "placeTitle": "List and day",
+  "placeNote": "With room for both, the list stands beside the day. On a phone it is a tray above it that keeps its height, so the day never jumps.",
+  "wideName": "Beside the day",
+  "wideApi": "defaultTasks={tasks}\nnow={552}",
+  "phoneName": "A day that scrolls in itself",
+  "phoneApi": "dayHeight={300}",
+  "fullName": "A full day",
+  "fullApi": "onTaskChange={saveTask}",
+  "fullTasks": [
+    { "id": "market", "title": "Market stall", "minutes": 120, "from": 540 },
+    { "id": "delivery", "title": "Delivery", "minutes": 60, "from": 570 },
+    { "id": "lunch", "title": "Lunch with Rui", "minutes": 60, "from": 660 },
+    { "id": "orders", "title": "Pack the orders", "minutes": 60, "from": 720 }
+  ],
+  "wordsTitle": "Words and pauses",
+  "wordsNote": "labels replaces the words and formatTime the hours. disabled keeps the day as it is.",
+  "hebrewName": "From right to left",
+  "hebrewApi": "labels={hebrewWords}",
+  "hebrewTasks": [
+    { "id": "bank", "title": "להתקשר לבנק", "minutes": 30 },
+    { "id": "gift", "title": "לקנות מתנה לנועה", "minutes": 60 },
+    { "id": "swim", "title": "שחייה", "minutes": 45, "from": 570 }
+  ],
+  "longName": "Long names, turned off",
+  "longApi": "disabled",
+  "longTasks": [
+    {
+      "id": "insurance",
+      "title": "Compare the three insurance offers for the workshop before the old contract renews itself",
+      "minutes": 150
+    },
+    {
+      "id": "nameplate",
+      "title": "Donaudampfschifffahrtsgesellschaft",
+      "minutes": 30,
+      "from": 600
+    }
+  ],
+  "installCommand": "npx touchmade add task-to-hour",
+  "manualImport": "import { TaskToHour } from 'touchmade/task-to-hour'",
+  "codeSample": "import { useState } from 'react'\nimport { type HourTask, TaskToHour } from 'touchmade/task-to-hour'\n\nconst openTasks: HourTask[] = [\n  { id: 'invoice', title: 'Send the March invoices', minutes: 45 },\n  { id: 'standup', title: 'Team call', minutes: 30, from: 570 },\n]\n\nexport function PlanMyDay() {\n  const [tasks, setTasks] = useState(openTasks)\n\n  function saveTask(changedTask: HourTask) {\n    const nextTasks = tasks.map(function pickTask(task) {\n      if (task.id == changedTask.id) {\n        return changedTask\n      }\n\n      return task\n    })\n\n    setTasks(nextTasks)\n  }\n\n  return (\n    <TaskToHour\n      fromHour={9}\n      now={552}\n      onTaskChange={saveTask}\n      tasks={tasks}\n      toHour={17}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "tasks",
+      "kind": "HourTask[]",
+      "notes": "All tasks, when your app holds them. Each has an id, a title and its minutes. from is when it begins, in minutes after midnight, so 9:30 is 570. Without from it waits in the list. A variant (default or primary) is extra."
+    },
+    {
+      "name": "defaultTasks",
+      "kind": "HourTask[]",
+      "notes": "The tasks at the start, when the control holds them. None by default."
+    },
+    {
+      "name": "onTaskChange",
+      "kind": "(task: HourTask) => void",
+      "notes": "Runs once when a task got an hour, another length, or went back to the list. Then from is null. Without it, tasks your app holds stay where they are."
+    },
+    {
+      "name": "fromHour",
+      "kind": "number",
+      "notes": "The hour the day begins. No task can start earlier. Default 8."
+    },
+    {
+      "name": "toHour",
+      "kind": "number",
+      "notes": "The hour the day ends. No task can end later. Default 18."
+    },
+    {
+      "name": "now",
+      "kind": "number",
+      "notes": "The time now, in minutes after midnight. Draws the line for now, and a pressed task looks for a free hour after it. No line by default."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "The minutes a task snaps to. Default 15."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How high an hour is: 60, 80 or 96. Default md."
+    },
+    {
+      "name": "dayHeight",
+      "kind": "number",
+      "notes": "Lets the day scroll in itself at this height, so the list stays in sight. Use it in a phone app, where only this lets a dragged task reach hours below the screen. The whole day by default."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minute: number) => string",
+      "notes": "Writes a time. Default 9:30."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<TaskToHourWords>",
+      "notes": "Your own words for the list, the hint, the empty list and the lengths. Default in English."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps every task where it is. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

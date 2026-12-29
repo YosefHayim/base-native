@@ -300,6 +300,7 @@ import { tabsPlayground } from './playgrounds/tabs'
 import { tagPlayground } from './playgrounds/tag'
 import { tagsInputPlayground } from './playgrounds/tags-input'
 import { tapeMeasurePlayground } from './playgrounds/tape-measure'
+import { taskToHourPlayground } from './playgrounds/task-to-hour'
 import { tearTicketPlayground } from './playgrounds/tear-ticket'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
@@ -395,6 +396,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/credit-card': creditCardPlayground,
   '/components/date-picker': datePickerPlayground,
   '/components/day-agenda': dayAgendaPlayground,
+  '/components/task-to-hour': taskToHourPlayground,
   '/components/day-ring': dayRingPlayground,
   '/components/departure-board': departureBoardPlayground,
   '/components/developing-photo': developingPhotoPlayground,

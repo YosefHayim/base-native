@@ -358,7 +358,7 @@
     },
     "npx touchmade add day-agenda": {
       "files": 23,
-      "kilobytes": 110,
+      "kilobytes": 116,
       "needsSvg": false
     },
     "npx touchmade add day-ring": {
@@ -473,7 +473,7 @@
     },
     "npx touchmade add event-calendar": {
       "files": 90,
-      "kilobytes": 457,
+      "kilobytes": 458,
       "needsSvg": true
     },
     "npx touchmade add expanding-card": {
@@ -1505,6 +1505,11 @@
       "files": 27,
       "kilobytes": 120,
       "needsSvg": true
+    },
+    "npx touchmade add task-to-hour": {
+      "files": 34,
+      "kilobytes": 175,
+      "needsSvg": false
     },
     "npx touchmade add tear-ticket": {
       "files": 26,
