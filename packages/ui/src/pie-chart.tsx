@@ -125,9 +125,8 @@ function PieChartSlices({ slices }: PieChartSlicesProps) {
 
 function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
   const design = useDesign()
-  const isHidden = isVisible == false
 
-  if (isHidden) {
+  if (isVisible == false) {
     return null
   }
 
@@ -191,9 +190,8 @@ function showLegendRow(slice: DrawnSlice | null) {
 
 function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
   const looks = useLooks(describeLooks)
-  const isHidden = isVisible == false
 
-  if (isHidden) {
+  if (isVisible == false) {
     return null
   }
 
@@ -244,9 +242,6 @@ export function PieChart({
   const turns = readSliceAngles(moment.shares)
   const chartLabel = readChartLabel(slices)
 
-  const isLabeled = layout == 'labeled'
-  const isLegend = layout == 'legend'
-
   function drawSlice(turn: SliceTurn, sliceIndex: number): DrawnSlice {
     const slice = slices[sliceIndex] ?? {
       name: `gone-${sliceIndex}`,
@@ -292,12 +287,15 @@ export function PieChart({
           {isMeasured && (
             <Svg height={side} width={side}>
               <PieChartSlices slices={drawnSlices} />
-              <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
+              <PieChartNames
+                isVisible={layout == 'labeled'}
+                slices={drawnSlices}
+              />
             </Svg>
           )}
         </View>
 
-        <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
+        <PieChartLegend isVisible={layout == 'legend'} slices={drawnSlices} />
       </View>
     </Entrance>
   )
@@ -405,9 +403,8 @@ function readArcCommand(arc: ArcCommand): string {
 function readLargeArcFlag(startDegrees: number, endDegrees: number): 0 | 1 {
   const sweep = endDegrees - startDegrees
   const halfTurnDegrees = 180
-  const isLargeArc = sweep > halfTurnDegrees
 
-  if (isLargeArc) {
+  if (sweep > halfTurnDegrees) {
     return 1
   }
 
@@ -518,16 +515,13 @@ function readDonutSlicePath(slice: SliceGeometry): string {
 function readSlicePath(slice: SliceGeometry): string {
   const sweep = slice.endDegrees - slice.startDegrees
 
-  const isEmptySweep = sweep == 0
-
-  if (isEmptySweep) {
+  if (sweep == 0) {
     return ''
   }
 
   const fullTurnDegrees = 360
-  const isFullTurn = sweep >= fullTurnDegrees
 
-  if (isFullTurn) {
+  if (sweep >= fullTurnDegrees) {
     return readClosedRingPath(slice)
   }
 
@@ -583,9 +577,7 @@ function readChartSide(layout: PieChartLayout): number {
   const pieSide = 240
   const labeledSide = 340
 
-  const isLabeled = layout == 'labeled'
-
-  if (isLabeled) {
+  if (layout == 'labeled') {
     return labeledSide
   }
 
@@ -595,9 +587,7 @@ function readChartSide(layout: PieChartLayout): number {
 function readOuterRadius(layout: PieChartLayout, side: number): number {
   const halfSide = side / 2
 
-  const isLabeled = layout == 'labeled'
-
-  if (isLabeled) {
+  if (layout == 'labeled') {
     const labelMargin = 56
 
     return halfSide - labelGap - labelMargin
@@ -609,9 +599,7 @@ function readOuterRadius(layout: PieChartLayout, side: number): number {
 }
 
 function readInnerRadius(layout: PieChartLayout, outerRadius: number): number {
-  const isDonut = layout == 'donut'
-
-  if (isDonut) {
+  if (layout == 'donut') {
     return outerRadius / 2
   }
 
@@ -711,9 +699,7 @@ export function readBoxSpan(
 export function readSliceAngles(amounts: readonly number[]): SliceTurn[] {
   const total = amounts.reduce(addAmount, 0)
 
-  const isTotalEmpty = total == 0
-
-  if (isTotalEmpty) {
+  if (total == 0) {
     return []
   }
 

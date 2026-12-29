@@ -179,9 +179,8 @@ function wrapStep(nextIndex: number, node: ReactNode): StampPass {
 
 function ChoiceMark({ isChosen }: ChoiceMarkProps) {
   const looks = useLooks(describeLooks)
-  const isMarkHidden = isChosen == false
 
-  if (isMarkHidden) {
+  if (isChosen == false) {
     return (
       <View style={looks.markSlot}>
         <View style={looks.emptyMark} />
@@ -198,9 +197,8 @@ function ChoiceMark({ isChosen }: ChoiceMarkProps) {
 
 function ActionWords({ children, tone }: ActionWordsProps) {
   const looks = useLooks(describeLooks)
-  const isWords = typeof children == 'string'
 
-  if (isWords) {
+  if (typeof children == 'string') {
     const wordsLook = pickActionWordsLook(tone, looks)
 
     return <Text style={wordsLook}>{children}</Text>
@@ -275,9 +273,7 @@ export function Questionnaire({ children, style }: QuestionnaireProps) {
 
   function showEarlierStep() {
     function moveEarlier(currentIndex: number) {
-      const isFirst = currentIndex == 0
-
-      if (isFirst) {
+      if (currentIndex == 0) {
         return currentIndex
       }
 
@@ -290,9 +286,8 @@ export function Questionnaire({ children, style }: QuestionnaireProps) {
   function showLaterStep() {
     function moveLater(currentIndex: number) {
       const lastIndex = stepCount - 1
-      const isLast = currentIndex >= lastIndex
 
-      if (isLast) {
+      if (currentIndex >= lastIndex) {
         return currentIndex
       }
 
@@ -345,9 +340,7 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
 
   useEffect(
     function fadeStepIn() {
-      const isStepHidden = isCurrentStep == false
-
-      if (isStepHidden) {
+      if (isCurrentStep == false) {
         opacity.setValue(0)
         slide.setValue(STEP_SLIDE_DISTANCE)
         return
@@ -499,9 +492,8 @@ export function QuestionnaireError({
   style,
 }: QuestionnaireErrorProps) {
   const looks = useLooks(describeLooks)
-  const isChildrenMissing = children == null
 
-  if (isChildrenMissing) {
+  if (children == null) {
     return null
   }
 
@@ -523,7 +515,6 @@ export function QuestionnairePrevious({
   style,
 }: QuestionnaireActionProps) {
   const shared = useQuestionnaireShare()
-  const isFirstStep = shared.stepIndex == 0
 
   function handlePreviousPress() {
     shared.showEarlierStep()
@@ -532,7 +523,7 @@ export function QuestionnairePrevious({
 
   return (
     <ActionButton
-      isDisabled={isFirstStep}
+      isDisabled={shared.stepIndex == 0}
       style={style}
       tone="outline"
       onPress={handlePreviousPress}
@@ -548,9 +539,8 @@ export function QuestionnaireSkip({
   style,
 }: QuestionnaireActionProps) {
   const shared = useQuestionnaireShare()
-  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
 
-  if (isLastStep) {
+  if (readIsLastStep(shared.stepIndex, shared.stepCount)) {
     return null
   }
 
@@ -572,9 +562,8 @@ export function QuestionnaireNext({
   style,
 }: QuestionnaireActionProps) {
   const shared = useQuestionnaireShare()
-  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
 
-  if (isLastStep) {
+  if (readIsLastStep(shared.stepIndex, shared.stepCount)) {
     return null
   }
 
@@ -596,9 +585,8 @@ export function QuestionnaireSubmit({
   style,
 }: QuestionnaireActionProps) {
   const shared = useQuestionnaireShare()
-  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
 
-  if (isLastStep == false) {
+  if (readIsLastStep(shared.stepIndex, shared.stepCount) == false) {
     return null
   }
 
@@ -612,7 +600,6 @@ export function QuestionnaireSubmit({
     </ActionButton>
   )
 }
-const HAIRLINE_WIDTH = 1
 const LABEL_WEIGHT = '500' as const
 const TITLE_WEIGHT = '600' as const
 
@@ -652,7 +639,7 @@ function describeLooks(design: Design) {
       minHeight: design.controlHeight,
       paddingVertical: design.actionGap,
       paddingHorizontal: design.fieldPaddingHorizontal,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       overflow: 'hidden',
@@ -677,7 +664,7 @@ function describeLooks(design: Design) {
       width: 16,
       height: 16,
       borderRadius: 8,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.emptyControl,
     },
     choiceChosen: {
@@ -709,7 +696,7 @@ function describeLooks(design: Design) {
       width: '100%',
       height: design.controlHeight,
       paddingHorizontal: design.fieldPaddingHorizontal,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       backgroundColor: design.background,
@@ -735,7 +722,7 @@ function describeLooks(design: Design) {
     },
     outlinePlate: {
       backgroundColor: design.background,
-      borderWidth: HAIRLINE_WIDTH,
+      borderWidth: 1,
       borderColor: design.border,
     },
     outlinePressed: {
@@ -779,9 +766,8 @@ function stampElementChildren(
   nextIndex: number,
 ): StampPass {
   const nested = node.props.children
-  const isNestedMissing = nested == null
 
-  if (isNestedMissing) {
+  if (nested == null) {
     return {
       nextIndex,
       stamped: node,
@@ -801,9 +787,7 @@ function stampElement(
   node: ReactElement<{ children?: ReactNode }>,
   nextIndex: number,
 ): StampPass {
-  const isStep = node.type == QuestionnaireItem
-
-  if (isStep) {
+  if (node.type == QuestionnaireItem) {
     return wrapStep(nextIndex, node)
   }
 
@@ -822,19 +806,14 @@ function stampNode(node: ReactNode, nextIndex: number): StampPass {
 }
 
 function readStampedChildren(stampedList: ReactNode[]): ReactNode {
-  const isEmpty = stampedList.length == 0
-
-  if (isEmpty) {
+  if (stampedList.length == 0) {
     return null
   }
 
-  const isSingle = stampedList.length == 1
-
-  if (isSingle) {
+  if (stampedList.length == 1) {
     const onlyChild = stampedList[0]
-    const isOnlyChildMissing = onlyChild == null
 
-    if (isOnlyChildMissing) {
+    if (onlyChild == null) {
       return null
     }
 
@@ -871,9 +850,8 @@ function readStoredAnswer(
   answeredStep: number,
 ): string | null {
   const stored = answers[answeredStep]
-  const isMissing = stored == null
 
-  if (isMissing) {
+  if (stored == null) {
     return null
   }
 
@@ -881,9 +859,7 @@ function readStoredAnswer(
 }
 
 function readIsLastStep(stepIndex: number, stepCount: number): boolean {
-  const isThereNoStep = stepCount == 0
-
-  if (isThereNoStep) {
+  if (stepCount == 0) {
     return false
   }
 
@@ -915,15 +891,11 @@ function readProgressText(
   stepIndex: number,
   stepCount: number,
 ): ReactNode {
-  const isPatternMissing = pattern == null
-
-  if (isPatternMissing) {
+  if (pattern == null) {
     return readCountedSteps(stepIndex, stepCount)
   }
 
-  const isPatternText = typeof pattern == 'string'
-
-  if (isPatternText) {
+  if (typeof pattern == 'string') {
     return fillProgressPattern(pattern, stepIndex, stepCount)
   }
 
@@ -931,9 +903,7 @@ function readProgressText(
 }
 
 function callPress(onPress: (() => void) | undefined) {
-  const isThereNoPress = onPress == null
-
-  if (isThereNoPress) {
+  if (onPress == null) {
     return
   }
 
@@ -966,9 +936,7 @@ function playStepEntrance({
 }
 
 function readChosenFill(isChosen: boolean): number {
-  const isAccent = isChosen
-
-  if (isAccent) {
+  if (isChosen) {
     return 1
   }
 
@@ -1010,15 +978,11 @@ function pickOutlinePressLook(
   plate: OutlinePress,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isBlocked = plate.isDisabled
-
-  if (isBlocked) {
+  if (plate.isDisabled) {
     return [looks.action, looks.outlinePlate, looks.disabled, plate.style]
   }
 
-  const isPressed = plate.isPressed
-
-  if (isPressed) {
+  if (plate.isPressed) {
     return [looks.action, looks.outlinePressed, plate.style]
   }
 
@@ -1030,9 +994,7 @@ function pickPrimaryPressLook(
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {
-  const isPlatePressed = isPressed
-
-  if (isPlatePressed) {
+  if (isPressed) {
     return [looks.action, looks.primaryPressed, style]
   }
 
@@ -1053,9 +1015,7 @@ function includeTyped(
   writing: QuestionnaireWriting,
   typed: string | undefined,
 ): QuestionnaireWriting {
-  const isTypedMissing = typed == null
-
-  if (isTypedMissing) {
+  if (typed == null) {
     return writing
   }
 
@@ -1069,9 +1029,7 @@ function includeChange(
   writing: QuestionnaireWriting,
   onChangeText: ((typed: string) => void) | undefined,
 ): QuestionnaireWriting {
-  const isChangeMissing = onChangeText == null
-
-  if (isChangeMissing) {
+  if (onChangeText == null) {
     return writing
   }
 
@@ -1085,9 +1043,7 @@ function includePlaceholder(
   writing: QuestionnaireWriting,
   placeholder: string | undefined,
 ): QuestionnaireWriting {
-  const isPlaceholderMissing = placeholder == null
-
-  if (isPlaceholderMissing) {
+  if (placeholder == null) {
     return writing
   }
 
@@ -1099,9 +1055,8 @@ function includePlaceholder(
 
 function useQuestionnaireShare(): QuestionnaireShare {
   const shared = useContext(QuestionnaireShareSlot)
-  const isMissingShare = shared == null
 
-  if (isMissingShare) {
+  if (shared == null) {
     throw new Error('Questionnaire parts must sit inside Questionnaire')
   }
 
@@ -1110,9 +1065,8 @@ function useQuestionnaireShare(): QuestionnaireShare {
 
 function useStepIndex(): number {
   const stepIndex = useContext(QuestionnaireStepSlot)
-  const isMissingStep = stepIndex == null
 
-  if (isMissingStep) {
+  if (stepIndex == null) {
     throw new Error(
       'Questionnaire step parts must sit inside QuestionnaireItem',
     )

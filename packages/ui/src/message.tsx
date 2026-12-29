@@ -81,9 +81,7 @@ interface MessageReactionProps {
 }
 
 function StringChild({ children, look }: StringChildProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
+  if (typeof children == 'string') {
     return <Text style={look}>{children}</Text>
   }
 

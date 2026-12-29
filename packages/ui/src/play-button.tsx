@@ -116,7 +116,6 @@ export function PlayButton({
   const side = readPlayButtonSide(size)
   const radius = side / 2
   const press = onPress ?? null
-  const hasPress = press != null
   const plate = {
     width: side,
     height: side,
@@ -136,7 +135,7 @@ export function PlayButton({
     return plate
   }
 
-  if (hasPress) {
+  if (press != null) {
     return (
       <Entrance preset={entrance} style={[frame, style]}>
         <Pressable

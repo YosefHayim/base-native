@@ -27,9 +27,8 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
 
   for (let y = 0; y < modules.dark.length; y += 1) {
     const line = modules.dark[y]
-    const isLineMissing = line == null
 
-    if (isLineMissing) {
+    if (line == null) {
       continue
     }
 
@@ -124,9 +123,8 @@ const UTF8_PAYLOAD_MASK = 0x3f
 
 function readOctet(octets: readonly number[], index: number): number {
   const found = octets[index]
-  const isMissing = found == null
 
-  if (isMissing) {
+  if (found == null) {
     throw new Error('qr octet index is outside the list')
   }
 
@@ -139,16 +137,14 @@ function readCell(
   y: number,
 ): boolean {
   const line = grid[y]
-  const isLineMissing = line == null
 
-  if (isLineMissing) {
+  if (line == null) {
     throw new Error('qr line is outside the symbol')
   }
 
   const cell = line[x]
-  const isCellMissing = cell == null
 
-  if (isCellMissing) {
+  if (cell == null) {
     throw new Error('qr column is outside the symbol')
   }
 
@@ -157,9 +153,8 @@ function readCell(
 
 function writeCell(grid: boolean[][], spot: ModuleSpot) {
   const line = grid[spot.y]
-  const isLineMissing = line == null
 
-  if (isLineMissing) {
+  if (line == null) {
     throw new Error('qr line is outside the symbol')
   }
 
@@ -208,9 +203,8 @@ function copyGrid(grid: QrGrid): QrGrid {
 
 function readVersionTable(table: readonly number[], version: number): number {
   const found = readOctet(table, version)
-  const isIllegal = found < 0
 
-  if (isIllegal) {
+  if (found < 0) {
     throw new Error('qr version is outside the table')
   }
 
@@ -250,9 +244,8 @@ function readMessageCodewordCount(version: number): number {
 function readCountBitLength(version: number): number {
   const smallCountBits = 8
   const largeCountBits = 16
-  const isSmall = version <= 9
 
-  if (isSmall) {
+  if (version <= 9) {
     return smallCountBits
   }
 
@@ -274,9 +267,7 @@ function readVersion(octetCount: number): number {
   const maxVersion = 40
 
   for (let version = 1; version <= maxVersion; version += 1) {
-    const isFit = readFits(octetCount, version)
-
-    if (isFit) {
+    if (readFits(octetCount, version)) {
       return version
     }
   }
@@ -323,9 +314,8 @@ function readUtf8Octets(text: string): number[] {
 
   for (const symbol of text) {
     const code = symbol.codePointAt(0)
-    const isCodeMissing = code == null
 
-    if (isCodeMissing) {
+    if (code == null) {
       continue
     }
 
@@ -381,9 +371,7 @@ function readErrorDivisor(degree: number): number[] {
 
       coefficients[index] = multiplyOctets(current, root)
 
-      const hasNext = index + 1 < coefficients.length
-
-      if (hasNext) {
+      if (index + 1 < coefficients.length) {
         const next = readOctet(coefficients, index + 1)
         const updated = readOctet(coefficients, index)
 
@@ -405,9 +393,8 @@ function readErrorRemainder(
 
   for (const octet of message) {
     const lead = remainder.shift()
-    const isLeadMissing = lead == null
 
-    if (isLeadMissing) {
+    if (lead == null) {
       throw new Error('qr remainder is empty')
     }
 
@@ -479,9 +466,8 @@ function appendErrorCorrection(
 
   const interleaved: number[] = []
   const firstBlock = blocks[0]
-  const isFirstMissing = firstBlock == null
 
-  if (isFirstMissing) {
+  if (firstBlock == null) {
     throw new Error('qr block list is empty')
   }
 
@@ -499,9 +485,8 @@ function appendErrorCorrection(
       }
 
       const block = blocks[blockIndex]
-      const isBlockMissing = block == null
 
-      if (isBlockMissing) {
+      if (block == null) {
         throw new Error('qr block is missing')
       }
 
@@ -566,16 +551,14 @@ function encodeMessage(octets: readonly number[], version: number): number[] {
   const fullTerminator = 4
   const isRoomSmall = room < fullTerminator
   const terminator = isRoomSmall ? room : fullTerminator
-  const isTerminatorNeeded = terminator > 0
 
-  if (isTerminatorNeeded) {
+  if (terminator > 0) {
     appendBits(bits, terminator, 0)
   }
 
   const remainder = bits.length % octetBitCount
-  const isUnaligned = remainder != 0
 
-  if (isUnaligned) {
+  if (remainder != 0) {
     appendBits(bits, octetBitCount - remainder, 0)
   }
 
@@ -583,9 +566,7 @@ function encodeMessage(octets: readonly number[], version: number): number[] {
   let padToggle = 0
 
   while (packed.length < capacity) {
-    const isFirstPad = padToggle == 0
-
-    if (isFirstPad) {
+    if (padToggle == 0) {
       packed.push(0xec)
     } else {
       packed.push(0x11)
@@ -598,21 +579,15 @@ function encodeMessage(octets: readonly number[], version: number): number[] {
 }
 
 function readIsOutside(side: number, x: number, y: number): boolean {
-  const isXLow = x < 0
-
-  if (isXLow) {
+  if (x < 0) {
     return true
   }
 
-  const isYLow = y < 0
-
-  if (isYLow) {
+  if (y < 0) {
     return true
   }
 
-  const isXHigh = x >= side
-
-  if (isXHigh) {
+  if (x >= side) {
     return true
   }
 
@@ -644,9 +619,8 @@ function drawFinder(grid: QrGrid, centerX: number, centerY: number) {
       const distance = Math.max(Math.abs(offsetX), Math.abs(offsetY))
       const x = centerX + offsetX
       const y = centerY + offsetY
-      const isOutside = readIsOutside(side, x, y)
 
-      if (isOutside) {
+      if (readIsOutside(side, x, y)) {
         continue
       }
 
@@ -692,9 +666,7 @@ interface AlignmentSpot {
 }
 
 function readIsTopLeft(spot: AlignmentSpot): boolean {
-  const isLeft = spot.xIndex == 0
-
-  if (isLeft == false) {
+  if (spot.xIndex != 0) {
     return false
   }
 
@@ -702,9 +674,7 @@ function readIsTopLeft(spot: AlignmentSpot): boolean {
 }
 
 function readIsBottomLeft(spot: AlignmentSpot): boolean {
-  const isLeft = spot.xIndex == 0
-
-  if (isLeft == false) {
+  if (spot.xIndex != 0) {
     return false
   }
 
@@ -712,9 +682,7 @@ function readIsBottomLeft(spot: AlignmentSpot): boolean {
 }
 
 function readIsTopRight(spot: AlignmentSpot): boolean {
-  const isTop = spot.yIndex == 0
-
-  if (isTop == false) {
+  if (spot.yIndex != 0) {
     return false
   }
 
@@ -722,15 +690,11 @@ function readIsTopRight(spot: AlignmentSpot): boolean {
 }
 
 function readIsFinderAlignment(spot: AlignmentSpot): boolean {
-  const isTopLeft = readIsTopLeft(spot)
-
-  if (isTopLeft) {
+  if (readIsTopLeft(spot)) {
     return true
   }
 
-  const isBottomLeft = readIsBottomLeft(spot)
-
-  if (isBottomLeft) {
+  if (readIsBottomLeft(spot)) {
     return true
   }
 
@@ -738,9 +702,7 @@ function readIsFinderAlignment(spot: AlignmentSpot): boolean {
 }
 
 function readAlignmentCenters(version: number, side: number): number[] {
-  const isVersionOne = version == 1
-
-  if (isVersionOne) {
+  if (version == 1) {
     return []
   }
 
@@ -804,9 +766,8 @@ function readBit(packed: number, index: number): boolean {
 
 function readMaskBits(mask: QrMask): number {
   const bits = qrMasks[mask]
-  const isMissing = bits == null
 
-  if (isMissing) {
+  if (bits == null) {
     throw new Error('qr mask is missing')
   }
 
@@ -938,9 +899,7 @@ function drawCodewords(grid: QrGrid, codewords: readonly number[]) {
           continue
         }
 
-        const isPastEnd = bitIndex >= bitCount
-
-        if (isPastEnd) {
+        if (bitIndex >= bitCount) {
           continue
         }
 
@@ -1004,9 +963,7 @@ function applyMask(grid: QrGrid, mask: QrMask) {
         continue
       }
 
-      const shouldInvert = readMaskInvert(mask, x, y)
-
-      if (shouldInvert == false) {
+      if (readMaskInvert(mask, x, y) == false) {
         continue
       }
 
@@ -1019,10 +976,9 @@ function applyMask(grid: QrGrid, mask: QrMask) {
 
 function pushRun(history: number[], runLength: number, side: number) {
   const first = readOctet(history, 0)
-  const isFirstEmpty = first == 0
   let stored = runLength
 
-  if (isFirstEmpty) {
+  if (first == 0) {
     stored += side
   }
 
@@ -1032,33 +988,24 @@ function pushRun(history: number[], runLength: number, side: number) {
 
 function readFinderPatternScore(history: readonly number[]): number {
   const core = readOctet(history, 1)
-  const isCoreEmpty = core <= 0
 
-  if (isCoreEmpty) {
+  if (core <= 0) {
     return 0
   }
 
-  const isSecond = readOctet(history, 2) == core
-
-  if (isSecond == false) {
+  if (readOctet(history, 2) != core) {
     return 0
   }
 
-  const isThird = readOctet(history, 3) == core * 3
-
-  if (isThird == false) {
+  if (readOctet(history, 3) != core * 3) {
     return 0
   }
 
-  const isFourth = readOctet(history, 4) == core
-
-  if (isFourth == false) {
+  if (readOctet(history, 4) != core) {
     return 0
   }
 
-  const isFifth = readOctet(history, 5) == core
-
-  if (isFifth == false) {
+  if (readOctet(history, 5) != core) {
     return 0
   }
 
@@ -1066,22 +1013,15 @@ function readFinderPatternScore(history: readonly number[]): number {
   const first = readOctet(history, 0)
   const sixth = readOctet(history, 6)
   let score = 0
-  const isLeftWide = first >= wide
 
-  if (isLeftWide) {
-    const isRightCore = sixth >= core
-
-    if (isRightCore) {
+  if (first >= wide) {
+    if (sixth >= core) {
       score += 1
     }
   }
 
-  const isRightWide = sixth >= wide
-
-  if (isRightWide) {
-    const isLeftCore = first >= core
-
-    if (isLeftCore) {
+  if (sixth >= wide) {
+    if (first >= core) {
       score += 1
     }
   }
@@ -1119,20 +1059,14 @@ function readLinePenalty(cells: readonly boolean[], side: number): number {
   const history = [0, 0, 0, 0, 0, 0, 0]
 
   for (const isDark of cells) {
-    const isSame = isDark == runIsDark
-
-    if (isSame) {
+    if (isDark == runIsDark) {
       runLength += 1
 
-      const isFive = runLength == 5
-
-      if (isFive) {
+      if (runLength == 5) {
         score += adjacentRunPenalty
       }
 
-      const isLonger = runLength > 5
-
-      if (isLonger) {
+      if (runLength > 5) {
         score += 1
       }
 
@@ -1175,15 +1109,12 @@ function readColumn(modules: boolean[][], x: number): boolean[] {
 
 function readIsSameBlock(modules: boolean[][], x: number, y: number): boolean {
   const color = readCell(modules, x, y)
-  const isRightDifferent = readCell(modules, x + 1, y) != color
 
-  if (isRightDifferent) {
+  if (readCell(modules, x + 1, y) != color) {
     return false
   }
 
-  const isBelowDifferent = readCell(modules, x, y + 1) != color
-
-  if (isBelowDifferent) {
+  if (readCell(modules, x, y + 1) != color) {
     return false
   }
 
@@ -1206,9 +1137,8 @@ function readBalancePenalty(modules: boolean[][]): number {
   const total = side * side
   const difference = Math.abs(darkCount * 20 - total * balanceUnit)
   const bands = Math.ceil(difference / total) - 1
-  const isNegative = bands < 0
 
-  if (isNegative) {
+  if (bands < 0) {
     return 0
   }
 
@@ -1232,9 +1162,7 @@ function readPenalty(modules: boolean[][]): number {
 
   for (let y = 0; y < last; y += 1) {
     for (let x = 0; x < last; x += 1) {
-      const isBlock = readIsSameBlock(modules, x, y)
-
-      if (isBlock) {
+      if (readIsSameBlock(modules, x, y)) {
         score += blockPenalty
       }
     }
@@ -1256,9 +1184,8 @@ function readChosenModules(grid: QrGrid): boolean[][] {
     drawFormatBits(candidate, mask)
 
     const score = readPenalty(candidate.modules)
-    const isBetter = score < bestScore
 
-    if (isBetter) {
+    if (score < bestScore) {
       bestModules = candidate.modules
       bestScore = score
     }

@@ -73,15 +73,11 @@ interface NativeSelectProps {
 }
 
 function PlainWords({ children, style }: PlainWordsProps) {
-  const isMissing = children == null
-
-  if (isMissing) {
+  if (children == null) {
     return null
   }
 
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
+  if (typeof children == 'string') {
     return <Text style={style}>{children}</Text>
   }
 
@@ -98,7 +94,6 @@ export function NativeSelectOption({
   const share = useNativeSelectShare()
   const isSelected = share.selectedChoice == choice
   const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
-  const selectedLook = pickSelectedLook(isSelected, looks)
 
   function handleOptionPress() {
     share.choose(choice)
@@ -111,7 +106,7 @@ export function NativeSelectOption({
       isChosen={isSelected}
       onPress={handleOptionPress}
       role="option"
-      style={[selectedLook, style]}
+      style={[isSelected && looks.rowSelected, style]}
     >
       <PlainWords style={looks.optionWords}>{children}</PlainWords>
     </PanelRow>
@@ -156,17 +151,13 @@ export function NativeSelect({
   )
   const chosenLabel = readChosenLabel(children, selectedChoice)
   const sizeLook = pickSizeLook(size, looks)
-  const borderLook = pickBorderLook(invalid, looks)
-  const blockedLook = pickBlockedLook(disabled, looks)
 
   function closeList() {
     setIsListOpen(false)
   }
 
   function handleTriggerPress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
+    if (disabled) {
       return
     }
 
@@ -199,7 +190,13 @@ export function NativeSelect({
             accessibilityState={{ disabled, expanded: isListOpen }}
             aria-expanded={isListOpen}
             disabled={disabled}
-            style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
+            style={[
+              looks.trigger,
+              sizeLook,
+              invalid && looks.invalidBorder,
+              disabled && looks.blocked,
+              style,
+            ]}
             onKeyDown={openWithKeys}
             onPress={handleTriggerPress}
           >
@@ -226,8 +223,6 @@ export function NativeSelect({
   )
 }
 
-const FIELD_BORDER_WIDTH = 1
-
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     anchor: {
@@ -239,7 +234,7 @@ function describeLooks(design: Design) {
       alignSelf: 'flex-start',
       justifyContent: 'space-between',
       gap: design.actionGap,
-      borderWidth: FIELD_BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: design.input,
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
@@ -297,43 +292,11 @@ function pickSizeLook(
   }
 }
 
-function pickBorderLook(isInvalid: boolean, looks: Looks) {
-  const isBorderInvalid = isInvalid
-
-  if (isBorderInvalid) {
-    return looks.invalidBorder
-  }
-
-  return null
-}
-
-function pickBlockedLook(isBlocked: boolean, looks: Looks) {
-  const isLookBlocked = isBlocked
-
-  if (isLookBlocked) {
-    return looks.blocked
-  }
-
-  return null
-}
-
-function pickSelectedLook(isSelected: boolean, looks: Looks) {
-  const isRowSelected = isSelected
-
-  if (isRowSelected) {
-    return looks.rowSelected
-  }
-
-  return null
-}
-
 function readIsOptionBlocked(
   isSelectDisabled: boolean,
   isOptionDisabled: boolean,
 ) {
-  const isBlockedBySelect = isSelectDisabled
-
-  if (isBlockedBySelect) {
+  if (isSelectDisabled) {
     return true
   }
 
@@ -342,9 +305,8 @@ function readIsOptionBlocked(
 
 function useNativeSelectShare(): NativeSelectShare {
   const shared = useContext(SharedNativeSelect)
-  const isMissing = shared == null
 
-  if (isMissing) {
+  if (shared == null) {
     throw new Error('NativeSelectOption must sit inside NativeSelect')
   }
 
@@ -371,9 +333,7 @@ function readOptionLabel(
   element: ReactElement<NativeSelectOptionProps>,
   selectedChoice: string,
 ): ReactNode {
-  const isSameChoice = element.props.value == selectedChoice
-
-  if (isSameChoice) {
+  if (element.props.value == selectedChoice) {
     return element.props.children
   }
 
@@ -384,15 +344,11 @@ function readElementLabel(
   element: ReactElement,
   selectedChoice: string,
 ): ReactNode {
-  const isOption = isNativeSelectOption(element)
-
-  if (isOption) {
+  if (isNativeSelectOption(element)) {
     return readOptionLabel(element, selectedChoice)
   }
 
-  const isGroup = isNativeSelectOptGroup(element)
-
-  if (isGroup) {
+  if (isNativeSelectOptGroup(element)) {
     return findChosenLabel(element.props.children, selectedChoice)
   }
 
@@ -400,9 +356,7 @@ function readElementLabel(
 }
 
 function readListedLabel(child: ReactNode, selectedChoice: string): ReactNode {
-  const isElement = isValidElement(child)
-
-  if (isElement == false) {
+  if (isValidElement(child) == false) {
     return null
   }
 
@@ -421,9 +375,8 @@ function findChosenLabel(
 
   const listedLabels = childList.map(readListedChild)
   const chosenLabel = listedLabels.find(isLabelPresent)
-  const isLabelMissing = chosenLabel == null
 
-  if (isLabelMissing) {
+  if (chosenLabel == null) {
     return null
   }
 
@@ -434,9 +387,7 @@ function readChosenLabel(
   children: ReactNode,
   selectedChoice: string | null,
 ): ReactNode {
-  const isNothingChosen = selectedChoice == null
-
-  if (isNothingChosen) {
+  if (selectedChoice == null) {
     return null
   }
 

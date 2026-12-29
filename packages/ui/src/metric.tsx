@@ -66,9 +66,7 @@ interface MetricProps {
 }
 
 function showMark(mark: string | null, looks: Looks) {
-  const isMarkMissing = mark == null
-
-  if (isMarkMissing) {
+  if (mark == null) {
     return null
   }
 
@@ -80,9 +78,7 @@ function showMark(mark: string | null, looks: Looks) {
 }
 
 function showMenu(menu: MetricMenu | null, looks: Looks) {
-  const isMenuMissing = menu == null
-
-  if (isMenuMissing) {
+  if (menu == null) {
     return null
   }
 
@@ -116,9 +112,7 @@ function showMenu(menu: MetricMenu | null, looks: Looks) {
 }
 
 function showChange(change: MetricChange | null, looks: Looks) {
-  const isChangeMissing = change == null
-
-  if (isChangeMissing) {
+  if (change == null) {
     return null
   }
 
@@ -137,9 +131,8 @@ function showChange(change: MetricChange | null, looks: Looks) {
 
 function TrendMark({ trend }: TrendMarkProps) {
   const design = useDesign()
-  const isPositive = trend == 'positive'
 
-  if (isPositive) {
+  if (trend == 'positive') {
     return <ArrowUpMark />
   }
 

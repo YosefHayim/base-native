@@ -451,11 +451,10 @@ function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
 
 function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
   const looks = useLooks(describeLooks)
-  const isDiscount = part.kind == 'discount'
 
   return (
     <View style={looks.part}>
-      <Text style={[looks.partLabel, isDiscount && looks.strong]}>
+      <Text style={[looks.partLabel, part.kind == 'discount' && looks.strong]}>
         {namePart(part, words)}
       </Text>
 

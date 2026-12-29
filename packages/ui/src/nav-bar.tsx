@@ -191,15 +191,12 @@ function readTitleInset(
 
 function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
   const looks = useLooks(describeLooks)
-  const isBackHidden = hasBack == false
 
-  if (isBackHidden) {
+  if (hasBack == false) {
     return null
   }
 
-  const isLabelMissing = label == null
-
-  if (isLabelMissing) {
+  if (label == null) {
     return null
   }
 
@@ -217,15 +214,12 @@ function NavBarTrailing({
   onPress,
 }: NavBarTrailingProps) {
   const looks = useLooks(describeLooks)
-  const isTrailingHidden = hasTrailing == false
 
-  if (isTrailingHidden) {
+  if (hasTrailing == false) {
     return null
   }
 
-  const isLabelMissing = label == null
-
-  if (isLabelMissing) {
+  if (label == null) {
     return null
   }
 
@@ -250,9 +244,7 @@ function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   }
 
   function handlePress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
+    if (onPress == null) {
       return
     }
 
