@@ -20,8 +20,8 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 
 type InputGroupAddonAlign =
   'inline-start' | 'inline-end' | 'block-start' | 'block-end'

@@ -11,10 +11,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { PlusMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import {
   ROW_HEIGHT,
   ROW_PADDING,

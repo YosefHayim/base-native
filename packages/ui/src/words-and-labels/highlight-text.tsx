@@ -1,8 +1,8 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { splitSearchedText } from './highlight-text-rules'
+import { Text } from './text'
 
 export type HighlightVariant = 'marker' | 'quiet'
 

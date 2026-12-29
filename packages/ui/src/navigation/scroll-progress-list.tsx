@@ -2,13 +2,13 @@ import type { RefObject } from 'react'
 import { Animated, StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRowHeight } from '../hooks/use-row-height'
 import { Icon } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 import {
   type ScrollProgressTrack,
   useReadingNow,

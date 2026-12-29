@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 interface CommentMarkProps {
   number: number

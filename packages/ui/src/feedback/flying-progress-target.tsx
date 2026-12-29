@@ -11,11 +11,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'
 import type { IconName } from '../icons/icon-registry'
+import { Text } from '../words-and-labels/text'
 import { BrokenRing, ProgressRing, RING_SIDE } from './flying-progress-ring'
 import { useProgressRoom } from './flying-progress-room'
 import {

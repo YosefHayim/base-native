@@ -10,12 +10,12 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { CardHole } from './punch-card-hole'
 import {
   countPunchesLeft,

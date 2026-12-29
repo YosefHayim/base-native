@@ -18,10 +18,10 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { readNeighborId, toggleChoice } from './choice-card-order'
 
 export interface Choice {

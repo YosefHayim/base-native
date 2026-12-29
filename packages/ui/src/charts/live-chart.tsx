@@ -10,7 +10,6 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useGlide } from '../hooks/use-glide'
@@ -18,6 +17,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   LABEL_LINE_HEIGHT,
   LevelLines,

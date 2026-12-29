@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 // A phone app bar is taller than a button.
 const appBarHeight = 56

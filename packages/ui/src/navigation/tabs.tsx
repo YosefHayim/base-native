@@ -30,7 +30,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useArrowKeys } from '../hooks/use-arrow-keys'
 import {
@@ -44,6 +43,7 @@ import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane } from '../motion/moving-marker'
 import type { MarkerFrame } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { TabsLane } from './tabs-lane'
 import { pickLaneLook, pickTabsLook } from './tabs-list-look'
 import {

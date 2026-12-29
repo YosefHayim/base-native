@@ -11,11 +11,11 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
 import { ChevronDownMark } from '../icons/marks'
 import { ShimmerText } from '../motion/shimmer-text'
+import { Text } from '../words-and-labels/text'
 import { useMovingNumber } from './thinking-trail-sign'
 import {
   measureStack,

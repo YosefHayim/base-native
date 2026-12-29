@@ -23,10 +23,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 

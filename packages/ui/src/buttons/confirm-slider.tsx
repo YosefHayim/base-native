@@ -21,7 +21,6 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -30,6 +29,7 @@ import { useWords } from '../hooks/use-words'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {

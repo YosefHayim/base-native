@@ -10,9 +10,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface EmailCodeFieldProps {
   autoFocus: boolean

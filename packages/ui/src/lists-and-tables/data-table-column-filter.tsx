@@ -4,9 +4,9 @@ import { Calendar } from '../dates-and-times/calendar'
 import type { CalendarSpan } from '../dates-and-times/calendar-days'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { TextField } from '../fields/text-field'
 import { CheckMark } from '../icons/check-mark'
+import { Text } from '../words-and-labels/text'
 import { PanelLine, useLineLook } from './data-table-panel'
 import {
   addIds,

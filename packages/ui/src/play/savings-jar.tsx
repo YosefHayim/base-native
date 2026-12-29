@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { type NumberEffect, useNumberEffect } from '../motion/moving-number'
 import { NumberTicker, useNumberWriter } from '../motion/number-ticker'
+import { Text } from '../words-and-labels/text'
 import { JarBack, JarFront, JarGlow, JarLid } from './savings-jar-glass'
 import {
   findFilledShare,

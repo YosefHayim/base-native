@@ -8,10 +8,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
 

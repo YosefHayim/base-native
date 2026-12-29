@@ -8,8 +8,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import type { ReactionCount } from './reaction-picker-rules'
 
 interface ReactionCountsProps {

@@ -25,12 +25,12 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   BORDER_WIDTH,
   type PlacedFlag,

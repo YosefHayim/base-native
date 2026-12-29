@@ -25,7 +25,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useWindowBackButton } from '../hooks/use-back-button'
@@ -40,6 +39,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { WindowTop } from '../overlays/window-top'
+import { Text } from '../words-and-labels/text'
 import { useIsWatched, useSlideClock } from './story-viewer-clock'
 import {
   type CardTurn,

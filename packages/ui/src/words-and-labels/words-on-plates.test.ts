@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { readContrast } from '../design/brand-colors'
 import { createDesign } from '../design/design'
 import { describeLooks as describeFeaturedIcon } from '../icons/featured-icon'
-import { describeLooks as describeBadgeLink } from './badge-link'
+import { describeLooks as describeBadgeLink } from '../words-and-labels/badge-link'
 
 const READABLE_TEXT_CONTRAST = 4.5
 const VISIBLE_SIGN_CONTRAST = 3

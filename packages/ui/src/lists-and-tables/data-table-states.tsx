@@ -2,9 +2,9 @@ import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { DataTableSlot } from './data-table-scroller'
 import {
   CHECK_COLUMN_WIDTH,

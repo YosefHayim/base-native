@@ -9,10 +9,10 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import { RING_SIDE } from './flying-progress-ring'
 import type { JobCounts } from './flying-progress-rules'
 

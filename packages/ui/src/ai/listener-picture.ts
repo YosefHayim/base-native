@@ -1,6 +1,6 @@
 import { keepBetween } from '../device/keep-between'
+import { writeLine } from '../words-and-labels/path-text'
 import { type Mind, measureBlink, type Place } from './listener-mind'
-import { writeLine } from './path-text'
 
 interface Direction extends Place {
   z: number

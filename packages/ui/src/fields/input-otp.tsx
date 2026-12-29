@@ -8,9 +8,9 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {

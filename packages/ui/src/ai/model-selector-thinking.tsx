@@ -1,13 +1,13 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { MovingMarker } from '../motion/moving-marker'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   type AiModel,
   LEVELS_BY_LENGTH,

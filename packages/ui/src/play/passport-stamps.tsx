@@ -11,13 +11,13 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   isEveryStampSeated,
   listNewIds,

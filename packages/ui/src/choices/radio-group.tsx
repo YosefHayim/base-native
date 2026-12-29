@@ -14,11 +14,11 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useArrowKeys } from '../hooks/use-arrow-keys'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
+import { Text } from '../words-and-labels/text'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 

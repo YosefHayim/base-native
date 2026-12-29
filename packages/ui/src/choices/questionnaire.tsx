@@ -22,10 +22,10 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { CheckMark } from '../icons/check-mark'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface QuestionnaireShare {
   stepIndex: number

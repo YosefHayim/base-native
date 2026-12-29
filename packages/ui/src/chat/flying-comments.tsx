@@ -12,12 +12,12 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { countFittingLanes, FlyingLine } from './flying-comments-flight'
 import {
   createTraffic,

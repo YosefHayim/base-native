@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 
 interface DayLeafProps {
   // Null is a small month, with every day still to choose from.

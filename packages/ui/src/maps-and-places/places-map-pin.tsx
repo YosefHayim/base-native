@@ -9,8 +9,8 @@ import {
 
 import type { Design } from '../design/design'
 import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import type { PlacesGroup } from './places-map-groups'
 
 interface PlacesMapPinProps {

@@ -1,9 +1,9 @@
 import copy from '@/copy/toggle.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { togglePlayground } from '@/docs/playgrounds/buttons/toggle'
+import { togglePlayground } from '@/docs/playgrounds/choices/toggle'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ToggleExamples } from '@/examples/buttons/toggle-examples'
-import { ToggleShowcase } from '@/examples/buttons/toggle-showcase'
+import { ToggleExamples } from '@/examples/choices/toggle-examples'
+import { ToggleShowcase } from '@/examples/choices/toggle-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

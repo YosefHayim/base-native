@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
+import { Text, TextInput } from '../words-and-labels/text'
 import { type PriceHandle, readTypedPrice } from './price-range-rules'
 
 interface PriceFieldProps {

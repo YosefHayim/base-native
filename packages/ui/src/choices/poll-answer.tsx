@@ -10,13 +10,13 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CheckMark } from '../icons/check-mark'
 import { MovingNumber } from '../motion/moving-number'
 import { Avatar } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import type { PollCount, PollOption, PollVoter } from './poll-rules'
 
 interface PollAnswerProps {

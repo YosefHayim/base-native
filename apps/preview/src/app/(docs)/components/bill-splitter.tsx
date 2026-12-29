@@ -1,9 +1,9 @@
 import copy from '@/copy/bill-splitter.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { billSplitterPlayground } from '@/docs/playgrounds/sliders/bill-splitter'
+import { billSplitterPlayground } from '@/docs/playgrounds/shop/bill-splitter'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BillSplitterExamples } from '@/examples/sliders/bill-splitter-examples'
-import { BillSplitterShowcase } from '@/examples/sliders/bill-splitter-showcase'
+import { BillSplitterExamples } from '@/examples/shop/bill-splitter-examples'
+import { BillSplitterShowcase } from '@/examples/shop/bill-splitter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

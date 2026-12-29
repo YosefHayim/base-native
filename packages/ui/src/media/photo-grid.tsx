@@ -25,7 +25,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -36,6 +35,7 @@ import {
   useStillPage,
 } from '../lists-and-tables/reorder-list-page'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { useWheel } from './image-cropper-wheel'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'

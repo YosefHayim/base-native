@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 
-import { QrCodeExamples } from '@/examples/words-and-labels/qr-code-examples'
+import { QrCodeExamples } from '@/examples/media/qr-code-examples'
 
 const meta = {
   title: 'QR code',

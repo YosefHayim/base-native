@@ -8,8 +8,8 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import type { ZoomStep } from './photo-grid-zoom'
 
 interface PhotoGridToolbarProps {

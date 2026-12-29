@@ -13,10 +13,10 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 type CheckboxChecked = boolean | 'indeterminate'
 

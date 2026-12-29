@@ -11,8 +11,8 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   findClosestTime,
   listAllowedTimes,

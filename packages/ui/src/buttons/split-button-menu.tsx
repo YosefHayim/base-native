@@ -2,12 +2,12 @@ import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, type PanelRowRole } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 
 export interface SplitButtonAction {
   label: string

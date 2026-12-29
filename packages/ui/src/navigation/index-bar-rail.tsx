@@ -12,7 +12,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import {
   findNeighborLetter,
   findUsedLetter,

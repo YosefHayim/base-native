@@ -18,11 +18,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen-choices'
 import {
   findFirstOpenQuestion,

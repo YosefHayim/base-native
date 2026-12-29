@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
+import { Text, TextInput } from '../words-and-labels/text'
 import type { EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
 import {

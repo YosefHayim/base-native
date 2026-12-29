@@ -16,7 +16,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { copyText } from '../device/copy-text'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -26,6 +25,7 @@ import {
   Illustration,
   type IllustrationSubject,
 } from '../illustrations/illustration'
+import { Text } from '../words-and-labels/text'
 import {
   countMinutesLeft,
   isSameDay,

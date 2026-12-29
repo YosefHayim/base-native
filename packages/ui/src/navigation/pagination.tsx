@@ -9,7 +9,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useWords } from '../hooks/use-words'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -18,6 +17,7 @@ import {
   useMarkBarrier,
   useMarkStop,
 } from '../motion/travelling-mark'
+import { Text } from '../words-and-labels/text'
 
 interface PaginationWords {
   previous: string

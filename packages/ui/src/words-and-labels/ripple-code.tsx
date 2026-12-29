@@ -24,13 +24,13 @@ import { scrollsUpAndDown } from '../device/web-touches'
 import { readFrameSeconds } from '../hooks/use-moving-pose'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   type QrCodeSize,
   QUIET_MODULES,
   readQrCodeSide,
   readQrModules,
-} from './qr-code'
+} from '../media/qr-code'
+import { Entrance, type EntrancePreset } from '../motion/entrance'
 import {
   ageRipples,
   type CodePlace,

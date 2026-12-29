@@ -10,9 +10,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { ShimmerText } from '../motion/shimmer-text'
+import { Text } from '../words-and-labels/text'
 import {
   SIGN_SIZE,
   type ThinkingStepKind,

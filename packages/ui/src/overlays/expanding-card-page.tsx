@@ -24,11 +24,11 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
-import { AnimatedText } from '../design/text'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CloseMark } from '../icons/marks'
+import { AnimatedText } from '../words-and-labels/text'
 import {
   type CardParts,
   describeTravel,

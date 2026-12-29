@@ -1,9 +1,9 @@
 import copy from '@/copy/rating.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { ratingPlayground } from '@/docs/playgrounds/sliders/rating'
+import { ratingPlayground } from '@/docs/playgrounds/choices/rating'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RatingExamples } from '@/examples/sliders/rating-examples'
-import { RatingShowcase } from '@/examples/sliders/rating-showcase'
+import { RatingExamples } from '@/examples/choices/rating-examples'
+import { RatingShowcase } from '@/examples/choices/rating-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

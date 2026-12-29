@@ -11,11 +11,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSprungNumber } from '../hooks/use-sprung-number'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './dial-drawing'
 import {
   countDecimals,

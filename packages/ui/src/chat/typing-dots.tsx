@@ -11,13 +11,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Avatar, AvatarGroup, AvatarImage } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { Text } from '../words-and-labels/text'
 import { Fold } from './swipe-reply-fold'
 import {
   describeWriters,

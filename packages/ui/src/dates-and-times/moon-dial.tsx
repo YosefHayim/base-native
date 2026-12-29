@@ -11,7 +11,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { neverScrolls } from '../device/web-touches'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -24,6 +23,7 @@ import {
 } from '../motion/moving-marker-shape'
 import { isSameDay } from '../shop/valid-days'
 import { readAngleChange, readFingerAngle } from '../sliders/dial-turn'
+import { Text } from '../words-and-labels/text'
 import { MoonDialDrawing } from './moon-dial-drawing'
 import type { Hemisphere } from './moon-dial-shadow'
 import {

@@ -1,4 +1,4 @@
-import { writeLine } from './path-text'
+import { writeLine } from '../words-and-labels/path-text'
 import type { PlatePlace } from './sand-plate-figures'
 import { readRimSwing, type Sand } from './sand-plate-grains'
 

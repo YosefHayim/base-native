@@ -11,7 +11,7 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import {
   listNearLines,
   readLineValue,

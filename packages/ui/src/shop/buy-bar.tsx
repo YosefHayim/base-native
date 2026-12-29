@@ -11,7 +11,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useKeyboardTop } from '../fields/keyboard-form-top'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -21,6 +20,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
 import { Stepper } from '../navigation/stepper'
 import { ScreenButton } from '../screens/screen-button'
+import { Text } from '../words-and-labels/text'
 import {
   type BuyAnswer,
   type BuyableStock,

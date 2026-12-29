@@ -15,13 +15,13 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { shieldScene } from '../illustrations/illustration-shield'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { LoadFailed, ProblemLine } from './order-screen-parts'
 import {
   hasSameIds,

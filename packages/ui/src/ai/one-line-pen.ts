@@ -1,5 +1,5 @@
+import { writeLine } from '../words-and-labels/path-text'
 import { type LinePoint, limitShare } from './one-line-shapes'
-import { writeLine } from './path-text'
 
 // Draws the line as a broad pen does: thin along the edge of its nib, wide
 // across it. Where the line goes under itself, it leaves a gap.

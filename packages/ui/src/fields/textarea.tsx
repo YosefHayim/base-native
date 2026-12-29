@@ -8,8 +8,8 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { TextInput } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
 
 interface TextareaProps {

@@ -11,9 +11,9 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import {
   type Crumb,
   EARLIER_PAGES_WIDTH,

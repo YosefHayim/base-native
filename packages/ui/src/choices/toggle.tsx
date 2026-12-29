@@ -19,15 +19,15 @@ import {
   type View,
   type ViewStyle,
 } from 'react-native'
+import { readButtonTouch } from '../buttons/button-touch'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { readButtonTouch } from './button-touch'
+import { Text } from '../words-and-labels/text'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 
 type ToggleVariant = 'default' | 'outline'

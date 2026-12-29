@@ -7,9 +7,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import type { MarkerChoices } from '../hooks/use-marker-choices'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   MORE_ROW_HEIGHT,
   PILL_PADDING,

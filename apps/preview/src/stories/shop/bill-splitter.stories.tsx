@@ -7,7 +7,7 @@ import { Button } from 'touchmade/button'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/bill-splitter.json'
-import { BillSplitterShowcase } from '@/examples/sliders/bill-splitter-showcase'
+import { BillSplitterShowcase } from '@/examples/shop/bill-splitter-showcase'
 import { waitForFirstLayout } from '@/stories/steps/wait'
 
 const meta = {

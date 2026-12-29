@@ -10,9 +10,9 @@ import {
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import {
   AREA_RADIUS,
   PERSON_DOT_RADIUS,

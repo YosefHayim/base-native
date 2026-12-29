@@ -2,12 +2,12 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Avatar } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import { type InviteGuest, InviteTable } from './invite-screen-table'
 import {
   englishInviteScreenWords,

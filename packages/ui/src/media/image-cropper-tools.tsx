@@ -13,9 +13,9 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
 

@@ -10,13 +10,13 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import {
   type ScreenAnswer,
   type ScreenProblem,
   useScreenSend,
 } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { hasEmailShape } from './email-address'
 import { suggestEmail } from './email-typo'
 import { ScreenButton } from './screen-button'

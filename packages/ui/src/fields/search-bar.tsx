@@ -19,12 +19,12 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { SearchMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
 
 export type SearchBarSize = 'sm' | 'md' | 'lg'

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { type PaywallPeriod, planPayments } from './paywall-dates'
 
 const EMPTY_DAY = '\u00a0'

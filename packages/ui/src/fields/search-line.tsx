@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { TextInput } from '../design/text'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { SearchMark } from '../icons/marks'
+import { TextInput } from '../words-and-labels/text'
 
 interface SearchLineProps extends ComponentProps<typeof TextInput> {
   // Stands at the end of the line, such as a button that closes the list.

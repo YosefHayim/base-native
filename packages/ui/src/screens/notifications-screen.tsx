@@ -11,7 +11,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import {
   Toast,
@@ -24,6 +23,7 @@ import type { ScreenAnswer } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { bellScene } from '../illustrations/illustration-bell'
+import { Text } from '../words-and-labels/text'
 import {
   type AppNotification,
   countDaysAgo,

@@ -10,7 +10,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useGlidingMinute } from '../hooks/use-gliding-minute'
 import { useMinuteSlider } from '../hooks/use-minute-slider'
@@ -23,6 +22,7 @@ import {
   writeTime,
 } from '../maps-and-places/sun-path-day'
 import { pickSkyLight } from '../maps-and-places/sun-path-light'
+import { Text } from '../words-and-labels/text'
 import {
   findNextTurn,
   listStretches,

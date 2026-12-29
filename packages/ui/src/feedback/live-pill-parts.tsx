@@ -12,13 +12,13 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 import { type ColorToken, type Design, readDesignColor } from '../design/design'
 import { useDesign } from '../design/design-provider'
-import { AnimatedText } from '../design/text'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import {
   MovingNumber,
   type NumberEffect,
   useNumberEffect,
 } from '../motion/moving-number'
+import { AnimatedText } from '../words-and-labels/text'
 import { keepProgressInRange } from './live-pill-size'
 
 interface ChangingWordsProps {

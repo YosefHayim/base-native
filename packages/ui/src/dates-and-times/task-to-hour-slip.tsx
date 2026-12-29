@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { HourTask } from './task-to-hour-rules'
 
 export const slipSize = { width: 164, height: 76 }

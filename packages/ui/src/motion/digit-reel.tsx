@@ -8,9 +8,9 @@ import {
   useAnimatedValue,
   View,
 } from 'react-native'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 
 interface DigitReelProps {
   digit: number

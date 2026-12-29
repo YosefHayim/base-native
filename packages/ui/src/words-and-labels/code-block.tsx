@@ -18,10 +18,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { copyText } from '../device/copy-text'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from './text'
 
 type CodeBlockVariant = 'default' | 'destructive'
 type CodeBlockSize = 'md' | 'sm'

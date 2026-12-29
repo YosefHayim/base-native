@@ -25,13 +25,13 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { readStatusBarHeight } from '../device/status-bar-height'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   bringTargetIntoView,
   followPageMoves,

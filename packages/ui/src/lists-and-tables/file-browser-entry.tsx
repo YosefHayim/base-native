@@ -11,10 +11,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Progress } from '../feedback/progress'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { FilePicture, FolderPicture } from './file-browser-folder'
 import {
   type BrowserEntry,

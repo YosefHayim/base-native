@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import type { ReorderListItem } from '../lists-and-tables/reorder-list-rules'
 import { Picture } from '../media/picture'
+import { Text } from '../words-and-labels/text'
 
 export interface SortableGridItem extends ReorderListItem {
   // Of its photo. Without one the label is shown.

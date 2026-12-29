@@ -26,12 +26,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Spinner } from '../feedback/spinner'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { IndexBarRail, RAIL_WIDTH } from '../navigation/index-bar-rail'
+import { Text } from '../words-and-labels/text'
 import {
   describeSectionPlaces,
   findSectionAt,

@@ -12,12 +12,12 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { AnimatedText, Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { ChevronLeftMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { AnimatedText, Text } from '../words-and-labels/text'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 
 export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'

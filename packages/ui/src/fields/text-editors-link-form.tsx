@@ -8,9 +8,9 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { Icon, type IconName } from '../icons/icon'
+import { Text, TextInput } from '../words-and-labels/text'
 import { readAddress, readChosenLink } from './text-editors-changes'
 import { useEditorShare } from './text-editors-share'
 

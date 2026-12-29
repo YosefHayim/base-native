@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
 import { type EventTools, readArrowMove } from './event-calendar-handle'
 import { DayNumber } from './event-calendar-hours'

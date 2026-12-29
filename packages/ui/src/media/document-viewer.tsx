@@ -26,7 +26,6 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { canUseNativeDriver } from '../device/native-driver'
 import { Spinner } from '../feedback/spinner'
@@ -34,6 +33,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { readFingerOnScreen } from '../lists-and-tables/reorder-list-page'
+import { Text } from '../words-and-labels/text'
 import {
   FootBar,
   SearchRow,

@@ -6,11 +6,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { CheckMark } from '../icons/check-mark'
 import { ChevronRightMark, DotMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 

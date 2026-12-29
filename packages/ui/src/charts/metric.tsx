@@ -7,7 +7,6 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { FeaturedIcon } from '../icons/featured-icon'
 import { ArrowDownMark, ArrowUpMark } from '../icons/marks'
 import { CrossFade } from '../motion/cross-fade'
@@ -19,6 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '../overlays/dropdown-menu'
+import { Text } from '../words-and-labels/text'
 import { type MetricChartType, MetricDrawing } from './metric-drawing'
 
 export type { MetricChartType } from './metric-drawing'

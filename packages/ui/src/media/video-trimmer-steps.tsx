@@ -7,9 +7,9 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 import {
   type TrimHandle,
   type TrimRange,

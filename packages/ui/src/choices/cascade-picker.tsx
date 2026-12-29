@@ -20,7 +20,6 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -28,6 +27,7 @@ import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '../overlays/sheet'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   type CascadeOption,
   findOpenStep,

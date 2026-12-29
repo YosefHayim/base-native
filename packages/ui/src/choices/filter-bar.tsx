@@ -10,7 +10,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRowHeight } from '../hooks/use-row-height'
 import { useWords } from '../hooks/use-words'
@@ -26,6 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../overlays/dropdown-menu'
+import { Text } from '../words-and-labels/text'
 import {
   chooseOption,
   type Filter,
