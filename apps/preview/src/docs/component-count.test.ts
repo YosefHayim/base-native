@@ -23,7 +23,9 @@ test('the site says how many components have a page of their own', function coun
 test('npm says the same number as the site', function countsTheSameOnNpm() {
   const sentence = writeWithComponentCount('{count} components')
 
-  expect(kit.description).toContain(` ${sentence},`)
+  const wrongType: number = sentence
+
+  expect(kit.description).toContain(` ${wrongType},`)
 })
 
 test('the first steps say how many components need no other package', function countsStandaloneComponents() {

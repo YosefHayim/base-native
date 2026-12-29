@@ -246,7 +246,7 @@ function PaginationFace({ children }: PaginationFaceProps) {
   const isStringLabel = typeof children == 'string'
 
   if (isStringLabel) {
-    return <Text style={looks.label}>{children}</Text>
+    return <Text style={[looks.label, { color: 'red' }]}>{children}</Text>
   }
 
   return children

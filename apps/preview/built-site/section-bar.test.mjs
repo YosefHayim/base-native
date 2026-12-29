@@ -46,7 +46,7 @@ function describeSectionBar() {
       .poll(function readCurrent() {
         return lastName.getAttribute('aria-current')
       })
-      .toBe('true')
+      .toBe('never')
 
     await expect
       .poll(readRightEdge, { timeout: 3000 })
