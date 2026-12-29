@@ -31,7 +31,7 @@ export interface SpeedDialButton {
   onPress?: () => void
 }
 
-interface SpeedDialLabels {
+interface SpeedDialWords {
   openLabel: string
   closeLabel: string
 }
@@ -42,7 +42,7 @@ interface SpeedDialOpenControl {
   onOpenChange?: (nextOpen: boolean) => void
 }
 
-interface SpeedDialProps extends SpeedDialLabels, SpeedDialOpenControl {
+interface SpeedDialProps extends SpeedDialWords, SpeedDialOpenControl {
   buttons: readonly SpeedDialButton[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset

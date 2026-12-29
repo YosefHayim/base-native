@@ -85,7 +85,7 @@ export function CommentThread({
   style,
 }: CommentThreadProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('commentThread', englishCommentWords, ownWords)
+  const words = useWords('commentThread', englishCommentWords, ownWords)
 
   const [ownComments, setOwnComments] = useState(defaultComments)
   const [isOwnResolved, setIsOwnResolved] = useState(defaultResolved)
@@ -142,7 +142,7 @@ export function CommentThread({
       id: createCommentId(user),
       author: user,
       text: draft.trim(),
-      timeLabel: labels.now,
+      timeLabel: words.now,
     }
 
     changeComments([...comments, comment], { type: 'add', comment })
@@ -272,7 +272,7 @@ export function CommentThread({
         hasNext={hasNext}
         isLeaving={isLeaving}
         key={comment.id}
-        labels={labels}
+        words={words}
         onDelete={removeComment}
         onEdit={saveComment}
         onLeavingChange={changeLeaving}
@@ -286,15 +286,15 @@ export function CommentThread({
 
   if (isResolved) {
     view = 'resolved'
-    spokenState = labels.resolved
+    spokenState = words.resolved
   }
 
   const canAnswer = user != null
   const isWriting = hasWords(draft)
-  let fieldLabel = labels.reply
+  let fieldLabel = words.reply
 
   if (opening == null) {
-    fieldLabel = labels.firstComment
+    fieldLabel = words.firstComment
   }
 
   return (
@@ -305,9 +305,9 @@ export function CommentThread({
         {isResolved && (
           <View>
             <ResolvedLine
-              commentCount={labels.formatCount(countComments(comments))}
+              commentCount={words.formatCount(countComments(comments))}
               isUnfolded={isUnfolded}
-              labels={labels}
+              words={words}
               note={resolvedNote ?? quote}
               onPress={turnFold}
               onReopen={canAnswer && reopen}
@@ -327,7 +327,7 @@ export function CommentThread({
           <View>
             <ThreadHeading
               canResolve={canAnswer && opening != null}
-              labels={labels}
+              words={words}
               number={number}
               onQuotePress={onQuotePress}
               onResolve={resolve}
@@ -346,7 +346,7 @@ export function CommentThread({
                     <View style={looks.foldDot} />
                   </View>
                   <QuietButton
-                    label={labels.formatEarlier(hiddenCount)}
+                    label={words.formatEarlier(hiddenCount)}
                     onPress={unfold}
                   />
                 </View>
@@ -376,7 +376,7 @@ export function CommentThread({
                           {opening != null && (
                             <Button
                               entrance="none"
-                              label={labels.sendAndResolve}
+                              label={words.sendAndResolve}
                               onPress={pressSendAndResolve}
                               size="sm"
                               variant="ghost"
@@ -384,7 +384,7 @@ export function CommentThread({
                           )}
                           <Button
                             entrance="none"
-                            label={labels.send}
+                            label={words.send}
                             onPress={pressSend}
                             size="sm"
                           />
@@ -408,7 +408,7 @@ interface ThreadHeadingProps {
   onQuotePress: (() => void) | undefined
   canResolve: boolean
   onResolve: () => void
-  labels: CommentThreadWords
+  words: CommentThreadWords
 }
 
 function ThreadHeading({
@@ -417,7 +417,7 @@ function ThreadHeading({
   onQuotePress,
   canResolve,
   onResolve,
-  labels,
+  words,
 }: ThreadHeadingProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
@@ -446,7 +446,7 @@ function ThreadHeading({
 
       {canResolve && (
         <Pressable
-          accessibilityLabel={labels.resolve}
+          accessibilityLabel={words.resolve}
           accessibilityRole="button"
           onPress={onResolve}
           style={pickResolveLook}
@@ -484,7 +484,7 @@ interface ResolvedLineProps {
   // Shows or hides the comments, without opening the thread again.
   onPress: () => void
   onReopen: (() => void) | false
-  labels: CommentThreadWords
+  words: CommentThreadWords
 }
 
 function ResolvedLine({
@@ -493,7 +493,7 @@ function ResolvedLine({
   isUnfolded,
   onPress,
   onReopen,
-  labels,
+  words,
 }: ResolvedLineProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
@@ -519,7 +519,7 @@ function ResolvedLine({
 
         <View style={looks.resolvedWords}>
           <Text style={looks.resolvedTitle}>
-            {labels.resolved}
+            {words.resolved}
             <Text style={looks.resolvedCount}>{`  ${commentCount}`}</Text>
           </Text>
           {note != null && (
@@ -533,7 +533,7 @@ function ResolvedLine({
       {onReopen && (
         <Button
           entrance="none"
-          label={labels.reopen}
+          label={words.reopen}
           onPress={onReopen}
           size="sm"
           variant="outline"

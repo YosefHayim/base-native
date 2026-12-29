@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -176,14 +183,17 @@ export function Lyrics({
     [glide],
   )
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another line or following again moves the words
+  const glideToActiveLine = useEffectEvent(function glideToActiveLine() {
+    bringToMiddle(true)
+  })
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: activeId is not read here, another line moves the words
   useEffect(
     function followTheSong() {
       if (isFollowing) {
-        bringToMiddle(true)
+        glideToActiveLine()
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeId, isFollowing],
   )
 
@@ -193,10 +203,14 @@ export function Lyrics({
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another height counts
+  const placeInNewHeight = useEffectEvent(placeAfterLayout)
+
   useEffect(
-    placeAfterLayout,
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    function placeAfterHeightChange() {
+      if (height > 0) {
+        placeInNewHeight()
+      }
+    },
     [height],
   )
 

@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   BackHandler,
@@ -267,8 +273,12 @@ export function MiniPlayer({
     [isOpen],
   )
 
+  const closeFromBackButton = useEffectEvent(function closeFromBackButton() {
+    changeOpen(false)
+    return true
+  })
+
   // The back button of an Android phone.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only an open player listens
   useEffect(
     function closeWithBackButton() {
       if (isOpen == false || Platform.OS != 'android') {
@@ -277,18 +287,14 @@ export function MiniPlayer({
 
       const listener = BackHandler.addEventListener(
         'hardwareBackPress',
-        function closeFirst() {
-          changeOpen(false)
-          return true
-        },
+        closeFromBackButton,
       )
 
       return function stopListening() {
         listener.remove()
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isOpen, onOpenChange],
+    [isOpen],
   )
 
   function openPlayer() {

@@ -101,7 +101,7 @@ export function GiftCard({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const locale = useLocale(ownLocale)
-  const labels = useWords('giftCard', englishWords, ownWords)
+  const words = useWords('giftCard', englishWords, ownWords)
   const shownDay = useToday(today)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -128,15 +128,15 @@ export function GiftCard({
 
   function describeStatus({ status }: GiftCardState): string {
     if (status == 'empty') {
-      return labels.empty
+      return words.empty
     }
 
     if (status == 'ended' && validUntil != null) {
-      return labels.ended(writeDay(validUntil, locale))
+      return words.ended(writeDay(validUntil, locale))
     }
 
     if (status == 'partlyUsed') {
-      return labels.leftOf(writeAmount(amount))
+      return words.leftOf(writeAmount(amount))
     }
 
     return ' '
@@ -145,7 +145,7 @@ export function GiftCard({
   function openCard() {
     hasPressedOpen.current = true
     vibrate('success')
-    setSpokenWords(`${labels.giftCard}, ${shownAmount}`)
+    setSpokenWords(`${words.giftCard}, ${shownAmount}`)
     changeOpen(true)
   }
 
@@ -199,10 +199,10 @@ export function GiftCard({
               name="gift"
               width={18}
             />
-            <Text style={looks.kind}>{labels.giftCard}</Text>
+            <Text style={looks.kind}>{words.giftCard}</Text>
             {validUntil != null && giftCard.status != 'ended' && (
               <Text style={looks.until}>
-                {labels.until(writeDay(validUntil, locale))}
+                {words.until(writeDay(validUntil, locale))}
               </Text>
             )}
           </View>
@@ -244,24 +244,24 @@ export function GiftCard({
           <View style={looks.names}>
             {to != null && (
               <Text numberOfLines={2} style={looks.forName}>
-                {labels.forName(to)}
+                {words.forName(to)}
               </Text>
             )}
             {from != null && (
               <Text numberOfLines={1} style={looks.status}>
-                {labels.fromName(from)}
+                {words.fromName(from)}
               </Text>
             )}
           </View>
 
           <Pressable
-            accessibilityLabel={labels.open}
+            accessibilityLabel={words.open}
             accessibilityRole="button"
             style={pickOpenLook}
             onPress={openCard}
           >
             <Icon color="primary" height={16} name="gift" width={16} />
-            <Text style={looks.openLabel}>{labels.open}</Text>
+            <Text style={looks.openLabel}>{words.open}</Text>
           </Pressable>
         </Animated.View>
       </View>
@@ -272,13 +272,13 @@ export function GiftCard({
             {hasLetter && (
               <View style={looks.letter}>
                 {to != null && (
-                  <Text style={looks.letterName}>{labels.forName(to)}</Text>
+                  <Text style={looks.letterName}>{words.forName(to)}</Text>
                 )}
                 {message != null && (
                   <Text style={looks.message}>{message}</Text>
                 )}
                 {from != null && (
-                  <Text style={looks.letterFrom}>{labels.fromName(from)}</Text>
+                  <Text style={looks.letterFrom}>{words.fromName(from)}</Text>
                 )}
               </View>
             )}
@@ -286,8 +286,8 @@ export function GiftCard({
             {code != null && isPaying && (
               <ScratchCard
                 key={code}
-                label={labels.scratchForCode}
-                words={{ reveal: labels.showCode }}
+                label={words.scratchForCode}
+                words={{ reveal: words.showCode }}
                 style={looks.foil}
                 {...(onCodeShow != null && { onReveal: onCodeShow })}
               >

@@ -144,11 +144,7 @@ export function DocumentViewer({
   const isMotionReduced = useReducedMotion()
   // Pages stretched too far also glide back with less motion, so never 0.
   const settleScale = useFadeScale()
-  const labels = useWords(
-    'documentViewer',
-    englishDocumentViewerWords,
-    ownWords,
-  )
+  const words = useWords('documentViewer', englishDocumentViewerWords, ownWords)
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)
   const downRef = useRef<ScrollViewInstance | null>(null)
@@ -221,14 +217,14 @@ export function DocumentViewer({
   const placedZoom = useRef(zoom)
   const contentWidth = Math.max(layout.width + LEAST_SIDE_ROOM * 2, desk.width)
   const deskMiddle = { across: desk.width / 2, down: desk.height / 2 }
-  let drawnTop = windowTop
+  let DrawnTop = windowTop
 
   if (isOpened == false) {
-    drawnTop = readPageTop(layout, shownPage)
+    DrawnTop = readPageTop(layout, shownPage)
   }
 
   const drawnRange = pickPagesToDraw(layout, {
-    offset: drawnTop,
+    offset: DrawnTop,
     height: desk.height,
   })
   const drawnPages = layout.pages.slice(drawnRange.first - 1, drawnRange.last)
@@ -662,10 +658,10 @@ export function DocumentViewer({
     }
   }
 
-  let searchLabel = labels.search
+  let searchLabel = words.search
 
   if (isSearchOpen) {
-    searchLabel = labels.closeSearch
+    searchLabel = words.closeSearch
   }
 
   const smallPages = hasSmallPages && isReady
@@ -674,7 +670,7 @@ export function DocumentViewer({
     return (
       <SmallPages
         hits={shownHits}
-        labels={labels}
+        words={words}
         onPagePress={goToPage}
         orientation={orientation}
         pageNumber={shownPage}
@@ -701,7 +697,7 @@ export function DocumentViewer({
         <SearchRow
           hitCount={shownHits.length}
           hitNumber={Math.max(hitPosition, 0) + 1}
-          labels={labels}
+          words={words}
           onClose={closeSearch}
           onSearchChange={changeSearch}
           onStep={changeHit}
@@ -757,7 +753,7 @@ export function DocumentViewer({
 
                     return (
                       <View
-                        accessibilityLabel={labels.formatPage(
+                        accessibilityLabel={words.formatPage(
                           pageNumber,
                           pages.length,
                         )}
@@ -790,7 +786,7 @@ export function DocumentViewer({
 
           {isReady && layout.height > desk.height + PAGE_GAP && (
             <DocumentRail
-              labels={labels}
+              words={words}
               marks={shownHits.map(function markHit({ id, pageNumber, place }) {
                 const down = readOffset(layout, {
                   pageNumber,
@@ -812,7 +808,7 @@ export function DocumentViewer({
             <View style={looks.note}>
               <Spinner
                 entrance="none"
-                label={labels.openingDocument}
+                label={words.openingDocument}
                 size="md"
               />
             </View>
@@ -820,11 +816,11 @@ export function DocumentViewer({
 
           {status == 'failed' && (
             <View style={looks.note}>
-              <Text style={looks.noteTitle}>{labels.failed}</Text>
+              <Text style={looks.noteTitle}>{words.failed}</Text>
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.tryAgain}
+                  label={words.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"
@@ -843,7 +839,7 @@ export function DocumentViewer({
           canZoomOut={zoom > LEAST_ZOOM}
           hasSmallPages={hasSmallPages}
           isNarrow={frameWidth < NARROW_FRAME}
-          labels={labels}
+          words={words}
           onPageChange={goToPage}
           onSmallPagesChange={setHasSmallPages}
           onZoomBack={zoomBack}

@@ -25,7 +25,7 @@ import { usePointedAt } from './use-pointed-at'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface TimelineTools {
-  labels: ProjectTimelineWords
+  words: ProjectTimelineWords
   writer: TimelineWriter
   isRightToLeft: boolean
   isChangeable: boolean
@@ -81,7 +81,7 @@ export function TimelineBar({
   onCancel,
 }: TimelineBarProps) {
   const looks = useLooks(describeLooks)
-  const { labels, writer, isChangeable, isPressable } = tools
+  const { words, writer, isChangeable, isPressable } = tools
   const { left, width } = useBarGlide(place, isHeld)
   const { isPointedAt, pointerParts } = usePointedAt()
   const progress = Math.max(0, Math.min(1, task.progress ?? 0))
@@ -162,15 +162,15 @@ export function TimelineBar({
 
     if (isChangeable) {
       actions.push(
-        { name: 'moveEarlier', label: labels.moveEarlier },
-        { name: 'moveLater', label: labels.moveLater },
+        { name: 'moveEarlier', label: words.moveEarlier },
+        { name: 'moveLater', label: words.moveLater },
       )
     }
 
     if (isChangeable && task.milestone != true) {
       actions.push(
-        { name: 'shorten', label: labels.shorten },
-        { name: 'lengthen', label: labels.lengthen },
+        { name: 'shorten', label: words.shorten },
+        { name: 'lengthen', label: words.lengthen },
       )
     }
 
@@ -264,7 +264,7 @@ export function TimelineBar({
       {isHeld && hasTag && (
         <View aria-hidden pointerEvents="none" style={looks.tagPlace}>
           <Text numberOfLines={1} style={looks.tag}>
-            {writeSpanWithDays(task, writer, labels)}
+            {writeSpanWithDays(task, writer, words)}
           </Text>
         </View>
       )}

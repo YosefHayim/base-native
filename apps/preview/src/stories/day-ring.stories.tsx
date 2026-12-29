@@ -7,6 +7,7 @@ import { DayRing } from 'touchmade/day-ring'
 
 import copy from '@/copy/day-ring.json'
 import { DayRingShowcase } from '@/pages/day-ring-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Day ring',
@@ -33,14 +34,6 @@ function readSpot({ ring, hour }: RingSpot) {
   const down = place.top + place.height / 2 - Math.cos(radians) * radius
 
   return { clientX: across, pageX: across, clientY: down, pageY: down }
-}
-
-function waitForTwoFrames() {
-  return new Promise(function waitForFrames(resolve) {
-    requestAnimationFrame(function waitOnceMore() {
-      requestAnimationFrame(resolve)
-    })
-  })
 }
 
 // The ring is the box that both ends stand in.

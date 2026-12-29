@@ -25,7 +25,7 @@ export function EditorLinkForm() {
   const looks = useLooks(describeLooks)
   const { isFocused, enterField, leaveField } = useFieldFocus()
   const design = useDesign()
-  const { writing, labels, onAddLink, onRemoveLink, onCloseLink } =
+  const { writing, words, onAddLink, onRemoveLink, onCloseLink } =
     useEditorShare()
   const oldAddress = readChosenLink(writing)
   const chosenWords = writing.text.slice(writing.start, writing.end).trim()
@@ -70,13 +70,13 @@ export function EditorLinkForm() {
         ]}
       >
         <TextInput
-          accessibilityLabel={labels.address}
+          accessibilityLabel={words.address}
           aria-invalid={isWrong}
           autoCapitalize="none"
           autoCorrect={false}
           autoFocus={true}
           inputMode="url"
-          placeholder={labels.address}
+          placeholder={words.address}
           placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           selectTextOnFocus={true}
@@ -93,20 +93,20 @@ export function EditorLinkForm() {
         {oldAddress != null && (
           <FormButton
             icon="delete"
-            label={labels.removeLink}
+            label={words.removeLink}
             onPress={onRemoveLink}
           />
         )}
         <FormButton
           icon="close"
-          label={labels.closeLink}
+          label={words.closeLink}
           onPress={onCloseLink}
         />
-        <FormButton icon="check" label={labels.addLink} onPress={addLink} />
+        <FormButton icon="check" label={words.addLink} onPress={addLink} />
       </View>
 
       <View accessibilityLiveRegion="polite">
-        {isWrong && <Text style={looks.problem}>{labels.wrongAddress}</Text>}
+        {isWrong && <Text style={looks.problem}>{words.wrongAddress}</Text>}
       </View>
     </View>
   )

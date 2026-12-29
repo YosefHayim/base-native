@@ -65,13 +65,13 @@ interface MeasuredView {
   getBoundingClientRect: () => PageSize & { left: number; top: number }
 }
 
-export const sharedScenePages = createContext<ScenePages | null>(null)
+export const SharedScenePages = createContext<ScenePages | null>(null)
 
 // Put it around a screen. While a scene plays, that screen is drawn a second time
 // in the new theme, at the same scroll place. The second one takes no touch, isn't
 // read out, and leaves with the scene.
 export function ThemeScenePages({ children }: ThemeScenePagesProps) {
-  const outerPages = useContext(sharedScenePages)
+  const outerPages = useContext(SharedScenePages)
 
   if (outerPages != null) {
     return children
@@ -170,7 +170,7 @@ function BothPages({ children }: ThemeScenePagesProps) {
   }
 
   return (
-    <sharedScenePages.Provider value={pages}>
+    <SharedScenePages value={pages}>
       <View collapsable={false} ref={rootRef} style={[looks.pages, backdrop]}>
         <PageLayer
           color={colors[oldTheme].page}
@@ -210,7 +210,7 @@ function BothPages({ children }: ThemeScenePagesProps) {
           />
         )}
       </View>
-    </sharedScenePages.Provider>
+    </SharedScenePages>
   )
 }
 
@@ -232,9 +232,9 @@ function PageCopy({ name, theme, color, children, onReady }: PageCopyProps) {
       style={[looks.page, { backgroundColor: color }]}
       onLayout={handleLayout}
     >
-      <sharedScenePages.Provider value={SECOND_PAGE}>
+      <SharedScenePages value={SECOND_PAGE}>
         <DesignProvider colorMode={theme}>{children}</DesignProvider>
-      </sharedScenePages.Provider>
+      </SharedScenePages>
     </View>
   )
 }

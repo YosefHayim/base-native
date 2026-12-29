@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { useDesign } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export const entrancePresets = [
@@ -294,7 +294,7 @@ export function readAmounts(move: Move, isRightToLeft: boolean) {
 
 // A phone follows its own language, the web follows the DirectionProvider.
 function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
+  const direction = useContext(SharedDirection)
 
   if (Platform.OS == 'web') {
     return direction == 'rtl'

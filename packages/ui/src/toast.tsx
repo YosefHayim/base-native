@@ -336,7 +336,7 @@ function PlacedToaster({
           ]}
           onLayout={measureToasts}
         >
-          <sharedEdge.Provider value={edge}>
+          <SharedEdge value={edge}>
             {ownToasts.map(function showToastCard(shownToast, order) {
               const place = places[order] ?? null
               const { id } = shownToast
@@ -371,7 +371,7 @@ function PlacedToaster({
                 />
               )
             })}
-          </sharedEdge.Provider>
+          </SharedEdge>
         </View>
       </Entrance>
     )
@@ -388,7 +388,7 @@ function PlacedToaster({
         style={[looks.toasts, alignLook, isWaitingForSize && looks.unseen]}
         onLayout={measureToasts}
       >
-        <sharedEdge.Provider value={edge}>
+        <SharedEdge value={edge}>
           {ownToasts.map(function showToastCard(shownToast) {
             return (
               <ToastCard
@@ -401,7 +401,7 @@ function PlacedToaster({
               />
             )
           })}
-        </sharedEdge.Provider>
+        </SharedEdge>
       </View>
     </Entrance>
   )
@@ -575,7 +575,7 @@ export function ToastViewport({
         style,
       ]}
     >
-      <sharedEdge.Provider value={edge}>{children}</sharedEdge.Provider>
+      <SharedEdge value={edge}>{children}</SharedEdge>
     </View>
   )
 }
@@ -614,7 +614,7 @@ function ToastPlate({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
-  const edge = useContext(sharedEdge)
+  const edge = useContext(SharedEdge)
 
   const [opacity] = useState(createHiddenAmount)
   const [presence] = useState(createHiddenAmount)
@@ -942,7 +942,7 @@ function ToastPlate({
   }
 
   return (
-    <sharedToast.Provider
+    <SharedToastContext
       value={{ variant, dismiss: pickDismiss(), flightMoves }}
     >
       <Animated.View
@@ -994,7 +994,7 @@ function ToastPlate({
           )}
         </Animated.View>
       </Animated.View>
-    </sharedToast.Provider>
+    </SharedToastContext>
   )
 }
 
@@ -1525,7 +1525,7 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
 }
 
 function useToastPart(): SharedToast {
-  const sharedPart = useContext(sharedToast)
+  const sharedPart = useContext(SharedToastContext)
 
   if (sharedPart == null) {
     throw new Error('Toast parts must sit inside Toast')
@@ -1534,7 +1534,7 @@ function useToastPart(): SharedToast {
   return sharedPart
 }
 
-const sharedToast = createContext<SharedToast | null>(null)
-const sharedEdge = createContext<ToastEdge>('bottom')
+const SharedToastContext = createContext<SharedToast | null>(null)
+const SharedEdge = createContext<ToastEdge>('bottom')
 
 prepareLooks(describeLooks)

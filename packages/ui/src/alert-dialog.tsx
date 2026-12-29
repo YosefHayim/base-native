@@ -173,9 +173,9 @@ export function AlertDialog({
 
   return (
     <Entrance preset={entrance}>
-      <sharedAlertDialogOpen.Provider value={openFlags}>
+      <SharedAlertDialogOpen value={openFlags}>
         {children}
-      </sharedAlertDialogOpen.Provider>
+      </SharedAlertDialogOpen>
     </Entrance>
   )
 }
@@ -684,7 +684,7 @@ function pickChoiceHeight(
 }
 
 function useAlertDialogOpen(): AlertDialogOpen {
-  const openFlags = useContext(sharedAlertDialogOpen)
+  const openFlags = useContext(SharedAlertDialogOpen)
 
   const isMissingOpen = openFlags == null
 
@@ -701,6 +701,6 @@ function keepAsking() {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
+const SharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
 
 prepareLooks(describeLooks)

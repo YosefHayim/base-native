@@ -31,7 +31,7 @@ import {
 } from './file-browser-rules'
 import {
   englishFileBrowserWords,
-  type FileBrowserLabels,
+  type FileBrowserAllWords,
 } from './file-browser-words'
 import { readByteLabel } from './file-upload'
 import type { IconName } from './icon'
@@ -43,7 +43,7 @@ import { useWords } from './use-words'
 
 export type { FileLayout } from './file-browser-entry'
 export type { BrowserEntry, FileOrder } from './file-browser-rules'
-export type { FileBrowserLabels } from './file-browser-words'
+export type { FileBrowserAllWords } from './file-browser-words'
 
 export interface FileAction {
   id: string
@@ -74,7 +74,7 @@ interface FileBrowserProps {
   // How the open folder itself is doing.
   status?: 'ready' | 'loading' | 'failed'
   onRetry?: () => void
-  words?: SomeWords<FileBrowserLabels>
+  words?: SomeWords<FileBrowserAllWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -102,9 +102,9 @@ export function FileBrowser({
   style,
 }: FileBrowserProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('fileBrowser', englishFileBrowserWords, ownWords)
+  const kitWords = useWords('fileBrowser', englishFileBrowserWords, ownWords)
   const formatBytes = ownWords?.formatBytes ?? readByteLabel
-  const labels = { ...words, formatBytes }
+  const words = { ...kitWords, formatBytes }
 
   const [ownFolderId, setOwnFolderId] = useState(defaultFolderId)
   const [ownLayout, setOwnLayout] = useState(defaultLayout)
@@ -265,20 +265,20 @@ export function FileBrowser({
     return { ...action, onPress: runWithChosen }
   })
 
-  const openFolderName = path.at(-1)?.name ?? labels.top
+  const openFolderName = path.at(-1)?.name ?? words.top
   const tileWidth = { width: `${100 / columnCount}%` } as const
   let view = `${folderId}-${layout}`
-  let spokenFolder = `${openFolderName}, ${labels.formatItems(inFolder.length)}`
+  let spokenFolder = `${openFolderName}, ${words.formatItems(inFolder.length)}`
   let uploadAnswer: (() => void) | undefined
   let choosingAnswer: ((isNowChoosing: boolean) => void) | null = null
 
   if (status != 'ready') {
     view = status
-    spokenFolder = labels.loading
+    spokenFolder = words.loading
   }
 
   if (status == 'failed') {
-    spokenFolder = labels.failedTitle
+    spokenFolder = words.failedTitle
   }
 
   if (onUpload != null) {
@@ -294,7 +294,7 @@ export function FileBrowser({
       <Announcement words={spokenFolder} />
 
       <PathBar
-        labels={labels}
+        words={words}
         onFolderChange={changeFolder}
         onUpload={uploadAnswer}
         path={path}
@@ -302,7 +302,7 @@ export function FileBrowser({
 
       <OrderBar
         choosing={isChoosing}
-        labels={labels}
+        words={words}
         layout={layout}
         onChoosingChange={choosingAnswer}
         onLayoutChange={changeLayout}
@@ -312,14 +312,14 @@ export function FileBrowser({
 
       <View onLayout={fitColumns}>
         <CrossFade name={view}>
-          {status == 'loading' && <LoadingRows label={labels.loading} />}
+          {status == 'loading' && <LoadingRows label={words.loading} />}
 
           {status == 'failed' && (
-            <FolderNote title={labels.failedTitle}>
+            <FolderNote title={words.failedTitle}>
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.tryAgain}
+                  label={words.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"
@@ -329,11 +329,11 @@ export function FileBrowser({
           )}
 
           {status == 'ready' && inFolder.length == 0 && (
-            <FolderNote note={labels.emptyNote} title={labels.emptyTitle}>
+            <FolderNote note={words.emptyNote} title={words.emptyTitle}>
               {onUpload != null && (
                 <Button
                   entrance="none"
-                  label={labels.upload}
+                  label={words.upload}
                   onPress={uploadHere}
                   size="sm"
                   variant="outline"
@@ -361,7 +361,7 @@ export function FileBrowser({
                       entriesByFolder={entriesByFolder}
                       entry={entry}
                       justLeft={entry.id == leftFolderId}
-                      labels={labels}
+                      words={words}
                       layout={layout}
                     />
                   </View>
@@ -374,7 +374,7 @@ export function FileBrowser({
             <View style={looks.more}>
               <Button
                 entrance="none"
-                label={labels.more}
+                label={words.more}
                 onPress={showMore}
                 size="sm"
                 variant="ghost"
@@ -388,7 +388,7 @@ export function FileBrowser({
         <SelectionBar
           actions={barActions}
           count={keptIds.length}
-          words={{ selected: labels.formatChosen }}
+          words={{ selected: words.formatChosen }}
           onClear={stopChoosing}
           style={looks.selectionBar}
         />

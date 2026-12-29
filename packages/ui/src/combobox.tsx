@@ -440,11 +440,11 @@ export function Combobox(props: ComboboxProps) {
       preset={entrance}
       style={[isOpen && looks.aboveNextField, props.style]}
     >
-      <sharedCombobox.Provider value={shared}>
+      <SharedCombobox value={shared}>
         <View collapsable={false} ref={anchorRef} style={looks.anchor}>
           {props.children}
         </View>
-      </sharedCombobox.Provider>
+      </SharedCombobox>
     </Entrance>
   )
 }
@@ -1280,7 +1280,7 @@ function pickButtonEndLook(endsInButton: boolean, looks: Looks) {
 }
 
 function useComboboxShared(): ComboboxShared {
-  const shared = useContext(sharedCombobox)
+  const shared = useContext(SharedCombobox)
   const isMissingCombobox = shared == null
 
   if (isMissingCombobox) {
@@ -1298,6 +1298,6 @@ export function useComboboxAnchor() {
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedCombobox = createContext<ComboboxShared | null>(null)
+const SharedCombobox = createContext<ComboboxShared | null>(null)
 
 prepareLooks(describeLooks)

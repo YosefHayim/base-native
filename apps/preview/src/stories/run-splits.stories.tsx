@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import { RunSplitsShowcase } from '@/pages/run-splits-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Run splits',
@@ -31,17 +32,8 @@ async function readKilometresByKeys({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('8.42 km')).toBeVisible()
 }
 
-// The browser tells the bars their width one frame after they are drawn.
-function waitForWidth() {
-  return new Promise(function waitTwoFrames(finish) {
-    requestAnimationFrame(function waitForNextFrame() {
-      requestAnimationFrame(finish)
-    })
-  })
-}
-
 async function touchAKilometre({ canvas, userEvent }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const bars = canvas.getByRole('slider', { name: 'Kilometres' })
   const frame = bars.getBoundingClientRect()
@@ -63,7 +55,7 @@ async function touchAKilometre({ canvas, userEvent }: PlayStep) {
 
 // A phone cuts a number that is wider than its place. Two digits need 24.
 async function readsTheLastNumber({ canvas }: PlayStep) {
-  await waitForWidth()
+  await waitForFirstLayout()
 
   const lastNumber = canvas.getByText('9')
 

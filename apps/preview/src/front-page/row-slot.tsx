@@ -6,7 +6,7 @@ import {
   useState,
 } from 'react'
 import { Spinner } from 'touchmade/spinner'
-import { sharedHeadingLevel } from 'touchmade/text'
+import { SharedHeadingLevel } from 'touchmade/text'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { BuiltPicture, useLatePart } from '@/docs/late-part'
@@ -104,13 +104,13 @@ const LivePart = memo(function LivePart({
   }
 
   return (
-    <sharedHeadingLevel.Provider value={3}>
-      <SharedShowcaseId.Provider value={showcaseId}>
+    <SharedHeadingLevel value={3}>
+      <SharedShowcaseId value={showcaseId}>
         <div key="part" data-body="" data-look={part.look}>
           <Part />
         </div>
-      </SharedShowcaseId.Provider>
-    </sharedHeadingLevel.Provider>
+      </SharedShowcaseId>
+    </SharedHeadingLevel>
   )
 })
 

@@ -20,6 +20,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords, SomeWords } from './language'
 import { CloseMark } from './marks'
 import { useModalRoom } from './modal-room'
 import { drawRowRing } from './panel-looks'
@@ -66,6 +67,7 @@ interface CommandProps {
 }
 
 interface CommandDialogCloseProps {
+  words: SomeWords<SharedWords> | undefined
   isShown: boolean
   onPress: () => void
 }
@@ -76,6 +78,7 @@ interface CommandDialogProps {
   onOpenChange: (nextOpen: boolean) => void
   open: boolean
   showCloseButton?: boolean
+  words?: SomeWords<SharedWords>
   style?: StyleProp<ViewStyle>
   title: string
 }
@@ -160,15 +163,19 @@ export function Command({
   return (
     // One box carries the look and the given style, so margins apply once.
     <Entrance preset={entrance} style={commandStyle}>
-      <sharedCommand.Provider value={shared}>{children}</sharedCommand.Provider>
+      <SharedCommand value={shared}>{children}</SharedCommand>
     </Entrance>
   )
 }
 
-function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
+function CommandDialogClose({
+  isShown,
+  onPress,
+  words: ownWords,
+}: CommandDialogCloseProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useSharedWords()
+  const words = useSharedWords(ownWords)
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -193,6 +200,7 @@ export function CommandDialog({
   onOpenChange,
   open,
   showCloseButton = true,
+  words: ownWords,
   style,
   title,
 }: CommandDialogProps) {
@@ -243,14 +251,15 @@ export function CommandDialog({
 
             <CommandDialogClose
               isShown={showCloseButton}
+              words={ownWords}
               onPress={handleClosePress}
             />
           </View>
 
           <WindowTop coversBars={room.coversBars}>
-            <sharedStartsInField.Provider value={Platform.OS == 'web'}>
+            <SharedStartsInField value={Platform.OS == 'web'}>
               <Command>{children}</Command>
-            </sharedStartsInField.Provider>
+            </SharedStartsInField>
           </WindowTop>
         </View>
       </View>
@@ -264,7 +273,7 @@ export function CommandInput({
   style,
 }: CommandInputProps) {
   const shared = useCommandShared()
-  const startsInField = useContext(sharedStartsInField)
+  const startsInField = useContext(SharedStartsInField)
 
   function handleQueryChange(nextQuery: string) {
     shared.writeQuery(nextQuery)
@@ -777,7 +786,7 @@ function createCommandWriters(setters: CommandSetters): CommandWriters {
 }
 
 function useCommandShared(): CommandShared {
-  const shared = useContext(sharedCommand)
+  const shared = useContext(SharedCommand)
   const isMissingCommand = shared == null
 
   if (isMissingCommand) {
@@ -787,10 +796,10 @@ function useCommandShared(): CommandShared {
   return shared
 }
 
-const sharedCommand = createContext<CommandShared | null>(null)
+const SharedCommand = createContext<CommandShared | null>(null)
 
 // In a window of its own a person types at once. On a phone the keyboard would
 // cover the list, so there the field waits for a touch.
-const sharedStartsInField = createContext(false)
+const SharedStartsInField = createContext(false)
 
 prepareLooks(describeLooks)

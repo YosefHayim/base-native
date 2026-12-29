@@ -24,6 +24,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { GripMark } from './marks'
 import {
   describeSplitSize,
@@ -188,6 +189,7 @@ interface ResizableHandleProps {
   withHandle?: boolean
   // What a screen reader calls it: "Width of the notes".
   label?: string
+  words?: SomeWords<ResizableWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -195,17 +197,17 @@ function showPlacement(placement: ChildPlacement): ReactNode {
   switch (placement.kind) {
     case 'panel':
       return (
-        <SharedPanelPlace.Provider
+        <SharedPanelPlace
           key={placement.childKey}
           value={{ panelIndex: placement.panelIndex }}
         >
           {placement.child}
-        </SharedPanelPlace.Provider>
+        </SharedPanelPlace>
       )
 
     case 'handle':
       return (
-        <SharedHandlePlace.Provider
+        <SharedHandlePlace
           key={placement.childKey}
           value={{
             leadingIndex: placement.leadingIndex,
@@ -213,7 +215,7 @@ function showPlacement(placement: ChildPlacement): ReactNode {
           }}
         >
           {placement.child}
-        </SharedHandlePlace.Provider>
+        </SharedHandlePlace>
       )
 
     case 'other':
@@ -320,11 +322,11 @@ export function ResizablePanelGroup({
 
   return (
     <Entrance preset={entrance} style={[looks.group, style]}>
-      <SharedResizable.Provider value={shared}>
+      <SharedResizable value={shared}>
         <View onLayout={rememberGroupLayout} style={[looks.fill, groupLook]}>
           {placements.map(showPlacement)}
         </View>
-      </SharedResizable.Provider>
+      </SharedResizable>
     </Entrance>
   )
 }
@@ -342,9 +344,13 @@ export function ResizablePanel({ children, style }: ResizablePanelProps) {
 export function ResizableHandle({
   withHandle = false,
   label,
+  words: ownWords,
   style,
 }: ResizableHandleProps) {
-  const words = useWords('resizable', englishWords, { panelSize: label })
+  const words = useWords('resizable', englishWords, {
+    ...ownWords,
+    panelSize: label ?? ownWords?.panelSize,
+  })
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useResizableShare()

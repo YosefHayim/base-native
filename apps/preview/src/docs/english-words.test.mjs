@@ -68,6 +68,9 @@ function writeGroup(fileName) {
 function writeEveryWord() {
   const fileNames = readdirSync(kitFolder)
     .filter(function isCode(fileName) {
+      return fileName.endsWith('.ts') || fileName.endsWith('.tsx')
+    })
+    .filter(function isNoTest(fileName) {
       return fileName.includes('.test.') == false
     })
     .filter(function declaresWords(fileName) {

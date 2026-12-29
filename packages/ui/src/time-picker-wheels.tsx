@@ -37,7 +37,7 @@ interface TimeWheelsProps {
   onClose: () => void
   limits: TimeLimits
   format: TimeFormat
-  labels: TimePickerWords
+  words: TimePickerWords
 }
 
 export function TimeWheels({
@@ -48,7 +48,7 @@ export function TimeWheels({
   onClose,
   limits,
   format,
-  labels,
+  words,
 }: TimeWheelsProps) {
   const looks = useLooks(describeLooks)
   const allowedTimes = listAllowedTimes(limits)
@@ -88,9 +88,9 @@ export function TimeWheels({
           defaultValue={placeWheels(columns, startingTime, format)}
           entrance="none"
           words={{
-            title: labels.title,
-            cancel: labels.cancel,
-            confirm: labels.confirm,
+            title: words.title,
+            cancel: words.cancel,
+            confirm: words.confirm,
           }}
           open={true}
           onConfirm={takeWheels}

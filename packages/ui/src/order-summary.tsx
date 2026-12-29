@@ -52,7 +52,7 @@ export type OrderSummaryFolding = 'phone' | 'always' | 'never'
 
 export type OrderSummaryVariant = 'outline' | 'ghost'
 
-export interface OrderSummaryLabels {
+export interface OrderSummaryPriceWords {
   subtotal: string
   delivery: string
   tax: string
@@ -63,7 +63,7 @@ export interface OrderSummaryLabels {
   countPieces: (pieces: number) => string
 }
 
-interface OrderSummaryWords extends OrderSummaryLabels {
+interface OrderSummaryWords extends OrderSummaryPriceWords {
   title: string
 }
 
@@ -127,7 +127,7 @@ interface LineRowProps {
 
 interface PartRowProps {
   part: OrderPart
-  labels: OrderSummaryLabels
+  words: OrderSummaryPriceWords
   writeAmount: WriteAmount
   numberEffect: NumberEffect | undefined
 }
@@ -157,7 +157,7 @@ export function OrderSummary({
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
-  const labels = useWords('orderSummary', englishWords, {
+  const words = useWords('orderSummary', englishWords, {
     ...ownWords,
     title: ownTitle ?? ownWords?.title,
   })
@@ -196,7 +196,7 @@ export function OrderSummary({
 
   function describeChange({ cents, changedParts }: OrderChange) {
     const reasons = changedParts.map(function nameChangedPart(part) {
-      return namePart(part, labels)
+      return namePart(part, words)
     })
     const amount = writeMoney({ cents, currency, locale, hasPlus: true })
 
@@ -208,7 +208,7 @@ export function OrderSummary({
 
   if (change != null) {
     changeWords = describeChange(change)
-    spokenChange = `${labels.total} ${writeAmount(total)}, ${changeWords}`
+    spokenChange = `${words.total} ${writeAmount(total)}, ${changeWords}`
   }
 
   return (
@@ -217,8 +217,8 @@ export function OrderSummary({
         <Heading
           isFoldable={isFoldable}
           isOpen={isOpen}
-          pieces={labels.countPieces(countPieces(lines))}
-          title={labels.title}
+          pieces={words.countPieces(countPieces(lines))}
+          title={words.title}
           onPress={toggleFold}
         />
 
@@ -244,7 +244,7 @@ export function OrderSummary({
                 return (
                   <PartRow
                     key={part.id}
-                    labels={labels}
+                    words={words}
                     numberEffect={numberEffect}
                     part={part}
                     writeAmount={writeAmount}
@@ -258,7 +258,7 @@ export function OrderSummary({
         <View style={looks.total}>
           <View style={looks.totalRow}>
             <View style={looks.totalWords}>
-              <Text style={looks.totalLabel}>{labels.total}</Text>
+              <Text style={looks.totalLabel}>{words.total}</Text>
 
               <CrossFade name={changeWords} style={looks.change}>
                 <Text aria-hidden numberOfLines={2} style={looks.changeWords}>
@@ -274,7 +274,7 @@ export function OrderSummary({
 
           {hasIncludedTax && (
             <Text style={looks.quiet}>
-              {`${labels.taxIncluded} ${writeAmount(tax)}`}
+              {`${words.taxIncluded} ${writeAmount(tax)}`}
             </Text>
           )}
         </View>
@@ -338,19 +338,19 @@ function useRecentChange(parts: readonly OrderPart[]): OrderChange | null {
   return change
 }
 
-function namePart(part: OrderPart, labels: OrderSummaryLabels): string {
+function namePart(part: OrderPart, words: OrderSummaryPriceWords): string {
   switch (part.kind) {
     case 'lines':
-      return labels.subtotal
+      return words.subtotal
 
     case 'discount':
       return part.label ?? ''
 
     case 'delivery':
-      return labels.delivery
+      return words.delivery
 
     case 'tax':
-      return labels.tax
+      return words.tax
   }
 }
 
@@ -450,18 +450,18 @@ function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
   )
 }
 
-function PartRow({ part, labels, writeAmount, numberEffect }: PartRowProps) {
+function PartRow({ part, words, writeAmount, numberEffect }: PartRowProps) {
   const looks = useLooks(describeLooks)
   const isDiscount = part.kind == 'discount'
 
   return (
     <View style={looks.part}>
       <Text style={[looks.partLabel, isDiscount && looks.strong]}>
-        {namePart(part, labels)}
+        {namePart(part, words)}
       </Text>
 
       <PartAmount
-        labels={labels}
+        words={words}
         numberEffect={numberEffect}
         part={part}
         writeAmount={writeAmount}
@@ -470,15 +470,15 @@ function PartRow({ part, labels, writeAmount, numberEffect }: PartRowProps) {
   )
 }
 
-function PartAmount({ part, labels, writeAmount, numberEffect }: PartRowProps) {
+function PartAmount({ part, words, writeAmount, numberEffect }: PartRowProps) {
   const looks = useLooks(describeLooks)
 
   if (part.cents == null) {
-    return <Text style={looks.quiet}>{labels.notKnownYet}</Text>
+    return <Text style={looks.quiet}>{words.notKnownYet}</Text>
   }
 
   if (part.kind == 'delivery' && part.cents == 0) {
-    return <Text style={looks.partAmount}>{labels.free}</Text>
+    return <Text style={looks.partAmount}>{words.free}</Text>
   }
 
   return (

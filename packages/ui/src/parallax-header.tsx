@@ -61,7 +61,7 @@ interface PictureProps {
 }
 
 // The header draws the picture. Your own list says where it stands: first.
-const drawnPicture = createContext<ReactNode>(null)
+const DrawnPicture = createContext<ReactNode>(null)
 
 // For a page that scrolls by itself, such as a FlatList.
 export function useParallax(): Parallax {
@@ -77,7 +77,7 @@ export function useParallax(): Parallax {
 }
 
 export function ParallaxHeaderPicture() {
-  return useContext(drawnPicture)
+  return useContext(DrawnPicture)
 }
 
 interface TravellingTitleProps {
@@ -149,9 +149,9 @@ export function ParallaxHeader({
   function showPage() {
     if (parallax != null) {
       return (
-        <drawnPicture.Provider value={pictureOnPage}>
+        <DrawnPicture value={pictureOnPage}>
           <View style={looks.scroll}>{children}</View>
-        </drawnPicture.Provider>
+        </DrawnPicture>
       )
     }
 

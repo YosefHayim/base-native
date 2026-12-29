@@ -14,6 +14,7 @@ import copy from '@/copy/social-button.json'
 import { ThemeScope } from '@/docs/theme-scope'
 import { SocialButtonPreview } from '@/pages/social-button-preview'
 import { SocialButtonShowcase } from '@/pages/social-button-showcase'
+import { wait } from '@/stories/wait'
 import {
   drawPageWithoutWords,
   measureWordsContrast,
@@ -323,12 +324,6 @@ async function compareWordsContrast({
       await expect(waitingContrast).toBeGreaterThan(lowestAllowed - 0.05)
     }
   }
-}
-
-function wait(milliseconds: number) {
-  return new Promise(function continueLater(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
 }
 
 const THEME_MODES = ['light', 'dark'] as const

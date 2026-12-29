@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { AnimatedText } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -166,7 +166,7 @@ function pickOrigin(isRightToLeft: boolean) {
 }
 
 function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
+  const direction = useContext(SharedDirection)
 
   if (Platform.OS == 'web') {
     return direction == 'rtl'

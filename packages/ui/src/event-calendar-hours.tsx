@@ -84,7 +84,7 @@ export function EventHours({
   onEmptyPress,
 }: EventHoursProps) {
   const looks = useLooks(describeLooks)
-  const { writer, labels, now } = tools
+  const { writer, words, now } = tools
   const [width, setWidth] = useState(0)
   const [isRowOpen, setIsRowOpen] = useState(false)
   const windowRef = useRef<ComponentRef<typeof View>>(null)
@@ -229,7 +229,7 @@ export function EventHours({
   // The exact time stands there as well, and is longer where hours are short.
   const exactTime = writer.shortTime(readTimeOnDay(midnight, 23 * 60 + 59))
   const gutter = {
-    width: readGutterWidth([...hourLabels, exactTime, labels.allDay]),
+    width: readGutterWidth([...hourLabels, exactTime, words.allDay]),
   }
 
   function rememberWidth({ nativeEvent }: LayoutChangeEvent) {
@@ -378,7 +378,7 @@ export function EventHours({
             <View style={looks.allDay}>
               <View style={[gutter, looks.allDayName]}>
                 <Text numberOfLines={2} style={looks.hourLabel}>
-                  {labels.allDay}
+                  {words.allDay}
                 </Text>
               </View>
               <View style={[looks.allDayBars, { height: rowHeight }]}>

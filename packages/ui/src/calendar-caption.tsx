@@ -29,7 +29,7 @@ export type CalendarButtonVariant = 'ghost' | 'default'
 interface CalendarCaptionProps {
   page: CalendarPage
   limits: CalendarLimits
-  labels: CalendarWords
+  words: CalendarWords
   captionLayout: CalendarCaptionLayout
   buttonVariant: CalendarButtonVariant
   isMonthKnown: boolean
@@ -58,7 +58,7 @@ interface TurnButtonProps {
 export function CalendarCaption({
   page,
   limits,
-  labels,
+  words,
   captionLayout,
   buttonVariant,
   isMonthKnown,
@@ -67,7 +67,7 @@ export function CalendarCaption({
   onTurn,
 }: CalendarCaptionProps) {
   const looks = useLooks(describeLooks)
-  const words = readPageWords(page.view, labels)
+  const pageWords = readPageWords(page.view, words)
   const canGoBack = canTurnPage({ page, step: -1, limits })
   const canGoOn = canTurnPage({ page, step: 1, limits })
 
@@ -75,7 +75,7 @@ export function CalendarCaption({
     <View style={looks.caption}>
       <TurnButton
         isDisabled={canGoBack == false}
-        label={words.previousLabel}
+        label={pageWords.previousLabel}
         step={-1}
         variant={buttonVariant}
         onTurn={onTurn}
@@ -83,7 +83,7 @@ export function CalendarCaption({
       {isMonthKnown && (
         <CalendarTitle
           captionLayout={captionLayout}
-          hint={words.titleHint}
+          hint={pageWords.titleHint}
           page={page}
           titleRef={titleRef}
           onPress={onTitlePress}
@@ -91,7 +91,7 @@ export function CalendarCaption({
       )}
       <TurnButton
         isDisabled={canGoOn == false}
-        label={words.nextLabel}
+        label={pageWords.nextLabel}
         step={1}
         variant={buttonVariant}
         onTurn={onTurn}

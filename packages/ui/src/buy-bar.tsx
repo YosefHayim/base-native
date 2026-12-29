@@ -86,7 +86,7 @@ interface CaptionChoice {
   eachPrice: string
   willBeTold: boolean
   canTell: boolean
-  labels: BuyBarWords
+  words: BuyBarWords
 }
 
 export function BuyBar({
@@ -110,7 +110,7 @@ export function BuyBar({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const locale = useLocale(ownLocale)
-  const labels = useWords('buyBar', englishWords, ownWords)
+  const words = useWords('buyBar', englishWords, ownWords)
   const keyboardTop = useKeyboardTop()
   const frameRef = useRef<ViewInstance>(null)
 
@@ -136,7 +136,7 @@ export function BuyBar({
     eachPrice: writePrice(price),
     willBeTold,
     canTell,
-    labels,
+    words,
   })
 
   function writePrice(cents: number) {
@@ -240,7 +240,7 @@ export function BuyBar({
   const button = pickButton({
     answer,
     moment,
-    labels,
+    words,
     canTell,
   })
   const isProblem = moment == 'failed'
@@ -253,15 +253,15 @@ export function BuyBar({
   }
 
   if (moment == 'failed') {
-    spokenNews = labels.failed
+    spokenNews = words.failed
   }
 
   if (moment == 'added' && isOpen) {
-    spokenNews = labels.added
+    spokenNews = words.added
   }
 
   if (isWaitingForStock) {
-    spokenNews = labels.willTell
+    spokenNews = words.willTell
   }
 
   return (
@@ -293,7 +293,7 @@ export function BuyBar({
 
                 {oldPrice != null && (
                   <Text
-                    accessibilityLabel={labels.priceBefore(
+                    accessibilityLabel={words.priceBefore(
                       writePrice(oldPrice * amount),
                     )}
                     style={looks.oldPrice}
@@ -377,7 +377,7 @@ function ButtonSign({ name, isQuiet }: ButtonSignProps) {
 interface ButtonChoice {
   answer: BuyAnswer
   moment: BuyMoment
-  labels: BuyBarWords
+  words: BuyBarWords
   canTell: boolean
 }
 
@@ -391,12 +391,12 @@ interface ButtonFace {
 function pickButton({
   answer,
   moment,
-  labels,
+  words,
   canTell,
 }: ButtonChoice): ButtonFace {
   if (answer == 'soldOut' && canTell) {
     return {
-      label: labels.tellMe,
+      label: words.tellMe,
       sign: 'bell',
       isQuiet: true,
       isClosed: false,
@@ -404,12 +404,12 @@ function pickButton({
   }
 
   if (answer == 'soldOut') {
-    return { label: labels.soldOut, sign: 'bag', isQuiet: true, isClosed: true }
+    return { label: words.soldOut, sign: 'bag', isQuiet: true, isClosed: true }
   }
 
   if (moment == 'added') {
     return {
-      label: labels.added,
+      label: words.added,
       sign: 'check',
       isQuiet: false,
       isClosed: false,
@@ -417,7 +417,7 @@ function pickButton({
   }
 
   return {
-    label: labels.buy,
+    label: words.buy,
     sign: 'bag',
     isQuiet: false,
     isClosed: answer == 'cartHasAll',
@@ -442,18 +442,18 @@ function pickCaption({
   eachPrice,
   willBeTold,
   canTell,
-  labels,
+  words,
 }: CaptionChoice): string {
   if (moment == 'failed') {
-    return labels.failed
+    return words.failed
   }
 
   if (willBeTold && answer == 'soldOut') {
-    return labels.willTell
+    return words.willTell
   }
 
   if (answer == 'soldOut' && canTell) {
-    return labels.soldOut
+    return words.soldOut
   }
 
   // The closed button says it already.
@@ -462,19 +462,19 @@ function pickCaption({
   }
 
   if (answer == 'cartHasAll') {
-    return labels.cartHasAll
+    return words.cartHasAll
   }
 
   if (stock.limitPerCustomer != null && isAtCustomerLimit(amount, stock)) {
-    return labels.limit(stock.limitPerCustomer)
+    return words.limit(stock.limitPerCustomer)
   }
 
   if (stock.inStock != null && isNearlyGone(amount, stock.inStock)) {
-    return labels.onlyLeft(stock.inStock)
+    return words.onlyLeft(stock.inStock)
   }
 
   if (amount > 1) {
-    return labels.each(eachPrice)
+    return words.each(eachPrice)
   }
 
   return ' '

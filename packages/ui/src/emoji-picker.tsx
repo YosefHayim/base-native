@@ -77,7 +77,7 @@ interface SectionMark {
 interface ToneChoicesProps {
   emoji: string
   chosenTone: EmojiSkinTone
-  labels: Record<EmojiSkinTone, string>
+  words: Record<EmojiSkinTone, string>
   onPress: (tone: EmojiSkinTone) => void
 }
 
@@ -548,7 +548,7 @@ export function EmojiPicker({
           <ToneChoices
             chosenTone={tone}
             emoji={pickToneExample(toneTarget)}
-            labels={toneNames}
+            words={toneNames}
             onPress={chooseTone}
           />
         )}
@@ -646,7 +646,7 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
   )
 }
 
-function ToneChoices({ emoji, chosenTone, labels, onPress }: ToneChoicesProps) {
+function ToneChoices({ emoji, chosenTone, words, onPress }: ToneChoicesProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -654,7 +654,7 @@ function ToneChoices({ emoji, chosenTone, labels, onPress }: ToneChoicesProps) {
       {SKIN_TONES.map(function renderTone(tone) {
         return (
           <Pressable
-            accessibilityLabel={labels[tone]}
+            accessibilityLabel={words[tone]}
             aria-checked={tone == chosenTone}
             key={tone}
             onPress={function chooseThisTone() {

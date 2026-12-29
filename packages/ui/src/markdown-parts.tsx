@@ -8,7 +8,7 @@ import { MarkdownCode } from './markdown-code-box'
 import { MarkdownPhrases } from './markdown-phrases'
 import {
   LINE_HEIGHT_SHARE,
-  sharedReading,
+  SharedReading,
   useLetterSize,
 } from './markdown-reading'
 import { MarkdownTable } from './markdown-table'
@@ -238,7 +238,7 @@ function TaskBox({ item }: { item: ListItem }) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const letterSize = useLetterSize()
-  const { canChangeTasks, changeTask } = useContext(sharedReading)
+  const { canChangeTasks, changeTask } = useContext(SharedReading)
   const isDone = item.task == 'done'
   const boxPlace = {
     marginTop: (letterSize * LINE_HEIGHT_SHARE - TASK_BOX_SIDE) / 2,

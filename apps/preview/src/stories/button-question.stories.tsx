@@ -5,7 +5,7 @@ import { expect, fn, spyOn, waitFor } from 'storybook/test'
 import { Button, type ButtonStatus } from 'touchmade/button'
 
 import copy from '@/copy/button.json'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const AFTER_A_DOUBLE_PRESS = 500
 const CALM_TIME = 10_000
@@ -75,7 +75,7 @@ async function askBeforeTheNextTry(step: PlayStep) {
   await expect(recordPress).not.toHaveBeenCalled()
   await expectQuestion(canvas)
 
-  await waitMilliseconds(AFTER_A_DOUBLE_PRESS)
+  await wait(AFTER_A_DOUBLE_PRESS)
   await userEvent.click(canvas.getByRole('button', { name: copy.deleteYes }))
   await expect(recordPress).toHaveBeenCalledTimes(1)
 }
@@ -121,7 +121,7 @@ function FailureThatEnds() {
 
 async function keepAskingWhenTheFailureEnds(step: PlayStep) {
   await pressDelete(step)
-  await waitMilliseconds(2500)
+  await wait(2500)
   await expectQuestion(step.canvas)
 }
 
@@ -202,7 +202,7 @@ async function changeWhileItAsks(step: PlayStep) {
     await expectNoQuestion(canvas)
 
     await changeRow(canvas, 'none')
-    await waitMilliseconds(300)
+    await wait(300)
     await expectNoQuestion(canvas)
   }
 
@@ -305,7 +305,7 @@ async function pressEnterTwice({ canvas, userEvent }: PlayStep) {
   await expect(safeAnswer).toHaveFocus()
   await expect(heardQuestion).toHaveLength(1)
 
-  await waitMilliseconds(AFTER_A_DOUBLE_PRESS)
+  await wait(AFTER_A_DOUBLE_PRESS)
   await userEvent.keyboard('{Enter}')
   await expect(recordPress).not.toHaveBeenCalled()
   await expectNoQuestion(canvas)
@@ -323,7 +323,7 @@ async function pressTwiceThenEnter({ canvas, userEvent }: PlayStep) {
     await canvas.findByRole('button', { name: copy.deleteNo }),
   ).toHaveFocus()
 
-  await waitMilliseconds(AFTER_A_DOUBLE_PRESS)
+  await wait(AFTER_A_DOUBLE_PRESS)
   await userEvent.keyboard('{Enter}')
   await expect(recordPress).not.toHaveBeenCalled()
 }

@@ -25,7 +25,7 @@ import { useUndoHold, useUndoSeconds } from './use-undo-hold'
 
 interface CommentRowProps {
   comment: ThreadComment
-  labels: CommentThreadWords
+  words: CommentThreadWords
   canChange: boolean
   // A fine line leads down to the next one.
   hasNext: boolean
@@ -42,7 +42,7 @@ interface CommentRowProps {
 
 export function CommentRow({
   comment,
-  labels,
+  words,
   canChange,
   hasNext,
   isLeaving,
@@ -122,15 +122,15 @@ export function CommentRow({
 
           <Text style={looks.time}>
             {comment.timeLabel}
-            {comment.edited && isDeleted == false && ` · ${labels.edited}`}
+            {comment.edited && isDeleted == false && ` · ${words.edited}`}
           </Text>
         </View>
 
-        {isDeleted && <Text style={looks.deleted}>{labels.deleted}</Text>}
+        {isDeleted && <Text style={looks.deleted}>{words.deleted}</Text>}
 
         {isLeaving && (
           <LeavingComment
-            labels={labels}
+            words={words}
             onCommit={finishLeaving}
             onCountingChange={followCountdown}
           />
@@ -140,7 +140,7 @@ export function CommentRow({
           <View style={looks.editor}>
             <CommentField
               autoFocus={true}
-              label={labels.edit}
+              label={words.edit}
               onCancel={stopEditing}
               onSend={saveDraft}
               onTextChange={setDraft}
@@ -150,7 +150,7 @@ export function CommentRow({
             <View style={looks.editorButtons}>
               <Button
                 entrance="none"
-                label={labels.cancel}
+                label={words.cancel}
                 onPress={stopEditing}
                 size="sm"
                 variant="ghost"
@@ -158,7 +158,7 @@ export function CommentRow({
               <Button
                 disabled={hasWords(draft) == false}
                 entrance="none"
-                label={labels.save}
+                label={words.save}
                 onPress={saveDraft}
                 size="sm"
               />
@@ -176,22 +176,22 @@ export function CommentRow({
         )}
 
         {isPlainlyThere && comment.status == 'sending' && (
-          <Text style={looks.status}>{labels.sending}</Text>
+          <Text style={looks.status}>{words.sending}</Text>
         )}
 
         {isPlainlyThere && comment.status == 'failed' && (
           <View style={looks.actions}>
-            <Failure words={labels.failed} />
+            <Failure words={words.failed} />
             {onRetry != null && (
-              <QuietButton label={labels.tryAgain} onPress={sendAgain} />
+              <QuietButton label={words.tryAgain} onPress={sendAgain} />
             )}
           </View>
         )}
 
         {isPlainlyThere && canChange && isWaiting == false && (
           <View style={looks.actions}>
-            <QuietButton label={labels.edit} onPress={startEditing} />
-            <QuietButton label={labels.delete} onPress={startLeaving} />
+            <QuietButton label={words.edit} onPress={startEditing} />
+            <QuietButton label={words.delete} onPress={startLeaving} />
           </View>
         )}
       </View>
@@ -200,13 +200,13 @@ export function CommentRow({
 }
 
 interface LeavingCommentProps {
-  labels: CommentThreadWords
+  words: CommentThreadWords
   onCommit: () => void
   onCountingChange: (isCounting: boolean) => void
 }
 
 function LeavingComment({
-  labels,
+  words,
   onCommit,
   onCountingChange,
 }: LeavingCommentProps) {
@@ -222,16 +222,16 @@ function LeavingComment({
 
   return (
     <View {...holdParts} ref={place} style={looks.leaving}>
-      <Text style={looks.leavingWords}>{labels.deleted}</Text>
+      <Text style={looks.leavingWords}>{words.deleted}</Text>
       <UndoButton
         counting={true}
-        label={labels.delete}
+        label={words.delete}
         onCommit={onCommit}
         onCountingChange={onCountingChange}
         paused={isHeld}
         seconds={seconds}
         size="sm"
-        words={{ undo: labels.undo }}
+        words={{ undo: words.undo }}
         variant="outline"
       />
     </View>

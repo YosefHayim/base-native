@@ -12,7 +12,7 @@ import {
   type CardRowElement,
   SavedCardsAddRow,
   SavedCardsRow,
-  type SavedCardsRowLabels,
+  type SavedCardsRowWords,
 } from './saved-cards-row'
 import {
   keepLastDigits,
@@ -28,7 +28,7 @@ import { useWords } from './use-words'
 
 export type { SavedCard } from './saved-cards-rules'
 
-export interface SavedCardsWords extends SavedCardsRowLabels {
+export interface SavedCardsWords extends SavedCardsRowWords {
   // Over the cards, unless they have their own label.
   payWith: string
   add: string
@@ -83,8 +83,8 @@ export function SavedCards({
   entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
-  const labels = useWords('savedCards', englishWords, ownWords)
-  const title = label ?? labels.payWith
+  const words = useWords('savedCards', englishWords, ownWords)
+  const title = label ?? words.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
 
@@ -195,7 +195,7 @@ export function SavedCards({
   function startRemoving(card: SavedCard) {
     changeRemoval(card.id, 'waiting')
     setFailedCardId(null)
-    setSpokenWords(labels.removed(nameCard(card)))
+    setSpokenWords(words.removed(nameCard(card)))
 
     if (card.id == chosenCardId) {
       setUnchosenCardId(card.id)
@@ -222,7 +222,7 @@ export function SavedCards({
     } catch {
       changeRemoval(cardId, null)
       setFailedCardId(cardId)
-      setSpokenWords(labels.notRemoved)
+      setSpokenWords(words.notRemoved)
     }
   }
 
@@ -289,8 +289,8 @@ export function SavedCards({
       return (
         <SavedCardsRemovedRow
           milliseconds={undoMilliseconds}
-          undoLabel={labels.undo}
-          words={labels.removed(nameCard(card))}
+          undoLabel={words.undo}
+          words={words.removed(nameCard(card))}
           onHoldChange={function hold(isHeld) {
             changeHold(card.id, isHeld)
           }}
@@ -310,7 +310,7 @@ export function SavedCards({
         isChosen={card.id == chosenCardId && usableIds.includes(card.id)}
         isEditing={isEditingNow}
         isTabStop={card.id == tabStopId}
-        labels={labels}
+        words={words}
         onChoose={function choose() {
           if (areRowsStill()) {
             choosePressedCard(card.id)
@@ -336,7 +336,7 @@ export function SavedCards({
         {canEdit && (
           <Button
             entrance="none"
-            label={pickEditLabel(isEditingNow, labels)}
+            label={pickEditLabel(isEditingNow, words)}
             size="sm"
             style={looks.edit}
             variant="ghost"
@@ -355,7 +355,7 @@ export function SavedCards({
                 <CrossFade name={rowName}>{showRow(card)}</CrossFade>
 
                 {card.id == failedCardId && (
-                  <Text style={looks.failed}>{labels.notRemoved}</Text>
+                  <Text style={looks.failed}>{words.notRemoved}</Text>
                 )}
               </View>
             )
@@ -363,11 +363,11 @@ export function SavedCards({
         </View>
 
         {shownCards.length == 0 && (
-          <Text style={looks.empty}>{labels.empty}</Text>
+          <Text style={looks.empty}>{words.empty}</Text>
         )}
 
         {onAddPress != null && (
-          <SavedCardsAddRow label={labels.add} onPress={addCard} />
+          <SavedCardsAddRow label={words.add} onPress={addCard} />
         )}
       </View>
 
@@ -415,12 +415,12 @@ const englishWords = {
   },
 }
 
-function pickEditLabel(isEditing: boolean, labels: SavedCardsWords): string {
+function pickEditLabel(isEditing: boolean, words: SavedCardsWords): string {
   if (isEditing) {
-    return labels.done
+    return words.done
   }
 
-  return labels.edit
+  return words.edit
 }
 
 function nameCard({ brand, lastDigits }: SavedCard): string {

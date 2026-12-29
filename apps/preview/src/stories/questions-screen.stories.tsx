@@ -8,6 +8,7 @@ import {
 import copy from '@/copy/questions-screen.json'
 import boardCopy from '@/copy/team-board.json'
 import { boardQuestions, TeamBoard } from '@/docs/team-board-example'
+import { waitForever } from '@/stories/wait'
 
 const boardWords = boardCopy.english
 
@@ -181,7 +182,7 @@ export const Waiting: Story = {
   args: {
     ...Ready.args,
     onDone: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

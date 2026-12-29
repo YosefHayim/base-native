@@ -25,7 +25,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import type { SomeWords } from './language'
-import { sharedDirection } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
@@ -215,7 +215,7 @@ export function ConfidenceText({
   }
 
   return (
-    <sharedDirection.Provider value={direction}>
+    <SharedDirection value={direction}>
       <View
         dir={direction}
         style={[looks.frame, pickPhoneDirection(direction), style]}
@@ -250,7 +250,7 @@ export function ConfidenceText({
           />
         )}
       </View>
-    </sharedDirection.Provider>
+    </SharedDirection>
   )
 }
 

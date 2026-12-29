@@ -363,7 +363,7 @@ export function DayAgenda({
                 isPast={now != null && event.to <= now}
                 isPressable={disabled == false && onEventPress != null}
                 key={event.id}
-                labels={allLabels}
+                words={allLabels}
                 onCancel={letGo}
                 onPress={pressEvent}
                 onStep={stepEvent}

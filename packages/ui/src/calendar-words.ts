@@ -54,31 +54,31 @@ interface PageWords {
 
 export function readPageWords(
   view: CalendarView,
-  labels: CalendarWords,
+  words: CalendarWords,
 ): PageWords {
   switch (view) {
     case 'days':
       return {
-        viewName: labels.days,
-        titleHint: labels.chooseMonth,
-        previousLabel: labels.previousMonth,
-        nextLabel: labels.nextMonth,
+        viewName: words.days,
+        titleHint: words.chooseMonth,
+        previousLabel: words.previousMonth,
+        nextLabel: words.nextMonth,
       }
 
     case 'months':
       return {
-        viewName: labels.months,
-        titleHint: labels.chooseYear,
-        previousLabel: labels.previousYear,
-        nextLabel: labels.nextYear,
+        viewName: words.months,
+        titleHint: words.chooseYear,
+        previousLabel: words.previousYear,
+        nextLabel: words.nextYear,
       }
 
     case 'years':
       return {
-        viewName: labels.years,
-        titleHint: labels.backToDays,
-        previousLabel: labels.previousYears,
-        nextLabel: labels.nextYears,
+        viewName: words.years,
+        titleHint: words.backToDays,
+        previousLabel: words.previousYears,
+        nextLabel: words.nextYears,
       }
   }
 }

@@ -18,9 +18,9 @@ declare module './language' {
 export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'
 export type CountdownVariant = 'boxes' | 'line'
 export type CountdownSize = 'sm' | 'md' | 'lg'
-export type CountdownLabels = Record<CountdownUnit, string>
+export type CountdownUnitWords = Record<CountdownUnit, string>
 
-interface CountdownWords extends CountdownLabels {
+interface CountdownWords extends CountdownUnitWords {
   shortDays: string
   shortHours: string
   shortMinutes: string
@@ -422,7 +422,7 @@ export const englishWords = {
 function pickLabels(
   variant: CountdownVariant,
   words: CountdownWords,
-): CountdownLabels {
+): CountdownUnitWords {
   switch (variant) {
     case 'boxes':
       return words

@@ -22,6 +22,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { ArrowDownMark } from './marks'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -107,6 +108,7 @@ interface MessageScrollerButtonProps {
   children?: ReactNode
   direction?: MessageScrollerDirection
   onPress?: () => void
+  words?: SomeWords<MessageScrollerWords>
   style?: StyleProp<ViewStyle>
 }
 
@@ -266,11 +268,9 @@ export function MessageScrollerProvider({
   }
 
   return (
-    <SharedScroller.Provider value={share}>
-      <SharedScrollerHost.Provider value={scrollerRef}>
-        {children}
-      </SharedScrollerHost.Provider>
-    </SharedScroller.Provider>
+    <SharedScroller value={share}>
+      <SharedScrollerHost value={scrollerRef}>{children}</SharedScrollerHost>
+    </SharedScroller>
   )
 }
 
@@ -408,12 +408,13 @@ export function MessageScrollerButton({
   children,
   direction = 'end',
   onPress,
+  words: ownWords,
   style,
 }: MessageScrollerButtonProps) {
   const looks = useLooks(describeLooks)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
-  const words = useWords('messageScroller', englishWords)
+  const words = useWords('messageScroller', englishWords, ownWords)
   const buttonChildren = children ?? null
   const isHidden = readIsButtonHidden(direction, visibility)
 

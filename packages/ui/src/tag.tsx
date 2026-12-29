@@ -10,6 +10,7 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SomeWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
 
@@ -34,12 +35,14 @@ const englishWords = {
 interface TagProps {
   label: string
   onRemove?: () => void
+  words?: SomeWords<TagWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 interface TagCloseProps {
   label: string
+  words: SomeWords<TagWords> | undefined
   onRemove: () => void
 }
 
@@ -47,10 +50,10 @@ interface PressState {
   pressed: boolean
 }
 
-function TagClose({ label, onRemove }: TagCloseProps) {
+function TagClose({ label, onRemove, words: ownWords }: TagCloseProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('tag', englishWords)
+  const words = useWords('tag', englishWords, ownWords)
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -88,7 +91,13 @@ function TagFrame({ children }: { children: ReactNode }) {
   return <View style={looks.tag}>{children}</View>
 }
 
-export function Tag({ label, onRemove, style, entrance }: TagProps) {
+export function Tag({
+  label,
+  onRemove,
+  words: ownWords,
+  style,
+  entrance,
+}: TagProps) {
   const looks = useLooks(describeLooks)
   const closePress = onRemove ?? null
   const hasClose = closePress != null
@@ -100,7 +109,7 @@ export function Tag({ label, onRemove, style, entrance }: TagProps) {
           <Text numberOfLines={1} style={looks.label}>
             {label}
           </Text>
-          <TagClose label={label} onRemove={closePress} />
+          <TagClose label={label} words={ownWords} onRemove={closePress} />
         </View>
       </Entrance>
     )

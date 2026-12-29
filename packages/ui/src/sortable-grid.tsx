@@ -58,8 +58,7 @@ import {
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
-export type { SortableGridItem }
-export type SortableGridLabels = SortableGridWords
+export type { SortableGridItem, SortableGridWords }
 export type SortableGridCover = GridCover
 
 export interface GridPlace {

@@ -112,11 +112,11 @@ export function createTimelineWriter(locale: string | undefined) {
 export function writeSpanWithDays(
   task: TimelineTask,
   writer: TimelineWriter,
-  labels: ProjectTimelineWords,
+  words: ProjectTimelineWords,
 ): string {
   if (task.milestone) {
     return writer.span(task)
   }
 
-  return `${writer.span(task)} · ${labels.dayCount(countTaskDays(task))}`
+  return `${writer.span(task)} · ${words.dayCount(countTaskDays(task))}`
 }

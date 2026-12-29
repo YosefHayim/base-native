@@ -6,6 +6,7 @@ import { ProfileHeader } from 'touchmade/profile-header'
 
 import copy from '@/copy/profile-header.json'
 import { ProfileHeaderShowcase } from '@/pages/profile-header-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Profile header',
@@ -70,9 +71,7 @@ function OrderOnSlowServer() {
   async function tellTheBakery() {
     setCallCount(callCount + 1)
 
-    await new Promise(function answerLater(resolve) {
-      setTimeout(resolve, 300)
-    })
+    await wait(300)
 
     if (callCount == 0) {
       throw new Error('The bakery did not answer')
@@ -106,9 +105,7 @@ async function pressTwice({ canvas, userEvent }: PlayStep) {
 }
 
 function readTheNewButton() {
-  return new Promise(function continueLater(resolve) {
-    setTimeout(resolve, 500)
-  })
+  return wait(500)
 }
 
 async function failAndTryAgain({ canvas, userEvent }: PlayStep) {

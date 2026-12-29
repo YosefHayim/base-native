@@ -8,6 +8,7 @@ import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/button.json'
+import { wait } from '@/stories/wait'
 import en from '../en.json'
 
 const classicDesign = createDesign({ motion: { selection: 'classic' } })
@@ -199,9 +200,7 @@ export const FailedButtonCanBePressedAtOnce: Story = {
 }
 
 async function waitPastADoublePress() {
-  await new Promise(function waitOn(finishWait) {
-    setTimeout(finishWait, 500)
-  })
+  await wait(500)
 }
 
 async function confirmDeletion({ args, canvas, userEvent }: PlayStep) {
@@ -480,9 +479,7 @@ function FailureWithANextTry() {
 }
 
 async function readReasonThenTryAgain({ canvas, userEvent }: PlayStep) {
-  await new Promise(function waitForTheEnding(finishWait) {
-    setTimeout(finishWait, TIME_AFTER_THE_USUAL_ENDING)
-  })
+  await wait(TIME_AFTER_THE_USUAL_ENDING)
 
   await expect(findSeenWords(canvas, copy.deleteFailedReason)).toHaveLength(1)
   await expect(recordStatus).not.toHaveBeenCalled()

@@ -334,7 +334,7 @@ export function EventCalendar({
   }
 
   const tools: EventTools = {
-    labels: allLabels,
+    words: allLabels,
     writer,
     now,
     step,

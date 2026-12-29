@@ -8,6 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
+import { wait } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
 const TOGGLE_CHOICES = [copy.left, copy.center, copy.right]
@@ -90,9 +91,7 @@ async function pickCenter({ canvas, userEvent }: PlayStep) {
   const left = canvas.getByRole('button', { name: copy.left })
   const center = canvas.getByRole('button', { name: copy.center })
 
-  await new Promise(function waitUntilChoicesAreMeasured(resolve) {
-    setTimeout(resolve, CHOICES_ARE_MEASURED_WITHIN)
-  })
+  await wait(CHOICES_ARE_MEASURED_WITHIN)
 
   await userEvent.click(center)
 
@@ -127,9 +126,7 @@ const TIME_TO_STAND_STILL = 1500
 
 // The right fill can also show for a moment on the way, so it looks only later.
 async function expectRightFilledAtRest(canvas: PlayStep['canvas']) {
-  await new Promise(function waitForTheEnd(finishWait) {
-    setTimeout(finishWait, TIME_TO_STAND_STILL)
-  })
+  await wait(TIME_TO_STAND_STILL)
 
   const seenFills = TOGGLE_CHOICES.map(function readFill(choice) {
     return readSeenFill(canvas.getByRole('button', { name: choice }))
@@ -157,9 +154,7 @@ async function changeItsMindTwice({ canvas, userEvent }: PlayStep) {
 
   for (const choice of [center, left, center, right]) {
     await userEvent.click(choice)
-    await new Promise(function pressAgainOnTheWay(finishWait) {
-      setTimeout(finishWait, HALF_A_FADE)
-    })
+    await wait(HALF_A_FADE)
   }
 
   await expectRightFilledAtRest(canvas)

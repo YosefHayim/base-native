@@ -30,7 +30,7 @@ export interface FileBrowserWords
 }
 
 // Every word the browser brings itself, and how it writes the size of a file.
-export interface FileBrowserLabels extends FileBrowserWords {
+export interface FileBrowserAllWords extends FileBrowserWords {
   formatBytes: (byteCount: number) => string
 }
 

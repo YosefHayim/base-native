@@ -47,11 +47,8 @@ export type { VoiceNoteTrim } from './voice-note-rules'
 
 export type VoiceNoteState = 'idle' | 'holding' | 'locked' | 'review'
 
-export interface VoiceNoteLabels {
+interface VoiceNoteProps {
   words?: SomeWords<VoiceNoteWords>
-}
-
-interface VoiceNoteProps extends Partial<VoiceNoteLabels> {
   levels: number[]
   seconds: number
   layout?: 'recorder' | 'note'

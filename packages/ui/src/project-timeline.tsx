@@ -1,5 +1,6 @@
 import {
   type ComponentRef,
+  useEffectEvent,
   useId,
   useLayoutEffect,
   useRef,
@@ -227,32 +228,34 @@ export function ProjectTimeline({
 
   const daysBefore = countDaysBetween(scale.firstDay, firstRange.from)
 
+  const scrollToMiddleDay = useEffectEvent(function scrollToMiddleDay() {
+    const firstShown = now ?? firstRange.from
+    const daysToMiddle =
+      (windowWidth * (0.5 - SHARE_BEFORE_DAY)) / scale.dayWidth
+    const firstMiddle =
+      countDaysBetween(firstRange.from, firstShown) + daysToMiddle
+    const middleDay = middleDayRef.current ?? firstMiddle
+
+    let offset = (daysBefore + middleDay) * scale.dayWidth - windowWidth / 2
+
+    if (isRightToLeft) {
+      offset = scale.width - windowWidth - offset
+    }
+
+    middleDayRef.current = middleDay
+    scrollInside(offset, false)
+  })
+
   // Every zoom keeps the day in the middle where it is. The first one begins
-  // shortly before today, or before the first task.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another zoom, width or first day may move the days, a moved task must not
+  // shortly before today, or before the first task. A moved task must not move
+  // the days.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only the width of the window is read here, a change of another one places the day again
   useLayoutEffect(
     function keepMiddleDay() {
-      if (windowWidth == 0) {
-        return
+      if (windowWidth > 0) {
+        scrollToMiddleDay()
       }
-
-      const firstShown = now ?? firstRange.from
-      const daysToMiddle =
-        (windowWidth * (0.5 - SHARE_BEFORE_DAY)) / scale.dayWidth
-      const firstMiddle =
-        countDaysBetween(firstRange.from, firstShown) + daysToMiddle
-      const middleDay = middleDayRef.current ?? firstMiddle
-
-      let offset = (daysBefore + middleDay) * scale.dayWidth - windowWidth / 2
-
-      if (isRightToLeft) {
-        offset = scale.width - windowWidth - offset
-      }
-
-      middleDayRef.current = middleDay
-      scrollInside(offset, false)
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [shownZoom, windowWidth, isRightToLeft, daysBefore, scale.width],
   )
 
@@ -552,7 +555,7 @@ export function ProjectTimeline({
   }
 
   const tools: TimelineTools = {
-    labels: allLabels,
+    words: allLabels,
     writer,
     isRightToLeft,
     isChangeable,
@@ -582,7 +585,7 @@ export function ProjectTimeline({
       heldTaskId={carry?.id}
       heldWords={heldWords}
       isNarrow={isNarrow}
-      labels={allLabels}
+      words={allLabels}
       onPress={showDay}
       readDaysTooEarly={readDaysTooEarly}
       rows={rows}

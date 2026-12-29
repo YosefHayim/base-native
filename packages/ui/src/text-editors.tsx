@@ -29,9 +29,9 @@ import type { CanShowPicture } from './text-editors-pictures'
 import { TextEditorReading } from './text-editors-reading'
 import {
   type EditorLevel,
+  EditorShareContext,
   type EditorSize,
   type EditorToolbarMode,
-  editorShare,
   useEditorShare,
 } from './text-editors-share'
 import { type EditorWords, englishTextEditorsWords } from './text-editors-words'
@@ -191,9 +191,9 @@ export function TextEditor({
   }
 
   return (
-    <editorShare.Provider
+    <EditorShareContext
       value={{
-        labels: words,
+        words: words,
         size,
         level,
         toolbar,
@@ -228,7 +228,7 @@ export function TextEditor({
       >
         {children}
       </Entrance>
-    </editorShare.Provider>
+    </EditorShareContext>
   )
 }
 
@@ -296,9 +296,9 @@ export function TextEditorTooltip({
   style,
 }: TextEditorTooltipProps) {
   const looks = useLooks(describeLooks)
-  const { activeFormats, labels } = useEditorShare()
+  const { activeFormats, words } = useEditorShare()
   const activeNames = activeFormats.map(function readName(format) {
-    return labels[format]
+    return words[format]
   })
 
   return (
@@ -339,7 +339,7 @@ function EditorButton({ name }: EditorButtonProps) {
 
   return (
     <Pressable
-      accessibilityLabel={share.labels[name]}
+      accessibilityLabel={share.words[name]}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, selected: isActive }}
       aria-pressed={isActive}

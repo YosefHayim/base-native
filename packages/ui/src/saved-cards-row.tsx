@@ -27,7 +27,7 @@ import { useRightToLeft } from './use-right-to-left'
 
 export type CardRowElement = ComponentRef<typeof Pressable>
 
-export interface SavedCardsRowLabels {
+export interface SavedCardsRowWords {
   remove: string
   renew: string
   endingIn: (lastDigits: string) => string
@@ -38,7 +38,7 @@ export interface SavedCardsRowLabels {
 
 interface SavedCardsRowProps {
   card: SavedCard
-  labels: SavedCardsRowLabels
+  words: SavedCardsRowWords
   expiry: CardExpiry
   isChosen: boolean
   isEditing: boolean
@@ -57,7 +57,7 @@ interface SavedCardsAddRowProps {
 
 export function SavedCardsRow({
   card,
-  labels,
+  words,
   expiry,
   isChosen,
   isEditing,
@@ -75,8 +75,8 @@ export function SavedCardsRow({
   const isExpired = expiry == 'expired'
   const canRenew = isEditing == false && isExpired && onRenewPress != null
   const hasAction = isEditing || canRenew
-  const expiryWords = describeExpiry(card, expiry, labels)
-  const cardName = `${card.brand}, ${labels.endingIn(lastDigits)}`
+  const expiryWords = describeExpiry(card, expiry, words)
+  const cardName = `${card.brand}, ${words.endingIn(lastDigits)}`
 
   function choose() {
     if (isChosen == false) {
@@ -176,7 +176,7 @@ export function SavedCardsRow({
 
       {isEditing && (
         <Pressable
-          accessibilityLabel={`${labels.remove}: ${cardName}`}
+          accessibilityLabel={`${words.remove}: ${cardName}`}
           accessibilityRole="button"
           style={pickRemoveLook}
           onPress={onRemove}
@@ -188,7 +188,7 @@ export function SavedCardsRow({
       {canRenew && (
         <Button
           entrance="none"
-          label={labels.renew}
+          label={words.renew}
           size="sm"
           style={looks.action}
           variant="outline"
@@ -224,19 +224,19 @@ export function SavedCardsAddRow({ label, onPress }: SavedCardsAddRowProps) {
 function describeExpiry(
   card: SavedCard,
   expiry: CardExpiry,
-  labels: SavedCardsRowLabels,
+  words: SavedCardsRowWords,
 ): string {
   const expiryDate = writeExpiry(card)
 
   switch (expiry) {
     case 'valid':
-      return labels.expires(expiryDate)
+      return words.expires(expiryDate)
 
     case 'soon':
-      return labels.expiresSoon(expiryDate)
+      return words.expiresSoon(expiryDate)
 
     case 'expired':
-      return labels.expired(expiryDate)
+      return words.expired(expiryDate)
   }
 }
 

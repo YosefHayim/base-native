@@ -110,7 +110,7 @@ export function TimePicker({
           invalid={invalid}
           isOpen={isOpen}
           label={label}
-          labels={words}
+          words={words}
           limits={limits}
           placeholder={placeholder}
           time={time}
@@ -123,7 +123,7 @@ export function TimePicker({
         anchorRef={field}
         format={format}
         isOpen={isOpen}
-        labels={words}
+        words={words}
         limits={limits}
         time={time}
         onClose={closeWheels}

@@ -55,7 +55,7 @@ interface AgendaBlockProps {
   isChangeable: boolean
   isPressable: boolean
   stepCount: number
-  labels: AgendaWords
+  words: AgendaWords
   hintId: string
   describeTouches: (event: AgendaEvent, grip: AgendaGrip) => BlockTouches
   onWebClick: (id: string) => void
@@ -91,7 +91,7 @@ export function AgendaBlock({
   isChangeable,
   isPressable,
   stepCount,
-  labels,
+  words,
   hintId,
   describeTouches,
   onWebClick,
@@ -201,7 +201,7 @@ export function AgendaBlock({
   const isTouchable = isChangeable || isPressable
   const webClicks = { onClick: handleWebClick }
   const buttonParts: ViewProps = {
-    accessibilityActions: listActions({ isChangeable, isPressable, labels }),
+    accessibilityActions: listActions({ isChangeable, isPressable, words }),
     accessibilityRole: 'button',
     onAccessibilityAction: handleAccessibilityAction,
     onKeyDown: handleKeyDown,
@@ -275,7 +275,7 @@ export function AgendaBlock({
 
       {isChangeable && (
         <View
-          accessibilityLabel={`${labels.end}, ${event.title}`}
+          accessibilityLabel={`${words.end}, ${event.title}`}
           accessibilityRole="adjustable"
           accessibilityValue={describeEnd(event.to, endWords)}
           accessible={Platform.OS == 'web'}
@@ -414,10 +414,10 @@ export function readKeySteps(key: string): number {
 interface ActionChoice {
   isChangeable: boolean
   isPressable: boolean
-  labels: AgendaWords
+  words: AgendaWords
 }
 
-function listActions({ isChangeable, isPressable, labels }: ActionChoice) {
+function listActions({ isChangeable, isPressable, words }: ActionChoice) {
   const actions = []
 
   if (isPressable) {
@@ -426,10 +426,10 @@ function listActions({ isChangeable, isPressable, labels }: ActionChoice) {
 
   if (isChangeable) {
     actions.push(
-      { name: 'moveEarlier', label: labels.moveEarlier },
-      { name: 'moveLater', label: labels.moveLater },
-      { name: 'shorten', label: labels.shorten },
-      { name: 'lengthen', label: labels.lengthen },
+      { name: 'moveEarlier', label: words.moveEarlier },
+      { name: 'moveLater', label: words.moveLater },
+      { name: 'shorten', label: words.shorten },
+      { name: 'lengthen', label: words.lengthen },
     )
   }
 

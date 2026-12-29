@@ -48,8 +48,7 @@ import {
 } from './video-trimmer-words'
 import { scrollsUpAndDown } from './web-touches'
 
-export type { TrimRange }
-export type VideoTrimmerLabels = VideoTrimmerWords
+export type { TrimRange, VideoTrimmerWords }
 
 interface VideoTrimmerProps {
   label: string

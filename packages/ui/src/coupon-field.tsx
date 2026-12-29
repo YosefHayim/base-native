@@ -94,7 +94,7 @@ export function CouponField({
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
-  const labels = useWords('couponField', englishWords, ownWords)
+  const words = useWords('couponField', englishWords, ownWords)
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
@@ -114,7 +114,7 @@ export function CouponField({
   }
 
   function writeSavings(cents: number) {
-    return labels.savings(writeMoney({ cents, currency, locale }))
+    return words.savings(writeMoney({ cents, currency, locale }))
   }
 
   function changeCoupon(nextCoupon: Coupon | null) {
@@ -152,7 +152,7 @@ export function CouponField({
 
       showAnswer(code, answer)
     } catch {
-      setProblem(labels.failed)
+      setProblem(words.failed)
     }
 
     setIsChecking(false)
@@ -162,8 +162,8 @@ export function CouponField({
     if (answer.status != 'applied') {
       setProblem(
         readProblem(answer, {
-          wrongLabel: labels.wrong,
-          expiredLabel: labels.expired,
+          wrongLabel: words.wrong,
+          expiredLabel: words.expired,
         }),
       )
       return
@@ -190,14 +190,14 @@ export function CouponField({
     setProblem(null)
     setIsOpen(true)
     setWantsKeyboard(false)
-    setSpokenWords(labels.codeRemoved(coupon.code))
+    setSpokenWords(words.codeRemoved(coupon.code))
     changeCoupon(null)
   }
 
   function showView() {
     switch (view) {
       case 'closed':
-        return <AddLine label={labels.add} onPress={openField} />
+        return <AddLine label={words.add} onPress={openField} />
 
       case 'field':
         return (
@@ -210,14 +210,14 @@ export function CouponField({
               <Button
                 disabled={tidyCode(typedCode) == ''}
                 entrance="none"
-                label={labels.apply}
-                words={{ loading: labels.checking }}
+                label={words.apply}
+                words={{ loading: words.checking }}
                 status={pickButtonStatus(isChecking)}
                 style={looks.apply}
                 onPress={checkCode}
               />
             }
-            label={label ?? labels.couponCode}
+            label={label ?? words.couponCode}
             problem={problem ?? error}
             returnKeyType="done"
             spellCheck={false}
@@ -243,7 +243,7 @@ export function CouponField({
         code={coupon.code}
         description={coupon.description}
         problem={error}
-        removeLabel={labels.removeCode(coupon.code)}
+        removeLabel={words.removeCode(coupon.code)}
         savings={writeSavings(coupon.savings)}
         onRemove={removeCoupon}
       />

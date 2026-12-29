@@ -103,6 +103,11 @@
       "notes": "How the large figure moves when it changes. Default: the design, or else none."
     },
     {
+      "name": "words",
+      "kind": "Partial<TapeMeasureWords>",
+      "notes": "Replace the word: length."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

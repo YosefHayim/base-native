@@ -52,11 +52,11 @@ interface FunnelBodyProps {
 interface StepDetailsProps {
   step: MeasuredStep
   formatValue: FormatValue
-  labels: DetailLabels
+  words: FunnelStepWords
   isBiggestDrop: boolean
 }
 
-interface DetailLabels {
+interface FunnelStepWords {
   ofFirst: string
   ofBefore: string
   lost: string
@@ -195,7 +195,7 @@ export function FunnelChart({
           <StepDetails
             formatValue={formatValue}
             isBiggestDrop={shownStep == biggestDrop}
-            labels={{
+            words={{
               ofFirst: words.ofEveryone,
               ofBefore: words.ofStepBefore,
               lost: words.leftBeforeThis,
@@ -317,7 +317,7 @@ function FunnelBody({ steps }: FunnelBodyProps) {
 function StepDetails({
   step,
   formatValue,
-  labels,
+  words,
   isBiggestDrop,
 }: StepDetailsProps) {
   const looks = useLooks(describeLooks)
@@ -331,23 +331,23 @@ function StepDetails({
 
         {isBiggestDrop && (
           <Badge entrance="none" variant="outline">
-            {labels.biggestDrop}
+            {words.biggestDrop}
           </Badge>
         )}
       </View>
 
       <View style={looks.figures}>
-        <Figure figure={writeShare(step.shareOfFirst)} label={labels.ofFirst} />
+        <Figure figure={writeShare(step.shareOfFirst)} label={words.ofFirst} />
 
         {step.shareOfBefore != null && (
           <Figure
             figure={writeShare(step.shareOfBefore)}
-            label={labels.ofBefore}
+            label={words.ofBefore}
           />
         )}
 
         {step.shareOfBefore != null && (
-          <Figure figure={formatValue(step.lostBefore)} label={labels.lost} />
+          <Figure figure={formatValue(step.lostBefore)} label={words.lost} />
         )}
       </View>
     </View>

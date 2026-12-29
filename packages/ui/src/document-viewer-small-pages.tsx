@@ -29,7 +29,7 @@ interface SmallPagesProps {
   onPagePress: (pageNumber: number) => void
   // Beside the pages where there is room, under them on a phone.
   orientation: 'vertical' | 'horizontal'
-  labels: DocumentViewerWords
+  words: DocumentViewerWords
 }
 
 export function SmallPages({
@@ -39,7 +39,7 @@ export function SmallPages({
   pageNumber,
   onPagePress,
   orientation,
-  labels,
+  words,
 }: SmallPagesProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -135,7 +135,7 @@ export function SmallPages({
                   hits={hits.filter(function isOnPage(hit) {
                     return hit.pageNumber == position + 1
                   })}
-                  label={labels.formatPage(position + 1, pages.length)}
+                  label={words.formatPage(position + 1, pages.length)}
                   onPress={onPagePress}
                   page={page}
                   pageNumber={position + 1}

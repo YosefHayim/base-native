@@ -5,7 +5,7 @@ declare module './language' {
   }
 }
 
-interface BreadcrumbWords {
+export interface BreadcrumbWords {
   breadcrumb: string
   earlierPages: (count: number) => string
 }

@@ -139,7 +139,7 @@ export function Field({
 
   return (
     <Entrance preset={entrance} style={[looks.fill, style]}>
-      <sharedFieldInvalid.Provider value={fieldInvalid}>
+      <SharedFieldInvalid value={fieldInvalid}>
         <View
           accessibilityRole="group"
           accessibilityState={{ disabled }}
@@ -148,7 +148,7 @@ export function Field({
         >
           {children}
         </View>
-      </sharedFieldInvalid.Provider>
+      </SharedFieldInvalid>
     </Entrance>
   )
 }
@@ -220,7 +220,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
   const singleMessage = readSingleMessage(messages)
 
   const errorId = useId()
-  const { fieldRef } = useContext(sharedFieldInvalid)
+  const { fieldRef } = useContext(SharedFieldInvalid)
 
   const hasChildren = children != null
   const isThereNoMessage = messages.length == 0
@@ -424,7 +424,7 @@ function pickFieldDisabledLook(
 
 function useMarkedColor(): MarkedColor {
   const looks = useLooks(describeLooks)
-  const fieldInvalid = useContext(sharedFieldInvalid)
+  const fieldInvalid = useContext(SharedFieldInvalid)
 
   return pickMarkedColor(fieldInvalid.isInvalid, looks)
 }
@@ -485,7 +485,7 @@ function readSingleMessage(messages: readonly string[]): string | null {
 }
 
 // A View does not pass color down to its text.
-const sharedFieldInvalid = createContext<FieldInvalid>({
+const SharedFieldInvalid = createContext<FieldInvalid>({
   isInvalid: false,
   fieldRef: null,
 })

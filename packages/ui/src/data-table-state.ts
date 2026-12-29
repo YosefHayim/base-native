@@ -805,10 +805,10 @@ export function readId(line: DataTableLine): string {
   return line.id
 }
 
-export const sharedDataTable = createContext<DataTableState | null>(null)
+export const SharedDataTable = createContext<DataTableState | null>(null)
 
 export function useDataTable(): DataTableState {
-  const state = useContext(sharedDataTable)
+  const state = useContext(SharedDataTable)
 
   if (state == null) {
     throw new Error('Put this part inside a DataTable')

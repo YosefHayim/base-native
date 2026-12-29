@@ -18,7 +18,7 @@ import {
 } from 'react-native'
 
 import { Announcement } from './announcement'
-import { readJoinedLook, sharedButtonJoint } from './button-joint'
+import { readJoinedLook, SharedButtonJoint } from './button-joint'
 import { ButtonLiquid, LockSign } from './button-liquid'
 import type { ButtonTouch } from './button-liquid-body'
 import {
@@ -142,7 +142,7 @@ export function Button({
   const design = useDesign()
   const chosenSize = pickButtonSize(size, looks)
   const chosenLook = pickButtonLook(variant, looks)
-  const joint = useContext(sharedButtonJoint)
+  const joint = useContext(SharedButtonJoint)
   const isMotionReduced = useReducedMotion()
   const selectionMotion = useSelectionMotion()
   const isRightToLeft = useIsRightToLeft()

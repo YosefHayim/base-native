@@ -239,7 +239,7 @@ function CalendarFrame({
         buttonVariant={buttonVariant}
         captionLayout={captionLayout}
         isMonthKnown={false}
-        labels={allLabels}
+        words={allLabels}
         limits={noLimits}
         page={{ view: defaultView, month: LONG_AGO }}
         titleRef={null}
@@ -515,7 +515,7 @@ function CalendarPages({
         buttonVariant={buttonVariant}
         captionLayout={captionLayout}
         isMonthKnown
-        labels={allLabels}
+        words={allLabels}
         limits={limits}
         page={page}
         titleRef={titleRef}

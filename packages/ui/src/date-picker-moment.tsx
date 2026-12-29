@@ -154,7 +154,7 @@ export function MomentFields({
             invalid={false}
             isOpen={openPart == 'wheels'}
             label={words.timeLabel}
-            labels={timeWords}
+            words={timeWords}
             limits={timeLimits}
             placeholder={words.timeLabel}
             time={time}
@@ -182,7 +182,7 @@ export function MomentFields({
         anchorRef={fields}
         format={format}
         isOpen={openPart == 'wheels'}
-        labels={timeWords}
+        words={timeWords}
         limits={timeLimits}
         time={time}
         onClose={closePart}

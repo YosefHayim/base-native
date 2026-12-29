@@ -125,6 +125,11 @@
       "notes": "Default true."
     },
     {
+      "name": "CommandDialog words",
+      "kind": "Partial<SharedWords>",
+      "notes": "Replace the word: close."
+    },
+    {
       "name": "CommandDialog style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

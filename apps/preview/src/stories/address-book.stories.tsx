@@ -5,6 +5,7 @@ import { AddressBook } from 'touchmade/address-book'
 import copy from '@/copy/address-book.json'
 import { cabin, home, office, parents } from '@/pages/address-book-places'
 import { AddressBookPreview } from '@/pages/address-book-preview'
+import { wait, waitForFrame } from '@/stories/wait'
 
 const meta = {
   title: 'Address book',
@@ -155,7 +156,7 @@ async function chooseAnotherDefaultMeanwhile(step: PlayStep) {
 
   answerFromTheServer?.()
   // Everything that follows the answer runs first.
-  await new Promise(requestAnimationFrame)
+  await waitForFrame()
   await expect(args.onDefaultAddressChange).toHaveBeenCalledExactlyOnceWith(
     parents.id,
   )
@@ -173,9 +174,7 @@ async function removeTheNextOneMeanwhile(step: PlayStep) {
   const answerAboutHome = answerFromTheServer
 
   // The rows moved up, and for a moment they ignore every press.
-  await new Promise(function waitForStillRows(goOn) {
-    setTimeout(goOn, ROWS_ARE_STILL)
-  })
+  await wait(ROWS_ARE_STILL)
   await userEvent.click(canvas.getByRole('button', { name: 'More for Office' }))
   await userEvent.click(canvas.getByRole('button', { name: 'Remove: Office' }))
   await expect(canvas.getByRole('button', { name: 'Undo' })).toBeVisible()

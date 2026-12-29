@@ -4,6 +4,7 @@ import { expect, waitFor } from 'storybook/test'
 import copy from '@/copy/scratch-card.json'
 import { ScratchCardPreview } from '@/pages/scratch-card-preview'
 import { ScratchCardShowcase } from '@/pages/scratch-card-showcase'
+import { waitForFrame } from '@/stories/wait'
 
 const meta = {
   title: 'Scratch card',
@@ -39,18 +40,12 @@ async function scratchRows(
   }
 }
 
-function waitForNextPicture() {
-  return new Promise(function askForPicture(finishWaiting) {
-    requestAnimationFrame(finishWaiting)
-  })
-}
-
 async function scratchUntilTheGiftShows(step: PlayStep) {
   const { canvas, userEvent } = step
 
   // The card knows its own size only after its first picture.
-  await waitForNextPicture()
-  await waitForNextPicture()
+  await waitForFrame()
+  await waitForFrame()
 
   await scratchRows(step, [0.15])
   await expect(canvas.getByText(copy.showcaseCovered)).toBeVisible()

@@ -188,7 +188,7 @@ export function MultiSelect({
         <OptionList
           chosenValues={chosenValues}
           label={label}
-          labels={words}
+          words={words}
           limit={limit ?? null}
           options={options}
           showSearch={showSearch}
