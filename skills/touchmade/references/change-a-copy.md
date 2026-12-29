@@ -2,7 +2,7 @@
 
 The files in `components/ui/` belong to the app. Change them, but keep the way to newer versions open.
 
-The commands here run in the folder that holds `components/`, such as `src`. There the package is in `../node_modules`. Without a `src` folder, write `node_modules`.
+The commands here run next to `package.json`, and the paths are the ones of an app with a `src` folder. Without one, leave out `src/`. In a monorepo, the package can lie in the `node_modules` of a folder above.
 
 ## Before you change one
 
@@ -19,7 +19,7 @@ The untouched version is in the package, so keep `touchmade` in `package.json`:
 npx touchmade add button --diff
 ```
 
-It compares every file of the component with the installed version and writes nothing. The line with a minus is the one of the app, the line with a plus is the one of the installed version. `npx touchmade info` lists all changed files of the app.
+It compares every file of the component with the installed version and writes nothing. The line with a minus is the one of the app, the line with a plus is the one of the installed version. `npx touchmade info` lists all components of the app and all changed files.
 
 ## Take a newer version
 
@@ -27,21 +27,22 @@ Read [what changed](https://github.com/touchmade/touchmade/blob/main/packages/ui
 
 Update **all** components of the app together. They share files, and a mix of old and new ones fails the type check.
 
-`--overwrite` replaces every file they need, also the ones the app changed. **Never run it before step 1 is done.**
+`--overwrite` replaces every file they need, also the ones the app changed. **Never run it before steps 1 to 3 are done.**
 
 1. Save everything in a commit. `git status` must then show nothing in `components/ui`. If the app has no git, copy the whole `components/ui` folder to a place outside the app first.
-2. Before the update, find the files the app changed. Use **one command per component**, because version 3 reads only the first name and says nothing about the others:
+2. Before the update, list the files the app changed. This compares them with the version they came from:
 
    ```sh
-   npx touchmade add button
-   npx touchmade add card
+   diff -rq src/components/ui node_modules/touchmade/src | grep differ
    ```
 
-3. For each file listed under `Kept`, keep the app's file and the old original. In version 3 neither has a folder, so leave out `buttons/`:
+   Does it list nearly every file? Then `node_modules` has another version than the copies, or the app formats them in its own way. Look at each one, and go on with the ones that a person changed.
+
+3. For each of these files, keep the app's file and the old original. In version 3 neither has a folder, so leave out `buttons/`:
 
    ```sh
-   cp components/ui/buttons/button.tsx button.mine.tsx
-   cp ../node_modules/touchmade/src/buttons/button.tsx button.old.tsx
+   cp src/components/ui/buttons/button.tsx button.mine.tsx
+   cp node_modules/touchmade/src/buttons/button.tsx button.old.tsx
    ```
 
 4. Install the new version. Go on only when `npm ls touchmade` shows it:
@@ -57,19 +58,20 @@ Update **all** components of the app together. They share files, and a mix of ol
    npx touchmade move
    ```
 
-6. Take the new files. From version 4 on, one command takes all names:
+6. List the components of the app, and take the new files of all of them in one command:
 
    ```sh
+   npx touchmade info
    npx touchmade add button card --overwrite
    ```
 
 7. Put the app's changes back into each file from step 3:
 
    ```sh
-   git merge-file button.mine.tsx button.old.tsx components/ui/buttons/button.tsx
-   mv button.mine.tsx components/ui/buttons/button.tsx
+   git merge-file button.mine.tsx button.old.tsx src/components/ui/buttons/button.tsx
+   mv button.mine.tsx src/components/ui/buttons/button.tsx
    rm button.old.tsx
    ```
 
 8. Solve what is marked with `<<<<<<<`, if anything. Look through `git diff` for lines of the app that are gone: the commit from step 1 still has them. Then correct what the type check finds with the tables of the changelog, and look at the components.
-9. A file of version 3 that still lies directly in `components/ui/` got another name or isn't needed any more. Add the component under its new name and correct its imports. Ask the user before you delete an old file: one there can be theirs.
+9. A file that still lies directly in `components/ui/` belongs to the user, got another name or isn't needed any more. The changelog has the new names. Add the component under its new name, bring the changes of the app into the new file, and correct the imports. Ask the user before you delete an old file.

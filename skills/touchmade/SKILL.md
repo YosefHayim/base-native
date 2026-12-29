@@ -37,7 +37,7 @@ Check every step, also in an app that has Touchmade already. Only skip what you 
    npx expo install react-native-svg
    ```
 
-4. Look at the installed version with `npm ls touchmade`. This skill is written for version 4. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, copy one name per command, and take every prop from the copied file.
+4. Look at the installed version with `npm ls touchmade`. This skill is written for version 4. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, the app stays on version 3, and three things are different: leave out step 6 and `search`, run `npx touchmade add` inside `src` with one name per command, and leave the folder out of every import, so `buttons/button` is only `button`. Take every prop from the copied file.
 5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
 6. Save where the components go. In a monorepo, go into the app first:
 
