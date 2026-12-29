@@ -21,6 +21,11 @@
       "kilobytes": 104,
       "needsSvg": true
     },
+    "npx touchmade add address-book": {
+      "files": 74,
+      "kilobytes": 302,
+      "needsSvg": true
+    },
     "npx touchmade add address-search": {
       "files": 71,
       "kilobytes": 309,
@@ -121,6 +126,11 @@
       "kilobytes": 74,
       "needsSvg": false
     },
+    "npx touchmade add bubble-choice": {
+      "files": 34,
+      "kilobytes": 130,
+      "needsSvg": true
+    },
     "npx touchmade add button": {
       "files": 51,
       "kilobytes": 224,
@@ -129,6 +139,11 @@
     "npx touchmade add button-group": {
       "files": 52,
       "kilobytes": 231,
+      "needsSvg": true
+    },
+    "npx touchmade add buy-bar": {
+      "files": 38,
+      "kilobytes": 157,
       "needsSvg": true
     },
     "npx touchmade add calendar": {
@@ -261,6 +276,11 @@
       "kilobytes": 539,
       "needsSvg": true
     },
+    "npx touchmade add compare-changes": {
+      "files": 29,
+      "kilobytes": 115,
+      "needsSvg": true
+    },
     "npx touchmade add compass-field": {
       "files": 24,
       "kilobytes": 102,
@@ -306,6 +326,11 @@
       "kilobytes": 282,
       "needsSvg": true
     },
+    "npx touchmade add coupon-wallet": {
+      "files": 36,
+      "kilobytes": 121,
+      "needsSvg": true
+    },
     "npx touchmade add credit-card": {
       "files": 18,
       "kilobytes": 70,
@@ -334,6 +359,11 @@
     "npx touchmade add day-ring": {
       "files": 25,
       "kilobytes": 117,
+      "needsSvg": true
+    },
+    "npx touchmade add deep-carousel": {
+      "files": 34,
+      "kilobytes": 122,
       "needsSvg": true
     },
     "npx touchmade add delete-account-screen": {
@@ -526,6 +556,11 @@
       "kilobytes": 109,
       "needsSvg": true
     },
+    "npx touchmade add flying-comments": {
+      "files": 62,
+      "kilobytes": 266,
+      "needsSvg": true
+    },
     "npx touchmade add folded-paper": {
       "files": 30,
       "kilobytes": 134,
@@ -549,6 +584,11 @@
     "npx touchmade add gauge": {
       "files": 24,
       "kilobytes": 121,
+      "needsSvg": true
+    },
+    "npx touchmade add gift-card": {
+      "files": 80,
+      "kilobytes": 321,
       "needsSvg": true
     },
     "npx touchmade add glass": {
@@ -1177,7 +1217,7 @@
       "needsSvg": true
     },
     "npx touchmade add saved-cards": {
-      "files": 72,
+      "files": 73,
       "kilobytes": 296,
       "needsSvg": true
     },
