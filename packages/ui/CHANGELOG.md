@@ -93,6 +93,8 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 |                       | The label for saturation                                                 | `labels.color`                                                                         |
 |                       | Labels for temperature and tint                                          | `labels.warmth`                                                                        |
 |                       | Fill, fit and tile                                                       | Gone, there is nothing in their place                                                  |
+| Date picker           | `labels`, with every word                                                | `words`, with only the words you change                                                |
+| File upload           | `removeLabel`                                                            | `words={{ removeFile }}`, a function that gets the name of the file                    |
 | Gradient picker       | `copy`                                                                   | `labels`                                                                               |
 |                       | `defaultKind="linear"` or `"radial"`                                     | `shape: 'straight'` or `'round'` in `defaultValue`                                     |
 |                       | `canDropStop`                                                            | Remove it, two colors always stay                                                      |
@@ -145,6 +147,11 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - Rows of a `default` table have no lines between them. `variant="divided"` brings them back
 - A selected row has a mark at its start, so it looks different from a striped one
 - A `TableCaption` stays in place while a wide table scrolls
+- The date picker has a design of its own. A small calendar leaf in the field names the weekday, and a screen reader says it too. A range is two leaves on one line
+- In a narrow place the time stands below the day, so neither is cut off. `presetCaption` and `noPreset` are only heard, because the chosen preset shows its own mark
+- The file upload has a design of its own. The line under a file shows how far it has arrived, and is read out as progress. The place to add a file is a row, no longer a dashed box
+- Long file names take two lines, and a long reason for a failure wraps
+- Empty has a design of its own, with the same names and props. `variant="icon"` draws the open place of the first row around your icon. The dashed frame around everything is gone, and `borderWidth`, `borderStyle` and `borderColor` in `style` bring one back
 
 ### New components
 

@@ -7,7 +7,7 @@ import { DatePicker } from 'touchmade/date-picker'
 import copy from '@/copy/date-picker.json'
 
 function SinglePicker() {
-  return <DatePicker labels={copy.labels} layout="single" />
+  return <DatePicker layout="single" />
 }
 
 function DateTimePicker() {
@@ -17,7 +17,6 @@ function DateTimePicker() {
     <>
       <DatePicker
         clock={24}
-        labels={copy.labels}
         maxDate={new Date(2027, 2, 12, 16, 0)}
         minDate={new Date(2027, 2, 8, 10, 30)}
         mode="date-time"
@@ -30,19 +29,19 @@ function DateTimePicker() {
 }
 
 function RangePresetsPicker() {
-  return <DatePicker labels={copy.labels} layout="rangePresets" />
+  return <DatePicker layout="rangePresets" />
 }
 
 function CalendarPicker() {
-  return <DatePicker labels={copy.labels} layout="calendar" />
+  return <DatePicker layout="calendar" />
 }
 
 function CalendarCardPicker() {
-  return <DatePicker labels={copy.labels} layout="calendarCard" />
+  return <DatePicker layout="calendarCard" />
 }
 
 function RangePicker() {
-  return <DatePicker labels={copy.labels} layout="range" />
+  return <DatePicker layout="range" />
 }
 
 const meta = {
@@ -106,7 +105,7 @@ async function applyLastSevenDays({ canvas, userEvent }: PlayStep) {
 function PickerUntil2020() {
   return (
     <DatePicker
-      labels={{ ...copy.labels, calendar: { chooseMonth: 'All months' } }}
+      words={{ calendar: { chooseMonth: 'All months' } }}
       layout="rangePresets"
       maxDate={new Date(2020, 5, 10)}
     />
@@ -150,7 +149,11 @@ async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
 
   await expect(visit).toHaveTextContent('Mar 09 2027 09:00')
 
-  await expect(day).toHaveAccessibleName(`Open calendar, ${day.textContent}`)
+  await expect(day).toHaveTextContent('March 9, 2027')
+  await expect(day).toHaveTextContent('Tue')
+  await expect(day).toHaveAccessibleName(
+    'Open calendar, Tuesday, March 9, 2027',
+  )
   await userEvent.click(day)
   await userEvent.click(screen.getByRole('button', { name: 'March 8, 2027' }))
 

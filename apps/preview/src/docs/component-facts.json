@@ -347,8 +347,8 @@
       "needsSvg": true
     },
     "npx touchmade add date-picker": {
-      "files": 101,
-      "kilobytes": 492,
+      "files": 106,
+      "kilobytes": 494,
       "needsSvg": true
     },
     "npx touchmade add day-agenda": {
@@ -453,7 +453,7 @@
     },
     "npx touchmade add empty": {
       "files": 18,
-      "kilobytes": 69,
+      "kilobytes": 70,
       "needsSvg": false
     },
     "npx touchmade add entrance": {
@@ -497,7 +497,7 @@
       "needsSvg": false
     },
     "npx touchmade add file-browser": {
-      "files": 101,
+      "files": 102,
       "kilobytes": 450,
       "needsSvg": true
     },
@@ -507,8 +507,8 @@
       "needsSvg": true
     },
     "npx touchmade add file-upload": {
-      "files": 23,
-      "kilobytes": 92,
+      "files": 31,
+      "kilobytes": 118,
       "needsSvg": true
     },
     "npx touchmade add filter-bar": {

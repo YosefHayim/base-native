@@ -296,10 +296,7 @@ function replacesAChangedCopyWhenAsked() {
 const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
   'activity-gauge',
   'badge-link',
-  'date-picker',
-  'empty',
   'featured-icon',
-  'file-upload',
   'header-navigation',
   'mobile-app-store-buttons',
   'pagination',

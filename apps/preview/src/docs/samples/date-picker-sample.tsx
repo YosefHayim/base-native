@@ -1,12 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 import { DatePicker } from 'touchmade/date-picker'
 
-import copy from '@/copy/date-picker.json'
-
 export function DatePickerSample() {
   return (
     <View style={looks.plate}>
-      <DatePicker entrance="none" labels={copy.labels} layout="single" />
+      <DatePicker entrance="none" layout="single" />
     </View>
   )
 }
