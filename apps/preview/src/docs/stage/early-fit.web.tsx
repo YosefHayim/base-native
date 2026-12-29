@@ -44,7 +44,7 @@ function writeScript(heightAroundPhones: number) {
 
     const emptyEdge = Math.max(0, (piece.offsetHeight * (1 - times)) / 2)
 
-    rules.push('[data-testid=waiting-piece]{transform:scale(' + times + ')!important;margin-block:' + -emptyEdge + 'px!important}')
+    rules.push('[data-testid=waiting-piece]{visibility:inherit!important;transform:scale(' + times + ')!important;margin-block:' + -emptyEdge + 'px!important}')
   }
 
   document.head.append(sheet)
@@ -134,7 +134,7 @@ function writeScript(heightAroundPhones: number) {
 
     // Everything around the phones already has its size. The browser counts a
     // box that changes later as a jump, also when nobody can see its edge.
-    rules.push(':has(>' + row + '){width:' + roomWidth + 'px!important;height:' + room.offsetHeight + 'px!important}')
+    rules.push(':has(>' + row + '){visibility:inherit!important;width:' + roomWidth + 'px!important;height:' + room.offsetHeight + 'px!important}')
     rules.push(row + '{width:' + roomWidth + 'px!important;height:' + (roomHeight + ${phoneRoom.seenShadowHeight}) + 'px!important}')
     rules.push(row + '>*{width:' + rowWidth + 'px!important;height:' + roomHeight + 'px!important}')
 
