@@ -1,6 +1,6 @@
 // Where the components of an app lie. The app can say it in touchmade.json, so
 // that every command finds them from any folder of the app.
-import { existsSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 
 import {
@@ -18,7 +18,7 @@ const USUAL_PLACE = join('components', 'ui')
 // Gives { place }, or { problem } when nobody can know which folder is meant.
 export function findComponentsPlace({ folder, typedPath }) {
   if (typedPath != null) {
-    return refusePlaceOutside(folder, resolve(folder, typedPath))
+    return checkPlace(folder, resolve(folder, typedPath))
   }
 
   const settingsFile = findSettingsFile(folder)
@@ -40,7 +40,7 @@ export function findComponentsPlace({ folder, typedPath }) {
     }
   }
 
-  return refusePlaceOutside(folder, places[0] ?? join(folder, USUAL_PLACE))
+  return checkPlace(folder, places[0] ?? join(folder, USUAL_PLACE))
 }
 
 export function findSettingsFile(folder) {
@@ -74,17 +74,20 @@ function readPlaceInSettings(folder, settingsFile) {
     }
   }
 
-  return refusePlaceOutside(
-    folder,
-    resolve(dirname(settingsFile), componentsFolder),
-  )
+  return checkPlace(folder, resolve(dirname(settingsFile), componentsFolder))
 }
 
 // A link can lead out of the app too, so the nearest real folder counts.
-function refusePlaceOutside(folder, place) {
+function checkPlace(folder, place) {
   const appRoot = realpathSync(findAppRoot(folder))
   const existingFolder = listFoldersUpwards(place).find(existsSync)
   const realFolder = realpathSync(existingFolder)
+
+  if (statSync(realFolder).isDirectory() == false) {
+    return {
+      problem: `${realFolder} is a file, so no components can go there.`,
+    }
+  }
 
   if (isInside(appRoot, realFolder)) {
     return { place }
@@ -110,7 +113,9 @@ export function pickPlaceForNewApp(appRoot) {
 
 export function writeSettingsFile({ appRoot, place }) {
   const settingsFile = join(appRoot, SETTINGS_FILE)
-  const componentsFolder = relative(appRoot, place).split(sep).join('/')
+  const pathInApp = relative(appRoot, place).split(sep).join('/')
+  // The folder of the app itself has no path in it.
+  const componentsFolder = pathInApp || '.'
   const settings = JSON.stringify({ componentsFolder }, null, 2)
 
   writeFileSync(settingsFile, `${settings}\n`)

@@ -15,6 +15,9 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
+import { settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
+import { compareLines } from './line-differences.mjs'
+
 const sourceFolder = fileURLToPath(new URL('..', import.meta.url))
 const commandFile = join(sourceFolder, 'add-component.mjs')
 const kitButton = join(sourceFolder, 'buttons', 'button.tsx')
@@ -53,6 +56,16 @@ function run(words, folder = app) {
     encoding: 'utf8',
     env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: undefined },
   })
+}
+
+function listStrongWords({ parts }) {
+  return parts
+    .filter(function isStrong({ isChanged }) {
+      return isChanged
+    })
+    .map(function readText({ text }) {
+      return text
+    })
 }
 
 function listAppFiles() {
@@ -115,6 +128,33 @@ describe('init', function describeInit() {
     run(['init', '--path', 'second', '--force'])
 
     expect(readAppFile('touchmade.json')).toContain('second')
+  })
+
+  test('--force without a folder keeps the saved one', function keepsSaved() {
+    mkdirSync(join(app, 'src'))
+    run(['init', '--path', 'source/kit'])
+
+    run(['init', '--force'])
+
+    expect(readAppFile('touchmade.json')).toContain('source/kit')
+    expect(existsSync(join(app, 'src/components'))).toBe(false)
+  })
+
+  test('the components can lie at the start of the app', function takesAppFolder() {
+    run(['init', '--path', '.'])
+
+    expect(run(['add', 'button']).status).toBe(0)
+    expect(existsSync(join(app, 'buttons/button.tsx'))).toBe(true)
+  })
+
+  test('a file is no place for components, and nothing is saved', function refusesFile() {
+    writeAppFile('notes', 'mine')
+
+    const { status, stderr } = run(['init', '--path', 'notes/ui'])
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('is a file')
+    expect(existsSync(join(app, 'touchmade.json'))).toBe(false)
   })
 
   test('without an app nothing is written', function refusesOtherFolders() {
@@ -208,6 +248,37 @@ describe('looking before you add', function describeLooking() {
     expect(changedLines).toEqual(['- // my own button'])
   })
 
+  test('--diff makes the words that changed stronger than their line', function marksWords() {
+    const kitLines = 'const height = design.controlHeight\nconst gap = 8\n'
+    const appLines = 'const height = 56\nconst gap = 8\n'
+
+    const [removed, added] = compareLines(appLines, kitLines)
+
+    expect(listStrongWords(removed)).toEqual(['56'])
+    expect(listStrongWords(added)).toEqual(['design', '.', 'controlHeight'])
+  })
+
+  test('two lines without a common word have no stronger words', function marksNone() {
+    const lines = compareLines('const gap = 8', 'export { Button }')
+
+    expect(lines.flatMap(listStrongWords)).toEqual([])
+  })
+
+  test('--diff is red and green in a terminal, and plain in a file', function hasColors() {
+    run(['add', 'button'])
+    changeButton()
+
+    const words = [commandFile, 'add', 'button', '--diff']
+    const inTerminal = spawnSync(process.execPath, words, {
+      cwd: app,
+      encoding: 'utf8',
+      env: { ...process.env, NO_COLOR: undefined, FORCE_COLOR: '1' },
+    })
+
+    expect(inTerminal.stdout).toContain('\u001B[31m- ')
+    expect(run(['add', 'button', '--diff']).stdout).not.toContain('\u001B[')
+  })
+
   test('--diff of one file leaves out the others', function showsOneFile() {
     run(['add', 'button'])
     changeButton()
@@ -253,6 +324,19 @@ describe('taking the new version', function describeOverwriting() {
       expect(readAppFile(BUTTON)).toBe(readFileSync(kitButton, 'utf8'))
     },
   )
+
+  test('the command it suggests changes the same app and folder', function suggestsSame() {
+    const words = ['add', 'button', '--path', 'my kit', '--cwd', 'my-app']
+
+    run(words, workFolder)
+    writeAppFile('my kit/buttons/button.tsx', '// my own button\n')
+
+    const { stdout } = run(words, workFolder)
+
+    expect(stdout).toContain(
+      'npx touchmade add button --path "my kit" --cwd "my-app" --overwrite',
+    )
+  })
 
   test('--all brings every component', function bringsAll() {
     const { status } = run(['add', '--all'])
@@ -320,6 +404,26 @@ describe('finding out', function describeFindingOut() {
     expect(report.changedFiles).toEqual([join('buttons', 'button.tsx')])
     expect(report.packages.expo).toBe('~58.1.5')
     expect(report.packages['react-native-svg']).toBeNull()
+  })
+})
+
+describe('a kit', function describeKit() {
+  test('goes to the start of the app from any folder, once init has run', function findsApp() {
+    const code = writeKitCode({
+      picks: ['button'],
+      settings: settingsOfEmptyCode,
+    })
+
+    mkdirSync(join(app, 'src/screens'), { recursive: true })
+    run(['init'])
+
+    const { status } = run(['add', '--kit', code], join(app, 'src/screens'))
+
+    expect(status).toBe(0)
+    expect(existsSync(join(app, 'kit/my-kit.tsx'))).toBe(true)
+    expect(existsSync(join(app, 'src/components/ui/buttons/button.tsx'))).toBe(
+      true,
+    )
   })
 })
 

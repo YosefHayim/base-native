@@ -11,14 +11,14 @@ function pickCopies(copies, copyState) {
   })
 }
 
-function printPlaces(title, copies) {
+function printPlaces({ title, copies, color }) {
   if (copies.length == 0) {
     return
   }
 
   console.log(`\n${title} (${copies.length}):`)
   copies.forEach(function printPlace({ destination }) {
-    console.log(destination)
+    console.log(styleText(color, destination))
   })
 }
 
@@ -28,12 +28,20 @@ export function printPlan({ copies, isReplacing }) {
   const sameCopies = pickCopies(copies, 'same')
 
   console.log('This only shows what would happen. Nothing was written.')
-  printPlaces('New files', newCopies)
+  printPlaces({ title: 'New files', copies: newCopies, color: 'green' })
 
   if (isReplacing) {
-    printPlaces('Replaced, with every line you changed', changedCopies)
+    printPlaces({
+      title: 'Replaced, with every line you changed',
+      copies: changedCopies,
+      color: 'red',
+    })
   } else {
-    printPlaces('Kept, because they are different', changedCopies)
+    printPlaces({
+      title: 'Kept, because they are different',
+      copies: changedCopies,
+      color: 'yellow',
+    })
   }
 
   if (sameCopies.length > 0) {
@@ -55,12 +63,23 @@ export function printDifferences(copies) {
   })
 
   if (editedCopies.length > 0) {
-    console.log('- is your line, + is the line of this version.')
+    const yourLine = styleText('red', '- is your line')
+    const newLine = styleText('green', '+ is the line of this version')
+
+    console.log(`${yourLine}, ${newLine}.`)
   }
 
   editedCopies.forEach(printChangedFile)
-  printPlaces('Only the formatting is different', formattedCopies)
-  printPlaces('You do not have these files yet', newCopies)
+  printPlaces({
+    title: 'Only the formatting is different',
+    copies: formattedCopies,
+    color: 'yellow',
+  })
+  printPlaces({
+    title: 'You do not have these files yet',
+    copies: newCopies,
+    color: 'green',
+  })
 
   if (changedCopies.length == 0 && newCopies.length == 0) {
     console.log('Your files are the same as this version.')
@@ -90,19 +109,45 @@ function printChangedFile({ original, destination }) {
   }
 }
 
-function printLine({ change, text }) {
-  if (change == 'removed') {
-    console.log(styleText('red', `- ${text}`))
-  } else if (change == 'added') {
-    console.log(styleText('green', `+ ${text}`))
-  } else {
+const LOOKS_OF_CHANGES = {
+  removed: {
+    sign: '-',
+    line: 'red',
+    word: ['bold', 'whiteBright', 'bgRed'],
+  },
+  added: {
+    sign: '+',
+    line: 'green',
+    word: ['bold', 'black', 'bgGreen'],
+  },
+}
+
+// A changed line is red or green, and the words that changed in it are stronger.
+// The sign says the same without any color.
+function printLine({ change, text, parts }) {
+  if (change == 'same') {
     console.log(`  ${text}`)
+    return
   }
+
+  const looks = LOOKS_OF_CHANGES[change]
+  const sign = styleText(looks.line, `${looks.sign} `)
+  const words = parts.map(function paintPart(part) {
+    if (part.isChanged) {
+      return styleText(looks.word, part.text)
+    }
+
+    return styleText(looks.line, part.text)
+  })
+
+  console.log(`${sign}${words.join('')}`)
 }
 
 export function printCode(copies) {
   for (const { path, original } of copies) {
+    const code = readFileSync(original, 'utf8')
+
     console.log(`// ${path}`)
-    console.log(readFileSync(original, 'utf8'))
+    console.log(code)
   }
 }

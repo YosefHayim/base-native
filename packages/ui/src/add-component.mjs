@@ -410,10 +410,23 @@ function writeSameCommand({ words, options }) {
   }
 
   if (options.path != null) {
-    parts.push(`--path ${options.path}`)
+    parts.push(`--path "${options.path}"`)
+  }
+
+  if (options.cwd != null) {
+    parts.push(`--cwd "${options.cwd}"`)
   }
 
   return parts.join(' ')
+}
+
+// With touchmade.json, a kit goes to the start of the app, from any folder of it.
+function chooseAppFolder() {
+  if (findSettingsFile(process.cwd()) == null) {
+    return process.cwd()
+  }
+
+  return findAppRoot(process.cwd())
 }
 
 function addComponents({ names: words, options }) {
@@ -628,6 +641,15 @@ function choosePlaceToSave({ appRoot, typedPath }) {
     return chooseDestinationDirectory(typedPath)
   }
 
+  // The components are already in the folder that was saved before.
+  if (findSettingsFile(process.cwd()) != null) {
+    const savedPlace = findComponentsPlace({ folder: process.cwd() })
+
+    if (savedPlace.problem == null) {
+      return savedPlace.place
+    }
+  }
+
   const places = listPlacesOfCopies(appRoot)
 
   if (places.length > 1) {
@@ -648,7 +670,7 @@ function addKit({ names, options }) {
   const sameCommand = writeSameCommand({ words: [], options })
   const added = addKitToApp({
     code,
-    appFolder: process.cwd(),
+    appFolder: chooseAppFolder(),
     destinationDirectory: chooseDestinationDirectory(options.path),
     isReplacing: options.overwrite == true || options.replace == true,
     isBeside: options.beside == true,
@@ -849,7 +871,7 @@ function runCli() {
     return
   }
 
-  if (typedCommand == '--help' || typedCommand == '-h') {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
     console.log(USAGE)
     return
   }

@@ -75,8 +75,19 @@
       },
       "difference": {
         "label": "--diff",
-        "line": "It shows the lines and writes nothing. Yours have a minus, the new ones have a plus. So you see if it's your change or mine, before you decide.",
-        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {\n-       height: 56,\n+       height: design.controlHeight,\n        paddingHorizontal: design.buttonPaddingHorizontal,\n      },\n      sizeLarge: {\n\nNothing was written."
+        "line": "It shows the lines and writes nothing. Yours are red, the new ones are green, and what changed inside a line is stronger. So you see if it's your change or mine, before you decide.",
+        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {",
+        "removedLine": {
+          "start": "-       height: ",
+          "changedWord": "56",
+          "end": ","
+        },
+        "addedLine": {
+          "start": "+       height: ",
+          "changedWord": "design.controlHeight",
+          "end": ","
+        },
+        "restOfOutput": "        paddingHorizontal: design.buttonPaddingHorizontal,\n      },\n      sizeLarge: {\n\nNothing was written."
       },
       "replace": {
         "label": "--overwrite",
