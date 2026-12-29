@@ -465,9 +465,7 @@ function readInitialSingleKey(
     return []
   }
 
-  const isCleared = defaultValue == ''
-
-  if (isCleared) {
+  if (defaultValue == '') {
     return []
   }
 

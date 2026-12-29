@@ -92,13 +92,12 @@ function useOrbMotion({ state, level }: OrbMoment) {
 
   useEffect(
     function followVoice() {
-      const isNewState = lastMoment.current.state != state
       let milliseconds = pickLevelMilliseconds({
         previousLevel: lastMoment.current.level,
         nextLevel: level,
       })
 
-      if (isNewState) {
+      if (lastMoment.current.state != state) {
         milliseconds = ARRANGE_MILLISECONDS
       }
 

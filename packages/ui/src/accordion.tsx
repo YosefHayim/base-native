@@ -255,9 +255,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
         })
 
         opening.start(function markExpanded(done) {
-          const didFinish = done.finished
-
-          if (didFinish) {
+          if (done.finished) {
             setIsCollapsed(false)
           }
         })
@@ -272,9 +270,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
       })
 
       closing.start(function hidePanel(done) {
-        const didFinish = done.finished
-
-        if (didFinish) {
+        if (done.finished) {
           setIsCollapsed(true)
         }
       })
@@ -349,9 +345,7 @@ function pickNextSingleOpenKey(
   itemValue: string,
   collapsible: boolean,
 ): readonly string[] {
-  const staysOpen = collapsible == false
-
-  if (staysOpen) {
+  if (collapsible == false) {
     return [itemValue]
   }
 

@@ -673,9 +673,7 @@ export function readRgbFromHsl(
   saturation: number,
   lightness: number,
 ): RgbChannels {
-  const isGray = saturation == 0
-
-  if (isGray) {
+  if (saturation == 0) {
     const grayLevel = readGrayLevel(lightness)
 
     return { red: grayLevel, green: grayLevel, blue: grayLevel }

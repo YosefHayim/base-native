@@ -638,7 +638,6 @@ export function clampThumb(
   }
 
   // The maximum need not be on a step, so it never snaps away from itself.
-
   if (candidate >= max) {
     return max
   }

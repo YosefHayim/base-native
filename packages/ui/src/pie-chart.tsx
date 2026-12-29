@@ -142,7 +142,7 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
             <Line
               stroke={design.primaryInk}
               strokeOpacity={slice.strength}
-              strokeWidth={sliceStrokeWidth}
+              strokeWidth={1}
               x1={slice.spot.startLeft}
               x2={slice.spot.endLeft}
               y1={slice.spot.startTop}
@@ -648,7 +648,6 @@ function readChartLabel(slices: readonly PieSlice[]): string {
 }
 
 const labelGap = 28
-const sliceStrokeWidth = 1
 const sliceGapWidth = 2
 
 interface SliceTurn {

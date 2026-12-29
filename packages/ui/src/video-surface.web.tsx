@@ -166,9 +166,8 @@ export function VideoSurface({
           console.error({ error })
 
           const calls = callsRef.current
-          const areCallsMissing = calls == null
 
-          if (areCallsMissing) {
+          if (calls == null) {
             return
           }
 
@@ -268,63 +267,50 @@ export function VideoSurface({
 
     function onKey(event: ClipKeyEvent) {
       const calls = callsRef.current
-      const areCallsMissing = calls == null
 
-      if (areCallsMissing) {
+      if (calls == null) {
         return
       }
 
       const key = event.key.toLowerCase()
-      const isPlayKey = key == ' '
-      const isPlayLetter = key == 'k'
 
-      if (isPlayKey) {
+      if (key == ' ') {
         event.preventDefault()
         calls.onTogglePlay()
         return
       }
 
-      if (isPlayLetter) {
+      if (key == 'k') {
         event.preventDefault()
         calls.onTogglePlay()
         return
       }
 
-      const isMuteKey = key == 'm'
-
-      if (isMuteKey) {
+      if (key == 'm') {
         event.preventDefault()
         calls.onToggleMute()
         return
       }
 
-      const isVolumeUp = key == 'arrowup'
-
-      if (isVolumeUp) {
+      if (key == 'arrowup') {
         event.preventDefault()
         calls.onVolumeStep('up')
         return
       }
 
-      const isVolumeDown = key == 'arrowdown'
-
-      if (isVolumeDown) {
+      if (key == 'arrowdown') {
         event.preventDefault()
         calls.onVolumeStep('down')
         return
       }
 
-      const isSeekBack = key == 'arrowleft'
-
-      if (isSeekBack) {
+      if (key == 'arrowleft') {
         event.preventDefault()
         calls.onSeekStep('back')
         return
       }
 
-      const isSeekForward = key == 'arrowright'
-
-      if (isSeekForward) {
+      if (key == 'arrowright') {
         event.preventDefault()
         calls.onSeekStep('forward')
       }
