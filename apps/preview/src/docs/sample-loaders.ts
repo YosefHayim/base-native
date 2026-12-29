@@ -255,6 +255,16 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/funnel-chart'() {
     return (await import('./samples/funnel-chart-sample')).FunnelChartSample
   },
+  async '/components/money-flow'() {
+    return (await import('./samples/money-flow-sample')).MoneyFlowSample
+  },
+  async '/components/hundred-squares'() {
+    return (await import('./samples/hundred-squares-sample'))
+      .HundredSquaresSample
+  },
+  async '/components/ranked-list'() {
+    return (await import('./samples/ranked-list-sample')).RankedListSample
+  },
   async '/components/plan-comparison'() {
     return (await import('./samples/plan-comparison-sample'))
       .PlanComparisonSample
@@ -449,6 +459,16 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   },
   async '/components/scatter-chart'() {
     return (await import('./samples/scatter-chart-sample')).ScatterChartSample
+  },
+  async '/components/bars-with-line'() {
+    return (await import('./samples/bars-with-line-sample')).BarsWithLineSample
+  },
+  async '/components/waterfall-chart'() {
+    return (await import('./samples/waterfall-chart-sample'))
+      .WaterfallChartSample
+  },
+  async '/components/goal-bar'() {
+    return (await import('./samples/goal-bar-sample')).GoalBarSample
   },
   async '/components/treemap'() {
     return (await import('./samples/treemap-sample')).TreemapSample

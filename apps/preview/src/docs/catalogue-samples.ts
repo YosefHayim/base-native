@@ -20,6 +20,7 @@ import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
+import { BarsWithLineSample } from './samples/bars-with-line-sample'
 import { BillSplitterSample } from './samples/bill-splitter-sample'
 import { BodyMapSample } from './samples/body-map-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
@@ -121,6 +122,7 @@ import { GaugeSample } from './samples/gauge-sample'
 import { GiftCardSample } from './samples/gift-card-sample'
 import { GlassSample } from './samples/glass-sample'
 import { GlowBorderSample } from './samples/glow-border-sample'
+import { GoalBarSample } from './samples/goal-bar-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { GroupedBarsSample } from './samples/grouped-bars-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
@@ -130,6 +132,7 @@ import { HelpScreenSample } from './samples/help-screen-sample'
 import { HighlightTextSample } from './samples/highlight-text-sample'
 import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
+import { HundredSquaresSample } from './samples/hundred-squares-sample'
 import { IconSample } from './samples/icon-sample'
 import { IdentityCheckScreenSample } from './samples/identity-check-screen-sample'
 import { IllustrationSample } from './samples/illustration-sample'
@@ -181,6 +184,7 @@ import { MiniPlayerSample } from './samples/mini-player-sample'
 import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
 import { ModelSelectorSample } from './samples/model-selector-sample'
 import { MoneyFieldSample } from './samples/money-field-sample'
+import { MoneyFlowSample } from './samples/money-flow-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
@@ -234,6 +238,7 @@ import { QuestionsScreenSample } from './samples/questions-screen-sample'
 import { RadarChartSample } from './samples/radar-chart-sample'
 import { RadioGroupSample } from './samples/radio-group-sample'
 import { RadioTunerSample } from './samples/radio-tuner-sample'
+import { RankedListSample } from './samples/ranked-list-sample'
 import { RatingSample } from './samples/rating-sample'
 import { ReactionPickerSample } from './samples/reaction-picker-sample'
 import { ReceiptPrinterSample } from './samples/receipt-printer-sample'
@@ -329,6 +334,7 @@ import { VideoPlayerSample } from './samples/video-player-sample'
 import { VideoTrimmerSample } from './samples/video-trimmer-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaterfallChartSample } from './samples/waterfall-chart-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WeeklyHoursSample } from './samples/weekly-hours-sample'
@@ -418,6 +424,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/price-range': PriceRangeSample,
   '/components/trend-line': TrendLineSample,
   '/components/funnel-chart': FunnelChartSample,
+  '/components/money-flow': MoneyFlowSample,
+  '/components/hundred-squares': HundredSquaresSample,
+  '/components/ranked-list': RankedListSample,
   '/components/plan-comparison': PlanComparisonSample,
   '/components/notification-stack': NotificationStackSample,
   '/components/glass': GlassSample,
@@ -478,6 +487,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/gauge': GaugeSample,
   '/components/live-chart': LiveChartSample,
   '/components/scatter-chart': ScatterChartSample,
+  '/components/bars-with-line': BarsWithLineSample,
+  '/components/waterfall-chart': WaterfallChartSample,
+  '/components/goal-bar': GoalBarSample,
   '/components/treemap': TreemapSample,
   '/components/product-options': ProductOptionsSample,
   '/components/review-summary': ReviewSummarySample,

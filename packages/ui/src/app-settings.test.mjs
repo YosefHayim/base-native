@@ -34,6 +34,7 @@ const CONTROLS_WITH_THEIR_OWN_MOVEMENT = [
 // The control hands these the language of the app.
 const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'calendar-words.ts',
+  'chart-share.ts',
   'data-table-toolbar.tsx',
   'event-calendar-words.ts',
   'money-field-rules.ts',

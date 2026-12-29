@@ -19,6 +19,7 @@ import { avatarPlayground } from './playgrounds/avatar'
 import { backgroundPatternPlayground } from './playgrounds/background-pattern'
 import { badgePlayground } from './playgrounds/badge'
 import { badgeGroupPlayground } from './playgrounds/badge-group'
+import { barsWithLinePlayground } from './playgrounds/bars-with-line'
 import { billSplitterPlayground } from './playgrounds/bill-splitter'
 import { bodyMapPlayground } from './playgrounds/body-map'
 import { brandIconPlayground } from './playgrounds/brand-icon'
@@ -119,6 +120,7 @@ import { gaugePlayground } from './playgrounds/gauge'
 import { giftCardPlayground } from './playgrounds/gift-card'
 import { glassPlayground } from './playgrounds/glass'
 import { glowBorderPlayground } from './playgrounds/glow-border'
+import { goalBarPlayground } from './playgrounds/goal-bar'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
 import { groupedBarsPlayground } from './playgrounds/grouped-bars'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
@@ -128,6 +130,7 @@ import { helpScreenPlayground } from './playgrounds/help-screen'
 import { highlightTextPlayground } from './playgrounds/highlight-text'
 import { hintPlayground } from './playgrounds/hint'
 import { hoverCardPlayground } from './playgrounds/hover-card'
+import { hundredSquaresPlayground } from './playgrounds/hundred-squares'
 import { iconPlayground } from './playgrounds/icon'
 import { identityCheckScreenPlayground } from './playgrounds/identity-check-screen'
 import { illustrationsPlayground } from './playgrounds/illustrations'
@@ -179,6 +182,7 @@ import { miniPlayerPlayground } from './playgrounds/mini-player'
 import { mobileAppStoreButtonsPlayground } from './playgrounds/mobile-app-store-buttons'
 import { modelSelectorPlayground } from './playgrounds/model-selector'
 import { moneyFieldPlayground } from './playgrounds/money-field'
+import { moneyFlowPlayground } from './playgrounds/money-flow'
 import { monthPickerPlayground } from './playgrounds/month-picker'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
 import { morphButtonPlayground } from './playgrounds/morph-button'
@@ -232,6 +236,7 @@ import { questionsScreenPlayground } from './playgrounds/questions-screen'
 import { radarChartPlayground } from './playgrounds/radar-chart'
 import { radioGroupPlayground } from './playgrounds/radio-group'
 import { radioTunerPlayground } from './playgrounds/radio-tuner'
+import { rankedListPlayground } from './playgrounds/ranked-list'
 import { ratingPlayground } from './playgrounds/rating'
 import { reactionPickerPlayground } from './playgrounds/reaction-picker'
 import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
@@ -327,6 +332,7 @@ import { videoPlayerPlayground } from './playgrounds/video-player'
 import { videoTrimmerPlayground } from './playgrounds/video-trimmer'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
+import { waterfallChartPlayground } from './playgrounds/waterfall-chart'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
 import { weeklyHoursPlayground } from './playgrounds/weekly-hours'
@@ -438,6 +444,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/price-range': priceRangePlayground,
   '/components/trend-line': trendLinePlayground,
   '/components/funnel-chart': funnelChartPlayground,
+  '/components/money-flow': moneyFlowPlayground,
+  '/components/hundred-squares': hundredSquaresPlayground,
+  '/components/ranked-list': rankedListPlayground,
   '/components/plan-comparison': planComparisonPlayground,
   '/components/notification-stack': notificationStackPlayground,
   '/components/glass': glassPlayground,
@@ -498,6 +507,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/gauge': gaugePlayground,
   '/components/live-chart': liveChartPlayground,
   '/components/scatter-chart': scatterChartPlayground,
+  '/components/bars-with-line': barsWithLinePlayground,
+  '/components/waterfall-chart': waterfallChartPlayground,
+  '/components/goal-bar': goalBarPlayground,
   '/components/treemap': treemapPlayground,
   '/components/product-options': productOptionsPlayground,
   '/components/review-summary': reviewSummaryPlayground,
