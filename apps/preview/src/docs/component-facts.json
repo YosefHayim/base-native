@@ -348,7 +348,7 @@
     },
     "npx touchmade add date-picker": {
       "files": 107,
-      "kilobytes": 492,
+      "kilobytes": 493,
       "needsSvg": true
     },
     "npx touchmade add day-agenda": {
@@ -1593,7 +1593,7 @@
     },
     "npx touchmade add toggle-group": {
       "files": 33,
-      "kilobytes": 160,
+      "kilobytes": 161,
       "needsSvg": true
     },
     "npx touchmade add tooltip": {

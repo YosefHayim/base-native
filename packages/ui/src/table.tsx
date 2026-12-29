@@ -389,7 +389,9 @@ export function describeLooks(design: Design) {
       backgroundColor: design.chosenControl,
     },
     cell: {
-      flex: 1,
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 0,
       minWidth: 72,
       minHeight: design.controlHeight + design.actionGap,
       justifyContent: 'center',
