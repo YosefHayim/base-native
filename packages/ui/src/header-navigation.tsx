@@ -1,25 +1,23 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import {
   type LayoutChangeEvent,
-  Modal,
+  Platform,
   Pressable,
-  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   useWindowDimensions,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import { Button, type ButtonVariant } from './button'
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useModalRoom } from './modal-room'
+import { FloatingPanel } from './floating-panel'
+import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
+import { PanelRow } from './panel-row'
 import { nameWithChoice } from './spoken-name'
-import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 
@@ -53,318 +51,8 @@ interface HeaderNavigationProps {
   entrance?: EntrancePreset
 }
 
-interface HeaderNavigationAction {
-  label: string
-  variant: ButtonVariant
-  onPress: (() => void) | undefined
-}
-
-interface HeaderNavigationMenuPlace {
-  top: number
-  left: number
-}
-
-interface HeaderNavigationActionsProps {
-  actions: readonly HeaderNavigationAction[]
-  menuLabel: string
-  onOpenMenu: (place: HeaderNavigationMenuPlace) => void
-}
-
-interface HeaderNavigationLinkPlateProps {
-  isCurrent: boolean
-  name: string
-  onPick: (nextName: string) => void
-  role: 'link' | 'menuitem'
-  tone?: 'strong' | 'soft'
-}
-
-interface HeaderNavigationSecondTierProps {
-  onPick: (nextName: string) => void
-  shownSublinkName: string | null
-  sublinks: readonly string[]
-  tier: HeaderNavigationLayout
-}
-
-interface HeaderNavigationMenuProps {
-  actions: readonly HeaderNavigationAction[]
-  closeMenuLabel: string
-  currentName: string
-  links: readonly HeaderNavigationLink[]
-  onDismiss: () => void
-  onPick: (nextName: string) => void
-  place: HeaderNavigationMenuPlace | null
-}
-
-function HeaderNavigationLinkPlate({
-  isCurrent,
-  name,
-  onPick,
-  role,
-  tone = 'strong',
-}: HeaderNavigationLinkPlateProps) {
-  const looks = useLooks(describeLooks)
-  const isSoft = tone == 'soft'
-  let nameOnPlate: ReactNode = null
-
-  // The soft plate leaves the words as they are.
-  if (isSoft == false) {
-    nameOnPlate = (
-      <View style={looks.link}>
-        <Text style={[looks.linkLabel, looks.currentPlateLabel]}>{name}</Text>
-      </View>
-    )
-  }
-
-  const { stopRef, hasOwnMark } = useMarkStop(isCurrent, nameOnPlate)
-
-  function handleLinkPress() {
-    onPick(name)
-  }
-
-  function pickFaceLook({ pressed }: PressableStateCallbackType) {
-    if (isSoft && hasOwnMark) {
-      return [looks.link, looks.softCurrentPlate]
-    }
-
-    // Its plate is still on its way here.
-    if (isCurrent && hasOwnMark == false) {
-      return looks.link
-    }
-
-    const isPressed = pressed
-
-    if (isPressed) {
-      return pickPressedLinkLook(hasOwnMark, looks)
-    }
-
-    return pickRestingLinkLook(hasOwnMark, looks)
-  }
-
-  function pickNameLook() {
-    if (isSoft) {
-      return [looks.linkLabel, looks.restingPlateLabel]
-    }
-
-    return pickLinkLabelLook(hasOwnMark, looks)
-  }
-
-  const labelLook = pickNameLook()
-
-  return (
-    <Pressable
-      accessibilityRole={role}
-      accessibilityState={{ selected: isCurrent }}
-      onPress={handleLinkPress}
-      ref={stopRef}
-      style={pickFaceLook}
-    >
-      <Text style={labelLook}>{name}</Text>
-    </Pressable>
-  )
-}
-
-function HeaderNavigationActions({
-  actions,
-  menuLabel,
-  onOpenMenu,
-}: HeaderNavigationActionsProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const menuButtonRef = useRef<ComponentRef<typeof View>>(null)
-  const viewport = useWindowDimensions()
-
-  function openBelowButton(
-    left: number,
-    top: number,
-    width: number,
-    height: number,
-  ) {
-    const alignedLeft = left + width - menuMinWidth
-    const furthestLeft = viewport.width - menuMinWidth - design.actionGap
-    const keptLeft = Math.min(alignedLeft, furthestLeft)
-
-    // measureInWindow gives the physical left edge, as in DropdownMenu.
-    onOpenMenu({
-      top: top + height + design.captionGap,
-      left: Math.max(keptLeft, design.actionGap),
-    })
-  }
-
-  function handleMenuPress() {
-    if (menuButtonRef.current != null) {
-      menuButtonRef.current.measureInWindow(openBelowButton)
-    }
-  }
-
-  function showAction(action: HeaderNavigationAction) {
-    function handleActionPress() {
-      if (action.onPress != null) {
-        action.onPress()
-      }
-    }
-
-    return (
-      <Button
-        key={action.label}
-        label={action.label}
-        onPress={handleActionPress}
-        size="sm"
-        variant={action.variant}
-      />
-    )
-  }
-
-  return (
-    <View style={looks.actions}>
-      {actions.map(showAction)}
-
-      <View ref={menuButtonRef} collapsable={false}>
-        <Button
-          label={menuLabel}
-          onPress={handleMenuPress}
-          size="sm"
-          variant="outline"
-        />
-      </View>
-    </View>
-  )
-}
-
-function HeaderNavigationSecondTier({
-  onPick,
-  shownSublinkName,
-  sublinks,
-  tier,
-}: HeaderNavigationSecondTierProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const isSimple = tier == 'simple'
-
-  if (isSimple) {
-    return null
-  }
-
-  const isThereNoSublink = sublinks.length == 0
-
-  if (isThereNoSublink) {
-    return null
-  }
-
-  function showSublink(sublinkName: string) {
-    const isCurrent = sublinkName == shownSublinkName
-
-    return (
-      <HeaderNavigationLinkPlate
-        key={sublinkName}
-        isCurrent={isCurrent}
-        name={sublinkName}
-        onPick={onPick}
-        role="link"
-        tone="soft"
-      />
-    )
-  }
-
-  return (
-    <TravellingMarkRoom
-      markStyle={looks.softCurrentPlate}
-      radius={design.radiusMedium}
-      style={looks.secondTier}
-    >
-      {sublinks.map(showSublink)}
-    </TravellingMarkRoom>
-  )
-}
-
-function HeaderNavigationMenu({
-  actions,
-  closeMenuLabel,
-  currentName,
-  links,
-  onDismiss,
-  onPick,
-  place,
-}: HeaderNavigationMenuProps) {
-  const looks = useLooks(describeLooks)
-  const room = useModalRoom()
-  const isClosed = place == null
-
-  if (isClosed) {
-    return null
-  }
-
-  const menuPlace = { ...place }
-
-  if (room.coversBars) {
-    menuPlace.top = place.top + readStatusBarHeight()
-  }
-
-  function showMenuLink(link: HeaderNavigationLink) {
-    const isCurrent = link.name == currentName
-
-    return (
-      <HeaderNavigationLinkPlate
-        key={link.name}
-        isCurrent={isCurrent}
-        name={link.name}
-        onPick={onPick}
-        role="menuitem"
-      />
-    )
-  }
-
-  function showMenuAction(action: HeaderNavigationAction) {
-    function handleActionPress() {
-      onDismiss()
-
-      if (action.onPress != null) {
-        action.onPress()
-      }
-    }
-
-    return (
-      <Button
-        key={action.label}
-        label={action.label}
-        onPress={handleActionPress}
-        size="sm"
-        variant={action.variant}
-      />
-    )
-  }
-
-  return (
-    <Modal
-      animationType="fade"
-      navigationBarTranslucent={room.coversBars}
-      onRequestClose={onDismiss}
-      statusBarTranslucent={room.coversBars}
-      transparent
-      visible
-    >
-      <View style={looks.menuFill}>
-        <View style={looks.scrim}>
-          <Pressable
-            accessibilityLabel={closeMenuLabel}
-            accessibilityRole="button"
-            onPress={onDismiss}
-            style={looks.scrimPress}
-          />
-        </View>
-
-        <View
-          accessibilityRole="menu"
-          accessibilityViewIsModal
-          style={[looks.menuCard, menuPlace]}
-        >
-          {links.map(showMenuLink)}
-          {actions.map(showMenuAction)}
-        </View>
-      </View>
-    </Modal>
-  )
-}
-
+// The current link and the smaller links below it are one sheet, so a person
+// sees at once which of them belong together.
 export function HeaderNavigation({
   closeMenuLabel,
   currentCaption,
@@ -385,389 +73,537 @@ export function HeaderNavigation({
   style,
   entrance,
 }: HeaderNavigationProps) {
+  const [ownLinkName, setOwnLinkName] = useState(defaultValue)
+  const [ownSublinkName, setOwnSublinkName] = useState(defaultSublink)
+  const [ownWidth, setOwnWidth] = useState<number | null>(null)
+  const headerRef = useRef<ViewInstance | null>(null)
+  const window = useWindowDimensions()
   const looks = useLooks(describeLooks)
-  const design = useDesign()
-  const firstLinkName = readFirstLinkName(links)
 
-  const [storedName, setStoredName] = useState(defaultValue ?? firstLinkName)
-  const [storedSublink, setStoredSublink] = useState(defaultSublink)
-  const [menuPlace, setMenuPlace] = useState<HeaderNavigationMenuPlace | null>(
-    null,
-  )
-  const [headerWidth, setHeaderWidth] = useState(0)
+  const linkName = value ?? ownLinkName ?? links[0]?.name ?? ''
+  // The app may show a page that isn't in the menu. Then no link is current.
+  const currentLink = links.find(function isCurrent(link) {
+    return link.name == linkName
+  })
+  const sublinkNames = currentLink?.sublinks ?? []
+  const sublinkName = sublink ?? ownSublinkName ?? sublinkNames[0]
+  // A smaller link of another page is remembered, and the first one shows here.
+  const shownSublinkName = pickKnownName(sublinkName, sublinkNames)
+  const hasSecondTier = layout == 'dualTier' && sublinkNames.length > 0
 
-  // The width is zero until the header has been measured.
-  const isNarrow = headerWidth > 0 && headerWidth < NARROW_HEADER_WIDTH
+  // The first picture comes before the header is measured.
+  const width = ownWidth ?? window.width
+  const hasRoomForLinks = width >= ONE_ROW_WIDTH
+  const hasRoomForActions = width >= ACTIONS_WIDTH
+  const actions = listActions({
+    primaryAction,
+    onPrimaryPress,
+    secondaryAction,
+    onSecondaryPress,
+  })
 
-  const currentName = value ?? storedName
-  const sublinks = readSublinks(links, currentName)
-  const shownSublinkName = readShownSublinkName(
-    sublinks,
-    sublink ?? storedSublink,
-  )
-
-  function measureHeader(event: LayoutChangeEvent) {
-    setHeaderWidth(event.nativeEvent.layout.width)
+  function openLink(nextLinkName: string) {
+    setOwnLinkName(nextLinkName)
+    setOwnSublinkName(undefined)
+    onValueChange?.(nextLinkName)
   }
 
-  function listHeaderActions() {
-    const headerActions: HeaderNavigationAction[] = []
+  function openSublink(nextSublinkName: string) {
+    setOwnSublinkName(nextSublinkName)
+    onSublinkChange?.(nextSublinkName, linkName)
+  }
 
-    if (secondaryAction != null) {
-      headerActions.push({
-        label: secondaryAction,
-        variant: 'outline',
-        onPress: onSecondaryPress,
-      })
+  // Before the first picture, or the links would jump into a row of their own.
+  useLayoutEffect(function measureHeader() {
+    const place = headerRef.current?.getBoundingClientRect()
+
+    if (place != null && place.width > 0) {
+      setOwnWidth(place.width)
     }
+  }, [])
 
-    headerActions.push({
-      label: primaryAction,
-      variant: 'primary',
-      onPress: onPrimaryPress,
-    })
-
-    return headerActions
-  }
-
-  function closeMenu() {
-    setMenuPlace(null)
-  }
-
-  function openMenu(place: HeaderNavigationMenuPlace) {
-    setMenuPlace(place)
-  }
-
-  function pickLink(nextName: string) {
-    setStoredName(nextName)
-    closeMenu()
-    onValueChange?.(nextName)
-  }
-
-  function pickSublink(nextName: string) {
-    setStoredSublink(nextName)
-    onSublinkChange?.(nextName, currentName)
-  }
-
-  function showLink(link: HeaderNavigationLink) {
-    const isCurrent = link.name == currentName
-
-    return (
-      <HeaderNavigationLinkPlate
-        key={link.name}
-        isCurrent={isCurrent}
-        name={link.name}
-        onPick={pickLink}
-        role="link"
-      />
-    )
-  }
-
-  const headerActions = listHeaderActions()
-  let barActions = headerActions
-  let menuActions: HeaderNavigationAction[] = []
-  let brandLook: StyleProp<ViewStyle> = looks.brand
-  let linksLook: StyleProp<ViewStyle> = looks.links
-
-  // A narrow header keeps only the menu button beside the name.
-  if (isNarrow) {
-    barActions = []
-    menuActions = headerActions
-    brandLook = [looks.brand, looks.brandNarrow]
-    linksLook = [looks.links, looks.linksNarrow]
+  function rememberWidth(event: LayoutChangeEvent) {
+    setOwnWidth(event.nativeEvent.layout.width)
   }
 
   const linkRow = (
     <TravellingMarkRoom
-      inFront={true}
-      key="links"
-      markStyle={looks.currentPlate}
-      radius={design.radiusMedium}
-      style={linksLook}
+      inFront
+      markStyle={looks.sheet}
+      radius={0}
+      style={[
+        looks.links,
+        hasRoomForLinks && looks.linksBesideName,
+        hasRoomForLinks == false && looks.linksBelowName,
+      ]}
     >
-      {links.map(showLink)}
+      {links.map(function showLink({ name }) {
+        return (
+          <HeaderLink
+            key={name}
+            isCurrent={name == linkName}
+            name={name}
+            onPick={openLink}
+          />
+        )
+      })}
     </TravellingMarkRoom>
   )
-  const actionRow = (
-    <HeaderNavigationActions
-      key="actions"
-      actions={barActions}
-      menuLabel={menuLabel}
-      onOpenMenu={openMenu}
-    />
-  )
-  let barRows = [linkRow, actionRow]
-
-  if (isNarrow) {
-    barRows = [actionRow, linkRow]
-  }
 
   return (
-    <Entrance preset={entrance} style={[looks.entrance, style]}>
-      <View style={looks.header} onLayout={measureHeader}>
+    <Entrance preset={entrance} style={style}>
+      <View
+        ref={headerRef}
+        style={[looks.header, hasSecondTier == false && looks.closedHeader]}
+        onLayout={rememberWidth}
+      >
         <View style={looks.bar}>
-          <View style={brandLook}>
-            <Text style={looks.productName}>{productName}</Text>
-
+          <View style={looks.names}>
+            <Text numberOfLines={1} style={looks.productName}>
+              {productName}
+            </Text>
             <Text
-              accessibilityLabel={nameWithChoice(currentCaption, currentName)}
+              accessibilityLabel={nameWithChoice(currentCaption, linkName)}
               accessibilityLiveRegion="polite"
-              style={looks.currentCaption}
+              numberOfLines={1}
+              style={looks.currentName}
             >
-              {currentName}
+              {linkName}
             </Text>
           </View>
 
-          {barRows}
+          {hasRoomForLinks && linkRow}
+
+          <View style={looks.actions}>
+            {hasRoomForActions &&
+              actions.map(function showAction({ label, variant, onPress }) {
+                return (
+                  <Button
+                    key={label}
+                    entrance="none"
+                    label={label}
+                    size="sm"
+                    variant={variant}
+                    onPress={function runAction() {
+                      onPress?.()
+                    }}
+                  />
+                )
+              })}
+
+            <HeaderMenu
+              actions={actions}
+              closeMenuLabel={closeMenuLabel}
+              hasActions={hasRoomForActions == false}
+              linkName={linkName}
+              links={links}
+              menuLabel={menuLabel}
+              onPickLink={openLink}
+            />
+          </View>
         </View>
 
-        <HeaderNavigationSecondTier
-          // Another link brings other sublinks, and nothing glides between them.
-          key={currentName}
-          onPick={pickSublink}
-          shownSublinkName={shownSublinkName}
-          sublinks={sublinks}
-          tier={layout}
-        />
-
-        <HeaderNavigationMenu
-          actions={menuActions}
-          closeMenuLabel={closeMenuLabel}
-          currentName={currentName}
-          links={links}
-          onDismiss={closeMenu}
-          onPick={pickLink}
-          place={menuPlace}
-        />
+        {hasRoomForLinks == false && linkRow}
       </View>
+
+      {hasSecondTier && (
+        <TravellingMarkRoom
+          markStyle={looks.underline}
+          radius={0}
+          style={looks.secondTier}
+        >
+          {sublinkNames.map(function showSublink(name) {
+            return (
+              <HeaderSublink
+                key={name}
+                isCurrent={name == shownSublinkName}
+                name={name}
+                onPick={openSublink}
+              />
+            )
+          })}
+        </TravellingMarkRoom>
+      )}
     </Entrance>
   )
 }
 
-const NARROW_HEADER_WIDTH = 520
-const lineWidth = 1
-const headerBarMinHeight = 64
-const menuMinWidth = 220
+interface HeaderLinkProps {
+  isCurrent: boolean
+  name: string
+  onPick: (name: string) => void
+}
+
+function HeaderLink({ isCurrent, name, onPick }: HeaderLinkProps) {
+  const looks = useLooks(describeLooks)
+  const { stopRef, hasOwnMark } = useMarkStop(
+    isCurrent,
+    <View style={looks.linkOnMark}>
+      <View style={looks.sheetEdge} />
+      <LinkWords isCurrent>{name}</LinkWords>
+    </View>,
+  )
+
+  return (
+    <Pressable
+      ref={stopRef}
+      accessibilityRole="link"
+      accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
+      style={function pickLinkLook({ pressed }) {
+        return [looks.link, hasOwnMark && looks.sheet, pressed && looks.pressed]
+      }}
+      onPress={function openThisLink() {
+        onPick(name)
+      }}
+    >
+      {hasOwnMark && <View style={looks.sheetEdge} />}
+      <LinkWords isCurrent={isCurrent}>{name}</LinkWords>
+    </Pressable>
+  )
+}
+
+function HeaderSublink({ isCurrent, name, onPick }: HeaderLinkProps) {
+  const looks = useLooks(describeLooks)
+  const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
+
+  return (
+    <Pressable
+      ref={stopRef}
+      accessibilityRole="link"
+      accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
+      style={function pickSublinkLook({ pressed }) {
+        return [
+          looks.sublink,
+          hasOwnMark && looks.underline,
+          pressed && looks.pressed,
+        ]
+      }}
+      onPress={function openThisSublink() {
+        onPick(name)
+      }}
+    >
+      <LinkWords isCurrent={isCurrent}>{name}</LinkWords>
+    </Pressable>
+  )
+}
+
+interface LinkWordsProps {
+  children: ReactNode
+  isCurrent: boolean
+}
+
+function LinkWords({ children, isCurrent }: LinkWordsProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Text
+      numberOfLines={1}
+      style={[looks.words, isCurrent && looks.currentWords]}
+    >
+      {children}
+    </Text>
+  )
+}
+
+interface HeaderMenuProps {
+  actions: readonly HeaderAction[]
+  closeMenuLabel: string
+  // A narrow header has no room for its buttons, so they stand in the menu.
+  hasActions: boolean
+  linkName: string
+  links: readonly HeaderNavigationLink[]
+  menuLabel: string
+  onPickLink: (linkName: string) => void
+}
+
+function HeaderMenu({
+  actions,
+  closeMenuLabel,
+  hasActions,
+  linkName,
+  links,
+  menuLabel,
+  onPickLink,
+}: HeaderMenuProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const looks = useLooks(describeLooks)
+  const panelLooks = useLooks(describePanelLooks)
+  const buttonRef = useRef<ViewInstance | null>(null)
+  let spokenLabel = menuLabel
+
+  if (isOpen) {
+    spokenLabel = closeMenuLabel
+  }
+
+  function closeMenu() {
+    setIsOpen(false)
+  }
+
+  return (
+    <>
+      <Pressable
+        ref={buttonRef}
+        accessibilityLabel={spokenLabel}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
+        aria-haspopup={pickPopup()}
+        style={function pickMenuButtonLook({ pressed }) {
+          return [looks.menuButton, pressed && looks.pressed]
+        }}
+        onPress={function toggleMenu() {
+          setIsOpen(isOpen == false)
+        }}
+      >
+        <Text numberOfLines={1} style={[looks.words, looks.currentWords]}>
+          {menuLabel}
+        </Text>
+      </Pressable>
+
+      <FloatingPanel
+        align="end"
+        anchorRef={buttonRef}
+        canShrink
+        isOpen={isOpen}
+        keys="menu"
+        label={menuLabel}
+        leastWidth={LEAST_MENU_WIDTH}
+        role="menu"
+        scrolls
+        style={panelLooks.rows}
+        onClose={closeMenu}
+      >
+        {links.map(function showLinkRow({ name }) {
+          const isCurrent = name == linkName
+
+          return (
+            <PanelRow
+              key={name}
+              role="menuitem"
+              style={isCurrent && looks.currentRow}
+              onPress={function pickThisLink() {
+                closeMenu()
+                onPickLink(name)
+              }}
+            >
+              {isCurrent && <View style={looks.rowMark} />}
+              <LinkWords isCurrent={isCurrent}>{name}</LinkWords>
+            </PanelRow>
+          )
+        })}
+
+        {hasActions && <View style={panelLooks.separator} />}
+
+        {hasActions &&
+          actions.map(function showActionRow({ label, onPress }) {
+            return (
+              <PanelRow
+                key={label}
+                role="menuitem"
+                onPress={function runAction() {
+                  closeMenu()
+                  onPress?.()
+                }}
+              >
+                <LinkWords isCurrent>{label}</LinkWords>
+              </PanelRow>
+            )
+          })}
+      </FloatingPanel>
+    </>
+  )
+}
+
+function pickPopup() {
+  if (Platform.OS == 'web') {
+    return 'menu'
+  }
+
+  return undefined
+}
+
+interface HeaderAction {
+  label: string
+  variant: ButtonVariant
+  onPress: (() => void) | undefined
+}
+
+interface HeaderActionProps {
+  primaryAction: string
+  onPrimaryPress: (() => void) | undefined
+  secondaryAction: string | undefined
+  onSecondaryPress: (() => void) | undefined
+}
+
+function listActions({
+  primaryAction,
+  onPrimaryPress,
+  secondaryAction,
+  onSecondaryPress,
+}: HeaderActionProps): readonly HeaderAction[] {
+  const primary: HeaderAction = {
+    label: primaryAction,
+    variant: 'primary',
+    onPress: onPrimaryPress,
+  }
+
+  if (secondaryAction == null) {
+    return [primary]
+  }
+
+  return [
+    { label: secondaryAction, variant: 'outline', onPress: onSecondaryPress },
+    primary,
+  ]
+}
+
+function pickKnownName(
+  name: string | undefined,
+  knownNames: readonly string[],
+): string | undefined {
+  if (name != null && knownNames.includes(name)) {
+    return name
+  }
+
+  return knownNames[0]
+}
+
+// Where the name, the links and the buttons stand in one row.
+const ONE_ROW_WIDTH = 720
+const ACTIONS_WIDTH = 520
+const INK_WIDTH = 2
+const ROW_MARK_WIDTH = 3
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    entrance: {
-      width: '100%',
-    },
     header: {
-      width: '100%',
-      backgroundColor: design.background,
-      borderBottomWidth: lineWidth,
+      paddingHorizontal: design.dialogGap,
+    },
+    // With a second tier the sheet goes on there, and no line cuts it in two.
+    closedHeader: {
+      borderBottomWidth: 1,
       borderBottomColor: design.border,
     },
     bar: {
       flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      columnGap: design.actionGap,
-      rowGap: design.buttonPaddingSmall,
-      minHeight: headerBarMinHeight,
-      padding: design.dialogGap,
+      alignItems: 'stretch',
+      gap: design.dialogGap,
+      minHeight: 64,
     },
-    brand: {
-      flexDirection: 'column',
-      flexShrink: 0,
-      gap: design.captionGap,
-      // With the bar's own gap this leaves 24 between the name and the links.
-      marginEnd: design.dialogGap,
-    },
-    brandNarrow: {
-      flexGrow: 1,
-      marginEnd: 0,
-    },
-    linksNarrow: {
-      width: '100%',
+    // The small name stands on one line with the links beside it.
+    names: {
+      flexShrink: 1,
+      justifyContent: 'flex-end',
+      paddingVertical: (design.controlHeightLarge - design.labelSize - 6) / 2,
     },
     productName: {
       color: design.foreground,
       fontSize: design.bodySize,
+      lineHeight: design.bodySize + 6,
       fontWeight: '600',
     },
-    currentCaption: {
+    currentName: {
       color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
     },
+    // At the bottom, where the sheet of the current link goes on.
     links: {
       flexDirection: 'row',
-      flexGrow: 1,
       flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: design.captionGap,
+      alignItems: 'flex-end',
     },
-    actions: {
-      marginStart: 'auto',
-      flexDirection: 'row',
-      flexShrink: 0,
-      alignItems: 'center',
-      gap: design.actionGap,
+    // Its first word starts where the name above it starts.
+    linksBelowName: {
+      marginHorizontal: -design.buttonPaddingHorizontal,
+    },
+    linksBesideName: {
+      flex: 1,
+      alignContent: 'flex-end',
     },
     link: {
-      alignItems: 'center',
       justifyContent: 'center',
-      height: design.controlHeightSmall,
-      paddingHorizontal: design.buttonPaddingSmall,
-      borderRadius: design.radiusMedium,
+      height: design.controlHeightLarge,
+      maxWidth: '100%',
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
-    currentPlate: {
-      backgroundColor: design.primary,
+    linkOnMark: {
+      flex: 1,
+      justifyContent: 'center',
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
-    currentPlatePressed: {
-      backgroundColor: design.primaryPressed,
-    },
-    softCurrentPlate: {
+    sheet: {
       backgroundColor: design.secondary,
     },
-    restingPlate: {
-      backgroundColor: design.transparent,
+    sheetEdge: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      top: 0,
+      height: INK_WIDTH,
+      backgroundColor: design.foreground,
     },
-    restingPlatePressed: {
-      backgroundColor: design.secondaryPressed,
+    pressed: {
+      opacity: 0.6,
     },
-    linkLabel: {
+    words: {
+      flexShrink: 1,
+      color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
       fontWeight: '500',
     },
-    currentPlateLabel: {
-      color: design.primaryForeground,
-    },
-    restingPlateLabel: {
+    currentWords: {
       color: design.foreground,
     },
     secondTier: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: design.captionGap,
+      columnGap: 20,
       paddingHorizontal: design.dialogGap,
-      paddingVertical: design.actionGap,
-      borderTopWidth: lineWidth,
-      borderTopColor: design.border,
+      backgroundColor: design.secondary,
     },
-    menuFill: {
-      flex: 1,
+    sublink: {
+      justifyContent: 'center',
+      height: design.controlHeightLarge,
+      maxWidth: '100%',
+      borderBottomWidth: INK_WIDTH,
+      borderBottomColor: design.transparent,
     },
-    scrim: {
-      ...StyleSheet.absoluteFill,
-      backgroundColor: design.scrim,
+    underline: {
+      borderBottomWidth: INK_WIDTH,
+      borderBottomColor: design.foreground,
     },
-    scrimPress: {
-      flex: 1,
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.actionGap,
+      marginStart: 'auto',
     },
-    menuCard: {
-      position: 'absolute',
-      width: menuMinWidth,
-      gap: design.captionGap,
-      padding: design.actionGap,
-      borderRadius: design.radiusLarge,
-      borderWidth: lineWidth,
+    menuButton: {
+      justifyContent: 'center',
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderWidth: 1,
       borderColor: design.border,
-      backgroundColor: design.card,
+      borderRadius: design.radiusMedium,
+    },
+    currentRow: {
+      backgroundColor: design.secondary,
+    },
+    rowMark: {
+      position: 'absolute',
+      start: 0,
+      top: design.actionGap,
+      bottom: design.actionGap,
+      width: ROW_MARK_WIDTH,
+      backgroundColor: design.foreground,
     },
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function readFirstLinkName(links: readonly HeaderNavigationLink[]): string {
-  const firstLink = links[0]
-
-  const isFirstMissing = firstLink == null
-
-  if (isFirstMissing) {
-    throw new Error('Header navigation needs at least one link')
-  }
-
-  return firstLink.name
-}
-
-function readFirstSublinkName(sublinks: readonly string[]): string | null {
-  const firstName = sublinks[0]
-
-  const isMissing = firstName == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return firstName
-}
-
-// The app may show a page that isn't in the menu. Then no link is current.
-function readSublinks(
-  links: readonly HeaderNavigationLink[],
-  currentName: string,
-): readonly string[] {
-  function hasCurrentName(link: HeaderNavigationLink) {
-    const isCurrent = link.name == currentName
-
-    return isCurrent
-  }
-
-  const currentLink = links.find(hasCurrentName)
-
-  const isMissing = currentLink == null
-
-  if (isMissing) {
-    return []
-  }
-
-  return currentLink.sublinks
-}
-
-function readShownSublinkName(
-  sublinks: readonly string[],
-  pickedName: string | undefined,
-): string | null {
-  const isPickedMissing = pickedName == null
-
-  if (isPickedMissing) {
-    return readFirstSublinkName(sublinks)
-  }
-
-  const isPickedInGroup = sublinks.includes(pickedName)
-
-  if (isPickedInGroup) {
-    return pickedName
-  }
-
-  return readFirstSublinkName(sublinks)
-}
-
-function pickRestingLinkLook(isCurrent: boolean, looks: Looks) {
-  const isCurrentLink = isCurrent
-
-  if (isCurrentLink) {
-    return [looks.link, looks.currentPlate]
-  }
-
-  return [looks.link, looks.restingPlate]
-}
-
-function pickPressedLinkLook(isCurrent: boolean, looks: Looks) {
-  const isCurrentLink = isCurrent
-
-  if (isCurrentLink) {
-    return [looks.link, looks.currentPlatePressed]
-  }
-
-  return [looks.link, looks.restingPlatePressed]
-}
-
-function pickLinkLabelLook(isCurrent: boolean, looks: Looks) {
-  const isCurrentLink = isCurrent
-
-  if (isCurrentLink) {
-    return [looks.linkLabel, looks.currentPlateLabel]
-  }
-
-  return [looks.linkLabel, looks.restingPlateLabel]
 }
 
 prepareLooks(describeLooks)

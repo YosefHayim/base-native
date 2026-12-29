@@ -160,6 +160,31 @@ async function markNoLink({ canvas }: PlayStep) {
   }
 }
 
+// Nothing lies between the current link and the row of its smaller links.
+async function joinsTheLinkAndItsSmallerLinks({ canvas }: PlayStep) {
+  const tasks = canvas.getByRole('link', { name: copy.tasks })
+  const secondTier = canvas.getByRole('link', {
+    name: copy.doneTasks,
+  }).parentElement
+
+  if (secondTier == null) {
+    throw new Error('The second tier is missing.')
+  }
+
+  await expect(tasks.getBoundingClientRect().bottom).toBeCloseTo(
+    secondTier.getBoundingClientRect().top,
+    0,
+  )
+  await expect(getComputedStyle(tasks).backgroundColor).toBe(
+    getComputedStyle(secondTier).backgroundColor,
+  )
+}
+
+export const TheLinkAndItsSmallerLinksAreOneSheet: Story = {
+  render: HeaderAtAPlace,
+  play: joinsTheLinkAndItsSmallerLinks,
+}
+
 export const PageOutsideTheMenu: Story = {
   render: HeaderOutsideTheMenu,
   play: markNoLink,

@@ -51,7 +51,7 @@
     {
       "name": "closeMenuLabel",
       "kind": "string",
-      "notes": "Name read aloud for closing the menu. Required."
+      "notes": "Name of the menu button read aloud while the menu is open. Required."
     },
     {
       "name": "currentCaption",
