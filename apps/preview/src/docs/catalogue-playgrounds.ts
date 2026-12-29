@@ -1,4 +1,4 @@
-import type { CatalogueHref } from './catalogue'
+import type { CatalogueHref } from './component-groups'
 import type { Playground } from './playground-section/playground'
 import { accordionPlayground } from './playgrounds/accordion'
 import { actionSheetPlayground } from './playgrounds/action-sheet'
