@@ -1,0 +1,272 @@
+import { StyleSheet, View } from 'react-native'
+import { Button, type ButtonStatus } from '../buttons/button'
+import type { Design } from '../design/design'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { CheckMark } from '../icons/check-mark'
+import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
+import type { PaymentStage, PlacedPayment } from './pay-in-parts-rules'
+
+interface PaymentRowProps {
+  placedPayment: PlacedPayment
+  day: string
+  amount: string
+  // Null where the day says it all.
+  line: string | null
+  feeLine: string | null
+  isLast: boolean
+  // Null where nothing can be paid now.
+  payLabel: string | null
+  payStatus: ButtonStatus
+  onPay: () => void
+}
+
+export function PaymentRow({
+  placedPayment,
+  day,
+  amount,
+  line,
+  feeLine,
+  isLast,
+  payLabel,
+  payStatus,
+  onPay,
+}: PaymentRowProps) {
+  const looks = useLooks(describeLooks)
+  const { payment, place, stage } = placedPayment
+  const hasTrouble = stage.kind == 'late' || stage.kind == 'failed'
+  const isPaid = stage.kind == 'paid'
+  const isRefunded = stage.kind == 'refunded'
+  const isQuiet = isPaid || isRefunded
+
+  return (
+    <View role="listitem" style={looks.row}>
+      <View aria-hidden style={looks.rail}>
+        <PaymentMark place={place} stage={stage} />
+        {isLast == false && (
+          <View style={[looks.railLine, isPaid && looks.railLinePaid]} />
+        )}
+      </View>
+
+      <View style={[looks.details, isLast && looks.lastDetails]}>
+        <View style={looks.heading}>
+          <Text style={[looks.day, isQuiet && looks.quiet]}>{day}</Text>
+          <Text
+            style={[
+              looks.amount,
+              isQuiet && looks.quiet,
+              isRefunded && looks.crossedOut,
+            ]}
+          >
+            {amount}
+          </Text>
+        </View>
+
+        {line != null && (
+          <Text style={[looks.line, hasTrouble && looks.trouble]}>{line}</Text>
+        )}
+
+        {feeLine != null && <Text style={looks.line}>{feeLine}</Text>}
+
+        {payment.note != null && <Text style={looks.line}>{payment.note}</Text>}
+
+        {payLabel != null && (
+          <Button
+            entrance="none"
+            label={payLabel}
+            size="sm"
+            status={payStatus}
+            style={looks.button}
+            onPress={onPay}
+          />
+        )}
+      </View>
+    </View>
+  )
+}
+
+interface PaymentMarkProps {
+  place: number
+  stage: PaymentStage
+}
+
+// Paid, waiting, on its way and in trouble have their own signs, so nobody has
+// to tell colors apart.
+function PaymentMark({ place, stage }: PaymentMarkProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+
+  switch (stage.kind) {
+    case 'paid':
+      return (
+        <View style={[looks.mark, looks.markPaid]}>
+          <CheckMark color={design.primaryForeground} />
+        </View>
+      )
+
+    case 'late':
+    case 'failed':
+      return (
+        <View style={[looks.mark, looks.markTrouble]}>
+          <Text
+            maxFontSizeMultiplier={1}
+            style={[looks.markWords, looks.markWordsTrouble]}
+          >
+            !
+          </Text>
+        </View>
+      )
+
+    case 'processing':
+      return (
+        <View style={looks.mark}>
+          <Icon
+            color="mutedForeground"
+            height={CLOCK_SIDE}
+            name="clock"
+            width={CLOCK_SIDE}
+          />
+        </View>
+      )
+
+    case 'refunded':
+      return (
+        <View style={looks.mark}>
+          <Icon
+            color="mutedForeground"
+            height={CLOCK_SIDE}
+            name="undo"
+            width={CLOCK_SIDE}
+          />
+        </View>
+      )
+
+    case 'next':
+    case 'later':
+      return (
+        <View style={[looks.mark, stage.kind == 'next' && looks.markNext]}>
+          <Text
+            maxFontSizeMultiplier={1}
+            style={[
+              looks.markWords,
+              stage.kind == 'next' && looks.markWordsNext,
+            ]}
+          >
+            {place}
+          </Text>
+        </View>
+      )
+  }
+}
+
+const MARK_SIDE = 26
+const CLOCK_SIDE = 15
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      gap: 12,
+    },
+    rail: {
+      alignItems: 'center',
+    },
+    railLine: {
+      flex: 1,
+      width: 2,
+      backgroundColor: design.border,
+    },
+    railLinePaid: {
+      backgroundColor: design.chosenControl,
+    },
+    mark: {
+      width: MARK_SIDE,
+      height: MARK_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderColor: design.border,
+      borderRadius: MARK_SIDE / 2,
+    },
+    markPaid: {
+      borderColor: design.chosenControl,
+      backgroundColor: design.primary,
+    },
+    markTrouble: {
+      borderColor: design.destructive,
+      backgroundColor: design.destructive,
+    },
+    markNext: {
+      borderColor: design.chosenControl,
+    },
+    markWords: {
+      color: design.mutedForeground,
+      fontSize: 12,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 16,
+    },
+    markWordsNext: {
+      color: design.foreground,
+    },
+    markWordsTrouble: {
+      color: design.destructiveForeground,
+      fontSize: 14,
+    },
+    details: {
+      flex: 1,
+      minWidth: 0,
+      gap: 2,
+      // The words stand in the middle of the mark beside them.
+      paddingTop: 2,
+      paddingBottom: 18,
+    },
+    lastDetails: {
+      paddingBottom: 0,
+    },
+    // A very large amount goes to the next line and stays whole.
+    heading: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      columnGap: 12,
+    },
+    day: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize + 1,
+      fontWeight: '500',
+      lineHeight: 22,
+    },
+    amount: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize + 1,
+      fontWeight: '500',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 22,
+    },
+    quiet: {
+      color: design.mutedForeground,
+    },
+    crossedOut: {
+      textDecorationLine: 'line-through',
+    },
+    line: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: 20,
+    },
+    trouble: {
+      color: design.destructiveInk,
+    },
+    button: {
+      alignSelf: 'flex-start',
+      marginTop: 8,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
