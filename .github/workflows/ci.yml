@@ -28,6 +28,9 @@ jobs:
       - name: Look whether only texts of the website changed
         id: look
         run: |
+          # On a line of its own, so the step fails when git does. No changed
+          # files give one empty line, which is not a text.
+          changed_files=$(git diff --name-only --no-renames HEAD^1 HEAD)
           only_texts=true
 
           while read -r changed_file; do
@@ -37,7 +40,7 @@ jobs:
               apps/preview/src/copy/*) ;;
               *) only_texts=false ;;
             esac
-          done < <(git diff --name-only --no-renames HEAD^1 HEAD)
+          done <<< "$changed_files"
 
           echo "only-texts=$only_texts" | tee -a "$GITHUB_OUTPUT"
 
