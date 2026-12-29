@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 
 import { catalogueSamples } from '@/docs/catalogue-samples'
 import { siteUrl } from '@/docs/docs-urls'
-import { keepPressesEarly } from '@/docs/early-presses'
+import { CopyAgainMessage, keepPressesEarly } from '@/docs/early-presses'
 import { loadedSamples } from '@/docs/loaded-samples'
 import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
@@ -61,6 +61,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
       <body {...bodyAttributes}>
         {children}
         <LostScriptsMessage />
+        <CopyAgainMessage />
         {bodyNodes}
       </body>
     </html>

@@ -4,8 +4,11 @@ import { openBuiltSite } from './open-built-site.mjs'
 
 const SCRIPT_FILES = '**/_expo/static/js/web/*'
 const phone = { width: 412, height: 823 }
-// Google calls up to 0.1 good. Below this, nobody sees anything move.
-const MOST_JUMPS = 0.02
+const smallLaptop = { width: 1100, height: 900 }
+// Google calls up to 0.1 good. On a laptop the phones keep their place, but are
+// drawn again in another size of their own, which counts a little.
+const MOST_JUMPS_ON_PHONE = 0.02
+const MOST_JUMPS_ON_LAPTOP = 0.05
 
 const kindsOfPages = [
   '/',
@@ -26,8 +29,8 @@ async function closeSite() {
 }
 
 // The page is drawn, and its scripts come when the test says so.
-async function openWithoutScripts(path) {
-  const page = await site.browser.newPage({ viewport: phone })
+async function openWithoutScripts(path, viewport = phone) {
+  const page = await site.browser.newPage({ viewport })
   let letScriptsCome
 
   const scriptsMayCome = new Promise(function keepWaiting(resolve) {
@@ -63,6 +66,23 @@ function isPageAwake() {
   return Object.keys(page).some(function isMarkOfReact(name) {
     return name.startsWith('__react')
   })
+}
+
+async function measureJumps(path, viewport) {
+  const { page, letScriptsCome } = await openWithoutScripts(path, viewport)
+
+  await page.evaluate(addUpJumps)
+  letScriptsCome()
+  await page.waitForFunction(isPageAwake)
+  await page.waitForLoadState('networkidle')
+
+  const jumps = await page.evaluate(function readJumps() {
+    return window.jumps
+  })
+
+  await page.close()
+
+  return jumps
 }
 
 function describeSlowPhone() {
@@ -103,22 +123,60 @@ function describeSlowPhone() {
     await page.close()
   }, 30000)
 
+  // A browser only copies within a few seconds of a real press.
+  test('a late copy says that it needs another press, and then copies', async function neverPretendsToCopy() {
+    const { page, letScriptsCome } =
+      await openWithoutScripts('/components/button')
+    const message = page.getByRole('alert').filter({ hasText: 'Press copy' })
+
+    await page.getByRole('button', { name: 'Copy the command' }).first().click()
+    await page.waitForFunction(function isPressTooOld() {
+      return navigator.userActivation.isActive == false
+    })
+    letScriptsCome()
+    await message.waitFor()
+
+    // This browser copies nothing without it. A visitor's browser asks for no
+    // more than the press.
+    await page.context().grantPermissions(['clipboard-write'])
+    await page.getByRole('button', { name: 'Copy the command' }).first().click()
+    await page.getByRole('button', { name: 'Copied' }).first().waitFor()
+    expect(await message.isVisible()).toBe(false)
+    await page.close()
+  }, 30000)
+
+  test('without its list of assistants, the copy menu still opens and says so', async function opensWithoutList() {
+    const page = await site.browser.newPage({ viewport: phone })
+
+    await page.route('**/assistant-list-*', function loseList(route) {
+      return route.abort()
+    })
+    await page.goto(`${site.address}/components/button`)
+    await page
+      .getByRole('button', { name: 'More ways to use this page' })
+      .click()
+
+    await page.getByRole('link', { name: 'View as plain text' }).waitFor()
+    await page.getByText("The rest didn't load.").waitFor()
+    await page.close()
+  }, 30000)
+
   test.each(kindsOfPages)(
     'nothing on the page %s jumps while it wakes up',
     async function staysInPlace(path) {
-      const { page, letScriptsCome } = await openWithoutScripts(path)
+      const jumps = await measureJumps(path, phone)
 
-      await page.evaluate(addUpJumps)
-      letScriptsCome()
-      await page.waitForFunction(isPageAwake)
-      await page.waitForLoadState('networkidle')
+      expect(jumps).toBeLessThan(MOST_JUMPS_ON_PHONE)
+    },
+    30000,
+  )
 
-      const jumps = await page.evaluate(function readJumps() {
-        return window.jumps
-      })
+  test.each(kindsOfPages)(
+    'nothing on the page %s jumps on a small laptop either',
+    async function staysInPlace(path) {
+      const jumps = await measureJumps(path, smallLaptop)
 
-      expect(jumps).toBeLessThan(MOST_JUMPS)
-      await page.close()
+      expect(jumps).toBeLessThan(MOST_JUMPS_ON_LAPTOP)
     },
     30000,
   )

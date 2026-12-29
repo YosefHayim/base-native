@@ -26,25 +26,37 @@ export function usePartBehindButton<Name extends string, Props extends object>(
     [parts, name],
   )
 
-  // Somebody was faster than the part. The press counts as soon as it is there,
-  // and a part that was lost is asked for again.
-  async function openWithPart(open: () => void) {
-    if (Part != null) {
-      open()
-
-      return
-    }
-
+  // A part that was lost is asked for again.
+  async function askForPart() {
     try {
       parts.forgetLost()
       await parts.load(name)
-      open()
+
+      return true
     } catch (error) {
       console.error({ error })
+
+      return false
     }
   }
 
-  return { Part, openWithPart }
+  // Somebody was faster than the part. The press counts as soon as it is there.
+  async function openWithPart(open: () => void) {
+    if (Part != null || (await askForPart())) {
+      open()
+    }
+  }
+
+  // For a panel that helps without the part too. It has to say what is missing.
+  async function openEvenWithoutPart(changeOpen: (isOpen: boolean) => void) {
+    if (Part == null) {
+      await askForPart()
+    }
+
+    changeOpen(true)
+  }
+
+  return { Part, openWithPart, openEvenWithoutPart }
 }
 
 function readNothing() {

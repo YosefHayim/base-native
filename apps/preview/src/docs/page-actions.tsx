@@ -119,12 +119,19 @@ function useCopyState() {
 
 function PhoneCode({ path }: PageProps) {
   const [isCodeOpen, setIsCodeOpen] = useState(false)
-  const { Part: QrCode, openWithPart } = usePartBehindButton(phoneCodes, 'code')
+  const { Part: QrCode, openEvenWithoutPart } = usePartBehindButton(
+    phoneCodes,
+    'code',
+  )
 
   function changeOpen(isOpen: boolean) {
-    openWithPart(function openOrClose() {
-      setIsCodeOpen(isOpen)
-    })
+    if (isOpen) {
+      openEvenWithoutPart(setIsCodeOpen)
+
+      return
+    }
+
+    setIsCodeOpen(false)
   }
 
   return (
@@ -139,6 +146,11 @@ function PhoneCode({ path }: PageProps) {
         {QrCode != null && (
           <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
         )}
+        {QrCode == null && (
+          <Text role="status" style={looks.lostPart}>
+            {en.partLost}
+          </Text>
+        )}
         <Text style={looks.codeTitle}>{en.openOnPhone}</Text>
         <Text style={looks.codeLine}>{en.openOnPhoneLine}</Text>
       </PopoverContent>
@@ -150,7 +162,7 @@ function PhoneCode({ path }: PageProps) {
 function CopyPage({ path }: PageProps) {
   const [copyState, setCopyState] = useCopyState()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { Part: AssistantList, openWithPart } = usePartBehindButton(
+  const { Part: AssistantList, openEvenWithoutPart } = usePartBehindButton(
     assistantLists,
     'list',
   )
@@ -159,9 +171,13 @@ function CopyPage({ path }: PageProps) {
   const question = en.assistantQuestion.replace('{address}', textUrl)
 
   function changeOpen(isOpen: boolean) {
-    openWithPart(function openOrClose() {
-      setIsMenuOpen(isOpen)
-    })
+    if (isOpen) {
+      openEvenWithoutPart(setIsMenuOpen)
+
+      return
+    }
+
+    setIsMenuOpen(false)
   }
 
   async function copyPage() {
@@ -208,6 +224,11 @@ function CopyPage({ path }: PageProps) {
             name={en.viewPlainText}
           />
           {AssistantList != null && <AssistantList question={question} />}
+          {AssistantList == null && (
+            <Text role="status" style={looks.lostPart}>
+              {en.partLost}
+            </Text>
+          )}
         </PopoverContent>
       </Popover>
     </View>
@@ -375,6 +396,12 @@ const looks = StyleSheet.create({
   menu: {
     width: 316,
     padding: 6,
+  },
+  lostPart: {
+    padding: 8,
+    color: design.mutedForeground,
+    fontSize: 13,
+    lineHeight: 19,
   },
   choice: {
     flexDirection: 'row',
