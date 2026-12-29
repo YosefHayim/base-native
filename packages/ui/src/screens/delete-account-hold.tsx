@@ -143,7 +143,8 @@ export function DeleteHoldButton({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ busy: isWaiting, disabled: isWaiting }}
+        aria-busy={isWaiting}
+        aria-disabled={isWaiting}
         delayLongPress={HOLD_MILLISECONDS}
         disabled={isWaiting}
         style={looks.button}

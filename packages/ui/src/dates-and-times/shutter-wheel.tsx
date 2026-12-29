@@ -306,10 +306,15 @@ export function ShutterWheel({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
-      return { min, max, now: chosenValue, text: spokenValue }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': chosenValue,
+        'aria-valuetext': spokenValue,
+      }
     }
 
-    return { text: spokenValue }
+    return { 'aria-valuetext': spokenValue }
   }
 
   let buttonLabel = `${words.start}, ${spokenValue}`
@@ -332,8 +337,8 @@ export function ShutterWheel({
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           accessibilityRole="adjustable"
-          accessibilityState={{ disabled: isWheelLocked }}
-          accessibilityValue={describeForScreenReader()}
+          aria-disabled={isWheelLocked}
+          {...describeForScreenReader()}
           accessible
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}

@@ -196,7 +196,7 @@ export function AlertDialogTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: openFlags.isOpen }}
+      aria-expanded={openFlags.isOpen}
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}
     >

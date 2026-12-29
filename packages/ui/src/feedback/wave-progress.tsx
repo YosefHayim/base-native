@@ -126,8 +126,8 @@ export function WaveProgress({
       <View
         accessibilityLabel={words.progress}
         accessibilityRole="progressbar"
-        accessibilityState={{ busy: done < 100 && paused == false }}
-        accessibilityValue={describeValue()}
+        aria-busy={done < 100 && paused == false}
+        {...describeValue()}
         accessible
         dir="ltr"
         onLayout={rememberWidth}
@@ -150,10 +150,19 @@ export function WaveProgress({
 
   function describeValue() {
     if (paused) {
-      return { min: 0, max: 100, now: readKnownValue(), text: words.paused }
+      return {
+        'aria-valuemin': 0,
+        'aria-valuemax': 100,
+        'aria-valuenow': readKnownValue(),
+        'aria-valuetext': words.paused,
+      }
     }
 
-    return { min: 0, max: 100, now: readKnownValue() }
+    return {
+      'aria-valuemin': 0,
+      'aria-valuemax': 100,
+      'aria-valuenow': readKnownValue(),
+    }
   }
 
   function readKnownValue() {

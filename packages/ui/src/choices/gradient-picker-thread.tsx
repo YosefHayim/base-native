@@ -231,13 +231,12 @@ export function Bead({
       ]}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityState={{ selected: isChosen, disabled }}
-      accessibilityValue={{
-        min: 0,
-        max: 100,
-        now: percent,
-        text: `${percent}%`,
-      }}
+      aria-selected={isChosen}
+      aria-disabled={disabled}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      aria-valuetext={`${percent}%`}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onFocus={choose}

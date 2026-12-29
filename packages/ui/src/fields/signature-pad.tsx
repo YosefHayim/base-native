@@ -181,7 +181,7 @@ export function SignaturePad({
       <View
         accessibilityLabel={`${label}, ${pickStateWord()}`}
         accessibilityRole="image"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         accessible
         onLayout={rememberPadSize}
         onResponderGrant={startStroke}

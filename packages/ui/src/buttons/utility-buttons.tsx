@@ -159,7 +159,7 @@ function Tool({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         hitSlop={readTouchMargin(side)}
         onHoverIn={handleHoverIn}

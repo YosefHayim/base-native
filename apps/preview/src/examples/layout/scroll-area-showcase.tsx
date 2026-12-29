@@ -25,7 +25,7 @@ export function ScrollAreaShowcase() {
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ selected: isChosen }}
+        aria-selected={isChosen}
         key={departure.time}
         onPress={chooseDeparture}
         style={pickRowLook(isChosen)}

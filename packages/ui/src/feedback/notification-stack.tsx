@@ -494,7 +494,7 @@ function StackCard({
         accessibilityActions={describeActions(onRemove != null, removeLabel)}
         accessibilityLabel={spokenName}
         accessibilityRole={pickRole(isPressable)}
-        accessibilityState={pickOpenState(isPile && index == 0, isOpen)}
+        {...pickOpenState(isPile && index == 0, isOpen)}
         focusable={isBehind == false}
         onAccessibilityAction={remove}
         onKeyDown={handleKeyDown}
@@ -594,7 +594,7 @@ function pickRole(isPressable: boolean) {
 
 function pickOpenState(isFirstOfPile: boolean, isOpen: boolean) {
   if (isFirstOfPile) {
-    return { expanded: isOpen }
+    return { 'aria-expanded': isOpen }
   }
 
   return {}

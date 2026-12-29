@@ -200,13 +200,11 @@ export function RatingInput({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: 5,
-          now: rating,
-          text: describeValue(rating),
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={5}
+        aria-valuenow={rating}
+        aria-valuetext={describeValue(rating)}
         accessible={true}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

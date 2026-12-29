@@ -331,7 +331,7 @@ function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={[looks.touchArea, looks.attachButton]}
@@ -399,7 +399,7 @@ function RoundButton({ children, disabled, label, onPress }: RoundButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={looks.touchArea}
@@ -466,7 +466,7 @@ function GrowingField({
 
       <TextInput
         accessibilityLabel={label}
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         editable={disabled == false}
         multiline={true}
         onBlur={onBlur}

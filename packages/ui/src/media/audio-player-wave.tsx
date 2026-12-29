@@ -328,7 +328,7 @@ export function AudioPlayerWave({
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         accessible={true}
         aria-valuemax={Math.round(seconds)}
         aria-valuemin={0}

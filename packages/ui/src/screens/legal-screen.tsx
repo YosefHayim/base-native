@@ -332,7 +332,6 @@ function VersionTab({ isChosen, label, minutes, onPress }: VersionTabProps) {
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityState={{ selected: isChosen }}
       aria-selected={isChosen}
       style={[looks.tab, isChosen && looks.tabChosen]}
       onPress={onPress}
@@ -447,7 +446,6 @@ function ContentsButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       style={looks.contentsButton}
       onPress={onPress}
@@ -499,7 +497,7 @@ function Contents({
             <Pressable
               accessibilityLabel={spokenTitle}
               accessibilityRole="button"
-              accessibilityState={{ selected: isCurrent }}
+              aria-selected={isCurrent}
               key={section.id}
               style={pickRowLook}
               onPress={function openSection() {

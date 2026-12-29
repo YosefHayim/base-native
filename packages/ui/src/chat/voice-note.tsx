@@ -805,7 +805,7 @@ function HoldButton({
       accessibilityActions={[{ name: 'activate', label }]}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       accessible={true}
       onAccessibilityAction={pressWithoutPointer}
       onKeyDown={handleKeyDown}

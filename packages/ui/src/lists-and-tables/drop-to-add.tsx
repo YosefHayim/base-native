@@ -722,7 +722,7 @@ export function DropToAdd<Item extends DropToAddItem>({
             accessibilityHint={spokenHint}
             accessibilityLabel={words.add}
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             accessible
             onAccessibilityAction={handleAction}
             onKeyDown={handleKeyDown}

@@ -348,7 +348,7 @@ export function Stepper({
         <Pressable
           accessibilityLabel={words.decrease}
           accessibilityRole="button"
-          accessibilityState={{ disabled: isDecreaseBlocked }}
+          aria-disabled={isDecreaseBlocked}
           disabled={isDecreaseBlocked}
           style={pickMinusPlate}
           onPress={handleDecreaseAmount}
@@ -359,7 +359,7 @@ export function Stepper({
         <Animated.View style={amountMotion}>
           <TextInput
             accessibilityLabel={words.amount}
-            accessibilityState={{ disabled: isDisabled }}
+            aria-disabled={isDisabled}
             editable={isDisabled == false}
             keyboardType={amountKeyboard}
             returnKeyType="done"
@@ -383,7 +383,7 @@ export function Stepper({
         <Pressable
           accessibilityLabel={words.increase}
           accessibilityRole="button"
-          accessibilityState={{ disabled: isIncreaseBlocked }}
+          aria-disabled={isIncreaseBlocked}
           disabled={isIncreaseBlocked}
           style={pickPlusPlate}
           onPress={handleIncreaseAmount}

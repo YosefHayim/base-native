@@ -424,7 +424,6 @@ export function StreakMap({
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={`${words.activity}, ${summary}`}
         accessibilityRole="adjustable"
-        accessibilityValue={{ text: line }}
         accessible={true}
         aria-valuemax={rangeKeys.length}
         aria-valuemin={1}

@@ -285,7 +285,7 @@ function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       style={looks.link}
       onPress={onPress}

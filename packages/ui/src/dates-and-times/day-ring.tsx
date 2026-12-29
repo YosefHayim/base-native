@@ -436,10 +436,15 @@ function Handle({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
-      return { min: 0, max: DAY_MINUTES - 1, now: minute, text: words }
+      return {
+        'aria-valuemin': 0,
+        'aria-valuemax': DAY_MINUTES - 1,
+        'aria-valuenow': minute,
+        'aria-valuetext': words,
+      }
     }
 
-    return { text: words }
+    return { 'aria-valuetext': words }
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -471,8 +476,8 @@ function Handle({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeForScreenReader()}
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

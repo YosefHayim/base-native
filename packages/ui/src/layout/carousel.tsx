@@ -316,7 +316,7 @@ function CarouselStep({
     <Pressable
       accessibilityLabel={accessibleLabel}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       style={pickPressedLook}
       onPress={onPress}
@@ -331,7 +331,7 @@ function SlideDot({ isCurrent }: SlideDotProps) {
   const looks = useLooks(describeLooks)
   const tone = pickDotTone(isCurrent, looks)
 
-  return <View accessibilityState={{ selected: isCurrent }} style={tone} />
+  return <View aria-selected={isCurrent} style={tone} />
 }
 
 export function CarouselDots({

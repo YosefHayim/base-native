@@ -434,7 +434,7 @@ function FreshLine({
         <Pressable
           accessibilityLabel={words.refresh}
           accessibilityRole="button"
-          accessibilityState={{ busy: isRefreshing }}
+          aria-busy={isRefreshing}
           style={pickLook}
           onPress={onRefresh}
         >

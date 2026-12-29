@@ -34,7 +34,7 @@ export function KbdShowcase() {
       <Pressable
         key={shortcut.name}
         accessibilityRole="button"
-        accessibilityState={{ selected: isActive }}
+        aria-selected={isActive}
         onPress={function pressShortcut() {
           toggleStyle(shortcut.name)
         }}

@@ -341,7 +341,8 @@ function EditorButton({ name }: EditorButtonProps) {
     <Pressable
       accessibilityLabel={share.words[name]}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled, selected: isActive }}
+      aria-disabled={isDisabled}
+      aria-selected={isActive}
       aria-pressed={isActive}
       disabled={isDisabled}
       style={looks.button}

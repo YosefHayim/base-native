@@ -340,7 +340,7 @@ function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
       onPress={handlePress}
       style={pickRoundLook}
     >

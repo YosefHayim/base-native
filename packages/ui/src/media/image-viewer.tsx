@@ -233,7 +233,7 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isQuiet }}
+      aria-disabled={isQuiet}
       disabled={isQuiet}
       hitSlop={design.actionGap}
       onPress={handlePress}

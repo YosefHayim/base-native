@@ -79,7 +79,7 @@ export function ActionButton({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-pressed={chosen}
-      accessibilityState={{ selected: chosen == true }}
+      aria-selected={chosen == true}
       hitSlop={TOUCH_ROOM}
       onPress={handlePress}
       style={pickPlateLook}

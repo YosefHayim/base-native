@@ -120,10 +120,15 @@ export function Dial({
     const text = joinSpokenWords(words, unit)
 
     if (Platform.OS == 'web') {
-      return { min, max, now: shownValue, text }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': shownValue,
+        'aria-valuetext': text,
+      }
     }
 
-    return { text }
+    return { 'aria-valuetext': text }
   }
 
   function changeValue(nextValue: number) {
@@ -246,8 +251,8 @@ export function Dial({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeForScreenReader()}
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

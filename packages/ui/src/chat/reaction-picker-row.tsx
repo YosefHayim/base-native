@@ -185,7 +185,7 @@ function ReactionSlot({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isMine }}
+      aria-selected={isMine}
       onHoverIn={highlight}
       onHoverOut={leave}
       onPress={pick}

@@ -186,7 +186,7 @@ export function PasswordField({
         <TextInput
           accessibilityLabel={words.password}
           accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           autoCapitalize="none"
           autoComplete={autoComplete}
           autoCorrect={false}
@@ -225,7 +225,6 @@ export function PasswordField({
         <View
           accessibilityLabel={words.strength}
           accessibilityRole="progressbar"
-          accessibilityValue={{ text: strengthWord }}
           accessible
           aria-valuemax={STRENGTH_PARTS}
           aria-valuemin={0}

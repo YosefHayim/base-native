@@ -205,7 +205,8 @@ export function SearchBar({
     return (
       <TextInput
         accessibilityLabel={spokenLabel}
-        accessibilityState={{ busy: busy, disabled }}
+        aria-busy={busy}
+        aria-disabled={disabled}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus={autoFocus}

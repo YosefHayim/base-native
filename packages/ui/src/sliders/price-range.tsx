@@ -495,14 +495,14 @@ function RangeHandle({
       const [lowestAllowed, highestAllowed] = limits
 
       return {
-        min: lowestAllowed,
-        max: highestAllowed,
-        now: price,
-        text: spokenPrice,
+        'aria-valuemin': lowestAllowed,
+        'aria-valuemax': highestAllowed,
+        'aria-valuenow': price,
+        'aria-valuetext': spokenPrice,
       }
     }
 
-    return { text: spokenPrice }
+    return { 'aria-valuetext': spokenPrice }
   }
 
   function pickTabIndex() {
@@ -517,8 +517,8 @@ function RangeHandle({
     <Animated.View
       accessibilityActions={HANDLE_ACTIONS}
       accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      accessibilityValue={describeForScreenReader()}
+      aria-disabled={disabled}
+      {...describeForScreenReader()}
       accessible={true}
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

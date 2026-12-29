@@ -503,7 +503,7 @@ export function ActionSheetChoice({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={handleChoicePress}
       style={pickChoiceFace}

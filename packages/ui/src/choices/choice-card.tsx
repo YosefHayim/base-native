@@ -304,7 +304,7 @@ function ChoiceCard({
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole={role}
-        accessibilityState={{ checked: isChosen, disabled: isDisabled }}
+        aria-disabled={isDisabled}
         aria-checked={isChosen}
         disabled={isDisabled}
         ref={keep}

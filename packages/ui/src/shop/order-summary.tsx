@@ -384,7 +384,6 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
     <Pressable
       accessibilityLabel={`${title}, ${pieces}`}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       style={pickHeadingLook}
       onPress={onPress}

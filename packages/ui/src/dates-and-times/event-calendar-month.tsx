@@ -194,7 +194,7 @@ function DayCell({
     <Pressable
       accessibilityLabel={`${tools.writer.longDay(day)}, ${tools.words.events(eventCount)}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      aria-selected={isChosen}
       onKeyDown={handleKeyDown}
       onPress={pressCell}
       ref={cellRef}

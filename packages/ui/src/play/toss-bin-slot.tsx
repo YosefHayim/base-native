@@ -82,7 +82,7 @@ export function TossBinSlot({
         accessibilityActions={[{ name: 'activate', label }]}
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         accessible
         onAccessibilityAction={pressUnlessDisabled}
         onKeyDown={handleKeyDown}

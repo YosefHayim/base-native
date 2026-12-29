@@ -157,14 +157,14 @@ export function ChartFrame({
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
       return {
-        min: 1,
-        max: slotCount,
-        now: spokenSlot + 1,
-        text: spokenReading,
+        'aria-valuemin': 1,
+        'aria-valuemax': slotCount,
+        'aria-valuenow': spokenSlot + 1,
+        'aria-valuetext': spokenReading,
       }
     }
 
-    return { text: spokenReading }
+    return { 'aria-valuetext': spokenReading }
   }
 
   const plot = (
@@ -211,7 +211,7 @@ export function ChartFrame({
     <View
       accessibilityActions={READING_ACTIONS}
       accessibilityLabel={writeSummary(series, formatValue)}
-      accessibilityValue={describeForScreenReader()}
+      {...describeForScreenReader()}
       accessible={true}
       onAccessibilityAction={handleAccessibilityAction}
       onBlur={stopReading}
