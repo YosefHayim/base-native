@@ -38,6 +38,7 @@ import { CardWalletSample } from './samples/card-wallet-sample'
 import { CarouselSample } from './samples/carousel-sample'
 import { CartScreenSample } from './samples/cart-screen-sample'
 import { CascadePickerSample } from './samples/cascade-picker-sample'
+import { CategoryTreeSample } from './samples/category-tree-sample'
 import { ChartSample } from './samples/chart-sample'
 import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckEmailScreenSample } from './samples/check-email-screen-sample'
@@ -291,6 +292,7 @@ import { TapeMeasureSample } from './samples/tape-measure-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
+import { TextLinkSample } from './samples/text-link-sample'
 import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
@@ -321,6 +323,7 @@ import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
+import { WeeklyHoursSample } from './samples/weekly-hours-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
 import { WhatsNewScreenSample } from './samples/whats-new-screen-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -341,6 +344,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/badge-group': BadgeGroupSample,
   '/components/brand-icon': BrandIconSample,
   '/components/breadcrumb': BreadcrumbSample,
+  '/components/text-link': TextLinkSample,
   '/components/bubble': BubbleSample,
   '/components/button': ButtonSample,
   '/components/button-group': ButtonGroupSample,
@@ -440,6 +444,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/sortable-grid': SortableGridSample,
   '/components/video-trimmer': VideoTrimmerSample,
   '/components/time-slots': TimeSlotsSample,
+  '/components/weekly-hours': WeeklyHoursSample,
   '/components/month-picker': MonthPickerSample,
   '/components/language-picker': LanguagePickerSample,
   '/components/floating-toolbar': FloatingToolbarSample,
@@ -476,6 +481,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/choice-card': ChoiceCardSample,
   '/components/password-field': PasswordFieldSample,
   '/components/cascade-picker': CascadePickerSample,
+  '/components/category-tree': CategoryTreeSample,
   '/components/emoji-picker': EmojiPickerSample,
   '/components/week-strip': WeekStripSample,
   '/components/image-cropper': ImageCropperSample,

@@ -291,6 +291,27 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ x: -3 }),
   },
+  'category-tree': {
+    // A parent, and two picked categories one step further in.
+    still: [
+      line('M10 5.25h11.25'),
+      box({ x: 2.75, y: 3, width: 4.5, height: 4.5, corner: 1.25 }),
+      line('M14.5 12h6.75M14.5 18.75h6.75'),
+    ],
+    moving: [line('M7.5 12l1.5 1.5L12 10.5M7.5 18.75l1.5 1.5 3-3')],
+    movement: draw,
+  },
+  'weekly-hours': {
+    // Three days, and when they are open.
+    still: [line('M2.75 6h18.5M2.75 12h18.5M2.75 18h18.5')],
+    moving: [
+      box({ x: 6.5, y: 4.25, width: 7, height: 3.5, corner: 1.75 }),
+      box({ x: 9.5, y: 10.25, width: 9, height: 3.5, corner: 1.75 }),
+      box({ x: 6.5, y: 16.25, width: 5, height: 3.5, corner: 1.75 }),
+    ],
+    movement: slide({ x: 2 }),
+    isInFront: true,
+  },
   'emoji-picker': {
     moving: readKitShapes('smile'),
     movement: turn(15),

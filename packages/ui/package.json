@@ -1,7 +1,7 @@
 {
   "name": "touchmade",
   "version": "4.0.0",
-  "description": "Component library for React Native and Expo. 323 components, from buttons to whole app screens, that you copy into your app and change as you like.",
+  "description": "Component library for React Native and Expo. 326 components, from buttons to whole app screens, that you copy into your app and change as you like.",
   "keywords": [
     "react-native",
     "expo",
@@ -50,6 +50,7 @@
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./breadcrumb": "./src/breadcrumb.tsx",
+    "./text-link": "./src/text-link.tsx",
     "./tabs": "./src/tabs.tsx",
     "./spinner": "./src/spinner.tsx",
     "./empty": "./src/empty.tsx",
@@ -152,6 +153,7 @@
     "./sortable-grid": "./src/sortable-grid.tsx",
     "./video-trimmer": "./src/video-trimmer.tsx",
     "./time-slots": "./src/time-slots.tsx",
+    "./weekly-hours": "./src/weekly-hours.tsx",
     "./month-picker": "./src/month-picker.tsx",
     "./language-picker": "./src/language-picker.tsx",
     "./floating-toolbar": "./src/floating-toolbar.tsx",
@@ -188,6 +190,7 @@
     "./choice-card": "./src/choice-card.tsx",
     "./password-field": "./src/password-field.tsx",
     "./cascade-picker": "./src/cascade-picker.tsx",
+    "./category-tree": "./src/category-tree.tsx",
     "./emoji-picker": "./src/emoji-picker.tsx",
     "./week-strip": "./src/week-strip.tsx",
     "./image-cropper": "./src/image-cropper.tsx",
