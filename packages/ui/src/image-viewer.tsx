@@ -26,6 +26,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { keepBetween } from './keep-between'
 import { useModalRoom } from './modal-room'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -385,13 +386,7 @@ export function ImageViewer({
   const [shift, setShift] = useState(function createShift() {
     return REST_SHIFT
   })
-  const [fade] = useState(function createFade() {
-    if (shownOpen) {
-      return new Animated.Value(1)
-    }
-
-    return new Animated.Value(0)
-  })
+  const fade = useAnimatedValue(Number(shownOpen))
   const [isMounted, setIsMounted] = useState(function createMounted() {
     return shownOpen
   })
@@ -875,17 +870,7 @@ function clampPicturePlace(place: number, pictureCount: number): number {
 
   const wholePlace = Math.trunc(place)
 
-  if (wholePlace <= 0) {
-    return 0
-  }
-
-  const lastPlace = pictureCount - 1
-
-  if (wholePlace >= lastPlace) {
-    return lastPlace
-  }
-
-  return wholePlace
+  return keepBetween(wholePlace, 0, pictureCount - 1)
 }
 
 function readShownPlace(
@@ -955,35 +940,7 @@ function clampPictureZoom(zoom: number): number {
     return MIN_ZOOM
   }
 
-  const isBelow = zoom < MIN_ZOOM
-
-  if (isBelow) {
-    return MIN_ZOOM
-  }
-
-  const isAbove = zoom > MAX_ZOOM
-
-  if (isAbove) {
-    return MAX_ZOOM
-  }
-
-  return zoom
-}
-
-function clampSpan(span: number, limit: number): number {
-  const isLow = span < -limit
-
-  if (isLow) {
-    return -limit
-  }
-
-  const isHigh = span > limit
-
-  if (isHigh) {
-    return limit
-  }
-
-  return span
+  return keepBetween(zoom, MIN_ZOOM, MAX_ZOOM)
 }
 
 function clampPictureShift(
@@ -1004,8 +961,8 @@ function clampPictureShift(
   const downLimit = (extra * wellHeight) / 2
 
   return {
-    across: clampSpan(across, acrossLimit),
-    down: clampSpan(down, downLimit),
+    across: keepBetween(across, -acrossLimit, acrossLimit),
+    down: keepBetween(down, -downLimit, downLimit),
   }
 }
 

@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 // Left and top, in the plan's own units: meters, feet or anything else.
 export type FloorPoint = readonly [number, number]
 
@@ -274,7 +276,7 @@ export function readLightLevel(level: number | undefined): number {
     return 0
   }
 
-  return Math.min(Math.max(level, 0), 1)
+  return keepBetween(level, 0, 1)
 }
 
 function passLight({ corner, lamp, outward, reach }: PassedLight): FloorPoint {

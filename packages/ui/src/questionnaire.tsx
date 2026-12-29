@@ -419,9 +419,7 @@ export function QuestionnaireChoice({
   const picked = shared.readAnswer(stepIndex) ?? choices.defaultValue
   const isChosen = (choices.value ?? picked) == choice
   const fadeScale = useFadeScale()
-  const [fill] = useState(function createStoredFill() {
-    return createChosenFill(isChosen)
-  })
+  const fill = useAnimatedValue(readChosenFill(isChosen))
 
   useEffect(
     function fadeChosenPlate() {
@@ -975,12 +973,6 @@ function readChosenFill(isChosen: boolean): number {
   }
 
   return 0
-}
-
-function createChosenFill(startChosen: boolean) {
-  const startFill = readChosenFill(startChosen)
-
-  return new Animated.Value(startFill)
 }
 
 function fadeChosenFill(

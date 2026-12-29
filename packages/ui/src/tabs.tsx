@@ -363,12 +363,8 @@ function SlidingIndicator({
 }: SlidingIndicatorProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [shift] = useState(function createStoredShift() {
-    return createIndicatorAmount(readIndicatorShift(frame, orientation))
-  })
-  const [span] = useState(function createStoredSpan() {
-    return createIndicatorAmount(readIndicatorSpan(frame, orientation))
-  })
+  const shift = useAnimatedValue(readIndicatorShift(frame, orientation))
+  const span = useAnimatedValue(readIndicatorSpan(frame, orientation))
   const hasPlaced = useRef(false)
 
   useEffect(
@@ -1410,10 +1406,6 @@ function readSlidingLook(
         height: span,
       }
   }
-}
-
-function createIndicatorAmount(start: number) {
-  return new Animated.Value(start)
 }
 
 function playIndicatorSlide(motion: IndicatorMotion, timeScale: number) {

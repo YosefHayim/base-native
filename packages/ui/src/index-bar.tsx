@@ -17,6 +17,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useFadeScale } from './use-reduced-motion'
@@ -608,7 +609,7 @@ function readLetterAtDown(
   const slot = railHeight / letters.length
   const unclampedPlace = Math.floor(down / slot)
   const lastPlace = letters.length - 1
-  const place = clampLetterPlace(unclampedPlace, lastPlace)
+  const place = keepBetween(unclampedPlace, 0, lastPlace)
   const letter = letters[place]
   const isMissing = letter == null
 
@@ -617,22 +618,6 @@ function readLetterAtDown(
   }
 
   return letter
-}
-
-function clampLetterPlace(place: number, lastPlace: number): number {
-  const isBeforeStart = place < 0
-
-  if (isBeforeStart) {
-    return 0
-  }
-
-  const isAfterEnd = place > lastPlace
-
-  if (isAfterEnd) {
-    return lastPlace
-  }
-
-  return place
 }
 
 function pickRootLook(

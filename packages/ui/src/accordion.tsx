@@ -10,6 +10,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -84,9 +85,7 @@ interface AccordionContentProps {
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
   const design = useDesign()
   const timeScale = useTimeScale()
-  const [turn] = useState(function createTurn() {
-    return createChevronTurn(isOpen)
-  })
+  const turn = useAnimatedValue(pickChevronTurn(isOpen))
 
   useEffect(
     function turnChevron() {
@@ -251,9 +250,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
   const fadeScale = useFadeScale()
-  const [opacity] = useState(function createOpacity() {
-    return createPanelOpacity(isOpen)
-  })
+  const opacity = useAnimatedValue(Number(isOpen))
   const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
     const isClosed = isOpen == false
 
@@ -410,20 +407,6 @@ export function pickChevronTurn(isOpen: boolean): number {
   }
 
   return 0
-}
-
-function createChevronTurn(isOpen: boolean) {
-  return new Animated.Value(pickChevronTurn(isOpen))
-}
-
-function createPanelOpacity(isOpen: boolean) {
-  const isOpened = isOpen
-
-  if (isOpened) {
-    return new Animated.Value(1)
-  }
-
-  return new Animated.Value(0)
 }
 
 function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {

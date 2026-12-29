@@ -4,12 +4,14 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { keepBetween } from './keep-between'
 import { canUseNativeDriver } from './native-driver'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -28,14 +30,9 @@ export function Progress({ label, value, style, entrance }: ProgressProps) {
   const isRightToLeft = useRightToLeft()
   const clampedProgress = clampProgress(value)
 
-  function createShift() {
-    // Off the track until the width is known, so the first paint is empty.
-    const offscreenFillShift = -10000
-
-    return new Animated.Value(offscreenFillShift)
-  }
-
-  const [shift] = useState(createShift)
+  // Off the track until the width is known, so the first paint is empty.
+  const offscreenFillShift = -10000
+  const shift = useAnimatedValue(offscreenFillShift)
   const [trackWidth, setTrackWidth] = useState<number | null>(null)
   const hasSplashed = useRef(false)
 
@@ -145,19 +142,7 @@ export function clampProgress(value: number | null): number {
     return EMPTY_PROGRESS
   }
 
-  const isBelowEmpty = value < EMPTY_PROGRESS
-
-  if (isBelowEmpty) {
-    return EMPTY_PROGRESS
-  }
-
-  const isAboveFull = value > FULL_PROGRESS
-
-  if (isAboveFull) {
-    return FULL_PROGRESS
-  }
-
-  return value
+  return keepBetween(value, EMPTY_PROGRESS, FULL_PROGRESS)
 }
 
 export function readFillShift(

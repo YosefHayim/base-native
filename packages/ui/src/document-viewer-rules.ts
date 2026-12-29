@@ -243,7 +243,9 @@ export function countHitsByPage(
 
 // A document with no pages yet counts as standing at its first one.
 export function limitPage(pageNumber: number, pageCount: number): number {
-  return Math.max(Math.min(pageNumber, pageCount), 1)
+  const lastPage = Math.max(pageCount, 1)
+
+  return keepBetween(pageNumber, 1, lastPage)
 }
 
 // 900 in a document of 24 pages leads to the last one. Words lead nowhere.

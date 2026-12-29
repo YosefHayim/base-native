@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { drawInsideRing } from './inside-ring'
+import { keepBetween } from './keep-between'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -269,10 +270,10 @@ export function SwipeAction({
 
       const movedAcross = event.nativeEvent.pageX - grant.across
       const delta = movedAcross * session.direction
-      const nextOffset = clampSwipeOffset(
+      const nextOffset = keepBetween(
         grant.offset + delta,
+        -session.trailingWidth,
         session.leadingWidth,
-        session.trailingWidth,
       )
 
       liveOffsetRef.current = nextOffset
@@ -796,27 +797,6 @@ function pickRestOffset(
     case 'shut':
       return 0
   }
-}
-
-function clampSwipeOffset(
-  offset: number,
-  leadingWidth: number,
-  trailingWidth: number,
-): number {
-  const isPastLeading = offset > leadingWidth
-
-  if (isPastLeading) {
-    return leadingWidth
-  }
-
-  const trailingLimit = -trailingWidth
-  const isPastTrailing = offset < trailingLimit
-
-  if (isPastTrailing) {
-    return trailingLimit
-  }
-
-  return offset
 }
 
 function isSwipeUnmeasured(

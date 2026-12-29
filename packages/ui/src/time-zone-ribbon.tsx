@@ -3,10 +3,8 @@ import {
   type AccessibilityActionEvent,
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   useAnimatedValue,
@@ -15,7 +13,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { type Direction, useDirection } from './direction'
+import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
@@ -36,6 +34,7 @@ import {
   writeTime,
 } from './time-zone-ribbon-hours'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -691,15 +690,10 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   return 0
 }
 
-// A phone follows its own language, the web follows the DirectionProvider.
 function useReadingDirection(): Direction {
-  const direction = useDirection()
+  const isRightToLeft = useRightToLeft()
 
-  if (Platform.OS == 'web') {
-    return direction
-  }
-
-  if (I18nManager.getConstants().isRTL) {
+  if (isRightToLeft) {
     return 'rtl'
   }
 

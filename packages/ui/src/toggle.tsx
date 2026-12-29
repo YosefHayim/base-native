@@ -15,6 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type View,
   type ViewStyle,
 } from 'react-native'
@@ -113,9 +114,7 @@ export function Toggle({
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
   const fadeScale = useFadeScale()
-  const [fill] = useState(function createStoredFill() {
-    return createPressedFill(shownPressed)
-  })
+  const fill = useAnimatedValue(readPressedFill(shownPressed))
   const sizeLook = pickToggleSize(size, looks)
   const plate = pickTogglePlate(variant, looks)
 
@@ -340,12 +339,6 @@ function readPressedFill(isPressed: boolean): number {
   }
 
   return 0
-}
-
-function createPressedFill(startPressed: boolean) {
-  const startFill = readPressedFill(startPressed)
-
-  return new Animated.Value(startFill)
 }
 
 function pickToggleSize(size: ToggleSize, looks: Looks): ToggleSizeLook {

@@ -125,7 +125,7 @@ export function keepBetweenPrices({
   const lowestPrice = Math.min(yourPrice, theirPrice)
   const highestPrice = Math.max(yourPrice, theirPrice)
 
-  return Math.min(highestPrice, Math.max(lowestPrice, price))
+  return keepBetween(price, lowestPrice, highestPrice)
 }
 
 function roundToCents(price: number): number {
