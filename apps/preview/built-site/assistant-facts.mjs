@@ -8,43 +8,11 @@ function readCopy(fileName) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 
-const en = readCopy('en.json')
-
-// Some or all words of these four stand in the shared file, not in their own.
-const componentsInSharedWords = {
-  button: {
-    description: en.buttonDescription,
-    installCommand: en.buttonInstallCommand,
-  },
-  dialog: {
-    description: readCopy('copy/dialog.json').description,
-    installCommand: en.dialogInstallCommand,
-  },
-  switch: {
-    description: en.switchDescription,
-    installCommand: en.switchInstallCommand,
-  },
-  'text-field': {
-    description: en.textFieldDescription,
-    installCommand: en.textFieldInstallCommand,
-  },
-}
-
-function readComponentWords(name) {
-  const sharedWords = componentsInSharedWords[name]
-
-  if (sharedWords != null) {
-    return sharedWords
-  }
-
-  return readCopy(`copy/${name}.json`)
-}
-
 function listComponents(componentGroups) {
   return componentGroups.flatMap(function listGroup(group) {
     return group.links.map(function describeComponent(link) {
       const name = link.href.replace('/components/', '')
-      const { description, installCommand } = readComponentWords(name)
+      const { description, installCommand } = readCopy(`copy/${name}.json`)
 
       return {
         name,

@@ -2,11 +2,12 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
-import { catalogueEntries, pickLiveEntries } from '@/docs/catalogue'
 import { CommandLine } from '@/docs/command-line'
 import { docsColors } from '@/docs/docs-colors'
 import { GallerySample } from '@/docs/gallery-sample'
 import { HoverLink } from '@/docs/hover-link'
+
+import { findKnownComponent } from './known-component'
 
 interface ComponentCardProps {
   name: string
@@ -15,12 +16,8 @@ interface ComponentCardProps {
 
 // The component itself, living, with its page and the command that adds it.
 export function ComponentCard({ name, installCommand }: ComponentCardProps) {
-  const liveEntries = pickLiveEntries(catalogueEntries)
-  const entry = liveEntries.find(function hasName({ href }) {
-    return href == `/components/${name}`
-  })
+  const entry = findKnownComponent(name)
 
-  // This page was opened before the component came to the website.
   if (entry == null) {
     return null
   }

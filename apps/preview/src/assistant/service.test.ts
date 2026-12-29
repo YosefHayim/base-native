@@ -3,6 +3,14 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { type Exchange, listEarlierQuestions } from './chat-memory'
 import { assistant } from './service'
 
+const settings = vi.hoisted(function startSwitchedOn() {
+  return { isAssistantReady: true }
+})
+
+vi.mock('./settings', function readSettings() {
+  return settings
+})
+
 const shownAnswer = {
   kind: 'answer' as const,
   words: 'A calendar shows the days.',
@@ -39,6 +47,19 @@ afterEach(function useRealServer() {
 })
 
 describe('the website shows the assistant', () => {
+  test('not before it is switched on in the code, and then our server isn’t asked', async () => {
+    const asking = letServerAnswer(function sayYes() {
+      return Response.json({ isOn: true })
+    })
+
+    settings.isAssistantReady = false
+
+    expect(await assistant.isOn()).toBe(false)
+    expect(asking).not.toHaveBeenCalled()
+
+    settings.isAssistantReady = true
+  })
+
   test('only when our server says that it is on', async () => {
     letServerAnswer(function sayYes() {
       return Response.json({ isOn: true })

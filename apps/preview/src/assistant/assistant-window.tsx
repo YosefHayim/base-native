@@ -74,6 +74,14 @@ export function AssistantWindow({
     }
   }
 
+  // The back button of a phone closes the dialog without asking us. Our own
+  // closing ends here too, but then the window isn't open any more.
+  function followBrowser() {
+    if (isOpen && dialog.current?.open == false) {
+      onClose()
+    }
+  }
+
   function closeWithEscape(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key == 'Escape') {
       event.preventDefault()
@@ -89,6 +97,7 @@ export function AssistantWindow({
       tabIndex={-1}
       // The links keep the press to themselves, so the window looks first.
       onClickCapture={uncoverNewPage}
+      onClose={followBrowser}
       onKeyDown={closeWithEscape}
     >
       <DesignProvider

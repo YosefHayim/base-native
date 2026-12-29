@@ -1,6 +1,7 @@
 import { BACKEND_ADDRESS } from '@/backend-address'
 
 import type { EarlierQuestion } from './chat-memory'
+import { isAssistantReady } from './settings'
 
 export interface AssistantAnswer {
   kind: 'answer'
@@ -27,11 +28,15 @@ interface AskedQuestion {
 
 const TOO_MANY_QUESTIONS = 429
 // Our server gives up earlier.
-const LONGEST_WAIT_MILLISECONDS = 55_000
+const LONGEST_WAIT_MILLISECONDS = 25_000
 
 export const assistant = {
   // Without a key on our server, or without our server, there is no assistant.
   async isOn(): Promise<boolean> {
+    if (isAssistantReady == false) {
+      return false
+    }
+
     try {
       const response = await fetch(`${BACKEND_ADDRESS}/assistant`)
 

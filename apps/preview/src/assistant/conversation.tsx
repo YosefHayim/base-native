@@ -19,8 +19,9 @@ import { TypingDots } from 'touchmade/typing-dots'
 
 import type { Exchange } from './chat-memory'
 import { ShownReply } from './shown-reply'
+import { writeSpokenReply } from './spoken-reply'
 import type { Chat } from './use-chat'
-import { firstQuestions, readReplyWords, words } from './words'
+import { firstQuestions, words } from './words'
 
 interface ConversationProps {
   chat: Chat
@@ -85,7 +86,7 @@ export function Conversation({ chat, fieldRef, onSearch }: ConversationProps) {
 
   return (
     <>
-      <Announcement words={readReplyWords(exchanges.at(-1)?.reply)} />
+      <Announcement words={writeSpokenReply(exchanges.at(-1)?.reply)} />
 
       <MessageScrollerProvider>
         {/* MessageScroller needs a height in numbers. This one fills the window. */}

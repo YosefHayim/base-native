@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { design } from 'touchmade/design'
 
+import { isAssistantReady } from '@/assistant/settings'
 import { CookieSettingsLink } from '@/consent/cookie-settings-link'
 import copy from '@/copy/privacy.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -55,10 +56,12 @@ export function PrivacyScreen() {
         <LegalPoints points={waitingList.points} />
       </LegalSection>
 
-      <LegalSection line={assistant.line} title={assistant.title}>
-        <LegalPoints points={assistant.points} />
-        <LegalLinks links={assistantLinks} />
-      </LegalSection>
+      {isAssistantReady && (
+        <LegalSection line={assistant.line} title={assistant.title}>
+          <LegalPoints points={assistant.points} />
+          <LegalLinks links={assistantLinks} />
+        </LegalSection>
+      )}
 
       <LegalSection line={hosting.line} title={hosting.title}>
         <LegalPoints points={hosting.points} />
