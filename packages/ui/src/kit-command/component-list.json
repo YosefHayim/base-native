@@ -861,6 +861,13 @@
     "page": "https://touchmade.dev/components/weekly-hours"
   },
   {
+    "name": "repeat-picker",
+    "title": "Repeat picker",
+    "group": "Forms",
+    "description": "How often an event comes back, such as every 2 weeks on Monday and Thursday until May 3. It shows the days it lands on, and reads and writes the RRULE text of calendars.",
+    "page": "https://touchmade.dev/components/repeat-picker"
+  },
+  {
     "name": "month-picker",
     "title": "Month picker",
     "group": "Forms",
