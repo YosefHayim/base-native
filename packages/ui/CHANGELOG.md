@@ -6,7 +6,17 @@
 
 ### How to update
 
-Nothing in your app changes until you ask for it. Commit first, then run the command for the components you use:
+Nothing in your app changes until you ask for it. Commit first, so that `git diff` shows you everything the commands do.
+
+**1. Move your files.** In version 3 every file lay directly in `components/ui`. Now they lie in folders, such as `buttons` and `charts`. Run this once in your app:
+
+```bash
+npx touchmade@latest move
+```
+
+It moves the files of Touchmade into their folders, with every line you changed, and corrects the imports that lead to them in your whole app. Your own files stay where they are. It lists every file it changed, and names the line of each import it can't correct, for you to do by hand. If a file is locked, or there twice, it says so and changes nothing. Was it interrupted? Run it again, and it finishes.
+
+**2. Take the new version.** Name the components you use:
 
 ```bash
 npx touchmade@latest add button switch

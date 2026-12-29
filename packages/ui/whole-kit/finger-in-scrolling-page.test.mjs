@@ -1,12 +1,11 @@
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { describe, expect, test } from 'vitest'
 
-const kitFolder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 function readFunction(fileName, functionName) {
-  const source = readFileSync(`${kitFolder}${fileName}`, 'utf8')
+  const { source } = kitFiles.find(function hasName(file) {
+    return file.fileName == fileName
+  })
   const lines = source.split('\n')
   const firstLine = lines.findIndex(function opensFunction(line) {
     return line.trimStart().startsWith(`function ${functionName}(`)

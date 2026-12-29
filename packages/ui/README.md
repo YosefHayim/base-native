@@ -96,7 +96,7 @@ export function App() {
 }
 ```
 
-The same command brings the new version later. It keeps every file that is different from the new one and tells you which, and `--replace` takes the new files instead. [Getting started](https://touchmade.dev/getting-started) goes through every step, and the [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
+Coming from version 3? Run `npx touchmade@latest move` once before. The same command brings the new version later. It keeps every file that is different from the new one and tells you which, and `--replace` takes the new files instead. [Getting started](https://touchmade.dev/getting-started) goes through every step, and the [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
 
 ### With a new app
 

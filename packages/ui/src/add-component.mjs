@@ -6,7 +6,12 @@ import { fileURLToPath } from 'node:url'
 
 import { copyEveryComponent, pickComponentFile } from './component-files.mjs'
 import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
-import { findSameNames, moveOldFiles } from './move-old-files.mjs'
+import {
+  findPlaceOutsideTheApp,
+  findSameNames,
+  listPlacesOfCopies,
+  moveOldFiles,
+} from './move-old-files.mjs'
 import { RENAMED_COMPONENTS } from './renamed-components.mjs'
 
 // Names below it only share a few letters by chance.
@@ -27,10 +32,6 @@ function printUsage() {
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
-}
-
-function readDestinationDirectory() {
-  return join(process.cwd(), 'components', 'ui')
 }
 
 function listPublishedNames() {
@@ -143,22 +144,18 @@ function stopAtOldCopies(sameCommand, oldCopies) {
 }
 
 function runMove() {
-  const { moved, corrected, filesInBothPlaces } = moveOldFiles({
+  const { problem, moved, corrected, lostImports } = moveOldFiles({
     sourceDirectory: readSourceDirectory(),
-    appDirectory: process.cwd(),
+    destinationDirectory: chooseDestinationDirectory([]),
   })
 
-  if (filesInBothPlaces.length > 0) {
-    console.error('Nothing was moved. These files are in a folder too:')
-    filesInBothPlaces.forEach(function printOldPlace(filePath) {
-      console.error(filePath)
-    })
-    console.error('\nKeep the one with your changes, then run this again.')
-    process.exit(2)
+  if (problem != null) {
+    stopWithProblem(problem)
   }
 
-  if (moved.length == 0) {
+  if (moved.length == 0 && corrected.length == 0) {
     console.log('No files of an older version lie directly in components/ui.')
+    printLostImports(lostImports)
     return
   }
 
@@ -169,10 +166,63 @@ function runMove() {
     corrected.forEach(printFile)
   }
 
+  printLostImports(lostImports)
   console.log(
     '\nYour changes are still in the files. To compare them with this',
   )
   console.log('version, add your components again: npx touchmade add <name>')
+}
+
+// Never silent about an import that still leads to an old place.
+function printLostImports(lostImports) {
+  if (lostImports.length == 0) {
+    return
+  }
+
+  console.log('\nThese lines still name the old places. Correct them by hand:')
+
+  for (const { file, line, text } of lostImports) {
+    console.log(`${file}:${line}  ${text}`)
+  }
+}
+
+function stopAtLinkOutOfTheApp() {
+  const placeOutside = findPlaceOutsideTheApp(process.cwd())
+
+  if (placeOutside != null) {
+    stopWithProblem(
+      [
+        `components/ui is a link to ${placeOutside}, outside this app.`,
+        'This command only changes the app it runs in. Run it in the app or',
+        'package that this folder belongs to.',
+      ].join('\n'),
+    )
+  }
+}
+
+// The copies an app has already get the new ones too, wherever they lie.
+function chooseDestinationDirectory(options) {
+  stopAtLinkOutOfTheApp()
+
+  const placeHere = join(process.cwd(), 'components', 'ui')
+
+  if (options.includes('--beside')) {
+    return placeHere
+  }
+
+  const places = listPlacesOfCopies(process.cwd())
+
+  if (places.length > 1) {
+    stopWithProblem(
+      [
+        'Your app has these components in several places:',
+        ...places,
+        'Run this in the folder that holds the components folder you mean.',
+      ].join('\n'),
+    )
+  }
+
+  return places[0] ?? placeHere
 }
 
 function printKept(sameCommand, kept) {
@@ -300,10 +350,12 @@ function addComponents({ names, options }) {
   }
 
   const sameCommand = `npx touchmade add ${names.join(' ')}`
+
+  const destinationDirectory = chooseDestinationDirectory(options)
   const { oldCopies, filesOfTheApp } = findSameNames({
     names,
     sourceDirectory: readSourceDirectory(),
-    destinationDirectory: readDestinationDirectory(),
+    destinationDirectory,
   })
 
   if (options.includes('--beside') == false) {
@@ -313,7 +365,7 @@ function addComponents({ names, options }) {
   const { written, kept } = copyEveryComponent({
     names,
     sourceDirectory: readSourceDirectory(),
-    destinationDirectory: readDestinationDirectory(),
+    destinationDirectory,
     isReplacing: options.includes('--replace'),
   })
 
@@ -329,9 +381,11 @@ function addKit({ code, names, options }) {
 
   stopAtUnknownOption(options, OPTIONS_TO_ADD)
 
+  const sameCommand = `npx touchmade add --kit ${code}`
   const added = addKitToApp({
     code,
     appFolder: process.cwd(),
+    destinationDirectory: chooseDestinationDirectory(options),
     isReplacing: options.includes('--replace'),
     isBeside: options.includes('--beside'),
   })
@@ -339,8 +393,6 @@ function addKit({ code, names, options }) {
   if (added.problem != null) {
     stopWithProblem(added.problem)
   }
-
-  const sameCommand = `npx touchmade add --kit ${code}`
 
   stopAtOldCopies(sameCommand, added.oldCopies)
 
@@ -487,6 +539,11 @@ function runCli() {
     }
   } catch (error) {
     console.error({ error })
+
+    if (command == 'move') {
+      console.error('Your files are all there. Run this again to finish it.')
+    }
+
     process.exit(1)
   }
 }

@@ -1,13 +1,17 @@
 import { spawnSync } from 'node:child_process'
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,14 +23,28 @@ const commandFile = fileURLToPath(
   new URL('./add-component.mjs', import.meta.url),
 )
 
+const stopAfterStepFile = fileURLToPath(
+  new URL('../whole-kit/keep-every-step.mjs', import.meta.url),
+)
+const typescriptFolder = dirname(
+  dirname(createRequire(import.meta.url).resolve('typescript')),
+)
+
 const kitWithAButton = writeKitCode({
   picks: ['button'],
   settings: settingsOfEmptyCode,
 })
 
+const roundKitWithAButton = writeKitCode({
+  picks: ['button'],
+  settings: { ...settingsOfEmptyCode, corners: 'round' },
+})
+
 // An app of version 3: a button that somebody changed, a file of their own
 // beside it, and a component that version 4 no longer has under this name.
 const APP_OF_VERSION_3 = {
+  'package.json': '{ "name": "my-app", "dependencies": { "expo": "58.1.5" } }',
+  'tsconfig.json': '{ "compilerOptions": { "paths": { "@/*": ["./*"] } } }',
   'components/ui/button.tsx': `import { Pressable } from 'react-native'
 import { useDesign } from './design-provider'
 import { Text } from './text'
@@ -49,17 +67,21 @@ import { OldHeader } from '../components/ui/old-header'
 }
 
 function openApp(files, checkApp) {
-  const app = mkdtempSync(join(tmpdir(), 'touchmade-move-'))
+  const app = realpathSync(mkdtempSync(join(tmpdir(), 'touchmade-move-')))
 
   function readAppFile(path) {
     return readFileSync(join(app, path), 'utf8')
   }
 
-  function runCommand(...words) {
+  function runCommandIn(folder, ...words) {
     return spawnSync(process.execPath, [commandFile, ...words], {
-      cwd: app,
+      cwd: join(app, folder),
       encoding: 'utf8',
     })
+  }
+
+  function runCommand(...words) {
+    return runCommandIn('.', ...words)
   }
 
   try {
@@ -68,7 +90,7 @@ function openApp(files, checkApp) {
       writeFileSync(join(app, path), code)
     }
 
-    checkApp({ app, readAppFile, runCommand })
+    checkApp({ app, readAppFile, runCommand, runCommandIn })
   } finally {
     rmSync(app, { recursive: true })
   }
@@ -109,7 +131,7 @@ function movesWithEveryChange() {
     expect(readAppFile('components/ui/buttons/button.tsx')).toBe(
       `import { Pressable } from 'react-native'
 import { useDesign } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { countPresses } from '../../../statistics'
 
 // My own change
@@ -125,12 +147,12 @@ function correctsTheImportsOfTheApp() {
 
     expect(readAppFile('app/index.tsx')).toBe(
       `import { Button } from '@/components/ui/buttons/button'
-import { Text } from '../components/ui/design/text'
+import { Text } from '../components/ui/words-and-labels/text'
 import { OldHeader } from '../components/ui/old-header'
 `,
     )
     expect(readAppFile('components/ui/old-header.tsx')).toBe(
-      "import { Text } from './design/text'\n",
+      "import { Text } from './words-and-labels/text'\n",
     )
     expect(readAppFile('components/ui/my-own-row.tsx')).toBe(
       'import { Button } from "./buttons/button"\n',
@@ -167,7 +189,7 @@ function movesNothingOverAnotherFile() {
     const outcome = runCommand('move')
 
     expect(outcome.status).toBe(2)
-    expect(outcome.stderr).toContain('Nothing was moved')
+    expect(outcome.stderr).toContain('Nothing was written')
     expect(outcome.stderr).toContain(join('components', 'ui', 'button.tsx'))
     expect(listFiles(app)).toEqual(filesBefore)
     expect(readAppFile('app/index.tsx')).toBe(files['app/index.tsx'])
@@ -175,12 +197,7 @@ function movesNothingOverAnotherFile() {
 }
 
 function takesAKitAfterTheMove() {
-  const files = {
-    ...APP_OF_VERSION_3,
-    'package.json': '{ "dependencies": { "expo": "58.1.5" } }',
-  }
-
-  openApp(files, function addsKit({ app, readAppFile, runCommand }) {
+  openApp(APP_OF_VERSION_3, function addsKit({ app, readAppFile, runCommand }) {
     const filesBefore = listFiles(app)
     const tooEarly = runCommand('add', '--kit', kitWithAButton)
 
@@ -250,6 +267,370 @@ function saysThatNothingIsOld() {
   })
 }
 
+// Everything an app consists of, with the text of every file.
+function readWholeApp(app) {
+  return Object.fromEntries(
+    readdirSync(app, { recursive: true, withFileTypes: true })
+      .filter(function isFile(entry) {
+        return entry.isFile()
+      })
+      .map(function readFile(entry) {
+        const path = join(entry.parentPath, entry.name)
+
+        return [path.replace(app, ''), readFileSync(path, 'utf8')]
+      }),
+  )
+}
+
+function readMovedApp() {
+  let movedApp = {}
+
+  openApp(APP_OF_VERSION_3, function moves({ app, runCommand }) {
+    runCommand('move')
+    movedApp = readWholeApp(app)
+  })
+
+  return movedApp
+}
+
+function changesNothingItCanNotFinish() {
+  openApp(APP_OF_VERSION_3, function moves({ app, runCommand }) {
+    const lockedFile = join(app, 'app/index.tsx')
+    const appBefore = readWholeApp(app)
+
+    chmodSync(lockedFile, 0o444)
+
+    const outcome = runCommand('move')
+
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain('Nothing was written')
+    expect(outcome.stderr).toContain(lockedFile)
+    expect(readWholeApp(app)).toEqual(appBefore)
+
+    chmodSync(lockedFile, 0o644)
+    runCommand('move')
+
+    expect(readWholeApp(app)).toEqual(readMovedApp())
+  })
+}
+
+// The disk after each single step of a move, as if the power went off there.
+function finishesAfterEveryStep() {
+  const steps = []
+
+  openApp(APP_OF_VERSION_3, function moves({ app }) {
+    const stepsFolder = `${app}-steps`
+
+    mkdirSync(stepsFolder)
+
+    try {
+      const { status } = spawnSync(
+        process.execPath,
+        ['--import', stopAfterStepFile, commandFile, 'move'],
+        { cwd: app, encoding: 'utf8', env: { ...process.env, stepsFolder } },
+      )
+
+      expect(status).toBe(0)
+
+      for (const step of readdirSync(stepsFolder)) {
+        const appAtThisStep = join(stepsFolder, step)
+
+        spawnSync(process.execPath, [commandFile, 'move'], {
+          cwd: appAtThisStep,
+        })
+        steps.push(readWholeApp(appAtThisStep))
+      }
+    } finally {
+      rmSync(stepsFolder, { recursive: true })
+    }
+  })
+
+  const movedApp = readMovedApp()
+
+  // Four files move and three others import them.
+  expect(steps.length).toBeGreaterThan(8)
+
+  for (const appAfterSecondMove of steps) {
+    expect(appAfterSecondMove).toEqual(movedApp)
+  }
+}
+
+function leavesAnotherAppAlone() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'website/package.json': '{ "name": "website" }',
+    'website/tsconfig.json':
+      '{ "compilerOptions": { "paths": { "@/*": ["./*"] } } }',
+    'website/components/ui/button.tsx': 'export function Button() {}\n',
+    'website/app/page.tsx': "import { Button } from '@/components/ui/button'\n",
+    'website/app/shared.tsx':
+      "import { Text } from '../../components/ui/text'\n",
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    const { stdout } = runCommand('move')
+
+    for (const path of ['website/app/page.tsx', 'website/app/shared.tsx']) {
+      expect(readAppFile(path)).toBe(files[path])
+    }
+
+    expect(stdout).not.toContain('page.tsx')
+    expect(stdout).toContain(`${join(app, 'website/app/shared.tsx')}:1`)
+    expect(stdout).toContain('../../components/ui/text')
+  })
+}
+
+const APP_WITH_SRC = {
+  '.git/HEAD': 'main',
+  'mobile/package.json': '{ "name": "mobile" }',
+  'mobile/tsconfig.json':
+    '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }',
+  'mobile/App.tsx': "import { Button } from './src/components/ui/button'\n",
+  'mobile/__tests__/button.test.tsx':
+    "import { Button } from '@/components/ui/button'\n",
+  'mobile/.storybook/preview.tsx':
+    "import { Text } from '../src/components/ui/text'\n",
+  'mobile/src/components/ui/button.tsx': "import { Text } from './text'\n",
+  'mobile/src/components/ui/text.tsx':
+    "import { useDesign } from './design-provider'\n",
+  'mobile/src/components/ui/design-provider.tsx': 'export const design = {}\n',
+  'desktop/package.json': '{ "name": "desktop" }',
+  'desktop/index.tsx':
+    "import { Button } from '../mobile/src/components/ui/button'\n",
+}
+
+function correctsTheWholeAppFromSrc() {
+  openApp(APP_WITH_SRC, function moves({ app, readAppFile, runCommandIn }) {
+    const { status, stdout } = runCommandIn('mobile/src', 'move')
+
+    expect(status).toBe(0)
+    expect(readAppFile('mobile/App.tsx')).toBe(
+      "import { Button } from './src/components/ui/buttons/button'\n",
+    )
+    expect(readAppFile('mobile/__tests__/button.test.tsx')).toBe(
+      "import { Button } from '@/components/ui/buttons/button'\n",
+    )
+    expect(readAppFile('mobile/.storybook/preview.tsx')).not.toContain(
+      'components/ui/text',
+    )
+    // Another package of the same repository stays as it is, and is named.
+    expect(readAppFile('desktop/index.tsx')).toBe(
+      APP_WITH_SRC['desktop/index.tsx'],
+    )
+    expect(stdout).toContain(`${join(app, 'desktop/index.tsx')}:1`)
+  })
+}
+
+function correctsEveryWayToImport() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'tsconfig.json': `{
+  // Expo makes this file.
+  "extends": "./paths.json",
+}`,
+    'paths.json':
+      '{ "compilerOptions": { "paths": { "@ui/*": ["./components/ui/*"], "@/*": ["./*"] } } }',
+    'components/ui/text.tsx': `import { useDesign } from './design-provider'
+import { useFonts } from '../../hooks'
+import icon from './text.png'
+`,
+    'components/ui/text.png': 'png',
+    'hooks/index.ts': 'export function useFonts() {}\n',
+    'app/index.tsx': `import { Button } from '@ui/button'
+const Late = lazy(() => import(\`../components/ui/text\`))
+jest.mock('../components/ui/text')
+`,
+    'metro.config.cjs': "require('./components/ui/design.ts')\n",
+    'app/help.mdx': "import { Text } from '../components/ui/text'\n",
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    symlinkSync(typescriptFolder, join(app, 'node_modules/typescript'))
+
+    const { stdout } = runCommand('move')
+
+    expect(
+      readAppFile('app/index.tsx'),
+    ).toBe(`import { Button } from '@ui/buttons/button'
+const Late = lazy(() => import(\`../components/ui/words-and-labels/text\`))
+jest.mock('../components/ui/words-and-labels/text')
+`)
+    expect(readAppFile('metro.config.cjs')).toContain(
+      './components/ui/design/design.ts',
+    )
+    expect(readAppFile('app/help.mdx')).toContain('words-and-labels/text')
+    expect(
+      readAppFile('components/ui/words-and-labels/text.tsx'),
+    ).toBe(`import { useDesign } from '../design/design-provider'
+import { useFonts } from '../../../hooks'
+import icon from '../text.png'
+`)
+    expect(stdout).not.toContain('by hand')
+  })
+}
+
+function namesWhatItCanNotCorrect() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'app/index.tsx': `import { View } from 'react-native'
+import { Button } from '~ui/button'
+const Any = require(\`../components/ui/\${name}\`)
+const label = 'a/button'
+`,
+    'jest.json': '{ "setup": "./components/ui/design.ts" }',
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    const { stdout } = runCommand('move')
+
+    expect(readAppFile('app/index.tsx')).toBe(files['app/index.tsx'])
+    expect(stdout).toContain('by hand')
+    expect(stdout).toContain(`${join(app, 'app/index.tsx')}:2`)
+    expect(stdout).toContain(`${join(app, 'app/index.tsx')}:3`)
+    expect(stdout).not.toContain(`${join(app, 'app/index.tsx')}:4`)
+    expect(stdout).toContain(`${join(app, 'jest.json')}:1`)
+  })
+}
+
+function neverFollowsALinkOutOfTheApp() {
+  const files = {
+    'shared/button.tsx': "import { Text } from './text'\n",
+    'shared/text.tsx': 'export function Text() {}\n',
+    'mobile/package.json': '{ "name": "mobile" }',
+    'mobile/components/readme.txt': 'mine',
+  }
+
+  openApp(files, function moves({ app, runCommandIn }) {
+    symlinkSync(join(app, 'shared'), join(app, 'mobile/components/ui'))
+
+    const filesBefore = listFiles(app)
+
+    for (const words of [
+      ['move'],
+      ['add', 'button'],
+      ['add', 'button', '--beside'],
+    ]) {
+      const outcome = runCommandIn('mobile', ...words)
+
+      expect(outcome.status).toBe(2)
+      expect(outcome.stderr).toContain(join(app, 'shared'))
+      expect(listFiles(app)).toEqual(filesBefore)
+    }
+  })
+}
+
+// A Mac finds "Button.tsx" when it is asked for "button.tsx".
+function keepsAFileWithOtherCapitals() {
+  const files = {
+    'components/ui/Button.tsx': "import { Text } from './text'\n",
+    'components/ui/text.tsx': "import { useDesign } from './design-provider'\n",
+    'components/ui/design-provider.tsx': 'export const design = {}\n',
+    'app/index.tsx': "import { Button } from '../components/ui/Button'\n",
+  }
+
+  openApp(files, function moves({ app, readAppFile, runCommand }) {
+    runCommand('move')
+
+    expect(readdirSync(join(app, 'components/ui')).toSorted()).toEqual([
+      'Button.tsx',
+      'design',
+      'words-and-labels',
+    ])
+    expect(readAppFile('app/index.tsx')).toBe(files['app/index.tsx'])
+    expect(readAppFile('components/ui/Button.tsx')).toBe(
+      "import { Text } from './words-and-labels/text'\n",
+    )
+  })
+}
+
+function findsCopiesThatUseAShortcut() {
+  const files = {
+    'tsconfig.json': APP_OF_VERSION_3['tsconfig.json'],
+    'components/ui/button.tsx':
+      "import { useDesign } from '@/components/ui/design-provider'\n",
+    'components/ui/design-provider.tsx': 'export const design = {}\n',
+  }
+
+  openApp(files, function adds({ app, readAppFile, runCommand }) {
+    const outcome = runCommand('add', 'button')
+
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain(join(app, 'components/ui/button.tsx'))
+    expect(outcome.stderr).toContain('npx touchmade move')
+
+    runCommand('move')
+
+    expect(readAppFile('components/ui/buttons/button.tsx')).toBe(
+      "import { useDesign } from '@/components/ui/design/design-provider'\n",
+    )
+  })
+}
+
+function neverMakesASecondCopy() {
+  openApp(APP_WITH_SRC, function runsInTheRoot({ app, runCommandIn }) {
+    const placeOfCopies = join(app, 'mobile/src/components/ui')
+
+    for (const words of [
+      ['add', 'button'],
+      ['add', '--kit', kitWithAButton],
+    ]) {
+      const tooEarly = runCommandIn('mobile', ...words)
+
+      expect(tooEarly.status).toBe(2)
+      expect(tooEarly.stderr).toContain(join(placeOfCopies, 'button.tsx'))
+      expect(existsSync(join(app, 'mobile/kit'))).toBe(false)
+    }
+
+    expect(runCommandIn('mobile', 'move').status).toBe(0)
+    expect(existsSync(join(placeOfCopies, 'buttons/button.tsx'))).toBe(true)
+
+    for (const words of [
+      ['add', 'card'],
+      ['add', '--kit', kitWithAButton],
+    ]) {
+      expect(runCommandIn('mobile', ...words).status).toBe(0)
+      expect(existsSync(join(app, 'mobile/components'))).toBe(false)
+    }
+
+    expect(existsSync(join(placeOfCopies, 'layout/card.tsx'))).toBe(true)
+  })
+}
+
+function connectsAKitToTheCopies() {
+  openApp(APP_WITH_SRC, function addsAKit({ readAppFile, runCommandIn }) {
+    runCommandIn('mobile/src', 'move')
+    runCommandIn('mobile', 'add', '--kit', kitWithAButton)
+
+    expect(readAppFile('mobile/kit/pieces/button.tsx')).toContain(
+      "from '../../src/components/ui/buttons/button'",
+    )
+
+    // The design is still what the command wrote, so a second kit can change it.
+    const again = runCommandIn('mobile', 'add', '--kit', roundKitWithAButton)
+
+    expect(again.stdout).toContain('Your app keeps its colors')
+  })
+}
+
+function asksWhichOfTwoPlaces() {
+  const files = {
+    ...APP_OF_VERSION_3,
+    'one/components/ui/design-provider.tsx': 'export const design = {}\n',
+    'two/components/ui/design-provider.tsx': 'export const design = {}\n',
+    'code/readme.txt': 'mine',
+  }
+
+  openApp(files, function adds({ app, runCommandIn }) {
+    const filesBefore = listFiles(app)
+    const outcome = runCommandIn('code', 'add', 'button')
+
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain(join(app, 'one/components/ui'))
+    expect(outcome.stderr).toContain(join(app, 'two/components/ui'))
+    expect(listFiles(app)).toEqual(filesBefore)
+  })
+}
+
 describe('an app with the files of version 3', function describeMove() {
   test('never gets a file a second time', copiesNothingASecondTime)
   test('keeps every change when its files move', movesWithEveryChange)
@@ -263,4 +644,34 @@ describe('an app with the files of version 3', function describeMove() {
   test('can leave a file of another kit where it is', copiesBesideWhenAsked)
   test('keeps a file of its own with the same name', leavesAFileOfTheApp)
   test('hears when there is nothing to move', saysThatNothingIsOld)
+})
+
+describe('a move that was interrupted', function describeInterruption() {
+  test(
+    'changes nothing when a file is locked, and names it',
+    changesNothingItCanNotFinish,
+  )
+  test(
+    'is finished by a second one, wherever it stopped',
+    finishesAfterEveryStep,
+  )
+})
+
+describe('what a move touches', function describeReach() {
+  test('leaves another app in the same folder alone', leavesAnotherAppAlone)
+  test('corrects the whole app, also from src', correctsTheWholeAppFromSrc)
+  test('corrects every import it can follow', correctsEveryWayToImport)
+  test('names the line of what it can not correct', namesWhatItCanNotCorrect)
+  test('stops at a link to another folder', neverFollowsALinkOutOfTheApp)
+  test('keeps your file with other capitals', keepsAFileWithOtherCapitals)
+})
+
+describe('adding to an app that has copies', function describeSecondCopies() {
+  test(
+    'finds files that import through a shortcut',
+    findsCopiesThatUseAShortcut,
+  )
+  test('uses them, wherever in the app it runs', neverMakesASecondCopy)
+  test('connects a kit to the copies in src', connectsAKitToTheCopies)
+  test('asks when they lie in two places', asksWhichOfTwoPlaces)
 })
