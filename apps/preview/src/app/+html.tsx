@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 
 import { catalogueSamples } from '@/docs/catalogue-samples'
 import { siteUrl } from '@/docs/docs-urls'
+import { keepPressesEarly } from '@/docs/early-presses'
 import { loadedSamples } from '@/docs/loaded-samples'
 import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
@@ -50,6 +51,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <meta content={PROJECT_KEY} name={PROJECT_KEY_NAME} />
         <meta content={SUPPORT_PAGE} name={SUPPORT_PAGE_NAME} />
         <script>{watchScriptsEarly}</script>
+        <script>{keepPressesEarly}</script>
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
