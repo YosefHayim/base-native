@@ -8,7 +8,7 @@ import { StepTray } from 'touchmade/step-tray'
 
 import { StepTrayPreview } from '@/pages/step-tray-preview'
 import { StepTrayShowcase } from '@/pages/step-tray-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Step tray',
@@ -98,7 +98,7 @@ async function pullAway() {
   fireEvent.mouseDown(place, { buttons: 1, clientX, clientY })
   fireEvent.mouseMove(place, { buttons: 1, clientX, clientY: clientY + 80 })
   // React Native ignores a second move within the same millisecond.
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(place, { buttons: 1, clientX, clientY: clientY + 220 })
   fireEvent.mouseUp(place, { clientX, clientY: clientY + 220 })
 

@@ -12,7 +12,7 @@ import {
 import copy from '@/copy/drop-to-add.json'
 import { DropToAddPreview } from '@/pages/drop-to-add-preview'
 import { DropToAddShowcase } from '@/pages/drop-to-add-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait, waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Drop to add',
@@ -62,15 +62,6 @@ function readRows(canvas: PlayStep['canvas']) {
   })
 }
 
-// The list knows where its rows stand one frame after they are drawn.
-function waitForNextFrame() {
-  return new Promise(function waitForFrame(continueStory) {
-    requestAnimationFrame(function measureRows() {
-      requestAnimationFrame(continueStory)
-    })
-  })
-}
-
 async function carryPlusTo(canvas: PlayStep['canvas'], target: Element) {
   const plus = canvas.getByRole('button', { name: 'Add a row' })
   const from = plus.getBoundingClientRect()
@@ -89,9 +80,9 @@ async function carryPlusTo(canvas: PlayStep['canvas'], target: Element) {
   fireEvent.mouseDown(plus, start)
   fireEvent.mouseMove(plus, { ...end, clientY: end.clientY + 20 })
   // React Native ignores a second move within the same millisecond.
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(plus, end)
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseUp(plus, end)
 }
 
@@ -100,7 +91,7 @@ async function dropBetweenRows({ canvas }: PlayStep) {
     expect(readRows(canvas)).toEqual(['Bread', 'Pears', 'Oil'])
   })
 
-  await waitForNextFrame()
+  await waitForFirstLayout()
   await carryPlusTo(canvas, canvas.getByText('Pears'))
 
   await waitFor(function hasLanded() {
@@ -115,9 +106,9 @@ async function putPlusBack({ canvas }: PlayStep) {
 
   fireEvent.mouseDown(plus, { buttons: 1, clientX: 300, clientY: 300 })
   fireEvent.mouseMove(plus, { buttons: 1, clientX: 300, clientY: 280 })
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(plus, { buttons: 1, clientX: 300, clientY: 296 })
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseUp(plus, { clientX: 300, clientY: 296 })
 
   await waitFor(function restsAgain() {

@@ -7,7 +7,7 @@ import { Shredder } from 'touchmade/shredder'
 
 import { ShredderPreview } from '@/pages/shredder-preview'
 import { ShredderShowcase } from '@/pages/shredder-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Shredder',
@@ -47,11 +47,7 @@ async function waitForSize(paper: HTMLElement) {
   })
 
   // The control hears of the size one frame after the browser.
-  await new Promise(function waitForFrame(continueStory) {
-    requestAnimationFrame(function drawSize() {
-      requestAnimationFrame(continueStory)
-    })
-  })
+  await waitForTwoFrames()
 }
 
 async function pullPaper(
@@ -72,7 +68,7 @@ async function pullPaper(
   for (const distance of distances) {
     clientY = startY + distance
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(16)
+    await wait(16)
     fireEvent.mouseMove(paper, { buttons: 1, clientX, clientY })
   }
 

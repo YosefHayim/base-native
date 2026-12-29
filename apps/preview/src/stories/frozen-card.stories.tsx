@@ -8,7 +8,7 @@ import { FrozenCard } from 'touchmade/frozen-card'
 
 import { FrozenCardPreview } from '@/pages/frozen-card-preview'
 import { FrozenCardShowcase } from '@/pages/frozen-card-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Frozen card',
@@ -61,7 +61,7 @@ async function rubRows(canvas: PlayStep['canvas'], shares: readonly number[]) {
 
     for (const clientX of [left, right]) {
       // React Native ignores a second move within the same millisecond.
-      await waitMilliseconds(16)
+      await wait(16)
       fireEvent.mouseMove(ice, { buttons: 1, clientX, clientY })
     }
   }

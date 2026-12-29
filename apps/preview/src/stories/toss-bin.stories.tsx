@@ -4,7 +4,7 @@ import { expect, fireEvent } from 'storybook/test'
 import copy from '@/copy/toss-bin.json'
 import { TossBinPreview } from '@/pages/toss-bin-preview'
 import { TossBinShowcase } from '@/pages/toss-bin-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Toss bin',
@@ -33,7 +33,7 @@ async function drag(part: HTMLElement, { right, down, restsAtTheEnd }: Drag) {
 
   for (const share of [0.25, 0.5, 0.75, 1]) {
     // React Native ignores a second move within the same millisecond.
-    await waitMilliseconds(12)
+    await wait(12)
     fireEvent.mouseMove(part, {
       buttons: 1,
       clientX: startX + right * share,
@@ -42,7 +42,7 @@ async function drag(part: HTMLElement, { right, down, restsAtTheEnd }: Drag) {
   }
 
   if (restsAtTheEnd) {
-    await waitMilliseconds(150)
+    await wait(150)
   }
 
   fireEvent.mouseUp(part, { clientX: startX + right, clientY: startY + down })

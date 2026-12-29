@@ -4,7 +4,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import copy from '@/copy/shutter-wheel.json'
 import { ShutterWheelPreview } from '@/pages/shutter-wheel-preview'
 import { ShutterWheelShowcase } from '@/pages/shutter-wheel-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Shutter wheel',
@@ -30,13 +30,13 @@ async function turnAtTheTop(wheel: HTMLElement, distance: number) {
   const clientY = edges.top + 20
 
   fireEvent.mouseDown(wheel, { buttons: 1, clientX, clientY })
-  await waitMilliseconds(16)
+  await wait(16)
   fireEvent.mouseMove(wheel, {
     buttons: 1,
     clientX: clientX + distance,
     clientY,
   })
-  await waitMilliseconds(200)
+  await wait(200)
   fireEvent.mouseUp(wheel, { clientX: clientX + distance, clientY })
 }
 
