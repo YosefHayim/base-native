@@ -58,6 +58,8 @@ function describeLooks(design: Design) {
     },
     month: {
       minWidth: '100%',
+      // A month that slides away doesn't make the card scroll.
+      overflow: 'hidden',
       paddingVertical: design.dialogGap,
     },
     margin: {

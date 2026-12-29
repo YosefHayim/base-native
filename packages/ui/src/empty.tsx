@@ -160,6 +160,8 @@ function describeLooks(design: Design) {
       width: '50%',
     },
     title: {
+      // As wide as its room, so a long word breaks inside it.
+      alignSelf: 'stretch',
       color: design.foreground,
       fontSize: design.titleSize,
       lineHeight: design.titleSize + 6,
@@ -167,6 +169,7 @@ function describeLooks(design: Design) {
       textAlign: 'center',
     },
     description: {
+      alignSelf: 'stretch',
       color: design.mutedForeground,
       fontSize: design.labelSize,
       lineHeight: design.labelSize + 6,
@@ -175,7 +178,7 @@ function describeLooks(design: Design) {
     content: {
       alignItems: 'center',
       gap: design.actionGap,
-      maxWidth: '100%',
+      width: '100%',
     },
   })
 

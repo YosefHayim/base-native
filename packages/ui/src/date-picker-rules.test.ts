@@ -50,12 +50,12 @@ describe('a day with a time', function describeMoment() {
 })
 
 describe('the last days', function describeLastDays() {
-  test('end today and count today as one of them', function countToday() {
-    const today = new Date(2027, 2, 3, 18, 45)
+  test('end today, count today as one of them and have no time', function countToday() {
+    const thisEvening = new Date(2027, 2, 3, 18, 45)
 
-    expect(readLastDays(7, today)).toEqual({
+    expect(readLastDays(7, thisEvening)).toEqual({
       from: new Date(2027, 1, 25),
-      to: today,
+      to: new Date(2027, 2, 3),
     })
   })
 

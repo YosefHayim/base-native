@@ -33,10 +33,13 @@ export function SpanPicker({
   onSpanChange,
 }: SpanPickerProps) {
   const looks = useLooks(describeLooks)
-  const [span, setSpan] = useState<CalendarSpan>({ from: null, to: null })
+  // Null until a day is chosen, so a page that is built ahead shows no month.
+  const [span, setSpan] = useState<CalendarSpan | null>(null)
   const [chosenPreset, setChosenPreset] = useState<string | null>(null)
 
-  const isWhole = span.from != null && span.to != null
+  const firstDay = span?.from ?? null
+  const lastDay = span?.to ?? null
+  const isWhole = firstDay != null && lastDay != null
 
   function takeSpan(nextSpan: CalendarSpan) {
     setChosenPreset(null)
@@ -57,25 +60,25 @@ export function SpanPicker({
       <View style={looks.span}>
         <View style={looks.end}>
           <View style={looks.leafWithLine}>
-            <DayLeaf day={span.from} />
+            <DayLeaf day={firstDay} />
             <View style={[looks.line, isWhole && looks.wholeLine]} />
           </View>
 
           <SpanDay
             caption={words.startCaption}
-            day={span.from}
+            day={firstDay}
             emptyDay={words.emptyDay}
           />
         </View>
 
         <View style={looks.end}>
           <View style={looks.leafWithLine}>
-            <DayLeaf day={span.to} />
+            <DayLeaf day={lastDay} />
           </View>
 
           <SpanDay
             caption={words.endCaption}
-            day={span.to}
+            day={lastDay}
             emptyDay={words.emptyDay}
           />
         </View>

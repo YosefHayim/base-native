@@ -243,6 +243,7 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     list: {
       width: '100%',
+      maxWidth: design.dialogMaxWidth,
     },
     row: {
       flexDirection: 'row',

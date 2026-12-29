@@ -73,6 +73,39 @@ async function pressTheFeaturedAction({ canvas, userEvent }: PlayStep) {
 
 export const Composed: Story = {}
 
+const LONG_FILE_NAME = 'QuarterlyReportWithEveryNumberOfTheYear2027'
+
+function LongWords() {
+  return (
+    <Empty style={looks.narrow}>
+      <EmptyHeader>
+        <EmptyTitle>{LONG_FILE_NAME}</EmptyTitle>
+        <EmptyDescription>{LONG_FILE_NAME.repeat(2)}</EmptyDescription>
+      </EmptyHeader>
+
+      <EmptyContent>
+        <Text style={looks.wideAnswer}>{copy.emptyAction}</Text>
+      </EmptyContent>
+    </Empty>
+  )
+}
+
+async function keepLongWordsInside({ canvas }: PlayStep) {
+  const title = canvas.getByRole('heading', { name: LONG_FILE_NAME })
+  const description = canvas.getByText(LONG_FILE_NAME.repeat(2))
+  const answer = canvas.getByText(copy.emptyAction)
+
+  for (const words of [title, description, answer]) {
+    await expect(words.offsetWidth).toBe(WORDS_ROOM)
+    await expect(words.scrollWidth).toBe(WORDS_ROOM)
+  }
+}
+
+export const LongWordsStayInside: Story = {
+  render: LongWords,
+  play: keepLongWordsInside,
+}
+
 export const FeaturedIcon: Story = {
   render: FeaturedIconEmpty,
   play: pressTheFeaturedAction,
@@ -98,7 +131,17 @@ export const AvatarGrid: Story = {
   render: AvatarGridEmpty,
 }
 
+const EMPTY_EDGE = 20
+const WORDS_ROOM = 200
+
 const looks = StyleSheet.create({
+  narrow: {
+    width: WORDS_ROOM + EMPTY_EDGE * 2,
+    padding: EMPTY_EDGE,
+  },
+  wideAnswer: {
+    width: '100%',
+  },
   empty: {
     maxWidth: design.dialogMaxWidth,
   },

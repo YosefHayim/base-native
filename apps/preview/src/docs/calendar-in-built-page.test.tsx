@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Calendar } from 'touchmade/calendar'
+import { DatePicker } from 'touchmade/date-picker'
 import { describe, expect, test } from 'vitest'
 
 const yesterday = new Date(Date.now() - 86_400_000)
@@ -13,6 +14,15 @@ describe('a calendar in a page that is built ahead', function describeBuiltPage(
     expect(page).toContain('aria-label="Next month"')
     expect(page.split('>S<')).toHaveLength(3)
     expect(page).not.toContain('2009')
+  })
+
+  test('shows no month of long ago in a date picker with a range', function showsNoOldMonth() {
+    for (const layout of ['range', 'rangePresets'] as const) {
+      const page = renderToStaticMarkup(<DatePicker layout={layout} />)
+
+      expect(page).toContain('aria-label="Next month"')
+      expect(page).not.toContain('2009')
+    }
   })
 
   test('keeps the Today button in one look until today is known', function keepsToday() {

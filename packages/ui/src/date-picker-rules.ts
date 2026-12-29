@@ -64,14 +64,16 @@ export function joinDayAndTime(
 }
 
 // The last days up to today, with today as one of them.
-export function readLastDays(dayCount: number, today: Date): CalendarSpan {
-  const from = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() - dayCount + 1,
-  )
+// Both ends are days without a time, as when they are chosen in the calendar.
+export function readLastDays(dayCount: number, now: Date): CalendarSpan {
+  const year = now.getFullYear()
+  const month = now.getMonth()
+  const today = now.getDate()
 
-  return { from, to: today }
+  return {
+    from: new Date(year, month, today - dayCount + 1),
+    to: new Date(year, month, today),
+  }
 }
 
 // All of its days can be chosen, because the limits have no gaps.

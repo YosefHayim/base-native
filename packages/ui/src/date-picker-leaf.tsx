@@ -57,7 +57,8 @@ function describeLooks(design: Design) {
       flexShrink: 0,
       alignItems: 'center',
       minWidth: LEAF_WIDTH,
-      height: design.controlHeight - FIELD_EDGE * 2,
+      // Larger text on a phone makes the leaf and its field higher.
+      minHeight: design.controlHeight - FIELD_EDGE * 2,
       overflow: 'hidden',
       borderRadius: Math.max(design.radiusMedium - FIELD_EDGE + 1, 0),
       backgroundColor: design.secondary,
