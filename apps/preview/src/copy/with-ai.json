@@ -2,7 +2,18 @@
   "title": "With an AI assistant",
   "searchTitle": "Use Claude or Cursor to build React Native UI",
   "searchDescription": "Prompts that were tried in a new Expo app, how many lines the assistant wrote, and what to say so it copies tested React Native components.",
-  "lead": "You can let Claude, Cursor or another assistant do all of it. These prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
+  "lead": "You can let Claude, Cursor or another assistant do all of it. The two long prompts were tried in new Expo 58 apps with Claude Sonnet on December 28, 2026, and here is also where it got stuck.",
+  "skill": {
+    "title": "Teach it Touchmade once",
+    "line": "Run this next to the `package.json` of your app:",
+    "command": "npx skills add touchmade/touchmade",
+    "after": [
+      "It asks which assistant you use and puts a skill into your project, a few pages the assistant reads by itself when it has a screen to build. They say how to find a component, which folder the files belong in, how to put a screen together and what usually goes wrong. Claude Code, Cursor, Codex and others can read it.",
+      "Then say what you need in your own words, like this:"
+    ],
+    "prompt": "Build a screen where a customer books a haircut. They choose a person, a day and a free time, and then they pay.",
+    "link": "Read what it learns"
+  },
   "known": {
     "title": "When you know which screens you want",
     "line": "Say where they come from and where they land, and that only the connection is missing. This is the one I tried, and the sign up from it worked:",
