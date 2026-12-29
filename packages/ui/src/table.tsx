@@ -393,7 +393,6 @@ export function describeLooks(design: Design) {
       minWidth: 72,
       minHeight: design.controlHeight + design.actionGap,
       justifyContent: 'center',
-      alignItems: 'flex-start',
       paddingHorizontal: design.actionGap,
       paddingVertical: design.actionGap,
     },

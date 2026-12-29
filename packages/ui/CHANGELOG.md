@@ -145,6 +145,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - Rows of a `default` table have no lines between them. `variant="divided"` brings them back
 - A selected row has a mark at its start, so it looks different from a striped one
 - A `TableCaption` stays in place while a wide table scrolls
+- A wide table shows no scroll bar under its rows. The column that is cut off at the edge shows that there is more
 - Every ring of an activity gauge starts beside its own name and amount, and a full ring is three quarters of a circle. The list below is gone, so the gauge is lower. With long names it is wider than its rings, and where there is no room for that, a name ends in dots
 - A badge link is one label in two parts, a filled start and an open rest. Long words take a second line. The arrow is only there with `onPress`
 - The plate of a featured icon is round except at the corner towards its words. Its sizes stay the same
