@@ -5,7 +5,7 @@ import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/design-editor.json'
-import { docsColors } from '@/docs/docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 import { canStillBecomeBrand, readBrand } from './brand-text'
 

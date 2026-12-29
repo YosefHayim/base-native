@@ -1,9 +1,9 @@
 import copy from '@/copy/step-tray.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { stepTrayPlayground } from '@/docs/playgrounds/step-tray'
-import { StepTrayPreview } from '@/pages/step-tray-preview'
-import { StepTrayShowcase } from '@/pages/step-tray-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { stepTrayPlayground } from '@/docs/playgrounds/overlays/step-tray'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StepTrayExamples } from '@/examples/overlays/step-tray-examples'
+import { StepTrayShowcase } from '@/examples/overlays/step-tray-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function StepTrayPage() {
       showcase={<StepTrayShowcase />}
       title={copy.title}
     >
-      <StepTrayPreview />
+      <StepTrayExamples />
     </ComponentPage>
   )
 }

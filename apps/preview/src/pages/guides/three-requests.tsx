@@ -4,12 +4,12 @@ import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/why.json'
 import { createDesignFromSettings } from '@/design-editor/settings'
+import { Segments } from '@/docs/component-page/segments'
 import { GuideScene } from '@/docs/guide/guide-scene'
 import { clayLook } from '@/docs/header-menu/design-panel'
-import { Segments } from '@/docs/segments'
-import { WindowBox } from '@/docs/window-box'
-import type { WindowLook } from '@/docs/window-look'
-import { narrowestWindowWithRow } from '@/docs/window-widths'
+import { WindowBox } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
+import { narrowestWindowWithRow } from '@/docs/window/window-widths'
 
 import {
   FinishedBirthday,

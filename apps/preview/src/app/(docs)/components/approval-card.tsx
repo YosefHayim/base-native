@@ -1,9 +1,9 @@
 import copy from '@/copy/approval-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { approvalCardPlayground } from '@/docs/playgrounds/approval-card'
-import { ApprovalCardPreview } from '@/pages/approval-card-preview'
-import { ApprovalCardShowcase } from '@/pages/approval-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { approvalCardPlayground } from '@/docs/playgrounds/ai/approval-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ApprovalCardExamples } from '@/examples/ai/approval-card-examples'
+import { ApprovalCardShowcase } from '@/examples/ai/approval-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ApprovalCardPage() {
       showcase={<ApprovalCardShowcase />}
       title={copy.title}
     >
-      <ApprovalCardPreview />
+      <ApprovalCardExamples />
     </ComponentPage>
   )
 }

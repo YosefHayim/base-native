@@ -5,9 +5,8 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 import { Spinner } from 'touchmade/spinner'
 import type { ThemeMode } from 'touchmade/theme-toggle'
-
-import { docsColors } from '@/docs/docs-colors'
-import { HoverLink } from '@/docs/hover-link'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors } from '@/docs/theme/docs-colors'
 import { CopyCommand } from '@/home/copy-command'
 
 import { FORWARD_MILLISECONDS } from './carry-part'

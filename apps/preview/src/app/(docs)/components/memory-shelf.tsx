@@ -1,9 +1,9 @@
 import copy from '@/copy/memory-shelf.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { memoryShelfPlayground } from '@/docs/playgrounds/memory-shelf'
-import { MemoryShelfPreview } from '@/pages/memory-shelf-preview'
-import { MemoryShelfShowcase } from '@/pages/memory-shelf-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { memoryShelfPlayground } from '@/docs/playgrounds/ai/memory-shelf'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MemoryShelfExamples } from '@/examples/ai/memory-shelf-examples'
+import { MemoryShelfShowcase } from '@/examples/ai/memory-shelf-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MemoryShelfPage() {
       showcase={<MemoryShelfShowcase />}
       title={copy.title}
     >
-      <MemoryShelfPreview />
+      <MemoryShelfExamples />
     </ComponentPage>
   )
 }

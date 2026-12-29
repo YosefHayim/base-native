@@ -9,11 +9,11 @@ import { Switch } from 'touchmade/switch'
 import copy from '@/copy/why.json'
 import { writeDesignAddress } from '@/design-editor/address'
 import { createDesignFromSettings } from '@/design-editor/settings'
-import { docsColors } from '@/docs/docs-colors'
+import { Segments } from '@/docs/component-page/segments'
 import { GuideScene } from '@/docs/guide/guide-scene'
 import { clayLook, readyLooks } from '@/docs/header-menu/design-panel'
-import { Segments } from '@/docs/segments'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 const words = copy.looks
 

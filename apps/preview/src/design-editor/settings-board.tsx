@@ -17,7 +17,7 @@ import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
 import type { Feeling } from 'touchmade/vibration'
 
 import copy from '@/copy/design-editor.json'
-import { narrowestWindowWithMenu } from '@/docs/window-widths'
+import { narrowestWindowWithMenu } from '@/docs/window/window-widths'
 import { BookClass } from '@/pottery-studio/book-class'
 import { ClassList } from '@/pottery-studio/class-list'
 import { DayPicker } from '@/pottery-studio/day-picker'

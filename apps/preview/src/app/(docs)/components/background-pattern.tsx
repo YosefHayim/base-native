@@ -1,9 +1,9 @@
 import copy from '@/copy/background-pattern.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { backgroundPatternPlayground } from '@/docs/playgrounds/background-pattern'
-import { BackgroundPatternPreview } from '@/pages/background-pattern-preview'
-import { BackgroundPatternShowcase } from '@/pages/background-pattern-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { backgroundPatternPlayground } from '@/docs/playgrounds/layout/background-pattern'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BackgroundPatternExamples } from '@/examples/layout/background-pattern-examples'
+import { BackgroundPatternShowcase } from '@/examples/layout/background-pattern-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function BackgroundPatternPage() {
       showcase={<BackgroundPatternShowcase />}
       title={copy.title}
     >
-      <BackgroundPatternPreview />
+      <BackgroundPatternExamples />
     </ComponentPage>
   )
 }

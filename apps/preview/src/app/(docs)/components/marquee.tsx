@@ -1,9 +1,9 @@
 import copy from '@/copy/marquee.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { marqueePlayground } from '@/docs/playgrounds/marquee'
-import { MarqueePreview } from '@/pages/marquee-preview'
-import { MarqueeShowcase } from '@/pages/marquee-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { marqueePlayground } from '@/docs/playgrounds/motion/marquee'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MarqueeExamples } from '@/examples/motion/marquee-examples'
+import { MarqueeShowcase } from '@/examples/motion/marquee-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MarqueePage() {
       showcase={<MarqueeShowcase />}
       title={copy.title}
     >
-      <MarqueePreview />
+      <MarqueeExamples />
     </ComponentPage>
   )
 }

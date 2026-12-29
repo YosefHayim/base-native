@@ -1,9 +1,9 @@
 import copy from '@/copy/bars-with-line.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { barsWithLinePlayground } from '@/docs/playgrounds/bars-with-line'
-import { BarsWithLinePreview } from '@/pages/bars-with-line-preview'
-import { BarsWithLineShowcase } from '@/pages/bars-with-line-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { barsWithLinePlayground } from '@/docs/playgrounds/charts/bars-with-line'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BarsWithLineExamples } from '@/examples/charts/bars-with-line-examples'
+import { BarsWithLineShowcase } from '@/examples/charts/bars-with-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function BarsWithLinePage() {
       showcase={<BarsWithLineShowcase />}
       title={copy.title}
     >
-      <BarsWithLinePreview />
+      <BarsWithLineExamples />
     </ComponentPage>
   )
 }

@@ -4,8 +4,8 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
-import { writeClipboardSample } from '@/docs/copy-code-button'
-import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
+import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 import { statistics } from '@/statistics/statistics'
 
 interface CopyCommandProps {

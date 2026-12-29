@@ -5,10 +5,9 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/site-header.json'
+import { CommandLine } from '@/docs/component-page/command-line'
+import { githubUrl, npmUrl } from '@/docs/shell/docs-urls'
 import en from '@/en.json'
-
-import { CommandLine } from '../command-line'
-import { githubUrl, npmUrl } from '../docs-urls'
 import { MenuBoard, MenuLink, MenuLive } from './menu-parts'
 
 const words = copy.start

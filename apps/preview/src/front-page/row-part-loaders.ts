@@ -1,7 +1,7 @@
 // Each part of the rows is a script of its own.
 export const rowPartLoaders = {
   async Dial() {
-    return (await import('@/pages/dial-showcase')).DialShowcase
+    return (await import('@/examples/sliders/dial-showcase')).DialShowcase
   },
   async 'Checkout screen'() {
     return (await import('./row-phones/checkout-phone')).CheckoutPhone
@@ -28,7 +28,8 @@ export const rowPartLoaders = {
     return (await import('./row-phones/inbox-phone')).InboxPhone
   },
   async 'Audio player'() {
-    return (await import('@/pages/audio-player-showcase')).AudioPlayerShowcase
+    return (await import('@/examples/media/audio-player-showcase'))
+      .AudioPlayerShowcase
   },
   async 'Confirm slider'() {
     return (await import('./brand-parts')).SlideToPay
@@ -37,23 +38,26 @@ export const rowPartLoaders = {
     return (await import('./row-phones/profile-phone')).ProfilePhone
   },
   async 'Seat map'() {
-    return (await import('@/pages/seat-map-showcase')).SeatMapShowcase
+    return (await import('@/examples/maps-and-places/seat-map-showcase'))
+      .SeatMapShowcase
   },
   async 'Dashboard screen'() {
     return (await import('./row-phones/dashboard-phone')).DashboardPhone
   },
   async 'Candlestick chart'() {
-    return (await import('@/pages/candlestick-chart-showcase'))
+    return (await import('@/examples/charts/candlestick-chart-showcase'))
       .CandlestickChartShowcase
   },
   async 'Unlock screen'() {
     return (await import('./row-phones/unlock-phone')).UnlockPhone
   },
   async 'Day ring'() {
-    return (await import('@/pages/day-ring-showcase')).DayRingShowcase
+    return (await import('@/examples/dates-and-times/day-ring-showcase'))
+      .DayRingShowcase
   },
   async 'Kanban board'() {
-    return (await import('@/pages/kanban-board-showcase')).KanbanBoardShowcase
+    return (await import('@/examples/lists-and-tables/kanban-board-showcase'))
+      .KanbanBoardShowcase
   },
   async 'Paywall screen'() {
     return (await import('./row-phones/paywall-phone')).PaywallPhone
@@ -65,13 +69,14 @@ export const rowPartLoaders = {
     return (await import('./brand-parts')).BareCard
   },
   async 'Voice orb'() {
-    return (await import('@/pages/voice-orb-showcase')).VoiceOrbShowcase
+    return (await import('@/examples/ai/voice-orb-showcase')).VoiceOrbShowcase
   },
   async 'Settings screen'() {
     return (await import('./row-phones/settings-phone')).SettingsPhone
   },
   async 'Map stops'() {
-    return (await import('@/pages/map-stops-showcase')).MapStopsShowcase
+    return (await import('@/examples/maps-and-places/map-stops-showcase'))
+      .MapStopsShowcase
   },
   async 'Order tracking screen'() {
     return (await import('./row-phones/order-tracking-phone'))
@@ -84,7 +89,8 @@ export const rowPartLoaders = {
     return (await import('./brand-parts')).SixDigits
   },
   async 'Savings jar'() {
-    return (await import('@/pages/savings-jar-showcase')).SavingsJarShowcase
+    return (await import('@/examples/play/savings-jar-showcase'))
+      .SavingsJarShowcase
   },
 }
 

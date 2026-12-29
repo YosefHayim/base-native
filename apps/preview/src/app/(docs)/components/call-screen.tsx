@@ -1,10 +1,10 @@
 import copy from '@/copy/call-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { callScreenPlayground } from '@/docs/playgrounds/call-screen'
-import { describeWords } from '@/docs/screen-words'
-import { CallScreenPreview } from '@/pages/call-screen-preview'
-import { CallScreenShowcase } from '@/pages/call-screen-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { callScreenPlayground } from '@/docs/playgrounds/screens/call-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CallScreenExamples } from '@/examples/screens/call-screen-examples'
+import { CallScreenShowcase } from '@/examples/screens/call-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function CallScreenPage() {
       showcase={<CallScreenShowcase />}
       title={copy.title}
     >
-      <CallScreenPreview />
+      <CallScreenExamples />
     </ComponentPage>
   )
 }

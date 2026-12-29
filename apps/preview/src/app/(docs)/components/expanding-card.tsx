@@ -1,9 +1,9 @@
 import copy from '@/copy/expanding-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { expandingCardPlayground } from '@/docs/playgrounds/expanding-card'
-import { ExpandingCardPreview } from '@/pages/expanding-card-preview'
-import { ExpandingCardShowcase } from '@/pages/expanding-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { expandingCardPlayground } from '@/docs/playgrounds/overlays/expanding-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ExpandingCardExamples } from '@/examples/overlays/expanding-card-examples'
+import { ExpandingCardShowcase } from '@/examples/overlays/expanding-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ExpandingCardPage() {
       showcase={<ExpandingCardShowcase />}
       title={copy.title}
     >
-      <ExpandingCardPreview />
+      <ExpandingCardExamples />
     </ComponentPage>
   )
 }

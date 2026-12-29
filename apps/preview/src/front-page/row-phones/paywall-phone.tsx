@@ -1,4 +1,4 @@
-import { ExamplePaywall } from '@/docs/paywall-example'
+import { ExamplePaywall } from '@/docs/example-apps/paywall-example'
 
 import { RowPhone } from './row-phone'
 

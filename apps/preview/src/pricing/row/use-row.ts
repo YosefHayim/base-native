@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 
-import { SCROLLER_ID } from '@/docs/section-glide'
+import { SCROLLER_ID } from '@/docs/component-page/section-glide'
 
 import { rowPlaces } from '@/pricing/booking-app/screens'
 import { type RowMotion, startRowMotion } from './motion'

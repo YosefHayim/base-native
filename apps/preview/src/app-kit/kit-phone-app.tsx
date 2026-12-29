@@ -5,7 +5,7 @@ import { KitApp } from 'touchmade/kit/kit-app'
 import { Text } from 'touchmade/text'
 
 import copy from '@/copy/app-kit.json'
-import { FULL_PHONE_INSETS } from '@/docs/phone-stage'
+import { FULL_PHONE_INSETS } from '@/docs/stages/phone-stage'
 
 import { pieces, screens } from './every-kit-part'
 

@@ -1,9 +1,9 @@
 import copy from '@/copy/activity-feed.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { activityFeedPlayground } from '@/docs/playgrounds/activity-feed'
-import { ActivityFeedPreview } from '@/pages/activity-feed-preview'
-import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { activityFeedPlayground } from '@/docs/playgrounds/lists-and-tables/activity-feed'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ActivityFeedExamples } from '@/examples/lists-and-tables/activity-feed-examples'
+import { ActivityFeedShowcase } from '@/examples/lists-and-tables/activity-feed-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ActivityFeedPage() {
       showcase={<ActivityFeedShowcase />}
       title={copy.title}
     >
-      <ActivityFeedPreview />
+      <ActivityFeedExamples />
     </ComponentPage>
   )
 }

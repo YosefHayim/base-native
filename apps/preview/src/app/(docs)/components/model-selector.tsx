@@ -1,9 +1,9 @@
 import copy from '@/copy/model-selector.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { modelSelectorPlayground } from '@/docs/playgrounds/model-selector'
-import { ModelSelectorPreview } from '@/pages/model-selector-preview'
-import { ModelSelectorShowcase } from '@/pages/model-selector-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { modelSelectorPlayground } from '@/docs/playgrounds/ai/model-selector'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ModelSelectorExamples } from '@/examples/ai/model-selector-examples'
+import { ModelSelectorShowcase } from '@/examples/ai/model-selector-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ModelSelectorPage() {
       showcase={<ModelSelectorShowcase />}
       title={copy.title}
     >
-      <ModelSelectorPreview />
+      <ModelSelectorExamples />
     </ComponentPage>
   )
 }

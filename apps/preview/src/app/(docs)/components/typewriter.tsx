@@ -1,9 +1,9 @@
 import copy from '@/copy/typewriter.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { typewriterPlayground } from '@/docs/playgrounds/typewriter'
-import { TypewriterPreview } from '@/pages/typewriter-preview'
-import { TypewriterShowcase } from '@/pages/typewriter-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { typewriterPlayground } from '@/docs/playgrounds/motion/typewriter'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TypewriterExamples } from '@/examples/motion/typewriter-examples'
+import { TypewriterShowcase } from '@/examples/motion/typewriter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TypewriterPage() {
       showcase={<TypewriterShowcase />}
       title={copy.title}
     >
-      <TypewriterPreview />
+      <TypewriterExamples />
     </ComponentPage>
   )
 }

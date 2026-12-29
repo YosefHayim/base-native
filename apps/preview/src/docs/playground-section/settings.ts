@@ -1,6 +1,6 @@
 import { entrancePresets } from 'touchmade/entrance'
 
-import type { ApiRow } from '../api-parts'
+import type { ApiRow } from '@/docs/component-page/api-parts'
 
 export type SettingKind =
   | { type: 'choice'; choices: readonly string[] }

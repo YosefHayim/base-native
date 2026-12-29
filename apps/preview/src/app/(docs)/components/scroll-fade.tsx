@@ -1,9 +1,9 @@
 import copy from '@/copy/scroll-fade.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { scrollFadePlayground } from '@/docs/playgrounds/scroll-fade'
-import { ScrollFadePreview } from '@/pages/scroll-fade-preview'
-import { ScrollFadeShowcase } from '@/pages/scroll-fade-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { scrollFadePlayground } from '@/docs/playgrounds/layout/scroll-fade'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ScrollFadeExamples } from '@/examples/layout/scroll-fade-examples'
+import { ScrollFadeShowcase } from '@/examples/layout/scroll-fade-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ScrollFadePage() {
       showcase={<ScrollFadeShowcase />}
       title={copy.title}
     >
-      <ScrollFadePreview />
+      <ScrollFadeExamples />
     </ComponentPage>
   )
 }

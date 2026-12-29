@@ -1,9 +1,9 @@
 import copy from '@/copy/task-to-hour.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { taskToHourPlayground } from '@/docs/playgrounds/task-to-hour'
-import { TaskToHourPreview } from '@/pages/task-to-hour-preview'
-import { TaskToHourShowcase } from '@/pages/task-to-hour-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { taskToHourPlayground } from '@/docs/playgrounds/dates-and-times/task-to-hour'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TaskToHourExamples } from '@/examples/dates-and-times/task-to-hour-examples'
+import { TaskToHourShowcase } from '@/examples/dates-and-times/task-to-hour-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TaskToHourPage() {
       showcase={<TaskToHourShowcase />}
       title={copy.title}
     >
-      <TaskToHourPreview />
+      <TaskToHourExamples />
     </ComponentPage>
   )
 }

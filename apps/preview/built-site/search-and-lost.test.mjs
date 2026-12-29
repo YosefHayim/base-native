@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 const movedAddresses = [

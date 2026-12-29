@@ -1,10 +1,10 @@
 import copy from '@/copy/order-tracking-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { orderTrackingScreenPlayground } from '@/docs/playgrounds/order-tracking-screen'
-import { describeWords } from '@/docs/screen-words'
-import { ShopPhone } from '@/docs/shop-phone'
-import { OrderTrackingScreenPreview } from '@/pages/order-tracking-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { orderTrackingScreenPlayground } from '@/docs/playgrounds/screens/order-tracking-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShopPhone } from '@/docs/stages/shop-phone'
+import { OrderTrackingScreenExamples } from '@/examples/screens/order-tracking-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function OrderTrackingScreenPage() {
       showcase={<ShopPhone startsAt="tracking" />}
       title={copy.title}
     >
-      <OrderTrackingScreenPreview />
+      <OrderTrackingScreenExamples />
     </ComponentPage>
   )
 }

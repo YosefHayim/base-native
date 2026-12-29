@@ -1,9 +1,9 @@
 import copy from '@/copy/live-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { liveChartPlayground } from '@/docs/playgrounds/live-chart'
-import { LiveChartPreview } from '@/pages/live-chart-preview'
-import { LiveChartShowcase } from '@/pages/live-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { liveChartPlayground } from '@/docs/playgrounds/charts/live-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LiveChartExamples } from '@/examples/charts/live-chart-examples'
+import { LiveChartShowcase } from '@/examples/charts/live-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function LiveChartPage() {
       showcase={<LiveChartShowcase />}
       title={copy.title}
     >
-      <LiveChartPreview />
+      <LiveChartExamples />
     </ComponentPage>
   )
 }

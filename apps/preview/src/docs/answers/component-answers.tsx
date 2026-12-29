@@ -1,10 +1,9 @@
 import { Link } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-
+import { CodeBox } from '@/docs/component-page/code-box'
+import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 import en from '../../en.json'
-import { CodeBox } from '../code-box'
-import { docsColors, pickCodeFont } from '../docs-colors'
 import {
   type AnswerLinks,
   type AnswerPiece,

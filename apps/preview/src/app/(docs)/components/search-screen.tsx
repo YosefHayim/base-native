@@ -1,10 +1,10 @@
 import copy from '@/copy/search-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { searchScreenPlayground } from '@/docs/playgrounds/search-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SearchScreenPreview } from '@/pages/search-screen-preview'
-import { SearchScreenShowcase } from '@/pages/search-screen-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { searchScreenPlayground } from '@/docs/playgrounds/screens/search-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SearchScreenExamples } from '@/examples/screens/search-screen-examples'
+import { SearchScreenShowcase } from '@/examples/screens/search-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function SearchScreenPage() {
       showcase={<SearchScreenShowcase />}
       title={copy.title}
     >
-      <SearchScreenPreview />
+      <SearchScreenExamples />
     </ComponentPage>
   )
 }

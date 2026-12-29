@@ -3,12 +3,11 @@ import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-
-import { docsColors } from '../docs-colors'
-import { HoverLink } from '../hover-link'
-import { WindowBox } from '../window-box'
-import type { WindowLook } from '../window-look'
-import { narrowestWindowWithRow } from '../window-widths'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { WindowBox } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
+import { narrowestWindowWithRow } from '@/docs/window/window-widths'
 
 interface GuideSceneProps {
   id: string

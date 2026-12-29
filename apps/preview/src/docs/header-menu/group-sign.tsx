@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
 
-import { docsColors } from '../docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface GroupSignProps {
   groupId: string

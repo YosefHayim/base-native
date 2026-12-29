@@ -1,4 +1,4 @@
-import { ProfileExample } from '@/docs/profile-example'
+import { ProfileExample } from '@/docs/example-apps/profile-example'
 
 import { RowPhone } from './row-phone'
 

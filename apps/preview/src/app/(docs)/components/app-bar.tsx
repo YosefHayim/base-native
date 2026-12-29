@@ -1,9 +1,9 @@
 import copy from '@/copy/app-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { appBarPlayground } from '@/docs/playgrounds/app-bar'
-import { AppBarPreview } from '@/pages/app-bar-preview'
-import { AppBarShowcase } from '@/pages/app-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { appBarPlayground } from '@/docs/playgrounds/navigation/app-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AppBarExamples } from '@/examples/navigation/app-bar-examples'
+import { AppBarShowcase } from '@/examples/navigation/app-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function AppBarPage() {
       showcase={<AppBarShowcase />}
       title={copy.title}
     >
-      <AppBarPreview />
+      <AppBarExamples />
     </ComponentPage>
   )
 }

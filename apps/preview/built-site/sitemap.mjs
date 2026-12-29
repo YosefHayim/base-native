@@ -4,7 +4,7 @@ import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { pickComponentFile } from '../../../packages/ui/src/component-files.mjs'
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
 import { COMMIT_MARK, readChangeDays } from './change-days.mjs'
 import { builtFolder } from './open-built-site.mjs'

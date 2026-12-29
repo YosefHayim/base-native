@@ -1,9 +1,9 @@
 import copy from '@/copy/markdown.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { markdownPlayground } from '@/docs/playgrounds/markdown'
-import { MarkdownPreview } from '@/pages/markdown-preview'
-import { MarkdownShowcase } from '@/pages/markdown-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { markdownPlayground } from '@/docs/playgrounds/words-and-labels/markdown'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MarkdownExamples } from '@/examples/words-and-labels/markdown-examples'
+import { MarkdownShowcase } from '@/examples/words-and-labels/markdown-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MarkdownPage() {
       showcase={<MarkdownShowcase />}
       title={copy.title}
     >
-      <MarkdownPreview />
+      <MarkdownExamples />
     </ComponentPage>
   )
 }

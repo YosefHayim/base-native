@@ -1,9 +1,9 @@
 import copy from '@/copy/offline-outbox.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { offlineOutboxPlayground } from '@/docs/playgrounds/offline-outbox'
-import { OfflineOutboxPreview } from '@/pages/offline-outbox-preview'
-import { OfflineOutboxShowcase } from '@/pages/offline-outbox-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { offlineOutboxPlayground } from '@/docs/playgrounds/feedback/offline-outbox'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { OfflineOutboxExamples } from '@/examples/feedback/offline-outbox-examples'
+import { OfflineOutboxShowcase } from '@/examples/feedback/offline-outbox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function OfflineOutboxPage() {
       showcase={<OfflineOutboxShowcase />}
       title={copy.title}
     >
-      <OfflineOutboxPreview />
+      <OfflineOutboxExamples />
     </ComponentPage>
   )
 }

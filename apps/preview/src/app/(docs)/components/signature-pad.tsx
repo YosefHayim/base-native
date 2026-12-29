@@ -1,9 +1,9 @@
 import copy from '@/copy/signature-pad.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { signaturePadPlayground } from '@/docs/playgrounds/signature-pad'
-import { SignaturePadPreview } from '@/pages/signature-pad-preview'
-import { SignaturePadShowcase } from '@/pages/signature-pad-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { signaturePadPlayground } from '@/docs/playgrounds/fields/signature-pad'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SignaturePadExamples } from '@/examples/fields/signature-pad-examples'
+import { SignaturePadShowcase } from '@/examples/fields/signature-pad-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SignaturePadPage() {
       showcase={<SignaturePadShowcase />}
       title={copy.title}
     >
-      <SignaturePadPreview />
+      <SignaturePadExamples />
     </ComponentPage>
   )
 }

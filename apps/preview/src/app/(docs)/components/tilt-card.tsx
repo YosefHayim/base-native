@@ -1,9 +1,9 @@
 import copy from '@/copy/tilt-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tiltCardPlayground } from '@/docs/playgrounds/tilt-card'
-import { TiltCardPreview } from '@/pages/tilt-card-preview'
-import { TiltCardShowcase } from '@/pages/tilt-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tiltCardPlayground } from '@/docs/playgrounds/motion/tilt-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TiltCardExamples } from '@/examples/motion/tilt-card-examples'
+import { TiltCardShowcase } from '@/examples/motion/tilt-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TiltCardPage() {
       showcase={<TiltCardShowcase />}
       title={copy.title}
     >
-      <TiltCardPreview />
+      <TiltCardExamples />
     </ComponentPage>
   )
 }

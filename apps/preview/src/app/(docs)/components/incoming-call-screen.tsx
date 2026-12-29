@@ -1,10 +1,10 @@
 import copy from '@/copy/incoming-call-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { MessagesPhone } from '@/docs/messages-phone'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { incomingCallScreenPlayground } from '@/docs/playgrounds/incoming-call-screen'
-import { describeWords } from '@/docs/screen-words'
-import { IncomingCallScreenPreview } from '@/pages/incoming-call-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { incomingCallScreenPlayground } from '@/docs/playgrounds/screens/incoming-call-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessagesPhone } from '@/docs/stages/messages-phone'
+import { IncomingCallScreenExamples } from '@/examples/screens/incoming-call-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function IncomingCallScreenPage() {
       showcase={<MessagesPhone hint={copy.hint} startsAt="incoming-call" />}
       title={copy.title}
     >
-      <IncomingCallScreenPreview />
+      <IncomingCallScreenExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/toss-bin.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tossBinPlayground } from '@/docs/playgrounds/toss-bin'
-import { TossBinPreview } from '@/pages/toss-bin-preview'
-import { TossBinShowcase } from '@/pages/toss-bin-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tossBinPlayground } from '@/docs/playgrounds/play/toss-bin'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TossBinExamples } from '@/examples/play/toss-bin-examples'
+import { TossBinShowcase } from '@/examples/play/toss-bin-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TossBinPage() {
       showcase={<TossBinShowcase />}
       title={copy.title}
     >
-      <TossBinPreview />
+      <TossBinExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/popover.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { popoverPlayground } from '@/docs/playgrounds/popover'
-import { PopoverPreview } from '@/pages/popover-preview'
-import { PopoverShowcase } from '@/pages/popover-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { popoverPlayground } from '@/docs/playgrounds/overlays/popover'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PopoverExamples } from '@/examples/overlays/popover-examples'
+import { PopoverShowcase } from '@/examples/overlays/popover-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PopoverPage() {
       showcase={<PopoverShowcase />}
       title={copy.title}
     >
-      <PopoverPreview />
+      <PopoverExamples />
     </ComponentPage>
   )
 }

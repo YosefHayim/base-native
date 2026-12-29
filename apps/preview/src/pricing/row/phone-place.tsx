@@ -1,7 +1,7 @@
 import { type CSSProperties, memo } from 'react'
 import { View } from 'react-native'
 import words from '@/copy/pricing.json'
-import { BuiltPicture, useLatePart } from '@/docs/late-part'
+import { BuiltPicture, useLatePart } from '@/docs/window/late-part'
 import {
   AndroidDevice,
   IphoneDevice,

@@ -1,0 +1,37 @@
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Envelope } from 'touchmade/envelope'
+
+import copy from '@/copy/envelope.json'
+
+export function EnvelopeCardPicture() {
+  return (
+    <Envelope
+      label={copy.showcaseOpen}
+      sealLetter={copy.showcaseSealLetter}
+      style={looks.envelope}
+    >
+      <Text style={looks.title}>{copy.sampleTitle}</Text>
+      <Text style={looks.text}>{copy.sampleText}</Text>
+    </Envelope>
+  )
+}
+
+const looks = StyleSheet.create({
+  envelope: {
+    width: 200,
+  },
+  title: {
+    color: design.foreground,
+    fontFamily: 'Georgia',
+    fontSize: 18,
+    lineHeight: 23,
+    textAlign: 'center',
+  },
+  text: {
+    color: design.mutedForeground,
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'center',
+  },
+})

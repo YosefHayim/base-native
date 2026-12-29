@@ -5,9 +5,8 @@ import { Button } from 'touchmade/button'
 import { Calendar } from 'touchmade/calendar'
 import { design } from 'touchmade/design'
 import { Switch } from 'touchmade/switch'
-
+import { docsColors } from '@/docs/theme/docs-colors'
 import copy from '../copy/home.json'
-import { docsColors } from '../docs/docs-colors'
 import {
   countNights,
   readStayPrice,

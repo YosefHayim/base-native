@@ -1,9 +1,9 @@
 import copy from '@/copy/lesson-path.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { lessonPathPlayground } from '@/docs/playgrounds/lesson-path'
-import { LessonPathPreview } from '@/pages/lesson-path-preview'
-import { LessonPathShowcase } from '@/pages/lesson-path-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { lessonPathPlayground } from '@/docs/playgrounds/play/lesson-path'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LessonPathExamples } from '@/examples/play/lesson-path-examples'
+import { LessonPathShowcase } from '@/examples/play/lesson-path-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function LessonPathPage() {
       showcase={<LessonPathShowcase />}
       title={copy.title}
     >
-      <LessonPathPreview />
+      <LessonPathExamples />
     </ComponentPage>
   )
 }

@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { docsColors } from '@/docs/docs-colors'
 import { GuideText } from '@/docs/guide/guide-text'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 interface NamedFact {
   id: string

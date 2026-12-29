@@ -1,9 +1,9 @@
 import copy from '@/copy/moon-dial.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { moonDialPlayground } from '@/docs/playgrounds/moon-dial'
-import { MoonDialPreview } from '@/pages/moon-dial-preview'
-import { MoonDialShowcase } from '@/pages/moon-dial-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { moonDialPlayground } from '@/docs/playgrounds/dates-and-times/moon-dial'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MoonDialExamples } from '@/examples/dates-and-times/moon-dial-examples'
+import { MoonDialShowcase } from '@/examples/dates-and-times/moon-dial-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MoonDialPage() {
       showcase={<MoonDialShowcase />}
       title={copy.title}
     >
-      <MoonDialPreview />
+      <MoonDialExamples />
     </ComponentPage>
   )
 }

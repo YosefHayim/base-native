@@ -1,10 +1,10 @@
 import copy from '@/copy/address-search.json'
 import placeCopy from '@/copy/my-place.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { addressSearchPlayground } from '@/docs/playgrounds/address-search'
-import { AddressSearchPreview } from '@/pages/address-search-preview'
-import { AddressSearchShowcase } from '@/pages/address-search-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { addressSearchPlayground } from '@/docs/playgrounds/maps-and-places/address-search'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AddressSearchExamples } from '@/examples/maps-and-places/address-search-examples'
+import { AddressSearchShowcase } from '@/examples/maps-and-places/address-search-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function AddressSearchPage() {
       showcase={<AddressSearchShowcase />}
       title={copy.title}
     >
-      <AddressSearchPreview />
+      <AddressSearchExamples />
     </ComponentPage>
   )
 }

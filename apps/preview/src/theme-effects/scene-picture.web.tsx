@@ -23,7 +23,7 @@ import {
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
-import { ThemeScope } from '@/docs/theme-scope'
+import { ThemeScope } from '@/docs/theme/theme-scope'
 
 import { effectClock } from './clock'
 import { type EffectMoment, HALFWAY_TO_DARK, readSceneMoment } from './loop'

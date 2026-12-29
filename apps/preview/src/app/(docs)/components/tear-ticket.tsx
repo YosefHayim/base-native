@@ -1,9 +1,9 @@
 import copy from '@/copy/tear-ticket.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tearTicketPlayground } from '@/docs/playgrounds/tear-ticket'
-import { TearTicketPreview } from '@/pages/tear-ticket-preview'
-import { TearTicketShowcase } from '@/pages/tear-ticket-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tearTicketPlayground } from '@/docs/playgrounds/play/tear-ticket'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TearTicketExamples } from '@/examples/play/tear-ticket-examples'
+import { TearTicketShowcase } from '@/examples/play/tear-ticket-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TearTicketPage() {
       showcase={<TearTicketShowcase />}
       title={copy.title}
     >
-      <TearTicketPreview />
+      <TearTicketExamples />
     </ComponentPage>
   )
 }

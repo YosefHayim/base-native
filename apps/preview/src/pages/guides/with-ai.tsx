@@ -1,6 +1,5 @@
 import copy from '@/copy/with-ai.json'
-import { writeWithComponentCount } from '@/docs/catalogue'
-import { siteUrl } from '@/docs/docs-urls'
+import { writeWithComponentCount } from '@/docs/catalogue/catalogue'
 import { GuidePage } from '@/docs/guide/guide-page'
 import {
   GuideLink,
@@ -8,6 +7,7 @@ import {
   GuideSection,
   GuideText,
 } from '@/docs/guide/guide-text'
+import { siteUrl } from '@/docs/shell/docs-urls'
 
 import { NamedFacts } from './named-facts'
 

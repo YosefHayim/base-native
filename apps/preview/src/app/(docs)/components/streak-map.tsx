@@ -1,9 +1,9 @@
 import copy from '@/copy/streak-map.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { streakMapPlayground } from '@/docs/playgrounds/streak-map'
-import { StreakMapPreview } from '@/pages/streak-map-preview'
-import { StreakMapShowcase } from '@/pages/streak-map-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { streakMapPlayground } from '@/docs/playgrounds/charts/streak-map'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StreakMapExamples } from '@/examples/charts/streak-map-examples'
+import { StreakMapShowcase } from '@/examples/charts/streak-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function StreakMapPage() {
       showcase={<StreakMapShowcase />}
       title={copy.title}
     >
-      <StreakMapPreview />
+      <StreakMapExamples />
     </ComponentPage>
   )
 }

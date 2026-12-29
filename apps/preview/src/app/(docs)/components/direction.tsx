@@ -1,9 +1,9 @@
 import copy from '@/copy/direction.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { directionPlayground } from '@/docs/playgrounds/direction'
-import { DirectionPreview } from '@/pages/direction-preview'
-import { DirectionShowcase } from '@/pages/direction-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { directionPlayground } from '@/docs/playgrounds/design/direction'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DirectionExamples } from '@/examples/design/direction-examples'
+import { DirectionShowcase } from '@/examples/design/direction-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DirectionPage() {
       showcase={<DirectionShowcase />}
       title={copy.title}
     >
-      <DirectionPreview />
+      <DirectionExamples />
     </ComponentPage>
   )
 }

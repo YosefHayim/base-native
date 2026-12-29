@@ -1,10 +1,10 @@
 import copy from '@/copy/cart-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { cartScreenPlayground } from '@/docs/playgrounds/cart-screen'
-import { describeWords } from '@/docs/screen-words'
-import { ShopPhone } from '@/docs/shop-phone'
-import { CartScreenPreview } from '@/pages/cart-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { cartScreenPlayground } from '@/docs/playgrounds/screens/cart-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShopPhone } from '@/docs/stages/shop-phone'
+import { CartScreenExamples } from '@/examples/screens/cart-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function CartScreenPage() {
       showcase={<ShopPhone startsAt="cart" />}
       title={copy.title}
     >
-      <CartScreenPreview />
+      <CartScreenExamples />
     </ComponentPage>
   )
 }

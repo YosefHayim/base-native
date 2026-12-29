@@ -22,10 +22,10 @@ import {
 import { UnlockScreen } from 'touchmade/unlock-screen'
 import { WelcomeScreen } from 'touchmade/welcome-screen'
 
-import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
-import { giveFace } from '@/docs/example-people'
-import { boardQuestions } from '@/docs/team-board-example'
-import { welcomePages } from '@/docs/welcome-pictures-example'
+import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { giveFace } from '@/docs/example-apps/example-people'
+import { boardQuestions } from '@/docs/example-apps/team-board-example'
+import { welcomePages } from '@/docs/example-apps/welcome-pictures-example'
 
 import copy from './account.json'
 import { writeHint } from './account-hints'

@@ -1,9 +1,9 @@
 import copy from '@/copy/shredder.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { shredderPlayground } from '@/docs/playgrounds/shredder'
-import { ShredderPreview } from '@/pages/shredder-preview'
-import { ShredderShowcase } from '@/pages/shredder-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { shredderPlayground } from '@/docs/playgrounds/play/shredder'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShredderExamples } from '@/examples/play/shredder-examples'
+import { ShredderShowcase } from '@/examples/play/shredder-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ShredderPage() {
       showcase={<ShredderShowcase />}
       title={copy.title}
     >
-      <ShredderPreview />
+      <ShredderExamples />
     </ComponentPage>
   )
 }

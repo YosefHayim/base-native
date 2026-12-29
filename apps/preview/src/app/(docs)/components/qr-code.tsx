@@ -1,9 +1,9 @@
 import copy from '@/copy/qr-code.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { qrCodePlayground } from '@/docs/playgrounds/qr-code'
-import { QrCodePreview } from '@/pages/qr-code-preview'
-import { QrCodeShowcase } from '@/pages/qr-code-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { qrCodePlayground } from '@/docs/playgrounds/words-and-labels/qr-code'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { QrCodeExamples } from '@/examples/words-and-labels/qr-code-examples'
+import { QrCodeShowcase } from '@/examples/words-and-labels/qr-code-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function QrCodePage() {
       showcase={<QrCodeShowcase />}
       title={copy.title}
     >
-      <QrCodePreview />
+      <QrCodeExamples />
     </ComponentPage>
   )
 }

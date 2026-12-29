@@ -1,9 +1,9 @@
 import copy from '@/copy/story-viewer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { storyViewerPlayground } from '@/docs/playgrounds/story-viewer'
-import { StoryViewerPreview } from '@/pages/story-viewer-preview'
-import { StoryViewerShowcase } from '@/pages/story-viewer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { storyViewerPlayground } from '@/docs/playgrounds/media/story-viewer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StoryViewerExamples } from '@/examples/media/story-viewer-examples'
+import { StoryViewerShowcase } from '@/examples/media/story-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function StoryViewerPage() {
       showcase={<StoryViewerShowcase />}
       title={copy.title}
     >
-      <StoryViewerPreview />
+      <StoryViewerExamples />
     </ComponentPage>
   )
 }

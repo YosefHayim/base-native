@@ -1,9 +1,9 @@
 import copy from '@/copy/phone-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { phoneFieldPlayground } from '@/docs/playgrounds/phone-field'
-import { PhoneFieldPreview } from '@/pages/phone-field-preview'
-import { PhoneFieldShowcase } from '@/pages/phone-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { phoneFieldPlayground } from '@/docs/playgrounds/fields/phone-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PhoneFieldExamples } from '@/examples/fields/phone-field-examples'
+import { PhoneFieldShowcase } from '@/examples/fields/phone-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function PhoneFieldPage() {
       showcase={<PhoneFieldShowcase />}
       title={copy.title}
     >
-      <PhoneFieldPreview />
+      <PhoneFieldExamples />
     </ComponentPage>
   )
 }

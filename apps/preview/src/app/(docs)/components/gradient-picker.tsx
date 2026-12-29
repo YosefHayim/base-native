@@ -1,9 +1,9 @@
 import copy from '@/copy/gradient-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { gradientPickerPlayground } from '@/docs/playgrounds/gradient-picker'
-import { GradientPickerPreview } from '@/pages/gradient-picker-preview'
-import { GradientPickerShowcase } from '@/pages/gradient-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { gradientPickerPlayground } from '@/docs/playgrounds/choices/gradient-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GradientPickerExamples } from '@/examples/choices/gradient-picker-examples'
+import { GradientPickerShowcase } from '@/examples/choices/gradient-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function GradientPickerPage() {
       showcase={<GradientPickerShowcase />}
       title={copy.title}
     >
-      <GradientPickerPreview />
+      <GradientPickerExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/radar-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { radarChartPlayground } from '@/docs/playgrounds/radar-chart'
-import { RadarChartPreview } from '@/pages/radar-chart-preview'
-import { RadarChartShowcase } from '@/pages/radar-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { radarChartPlayground } from '@/docs/playgrounds/charts/radar-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RadarChartExamples } from '@/examples/charts/radar-chart-examples'
+import { RadarChartShowcase } from '@/examples/charts/radar-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function RadarChartPage() {
       showcase={<RadarChartShowcase />}
       title={copy.title}
     >
-      <RadarChartPreview />
+      <RadarChartExamples />
     </ComponentPage>
   )
 }

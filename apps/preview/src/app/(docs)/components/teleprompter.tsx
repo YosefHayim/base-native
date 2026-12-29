@@ -1,9 +1,9 @@
 import copy from '@/copy/teleprompter.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { teleprompterPlayground } from '@/docs/playgrounds/teleprompter'
-import { TeleprompterPreview } from '@/pages/teleprompter-preview'
-import { TeleprompterShowcase } from '@/pages/teleprompter-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { teleprompterPlayground } from '@/docs/playgrounds/media/teleprompter'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TeleprompterExamples } from '@/examples/media/teleprompter-examples'
+import { TeleprompterShowcase } from '@/examples/media/teleprompter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TeleprompterPage() {
       showcase={<TeleprompterShowcase />}
       title={copy.title}
     >
-      <TeleprompterPreview />
+      <TeleprompterExamples />
     </ComponentPage>
   )
 }

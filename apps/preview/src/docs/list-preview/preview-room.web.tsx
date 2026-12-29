@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
-import { ScreenGroundContext } from '../stage/stage-state'
+import { ScreenGroundContext } from '@/docs/component-page/stage/stage-state'
 import { readDrawnMovement } from './drawn-movement'
 import { ownMovements } from './own-movements'
 import { playSteps } from './play-steps'

@@ -1,10 +1,10 @@
 import copy from '@/copy/conversation-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { MessagesPhone } from '@/docs/messages-phone'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { conversationScreenPlayground } from '@/docs/playgrounds/conversation-screen'
-import { describeWords } from '@/docs/screen-words'
-import { ConversationScreenPreview } from '@/pages/conversation-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { conversationScreenPlayground } from '@/docs/playgrounds/screens/conversation-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessagesPhone } from '@/docs/stages/messages-phone'
+import { ConversationScreenExamples } from '@/examples/screens/conversation-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function ConversationScreenPage() {
       showcase={<MessagesPhone hint={copy.hint} startsAt="conversation" />}
       title={copy.title}
     >
-      <ConversationScreenPreview />
+      <ConversationScreenExamples />
     </ComponentPage>
   )
 }

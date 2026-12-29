@@ -1,9 +1,9 @@
 import copy from '@/copy/peek.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { peekPlayground } from '@/docs/playgrounds/peek'
-import { PeekPreview } from '@/pages/peek-preview'
-import { PeekShowcase } from '@/pages/peek-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { peekPlayground } from '@/docs/playgrounds/overlays/peek'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PeekExamples } from '@/examples/overlays/peek-examples'
+import { PeekShowcase } from '@/examples/overlays/peek-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/peek', copy.description)
@@ -23,7 +23,7 @@ export default function PeekPage() {
       showcase={<PeekShowcase />}
       title={copy.title}
     >
-      <PeekPreview />
+      <PeekExamples />
     </ComponentPage>
   )
 }

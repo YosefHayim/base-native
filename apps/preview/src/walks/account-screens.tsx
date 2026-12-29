@@ -16,8 +16,8 @@ import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 
 import legal from '@/copy/legal-screen.json'
 import board from '@/copy/team-board.json'
-import { giveFace } from '@/docs/example-people'
-import { TeamBoard } from '@/docs/team-board-example'
+import { giveFace } from '@/docs/example-apps/example-people'
+import { TeamBoard } from '@/docs/example-apps/team-board-example'
 
 import copy from './account.json'
 import {

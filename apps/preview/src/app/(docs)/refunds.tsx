@@ -1,7 +1,7 @@
 import copy from '@/copy/refunds.json'
-import { writePageMetadata } from '@/docs/page-metadata'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
 import { writeFacts } from '@/legal/facts'
-import { RefundsScreen } from '@/pages/refunds-screen'
+import { RefundsScreen } from '@/pages/site/refunds-screen'
 
 export function generateMetadata() {
   return writePageMetadata({

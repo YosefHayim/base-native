@@ -2,7 +2,7 @@ import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import type { IconShape } from 'touchmade/icon-shapes'
 
-import { docsColors } from '../docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 import { readSign } from './all-signs'
 
 export interface SignProps {

@@ -1,9 +1,9 @@
 import copy from '@/copy/toggle.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { togglePlayground } from '@/docs/playgrounds/toggle'
-import { TogglePreview } from '@/pages/toggle-preview'
-import { ToggleShowcase } from '@/pages/toggle-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { togglePlayground } from '@/docs/playgrounds/buttons/toggle'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ToggleExamples } from '@/examples/buttons/toggle-examples'
+import { ToggleShowcase } from '@/examples/buttons/toggle-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TogglePage() {
       showcase={<ToggleShowcase />}
       title={copy.title}
     >
-      <TogglePreview />
+      <ToggleExamples />
     </ComponentPage>
   )
 }

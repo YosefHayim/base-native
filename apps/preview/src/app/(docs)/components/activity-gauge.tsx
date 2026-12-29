@@ -1,9 +1,9 @@
 import copy from '@/copy/activity-gauge.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { activityGaugePlayground } from '@/docs/playgrounds/activity-gauge'
-import { ActivityGaugePreview } from '@/pages/activity-gauge-preview'
-import { ActivityGaugeShowcase } from '@/pages/activity-gauge-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { activityGaugePlayground } from '@/docs/playgrounds/charts/activity-gauge'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ActivityGaugeExamples } from '@/examples/charts/activity-gauge-examples'
+import { ActivityGaugeShowcase } from '@/examples/charts/activity-gauge-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ActivityGaugePage() {
       showcase={<ActivityGaugeShowcase />}
       title={copy.title}
     >
-      <ActivityGaugePreview />
+      <ActivityGaugeExamples />
     </ComponentPage>
   )
 }

@@ -3,9 +3,9 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/your-code.json'
-import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { Segments } from '@/docs/component-page/segments'
 import { GuideText } from '@/docs/guide/guide-text'
-import { Segments } from '@/docs/segments'
+import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 
 type UpdateCase = 'missing' | 'changed' | 'replace'
 

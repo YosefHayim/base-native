@@ -7,7 +7,7 @@ import {
   settingsOfEmptyCode,
   writeKitCode,
 } from '../../../packages/ui/src/kit-command/kit-code.mjs'
-import { componentGroups } from '../src/docs/component-groups.ts'
+import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
 import { ADD_COMMAND } from './component-facts.mjs'
 
 const WEBSITE = 'https://touchmade.dev'
@@ -98,9 +98,9 @@ function writeLibraryRow({ name, website, components, countedIn }) {
 
 export function writeReadme() {
   const kit = readJson('../../../packages/ui/package.json')
-  const comparison = readJson('../src/docs/other-libraries.json')
+  const comparison = readJson('../src/docs/catalogue/other-libraries.json')
   const illustrations = readJson('../src/copy/illustrations.json')
-  const facts = readJson('../src/docs/component-facts.json')
+  const facts = readJson('../src/docs/catalogue/component-facts.json')
 
   const screenGroup = componentGroups.find(function holdsScreens({ id }) {
     return id == 'screens'

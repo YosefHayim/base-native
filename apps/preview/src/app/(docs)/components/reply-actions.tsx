@@ -1,9 +1,9 @@
 import copy from '@/copy/reply-actions.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { replyActionsPlayground } from '@/docs/playgrounds/reply-actions'
-import { ReplyActionsPreview } from '@/pages/reply-actions-preview'
-import { ReplyActionsShowcase } from '@/pages/reply-actions-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { replyActionsPlayground } from '@/docs/playgrounds/ai/reply-actions'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ReplyActionsExamples } from '@/examples/ai/reply-actions-examples'
+import { ReplyActionsShowcase } from '@/examples/ai/reply-actions-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ReplyActionsPage() {
       showcase={<ReplyActionsShowcase />}
       title={copy.title}
     >
-      <ReplyActionsPreview />
+      <ReplyActionsExamples />
     </ComponentPage>
   )
 }

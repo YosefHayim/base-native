@@ -8,10 +8,9 @@ import { drawInsideRing } from 'touchmade/inside-ring'
 import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/site-header.json'
+import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
+import { docsColors } from '@/docs/theme/docs-colors'
 import en from '@/en.json'
-
-import { writeClipboardSample } from '../copy-code-button'
-import { docsColors } from '../docs-colors'
 import {
   type Assistant,
   findAssistants,

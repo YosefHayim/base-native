@@ -19,7 +19,7 @@ const kit = JSON.parse(
 const wordsFolder = new URL('../src/copy/', import.meta.url)
 
 export const factsFile = fileURLToPath(
-  new URL('../src/docs/component-facts.json', import.meta.url),
+  new URL('../src/docs/catalogue/component-facts.json', import.meta.url),
 )
 
 // Every command that a page of the website tells people to run.

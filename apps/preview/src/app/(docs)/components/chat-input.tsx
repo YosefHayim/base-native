@@ -1,9 +1,9 @@
 import copy from '@/copy/chat-input.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { chatInputPlayground } from '@/docs/playgrounds/chat-input'
-import { ChatInputPreview } from '@/pages/chat-input-preview'
-import { ChatInputShowcase } from '@/pages/chat-input-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { chatInputPlayground } from '@/docs/playgrounds/chat/chat-input'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ChatInputExamples } from '@/examples/chat/chat-input-examples'
+import { ChatInputShowcase } from '@/examples/chat/chat-input-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ChatInputPage() {
       showcase={<ChatInputShowcase />}
       title={copy.title}
     >
-      <ChatInputPreview />
+      <ChatInputExamples />
     </ComponentPage>
   )
 }

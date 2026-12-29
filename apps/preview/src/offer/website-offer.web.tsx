@@ -1,6 +1,6 @@
 import { usePathname } from 'expo-router'
 
-import { useIsInDevice } from '@/docs/device-page'
+import { useIsInDevice } from '@/docs/window/device-page'
 
 import { ArrivingOffer } from './arriving-offer'
 import { isOfferOn, saveOfferEmail } from './save-email'

@@ -3,8 +3,8 @@ import { StyleSheet, Text } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 
-import { HoverLink } from '@/docs/hover-link'
-import { PhoneStage } from '@/docs/phone-stage'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { PhoneStage } from '@/docs/stages/phone-stage'
 import { legalFacts, writeFacts } from '@/legal/facts'
 
 import { ClientScreen } from './client-screen'

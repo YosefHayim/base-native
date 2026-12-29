@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs'
 
 const otherLibrariesFile = new URL(
-  '../src/docs/other-libraries.json',
+  '../src/docs/catalogue/other-libraries.json',
   import.meta.url,
 )
 

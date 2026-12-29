@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { BRAND_ICON_SVGS } from '../../../packages/ui/src/icons/brand-icon-svgs.ts'
 
 export const marksFile = fileURLToPath(
-  new URL('../src/docs/website-marks.json', import.meta.url),
+  new URL('../src/docs/shell/website-marks.json', import.meta.url),
 )
 
 // The few brands that stand on every page. The kit keeps the drawings of 44

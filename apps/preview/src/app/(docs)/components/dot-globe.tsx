@@ -1,9 +1,9 @@
 import copy from '@/copy/dot-globe.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dotGlobePlayground } from '@/docs/playgrounds/dot-globe'
-import { DotGlobePreview } from '@/pages/dot-globe-preview'
-import { DotGlobeShowcase } from '@/pages/dot-globe-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dotGlobePlayground } from '@/docs/playgrounds/maps-and-places/dot-globe'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DotGlobeExamples } from '@/examples/maps-and-places/dot-globe-examples'
+import { DotGlobeShowcase } from '@/examples/maps-and-places/dot-globe-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DotGlobePage() {
       showcase={<DotGlobeShowcase />}
       title={copy.title}
     >
-      <DotGlobePreview />
+      <DotGlobeExamples />
     </ComponentPage>
   )
 }

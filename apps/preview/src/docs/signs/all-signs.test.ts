@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { docsGroups } from '../docs-groups'
+import { docsGroups } from '@/docs/shell/docs-groups'
 import { readSign, signLists } from './all-signs'
 import type { ListSign } from './list-sign'
 

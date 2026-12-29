@@ -5,7 +5,7 @@ import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/site-header.json'
 
-import { docsColors } from '../docs-colors'
+import { docsColors } from '@/docs/theme/docs-colors'
 import {
   type NewsMessage,
   newsMessages,

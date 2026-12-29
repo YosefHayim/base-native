@@ -8,7 +8,7 @@ import {
   GuideSection,
   GuideText,
 } from '@/docs/guide/guide-text'
-import { ScreenPhone } from '@/docs/screen-phone'
+import { ScreenPhone } from '@/docs/stages/screen-phone'
 
 import { SignUpWalk } from './sign-up-walk'
 

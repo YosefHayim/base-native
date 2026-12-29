@@ -1,9 +1,9 @@
 import copy from '@/copy/input-otp.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { inputOtpPlayground } from '@/docs/playgrounds/input-otp'
-import { InputOTPPreview } from '@/pages/input-otp-preview'
-import { InputOTPShowcase } from '@/pages/input-otp-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { inputOtpPlayground } from '@/docs/playgrounds/fields/input-otp'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { InputOTPExamples } from '@/examples/fields/input-otp-examples'
+import { InputOTPShowcase } from '@/examples/fields/input-otp-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function InputOTPPage() {
       showcase={<InputOTPShowcase />}
       title={copy.title}
     >
-      <InputOTPPreview />
+      <InputOTPExamples />
     </ComponentPage>
   )
 }

@@ -1,10 +1,10 @@
 import copy from '@/copy/profile-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { profileScreenPlayground } from '@/docs/playgrounds/profile-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SettingsPhone } from '@/docs/settings-phone'
-import { ProfileScreenPreview } from '@/pages/profile-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { profileScreenPlayground } from '@/docs/playgrounds/screens/profile-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SettingsPhone } from '@/docs/stages/settings-phone'
+import { ProfileScreenExamples } from '@/examples/screens/profile-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function ProfileScreenPage() {
       showcase={<SettingsPhone startsAt="profile" />}
       title={copy.title}
     >
-      <ProfileScreenPreview />
+      <ProfileScreenExamples />
     </ComponentPage>
   )
 }

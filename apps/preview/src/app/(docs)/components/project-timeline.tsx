@@ -1,9 +1,9 @@
 import copy from '@/copy/project-timeline.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { projectTimelinePlayground } from '@/docs/playgrounds/project-timeline'
-import { ProjectTimelinePreview } from '@/pages/project-timeline-preview'
-import { ProjectTimelineShowcase } from '@/pages/project-timeline-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { projectTimelinePlayground } from '@/docs/playgrounds/dates-and-times/project-timeline'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ProjectTimelineExamples } from '@/examples/dates-and-times/project-timeline-examples'
+import { ProjectTimelineShowcase } from '@/examples/dates-and-times/project-timeline-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ProjectTimelinePage() {
       showcase={<ProjectTimelineShowcase />}
       title={copy.title}
     >
-      <ProjectTimelinePreview />
+      <ProjectTimelineExamples />
     </ComponentPage>
   )
 }

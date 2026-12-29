@@ -1,7 +1,7 @@
 import copy from '@/copy/license.json'
-import { writePageMetadata } from '@/docs/page-metadata'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
 import { writeFacts } from '@/legal/facts'
-import { LicenseScreen } from '@/pages/license-screen'
+import { LicenseScreen } from '@/pages/site/license-screen'
 
 export function generateMetadata() {
   return writePageMetadata({

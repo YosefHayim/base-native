@@ -1,9 +1,9 @@
 import copy from '@/copy/message.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { messagePlayground } from '@/docs/playgrounds/message'
-import { MessagePreview } from '@/pages/message-preview'
-import { MessageShowcase } from '@/pages/message-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { messagePlayground } from '@/docs/playgrounds/chat/message'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MessageExamples } from '@/examples/chat/message-examples'
+import { MessageShowcase } from '@/examples/chat/message-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MessagePage() {
       showcase={<MessageShowcase />}
       title={copy.title}
     >
-      <MessagePreview />
+      <MessageExamples />
     </ComponentPage>
   )
 }

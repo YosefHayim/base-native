@@ -1,9 +1,9 @@
 import copy from '@/copy/review-summary.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { reviewSummaryPlayground } from '@/docs/playgrounds/review-summary'
-import { ReviewSummaryPreview } from '@/pages/review-summary-preview'
-import { ReviewSummaryShowcase } from '@/pages/review-summary-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { reviewSummaryPlayground } from '@/docs/playgrounds/shop/review-summary'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ReviewSummaryExamples } from '@/examples/shop/review-summary-examples'
+import { ReviewSummaryShowcase } from '@/examples/shop/review-summary-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ReviewSummaryPage() {
       showcase={<ReviewSummaryShowcase />}
       title={copy.title}
     >
-      <ReviewSummaryPreview />
+      <ReviewSummaryExamples />
     </ComponentPage>
   )
 }

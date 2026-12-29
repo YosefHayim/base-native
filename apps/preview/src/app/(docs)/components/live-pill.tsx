@@ -1,9 +1,9 @@
 import copy from '@/copy/live-pill.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { livePillPlayground } from '@/docs/playgrounds/live-pill'
-import { LivePillPreview } from '@/pages/live-pill-preview'
-import { LivePillShowcase } from '@/pages/live-pill-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { livePillPlayground } from '@/docs/playgrounds/feedback/live-pill'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LivePillExamples } from '@/examples/feedback/live-pill-examples'
+import { LivePillShowcase } from '@/examples/feedback/live-pill-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function LivePillPage() {
       showcase={<LivePillShowcase />}
       title={copy.title}
     >
-      <LivePillPreview />
+      <LivePillExamples />
     </ComponentPage>
   )
 }

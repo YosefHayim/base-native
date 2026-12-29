@@ -14,7 +14,7 @@ import {
   defaultSettings,
 } from '@/design-editor/settings'
 
-import { usePageTheme } from '../use-page-theme'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 import { MenuBoard, MenuEndLink, MenuLink, MenuLive } from './menu-parts'
 
 const words = copy.design
