@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { pickImportance } from './screen-reader-reach'
 import { AnimatedText } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -144,14 +145,6 @@ export function describeTitleInBar(
   })
 
   return { opacity, transform: [{ translateY }] }
-}
-
-function pickImportance(isHidden: boolean) {
-  if (isHidden) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 function pickOrigin(isRightToLeft: boolean) {

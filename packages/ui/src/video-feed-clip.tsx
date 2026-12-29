@@ -18,6 +18,7 @@ import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { FilmLine } from './video-feed-line'
@@ -207,7 +208,7 @@ export function ClipPage({
   return (
     <View
       aria-hidden={isShown == false}
-      importantForAccessibility={pickImportance(isShown)}
+      importantForAccessibility={pickImportance(isShown == false)}
       inert={isShown == false}
       style={[looks.page, { height }]}
     >
@@ -416,14 +417,6 @@ function PlayMark({ isSeen }: { isSeen: boolean }) {
       </Svg>
     </Animated.View>
   )
-}
-
-function pickImportance(isShown: boolean) {
-  if (isShown) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 // A browser scrolls ahead of the code, so there the film would tremble.

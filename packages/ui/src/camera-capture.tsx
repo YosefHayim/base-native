@@ -30,6 +30,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -557,14 +558,6 @@ function ModeRow({
       </Animated.View>
     </View>
   )
-}
-
-function pickImportance(isHidden: boolean) {
-  if (isHidden) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 function describeLooks(design: Design) {

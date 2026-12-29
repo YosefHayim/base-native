@@ -32,6 +32,7 @@ import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
 import { useOwnValue } from './use-own-value'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -525,7 +526,7 @@ export function WeekStrip({
       <View
         accessibilityElementsHidden={isOnScreen == false}
         aria-hidden={isOnScreen == false}
-        importantForAccessibility={pickReach(isOnScreen)}
+        importantForAccessibility={pickImportance(isOnScreen == false)}
         key={readDayKey(pageStart)}
         style={[looks.page, pickPageSize(width)]}
       >
@@ -743,14 +744,6 @@ function pickPageSize(width: number) {
   }
 
   return { width }
-}
-
-function pickReach(isOnScreen: boolean) {
-  if (isOnScreen) {
-    return 'auto'
-  }
-
-  return 'no-hide-descendants'
 }
 
 function drawArrow(pointsRight: boolean, ink: string) {

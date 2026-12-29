@@ -16,6 +16,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
+import { pickImportance } from './screen-reader-reach'
 import { AnimatedText, Text } from './text'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
@@ -149,21 +150,13 @@ function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
   const isHidden = largeTitle.hasShrunk == false
   const motion = describeTitleInBar(largeTitle, isMotionReduced)
 
-  function pickImportance() {
-    if (isHidden) {
-      return 'no-hide-descendants'
-    }
-
-    return 'auto'
-  }
-
   return (
     <>
       <AnimatedText
         accessibilityElementsHidden={isHidden}
         accessibilityRole="header"
         aria-hidden={isHidden}
-        importantForAccessibility={pickImportance()}
+        importantForAccessibility={pickImportance(isHidden)}
         numberOfLines={1}
         style={[style, motion]}
       >

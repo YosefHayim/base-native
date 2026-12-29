@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChangedLine } from './compare-changes-line'
 import {
   type CompareChangesWords,
@@ -18,6 +17,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { drawInsideRing } from './inside-ring'
+import { pickImportance } from './screen-reader-reach'
 import { Text } from './text'
 import {
   type ComparedLine,
@@ -244,7 +244,7 @@ function PairedLine({ pair: { before, after }, words }: PairedLineProps) {
       <View
         accessibilityElementsHidden={isSame}
         aria-hidden={isSame}
-        importantForAccessibility={pickReach(isSame)}
+        importantForAccessibility={pickImportance(isSame)}
         role="none"
         style={looks.half}
       >
@@ -298,14 +298,6 @@ const ROOM_FOR_TWO = 620
 
 function writePairKey({ before, after }: LinePair): string {
   return `${before?.beforeNumber}-${after?.afterNumber}`
-}
-
-function pickReach(isUnheard: boolean) {
-  if (isUnheard) {
-    return 'no-hide-descendants'
-  }
-
-  return 'auto'
 }
 
 function describeLooks(design: Design) {
