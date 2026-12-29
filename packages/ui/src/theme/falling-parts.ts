@@ -74,8 +74,8 @@ export function planFall(
   })
 
   // What lands first lies at the bottom of the pile.
-  const landedParts = fallingParts
-    .toSorted(function compareLanding(first, second) {
+  const landedParts = [...fallingParts]
+    .sort(function compareLanding(first, second) {
       return first.landsAt - second.landsAt
     })
     .map(function land(fallingPart) {
@@ -93,7 +93,7 @@ export function planFall(
     .filter(function isCardOrPicture({ part }) {
       return part.card != null || isLarge(part)
     })
-    .toSorted(function comparePlaceOnPage(first, second) {
+    .sort(function comparePlaceOnPage(first, second) {
       return first.order - second.order
     })
 

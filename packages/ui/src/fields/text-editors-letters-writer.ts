@@ -171,7 +171,7 @@ function listSignsAround(
     }
   }
 
-  return signs.toSorted(function putLongestOutside(first, second) {
+  return [...signs].sort(function putLongestOutside(first, second) {
     if (first.name == 'code') {
       return 1
     }

@@ -81,7 +81,7 @@ export function listReplacedCoupons(
 
 // First what ends first, so nothing is forgotten. Coupons without an end last.
 export function sortByEnd(coupons: readonly WalletCoupon[]): WalletCoupon[] {
-  return coupons.toSorted(function endsBefore(coupon, otherCoupon) {
+  return [...coupons].sort(function endsBefore(coupon, otherCoupon) {
     return readEnd(coupon) - readEnd(otherCoupon)
   })
 }

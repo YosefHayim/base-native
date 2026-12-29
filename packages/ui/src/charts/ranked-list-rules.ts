@@ -40,7 +40,7 @@ export function placeRows(rows: readonly RankedListRow[]): PlacedRow[] {
     return Number.isFinite(amount) == false
   })
 
-  const largestFirst = rowsWithNumber.toSorted(
+  const largestFirst = [...rowsWithNumber].sort(
     function compareAmounts(first, second) {
       return second.amount - first.amount
     },

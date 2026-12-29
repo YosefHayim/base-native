@@ -68,7 +68,7 @@ export function shareSquares(amounts: readonly number[]): number[] {
     givenSquares += part.squares
   }
 
-  const largestRestsFirst = partsOfWhole.toSorted(compareRests)
+  const largestRestsFirst = [...partsOfWhole].sort(compareRests)
   const squaresLeft = SQUARE_COUNT - givenSquares
 
   for (const part of largestRestsFirst.slice(0, squaresLeft)) {
@@ -170,7 +170,7 @@ function joinSmallestParts(
     })
   }
 
-  const largestFirst = parts.toSorted(function compareAmounts(first, second) {
+  const largestFirst = [...parts].sort(function compareAmounts(first, second) {
     return second.amount - first.amount
   })
 

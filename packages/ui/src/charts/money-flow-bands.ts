@@ -220,9 +220,11 @@ function joinSmallestEntries(
     return [...entries]
   }
 
-  const largestFirst = entries.toSorted(function compareAmounts(first, second) {
-    return second.amount - first.amount
-  })
+  const largestFirst = [...entries].sort(
+    function compareAmounts(first, second) {
+      return second.amount - first.amount
+    },
+  )
 
   const largestEntries = new Set(largestFirst.slice(0, mostBands - 1))
 

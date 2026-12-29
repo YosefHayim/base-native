@@ -156,7 +156,7 @@ export function orderEntries(
     }
   }
 
-  return entries.toSorted(function compareEntries(entry, other) {
+  return [...entries].sort(function compareEntries(entry, other) {
     return (
       readRank(entry) - readRank(other) ||
       compareChosen(entry, other) ||

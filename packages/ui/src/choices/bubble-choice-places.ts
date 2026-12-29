@@ -158,7 +158,7 @@ function readBoxHeight({
   restingRadii,
   limit,
 }: Omit<BubbleRequest, 'isPicked'>): number {
-  const radiiFromLargest = restingRadii.toSorted(
+  const radiiFromLargest = [...restingRadii].sort(
     function largestFirst(radius, otherRadius) {
       return otherRadius - radius
     },

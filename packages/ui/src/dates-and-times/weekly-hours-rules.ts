@@ -98,7 +98,7 @@ export function closesOnNextDay(hours: OpenHours): boolean {
 export function sortHours(
   dayHours: readonly OpenHours[],
 ): readonly OpenHours[] {
-  return dayHours.toSorted(function comesFirst(first, second) {
+  return [...dayHours].sort(function comesFirst(first, second) {
     return readOpenMinutes(first).opensAt - readOpenMinutes(second).opensAt
   })
 }

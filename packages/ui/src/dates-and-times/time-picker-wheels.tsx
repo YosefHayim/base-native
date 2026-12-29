@@ -175,7 +175,7 @@ function listChoices(
 ): readonly WheelChoice[] {
   const parts = Array.from(new Set(allowedTimes.map(readPart)))
 
-  const partsInOrder = parts.toSorted(function bySize(one, other) {
+  const partsInOrder = [...parts].sort(function bySize(one, other) {
     return one - other
   })
 
@@ -190,7 +190,7 @@ function listTwelveHours(
 ): readonly WheelChoice[] {
   const hours = Array.from(new Set(allowedTimes.map(readTwelveHour)))
 
-  const hoursInOrder = hours.toSorted(function asTheyPass(one, other) {
+  const hoursInOrder = [...hours].sort(function asTheyPass(one, other) {
     return (one % 12) - (other % 12)
   })
 

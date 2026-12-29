@@ -66,7 +66,7 @@ export function readProgress(
     return cardsLeft.includes(id)
   })
 
-  const hardIds = missedIds.toSorted(function putHardestFirst(first, second) {
+  const hardIds = [...missedIds].sort(function putHardestFirst(first, second) {
     return countMisses(second, answers) - countMisses(first, answers)
   })
 
