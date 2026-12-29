@@ -411,6 +411,8 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
 - The first press in a chat works while the keyboard is open
+- In a browser, the Tab key and a screen reader go through the conversation screen from the oldest message to the newest. They went the other way round
+- On an iPhone, somebody who starts writing no longer appears out of sight under the newest message of the conversation screen
 - Scrolling in the message scroller no longer draws every message again, and its button no longer flashes up in a chat that fits
 - The country list of the phone field starts in its search, the arrow keys start at the chosen country, and what the search finds shows at once
 - A welcome screen that was hidden and comes back keeps its page and its words

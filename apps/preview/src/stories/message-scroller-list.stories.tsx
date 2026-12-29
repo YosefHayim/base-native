@@ -369,20 +369,11 @@ function LinkedChat() {
   )
 }
 
-function readPlaceInOrder(button: HTMLElement) {
-  const placedParent = button.closest<HTMLElement>('[style*="reading-order"]')
-
-  if (placedParent == null) {
-    throw new Error('The browser is not told when to read this')
-  }
-
-  return Number(placedParent.style.getPropertyValue('reading-order'))
-}
-
-// The list is upside down, and the keyboard must not notice.
+// The list is upside down, and the keyboard must not notice. Every browser goes
+// by the order on the page, and so does the Tab of this test.
 export const TabsFromTheOldestToTheNewest: Story = {
   render: LinkedChat,
-  async play({ canvas }) {
+  async play({ canvas, userEvent }) {
     const names = [
       'Over the oldest',
       'cup-0',
@@ -400,16 +391,104 @@ export const TabsFromTheOldestToTheNewest: Story = {
 
     await expect(tops).toEqual(topsFromAbove)
 
-    // A test can't press the real Tab key, so it reads what the browser goes by.
-    const places = buttons.map(readPlaceInOrder)
-    const placesInOrder = places.toSorted(
-      function putLowerFirst(place, otherPlace) {
-        return place - otherPlace
-      },
-    )
+    for (const button of buttons) {
+      await userEvent.tab()
+      await expect(button).toHaveFocus()
+    }
+  },
+}
 
-    await expect(new Set(places).size).toBe(names.length)
-    await expect(places).toEqual(placesInOrder)
+let drawnTexts: string[] = []
+
+function showCountedMessage(message: ChatMessage) {
+  drawnTexts.push(message.text)
+
+  return showMessage(message)
+}
+
+// A reply that comes in word by word, as from an assistant.
+function StreamedReply() {
+  const [reply, setReply] = useState('The kiln')
+  const [messages] = useState(manyMessages.slice(0, 200))
+
+  return (
+    <MessageScrollerProvider>
+      <MessageScroller entrance="none" style={looks.frame}>
+        <MessageScrollerList
+          itemStyle={looks.item}
+          messages={[...messages, { id: 'reply', text: reply, mine: false }]}
+          renderMessage={showCountedMessage}
+        />
+      </MessageScroller>
+
+      <Button
+        label="Next word"
+        onPress={function addWord() {
+          setReply(`${reply} glows`)
+        }}
+      />
+    </MessageScrollerProvider>
+  )
+}
+
+export const DrawsOnlyTheMessageThatGrows: Story = {
+  render: StreamedReply,
+  async play({ canvas, userEvent }) {
+    await canvas.findByText('Cup 190.', EXACT_NO)
+    drawnTexts = []
+    await userEvent.click(canvas.getByRole('button', { name: 'Next word' }))
+    await canvas.findByText('The kiln glows')
+
+    const drawnAgain = drawnTexts.filter(function wasThereBefore(text) {
+      return text.startsWith('Cup 19')
+    })
+
+    await expect(drawnTexts).toContain('The kiln glows')
+    await expect(drawnAgain).toEqual([])
+  },
+}
+
+const danielsMessages = Array.from(
+  { length: 300 },
+  function writeToDaniel(_empty, index): ChatMessage {
+    return { id: `parcel-${index}`, text: `Parcel ${index}.`, mine: false }
+  },
+)
+
+function TwoChats() {
+  const [isDanielOpen, setIsDanielOpen] = useState(false)
+  let messages = manyMessages
+
+  if (isDanielOpen) {
+    messages = danielsMessages
+  }
+
+  return (
+    <MessageScrollerProvider>
+      <MessageScroller entrance="none" style={looks.frame}>
+        <MessageScrollerList messages={messages} renderMessage={showMessage} />
+        <MessageScrollerButton />
+      </MessageScroller>
+
+      <Button
+        label="Open Daniel"
+        onPress={function openDaniel() {
+          setIsDanielOpen(true)
+        }}
+      />
+    </MessageScrollerProvider>
+  )
+}
+
+export const OpensAnotherChatAtItsNewest: Story = {
+  render: TwoChats,
+  async play({ canvas, userEvent }) {
+    await scrollUp(canvas, 1200)
+    await userEvent.click(canvas.getByRole('button', { name: 'Open Daniel' }))
+    await waitFor(function showsNewestOfDaniel() {
+      expect(isInSight(canvas.getByText('Parcel 299.'))).toBe(true)
+      expect(canvas.queryByRole('button', TO_LATEST)).toBeNull()
+    })
   },
 }
 
@@ -428,6 +507,16 @@ export const ScrollsWithTheKeys: Story = {
     await userEvent.keyboard('{End}')
     await waitFor(function isAtNewest() {
       expect(canvas.queryByRole('button', TO_LATEST)).toBeNull()
+    })
+
+    // The check after every story looks at the ring of the focus. A wide message
+    // half out of sight at the top must not lie over it.
+    const wideMessage = canvas.getByText('Cup 4987.', EXACT_NO)
+    const wayToTop = readTop(wideMessage) - readTop(scroller)
+
+    scroller.scrollTop -= wayToTop + 20
+    await waitFor(function liesOverTheEdge() {
+      expect(readTop(wideMessage)).toBeLessThan(readTop(scroller))
     })
   },
 }

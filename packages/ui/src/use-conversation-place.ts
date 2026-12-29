@@ -18,6 +18,7 @@ import {
   CLOSE_TO_NEWEST,
   countMessagesAfter,
   countScrolledByHand,
+  needsAnotherJump,
   type PlacedMessage,
   pickConversationMove,
   pickKeptPlace,
@@ -43,6 +44,8 @@ interface AimedLine {
   height: number
   // Where the last jump ended. Unknown while the list glides there.
   jumpedTo: ScrollStand | null
+  // Where the jumps before this one came to a standstill.
+  earlierEnds: readonly number[]
 }
 
 interface HeldLine {
@@ -270,8 +273,17 @@ export function useConversationPlace<Line extends PlacedLine>({
   function hasMissedAim() {
     const aimed = aimedLine.current
 
-    if (IS_WEB == false || aimed == null || room.current == null) {
+    if (aimed == null || room.current == null) {
       return false
+    }
+
+    if (IS_WEB == false) {
+      const { scrolled } = place.current
+      const isStillMoving = needsAnotherJump(aimed.earlierEnds, scrolled)
+
+      aimed.earlierEnds = [...aimed.earlierEnds, scrolled]
+
+      return isStillMoving
     }
 
     if (aimed.jumpedTo != null) {
@@ -414,7 +426,12 @@ export function useConversationPlace<Line extends PlacedLine>({
     // Gliding to a message that isn't drawn would pass a long empty way.
     const isDrawn = rows.current.has(messageId)
 
-    aimedLine.current = { key: messageId, height: 0.7, jumpedTo: null }
+    aimedLine.current = {
+      key: messageId,
+      height: 0.7,
+      jumpedTo: null,
+      earlierEnds: [],
+    }
     goToAimedLine(isDrawn)
   }
 
@@ -563,7 +580,12 @@ export function useConversationPlace<Line extends PlacedLine>({
       return
     }
 
-    aimedLine.current = { key: 'unread', height: 1, jumpedTo: null }
+    aimedLine.current = {
+      key: 'unread',
+      height: 1,
+      jumpedTo: null,
+      earlierEnds: [],
+    }
     goToAimedLine(false)
   }
 
@@ -631,6 +653,13 @@ export function useConversationPlace<Line extends PlacedLine>({
     return wayScrolled == 0
   }
 
+  // The same on a phone, where a finger drags the list away from a jump.
+  function followDrag() {
+    if (isPlaced) {
+      forgetJump()
+    }
+  }
+
   // Upside down, a browser would take the arrow keys the wrong way round.
   function followKeys(event: KeyDownEvent) {
     const distance = pickKeyScroll(
@@ -651,7 +680,6 @@ export function useConversationPlace<Line extends PlacedLine>({
     isPlaced,
     isAtNewest,
     keptPlace: pickKeptPlace({
-      phoneSystem: Platform.OS,
       isAtNewest,
       isMotionReduced,
     }),
@@ -663,6 +691,7 @@ export function useConversationPlace<Line extends PlacedLine>({
     followContent,
     measureRoom,
     followScroll,
+    followDrag,
     followKeys,
   }
 }

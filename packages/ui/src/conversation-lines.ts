@@ -200,29 +200,38 @@ export function pickKeyScroll(key: string, roomHeight: number) {
 export const CLOSE_TO_NEWEST = 40
 
 interface PhoneReading {
-  phoneSystem: string
   isAtNewest: boolean
   isMotionReduced: boolean
 }
 
-// How a phone holds what is being read in place when a message comes in below.
-// Android does that after the list went to the newest one, and would push it
-// back. So there it is told to go to the newest one itself.
-export function pickKeptPlace({
-  phoneSystem,
-  isAtNewest,
-  isMotionReduced,
-}: PhoneReading) {
-  if (phoneSystem != 'android') {
-    return { minIndexForVisible: 0 }
-  }
-
+// How a phone holds what is being read in place when something comes in below.
+// It also holds the newest message, and would push a new one, or somebody who
+// starts writing, out of sight. So near the newest one it goes there itself.
+export function pickKeptPlace({ isAtNewest, isMotionReduced }: PhoneReading) {
   // It would glide there. With nothing held, the newest stays in sight anyway.
   if (isMotionReduced && isAtNewest) {
     return undefined
   }
 
   return { minIndexForVisible: 0, autoscrollToTopThreshold: CLOSE_TO_NEWEST }
+}
+
+const MOST_JUMPS = 5
+
+// A phone can't measure where a message ended up. The messages around it are
+// drawn after the jump and get their real heights, so the same jump can end
+// somewhere else. It is made again until it ends where the last one did.
+export function needsAnotherJump(
+  earlierEnds: readonly number[],
+  scrolled: number,
+) {
+  const lastEnd = earlierEnds.at(-1)
+
+  if (lastEnd == null) {
+    return true
+  }
+
+  return earlierEnds.length < MOST_JUMPS && Math.abs(scrolled - lastEnd) > 1
 }
 
 export interface ScrollStand {

@@ -87,7 +87,7 @@
     {
       "name": "MessageScrollerList renderMessage",
       "kind": "(message) => ReactNode",
-      "notes": "Required. Draws one message. A message that scrolls far away is forgotten, so keep what must stay in your data."
+      "notes": "Required. Draws one message. Write it outside your component, or keep it with useCallback, and only messages that changed are drawn again. A message that scrolls far away is forgotten, so keep what must stay in your data."
     },
     {
       "name": "MessageScrollerList header",

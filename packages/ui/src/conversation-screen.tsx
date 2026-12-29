@@ -49,6 +49,7 @@ import { FlyingPicture } from './flying-picture'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
 import type { DrawnPerson } from './people-description'
+import { pickReadingOrderScroll } from './reading-order-scroll'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenMoment } from './screen-moment'
@@ -214,6 +215,7 @@ function OneConversation({
     followContent,
     measureRoom,
     followScroll,
+    followDrag,
     followKeys,
   } = useConversationPlace({ messages, lines, isShown })
   const resend = useConversationResend(messages, onResend)
@@ -519,6 +521,7 @@ function OneConversation({
             maintainVisibleContentPosition={keptPlace}
             ref={list}
             renderItem={showMeasuredLine}
+            renderScrollComponent={pickReadingOrderScroll()}
             scrollEventThrottle={16}
             style={[LIST_ROOM, isPlaced == false && looks.unplaced]}
             // Upside down, the head of the list is right over the field.
@@ -527,6 +530,7 @@ function OneConversation({
             onContentSizeChange={followContent}
             onLayout={measureRoom}
             onScroll={followScroll}
+            onScrollBeginDrag={followDrag}
             onScrollToIndexFailed={comeCloser}
             {...keyWatcher}
           />

@@ -14,6 +14,7 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -29,6 +30,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import { ArrowDownMark } from './marks'
 import { createRowPlaces } from './message-row-places'
+import { pickReadingOrderScroll } from './reading-order-scroll'
 import { useConversationPlace } from './use-conversation-place'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -142,15 +144,9 @@ interface ListMeasure {
   innerHeight: number
 }
 
-// In which order a browser reads and tabs. Phones go by where things stand.
-interface ReadingLook extends ViewStyle {
-  readingFlow?: 'source-order'
-  readingOrder?: string
-}
-
-interface MessageCellProps {
-  children: ReactNode
-  index: number
+interface DrawnMessageProps<Message extends PlacedMessage> {
+  message: Message
+  renderMessage: (message: Message) => ReactNode
   style: StyleProp<ViewStyle>
 }
 
@@ -463,7 +459,43 @@ export function MessageScrollerItem({
 
 // For chats of any length: only the messages near the screen are drawn. It
 // stands in place of the viewport, the content and the items.
-export function MessageScrollerList<Message extends PlacedMessage>({
+export function MessageScrollerList<Message extends PlacedMessage>(
+  props: MessageScrollerListProps<Message>,
+) {
+  const { messages } = props
+  const [lastMessages, setLastMessages] = useState(messages)
+  const [chatNumber, setChatNumber] = useState(0)
+
+  // A chat that is empty while it loads says nothing about which one it is.
+  if (messages != lastMessages && messages.length > 0) {
+    setLastMessages(messages)
+
+    if (isAnotherChat(lastMessages, messages)) {
+      setChatNumber(chatNumber + 1)
+    }
+  }
+
+  // Another chat opens at its own newest message, not where this one was read.
+  return <OneChatList key={chatNumber} {...props} />
+}
+
+function isAnotherChat(
+  lastMessages: readonly PlacedMessage[],
+  messages: readonly PlacedMessage[],
+) {
+  const messageIds = new Set(
+    messages.map(function readId({ id }) {
+      return id
+    }),
+  )
+  const hasSharedMessage = lastMessages.some(function isStillThere({ id }) {
+    return messageIds.has(id)
+  })
+
+  return lastMessages.length > 0 && hasSharedMessage == false
+}
+
+function OneChatList<Message extends PlacedMessage>({
   messages,
   renderMessage,
   header,
@@ -500,6 +532,7 @@ export function MessageScrollerList<Message extends PlacedMessage>({
     followContent,
     measureRoom,
     followScroll,
+    followDrag,
     followKeys,
   } = useConversationPlace({
     messages,
@@ -567,7 +600,11 @@ export function MessageScrollerList<Message extends PlacedMessage>({
           rowPlaces.rememberRowHeight(line.key, nativeEvent.layout.height)
         }}
       >
-        <View style={itemStyle}>{renderMessage(line.message)}</View>
+        <DrawnMessage
+          message={line.message}
+          renderMessage={renderMessage}
+          style={itemStyle}
+        />
       </View>
     )
   }
@@ -587,13 +624,12 @@ export function MessageScrollerList<Message extends PlacedMessage>({
   const hasFooter = footer != null && footer != false
 
   return (
-    <View style={[looks.viewport, style]}>
+    <View style={[looks.viewport, IS_WEB && looks.ringRoom, style]}>
       {/* The room is as high as the list, whatever space the style leaves. */}
       <View ref={room} style={looks.listRoom}>
         <FlatList
           {...keyWatcher}
-          CellRendererComponent={MessageCell}
-          contentContainerStyle={[looks.listColumn, READ_BY_NUMBER]}
+          contentContainerStyle={looks.listColumn}
           data={newestFirst}
           getItemLayout={readRowPlace}
           initialNumToRender={MESSAGES_AT_FIRST}
@@ -604,7 +640,6 @@ export function MessageScrollerList<Message extends PlacedMessage>({
           ListFooterComponent={
             <View style={hasHeader && looks.listHeader}>{header}</View>
           }
-          ListFooterComponentStyle={readAsNumber(-messages.length)}
           ListHeaderComponent={
             <View
               style={hasFooter && looks.listFooter}
@@ -613,10 +648,10 @@ export function MessageScrollerList<Message extends PlacedMessage>({
               {footer}
             </View>
           }
-          ListHeaderComponentStyle={readAsNumber(1)}
           maintainVisibleContentPosition={keptPlace}
           ref={list}
           renderItem={showLine}
+          renderScrollComponent={pickReadingOrderScroll()}
           scrollEventThrottle={16}
           showsHorizontalScrollIndicator={false}
           showsVerticalScrollIndicator={false}
@@ -626,16 +661,25 @@ export function MessageScrollerList<Message extends PlacedMessage>({
           onEndReached={onReachOldest}
           onLayout={handleLayout}
           onScroll={handleScroll}
+          onScrollBeginDrag={followDrag}
         />
       </View>
     </View>
   )
 }
 
-// The newest message comes first in the list, so a browser would read the chat
-// backwards. The numbers put the oldest message first again.
-function MessageCell({ index, style, ...cellProps }: MessageCellProps) {
-  return <View {...cellProps} style={[style, readAsNumber(-index)]} />
+// While one message is written word by word, the others are not drawn again.
+function DrawnMessage<Message extends PlacedMessage>({
+  message,
+  renderMessage,
+  style,
+}: DrawnMessageProps<Message>) {
+  return useMemo(
+    function drawMessage() {
+      return <View style={style}>{renderMessage(message)}</View>
+    },
+    [message, renderMessage, style],
+  )
 }
 
 export function MessageScrollerButton({
@@ -729,15 +773,11 @@ const EMPTY_LIST_MEASURE: ListMeasure = {
   innerHeight: 0,
 }
 
+const IS_WEB = Platform.OS == 'web'
+
 // The list keeps the place in a browser by itself, so the browser must not. The
-// frame cuts off what is outside, so the ring of the focus stands inside.
-const LIST_ROOM = { flex: 1, overflowAnchor: 'none', outlineOffset: -2 }
-
-const READ_BY_NUMBER: ReadingLook = { readingFlow: 'source-order' }
-
-function readAsNumber(placeInOrder: number): ReadingLook {
-  return { readingOrder: `${placeInOrder}` }
-}
+// ring of the focus stands right around the list, where no message covers it.
+const LIST_ROOM = { flex: 1, overflowAnchor: 'none', outlineOffset: 0 }
 
 const START_MARK_TURN = '180deg'
 const buttonBorderWidth = 1
@@ -757,6 +797,10 @@ function describeLooks(design: Design) {
     column: {
       flexDirection: 'column',
       gap: design.dialogGap,
+    },
+    // The frame cuts off what is outside, so the ring needs this room in it.
+    ringRoom: {
+      padding: 2,
     },
     listRoom: {
       flex: 1,
