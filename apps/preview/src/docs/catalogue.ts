@@ -240,6 +240,7 @@ export type CatalogueHref =
   | '/components/select'
   | '/components/separator'
   | '/components/sheet'
+  | '/components/step-tray'
   | '/components/show-more'
   | '/components/shimmer-text'
   | '/components/sidebar'
@@ -610,6 +611,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Select', '/components/select'),
   createLiveCard('Separator', '/components/separator'),
   createLiveCard('Sheet', '/components/sheet'),
+  createLiveCard('Step tray', '/components/step-tray'),
   createLiveCard('Show more', '/components/show-more'),
   createLiveCard('Shimmer text', '/components/shimmer-text'),
   createLiveCard('Sidebar', '/components/sidebar'),

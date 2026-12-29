@@ -271,6 +271,7 @@ import { spinnerPlayground } from './playgrounds/spinner'
 import { splitButtonPlayground } from './playgrounds/split-button'
 import { splitViewPlayground } from './playgrounds/split-view'
 import { stackedMeterPlayground } from './playgrounds/stacked-meter'
+import { stepTrayPlayground } from './playgrounds/step-tray'
 import { stepperPlayground } from './playgrounds/stepper'
 import { stickerPeelPlayground } from './playgrounds/sticker-peel'
 import { storyViewerPlayground } from './playgrounds/story-viewer'
@@ -572,6 +573,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/separator': separatorPlayground,
   '/components/share-sheet': shareSheetPlayground,
   '/components/sheet': sheetPlayground,
+  '/components/step-tray': stepTrayPlayground,
   '/components/shimmer-text': shimmerTextPlayground,
   '/components/show-more': showMorePlayground,
   '/components/sidebar': sidebarPlayground,

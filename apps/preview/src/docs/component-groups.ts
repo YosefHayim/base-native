@@ -182,6 +182,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/dialog',
       '/components/alert-dialog',
       '/components/sheet',
+      '/components/step-tray',
       '/components/action-sheet',
       '/components/popover',
       '/components/tooltip',

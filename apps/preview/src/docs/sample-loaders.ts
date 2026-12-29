@@ -815,6 +815,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/sheet'() {
     return (await import('./samples/sheet-sample')).SheetSample
   },
+  async '/components/step-tray'() {
+    return (await import('./samples/step-tray-sample')).StepTraySample
+  },
   async '/components/show-more'() {
     return (await import('./samples/show-more-sample')).ShowMoreSample
   },

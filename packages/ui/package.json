@@ -64,6 +64,7 @@
     "./collapsible": "./src/collapsible.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
     "./sheet": "./src/sheet.tsx",
+    "./step-tray": "./src/step-tray.tsx",
     "./show-more": "./src/show-more.tsx",
     "./pagination": "./src/pagination.tsx",
     "./toggle": "./src/toggle.tsx",

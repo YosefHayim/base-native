@@ -273,6 +273,7 @@ import { SpinnerSample } from './samples/spinner-sample'
 import { SplitButtonSample } from './samples/split-button-sample'
 import { SplitViewSample } from './samples/split-view-sample'
 import { StackedMeterSample } from './samples/stacked-meter-sample'
+import { StepTraySample } from './samples/step-tray-sample'
 import { StepperSample } from './samples/stepper-sample'
 import { StickerPeelSample } from './samples/sticker-peel-sample'
 import { StoryViewerSample } from './samples/story-viewer-sample'
@@ -585,6 +586,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/select': SelectSample,
   '/components/separator': SeparatorSample,
   '/components/sheet': SheetSample,
+  '/components/step-tray': StepTraySample,
   '/components/show-more': ShowMoreSample,
   '/components/shimmer-text': ShimmerTextSample,
   '/components/sidebar': SidebarSample,
