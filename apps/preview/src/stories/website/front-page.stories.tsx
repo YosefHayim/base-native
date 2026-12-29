@@ -5,6 +5,7 @@ import copy from '@/copy/home.json'
 import { Booking } from '@/front-page/booking'
 import { FrontPage } from '@/front-page/front-page'
 import words from '@/front-page/words.json'
+import { findPlate } from '@/stories/steps/find-plate'
 
 const meta = {
   title: 'Front page',
@@ -25,13 +26,13 @@ async function restylesTheComponents({ canvas, userEvent }: PlayStep) {
   const browseLink = canvas.getByRole('link', { name: words.browse })
   const siteColor = getComputedStyle(browseLink).backgroundColor
 
-  await expect(start).toHaveStyle({ backgroundColor: COBALT })
+  await expect(findPlate(start)).toHaveStyle({ backgroundColor: COBALT })
 
   await userEvent.click(canvas.getByRole('button', { name: 'Fern' }))
   await userEvent.click(canvas.getByRole('button', { name: 'Square corners' }))
 
   await waitFor(function wearsTheNewDesign() {
-    expect(start).toHaveStyle({
+    expect(findPlate(start)).toHaveStyle({
       backgroundColor: FERN,
       borderTopLeftRadius: '0px',
     })

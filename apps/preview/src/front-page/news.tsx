@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StyleSheet } from 'react-native'
-import { Button } from 'touchmade/button'
 import { hasEmailShape } from 'touchmade/email-address'
+import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
 
 import { waitingListLinks } from '@/legal/link-addresses'
@@ -86,7 +86,7 @@ export function News() {
             value={email}
             onChangeText={changeEmail}
           />
-          <Button
+          <StatusButton
             entrance="none"
             label={news.join}
             words={{ loading: news.sending }}

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
-import { Button } from 'touchmade/button'
+import { CountButton } from 'touchmade/count-button'
 import { DirectionProvider } from 'touchmade/direction'
 import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
@@ -24,14 +24,14 @@ function NarrowScreen({ direction }: NarrowScreenProps) {
     <DirectionProvider direction={direction} entrance="none">
       <View style={looks.screen}>
         <View style={looks.header}>
-          <Button
+          <CountButton
             count={128}
             entrance="none"
             label="+"
             size="icon"
             variant="ghost"
           />
-          <Button
+          <CountButton
             count={128}
             entrance="none"
             label="+"

@@ -66,7 +66,7 @@
       "missing": {
         "label": "New",
         "line": "A file you don't have yet is written, and you see its name.",
-        "output": "src/components/ui/buttons/button-status.tsx"
+        "output": "src/components/ui/buttons/press-movements/liquid.tsx"
       },
       "changed": {
         "label": "Different",
@@ -76,18 +76,18 @@
       "difference": {
         "label": "--diff",
         "line": "It shows the lines and writes nothing. Yours are red, the new ones are green, and what changed inside a line is stronger. So you see if it's your change or mine, before you decide.",
-        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {",
+        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 131\n      paddingHorizontal: design.buttonPaddingSmall,\n    },\n    md: {",
         "removedLine": {
-          "start": "-       height: ",
+          "start": "-     height: ",
           "changedWord": "56",
           "end": ","
         },
         "addedLine": {
-          "start": "+       height: ",
+          "start": "+     height: ",
           "changedWord": "design.controlHeight",
           "end": ","
         },
-        "restOfOutput": "        paddingHorizontal: design.buttonPaddingHorizontal,\n      },\n      sizeLarge: {\n\nNothing was written."
+        "restOfOutput": "      paddingHorizontal: design.buttonPaddingHorizontal,\n    },\n    lg: {\n\nNothing was written."
       },
       "replace": {
         "label": "--overwrite",

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo, View } from 'react-native'
 import { expect, fn, spyOn } from 'storybook/test'
-import { Button } from 'touchmade/button'
+import { ConfirmButton } from 'touchmade/confirm-button'
+import { StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/button.json'
 import { wait } from '@/stories/steps/wait'
@@ -27,16 +28,13 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 function CalmButtons() {
   return (
     <View>
-      <Button entrance="none" label={copy.payLabel} status="loading" />
-      <Button
-        confirm={{
-          question: copy.deleteQuestion,
-          yes: copy.deleteYes,
-          no: copy.deleteNo,
-        }}
+      <StatusButton entrance="none" label={copy.payLabel} status="loading" />
+      <ConfirmButton
         entrance="none"
         label={copy.deleteLabel}
         onPress={recordPress}
+        question={copy.deleteQuestion}
+        words={{ yes: copy.deleteYes, no: copy.deleteNo }}
       />
     </View>
   )

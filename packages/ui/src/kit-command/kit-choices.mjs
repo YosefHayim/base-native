@@ -488,4 +488,7 @@ export const kitChoices = [
   'station-board-scene',
   'paper-bird-scene',
   'falling-letters-scene',
+  'status-button',
+  'confirm-button',
+  'count-button',
 ]

@@ -29,6 +29,7 @@
         "./src/device/*",
         "./src/motion/*",
         "./src/buttons/*",
+        "./src/buttons/press-movements/*",
         "./src/theme/*",
         "./src/fields/*",
         "./src/choices/*",

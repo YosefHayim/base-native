@@ -4,38 +4,38 @@
   "showcaseDeleting": "Deleting the album",
   "showcaseDeleted": "Album deleted",
   "statusTitle": "While it works",
-  "statusNote": "Press them. status shows what happens in the button's own width, and after done or failed the label comes back by itself.",
+  "statusNote": "Press them. StatusButton shows what happens in the button's own width, and after done or failed the label comes back by itself.",
   "payLabel": "Pay €48.00",
   "payName": "Ends well",
-  "payApi": "status=\"loading\"\nstatus=\"done\"",
+  "payApi": "StatusButton\nstatus=\"loading\"\nstatus=\"done\"",
   "payLoading": "Paying",
   "payDone": "Paid",
   "sendLabel": "Send invoice",
   "sendName": "Fails, and can be pressed again",
-  "sendApi": "status=\"loading\"\nstatus=\"failed\"",
+  "sendApi": "StatusButton\nstatus=\"loading\"\nstatus=\"failed\"",
   "sendLoading": "Sending the invoice",
   "sendFailed": "The invoice was not sent",
   "syncLabel": "Sync calendar",
   "syncName": "Icon only",
-  "syncApi": "icon={…}\nstatus=\"loading\"",
+  "syncApi": "StatusButton\nicon={…}\nstatus=\"loading\"",
   "reasonTitle": "Asks, explains and counts",
-  "reasonNote": "A press can ask once more before it runs. A failed or disabled button says why, and a new count leaves the button as a drop.",
+  "reasonNote": "Three components around the same button. ConfirmButton asks once more before it runs, StatusButton says why it failed or is disabled, and a new number leaves CountButton as a drop.",
   "deleteLabel": "Delete photo",
   "deleteName": "Asks once more, then fails once",
-  "deleteApi": "confirm={{ question, yes, no }}\nfailedReason=\"No connection\"",
+  "deleteApi": "ConfirmButton\nquestion=\"Delete it for good?\"\nfailedReason=\"No connection\"",
   "deleteQuestion": "Delete it for good?",
   "deleteYes": "Delete",
   "deleteNo": "Keep",
   "deleteDone": "Deleted",
   "deleteFailedReason": "No connection",
   "lockedName": "Says why it is disabled",
-  "lockedApi": "disabled\ndisabledReason=\"Choose a photo first\"",
+  "lockedApi": "StatusButton\ndisabled\ndisabledReason=\"Choose a photo first\"",
   "lockedReason": "Choose a photo first",
   "shareLabel": "Share photo",
   "choosePhoto": "Choose a photo",
   "chooseNone": "Choose none",
   "cartName": "The count changes",
-  "cartApi": "count={count}",
+  "cartApi": "CountButton\ncount={count}",
   "cartLabel": "Add to cart",
   "cartTakeOut": "Take one out",
   "unreadTitle": "Icons and unread counts",
@@ -43,11 +43,11 @@
   "inboxLabel": "Inbox",
   "alertsLabel": "Alerts",
   "countName": "Count",
-  "countApi": "count={3}",
+  "countApi": "CountButton\ncount={3}",
   "longCountName": "Many",
-  "longCountApi": "count={128}",
+  "longCountApi": "CountButton\ncount={128}",
   "dotName": "Dot",
-  "dotApi": "hasDot",
+  "dotApi": "CountButton\nhasDot",
   "newMessageLabel": "New message",
   "iconLabelName": "Icon and label",
   "iconLabelApi": "icon={…}",
@@ -56,84 +56,100 @@
   "codeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
   "api": [
     {
-      "name": "label",
+      "name": "Button label",
       "kind": "string",
       "notes": "Words on the button. Required."
     },
     {
-      "name": "onPress",
+      "name": "Button onPress",
       "kind": "() => void",
       "notes": "Called when the button is pressed."
     },
     {
-      "name": "variant",
+      "name": "Button variant",
       "kind": "primary | destructive | outline | secondary | ghost | link",
       "notes": "Default primary."
     },
     {
-      "name": "size",
+      "name": "Button size",
       "kind": "xs | sm | md | lg | icon | icon-xs | icon-sm | icon-lg",
       "notes": "Default md. Icon sizes are square."
     },
     {
-      "name": "disabled",
+      "name": "Button disabled",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "style",
+      "name": "Button style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Styles the outside."
     },
     {
-      "name": "entrance",
+      "name": "Button entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when the button mounts."
     },
     {
-      "name": "icon",
+      "name": "Button icon",
       "kind": "ReactNode",
       "notes": "Stands before the label. In an icon size it stands alone, and a screen reader says the label."
     },
     {
-      "name": "status",
-      "kind": "idle | loading | done | failed",
-      "notes": "What the press is doing. Without it the button stays as it is. The button keeps its width, and can't be pressed while loading or done. After two seconds done and failed turn back to the label by themselves."
+      "name": "Button movement",
+      "kind": "PressMovement | null",
+      "notes": "How it gives way when it is pressed. Default Liquid, which comes with the button. A movement is one component in one file, and null keeps the button still. For every button of your app, change the one word at the top of button.tsx."
     },
     {
-      "name": "onStatusChange",
+      "name": "StatusButton status",
+      "kind": "idle | loading | done | failed",
+      "notes": "What the press is doing. Default idle. The button keeps its width, and can't be pressed while loading or done. After two seconds done and failed turn back to the label by themselves. StatusButton takes everything that Button takes."
+    },
+    {
+      "name": "StatusButton onStatusChange",
       "kind": "(nextStatus: ButtonStatus) => void",
       "notes": "Called with idle when done or failed has turned back. Not needed for the button itself."
     },
     {
-      "name": "words",
-      "kind": "Partial<ButtonWords>",
-      "notes": "Replace only the words you want: loading, finished, failed and unread. The others stay English."
-    },
-    {
-      "name": "failedReason",
+      "name": "StatusButton failedReason",
       "kind": "string",
       "notes": "Why it failed. It stands beside the button, or below it where there is no room. The button then stays failed until the next try."
     },
     {
-      "name": "confirm",
-      "kind": "string | { question: string, yes?: string, no?: string }",
-      "notes": "Asked before onPress. The button comes apart into two answers, and onPress runs only for the first one. It asks before every run, also after a failure. The question goes away after ten seconds, when somebody presses or moves the focus elsewhere on the web, and when the label or the question changes. In a list that reuses its rows, give the button a key for each item. Without own words they are the app's Yes and No."
-    },
-    {
-      "name": "disabledReason",
+      "name": "StatusButton disabledReason",
       "kind": "string",
       "notes": "Shown when somebody presses the disabled button. It can then be reached with the keyboard and a screen reader, and has a lock in place of its icon."
     },
     {
-      "name": "count",
-      "kind": "number | null",
-      "notes": "Default null. Unread things behind the button. Above 99 it shows 99+, and 0 shows nothing."
+      "name": "StatusButton words",
+      "kind": "Partial<StatusButtonWords>",
+      "notes": "Replace only the words you want: loading, finished, failed and tryAgain. The others stay English."
     },
     {
-      "name": "hasDot",
+      "name": "ConfirmButton question",
+      "kind": "string",
+      "notes": "Asked before every onPress, also after a failure. Required. The button comes apart into two answers, and onPress runs only for the first one. The question goes away after ten seconds, when somebody presses or moves the focus elsewhere on the web, and when the label or the question changes. In a list that reuses its rows, give the button a key for each item. ConfirmButton takes everything that StatusButton takes."
+    },
+    {
+      "name": "ConfirmButton words",
+      "kind": "Partial<ConfirmButtonWords & StatusButtonWords>",
+      "notes": "Also yes and no, the two answers."
+    },
+    {
+      "name": "CountButton count",
+      "kind": "number | null",
+      "notes": "Default null. Unread things behind the button. Above 99 it shows 99+, and 0 shows nothing. CountButton takes everything that Button takes."
+    },
+    {
+      "name": "CountButton hasDot",
       "kind": "boolean",
       "notes": "Default false. A plain dot for something new, when there is no count."
+    },
+    {
+      "name": "CountButton words",
+      "kind": "Partial<UnreadCountWords>",
+      "notes": "What a screen reader says after the label. Default 3 unread."
     }
-  ]
+  ],
+  "commandsOfParts": "npx touchmade add status-button\nnpx touchmade add confirm-button\nnpx touchmade add count-button"
 }

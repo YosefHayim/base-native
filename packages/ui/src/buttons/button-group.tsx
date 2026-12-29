@@ -10,9 +10,10 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
-import { Button, type ButtonSize, readButtonHeight } from './button'
+import { type ButtonSize, readButtonHeight } from './button'
 import {
   type ButtonJoint,
+  joinableControls,
   readJoinedLook,
   SharedButtonJoint,
 } from './button-joint'
@@ -123,7 +124,7 @@ function isGroupPart(child: ReactNode): boolean {
   }
 
   return (
-    child.type == Button ||
+    joinableControls.has(child.type) ||
     child.type == ButtonGroupText ||
     child.type == ButtonGroupSeparator
   )
@@ -132,7 +133,10 @@ function isGroupPart(child: ReactNode): boolean {
 // Text is as tall as the buttons beside it, less the group's outline.
 function readPartHeight(childList: ReactNode[], design: Design): number {
   for (const child of childList) {
-    if (isValidElement<ButtonProps>(child) && child.type == Button) {
+    if (
+      isValidElement<ButtonProps>(child) &&
+      joinableControls.has(child.type)
+    ) {
       return readButtonHeight(design, child.props.size) - RULE_THICKNESS * 2
     }
   }

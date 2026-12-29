@@ -16,6 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button, readButtonHeight } from '../buttons/button'
+import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import {
   prepareLooks,
@@ -384,7 +385,7 @@ function Question({
         style={[looks.answers, children != null && looks.answersBesideField]}
       >
         <View style={hasSealInstead && looks.hidden}>
-          <Button
+          <StatusButton
             disabled={isDisabled}
             entrance="none"
             label={actionLabel}

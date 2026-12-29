@@ -1,124 +1,36 @@
-import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-
-export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
+import type { ButtonStatus } from './status-button-pose'
 
 type ActiveStatus = Exclude<ButtonStatus, 'idle'>
 
-interface StatusWords {
-  loadingLabel: string
-  doneLabel: string
-  failedLabel: string
-}
-
-interface ButtonStatusFaceProps {
+interface StatusButtonSignProps {
+  // The icon and the label.
   children: ReactNode
   status: ButtonStatus
   color: string
-  markSide: number
+  signSide: number
 }
 
 interface StatusMarkProps {
   status: ActiveStatus
   color: string
-  markSide: number
+  signSide: number
 }
 
-interface FollowedStatus {
-  status: ButtonStatus
-  hasTurnedBack: boolean
-}
-
-interface ShownStatusOptions {
-  onStatusChange: ((nextStatus: ButtonStatus) => void) | undefined
-  // A reason takes time to read, so it stays until the next try.
-  staysFailed: boolean
-}
-
-// Done and failed show for a moment, then the button is itself again, even when
-// the app never sets the status back.
-export function useShownStatus(
-  status: ButtonStatus,
-  { onStatusChange, staysFailed }: ShownStatusOptions,
-): ButtonStatus {
-  const [followed, setFollowed] = useState<FollowedStatus>({
-    status,
-    hasTurnedBack: false,
-  })
-
-  if (followed.status != status) {
-    setFollowed({ status, hasTurnedBack: false })
-  }
-
-  const turnBack = useEffectEvent(function turnBack() {
-    setFollowed({ status, hasTurnedBack: true })
-    onStatusChange?.('idle')
-  })
-
-  useEffect(
-    function turnBackAfterAMoment() {
-      if (hasEnded(status) == false) {
-        return
-      }
-
-      if (status == 'failed' && staysFailed) {
-        return
-      }
-
-      const restTimer = setTimeout(function rest() {
-        turnBack()
-      }, ENDING_MILLISECONDS)
-
-      return function stopWaiting() {
-        clearTimeout(restTimer)
-      }
-    },
-    [status, staysFailed],
-  )
-
-  if (followed.hasTurnedBack && followed.status == status) {
-    return 'idle'
-  }
-
-  return status
-}
-
-function hasEnded(status: ButtonStatus): boolean {
-  return status == 'done' || status == 'failed'
-}
-
-export function readStatusWords(
-  status: ButtonStatus,
-  words: StatusWords,
-): string {
-  switch (status) {
-    case 'idle':
-      return ''
-
-    case 'loading':
-      return words.loadingLabel
-
-    case 'done':
-      return words.doneLabel
-
-    case 'failed':
-      return words.failedLabel
-  }
-}
-
-// The label stays in its place without being seen, so the button never changes
+// The sign of the status on any plate, whatever movement the button has. The
+// label stays in its place without being seen, so the button never changes
 // its width.
-export function ButtonStatusFace({
+export function StatusButtonSign({
   children,
   status,
   color,
-  markSide,
-}: ButtonStatusFaceProps) {
+  signSide,
+}: StatusButtonSignProps) {
   const timeScale = useTimeScale()
   const isIdle = status == 'idle'
   const swap = useAnimatedValue(readSwapEnd(isIdle))
@@ -185,7 +97,7 @@ export function ButtonStatusFace({
       <Animated.View style={labelMotion}>{children}</Animated.View>
 
       <Animated.View aria-hidden={true} style={[looks.markPlace, markMotion]}>
-        <StatusMark color={color} markSide={markSide} status={lastStatus} />
+        <StatusMark color={color} signSide={signSide} status={lastStatus} />
       </Animated.View>
     </View>
   )
@@ -193,7 +105,7 @@ export function ButtonStatusFace({
 
 // One line tells the whole story: it turns while the button works, closes to a
 // ring when the answer is there, and the answer is drawn inside.
-function StatusMark({ status, color, markSide }: StatusMarkProps) {
+function StatusMark({ status, color, signSide }: StatusMarkProps) {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isLoading = status == 'loading'
@@ -278,7 +190,7 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
   return (
     <Animated.View style={{ transform: [{ translateX }] }}>
       <Animated.View style={{ transform: [{ rotate }] }}>
-        <Svg fill="none" height={markSide} viewBox="0 0 20 20" width={markSide}>
+        <Svg fill="none" height={signSide} viewBox="0 0 20 20" width={signSide}>
           <Circle
             cx={10}
             cy={10}
@@ -301,10 +213,10 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
 
       <Svg
         fill="none"
-        height={markSide}
+        height={signSide}
         style={looks.sign}
         viewBox="0 0 20 20"
-        width={markSide}
+        width={signSide}
       >
         {signShare > 0 && status == 'done' && (
           <Path
@@ -364,7 +276,6 @@ function readShake(status: ActiveStatus): number[] {
   return [0, 0, 0, 0, 0, 0, 0]
 }
 
-export const ENDING_MILLISECONDS = 2000
 const SWAP_MILLISECONDS = 200
 const SWAP_DISTANCE = 6
 const TURN_MILLISECONDS = 800

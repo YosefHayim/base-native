@@ -259,6 +259,27 @@
     "page": "https://touchmade.dev/components/button"
   },
   {
+    "name": "status-button",
+    "title": "Button",
+    "group": "Actions",
+    "description": "Something you press to do an action, in six looks and eight sizes.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
+    "name": "confirm-button",
+    "title": "Button",
+    "group": "Actions",
+    "description": "Something you press to do an action, in six looks and eight sizes.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
+    "name": "count-button",
+    "title": "Button",
+    "group": "Actions",
+    "description": "Something you press to do an action, in six looks and eight sizes.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
     "name": "button-group",
     "title": "Button group",
     "group": "Actions",

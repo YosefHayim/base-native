@@ -1,6 +1,6 @@
 import { type ReactNode, useContext, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
@@ -219,7 +219,7 @@ export function ProfileHeader({
           {states.length > 1 && (
             <NextStep stateId={state?.id ?? ''}>
               {nextState != null && (
-                <Button
+                <StatusButton
                   entrance="none"
                   label={state?.nextLabel ?? ''}
                   onPress={moveOn}

@@ -19,6 +19,11 @@ interface JoinedLook {
 
 export const SharedButtonJoint = createContext<ButtonJoint | null>(null)
 
+// A group joins its children only when all of them can share one outline. Each
+// control that can hands itself over when its file is loaded, so a group brings
+// along no control that the app doesn't use.
+export const joinableControls = new Set<unknown>()
+
 // The group draws the outline, so a joined part has no border of its own and
 // is round only where it touches the outside of the group.
 export function readJoinedLook(joint: ButtonJoint, design: Design) {

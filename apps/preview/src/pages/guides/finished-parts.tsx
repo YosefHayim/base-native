@@ -1,9 +1,9 @@
 import { type PropsWithChildren, useState } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button } from 'touchmade/button'
 import { ChoiceCardGroup } from 'touchmade/choice-card'
 import { DatePicker } from 'touchmade/date-picker'
 import { useDesign } from 'touchmade/design-provider'
+import { StatusButton } from 'touchmade/status-button'
 import { Text } from 'touchmade/text'
 import { TextField } from 'touchmade/text-field'
 
@@ -75,7 +75,7 @@ export function FinishedEmail() {
         value={email}
         onChangeText={setEmail}
       />
-      <Button
+      <StatusButton
         entrance="none"
         label={words.sendCode}
         status={pickStatus(isSending)}
@@ -114,7 +114,7 @@ export function FinishedPaywall() {
         value={chosenId}
         onValueChange={setChosenId}
       />
-      <Button
+      <StatusButton
         entrance="none"
         label={label}
         status={pickStatus(isBuying)}

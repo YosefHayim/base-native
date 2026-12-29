@@ -4,6 +4,7 @@ import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { hasEmailShape } from 'touchmade/email-address'
 import { Icon } from 'touchmade/icon'
+import { StatusButton } from 'touchmade/status-button'
 import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/pricing.json'
@@ -134,7 +135,7 @@ export function WaitingListForm() {
       />
 
       {isSending && (
-        <Button
+        <StatusButton
           entrance="none"
           label={words.join}
           words={{ loading: words.sending }}

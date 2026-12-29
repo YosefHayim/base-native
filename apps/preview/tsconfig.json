@@ -23,6 +23,7 @@
         "../../packages/ui/src/device/*",
         "../../packages/ui/src/motion/*",
         "../../packages/ui/src/buttons/*",
+        "../../packages/ui/src/buttons/press-movements/*",
         "../../packages/ui/src/theme/*",
         "../../packages/ui/src/fields/*",
         "../../packages/ui/src/choices/*",

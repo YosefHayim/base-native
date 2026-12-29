@@ -21,11 +21,17 @@ function readWordsOfPage(href) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 
-// The page of the ratings, for example, shows two components.
+// The page of the ratings, for example, shows two components. The page of the
+// button also names the parts that stand around it.
 function listComponentsOfPage(group, { href }) {
-  const { title, description, installCommand } = readWordsOfPage(href)
+  const words = readWordsOfPage(href)
+  const { title, description, installCommand, commandsOfParts = '' } = words
+  const commands = [installCommand, commandsOfParts]
+    .join('\n')
+    .split('\n')
+    .filter(Boolean)
 
-  return installCommand.split('\n').map(function describe(command) {
+  return commands.map(function describe(command) {
     return {
       name: command.replace(ADD_COMMAND, ''),
       title,

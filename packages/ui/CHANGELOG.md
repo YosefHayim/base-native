@@ -1,5 +1,39 @@
 # What changed in Touchmade
 
+## Next major version
+
+The button is small now. `npx touchmade add button` copies 31 files instead of 52, and the 56 components that need it became smaller too. It looks and moves as before.
+
+How a button moves when you press it is now one component in a file of its own, `buttons/press-movements/liquid.tsx`. To give one button another movement, pass `movement`. To give all of them another one, change `usualMovement` at the top of `button.tsx`. `movement={null}` keeps a button still.
+
+### What breaks
+
+A button with only a label, an icon, a look, a size and `onPress` or `disabled` needs no change, and neither does its import. What the button did besides a press is now a component of its own, so you copy it only when you need it.
+
+| In 4.0.0                                                                             | Now                                                                                                                   |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `<Button status onStatusChange failedReason>`                                        | `<StatusButton status onStatusChange failedReason>` from `status-button`                                              |
+| `<Button disabled disabledReason>`                                                   | `<StatusButton disabled disabledReason>` from `status-button`                                                         |
+| `<Button confirm={{ question: 'Sure?', yes: 'Delete', no: 'Keep' }}>`                | `<ConfirmButton question="Sure?" words={{ yes: 'Delete', no: 'Keep' }}>` from `confirm-button`. It takes `status` too |
+| `<Button count hasDot>`                                                              | `<CountButton count hasDot>` from `count-button`                                                                      |
+| `<Button count status>`                                                              | Pick one. A button that counts no longer shows a status                                                               |
+| The type `ButtonStatus` from `button`                                                | The same type from `status-button`                                                                                    |
+| The words `button.finished`, `button.failed`, `button.loading` and `button.tryAgain` | `statusButton.finished` and so on                                                                                     |
+| The words `button.yes` and `button.no`                                               | `confirmButton.yes` and `confirmButton.no`                                                                            |
+
+### How to update
+
+Commit first. Then take the new files of all your components together, and add the new buttons that you need:
+
+```bash
+npx touchmade@latest add button dialog --overwrite
+npx touchmade@latest add status-button
+```
+
+Without `--overwrite` your old `button.tsx` stays, and the type check stops at the new files beside it.
+
+The command never deletes a file. These four of the old button are used by nothing any more, so you can delete them: `button-liquid.tsx`, `button-liquid-body.tsx`, `button-liquid-pose.ts` and `button-status.tsx`. If you come from version 3 and the type check names `button-unread-count.tsx`, delete that one too, or run `add count-button --overwrite`.
+
 ## 4.0.0
 
 67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
