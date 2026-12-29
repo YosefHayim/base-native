@@ -235,22 +235,10 @@ function RankedRow({
 }: RankedRowProps) {
   const looks = useLooks(describeLooks)
   const place = useGlidingPlace(top)
-  const [lastTop, setLastTop] = useState(top)
-  const [isClimbing, setIsClimbing] = useState(false)
-
-  // A row that climbs passes in front of the others.
-  if (lastTop != top) {
-    setLastTop(top)
-    setIsClimbing(top < lastTop)
-  }
 
   return (
     <Animated.View
-      style={[
-        looks.movingRow,
-        isClimbing && looks.climbing,
-        { transform: [{ translateY: place }] },
-      ]}
+      style={[looks.movingRow, { transform: [{ translateY: place }] }]}
     >
       <Pressable
         accessibilityLabel={`${spokenPlace}, ${row.name}, ${amount}`}
@@ -336,11 +324,6 @@ function describeLooks(design: Design) {
       top: 0,
       start: 0,
       end: 0,
-      backgroundColor: design.background,
-      borderRadius: design.radiusMedium,
-    },
-    climbing: {
-      zIndex: 1,
     },
     row: {
       height: ROW_HEIGHT,

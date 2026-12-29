@@ -75,7 +75,10 @@ export function ChartAmount({
   const usualSize = StyleSheet.flatten(style)?.fontSize
   let fontSize = usualSize
 
-  if (usualSize != null && children.length > mostFullSizeLetters) {
+  const isTooLong = children.length > mostFullSizeLetters
+
+  // On the web, Expo also allows a size such as "1rem".
+  if (typeof usualSize == 'number' && isTooLong) {
     fontSize = (usualSize * mostFullSizeLetters) / children.length
   }
 
