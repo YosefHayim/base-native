@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
-// Where somebody can support the library, such as
-// 'https://github.com/sponsors/touchmade'. Empty is the switch: then nobody is
+// Where somebody can support the library. Empty is the switch: then nobody is
 // asked, and the link at the end of the page is not there either. The same name
-// then goes in .github/FUNDING.yml, for the Sponsor button of the repository.
-export const SUPPORT_PAGE: string = ''
+// is in .github/FUNDING.yml, for the Sponsor button of the repository.
+export const SUPPORT_PAGE: string = 'https://github.com/sponsors/YosefHayim'
 
 export const SUPPORT_PAGE_NAME = 'support-page'
 
