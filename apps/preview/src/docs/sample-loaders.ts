@@ -592,6 +592,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/day-agenda'() {
     return (await import('./samples/day-agenda-sample')).DayAgendaSample
   },
+  async '/components/task-to-hour'() {
+    return (await import('./samples/task-to-hour-sample')).TaskToHourSample
+  },
   async '/components/tape-measure'() {
     return (await import('./samples/tape-measure-sample')).TapeMeasureSample
   },

@@ -30,6 +30,15 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     { pushSlider: 0, key: 'ArrowLeft', times: 12 },
     { wait: 700 },
   ],
+  'task-to-hour': [
+    { wait: 600 },
+    { pressPart: '[role=button]' },
+    { wait: 700 },
+    { pushSlider: 0, key: 'ArrowRight', times: 3 },
+    { wait: 600 },
+    { pushSlider: 0, key: 'ArrowLeft', times: 2 },
+    { wait: 900 },
+  ],
   calendar: [
     { wait: 700 },
     { press: '18' },

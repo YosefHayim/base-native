@@ -314,6 +314,7 @@ import { TabsSample } from './samples/tabs-sample'
 import { TagSample } from './samples/tag-sample'
 import { TagsInputSample } from './samples/tags-input-sample'
 import { TapeMeasureSample } from './samples/tape-measure-sample'
+import { TaskToHourSample } from './samples/task-to-hour-sample'
 import { TearTicketSample } from './samples/tear-ticket-sample'
 import { TeleprompterSample } from './samples/teleprompter-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
@@ -547,6 +548,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/drop-to-add': DropToAddSample,
   '/components/streak-map': StreakMapSample,
   '/components/day-agenda': DayAgendaSample,
+  '/components/task-to-hour': TaskToHourSample,
   '/components/tape-measure': TapeMeasureSample,
   '/components/day-ring': DayRingSample,
   '/components/seat-map': SeatMapSample,
