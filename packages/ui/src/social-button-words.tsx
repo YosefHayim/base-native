@@ -7,7 +7,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import type { SocialButtonStatus } from './social-button'
@@ -31,6 +30,7 @@ export interface WordsWidths {
 
 interface SocialWordsProps {
   color: string
+  titleSize: number
   words: ButtonWords
   shownStatus: SocialButtonStatus
   // The most the words may take, beside the logo.
@@ -40,6 +40,7 @@ interface SocialWordsProps {
 
 interface StatusWordsProps {
   color: string
+  titleSize: number
   isShown: boolean
   room: number
   words: string | undefined
@@ -55,6 +56,7 @@ interface ShownWords {
 // The app's own words keep their place, so the button never changes its size.
 export function SocialWords({
   color,
+  titleSize,
   words,
   shownStatus,
   room,
@@ -91,7 +93,10 @@ export function SocialWords({
   return (
     <View onLayout={measureLabel} style={looks.label}>
       <Animated.View style={{ opacity }}>
-        <Text numberOfLines={1} style={[looks.words, { color }]}>
+        <Text
+          numberOfLines={1}
+          style={[looks.words, { color, fontSize: titleSize }]}
+        >
           {words.label}
         </Text>
       </Animated.View>
@@ -100,6 +105,7 @@ export function SocialWords({
         color={color}
         isShown={isLoadingShown}
         room={room}
+        titleSize={titleSize}
         words={words.loadingLabel}
         onMeasure={measureLoading}
       />
@@ -108,6 +114,7 @@ export function SocialWords({
         color={color}
         isShown={isDoneShown}
         room={room}
+        titleSize={titleSize}
         words={words.doneLabel}
         onMeasure={measureDone}
       />
@@ -116,6 +123,7 @@ export function SocialWords({
         color={color}
         isShown={isFailureShown}
         room={room}
+        titleSize={titleSize}
         words={words.failedLabel}
         onMeasure={measureFailed}
       />
@@ -127,6 +135,7 @@ export function SocialWords({
 // is, and only then end with three dots.
 function StatusWords({
   color,
+  titleSize,
   isShown,
   room,
   words,
@@ -147,7 +156,7 @@ function StatusWords({
     <Animated.View style={[looks.statusWords, { width: room, opacity }]}>
       <Text
         numberOfLines={1}
-        style={[looks.words, { color }]}
+        style={[looks.words, { color, fontSize: titleSize }]}
         onLayout={measureWords}
       >
         {words}
@@ -193,7 +202,7 @@ export function pickShownWidth({
   return widths.label
 }
 
-function describeLooks(design: Design) {
+function describeLooks() {
   const looks = StyleSheet.create({
     label: {
       flexShrink: 1,
@@ -206,7 +215,6 @@ function describeLooks(design: Design) {
     },
     words: {
       maxWidth: '100%',
-      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

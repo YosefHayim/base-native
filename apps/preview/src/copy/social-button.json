@@ -41,7 +41,7 @@
   "gray": "Gray",
   "iconOnly": "Icon only",
   "tonesTitle": "Tones",
-  "tonesNote": "variant paints the plate. Google and Microsoft keep the colors of their logo in every one, as they ask. A button with no label is the icon.",
+  "tonesNote": "variant paints the plate. Google and Microsoft keep the colors of their logo in every one, as they ask, and Apple stays black and white. A button with no label is the icon.",
   "brandApi": "variant=\"brand\"\nlabel",
   "colorApi": "variant=\"color\"\nlabel",
   "grayApi": "variant=\"gray\"\nlabel",

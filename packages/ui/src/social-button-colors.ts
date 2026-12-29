@@ -30,6 +30,10 @@ type PlateColor = 'company' | 'ink' | 'white'
 export function pickSocialColors(look: SocialLook): SocialColors {
   const { platform, variant, design } = look
 
+  if (platform == 'apple') {
+    return pickAppleColors(variant, design)
+  }
+
   switch (variant) {
     case 'brand':
       return pickBrandColors(platform, design)
@@ -48,6 +52,32 @@ export function pickSocialColors(look: SocialLook): SocialColors {
         border: design.secondary,
         ink: design.foreground,
         logo: pickOneColorLogo(platform, design.foreground),
+      }
+  }
+}
+
+// Apple refuses apps that paint its button in another color. Its black button
+// isn't for a dark page, and its white one, with a line, may stand on both.
+function pickAppleColors(
+  variant: SocialButtonVariant,
+  design: Design,
+): SocialColors {
+  switch (variant) {
+    case 'brand':
+      return {
+        plate: design.applePlate,
+        border: design.applePlate,
+        ink: design.appleInk,
+        logo: design.appleInk,
+      }
+
+    case 'color':
+    case 'gray':
+      return {
+        plate: WHITE,
+        border: design.border,
+        ink: BLACK,
+        logo: BLACK,
       }
   }
 }

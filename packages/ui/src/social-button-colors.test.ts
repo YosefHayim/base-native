@@ -4,18 +4,18 @@ import { createDesign } from './design'
 import { pickSocialColors } from './social-button-colors'
 
 const { light, dark } = createDesign({})
-const BLACK_AND_WHITE = [
-  light.background,
-  light.foreground,
-  dark.background,
-  dark.foreground,
-]
+const colorful = createDesign({
+  light: { foreground: '#1d4ed8', background: '#fde047', secondary: '#f0abfc' },
+  dark: { foreground: '#fde047', background: '#1e3a8a', secondary: '#701a75' },
+})
 
 const looks = (['brand', 'color', 'gray'] as const).flatMap(
   function drawInBothModes(variant) {
     return [
       { variant, mode: 'light', design: light },
       { variant, mode: 'dark', design: dark },
+      { variant, mode: 'colorful light', design: colorful.light },
+      { variant, mode: 'colorful dark', design: colorful.dark },
     ]
   },
 )
@@ -23,13 +23,21 @@ const looks = (['brand', 'color', 'gray'] as const).flatMap(
 test.each(['google', 'microsoft'] as const)(
   'the button of %s is white, also in a design with other colors',
   function staysWhite(platform) {
-    const colorful = createDesign({ light: { background: '#fde047' } }).light
-    const look = { platform, variant: 'brand', design: colorful } as const
-    const { plate } = pickSocialColors(look)
+    const design = colorful.light
+    const { plate } = pickSocialColors({ platform, variant: 'brand', design })
 
     expect(plate).toBe('#ffffff')
   },
 )
+
+test('Apple is black on a light page and white on a dark one', function standsOut() {
+  const look = { platform: 'apple', variant: 'brand' } as const
+  const onLight = pickSocialColors({ ...look, design: colorful.light })
+  const onDark = pickSocialColors({ ...look, design: colorful.dark })
+
+  expect(onLight.plate).toBe('#000000')
+  expect(onDark.plate).toBe('#ffffff')
+})
 
 describe.each(looks)(
   'the $variant look in $mode',
@@ -43,12 +51,12 @@ describe.each(looks)(
       },
     )
 
-    test('the logo and the words of Apple are both black or both white', function followsApple() {
-      const colors = pickSocialColors({ platform: 'apple', variant, design })
-      const logo = colors.logo ?? design.foreground
+    test('Apple is only black and white, also in an app with other colors', function followsApple() {
+      const look = { platform: 'apple', variant, design } as const
+      const { plate, ink, logo } = pickSocialColors(look)
 
-      expect(BLACK_AND_WHITE).toContain(logo)
-      expect(logo).toBe(colors.ink)
+      expect([plate, ink].toSorted()).toEqual(['#000000', '#ffffff'])
+      expect(logo).toBe(ink)
     })
   },
 )
