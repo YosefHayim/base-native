@@ -71,6 +71,9 @@ export function PlaceLine({
     lineStartX.current = pageX - locationX
     onHoldChange(true)
     moveToFinger(pageX)
+
+    // On Android, a list around it would take the finger away without this.
+    return true
   }
 
   function follow(event: GestureResponderEvent) {

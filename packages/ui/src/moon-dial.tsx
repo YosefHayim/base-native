@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   type GestureResponderEvent,
@@ -30,6 +30,7 @@ import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { useMovingPose } from './use-moving-pose'
 import { useWords } from './use-words'
+import { isSameDay } from './valid-days'
 import { neverScrolls } from './web-touches'
 
 export type { Hemisphere } from './moon-dial-shadow'
@@ -77,6 +78,11 @@ interface MoonDialProps {
   locale?: string
   label?: string
   disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface SeenOnlyProps {
+  children: ReactNode
   style?: StyleProp<ViewStyle>
 }
 
@@ -152,7 +158,8 @@ export function MoonDial({
   }
 
   function changeDate(nextDate: Date) {
-    if (disabled || nextDate.getTime() == date.getTime()) {
+    // An app may store only the day, so the hours don't have to match.
+    if (disabled || isSameDay(nextDate, date)) {
       return
     }
 
@@ -187,6 +194,9 @@ export function MoonDial({
     }
 
     turnTo(drag.current)
+
+    // On Android, a list around it would take the finger away without this.
+    return true
   }
 
   function followFinger(event: GestureResponderEvent) {
@@ -284,16 +294,37 @@ export function MoonDial({
       </View>
 
       <View style={[looks.words, disabled && looks.disabled]}>
-        <Text numberOfLines={2} style={looks.phase}>
-          {words[phase]}
-        </Text>
-        <Text numberOfLines={2} style={looks.date}>
-          {dateWords}
-        </Text>
-        <Text numberOfLines={2} style={looks.line}>
-          {`${litWords} · ${fullMoonWords}`}
-        </Text>
+        <SeenOnly style={looks.words}>
+          <Text numberOfLines={2} style={looks.phase}>
+            {words[phase]}
+          </Text>
+          <Text numberOfLines={2} style={looks.date}>
+            {dateWords}
+          </Text>
+        </SeenOnly>
+        <View style={looks.lastLine}>
+          <SeenOnly>
+            <Text style={looks.line}>{`${litWords} · `}</Text>
+          </SeenOnly>
+          <Text numberOfLines={2} style={looks.line}>
+            {fullMoonWords}
+          </Text>
+        </View>
       </View>
+    </View>
+  )
+}
+
+// The dial itself says these words, so a screen reader doesn't hear them twice.
+function SeenOnly({ children, style }: SeenOnlyProps) {
+  return (
+    <View
+      accessibilityElementsHidden
+      aria-hidden
+      importantForAccessibility="no-hide-descendants"
+      style={style}
+    >
+      {children}
     </View>
   )
 }
@@ -424,6 +455,11 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
       lineHeight: 20,
       textAlign: 'center',
+    },
+    lastLine: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
     },
     line: {
       color: design.mutedForeground,

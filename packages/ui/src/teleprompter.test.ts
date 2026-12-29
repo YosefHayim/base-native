@@ -1,8 +1,9 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import {
   countAllWords,
   countSecondsLeft,
+  findPlaceInNewText,
   keepInPace,
   readOffset,
   readOn,
@@ -89,6 +90,61 @@ describe('the text', function describeText() {
     const words = splitParagraphs('ערב טוב לכולם\nمساء الخير')
 
     expect(countAllWords(words)).toBe(5)
+  })
+
+  test('counts the words of scripts without spaces', function countsJapanese() {
+    // 今日 は とても 良い 天気 です, and 我们 喜欢 音乐.
+    expect(countAllWords(splitParagraphs('今日はとても良い天気です。'))).toBe(6)
+    expect(countAllWords(splitParagraphs('我们喜欢音乐'))).toBe(3)
+  })
+
+  test('estimates them on a phone that can not split words', function estimatesJapanese() {
+    vi.stubGlobal('Intl', { ...Intl, Segmenter: undefined })
+
+    const words = countAllWords(splitParagraphs('今日はとても良い天気です。'))
+
+    vi.unstubAllGlobals()
+
+    expect(words).toBe(6)
+  })
+
+  test('an edit further on keeps the place', function keepsPlace() {
+    const edited = splitParagraphs(
+      'One two three four\nfive six\nseven or eight',
+    )
+
+    expect(
+      findPlaceInNewText({
+        place: 5,
+        paragraphsBefore: speech,
+        paragraphs: edited,
+      }),
+    ).toBe(5)
+  })
+
+  test('another text starts at its beginning', function startsAgain() {
+    const shorter = splitParagraphs('Good night')
+    const noText = splitParagraphs('')
+
+    for (const paragraphs of [shorter, noText]) {
+      expect(
+        findPlaceInNewText({ place: 7, paragraphsBefore: speech, paragraphs }),
+      ).toBe(0)
+    }
+  })
+
+  test('an edit of what is being read goes back to that paragraph', function goesBack() {
+    const edited = splitParagraphs(
+      'One two three four\nfive or six\nseven eight',
+    )
+
+    expect(
+      findPlaceInNewText({
+        place: 5,
+        paragraphsBefore: speech,
+        paragraphs: edited,
+      }),
+    ).toBe(4)
   })
 
   test('holds a very long speech', function holdsLongSpeech() {

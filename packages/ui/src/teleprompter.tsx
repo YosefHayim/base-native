@@ -24,6 +24,7 @@ import { Icon, type IconName } from './icon'
 import {
   countAllWords,
   countSecondsLeft,
+  findPlaceInNewText,
   keepInPace,
   type PromptParagraph,
   readOffset,
@@ -143,12 +144,19 @@ export function Teleprompter({
     },
     [text],
   )
+  const [paragraphsBefore, setParagraphsBefore] = useState(paragraphs)
+  let place = storedPlace
+
+  // The app handed over another text.
+  if (paragraphs != paragraphsBefore) {
+    place = findPlaceInNewText({ place, paragraphsBefore, paragraphs })
+    setParagraphsBefore(paragraphs)
+    setPlace(place)
+  }
+
   const wordCount = countAllWords(paragraphs)
   const scale = { min, max, step }
   const wordsPerMinute = keepInPace(heldPace ?? ownPace, scale)
-
-  // The app can hand over a shorter text on the way.
-  const place = Math.min(storedPlace, wordCount)
   const isEmpty = wordCount == 0
   const isAtEnd = isEmpty == false && place == wordCount
   const wantsToPlay = playing ?? isOwnPlaying
@@ -208,7 +216,8 @@ export function Teleprompter({
 
   useEffect(
     function stopAtTheEnd() {
-      if (isAtEnd == false || wantsToPlay == false) {
+      // A finger at the end can still go back.
+      if (isAtEnd == false || wantsToPlay == false || isHeld) {
         return
       }
 
@@ -220,7 +229,7 @@ export function Teleprompter({
         cancelAnimationFrame(nextFrame)
       }
     },
-    [isAtEnd, wantsToPlay],
+    [isAtEnd, wantsToPlay, isHeld],
   )
 
   function changePace(nextPace: number) {
@@ -249,6 +258,9 @@ export function Teleprompter({
       hasMoved: false,
     }
     setIsHeld(true)
+
+    // On Android, a list around it would take the finger away without this.
+    return true
   }
 
   function pullText(event: GestureResponderEvent) {

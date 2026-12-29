@@ -2,12 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import { DirectionProvider } from 'touchmade/direction'
 import { Teleprompter } from 'touchmade/teleprompter'
 
 import copy from '@/copy/teleprompter.json'
 import { TeleprompterPreview } from '@/pages/teleprompter-preview'
 import { TeleprompterShowcase } from '@/pages/teleprompter-showcase'
+import { waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Teleprompter',
@@ -81,6 +83,32 @@ async function stopAtTheEnd({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByRole('button', { name: 'Pause' })).toBeVisible()
 }
 
+// The end is only the end once the finger lets go.
+async function pullToTheEnd({ canvas, userEvent }: PlayStep) {
+  const line = canvas.getByRole('slider', place)
+  const { left, right, top } = line.getBoundingClientRect()
+
+  function pointAt(x: number) {
+    return { clientX: x, pageX: x, clientY: top + 22, pageY: top + 22 }
+  }
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Play' }))
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: line, coords: pointAt(left + 1) },
+    { target: line, coords: pointAt(right) },
+  ])
+  await waitForTwoFrames()
+  await expect(line).toHaveAttribute('aria-valuenow', '4')
+  await expect(canvas.getByText('Ended 0 times')).toBeVisible()
+
+  await userEvent.pointer({
+    keys: '[/MouseLeft]',
+    target: line,
+    coords: pointAt(right),
+  })
+  await expect(await canvas.findByText('Ended 1 times')).toBeVisible()
+}
+
 async function goOnWithTheLeftArrow({ canvas, userEvent }: PlayStep) {
   const line = canvas.getByRole('slider', place)
 
@@ -119,6 +147,37 @@ async function waitForText({ canvasElement }: PlayStep) {
   await expect(emptyPrompter).not.toBeNull()
 }
 
+function TwoSpeeches() {
+  const [text, setText] = useState(copy.speech)
+
+  function showShortText() {
+    setText(copy.shortSpeech)
+  }
+
+  return (
+    <View>
+      <Teleprompter text={text} />
+      <Button label="Next speech" onPress={showShortText} />
+    </View>
+  )
+}
+
+async function changeTheText({ canvas, userEvent }: PlayStep) {
+  const line = canvas.getByRole('slider', place)
+
+  line.focus()
+  await userEvent.keyboard('{PageUp}')
+  await expect(line).toHaveAttribute('aria-valuenow', '50')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Next speech' }))
+  await expect(line).toHaveAttribute('aria-valuenow', '0')
+  await expect(canvas.getByRole('button', { name: 'Play' })).toBeVisible()
+}
+
+function showTwoSpeeches() {
+  return <TwoSpeeches />
+}
+
 function showExamples() {
   return <TeleprompterPreview />
 }
@@ -146,6 +205,16 @@ export const ReadAloud: Story = { play: readAloud }
 export const StopsAtTheEnd: Story = {
   render: showShortSpeech,
   play: stopAtTheEnd,
+}
+
+export const PulledToTheEnd: Story = {
+  render: showShortSpeech,
+  play: pullToTheEnd,
+}
+
+export const AnotherText: Story = {
+  render: showTwoSpeeches,
+  play: changeTheText,
 }
 
 export const RightToLeft: Story = {

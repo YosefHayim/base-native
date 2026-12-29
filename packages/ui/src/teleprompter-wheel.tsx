@@ -91,6 +91,9 @@ export function ThumbWheel({
   function hold(event: GestureResponderEvent) {
     drag.current = { startPageY: event.nativeEvent.pageY, startValue: value }
     setHeldValue(value)
+
+    // On Android, a list around it would take the finger away without this.
+    return true
   }
 
   function roll(event: GestureResponderEvent) {

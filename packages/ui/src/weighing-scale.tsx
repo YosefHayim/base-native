@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  AccessibilityInfo,
   type LayoutChangeEvent,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -23,6 +25,7 @@ import {
 import {
   findHeavierSide,
   moveWeight,
+  nameWeights,
   pickOtherSide,
   readLead,
   readTip,
@@ -112,17 +115,24 @@ export function WeighingScale({
   const vibrate = useVibration()
   const locale = useLocale()
   const [ownWeights, setOwnWeights] = useState(defaultWeights)
-  const [idsInAir, setIdsInAir] = useState<readonly string[]>([])
+  const [keysInAir, setKeysInAir] = useState<readonly string[]>([])
   const [stageWidth, setStageWidth] = useState(WIDTH_BEFORE_MEASURING)
   const weights = heldWeights ?? ownWeights
-  const [firstIds] = useState(function readFirstIds() {
-    return weights.map(readId)
+  const namedWeights = nameWeights(weights)
+  const [firstKeys] = useState(function readFirstKeys() {
+    return namedWeights.map(function readKey({ key }) {
+      return key
+    })
   })
 
   // A weight in the air pulls on neither side, so the beam moves when it lands.
-  const standingWeights = weights.filter(function stands({ id }) {
-    return idsInAir.includes(id) == false
-  })
+  const standingWeights = namedWeights
+    .filter(function stands({ key }) {
+      return keysInAir.includes(key) == false
+    })
+    .map(function readStanding({ weight }) {
+      return weight
+    })
   const standingTotals = sumSides(standingWeights)
   const tip = useBeam(readTip(standingTotals))
 
@@ -130,6 +140,10 @@ export function WeighingScale({
   const heights = weights.map(readBlockHeight)
   const pileRoom = Math.max(sum(heights), LEAST_PILE_ROOM)
   const standsAt = stackPiles({ weights, heightOf: readBlockHeight })
+
+  const outcome = writeOutcome(totals)
+
+  useSpokenOutcomeOnIphone(outcome)
 
   function readBlockHeight(weight: ScaleWeight): number {
     const heaviest = Math.max(...weights.map(readWeight), 1)
@@ -170,8 +184,8 @@ export function WeighingScale({
     return words.heavier(readSideName(heavierSide), lead)
   }
 
-  function putOnSide(id: string, side: ScaleSide) {
-    const nextWeights = moveWeight({ weights, id, side })
+  function putOnSide(key: string, side: ScaleSide) {
+    const nextWeights = moveWeight({ weights, key, side })
     const hasMoved = nextWeights.some(function standsElsewhere(weight) {
       return weights.includes(weight) == false
     })
@@ -184,24 +198,24 @@ export function WeighingScale({
     onWeightsChange?.(nextWeights)
   }
 
-  function changeAir(id: string, isInAir: boolean) {
-    const isAlreadyInAir = idsInAir.includes(id)
+  function changeAir(key: string, isInAir: boolean) {
+    const isAlreadyInAir = keysInAir.includes(key)
 
     if (isInAir == isAlreadyInAir) {
       return
     }
 
     if (isInAir) {
-      setIdsInAir(function takeOff(ids) {
-        return [...ids, id]
+      setKeysInAir(function takeOff(keys) {
+        return [...keys, key]
       })
       return
     }
 
     vibrate('tick')
-    setIdsInAir(function land(ids) {
-      return ids.filter(function isOther(otherId) {
-        return otherId != id
+    setKeysInAir(function land(keys) {
+      return keys.filter(function isOther(otherKey) {
+        return otherKey != key
       })
     })
   }
@@ -228,7 +242,7 @@ export function WeighingScale({
         <Plate down={readPanDown(tip, 'start')} side="start" />
         <Plate down={readPanDown(tip, 'end')} side="end" />
 
-        {weights.map(function showWeight(weight) {
+        {namedWeights.map(function showWeight({ key, weight }) {
           const amount = formatWeight(readWeight(weight))
           const otherSide = pickOtherSide(weight.side)
 
@@ -236,15 +250,15 @@ export function WeighingScale({
             <WeightBlock
               amount={amount}
               disabled={disabled}
-              fallsIn={firstIds.includes(weight.id) == false}
+              fallsIn={firstKeys.includes(key) == false}
               height={readBlockHeight(weight)}
-              key={weight.id}
+              key={key}
               label={weight.label}
               onAirChange={function handleAirChange(isInAir) {
-                changeAir(weight.id, isInAir)
+                changeAir(key, isInAir)
               }}
               onMove={function handleMove(side) {
-                putOnSide(weight.id, side)
+                putOnSide(key, side)
               }}
               side={weight.side}
               spokenName={words.block({
@@ -254,7 +268,7 @@ export function WeighingScale({
                 otherSideName: readSideName(otherSide),
               })}
               stageWidth={stageWidth}
-              standsAt={standsAt.get(weight.id) ?? 0}
+              standsAt={standsAt.get(key) ?? 0}
               tip={tip}
             />
           )
@@ -269,7 +283,7 @@ export function WeighingScale({
       </View>
 
       <Text accessibilityLiveRegion="polite" style={looks.outcome}>
-        {writeOutcome(totals)}
+        {outcome}
       </Text>
     </View>
   )
@@ -304,6 +318,23 @@ function SideCaption({ label, total }: SideCaptionProps) {
   )
 }
 
+// Browsers and Android read the changed words by themselves. An iPhone does not.
+function useSpokenOutcomeOnIphone(outcome: string) {
+  const spokenOutcome = useRef(outcome)
+
+  useEffect(
+    function speakNewOutcome() {
+      if (Platform.OS != 'ios' || spokenOutcome.current == outcome) {
+        return
+      }
+
+      spokenOutcome.current = outcome
+      AccessibilityInfo.announceForAccessibility(outcome)
+    },
+    [outcome],
+  )
+}
+
 // A heavy beam on a sharp edge: it is slow, and it swings a few times before it
 // rests.
 function useBeam(goal: number): number {
@@ -332,10 +363,6 @@ const LEAST_PILE_ROOM = 92
 // The two pixels between two blocks are in it, so the block itself is 44.
 const LOWEST_BLOCK = 46
 const MORE_FOR_THE_HEAVIEST = 12
-
-function readId({ id }: ScaleWeight): string {
-  return id
-}
 
 function sum(amounts: readonly number[]): number {
   let total = 0

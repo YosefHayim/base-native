@@ -1,4 +1,4 @@
-import { countWords } from './reading-time'
+import { countSpokenWords } from './teleprompter-words'
 
 export interface PromptParagraph {
   id: string
@@ -6,6 +6,12 @@ export interface PromptParagraph {
   wordCount: number
   // How many words are spoken before this paragraph.
   startsAtWord: number
+}
+
+interface TextChange {
+  place: number
+  paragraphsBefore: readonly PromptParagraph[]
+  paragraphs: readonly PromptParagraph[]
 }
 
 interface PaceLimits {
@@ -55,7 +61,7 @@ export function splitParagraphs(text: string): PromptParagraph[] {
   let startsAtWord = 0
 
   for (const [position, line] of text.split('\n').entries()) {
-    const wordCount = countWords([line])
+    const wordCount = countSpokenWords(line)
 
     if (wordCount > 0) {
       paragraphs.push({
@@ -69,6 +75,26 @@ export function splitParagraphs(text: string): PromptParagraph[] {
   }
 
   return paragraphs
+}
+
+// What is already read and stays the same keeps the place. A change above the
+// place goes back to where it begins, so another text starts at its beginning.
+export function findPlaceInNewText({
+  place,
+  paragraphsBefore,
+  paragraphs,
+}: TextChange): number {
+  let unchangedWords = 0
+
+  for (const [position, paragraph] of paragraphs.entries()) {
+    if (paragraphsBefore[position]?.text != paragraph.text) {
+      break
+    }
+
+    unchangedWords += paragraph.wordCount
+  }
+
+  return Math.min(place, unchangedWords)
 }
 
 export function countAllWords(paragraphs: readonly PromptParagraph[]): number {

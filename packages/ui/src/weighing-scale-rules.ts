@@ -13,9 +13,15 @@ export interface SideTotals {
   end: number
 }
 
+interface NamedWeight {
+  // The id, or its own name for a weight whose id was there before.
+  key: string
+  weight: ScaleWeight
+}
+
 interface WeightMove {
   weights: readonly ScaleWeight[]
-  id: string
+  key: string
   side: ScaleSide
 }
 
@@ -103,20 +109,36 @@ export function pickOtherSide(side: ScaleSide): ScaleSide {
 
 // The moved weight lands on top of its new pile, so it goes to the end of the
 // list.
-export function moveWeight({ weights, id, side }: WeightMove): ScaleWeight[] {
-  const movedWeight = weights.find(function hasId(weight) {
-    return weight.id == id
-  })
+export function moveWeight({ weights, key, side }: WeightMove): ScaleWeight[] {
+  const stayingWeights: ScaleWeight[] = []
+  const movedWeights: ScaleWeight[] = []
 
-  if (movedWeight == null || movedWeight.side == side) {
-    return [...weights]
+  for (const named of nameWeights(weights)) {
+    if (named.key == key && named.weight.side != side) {
+      movedWeights.push({ ...named.weight, side })
+    } else {
+      stayingWeights.push(named.weight)
+    }
   }
 
-  const otherWeights = weights.filter(function isOther(weight) {
-    return weight.id != id
-  })
+  return [...stayingWeights, ...movedWeights]
+}
 
-  return [...otherWeights, { ...movedWeight, side }]
+// A list from outside can have the same id twice, and both weights stay.
+export function nameWeights(weights: readonly ScaleWeight[]): NamedWeight[] {
+  const timesSeen = new Map<string, number>()
+
+  return weights.map(function nameWeight(weight) {
+    const timesBefore = timesSeen.get(weight.id) ?? 0
+
+    timesSeen.set(weight.id, timesBefore + 1)
+
+    if (timesBefore == 0) {
+      return { key: weight.id, weight }
+    }
+
+    return { key: `${weight.id} again ${timesBefore}`, weight }
+  })
 }
 
 // How high each weight stands over its pan: on everything that came before it.
@@ -127,8 +149,8 @@ export function stackPiles({
   const pileHeights = { start: 0, end: 0 }
   const standsAt = new Map<string, number>()
 
-  for (const weight of weights) {
-    standsAt.set(weight.id, pileHeights[weight.side])
+  for (const { key, weight } of nameWeights(weights)) {
+    standsAt.set(key, pileHeights[weight.side])
     pileHeights[weight.side] += heightOf(weight)
   }
 

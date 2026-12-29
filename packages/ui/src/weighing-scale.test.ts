@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   findHeavierSide,
   moveWeight,
+  nameWeights,
   readLead,
   readSideOfKey,
   readTip,
@@ -96,7 +97,7 @@ describe('moving a weight', function describeMoves() {
   ]
 
   test('takes it off one side and puts it on top of the other', function landsOnTop() {
-    const moved = moveWeight({ weights, id: 'rent', side: 'end' })
+    const moved = moveWeight({ weights, key: 'rent', side: 'end' })
     const standsAt = stackPiles({ weights: moved, heightOf: () => 10 })
 
     expect(sumSides(moved)).toEqual({ start: 1, end: 5 })
@@ -106,7 +107,21 @@ describe('moving a weight', function describeMoves() {
   })
 
   test('changes nothing when it is already there', function staysThere() {
-    expect(moveWeight({ weights, id: 'rent', side: 'start' })).toEqual(weights)
+    expect(moveWeight({ weights, key: 'rent', side: 'start' })).toEqual(weights)
+  })
+
+  test('two weights with the same id are both kept, and only one moves', function keepsTwins() {
+    const twins = [
+      weigh('coffee', 2, 'start'),
+      weigh('coffee', 3, 'start'),
+      weigh('tea', 1, 'end'),
+    ]
+    const [, secondCoffee] = nameWeights(twins)
+    const key = secondCoffee?.key ?? ''
+    const moved = moveWeight({ weights: twins, key, side: 'end' })
+
+    expect(moved).toHaveLength(3)
+    expect(sumSides(moved)).toEqual({ start: 2, end: 4 })
   })
 
   test('an arrow key points at the pan, also from right to left', function followsArrow() {
