@@ -1,0 +1,197 @@
+{
+  "title": "Step tray",
+  "description": "One tray for a task of several steps. It grows and shrinks to fit each step, and its button says what comes next.",
+  "showcase": {
+    "order": "Order 3127",
+    "arrived": "Linen shirt, arrived on Tuesday",
+    "trigger": "Return it",
+    "returned": "On its way back. $48.00 follows within 3 days.",
+    "again": "Undo the return",
+    "reasonTitle": "What was wrong",
+    "reasonButton": "Next",
+    "reasons": ["Too small", "Too large", "Not my colour"],
+    "placeTitle": "Drop it at Rosa's Kiosk",
+    "placeText": "Dock Street 14, open until 21:00. No label needed.",
+    "placeButton": "That works",
+    "checkTitle": "Ready to go back",
+    "checkButton": "Return for $48.00",
+    "reasonLabel": "Reason",
+    "placeLabel": "Drop-off",
+    "placeShort": "Rosa's Kiosk",
+    "refundLabel": "Refund",
+    "refund": "$48.00"
+  },
+  "sample": {
+    "steps": [
+      {
+        "id": "pick",
+        "title": "Pick a day",
+        "description": "Any day this week",
+        "buttonLabel": "Next"
+      },
+      { "id": "book", "title": "Book Thursday", "buttonLabel": "Book" }
+    ]
+  },
+  "stepsTitle": "Steps",
+  "stepsNote": "Each step is as high as its words and content. Back stands at the start from the second step on.",
+  "flowName": "In the page",
+  "flowApi": "layout=\"page\"",
+  "flowSteps": [
+    {
+      "id": "pause",
+      "title": "Pause deliveries",
+      "description": "Your box stays with the farm until you come back. Nothing is charged in the meantime, and your place on the round is kept.",
+      "buttonLabel": "Choose dates"
+    },
+    {
+      "id": "dates",
+      "title": "3 to 17 August",
+      "description": "Two boxes skipped",
+      "buttonLabel": "Pause deliveries"
+    }
+  ],
+  "windowName": "Over the app",
+  "windowApi": "layout=\"window\"",
+  "windowTrigger": "Pause deliveries",
+  "dangerName": "Destructive end",
+  "dangerApi": "variant: 'destructive'",
+  "dangerSteps": [
+    {
+      "id": "check",
+      "title": "Close the shared album",
+      "description": "Six people can still see it",
+      "buttonLabel": "Continue"
+    },
+    {
+      "id": "close",
+      "title": "This cannot be undone",
+      "description": "All 214 photos leave everybody's phone.",
+      "buttonLabel": "Close the album",
+      "variant": "destructive"
+    }
+  ],
+  "longName": "Long words",
+  "longApi": "steps={longSteps}",
+  "longSteps": [
+    {
+      "id": "long",
+      "title": "Tell the housing association about the broken lift in both stairwells",
+      "description": "They answer within two working days, also during the holidays, and send a copy to the caretaker of your building.",
+      "buttonLabel": "Write to the association"
+    },
+    { "id": "sent", "title": "Sent", "buttonLabel": "Done" }
+  ],
+  "stateTitle": "State",
+  "stateNote": "A step that is not ready keeps its button off, and one that waits shows it.",
+  "notReadyName": "Not ready",
+  "notReadyApi": "ready: false",
+  "notReadySteps": [
+    {
+      "id": "name",
+      "title": "Name your greenhouse",
+      "description": "A name is still missing",
+      "buttonLabel": "Next",
+      "ready": false
+    },
+    { "id": "done", "title": "Done", "buttonLabel": "Open it" }
+  ],
+  "waitingName": "Waiting",
+  "waitingApi": "waiting: true",
+  "waitingSteps": [
+    { "id": "seat", "title": "Pick a seat", "buttonLabel": "Next" },
+    {
+      "id": "pay",
+      "title": "Seat 14C",
+      "description": "Asking your bank",
+      "buttonLabel": "Pay $72.40",
+      "waiting": true
+    }
+  ],
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlBack": "חזרה",
+  "rtlSteps": [
+    {
+      "id": "day",
+      "title": "באיזה יום",
+      "description": "אפשר לשנות עד יום לפני",
+      "buttonLabel": "הלאה"
+    },
+    {
+      "id": "book",
+      "title": "יום חמישי בעשר",
+      "description": "אצל ד״ר לביא, רחוב הגפן 8",
+      "buttonLabel": "לקבוע תור"
+    }
+  ],
+  "installCommand": "npx touchmade add step-tray",
+  "manualImport": "import { StepTray } from 'touchmade/step-tray'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport { StepTray } from 'touchmade/step-tray'\n\nconst steps = [\n  {\n    id: 'dates',\n    title: 'Pause deliveries',\n    description: 'Your place on the round is kept.',\n    buttonLabel: 'Next',\n  },\n  { id: 'check', title: '3 to 17 August', buttonLabel: 'Pause' },\n]\n\nexport function PauseDeliveries() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function openTray() {\n    setIsOpen(true)\n  }\n\n  function pause() {\n    // Tell your server.\n  }\n\n  return (\n    <>\n      <Button label=\"Pause\" onPress={openTray} />\n      <StepTray\n        onFinish={pause}\n        onOpenChange={setIsOpen}\n        open={isOpen}\n        steps={steps}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "steps",
+      "kind": "StepTrayStep[]",
+      "notes": "Each step has an id, a title and a buttonLabel. A description, content, variant, ready and waiting are up to you. Required."
+    },
+    {
+      "name": "step",
+      "kind": "string",
+      "notes": "The id of the step that shows, when your app decides."
+    },
+    {
+      "name": "defaultStep",
+      "kind": "string",
+      "notes": "The step it opens with every time, when the tray keeps it. Default is the first."
+    },
+    {
+      "name": "onStepChange",
+      "kind": "(stepId: string) => void",
+      "notes": "Runs when a person goes on or back."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs when the button of the last step is pressed. A tray over the app has closed itself then."
+    },
+    {
+      "name": "layout",
+      "kind": "'window' | 'page'",
+      "notes": "Over the dimmed app, or standing in the page like a card. Default window."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the tray is over the app, when your app keeps it."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts open, when the tray keeps it. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when it closes: by the cross, a press beside it, a pull down, Escape or the last step."
+    },
+    {
+      "name": "backLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the arrow. Default Back."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the cross. Default Close."
+    },
+    {
+      "name": "bottomInset",
+      "kind": "number",
+      "notes": "Room for the home indicator of the phone. Default 0."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

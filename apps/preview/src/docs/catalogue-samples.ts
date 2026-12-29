@@ -86,6 +86,7 @@ import { DocumentViewerSample } from './samples/document-viewer-sample'
 import { DotGlobeSample } from './samples/dot-globe-sample'
 import { DotSample } from './samples/dot-sample'
 import { DoubleTapLikeSample } from './samples/double-tap-like-sample'
+import { DropToAddSample } from './samples/drop-to-add-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EclipseSample } from './samples/eclipse-sample'
 import { EditProfileScreenSample } from './samples/edit-profile-screen-sample'
@@ -118,6 +119,7 @@ import { FlyingProgressSample } from './samples/flying-progress-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
+import { FrozenCardSample } from './samples/frozen-card-sample'
 import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
 import { GiftCardSample } from './samples/gift-card-sample'
@@ -278,6 +280,7 @@ import { ShareSheetSample } from './samples/share-sheet-sample'
 import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
 import { ShowMoreSample } from './samples/show-more-sample'
+import { ShredderSample } from './samples/shredder-sample'
 import { ShutterWheelSample } from './samples/shutter-wheel-sample'
 import { SidebarSample } from './samples/sidebar-sample'
 import { SignInScreenSample } from './samples/sign-in-screen-sample'
@@ -294,6 +297,7 @@ import { SpinnerSample } from './samples/spinner-sample'
 import { SplitButtonSample } from './samples/split-button-sample'
 import { SplitViewSample } from './samples/split-view-sample'
 import { StackedMeterSample } from './samples/stacked-meter-sample'
+import { StepTraySample } from './samples/step-tray-sample'
 import { StepperSample } from './samples/stepper-sample'
 import { StickerPeelSample } from './samples/sticker-peel-sample'
 import { StoryViewerSample } from './samples/story-viewer-sample'
@@ -334,6 +338,7 @@ import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { TreemapSample } from './samples/treemap-sample'
 import { TrendLineSample } from './samples/trend-line-sample'
+import { TurningMedalSample } from './samples/turning-medal-sample'
 import { TwoFactorScreenSample } from './samples/two-factor-screen-sample'
 import { TypewriterSample } from './samples/typewriter-sample'
 import { TypingDotsSample } from './samples/typing-dots-sample'
@@ -512,6 +517,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/model-selector': ModelSelectorSample,
   '/components/flashcards': FlashcardsSample,
   '/components/interval-timer': IntervalTimerSample,
+  '/components/frozen-card': FrozenCardSample,
+  '/components/shredder': ShredderSample,
+  '/components/turning-medal': TurningMedalSample,
   '/components/location-picker': LocationPickerSample,
   '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,
@@ -536,6 +544,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/share-sheet': ShareSheetSample,
   '/components/selection-bar': SelectionBarSample,
   '/components/reorder-list': ReorderListSample,
+  '/components/drop-to-add': DropToAddSample,
   '/components/streak-map': StreakMapSample,
   '/components/day-agenda': DayAgendaSample,
   '/components/tape-measure': TapeMeasureSample,
@@ -643,6 +652,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/select': SelectSample,
   '/components/separator': SeparatorSample,
   '/components/sheet': SheetSample,
+  '/components/step-tray': StepTraySample,
   '/components/show-more': ShowMoreSample,
   '/components/shimmer-text': ShimmerTextSample,
   '/components/sidebar': SidebarSample,

@@ -84,6 +84,7 @@ import { documentViewerPlayground } from './playgrounds/document-viewer'
 import { dotPlayground } from './playgrounds/dot'
 import { dotGlobePlayground } from './playgrounds/dot-globe'
 import { doubleTapLikePlayground } from './playgrounds/double-tap-like'
+import { dropToAddPlayground } from './playgrounds/drop-to-add'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { eclipsePlayground } from './playgrounds/eclipse'
 import { editProfileScreenPlayground } from './playgrounds/edit-profile-screen'
@@ -116,6 +117,7 @@ import { flyingProgressPlayground } from './playgrounds/flying-progress'
 import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
+import { frozenCardPlayground } from './playgrounds/frozen-card'
 import { funnelChartPlayground } from './playgrounds/funnel-chart'
 import { gaugePlayground } from './playgrounds/gauge'
 import { giftCardPlayground } from './playgrounds/gift-card'
@@ -276,6 +278,7 @@ import { shareSheetPlayground } from './playgrounds/share-sheet'
 import { sheetPlayground } from './playgrounds/sheet'
 import { shimmerTextPlayground } from './playgrounds/shimmer-text'
 import { showMorePlayground } from './playgrounds/show-more'
+import { shredderPlayground } from './playgrounds/shredder'
 import { shutterWheelPlayground } from './playgrounds/shutter-wheel'
 import { sidebarPlayground } from './playgrounds/sidebar'
 import { signInScreenPlayground } from './playgrounds/sign-in-screen'
@@ -292,6 +295,7 @@ import { spinnerPlayground } from './playgrounds/spinner'
 import { splitButtonPlayground } from './playgrounds/split-button'
 import { splitViewPlayground } from './playgrounds/split-view'
 import { stackedMeterPlayground } from './playgrounds/stacked-meter'
+import { stepTrayPlayground } from './playgrounds/step-tray'
 import { stepperPlayground } from './playgrounds/stepper'
 import { stickerPeelPlayground } from './playgrounds/sticker-peel'
 import { storyViewerPlayground } from './playgrounds/story-viewer'
@@ -332,6 +336,7 @@ import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
 import { treemapPlayground } from './playgrounds/treemap'
 import { trendLinePlayground } from './playgrounds/trend-line'
+import { turningMedalPlayground } from './playgrounds/turning-medal'
 import { twoFactorScreenPlayground } from './playgrounds/two-factor-screen'
 import { typewriterPlayground } from './playgrounds/typewriter'
 import { typingDotsPlayground } from './playgrounds/typing-dots'
@@ -534,6 +539,9 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/model-selector': modelSelectorPlayground,
   '/components/flashcards': flashcardsPlayground,
   '/components/interval-timer': intervalTimerPlayground,
+  '/components/frozen-card': frozenCardPlayground,
+  '/components/shredder': shredderPlayground,
+  '/components/turning-medal': turningMedalPlayground,
   '/components/location-picker': locationPickerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,
@@ -610,6 +618,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/rating': ratingPlayground,
   '/components/receipt-printer': receiptPrinterPlayground,
   '/components/reorder-list': reorderListPlayground,
+  '/components/drop-to-add': dropToAddPlayground,
   '/components/resizable': resizablePlayground,
   '/components/savings-jar': savingsJarPlayground,
   '/components/scratch-card': scratchCardPlayground,
@@ -623,6 +632,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/separator': separatorPlayground,
   '/components/share-sheet': shareSheetPlayground,
   '/components/sheet': sheetPlayground,
+  '/components/step-tray': stepTrayPlayground,
   '/components/shimmer-text': shimmerTextPlayground,
   '/components/show-more': showMorePlayground,
   '/components/sidebar': sidebarPlayground,
