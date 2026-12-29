@@ -1,0 +1,353 @@
+import { spawnSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+
+const sourceFolder = fileURLToPath(new URL('..', import.meta.url))
+const commandFile = join(sourceFolder, 'add-component.mjs')
+const kitButton = join(sourceFolder, 'buttons', 'button.tsx')
+
+let workFolder = ''
+let app = ''
+
+beforeEach(function makeApp() {
+  workFolder = realpathSync(mkdtempSync(join(tmpdir(), 'touchmade-commands-')))
+  app = join(workFolder, 'my-app')
+
+  writeAppFile(
+    'package.json',
+    JSON.stringify({ dependencies: { expo: '~58.1.5' } }),
+  )
+})
+
+afterEach(function removeWorkFolder() {
+  rmSync(workFolder, { recursive: true, force: true })
+})
+
+function writeAppFile(path, content) {
+  const file = join(app, path)
+
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, content)
+}
+
+function readAppFile(path) {
+  return readFileSync(join(app, path), 'utf8')
+}
+
+function run(words, folder = app) {
+  return spawnSync(process.execPath, [commandFile, ...words], {
+    cwd: folder,
+    encoding: 'utf8',
+    env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: undefined },
+  })
+}
+
+function listAppFiles() {
+  return readdirSync(app, { recursive: true }).sort()
+}
+
+const BUTTON = 'components/ui/buttons/button.tsx'
+
+// One line of the button, as somebody would change it.
+function changeButton() {
+  const code = readAppFile(BUTTON)
+
+  writeAppFile(BUTTON, `// my own button\n${code}`)
+}
+
+describe('init', function describeInit() {
+  test('a new app with a src folder gets its components there', function savesSrc() {
+    mkdirSync(join(app, 'src'))
+
+    const { status } = run(['init'])
+
+    expect(status).toBe(0)
+    expect(JSON.parse(readAppFile('touchmade.json'))).toEqual({
+      componentsFolder: 'src/components/ui',
+    })
+    expect(existsSync(join(app, 'src/components/ui/design/design.ts'))).toBe(
+      true,
+    )
+  })
+
+  test('the components go to the saved folder, from any folder of the app', function usesSaved() {
+    run(['init', '--path', 'source/kit'])
+    mkdirSync(join(app, 'source/screens'), { recursive: true })
+
+    run(['add', 'button'], join(app, 'source/screens'))
+
+    expect(existsSync(join(app, 'source/kit/buttons/button.tsx'))).toBe(true)
+    expect(existsSync(join(app, 'source/screens/components'))).toBe(false)
+  })
+
+  test('an app that has components already keeps their folder', function keepsFolder() {
+    mkdirSync(join(app, 'src'))
+    run(['add', 'button'])
+
+    run(['init'])
+
+    expect(JSON.parse(readAppFile('touchmade.json'))).toEqual({
+      componentsFolder: 'components/ui',
+    })
+  })
+
+  test('saved settings only change with --force', function asksForForce() {
+    run(['init', '--path', 'first'])
+
+    const secondTry = run(['init', '--path', 'second'])
+
+    expect(secondTry.status).toBe(2)
+    expect(readAppFile('touchmade.json')).toContain('first')
+
+    run(['init', '--path', 'second', '--force'])
+
+    expect(readAppFile('touchmade.json')).toContain('second')
+  })
+
+  test('without an app nothing is written', function refusesOtherFolders() {
+    const emptyFolder = join(workFolder, 'empty')
+
+    mkdirSync(emptyFolder)
+
+    expect(run(['init'], emptyFolder).status).toBe(2)
+    expect(readdirSync(emptyFolder)).toEqual([])
+  })
+
+  test('settings that nobody can read are named, not ignored', function namesBroken() {
+    writeAppFile('touchmade.json', '{ "componentsFolder": ')
+
+    const { status, stderr } = run(['add', 'button'])
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('touchmade.json')
+    expect(existsSync(join(app, 'components'))).toBe(false)
+  })
+})
+
+describe('a folder outside the app', function describeOutside() {
+  test.each([
+    ['by --path', ['add', 'button', '--path', '../other']],
+    ['by init', ['init', '--path', '../other']],
+  ])('is refused when it is named %s', function refuses(_way, words) {
+    const { status, stderr } = run(words)
+
+    expect(status).toBe(2)
+    expect(stderr).toContain('outside this app')
+    expect(existsSync(join(workFolder, 'other'))).toBe(false)
+  })
+
+  test('is refused when touchmade.json names it', function refusesSaved() {
+    writeAppFile('touchmade.json', '{ "componentsFolder": "../other" }')
+
+    expect(run(['add', 'button']).status).toBe(2)
+    expect(existsSync(join(workFolder, 'other'))).toBe(false)
+  })
+
+  test('is refused when a link leads there', function refusesLink() {
+    const otherFolder = join(workFolder, 'other')
+
+    mkdirSync(otherFolder)
+    symlinkSync(otherFolder, join(app, 'shared'))
+
+    expect(run(['add', 'button', '--path', 'shared/ui']).status).toBe(2)
+    expect(readdirSync(otherFolder)).toEqual([])
+  })
+})
+
+describe('looking before you add', function describeLooking() {
+  test.each(['--dry-run', '--diff', '--view'])(
+    '%s writes nothing, even together with --overwrite',
+    function writesNothing(option) {
+      run(['add', 'button'])
+      changeButton()
+
+      const filesBefore = listAppFiles()
+      const buttonBefore = readAppFile(BUTTON)
+
+      const { status } = run(['add', 'button', 'chart', option, '--overwrite'])
+
+      expect(status).toBe(0)
+      expect(listAppFiles()).toEqual(filesBefore)
+      expect(readAppFile(BUTTON)).toBe(buttonBefore)
+    },
+  )
+
+  test('--dry-run names the new files and the ones that stay', function namesFiles() {
+    run(['add', 'button'])
+    changeButton()
+
+    const { stdout } = run(['add', 'button', 'card', '--dry-run'])
+    const [newFiles, keptFiles] = stdout.split('Kept, because')
+
+    expect(newFiles).toContain(join('layout', 'card.tsx'))
+    expect(keptFiles).toContain(join('buttons', 'button.tsx'))
+  })
+
+  test('--diff shows your line, and no line that is the same everywhere', function showsLines() {
+    run(['add', 'button'])
+    changeButton()
+
+    const { stdout } = run(['add', 'button', '--diff'])
+    const changedLines = stdout.split('\n').filter(function isChange(line) {
+      return line.startsWith('- ') && line.includes('is your line') == false
+    })
+
+    expect(changedLines).toEqual(['- // my own button'])
+  })
+
+  test('--diff of one file leaves out the others', function showsOneFile() {
+    run(['add', 'button'])
+    changeButton()
+    writeAppFile('components/ui/design/design.ts', '// my design\n')
+
+    const { stdout } = run(['add', 'button', '--diff', 'buttons/button.tsx'])
+
+    expect(stdout).toContain('- // my own button')
+    expect(stdout).not.toContain('my design')
+  })
+
+  test('--diff counts other formatting as no change of yours', function ignoresFormat() {
+    run(['add', 'button'])
+    writeAppFile(BUTTON, readAppFile(BUTTON).replaceAll("'", '"'))
+
+    const { stdout } = run(['add', 'button', '--diff'])
+
+    expect(stdout).toContain('Only the formatting is different (1)')
+    expect(stdout).not.toContain('\n- ')
+  })
+})
+
+describe('taking the new version', function describeOverwriting() {
+  test('a file you changed stays until you ask', function keepsChange() {
+    run(['add', 'button'])
+    changeButton()
+
+    const { stdout } = run(['add', 'button'])
+
+    expect(readAppFile(BUTTON)).toContain('my own button')
+    expect(stdout).toContain('npx touchmade add button --overwrite')
+    expect(stdout).toContain('npx touchmade add button --diff')
+  })
+
+  test.each(['--overwrite', '-o', '--replace'])(
+    '%s takes the new file',
+    function takesNewFile(option) {
+      run(['add', 'button'])
+      changeButton()
+
+      run(['add', 'button', option])
+
+      expect(readAppFile(BUTTON)).toBe(readFileSync(kitButton, 'utf8'))
+    },
+  )
+
+  test('--all brings every component', function bringsAll() {
+    const { status } = run(['add', '--all'])
+
+    expect(status).toBe(0)
+
+    const { components } = JSON.parse(run(['info', '--json']).stdout)
+    const { total } = JSON.parse(run(['search', '--json']).stdout)
+
+    expect(components).toHaveLength(total)
+    expect(total).toBeGreaterThan(300)
+  }, 30000)
+})
+
+describe('finding out', function describeFindingOut() {
+  test('search finds a component by what it is for', function findsByUse() {
+    const { stdout } = run(['search', 'bedtime'])
+
+    expect(stdout).toContain('day-ring')
+    expect(stdout).not.toContain('button')
+  })
+
+  test('search gives one page after the other', function givesPages() {
+    const all = JSON.parse(run(['search', 'chart', '--json']).stdout)
+    const second = JSON.parse(
+      run(['list', '-q', 'chart', '-l', '1', '-o', '1', '--json']).stdout,
+    )
+
+    expect(second.total).toBe(all.total)
+    expect(second.components).toEqual([all.components[1]])
+  })
+
+  test('search takes the start of a word, not the middle of one', function takesStart() {
+    const { components } = JSON.parse(run(['search', 'ring', '--json']).stdout)
+    const names = components.map(function readName({ name }) {
+      return name
+    })
+
+    expect(names).toContain('day-ring')
+    // Its text says "brings back".
+    expect(names).not.toContain('inbox-screen')
+  })
+
+  test('view shows the code that add would copy', function showsCode() {
+    const { stdout } = run(['view', 'button'])
+
+    expect(stdout).toContain(readFileSync(kitButton, 'utf8'))
+  })
+
+  test('docs leads to the page, also for two components on one page', function leadsToPage() {
+    const { stdout } = run(['docs', 'button', 'rating-badge'])
+
+    expect(stdout).toContain('https://touchmade.dev/components/button')
+    expect(stdout).toContain('https://touchmade.dev/components/rating')
+  })
+
+  test('info names your components and the files you changed', function reports() {
+    run(['add', 'button'])
+    changeButton()
+
+    const report = JSON.parse(run(['info', '--json']).stdout)
+
+    expect(report.components).toContain('button')
+    expect(report.components).not.toContain('chart')
+    expect(report.changedFiles).toEqual([join('buttons', 'button.tsx')])
+    expect(report.packages.expo).toBe('~58.1.5')
+    expect(report.packages['react-native-svg']).toBeNull()
+  })
+})
+
+describe('options of every command', function describeSharedOptions() {
+  test('--cwd works in another folder', function worksElsewhere() {
+    run(['add', 'button', '--cwd', 'my-app'], workFolder)
+
+    expect(existsSync(join(app, BUTTON))).toBe(true)
+  })
+
+  test('--silent prints nothing when it works, and problems still', function staysSilent() {
+    expect(run(['add', 'button', '-s']).stdout).toBe('')
+    expect(run(['add', 'buton', '-s']).stderr).toContain('unknown component')
+  })
+
+  test.each([
+    [['add', 'button', '--path']],
+    [['add', '--kit']],
+    [['add', 'button', '--cwd']],
+    [['search', 'button', '--limit', 'many']],
+    [['add', 'button', '--no-install']],
+    [['info', 'button']],
+    [['constructor']],
+    [[]],
+  ])('%j is refused and writes nothing', function refuses(words) {
+    const filesBefore = listAppFiles()
+
+    expect(run(words).status).toBe(2)
+    expect(listAppFiles()).toEqual(filesBefore)
+  })
+})

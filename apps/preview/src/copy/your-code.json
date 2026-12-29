@@ -7,7 +7,8 @@
     "title": "What lands in your project",
     "lines": [
       "`npx touchmade add button` makes a folder `components/ui` where you're standing and puts {files} files in it. One is the button. The others are small things it leans on, like the text and the way it moves, and your next component uses the same ones. They lie in folders by what they're for, so all buttons are together, and so are all charts.",
-      "It's the TypeScript I wrote, nothing is compiled or squeezed. Read it, and commit it with the rest of your code."
+      "It's the TypeScript I wrote, nothing is compiled or squeezed. Read it, and commit it with the rest of your code.",
+      "Want them in another folder? Run `npx touchmade init --path src/design/kit` once. It saves the folder in `touchmade.json`, and after that every command finds it, wherever in your app you stand."
     ],
     "folder": "components/ui",
     "yourFiles": "The ones you'll open",
@@ -70,17 +71,22 @@
       "changed": {
         "label": "Different file",
         "line": "It stays exactly as it is. The command can't know if you changed it or if it's just from an older version, it only sees that it's different, so it leaves that to you.",
-        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/buttons/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --replace"
+        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/buttons/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --overwrite\nTo see what is different: npx touchmade add button --diff"
+      },
+      "difference": {
+        "label": "With --diff",
+        "line": "It shows the lines and writes nothing. Yours have a minus, the new ones have a plus. So you see if it's your change or mine, before you decide.",
+        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {\n-       height: 56,\n+       height: design.controlHeight,\n        paddingHorizontal: design.buttonPaddingHorizontal,\n      },\n      sizeLarge: {\n\nNothing was written."
       },
       "replace": {
-        "label": "With --replace",
+        "label": "With --overwrite",
         "line": "Now it takes the new version of every file this component uses, also the ones you changed. Your commit from before still has your lines.",
-        "output": "$ npx touchmade@latest add button --replace\nsrc/components/ui/buttons/button.tsx"
+        "output": "$ npx touchmade@latest add button --overwrite\nsrc/components/ui/buttons/button.tsx"
       }
     },
     "after": [
       "Then look at `git diff`. If you had changed a line, you see it there in red, and you put it back or decide that you don't need it any more.",
-      "One thing to know: components share files. If you add a new screen next to files from an older version and keep the old ones, TypeScript can tell you that a setting like `placement` doesn't exist. Then a shared file is too old for the new screen. Run the command with `--replace` and it's gone.",
+      "One thing to know: components share files. If you add a new screen next to files from an older version and keep the old ones, TypeScript can tell you that a setting like `placement` doesn't exist. Then a shared file is too old for the new screen. Run the command with `--overwrite` and it's gone.",
       "Coming from version 3? There all files lay directly in `components/ui`. Run `npx touchmade@latest move` once, before you add anything. It puts them into their folders with every change you made, and corrects the imports in your app."
     ],
     "link": "See what changed in each version"

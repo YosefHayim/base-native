@@ -7,13 +7,14 @@ import { Segments } from '@/docs/component-page/segments'
 import { GuideText } from '@/docs/guide/guide-text'
 import { docsColors, pickCodeFont } from '@/docs/theme/docs-colors'
 
-type UpdateCase = 'missing' | 'changed' | 'replace'
+type UpdateCase = 'missing' | 'changed' | 'difference' | 'replace'
 
 const { cases, chooseLabel } = copy.update
 
 const caseSegments = [
   { name: 'missing', label: cases.missing.label },
   { name: 'changed', label: cases.changed.label },
+  { name: 'difference', label: cases.difference.label },
   { name: 'replace', label: cases.replace.label },
 ] as const
 

@@ -1,0 +1,2522 @@
+[
+  {
+    "name": "sign-in-screen",
+    "title": "Sign in screen",
+    "group": "Screens",
+    "description": "A whole login screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
+    "page": "https://touchmade.dev/components/sign-in-screen"
+  },
+  {
+    "name": "sign-up-screen",
+    "title": "Sign up screen",
+    "group": "Screens",
+    "description": "A new account in three fields. It repairs a mistyped email and shows a good password growing.",
+    "page": "https://touchmade.dev/components/sign-up-screen"
+  },
+  {
+    "name": "forgot-password-screen",
+    "title": "Forgot password screen",
+    "group": "Screens",
+    "description": "Sends a link to choose a new password. It never says whether an account exists, so it tells a stranger nothing.",
+    "page": "https://touchmade.dev/components/forgot-password-screen"
+  },
+  {
+    "name": "email-code-screen",
+    "title": "Email code screen",
+    "group": "Screens",
+    "description": "The code from the email. It fills itself from the message, takes a pasted code and sends by itself when it is complete.",
+    "page": "https://touchmade.dev/components/email-code-screen"
+  },
+  {
+    "name": "new-password-screen",
+    "title": "New password screen",
+    "group": "Screens",
+    "description": "One field instead of two, with the rules in sight and the good news after saving.",
+    "page": "https://touchmade.dev/components/new-password-screen"
+  },
+  {
+    "name": "check-email-screen",
+    "title": "Check email screen",
+    "group": "Screens",
+    "description": "After you sent a link: which email to look for, a way to open the mail app, and another try when nothing comes.",
+    "page": "https://touchmade.dev/components/check-email-screen"
+  },
+  {
+    "name": "unlock-screen",
+    "title": "Unlock screen",
+    "group": "Screens",
+    "description": "Coming back with a face, a fingerprint, a passkey or a PIN. The ring around the person is the lock: it fills with every digit and closes when it is really them.",
+    "page": "https://touchmade.dev/components/unlock-screen"
+  },
+  {
+    "name": "two-factor-screen",
+    "title": "Two-factor screen",
+    "group": "Screens",
+    "description": "Adds a second step to signing in: a passkey, an authenticator app or a text message. A phone can't scan its own screen, so it first asks where the app is. Your server makes and checks every key, the screen only shows them.",
+    "page": "https://touchmade.dev/components/two-factor-screen"
+  },
+  {
+    "name": "identity-check-screen",
+    "title": "Identity check screen",
+    "group": "Screens",
+    "description": "Checks who somebody is with a document and their face. Every picture lands on its own place, and when one comes back, only that one is taken again, with the exact reason beside it.",
+    "page": "https://touchmade.dev/components/identity-check-screen"
+  },
+  {
+    "name": "delete-account-screen",
+    "title": "Delete account screen",
+    "group": "Screens",
+    "description": "Apple wants every app with accounts to let people delete theirs inside the app. This one shows what goes with it: the numbers run down while you hold.",
+    "page": "https://touchmade.dev/components/delete-account-screen"
+  },
+  {
+    "name": "welcome-screen",
+    "title": "Welcome screen",
+    "group": "Screens",
+    "description": "The start of your onboarding, the first thing people see. One to four pages to swipe: the picture stays under the finger and the words follow. Nobody has to read them all, both buttons are always there.",
+    "page": "https://touchmade.dev/components/welcome-screen"
+  },
+  {
+    "name": "questions-screen",
+    "title": "Questions screen",
+    "group": "Screens",
+    "description": "What an app wants to know at the start, one question at a time. Draw a small preview, and people watch their app take shape while they answer.",
+    "page": "https://touchmade.dev/components/questions-screen"
+  },
+  {
+    "name": "ask-permission-screen",
+    "title": "Ask permission screen",
+    "group": "Screens",
+    "description": "Shows what people get before the phone asks them for a permission. For anything but notifications there is only the Continue button, because Apple rejects apps that offer a way around the phone's question.",
+    "page": "https://touchmade.dev/components/ask-permission-screen"
+  },
+  {
+    "name": "privacy-choices-screen",
+    "title": "Privacy choices screen",
+    "group": "Screens",
+    "description": "One switch per purpose in plain words. A line above the buttons names every company that gets something, and changes with each switch, so people see what a yes does before they save it.",
+    "page": "https://touchmade.dev/components/privacy-choices-screen"
+  },
+  {
+    "name": "paywall-screen",
+    "title": "Paywall screen",
+    "group": "Screens",
+    "description": "Plans, a trial and the real days people pay on. It keeps to the store rules: the full price is the clearest thing, with restore, terms and privacy in reach.",
+    "page": "https://touchmade.dev/components/paywall-screen"
+  },
+  {
+    "name": "whats-new-screen",
+    "title": "What's new screen",
+    "group": "Screens",
+    "description": "What changed since the last version. A change can bring the new part itself, working, so people try it before they leave.",
+    "page": "https://touchmade.dev/components/whats-new-screen"
+  },
+  {
+    "name": "dashboard-screen",
+    "title": "Dashboard screen",
+    "group": "Screens",
+    "description": "The first screen of any app. One thing leads and is large, the rest are quiet lines that open in place. Your app chooses the parts and their order.",
+    "page": "https://touchmade.dev/components/dashboard-screen"
+  },
+  {
+    "name": "search-screen",
+    "title": "Search screen",
+    "group": "Screens",
+    "description": "One field that finds everything in your app. When nothing is found, it shows which change does find something, and how much.",
+    "page": "https://touchmade.dev/components/search-screen"
+  },
+  {
+    "name": "notifications-screen",
+    "title": "Notifications screen",
+    "group": "Screens",
+    "description": "Everything that happened, by day. What needs an answer stands first and can be answered in its row, so news never pushes it out of sight.",
+    "page": "https://touchmade.dev/components/notifications-screen"
+  },
+  {
+    "name": "settings-screen",
+    "title": "Settings screen",
+    "group": "Screens",
+    "description": "Every setting as one row of data: switches, choices, links and facts. With nine rows or more a search appears, and it finds the choices inside a row too.",
+    "page": "https://touchmade.dev/components/settings-screen"
+  },
+  {
+    "name": "profile-screen",
+    "title": "Profile screen",
+    "group": "Screens",
+    "description": "A person's own page: picture, name, a few numbers and your sections. While you scroll, the picture gets small and moves into the bar.",
+    "page": "https://touchmade.dev/components/profile-screen"
+  },
+  {
+    "name": "edit-profile-screen",
+    "title": "Edit profile screen",
+    "group": "Screens",
+    "description": "Name, user name, a few words and a picture. It checks the user name while someone types, offers free ones, and asks once before changes get lost.",
+    "page": "https://touchmade.dev/components/edit-profile-screen"
+  },
+  {
+    "name": "invite-screen",
+    "title": "Invite screen",
+    "group": "Screens",
+    "description": "A link to send and a code to say. Friends who join take a seat next to the person who invited them, and one place always stays free.",
+    "page": "https://touchmade.dev/components/invite-screen"
+  },
+  {
+    "name": "feedback-screen",
+    "title": "Feedback screen",
+    "group": "Screens",
+    "description": "How is it going? One face to move and a few words, straight to the people who make the app. For a star rating, use the store's own prompt instead.",
+    "page": "https://touchmade.dev/components/feedback-screen"
+  },
+  {
+    "name": "article-screen",
+    "title": "Article screen",
+    "group": "Screens",
+    "description": "For reading: calm type, the minutes that are left, and letters in the size someone likes. A bigger size never loses their place.",
+    "page": "https://touchmade.dev/components/article-screen"
+  },
+  {
+    "name": "help-screen",
+    "title": "Help screen",
+    "group": "Screens",
+    "description": "Questions and answers with a search. Whoever still needs a person writes to you, and you already know what they looked for and read.",
+    "page": "https://touchmade.dev/components/help-screen"
+  },
+  {
+    "name": "legal-screen",
+    "title": "Legal screen",
+    "group": "Screens",
+    "description": "Terms, a privacy policy, or anything else people agree to. A plain sentence stands above every part, so they know what they agree to. The texts here are examples: a lawyer must replace them before your app goes live.",
+    "page": "https://touchmade.dev/components/legal-screen"
+  },
+  {
+    "name": "inbox-screen",
+    "title": "Inbox screen",
+    "group": "Screens",
+    "description": "Every conversation, the newest first, and one line that brings back whoever has waited the longest.",
+    "page": "https://touchmade.dev/components/inbox-screen"
+  },
+  {
+    "name": "conversation-screen",
+    "title": "Conversation screen",
+    "group": "Screens",
+    "description": "One conversation: days, answers, what failed and what is new. Reading further up, the way down tells you what the newest message says.",
+    "page": "https://touchmade.dev/components/conversation-screen"
+  },
+  {
+    "name": "incoming-call-screen",
+    "title": "Incoming call screen",
+    "group": "Screens",
+    "description": "Somebody calls. Accept, decline, answer with a message, or make it quiet without hanging up on them.",
+    "page": "https://touchmade.dev/components/incoming-call-screen"
+  },
+  {
+    "name": "call-screen",
+    "title": "Call screen",
+    "group": "Screens",
+    "description": "A voice or video call that says whose line is weak, notices when you talk while muted, and folds into a small window over your app.",
+    "page": "https://touchmade.dev/components/call-screen"
+  },
+  {
+    "name": "cart-screen",
+    "title": "Cart screen",
+    "group": "Screens",
+    "description": "What somebody is about to buy. Remove a thing and get it back, keep it for later, add a coupon, and see what sold out meanwhile.",
+    "page": "https://touchmade.dev/components/cart-screen"
+  },
+  {
+    "name": "checkout-screen",
+    "title": "Checkout screen",
+    "group": "Screens",
+    "description": "Where it goes, how it gets there, how it's paid. The button says the exact amount, and nobody pays twice, even when the connection breaks in the middle.",
+    "page": "https://touchmade.dev/components/checkout-screen"
+  },
+  {
+    "name": "order-tracking-screen",
+    "title": "Order tracking screen",
+    "group": "Screens",
+    "description": "When it comes, where it is, and who brings it. When the day changes, the old one stays visible, with the reason beside it.",
+    "page": "https://touchmade.dev/components/order-tracking-screen"
+  },
+  {
+    "name": "success-screen",
+    "title": "Success screen",
+    "group": "Screens",
+    "description": "The moment after something worked: paid, booked or sent. It says so, shows the facts people want to keep, and leads on.",
+    "page": "https://touchmade.dev/components/success-screen"
+  },
+  {
+    "name": "problem-screen",
+    "title": "Problem screen",
+    "group": "Screens",
+    "description": "One screen for everything that goes wrong: no network, an old version, maintenance, a missing page or a broken server. Each says what to do next.",
+    "page": "https://touchmade.dev/components/problem-screen"
+  },
+  {
+    "name": "button",
+    "title": "Button",
+    "group": "Actions",
+    "description": "Something you press to do an action, in six looks and eight sizes.",
+    "page": "https://touchmade.dev/components/button"
+  },
+  {
+    "name": "button-group",
+    "title": "Button group",
+    "group": "Actions",
+    "description": "Buttons joined into one piece. Use it for actions that belong together, like zoom out and zoom in.",
+    "page": "https://touchmade.dev/components/button-group"
+  },
+  {
+    "name": "floating-button",
+    "title": "Floating button",
+    "group": "Actions",
+    "description": "A main button that stays at the bottom of the screen. Use it for the one thing a page asks you to do, with a quieter second choice if needed.",
+    "page": "https://touchmade.dev/components/floating-button"
+  },
+  {
+    "name": "speed-dial",
+    "title": "Speed dial",
+    "group": "Actions",
+    "description": "A round button that opens a few related actions. Use it when a screen has several ways to add something.",
+    "page": "https://touchmade.dev/components/speed-dial"
+  },
+  {
+    "name": "confirm-slider",
+    "title": "Confirm slider",
+    "group": "Actions",
+    "description": "A slide to confirm button, for things that must not happen by accident. One version slides to the end or is pressed twice, the other is held until it is full.",
+    "page": "https://touchmade.dev/components/confirm-slider"
+  },
+  {
+    "name": "toggle",
+    "title": "Toggle",
+    "group": "Actions",
+    "description": "A button that stays on or off. Use it for something you switch in place, like bold text.",
+    "page": "https://touchmade.dev/components/toggle"
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle group",
+    "group": "Actions",
+    "description": "A row of choices that stay pressed. Use it to pick one option, or several, like days of the week.",
+    "page": "https://touchmade.dev/components/toggle-group"
+  },
+  {
+    "name": "theme-toggle",
+    "title": "Theme toggle",
+    "group": "Actions",
+    "description": "A sun that turns into a moon. The new theme spreads over the whole screen in one of 29 ways, or a small scene brings it.",
+    "page": "https://touchmade.dev/components/theme-toggle"
+  },
+  {
+    "name": "copy-button",
+    "title": "Copy button",
+    "group": "Actions",
+    "description": "Copies a text and says so with a check for two seconds. On a phone your app does the copying in onCopy, because React Native has no clipboard of its own.",
+    "page": "https://touchmade.dev/components/copy-button"
+  },
+  {
+    "name": "utility-buttons",
+    "title": "Utility buttons",
+    "group": "Actions",
+    "description": "Small icon buttons for everyday actions. Use them for copy, edit, more and close, where a word would take too much room.",
+    "page": "https://touchmade.dev/components/utility-buttons"
+  },
+  {
+    "name": "social-button",
+    "title": "Social button",
+    "group": "Actions",
+    "description": "Buttons with a service's logo. Use them to sign in or share with Google, Apple and nineteen others. Each one has its own way to wait.",
+    "page": "https://touchmade.dev/components/social-button"
+  },
+  {
+    "name": "mobile-app-store-buttons",
+    "title": "App store buttons",
+    "group": "Actions",
+    "description": "Buttons that open your app's page in four app stores. They are drawn close to the badges of the stores, but they are not the official ones.",
+    "page": "https://touchmade.dev/components/mobile-app-store-buttons"
+  },
+  {
+    "name": "play-button",
+    "title": "Play button",
+    "group": "Actions",
+    "description": "A round button that starts or pauses. Use it for sound or video.",
+    "page": "https://touchmade.dev/components/play-button"
+  },
+  {
+    "name": "undo-button",
+    "title": "Undo button",
+    "group": "Actions",
+    "description": "A button that counts down before it acts, so a second press takes it back.",
+    "page": "https://touchmade.dev/components/undo-button"
+  },
+  {
+    "name": "thumb-menu",
+    "title": "Thumb menu",
+    "group": "Actions",
+    "description": "Hold anywhere and the actions fan out around your thumb.",
+    "page": "https://touchmade.dev/components/thumb-menu"
+  },
+  {
+    "name": "selection-bar",
+    "title": "Selection bar",
+    "group": "Actions",
+    "description": "Select a few things and a bar comes up with what you can do to all of them. The list makes room for it, so the last row stays in reach.",
+    "page": "https://touchmade.dev/components/selection-bar"
+  },
+  {
+    "name": "split-button",
+    "title": "Split button",
+    "group": "Actions",
+    "description": "The main action, with its other choices beside it in one body. The menu grows out of the arrow.",
+    "page": "https://touchmade.dev/components/split-button"
+  },
+  {
+    "name": "morph-button",
+    "title": "Morph button",
+    "group": "Actions",
+    "description": "The button itself becomes its menu, a small form or a question, and goes back into its shape. Its words stay in sight and turn into the title.",
+    "page": "https://touchmade.dev/components/morph-button"
+  },
+  {
+    "name": "floating-toolbar",
+    "title": "Floating toolbar",
+    "group": "Actions",
+    "description": "Tools in a pill over the content. It closes around the chosen tool while you read on, and grows when there are more tools than room.",
+    "page": "https://touchmade.dev/components/floating-toolbar"
+  },
+  {
+    "name": "floating-bubble",
+    "title": "Floating bubble",
+    "group": "Actions",
+    "description": "A bubble that stays over the app. Drag it anywhere and it settles at the nearest side, or throw it onto the cross to take it away.",
+    "page": "https://touchmade.dev/components/floating-bubble"
+  },
+  {
+    "name": "buy-bar",
+    "title": "Buy bar",
+    "group": "Actions",
+    "description": "Price, amount and the button to buy, always at the thumb. It stops at the stock and at the limit of a customer, and says why.",
+    "page": "https://touchmade.dev/components/buy-bar"
+  },
+  {
+    "name": "text-field",
+    "title": "Text field",
+    "group": "Forms",
+    "description": "A labeled field with a kind: text, email, password, number, telephone, or url. Invalid uses the destructive border. The ring shows while it is focused.",
+    "page": "https://touchmade.dev/components/text-field"
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "group": "Forms",
+    "description": "A multiline field for a longer message.",
+    "page": "https://touchmade.dev/components/textarea"
+  },
+  {
+    "name": "search-bar",
+    "title": "Search bar",
+    "group": "Forms",
+    "description": "A search field for the top of a screen. A clear button appears with the first letter, and Cancel slides in while a person is searching.",
+    "page": "https://touchmade.dev/components/search-bar"
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "group": "Forms",
+    "description": "An on and off toggle for a setting that takes effect as soon as you press it, looking the same on every phone.",
+    "page": "https://touchmade.dev/components/switch"
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "group": "Forms",
+    "description": "A small square you press to tick or untick a choice, which can also show that only some items are ticked.",
+    "page": "https://touchmade.dev/components/checkbox"
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio group",
+    "group": "Forms",
+    "description": "One choice stays selected. Press another choice to move the mark.",
+    "page": "https://touchmade.dev/components/radio-group"
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "group": "Forms",
+    "description": "A list that opens from a trigger. The chosen label stays on the trigger.",
+    "page": "https://touchmade.dev/components/select"
+  },
+  {
+    "name": "native-select",
+    "title": "Native select",
+    "group": "Forms",
+    "description": "A press opens a list. The chosen label stays on the trigger.",
+    "page": "https://touchmade.dev/components/native-select"
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "group": "Forms",
+    "description": "Type to filter the list, then pick a row. The trigger keeps that label, and a word that matches nothing shows the empty line.",
+    "page": "https://touchmade.dev/components/combobox"
+  },
+  {
+    "name": "tags-input",
+    "title": "Tags input",
+    "group": "Forms",
+    "description": "A field that turns each typed word into a tag. Use it for search words, people to invite or anything else that is a short list.",
+    "page": "https://touchmade.dev/components/tags-input"
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "group": "Forms",
+    "description": "A thumb you drag along a track between a minimum and a maximum. Pass a list of numbers when the slider has more than one thumb.",
+    "page": "https://touchmade.dev/components/slider"
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "group": "Forms",
+    "description": "A month of days. Press its title to jump to another month or year. The arrows turn the page, and a range works the same way.",
+    "page": "https://touchmade.dev/components/calendar"
+  },
+  {
+    "name": "date-picker",
+    "title": "Date picker",
+    "group": "Forms",
+    "description": "Pick one day, a day with a time, or a span. Presets fill a span. A month can stand on its own or sit in a card.",
+    "page": "https://touchmade.dev/components/date-picker"
+  },
+  {
+    "name": "wheel-picker",
+    "title": "Wheel picker",
+    "group": "Forms",
+    "description": "One or more snapping columns. Confirm returns the pick. Cancel closes without confirming.",
+    "page": "https://touchmade.dev/components/wheel-picker"
+  },
+  {
+    "name": "input-group",
+    "title": "Input group",
+    "group": "Forms",
+    "description": "A field with an addon at the start, the end, or on its own line. The addon can hold text or a button.",
+    "page": "https://touchmade.dev/components/input-group"
+  },
+  {
+    "name": "input-otp",
+    "title": "Input OTP",
+    "group": "Forms",
+    "description": "A one-time code field split into slots.",
+    "page": "https://touchmade.dev/components/input-otp"
+  },
+  {
+    "name": "number-keypad",
+    "title": "Number keypad",
+    "group": "Forms",
+    "description": "Big number keys on the screen, for amounts of money and for codes. The real keyboard works too.",
+    "page": "https://touchmade.dev/components/number-keypad"
+  },
+  {
+    "name": "masked-field",
+    "title": "Masked field",
+    "group": "Forms",
+    "description": "A field that adds phone, date, and card marks as you type.",
+    "page": "https://touchmade.dev/components/masked-field"
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "group": "Forms",
+    "description": "The layout around a control: a label, a short note, and an error.",
+    "page": "https://touchmade.dev/components/field"
+  },
+  {
+    "name": "label",
+    "title": "Label",
+    "group": "Forms",
+    "description": "A caption that names a control.",
+    "page": "https://touchmade.dev/components/label"
+  },
+  {
+    "name": "form",
+    "title": "Form",
+    "group": "Forms",
+    "description": "A label, a text field, a short note, and an error.",
+    "page": "https://touchmade.dev/components/form"
+  },
+  {
+    "name": "file-upload",
+    "title": "File upload",
+    "group": "Forms",
+    "description": "A row that adds a file, and the chosen files. The line under each one shows how far it has arrived.",
+    "page": "https://touchmade.dev/components/file-upload"
+  },
+  {
+    "name": "image-picker",
+    "title": "Image picker",
+    "group": "Forms",
+    "description": "Choose a photo and see it in five strengths side by side. Press the part that looks right, then slide on the photo for the last bit.",
+    "page": "https://touchmade.dev/components/image-picker"
+  },
+  {
+    "name": "signature-pad",
+    "title": "Signature pad",
+    "group": "Forms",
+    "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture. If the page around it still scrolls while someone signs, stop it from onStrokeStart to onStrokeEnd.",
+    "page": "https://touchmade.dev/components/signature-pad"
+  },
+  {
+    "name": "color-picker",
+    "title": "Color picker",
+    "group": "Forms",
+    "description": "Press a swatch, move hue or alpha, and read the color as hex, rgb, or hsl.",
+    "page": "https://touchmade.dev/components/color-picker"
+  },
+  {
+    "name": "gradient-picker",
+    "title": "Gradient picker",
+    "group": "Forms",
+    "description": "Colors sit as beads on a thread, right on the gradient. Press the thread for one more, move it along, or pull it off to remove it.",
+    "page": "https://touchmade.dev/components/gradient-picker"
+  },
+  {
+    "name": "rating-stars",
+    "title": "Rating",
+    "group": "Forms",
+    "description": "Stars to read or to give, with halves, and a badge whose wreath lights up as far as the rating goes.",
+    "page": "https://touchmade.dev/components/rating"
+  },
+  {
+    "name": "rating-badge",
+    "title": "Rating",
+    "group": "Forms",
+    "description": "Stars to read or to give, with halves, and a badge whose wreath lights up as far as the rating goes.",
+    "page": "https://touchmade.dev/components/rating"
+  },
+  {
+    "name": "questionnaire",
+    "title": "Questionnaire",
+    "group": "Forms",
+    "description": "One step at a time. The first step is a choice, the second is a short note, and submit replaces next on the last step.",
+    "page": "https://touchmade.dev/components/questionnaire"
+  },
+  {
+    "name": "text-editors",
+    "title": "Text editors",
+    "group": "Forms",
+    "description": "Write headings, bold and slanted words, lists, links and pictures. It is saved as Markdown, a plain text with small signs.",
+    "page": "https://touchmade.dev/components/text-editors"
+  },
+  {
+    "name": "dial",
+    "title": "Dial",
+    "group": "Forms",
+    "description": "A circular slider you turn like a knob, to set a time, a temperature or an amount.",
+    "page": "https://touchmade.dev/components/dial"
+  },
+  {
+    "name": "shutter-wheel",
+    "title": "Shutter wheel",
+    "group": "Forms",
+    "description": "A wheel you turn to set a value, around the button that starts it, like on a camera.",
+    "page": "https://touchmade.dev/components/shutter-wheel"
+  },
+  {
+    "name": "mood-slider",
+    "title": "Mood slider",
+    "group": "Forms",
+    "description": "A face that changes while you slide, to say how something was.",
+    "page": "https://touchmade.dev/components/mood-slider"
+  },
+  {
+    "name": "bill-splitter",
+    "title": "Bill splitter",
+    "group": "Forms",
+    "description": "One bar shared by several people. Drag a border and the shares still add up.",
+    "page": "https://touchmade.dev/components/bill-splitter"
+  },
+  {
+    "name": "time-zone-ribbon",
+    "title": "Time zone ribbon",
+    "group": "Forms",
+    "description": "Slide one line through the day of several cities to find an hour that suits all.",
+    "page": "https://touchmade.dev/components/time-zone-ribbon"
+  },
+  {
+    "name": "price-tug",
+    "title": "Price tug",
+    "group": "Forms",
+    "description": "Your offer against theirs on one rope. Pull it to find the price between.",
+    "page": "https://touchmade.dev/components/price-tug"
+  },
+  {
+    "name": "tape-measure",
+    "title": "Tape measure",
+    "group": "Forms",
+    "description": "A ruler picker you pull like a tape, to set a height, a weight or any length.",
+    "page": "https://touchmade.dev/components/tape-measure"
+  },
+  {
+    "name": "day-ring",
+    "title": "Day ring",
+    "group": "Forms",
+    "description": "A day as a ring with two ends you drag, from bedtime to waking up.",
+    "page": "https://touchmade.dev/components/day-ring"
+  },
+  {
+    "name": "seat-map",
+    "title": "Seat map",
+    "group": "Forms",
+    "description": "Pick places in a hall, a cinema or a plane, alone or together.",
+    "page": "https://touchmade.dev/components/seat-map"
+  },
+  {
+    "name": "pill-pack",
+    "title": "Pill pack",
+    "group": "Forms",
+    "description": "A blister pack you press pill by pill. One look tells which days are done.",
+    "page": "https://touchmade.dev/components/pill-pack"
+  },
+  {
+    "name": "body-map",
+    "title": "Body map",
+    "group": "Forms",
+    "description": "A body highlighter for pain and training. Press where it hurts or what you trained, on the front and the back.",
+    "page": "https://touchmade.dev/components/body-map"
+  },
+  {
+    "name": "radio-tuner",
+    "title": "Radio tuner",
+    "group": "Forms",
+    "description": "A lit scale that runs behind a still needle. Near a station it pulls softly, and the name comes out of the noise.",
+    "page": "https://touchmade.dev/components/radio-tuner"
+  },
+  {
+    "name": "floor-plan",
+    "title": "Floor plan",
+    "group": "Forms",
+    "description": "A home, an office or a restaurant from above. Press a room to turn on its light, or a table to choose it.",
+    "page": "https://touchmade.dev/components/floor-plan"
+  },
+  {
+    "name": "choice-card",
+    "title": "Choice card",
+    "group": "Forms",
+    "description": "Pick a plan or an option by pressing its whole card.",
+    "page": "https://touchmade.dev/components/choice-card"
+  },
+  {
+    "name": "password-field",
+    "title": "Password field",
+    "group": "Forms",
+    "description": "Show and hide the password, see its strength, and watch your rules tick off.",
+    "page": "https://touchmade.dev/components/password-field"
+  },
+  {
+    "name": "cascade-picker",
+    "title": "Cascade picker",
+    "group": "Forms",
+    "description": "Choose step by step, such as a district, then a city, then an area.",
+    "page": "https://touchmade.dev/components/cascade-picker"
+  },
+  {
+    "name": "category-tree",
+    "title": "Category tree",
+    "group": "Forms",
+    "description": "Categories inside categories, to open, close and pick. A parent that is picked in part says how much, and the arrow keys walk the tree.",
+    "page": "https://touchmade.dev/components/category-tree"
+  },
+  {
+    "name": "emoji-picker",
+    "title": "Emoji picker",
+    "group": "Forms",
+    "description": "Find an emoji by group or by word. The ones you used last come first.",
+    "page": "https://touchmade.dev/components/emoji-picker"
+  },
+  {
+    "name": "week-strip",
+    "title": "Week strip",
+    "group": "Forms",
+    "description": "One week in a row. Swipe for the next, press a day, and the mark slides to it.",
+    "page": "https://touchmade.dev/components/week-strip"
+  },
+  {
+    "name": "price-range",
+    "title": "Price range",
+    "group": "Forms",
+    "description": "A price range slider under a picture of all the prices, so nobody picks an empty range. Drag an end, drag the middle, or type the price.",
+    "page": "https://touchmade.dev/components/price-range"
+  },
+  {
+    "name": "keyboard-form",
+    "title": "Keyboard form",
+    "group": "Forms",
+    "description": "A form that keeps the field you type in, and its error, above the keyboard. A bar goes to the next field, back, or closes the keyboard.",
+    "page": "https://touchmade.dev/components/keyboard-form"
+  },
+  {
+    "name": "number-field",
+    "title": "Number field",
+    "group": "Forms",
+    "description": "A number to type, or to change with minus and plus. Hold them to go faster.",
+    "page": "https://touchmade.dev/components/number-field"
+  },
+  {
+    "name": "money-field",
+    "title": "Money field",
+    "group": "Forms",
+    "description": "An amount that is formatted while you type it, with the currency where its country puts it. Your app gets whole cents.",
+    "page": "https://touchmade.dev/components/money-field"
+  },
+  {
+    "name": "phone-field",
+    "title": "Phone field",
+    "group": "Forms",
+    "description": "A phone number input with its country. It groups the digits as that country does, and understands a pasted +49 151 12345678.",
+    "page": "https://touchmade.dev/components/phone-field"
+  },
+  {
+    "name": "multi-select",
+    "title": "Multi select",
+    "group": "Forms",
+    "description": "Several from a list, shown as chips that fold to one number when the row is full. With search, groups, select all and a limit.",
+    "page": "https://touchmade.dev/components/multi-select"
+  },
+  {
+    "name": "time-picker",
+    "title": "Time picker",
+    "group": "Forms",
+    "description": "Type 930 or 2pm, or turn the wheels. Shows 12 or 24 hours the way the reader’s country does.",
+    "page": "https://touchmade.dev/components/time-picker"
+  },
+  {
+    "name": "editable-text",
+    "title": "Editable text",
+    "group": "Forms",
+    "description": "Press a text and change it right there. Nothing moves, the cursor stands where you pressed, and it saves when you leave.",
+    "page": "https://touchmade.dev/components/editable-text"
+  },
+  {
+    "name": "address-search",
+    "title": "Address search",
+    "group": "Forms",
+    "description": "Type a few words, choose the address, and correct it in ordinary fields. An apartment typed into the search is kept, and entering it by hand is always one press away.",
+    "page": "https://touchmade.dev/components/address-search"
+  },
+  {
+    "name": "coupon-field",
+    "title": "Coupon field",
+    "group": "Forms",
+    "description": "Checks a code with your server, says what it saves, and says why when it does not work. Remove puts the code back in the field, so a slip costs one press.",
+    "page": "https://touchmade.dev/components/coupon-field"
+  },
+  {
+    "name": "saved-cards",
+    "title": "Saved cards",
+    "group": "Forms",
+    "description": "Choose the card that pays, in the color of the real one. A removed card can be brought back, and no other card is chosen in its place by itself.",
+    "page": "https://touchmade.dev/components/saved-cards"
+  },
+  {
+    "name": "address-book",
+    "title": "Address book",
+    "group": "Forms",
+    "description": "Saved addresses to pick, change and remove, each written as its own country writes it. There is always one default.",
+    "page": "https://touchmade.dev/components/address-book"
+  },
+  {
+    "name": "coupon-wallet",
+    "title": "Coupon wallet",
+    "group": "Forms",
+    "description": "Coupons to look through and use, the one that ends first on top. One that doesn’t work says why, or how much the order still needs.",
+    "page": "https://touchmade.dev/components/coupon-wallet"
+  },
+  {
+    "name": "chip-group",
+    "title": "Chip group",
+    "group": "Forms",
+    "description": "Pick one or several from a set of chips that wrap or scroll. A chip stays as wide when it is chosen, so nothing moves under your finger.",
+    "page": "https://touchmade.dev/components/chip-group"
+  },
+  {
+    "name": "bubble-choice",
+    "title": "Bubble choice",
+    "group": "Forms",
+    "description": "Pick what you like from bubbles that float. A picked one grows and pushes the others gently aside, and none ever covers another or leaves the box.",
+    "page": "https://touchmade.dev/components/bubble-choice"
+  },
+  {
+    "name": "time-slots",
+    "title": "Time slots",
+    "group": "Forms",
+    "description": "Choose a day, then a free time. The marks under a day say whether the morning, afternoon or evening still has room.",
+    "page": "https://touchmade.dev/components/time-slots"
+  },
+  {
+    "name": "weekly-hours",
+    "title": "Weekly hours",
+    "group": "Forms",
+    "description": "When a salon, clinic or café is open. Breaks, nights past midnight and copying a day to others are built in, and customers read the same week.",
+    "page": "https://touchmade.dev/components/weekly-hours"
+  },
+  {
+    "name": "month-picker",
+    "title": "Month picker",
+    "group": "Forms",
+    "description": "Choose a month, a span of months or a year. A span shows where it would end before the last month is pressed.",
+    "page": "https://touchmade.dev/components/month-picker"
+  },
+  {
+    "name": "language-picker",
+    "title": "Language picker",
+    "group": "Forms",
+    "description": "Every language in its own words, the phone's one first. The button and the small page show the chosen language before anything changes.",
+    "page": "https://touchmade.dev/components/language-picker"
+  },
+  {
+    "name": "location-picker",
+    "title": "Location picker",
+    "group": "Forms",
+    "description": "The map moves under a pin that stays in the middle. The pin lifts while you look around, lands where you stop and tells you the address.",
+    "page": "https://touchmade.dev/components/location-picker"
+  },
+  {
+    "name": "product-options",
+    "title": "Product options",
+    "group": "Forms",
+    "description": "Color, size and material of one product. What can't be had together stays in sight, says why, and offers the nearest one that can. The price and the picture follow.",
+    "page": "https://touchmade.dev/components/product-options"
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "group": "Navigation",
+    "description": "One page at a time. The open tab is open towards its page, so the two read as one sheet.",
+    "page": "https://touchmade.dev/components/tabs"
+  },
+  {
+    "name": "tab-bar",
+    "title": "Tab bar",
+    "group": "Navigation",
+    "description": "Navigation tabs at the bottom of the page. One tab is active. A tab may show a count or a dot.",
+    "page": "https://touchmade.dev/components/tab-bar"
+  },
+  {
+    "name": "nav-bar",
+    "title": "Nav bar",
+    "group": "Navigation",
+    "description": "A screen top bar with a centered title. Back and one trailing control can be left off. A large title can shrink into it while the page scrolls.",
+    "page": "https://touchmade.dev/components/nav-bar"
+  },
+  {
+    "name": "app-bar",
+    "title": "App bar",
+    "group": "Navigation",
+    "description": "A title and up to four commands, at the top or the bottom of the screen. For going back, use the nav bar.",
+    "page": "https://touchmade.dev/components/app-bar"
+  },
+  {
+    "name": "menu-button",
+    "title": "Menu button",
+    "group": "Navigation",
+    "description": "Three lines that are one thread. Press them and the thread runs out, becomes the edge of the menu, and its two ends cross in the button.",
+    "page": "https://touchmade.dev/components/menu-button"
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "group": "Navigation",
+    "description": "A column of pages beside the screen. The trigger collapses it, and on a phone it opens over the page.",
+    "page": "https://touchmade.dev/components/sidebar"
+  },
+  {
+    "name": "header-navigation",
+    "title": "Header navigation",
+    "group": "Navigation",
+    "description": "The bar at the top of a site or app, with its name, main sections and key actions. Use it to show people where they are and let them move around.",
+    "page": "https://touchmade.dev/components/header-navigation"
+  },
+  {
+    "name": "navigation-menu",
+    "title": "Navigation menu",
+    "group": "Navigation",
+    "description": "Headings that open a short list of links. Use it when a site has more pages than fit in one row.",
+    "page": "https://touchmade.dev/components/navigation-menu"
+  },
+  {
+    "name": "menubar",
+    "title": "Menubar",
+    "group": "Navigation",
+    "description": "A row of menus, like the one at the top of a desktop app. Use it to keep many actions and settings close without filling the screen.",
+    "page": "https://touchmade.dev/components/menubar"
+  },
+  {
+    "name": "command",
+    "title": "Command",
+    "group": "Navigation",
+    "description": "A list you search by typing. Use it when there are too many choices or actions to scan by eye.",
+    "page": "https://touchmade.dev/components/command"
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "group": "Navigation",
+    "description": "The way to this page, always on one line. Pages that don't fit fold into a small pile at the start, and a press opens the whole way down.",
+    "page": "https://touchmade.dev/components/breadcrumb"
+  },
+  {
+    "name": "text-link",
+    "title": "Text link",
+    "group": "Navigation",
+    "description": "A link inside a sentence. It breaks across lines with the words around it, and an arrow says when it leaves the app.",
+    "page": "https://touchmade.dev/components/text-link"
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "group": "Navigation",
+    "description": "Move through a long list with page numbers, a short page line, or dots.",
+    "page": "https://touchmade.dev/components/pagination"
+  },
+  {
+    "name": "list-footer",
+    "title": "List footer",
+    "group": "Navigation",
+    "description": "The end of a long list. It loads the next page, says when that fails, and says when there is nothing left.",
+    "page": "https://touchmade.dev/components/list-footer"
+  },
+  {
+    "name": "stepper",
+    "title": "Stepper",
+    "group": "Navigation",
+    "description": "A number with a minus and a plus button. Use it for small amounts, such as tickets or guests, where typing would be slower.",
+    "page": "https://touchmade.dev/components/stepper"
+  },
+  {
+    "name": "progress-steps",
+    "title": "Progress steps",
+    "group": "Navigation",
+    "description": "The stages of a task in order, showing which are done, which is current and which are left. Use it for orders, sign-ups and other step-by-step work.",
+    "page": "https://touchmade.dev/components/progress-steps"
+  },
+  {
+    "name": "index-bar",
+    "title": "Index bar",
+    "group": "Navigation",
+    "description": "A grouped list with letters down its side. Use it to jump through a long list of names or places.",
+    "page": "https://touchmade.dev/components/index-bar"
+  },
+  {
+    "name": "scroll-progress",
+    "title": "Scroll progress",
+    "group": "Navigation",
+    "description": "A line or a ring that shows how far someone has read. Each section has its own piece, as long as its text, and a list to jump to it. After a far jump there is a way back to where they were.",
+    "page": "https://touchmade.dev/components/scroll-progress"
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "group": "Overlays",
+    "description": "A small window over the page for one short question or message. Use it when the person should answer before going on. They can close it, or press outside it.",
+    "page": "https://touchmade.dev/components/dialog"
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert dialog",
+    "group": "Overlays",
+    "description": "A window that stays open until the person chooses. Use it before something that cannot be undone, such as deleting a file.",
+    "page": "https://touchmade.dev/components/alert-dialog"
+  },
+  {
+    "name": "sheet",
+    "title": "Sheet",
+    "group": "Overlays",
+    "description": "A panel that slides in from any side of the screen. It is as large as its content, or rests at heights you choose. Drag it by its header to see more, see less or close it.",
+    "page": "https://touchmade.dev/components/sheet"
+  },
+  {
+    "name": "step-tray",
+    "title": "Step tray",
+    "group": "Overlays",
+    "description": "One tray for a task of several steps. It grows and shrinks to fit each step, and its button says what comes next.",
+    "page": "https://touchmade.dev/components/step-tray"
+  },
+  {
+    "name": "action-sheet",
+    "title": "Action sheet",
+    "group": "Overlays",
+    "description": "A list of actions that rises from the bottom of the screen. Use it when one item can be shared, copied or deleted.",
+    "page": "https://touchmade.dev/components/action-sheet"
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "group": "Overlays",
+    "description": "A card that opens next to a trigger. It closes when the empty area is pressed.",
+    "page": "https://touchmade.dev/components/popover"
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "group": "Overlays",
+    "description": "A short note that appears beside a trigger after a hover or a press.",
+    "page": "https://touchmade.dev/components/tooltip"
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover card",
+    "group": "Overlays",
+    "description": "Opens a card beside a name after a hover, or after a press on a phone.",
+    "page": "https://touchmade.dev/components/hover-card"
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown menu",
+    "group": "Overlays",
+    "description": "A short menu that opens under a button. Use it to pick an action or a setting without taking up room on the page.",
+    "page": "https://touchmade.dev/components/dropdown-menu"
+  },
+  {
+    "name": "context-menu",
+    "title": "Context menu",
+    "group": "Overlays",
+    "description": "A menu that opens where you long-press.",
+    "page": "https://touchmade.dev/components/context-menu"
+  },
+  {
+    "name": "hint",
+    "title": "Hint",
+    "group": "Overlays",
+    "description": "A small note above a button that points something out, such as a new feature. It goes away when the person presses somewhere else.",
+    "page": "https://touchmade.dev/components/hint"
+  },
+  {
+    "name": "feature-tour",
+    "title": "Feature tour",
+    "group": "Overlays",
+    "description": "An app tour that shows a new person around. It points at real parts of the screen, one after the other.",
+    "page": "https://touchmade.dev/components/feature-tour"
+  },
+  {
+    "name": "image-viewer",
+    "title": "Image viewer",
+    "group": "Overlays",
+    "description": "A full-screen picture with zoom, close, and previous or next.",
+    "page": "https://touchmade.dev/components/image-viewer"
+  },
+  {
+    "name": "expanding-card",
+    "title": "Expanding card",
+    "group": "Overlays",
+    "description": "A card that grows from its own place into a full page, and goes back into it.",
+    "page": "https://touchmade.dev/components/expanding-card"
+  },
+  {
+    "name": "share-sheet",
+    "title": "Share sheet",
+    "group": "Overlays",
+    "description": "Send something to a person or an app without leaving the screen. Whoever you press shows when it was sent.",
+    "page": "https://touchmade.dev/components/share-sheet"
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "group": "Feedback",
+    "description": "A short message that you can show from anywhere in the app. It comes out of the button that was pressed, and Undo sends it back. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
+    "page": "https://touchmade.dev/components/toast"
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "group": "Feedback",
+    "description": "A short message that stands out on the page, shown in place, as a floating card or as a wide banner, with a red look for errors.",
+    "page": "https://touchmade.dev/components/alert"
+  },
+  {
+    "name": "notice-bar",
+    "title": "Notice bar",
+    "group": "Feedback",
+    "description": "An in-page notice. Default, info, success, warning, and destructive change the colors. It can close. A long message scrolls.",
+    "page": "https://touchmade.dev/components/notice-bar"
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "group": "Feedback",
+    "description": "A bar that shows how far a task has gone, from empty to full.",
+    "page": "https://touchmade.dev/components/progress"
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "group": "Feedback",
+    "description": "A spinning arc shown while content is still loading.",
+    "page": "https://touchmade.dev/components/spinner"
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "group": "Feedback",
+    "description": "A pulsing placeholder shown while content is still loading.",
+    "page": "https://touchmade.dev/components/skeleton"
+  },
+  {
+    "name": "empty",
+    "title": "Empty",
+    "group": "Feedback",
+    "description": "What a screen says when it has nothing to show yet: an icon, a title, a short line and the next step.",
+    "page": "https://touchmade.dev/components/empty"
+  },
+  {
+    "name": "pull-to-refresh",
+    "title": "Pull to refresh",
+    "group": "Feedback",
+    "description": "Pull down, then release, to load the list again. The cue moves through idle, pulling, ready, refreshing, and done.",
+    "page": "https://touchmade.dev/components/pull-to-refresh"
+  },
+  {
+    "name": "confetti",
+    "title": "Confetti",
+    "group": "Feedback",
+    "description": "A shower of paper for the moment something good happens. Put it inside any view and fire it from the press that earned it.",
+    "page": "https://touchmade.dev/components/confetti"
+  },
+  {
+    "name": "live-pill",
+    "title": "Live pill",
+    "group": "Feedback",
+    "description": "A small status that grows to show what is happening, then shrinks again.",
+    "page": "https://touchmade.dev/components/live-pill"
+  },
+  {
+    "name": "offline-outbox",
+    "title": "Offline outbox",
+    "group": "Feedback",
+    "description": "What you did without internet waits on a line and leaves once you are back.",
+    "page": "https://touchmade.dev/components/offline-outbox"
+  },
+  {
+    "name": "permission-preview",
+    "title": "Permission preview",
+    "group": "Feedback",
+    "description": "Shows what an app will and will not see before the phone asks.",
+    "page": "https://touchmade.dev/components/permission-preview"
+  },
+  {
+    "name": "notification-stack",
+    "title": "Notification stack",
+    "group": "Feedback",
+    "description": "Notifications lie in a pile. A press fans them out, a swipe takes one away, or the whole pile.",
+    "page": "https://touchmade.dev/components/notification-stack"
+  },
+  {
+    "name": "wave-progress",
+    "title": "Wave progress",
+    "group": "Feedback",
+    "description": "A line that waves while it works, lies flat when it waits and calms down as it finishes.",
+    "page": "https://touchmade.dev/components/wave-progress"
+  },
+  {
+    "name": "flying-progress",
+    "title": "Flying progress",
+    "group": "Feedback",
+    "description": "The ring of a download or an export leaves its button and flies to the place where the result will be. It fills up there and closes into a check mark with a count.",
+    "page": "https://touchmade.dev/components/flying-progress"
+  },
+  {
+    "name": "shape-loader",
+    "title": "Shape loader",
+    "group": "Feedback",
+    "description": "One shape that softly turns into the next while people wait, and into a check when it is done.",
+    "page": "https://touchmade.dev/components/shape-loader"
+  },
+  {
+    "name": "loading-cover",
+    "title": "Loading cover",
+    "group": "Feedback",
+    "description": "Covers a card or a whole screen while something runs. Presses stop at once, but the cover only shows when it takes a moment, so a fast answer never flashes.",
+    "page": "https://touchmade.dev/components/loading-cover"
+  },
+  {
+    "name": "card-wallet",
+    "title": "Card wallet",
+    "group": "Play",
+    "description": "A pocket of cards, each showing its top. Press one and it rises out whole while the rest sink away.",
+    "page": "https://touchmade.dev/components/card-wallet"
+  },
+  {
+    "name": "tear-ticket",
+    "title": "Tear ticket",
+    "group": "Play",
+    "description": "A ticket with a stub you tear off along the dots to use it.",
+    "page": "https://touchmade.dev/components/tear-ticket"
+  },
+  {
+    "name": "punch-card",
+    "title": "Punch card",
+    "group": "Play",
+    "description": "A loyalty card with real holes. Each punch cuts out a paper dot that falls away, and the card says how many are left.",
+    "page": "https://touchmade.dev/components/punch-card"
+  },
+  {
+    "name": "passport-stamps",
+    "title": "Passport stamps",
+    "group": "Play",
+    "description": "A passport page that collects stamps for places, days or rewards. A new one comes down on a wooden stamp, presses the page and leaves uneven ink.",
+    "page": "https://touchmade.dev/components/passport-stamps"
+  },
+  {
+    "name": "scratch-card",
+    "title": "Scratch card",
+    "group": "Play",
+    "description": "A foil cover you scratch away with your finger to see what is under it.",
+    "page": "https://touchmade.dev/components/scratch-card"
+  },
+  {
+    "name": "envelope",
+    "title": "Envelope",
+    "group": "Play",
+    "description": "A sealed envelope. A press breaks the seal, the flap turns open, and the letter rises out and unfolds.",
+    "page": "https://touchmade.dev/components/envelope"
+  },
+  {
+    "name": "habit-garden",
+    "title": "Habit garden",
+    "group": "Play",
+    "description": "Every kept day grows a plant, from seed to flower. A missed day only makes a leaf droop.",
+    "page": "https://touchmade.dev/components/habit-garden"
+  },
+  {
+    "name": "sort-deck",
+    "title": "Sort deck",
+    "group": "Play",
+    "description": "Swipe cards like in Tinder. You decide card by card, with a throw to the left, right or up.",
+    "page": "https://touchmade.dev/components/sort-deck"
+  },
+  {
+    "name": "toss-bin",
+    "title": "Toss bin",
+    "group": "Play",
+    "description": "Flick things into a waste paper bin, and pull one back out if you still need it.",
+    "page": "https://touchmade.dev/components/toss-bin"
+  },
+  {
+    "name": "weighing-scale",
+    "title": "Weighing scale",
+    "group": "Play",
+    "description": "Reasons with a weight, on two pans. Move one across and feel the beam tip.",
+    "page": "https://touchmade.dev/components/weighing-scale"
+  },
+  {
+    "name": "teleprompter",
+    "title": "Teleprompter",
+    "group": "Play",
+    "description": "Text that rolls at the pace you speak. A thumb wheel sets the words per minute.",
+    "page": "https://touchmade.dev/components/teleprompter"
+  },
+  {
+    "name": "moon-dial",
+    "title": "Moon dial",
+    "group": "Play",
+    "description": "Turn the ring through the days and see the true moon of each date.",
+    "page": "https://touchmade.dev/components/moon-dial"
+  },
+  {
+    "name": "receipt-printer",
+    "title": "Receipt printer",
+    "group": "Play",
+    "description": "A receipt that prints line by line out of a slot until you tear it off.",
+    "page": "https://touchmade.dev/components/receipt-printer"
+  },
+  {
+    "name": "photo-pile",
+    "title": "Photo pile",
+    "group": "Play",
+    "description": "A loose pile of photos that spreads into a fan under your finger.",
+    "page": "https://touchmade.dev/components/photo-pile"
+  },
+  {
+    "name": "breath-pacer",
+    "title": "Breath pacer",
+    "group": "Play",
+    "description": "A flower that opens and folds so slowly that you breathe along without reading.",
+    "page": "https://touchmade.dev/components/breath-pacer"
+  },
+  {
+    "name": "candle-timer",
+    "title": "Candle timer",
+    "group": "Play",
+    "description": "A candle that burns down while you focus, cook or wait. Press it to blow it out, press again to go on.",
+    "page": "https://touchmade.dev/components/candle-timer"
+  },
+  {
+    "name": "waiting-shutter",
+    "title": "Waiting shutter",
+    "group": "Play",
+    "description": "A distracting app opens behind a slowly lifting shutter, so there is time to think again.",
+    "page": "https://touchmade.dev/components/waiting-shutter"
+  },
+  {
+    "name": "developing-photo",
+    "title": "Developing photo",
+    "group": "Play",
+    "description": "An instant print. The picture comes up slowly while it loads or is being made.",
+    "page": "https://touchmade.dev/components/developing-photo"
+  },
+  {
+    "name": "sticker-peel",
+    "title": "Sticker peel",
+    "group": "Play",
+    "description": "A sheet of stickers to peel off and press onto anything: a page, a photo, a card.",
+    "page": "https://touchmade.dev/components/sticker-peel"
+  },
+  {
+    "name": "poll",
+    "title": "Poll",
+    "group": "Play",
+    "description": "A question, its answers and how everybody voted. The bars fill the moment you choose.",
+    "page": "https://touchmade.dev/components/poll"
+  },
+  {
+    "name": "leaderboard",
+    "title": "Leaderboard",
+    "group": "Play",
+    "description": "Who leads, who moved up, and where you are. Your own row never leaves the screen.",
+    "page": "https://touchmade.dev/components/leaderboard"
+  },
+  {
+    "name": "lesson-path",
+    "title": "Lesson path",
+    "group": "Play",
+    "description": "A trail of lessons over quiet hills. What is done is walked, the next one breathes, the rest lies ahead.",
+    "page": "https://touchmade.dev/components/lesson-path"
+  },
+  {
+    "name": "flashcards",
+    "title": "Flashcards",
+    "group": "Play",
+    "description": "Cards with a question and an answer. Press to turn one, throw it to a side to say whether you knew it, and the ones you missed come back.",
+    "page": "https://touchmade.dev/components/flashcards"
+  },
+  {
+    "name": "interval-timer",
+    "title": "Interval timer",
+    "group": "Play",
+    "description": "Rounds of work and rest you can read from across the room. The disc is solid while you work and empty while you rest.",
+    "page": "https://touchmade.dev/components/interval-timer"
+  },
+  {
+    "name": "frozen-card",
+    "title": "Frozen card",
+    "group": "Play",
+    "description": "Frost creeps over a card that is blocked. Rub it away with a finger, or press the button, and the card works again.",
+    "page": "https://touchmade.dev/components/frozen-card"
+  },
+  {
+    "name": "shredder",
+    "title": "Shredder",
+    "group": "Play",
+    "description": "Delete a document by pulling it through a shredder. It comes out as strips, and until you let go you can pull it back out whole.",
+    "page": "https://touchmade.dev/components/shredder"
+  },
+  {
+    "name": "turning-medal",
+    "title": "Turning medal",
+    "group": "Play",
+    "description": "A medal with weight. Push it and it spins, slows down and lies on one side. The record and the day are engraved on the back.",
+    "page": "https://touchmade.dev/components/turning-medal"
+  },
+  {
+    "name": "gift-card",
+    "title": "Gift card",
+    "group": "Play",
+    "description": "A card tied with a ribbon. Open it, read the message, and scratch the foil off the code. It knows what is left on it, and until when.",
+    "page": "https://touchmade.dev/components/gift-card"
+  },
+  {
+    "name": "entrance",
+    "title": "Entrance",
+    "group": "Motion",
+    "description": "16 ways to appear on screen. Most controls take these names in entrance, and Entrance gives them to anything of yours.",
+    "page": "https://touchmade.dev/components/entrance"
+  },
+  {
+    "name": "number-ticker",
+    "title": "Number ticker",
+    "group": "Motion",
+    "description": "An animated counter: the digits roll to the new value. Use it for an amount that changes while someone looks at it.",
+    "page": "https://touchmade.dev/components/number-ticker"
+  },
+  {
+    "name": "typewriter",
+    "title": "Typewriter",
+    "group": "Motion",
+    "description": "Text that is typed letter by letter, with a caret. Its full space is kept from the start, so nothing around it jumps.",
+    "page": "https://touchmade.dev/components/typewriter"
+  },
+  {
+    "name": "shimmer-text",
+    "title": "Shimmer text",
+    "group": "Motion",
+    "description": "Words with a light that passes over them while something is running. When it is done, they stand still.",
+    "page": "https://touchmade.dev/components/shimmer-text"
+  },
+  {
+    "name": "marquee",
+    "title": "Marquee",
+    "group": "Motion",
+    "description": "A row that keeps moving, without a seam. It waits while someone points at it, touches it, or reaches it with the keyboard.",
+    "page": "https://touchmade.dev/components/marquee"
+  },
+  {
+    "name": "flip-card",
+    "title": "Flip card",
+    "group": "Motion",
+    "description": "A card with a front and a back. A press turns it over, or your app does.",
+    "page": "https://touchmade.dev/components/flip-card"
+  },
+  {
+    "name": "departure-board",
+    "title": "Departure board",
+    "group": "Motion",
+    "description": "Rows of split flaps that turn over, letter by letter, when the text changes.",
+    "page": "https://touchmade.dev/components/departure-board"
+  },
+  {
+    "name": "moving-background",
+    "title": "Moving background",
+    "group": "Motion",
+    "description": "Slow light, drifting lines, soft grain or lit dots behind a screen. It rests while nobody sees it.",
+    "page": "https://touchmade.dev/components/moving-background"
+  },
+  {
+    "name": "glow-border",
+    "title": "Glow border",
+    "group": "Motion",
+    "description": "A light that runs around a card, a field or a button: always, while something works, or once. It lies on the border, so nothing inside moves or grows.",
+    "page": "https://touchmade.dev/components/glow-border"
+  },
+  {
+    "name": "tilt-card",
+    "title": "Tilt card",
+    "group": "Motion",
+    "description": "A card that leans under a finger or the mouse, or with the phone in your hand. Light falls across it, and its layers float at different heights.",
+    "page": "https://touchmade.dev/components/tilt-card"
+  },
+  {
+    "name": "rotating-words",
+    "title": "Rotating words",
+    "group": "Motion",
+    "description": "One word of a sentence changes, and the sentence makes room for it. A screen reader hears the whole sentence once.",
+    "page": "https://touchmade.dev/components/rotating-words"
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "group": "Data",
+    "description": "Rows like in an account book: one strong line opens them, and a double line closes them under the total. Columns that need more room scroll sideways.",
+    "page": "https://touchmade.dev/components/table"
+  },
+  {
+    "name": "data-table",
+    "title": "Data table",
+    "group": "Data",
+    "description": "A table for work: search, filter, sort, choose many rows, and scroll through thousands of them while the headings and the first column stay.",
+    "page": "https://touchmade.dev/components/data-table"
+  },
+  {
+    "name": "chart",
+    "title": "Chart",
+    "group": "Data",
+    "description": "Amounts over time as a line, an area, bars, stacked bars, steps or dots. The type can change while people look, and pointing at the chart shows the exact values.",
+    "page": "https://touchmade.dev/components/chart"
+  },
+  {
+    "name": "pie-chart",
+    "title": "Pie chart",
+    "group": "Data",
+    "description": "A whole split into slices. A pie is solid, a donut leaves a hole, a legend names the slices, and labels sit outside the ring.",
+    "page": "https://touchmade.dev/components/pie-chart"
+  },
+  {
+    "name": "radar-chart",
+    "title": "Radar chart",
+    "group": "Data",
+    "description": "One shape across a handful of scores. Each spoke names a score, and the polygon shows how far that score reaches.",
+    "page": "https://touchmade.dev/components/radar-chart"
+  },
+  {
+    "name": "activity-gauge",
+    "title": "Activity gauge",
+    "group": "Data",
+    "description": "A ring for each of a few goals, with its own maximum. Every ring starts beside its name, so nobody has to match colors.",
+    "page": "https://touchmade.dev/components/activity-gauge"
+  },
+  {
+    "name": "metric",
+    "title": "Metric",
+    "group": "Data",
+    "description": "A compact card for one figure: a label, the number, and a change. Other layouts add a mark, a menu, or a small drawing of the last days.",
+    "page": "https://touchmade.dev/components/metric"
+  },
+  {
+    "name": "countdown",
+    "title": "Countdown",
+    "group": "Data",
+    "description": "The time left until a moment. Use it for a sale, an event or a code that expires.",
+    "page": "https://touchmade.dev/components/countdown"
+  },
+  {
+    "name": "activity-feed",
+    "title": "Activity feed",
+    "group": "Data",
+    "description": "What changed, one entry for each thing. The people who changed it lie on a pile. Press it, and everybody steps beside what they did.",
+    "page": "https://touchmade.dev/components/activity-feed"
+  },
+  {
+    "name": "timeline",
+    "title": "Timeline",
+    "group": "Data",
+    "description": "A vertical line of events. A filled point is done, a ring marks the current event, and an open point is still ahead.",
+    "page": "https://touchmade.dev/components/timeline"
+  },
+  {
+    "name": "tree-view",
+    "title": "Tree view",
+    "group": "Data",
+    "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
+    "page": "https://touchmade.dev/components/tree-view"
+  },
+  {
+    "name": "filter-bar",
+    "title": "Filter bar",
+    "group": "Data",
+    "description": "Filters that read as one sentence. Each choice is a word in it: press a word to change it, or add a phrase at the end.",
+    "page": "https://touchmade.dev/components/filter-bar"
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "group": "Data",
+    "description": "A person's photo, or a drawing of their own made from their name. The same name always gets the same drawing.",
+    "page": "https://touchmade.dev/components/avatar"
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "group": "Data",
+    "description": "A short status beside a name or a title, in six looks. It holds a word or an icon.",
+    "page": "https://touchmade.dev/components/badge"
+  },
+  {
+    "name": "badge-link",
+    "title": "Badge link",
+    "group": "Data",
+    "description": "One label in two parts. The filled start says what kind of news it is, and the rest says what.",
+    "page": "https://touchmade.dev/components/badge-link"
+  },
+  {
+    "name": "tag",
+    "title": "Tag",
+    "group": "Data",
+    "description": "A label you can dismiss.",
+    "page": "https://touchmade.dev/components/tag"
+  },
+  {
+    "name": "dot",
+    "title": "Dot",
+    "group": "Data",
+    "description": "A status dot in four sizes. It can also show whether a person is online, busy, away or offline.",
+    "page": "https://touchmade.dev/components/dot"
+  },
+  {
+    "name": "marker",
+    "title": "Marker",
+    "group": "Data",
+    "description": "A small line between other things: a status, a labeled separator or a row with a border.",
+    "page": "https://touchmade.dev/components/marker"
+  },
+  {
+    "name": "credit-card",
+    "title": "Credit card",
+    "group": "Data",
+    "description": "A card face with the holder, the last digits, and the expiry.",
+    "page": "https://touchmade.dev/components/credit-card"
+  },
+  {
+    "name": "qr-code",
+    "title": "QR code",
+    "group": "Data",
+    "description": "A scannable code in four sizes.",
+    "page": "https://touchmade.dev/components/qr-code"
+  },
+  {
+    "name": "ripple-code",
+    "title": "Ripple code",
+    "group": "Data",
+    "description": "A QR code that ripples like water where you touch it, then lies still so a camera can read it.",
+    "page": "https://touchmade.dev/components/ripple-code"
+  },
+  {
+    "name": "code-block",
+    "title": "Code block",
+    "group": "Data",
+    "description": "A column of code with a title, a copy button, numbered lines, and a footer.",
+    "page": "https://touchmade.dev/components/code-block"
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "group": "Data",
+    "description": "A keycap that shows a keyboard shortcut.",
+    "page": "https://touchmade.dev/components/kbd"
+  },
+  {
+    "name": "peek",
+    "title": "Peek",
+    "group": "Data",
+    "description": "Private words stay soft and unreadable. A small lens sharpens only the part you point at.",
+    "page": "https://touchmade.dev/components/peek"
+  },
+  {
+    "name": "savings-jar",
+    "title": "Savings jar",
+    "group": "Data",
+    "description": "A glass jar that fills up on the way to a goal. More falls in as a drop, the liquid sloshes, and at the goal the lid goes on.",
+    "page": "https://touchmade.dev/components/savings-jar"
+  },
+  {
+    "name": "sun-path",
+    "title": "Sun path",
+    "group": "Data",
+    "description": "A day as an arc over the horizon. The sun stands at the hour you give it, and a finger can look ahead.",
+    "page": "https://touchmade.dev/components/sun-path"
+  },
+  {
+    "name": "tide-chart",
+    "title": "Tide chart",
+    "group": "Data",
+    "description": "A day at the sea. Slide the buoy through the hours and the water rises and falls with your own tide times.",
+    "page": "https://touchmade.dev/components/tide-chart"
+  },
+  {
+    "name": "journey-line",
+    "title": "Journey line",
+    "group": "Data",
+    "description": "A parcel, a ride or a trip on the way along its stops. The line is as long as the time, and a delay stretches it.",
+    "page": "https://touchmade.dev/components/journey-line"
+  },
+  {
+    "name": "reorder-list",
+    "title": "Reorder list",
+    "group": "Data",
+    "description": "A drag and drop list. Hold a row and carry it to its new place. The others make room as it passes.",
+    "page": "https://touchmade.dev/components/reorder-list"
+  },
+  {
+    "name": "drop-to-add",
+    "title": "Drop to add",
+    "group": "Data",
+    "description": "A list with a plus that you drag to where the new row belongs. A gap opens, and the plus grows into the row.",
+    "page": "https://touchmade.dev/components/drop-to-add"
+  },
+  {
+    "name": "streak-map",
+    "title": "Streak map",
+    "group": "Data",
+    "description": "A contribution graph for habits: months of days, stronger where more was done. Press a day, or slide over the map to read one after the other.",
+    "page": "https://touchmade.dev/components/streak-map"
+  },
+  {
+    "name": "day-agenda",
+    "title": "Day agenda",
+    "group": "Data",
+    "description": "The hours of a day with its appointments, side by side when they overlap. Drag one to move it, its lower edge to make it longer.",
+    "page": "https://touchmade.dev/components/day-agenda"
+  },
+  {
+    "name": "task-to-hour",
+    "title": "Task to hour",
+    "group": "Data",
+    "description": "Open tasks on paper slips beside a day. Lift one over the day and a gap opens under it with the time, and it lands with its length.",
+    "page": "https://touchmade.dev/components/task-to-hour"
+  },
+  {
+    "name": "kanban-board",
+    "title": "Kanban board",
+    "group": "Data",
+    "description": "Cards carried from column to column, with a finger, a mouse or the keyboard. On a phone the board follows. The three dots move a card without dragging.",
+    "page": "https://touchmade.dev/components/kanban-board"
+  },
+  {
+    "name": "map-stops",
+    "title": "Map stops",
+    "group": "Data",
+    "description": "A sheet of stops over your map. Drag one to another place, and the times and the way follow.",
+    "page": "https://touchmade.dev/components/map-stops"
+  },
+  {
+    "name": "places-map",
+    "title": "Places map",
+    "group": "Data",
+    "description": "A map to browse places. Pins join into groups when you zoom out and come apart when you zoom in. It draws the land itself, so it needs no map package, no key and no connection.",
+    "page": "https://touchmade.dev/components/places-map"
+  },
+  {
+    "name": "dot-globe",
+    "title": "Dot globe",
+    "group": "Data",
+    "description": "A turning globe of dots with your places on it and arcs between them, for trips or for customers. Turn it with a finger, and press a place to read about it.",
+    "page": "https://touchmade.dev/components/dot-globe"
+  },
+  {
+    "name": "run-splits",
+    "title": "Run splits",
+    "group": "Data",
+    "description": "A route drawn at the speed it was run, with a bar for every kilometre. Touch a bar and its part of the way lights up.",
+    "page": "https://touchmade.dev/components/run-splits"
+  },
+  {
+    "name": "trend-line",
+    "title": "Trend line",
+    "group": "Data",
+    "description": "A tiny line for a row of a list or a sentence. The dots show where it began, the arrow and the number say how far it came.",
+    "page": "https://touchmade.dev/components/trend-line"
+  },
+  {
+    "name": "funnel-chart",
+    "title": "Funnel chart",
+    "group": "Data",
+    "description": "How many people are left at each step, as one body that gets thinner. It opens on the step where the most give up.",
+    "page": "https://touchmade.dev/components/funnel-chart"
+  },
+  {
+    "name": "money-flow",
+    "title": "Money flow",
+    "group": "Data",
+    "description": "Where money comes from and where it goes, as bands as thick as their amounts. What is missing or left over is drawn too, so both sides always add up.",
+    "page": "https://touchmade.dev/components/money-flow"
+  },
+  {
+    "name": "hundred-squares",
+    "title": "Hundred squares",
+    "group": "Data",
+    "description": "Shares of a whole as a hundred squares that can be counted. They always add up to exactly 100, and a share too small for a square says so.",
+    "page": "https://touchmade.dev/components/hundred-squares"
+  },
+  {
+    "name": "ranked-list",
+    "title": "Ranked list",
+    "group": "Data",
+    "description": "Rows sorted by amount, each with its bar. Equal amounts share a place, a loss reaches to the other side of zero, and rows glide when their order changes.",
+    "page": "https://touchmade.dev/components/ranked-list"
+  },
+  {
+    "name": "plan-comparison",
+    "title": "Plan comparison",
+    "group": "Data",
+    "description": "Plans side by side. On a phone the names stay and the plans are swiped, and one press hides every row that is the same.",
+    "page": "https://touchmade.dev/components/plan-comparison"
+  },
+  {
+    "name": "section-list",
+    "title": "Section list",
+    "group": "Data",
+    "description": "A long list in groups. Headers stick and push each other away, and letters at the side jump to a group.",
+    "page": "https://touchmade.dev/components/section-list"
+  },
+  {
+    "name": "detail-list",
+    "title": "Detail list",
+    "group": "Data",
+    "description": "Rows with a label and a value, for an order or a contact. A press copies the value, a long one gets a line of its own, and a wide place shows two columns.",
+    "page": "https://touchmade.dev/components/detail-list"
+  },
+  {
+    "name": "compare-changes",
+    "title": "Compare changes",
+    "group": "Data",
+    "description": "Two versions of a text, with what went and what came. A sign and a line show every change, not only a color. One column on a phone, two beside each other where there is room.",
+    "page": "https://touchmade.dev/components/compare-changes"
+  },
+  {
+    "name": "highlight-text",
+    "title": "Highlight text",
+    "group": "Data",
+    "description": "Marks the searched words in a text: several at once, in capitals or not, with or without accents.",
+    "page": "https://touchmade.dev/components/highlight-text"
+  },
+  {
+    "name": "event-calendar",
+    "title": "Event calendar",
+    "group": "Data",
+    "description": "A month, a week or a day of events. Drag one to move it, pull its edge to make it longer, and take it back with one press.",
+    "page": "https://touchmade.dev/components/event-calendar"
+  },
+  {
+    "name": "project-timeline",
+    "title": "Project timeline",
+    "group": "Data",
+    "description": "Tasks as bars over days, weeks or months, with lines for what waits for what. Drag one, and what it pushes shows where it would land.",
+    "page": "https://touchmade.dev/components/project-timeline"
+  },
+  {
+    "name": "order-summary",
+    "title": "Order summary",
+    "group": "Data",
+    "description": "What is in the order and what it costs. The total is always the sum of what stands above it, and says for a moment what changed it.",
+    "page": "https://touchmade.dev/components/order-summary"
+  },
+  {
+    "name": "heat-map",
+    "title": "Heat map",
+    "group": "Data",
+    "description": "How much happens in two directions, such as the weekday by the hour. More heat is darker and larger, so it can be read without seeing any color.",
+    "page": "https://touchmade.dev/components/heat-map"
+  },
+  {
+    "name": "candlestick-chart",
+    "title": "Candlestick chart",
+    "group": "Data",
+    "description": "Where a price opened and closed each day, how far it went and how much was traded. Hollow days ended higher and solid ones lower, so it can be read without color.",
+    "page": "https://touchmade.dev/components/candlestick-chart"
+  },
+  {
+    "name": "grouped-bars",
+    "title": "Grouped bars",
+    "group": "Data",
+    "description": "Several values per week or month, side by side or on top of each other. The small row below shows everything: pull its ends to zoom, or carry the frame along.",
+    "page": "https://touchmade.dev/components/grouped-bars"
+  },
+  {
+    "name": "file-browser",
+    "title": "File browser",
+    "group": "Data",
+    "description": "Folders and files as a list or as pictures. A folder shows what is in it before you open it, and coming back you find the one you left.",
+    "page": "https://touchmade.dev/components/file-browser"
+  },
+  {
+    "name": "stacked-meter",
+    "title": "Stacked meter",
+    "group": "Data",
+    "description": "One bar in parts, such as the storage of a phone. Press a part to see its size and how much would be free without it.",
+    "page": "https://touchmade.dev/components/stacked-meter"
+  },
+  {
+    "name": "gauge",
+    "title": "Gauge",
+    "group": "Data",
+    "description": "A dial for one value, as half a circle or three quarters of one, with a needle or a filled ring. Areas have names, a mark shows a second value such as a goal, and the small one fits in a list.",
+    "page": "https://touchmade.dev/components/gauge"
+  },
+  {
+    "name": "live-chart",
+    "title": "Live chart",
+    "group": "Data",
+    "description": "A line whose values keep coming. It slides at an even speed, stands still while somebody reads, shows where the connection was gone, and stays quick with thousands of values.",
+    "page": "https://touchmade.dev/components/live-chart"
+  },
+  {
+    "name": "scatter-chart",
+    "title": "Scatter chart",
+    "group": "Data",
+    "description": "Points and bubbles that show how two values go together. Every group has its own shape and color, the nearest point answers a touch, and a pressed group shows its own trend.",
+    "page": "https://touchmade.dev/components/scatter-chart"
+  },
+  {
+    "name": "bars-with-line",
+    "title": "Bars with a line",
+    "group": "Data",
+    "description": "Bars and a line over the same time. Two units each keep their own field and their own numbers, and one unit shares one scale.",
+    "page": "https://touchmade.dev/components/bars-with-line"
+  },
+  {
+    "name": "waterfall-chart",
+    "title": "Waterfall chart",
+    "group": "Data",
+    "description": "What made a balance rise and fall, step by step from the start to the end. The totals are counted for you.",
+    "page": "https://touchmade.dev/components/waterfall-chart"
+  },
+  {
+    "name": "goal-bar",
+    "title": "Goal bar",
+    "group": "Data",
+    "description": "How far it is to a goal, in one row or several. All goals meet in one line, whatever their units are.",
+    "page": "https://touchmade.dev/components/goal-bar"
+  },
+  {
+    "name": "treemap",
+    "title": "Treemap",
+    "group": "Data",
+    "description": "Parts of a whole as areas. A part already shows a small picture of what is inside, and a press brings that picture closer. Parts too small for a name stand below, where they can be read.",
+    "page": "https://touchmade.dev/components/treemap"
+  },
+  {
+    "name": "review-summary",
+    "title": "Review summary",
+    "group": "Data",
+    "description": "The average, bars that filter, the words people use often and how happy they are with each, and the most helpful praise and criticism.",
+    "page": "https://touchmade.dev/components/review-summary"
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "group": "Layout",
+    "description": "A framed surface for one thing, with a header, content and a footer. Use only the parts you need.",
+    "page": "https://touchmade.dev/components/card"
+  },
+  {
+    "name": "profile-header",
+    "title": "Profile header",
+    "group": "Layout",
+    "description": "The top of a card that moves through steps, such as an order or an article. Its state stands first, one button takes it to the next step, and a press on the state opens all of them.",
+    "page": "https://touchmade.dev/components/profile-header"
+  },
+  {
+    "name": "item",
+    "title": "Item",
+    "group": "Layout",
+    "description": "One row of a list: a picture or icon, a title, a short line and its actions.",
+    "page": "https://touchmade.dev/components/item"
+  },
+  {
+    "name": "swipe-action",
+    "title": "Swipe actions",
+    "group": "Layout",
+    "description": "A line that slides to reveal menus on the leading and trailing sides.",
+    "page": "https://touchmade.dev/components/swipe-action"
+  },
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "group": "Layout",
+    "description": "A stack of sections. One stays open, or several can, and a section can close.",
+    "page": "https://touchmade.dev/components/accordion"
+  },
+  {
+    "name": "collapsible",
+    "title": "Collapsible",
+    "group": "Layout",
+    "description": "A trigger that shows or hides the block under it. It starts closed until the trigger is pressed.",
+    "page": "https://touchmade.dev/components/collapsible"
+  },
+  {
+    "name": "show-more",
+    "title": "Show more",
+    "group": "Layout",
+    "description": "Long text or content cut short, with a soft fade and a button that opens the rest. The button is there only when something is really hidden.",
+    "page": "https://touchmade.dev/components/show-more"
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "group": "Layout",
+    "description": "A paged set of slides. Previous and next stop at the ends. Dots name the open slide, and peek fits two slides in the row.",
+    "page": "https://touchmade.dev/components/carousel"
+  },
+  {
+    "name": "deep-carousel",
+    "title": "Deep carousel",
+    "group": "Layout",
+    "description": "Cards that stand behind each other in depth. Swipe, press a card behind, or use the buttons and the arrow keys, and the next one comes to the front.",
+    "page": "https://touchmade.dev/components/deep-carousel"
+  },
+  {
+    "name": "page-header",
+    "title": "Page header",
+    "group": "Layout",
+    "description": "The top of one page. While people scroll, the picture, the title and the main action move into the bar one after the other, so nothing they need is lost.",
+    "page": "https://touchmade.dev/components/page-header"
+  },
+  {
+    "name": "section-header",
+    "title": "Section header",
+    "group": "Layout",
+    "description": "The name of a section, how much is in it, and one thing to do there. The title steps back into a small line when the search opens or the list moves under it, so it always says where you are.",
+    "page": "https://touchmade.dev/components/section-header"
+  },
+  {
+    "name": "section-footer",
+    "title": "Section footer",
+    "group": "Layout",
+    "description": "The end of a form that saves as a whole. A bar rises with the first change, shows it from old to new, and takes back any one of them. While nothing is changed, there is only a quiet note.",
+    "page": "https://touchmade.dev/components/section-footer"
+  },
+  {
+    "name": "inline-cta",
+    "title": "Inline call to action",
+    "group": "Layout",
+    "description": "One question in the page, with one answer. After the press the button becomes the sign of a single line that says what happened, and the rest of the room goes back to the page.",
+    "page": "https://touchmade.dev/components/inline-cta"
+  },
+  {
+    "name": "separator",
+    "title": "Separator",
+    "group": "Layout",
+    "description": "A thin line between two things. In a long list, a jump separator names the part under it and opens all the others.",
+    "page": "https://touchmade.dev/components/separator"
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll area",
+    "group": "Layout",
+    "description": "A framed list that scrolls when the lines are taller than the frame.",
+    "page": "https://touchmade.dev/components/scroll-area"
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "group": "Layout",
+    "description": "Panels that share a row or a column. Drag the grip, press it, or use the arrow keys to move the split. Each panel stays at or above its minimum size.",
+    "page": "https://touchmade.dev/components/resizable"
+  },
+  {
+    "name": "aspect-ratio",
+    "title": "Aspect ratio",
+    "group": "Layout",
+    "description": "A frame that keeps a width-to-height ratio. Use it for photos and video that must not stretch.",
+    "page": "https://touchmade.dev/components/aspect-ratio"
+  },
+  {
+    "name": "background-pattern",
+    "title": "Background pattern",
+    "group": "Layout",
+    "description": "A quiet grid, a row of dots, or a set of rings.",
+    "page": "https://touchmade.dev/components/background-pattern"
+  },
+  {
+    "name": "direction",
+    "title": "Direction",
+    "group": "Layout",
+    "description": "Shares left-to-right or right-to-left reading with the views inside it.",
+    "page": "https://touchmade.dev/components/direction"
+  },
+  {
+    "name": "masonry",
+    "title": "Masonry",
+    "group": "Layout",
+    "description": "Pictures and cards of different heights, in even columns.",
+    "page": "https://touchmade.dev/components/masonry"
+  },
+  {
+    "name": "glass",
+    "title": "Glass",
+    "group": "Layout",
+    "description": "A bar or a card that lets the screen behind it shine through. Words on it stay readable on any picture.",
+    "page": "https://touchmade.dev/components/glass"
+  },
+  {
+    "name": "parallax-header",
+    "title": "Parallax header",
+    "group": "Layout",
+    "description": "A picture that stretches when it is pulled, trails behind the page and melts into the bar.",
+    "page": "https://touchmade.dev/components/parallax-header"
+  },
+  {
+    "name": "sortable-grid",
+    "title": "Sortable grid",
+    "group": "Layout",
+    "description": "A drag and drop grid for photos. Hold one and carry it to a new place while the others make room. The first one is the cover, larger than the rest, so the order shows what it means.",
+    "page": "https://touchmade.dev/components/sortable-grid"
+  },
+  {
+    "name": "scroll-fade",
+    "title": "Scroll fade",
+    "group": "Layout",
+    "description": "The edges of a list fade only where there is more to see. At the end the fade is gone, so nobody scrolls for nothing.",
+    "page": "https://touchmade.dev/components/scroll-fade"
+  },
+  {
+    "name": "split-view",
+    "title": "Split view",
+    "group": "Layout",
+    "description": "A list beside its detail on a tablet or an unfolded phone, one after the other on a phone. What was chosen stays chosen when the size changes.",
+    "page": "https://touchmade.dev/components/split-view"
+  },
+  {
+    "name": "chat-input",
+    "title": "Chat input",
+    "group": "Chat",
+    "description": "The field at the bottom of a chat. It grows with the message, shows the files that go with it, and turns Send into Stop while an answer is coming.",
+    "page": "https://touchmade.dev/components/chat-input"
+  },
+  {
+    "name": "message",
+    "title": "Message",
+    "group": "Chat",
+    "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an assistant write to each other.",
+    "page": "https://touchmade.dev/components/message"
+  },
+  {
+    "name": "bubble",
+    "title": "Bubble",
+    "group": "Chat",
+    "description": "The rounded shape behind a chat message, with an optional emoji reaction. Use it to show who said what.",
+    "page": "https://touchmade.dev/components/bubble"
+  },
+  {
+    "name": "message-scroller",
+    "title": "Message scroller",
+    "group": "Chat",
+    "description": "A scrolling chat column with a button that jumps to the newest message. Use it when a conversation is taller than its space.",
+    "page": "https://touchmade.dev/components/message-scroller"
+  },
+  {
+    "name": "attachment",
+    "title": "Attachment",
+    "group": "Chat",
+    "description": "A small card for a file, with its name, size and state. Use it in a chat or a form to show what is being sent.",
+    "page": "https://touchmade.dev/components/attachment"
+  },
+  {
+    "name": "trace",
+    "title": "Trace",
+    "group": "Chat",
+    "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an assistant did.",
+    "page": "https://touchmade.dev/components/trace"
+  },
+  {
+    "name": "approval-card",
+    "title": "Approval card",
+    "group": "Chat",
+    "description": "Shows what an agent wants to change, and waits until you hold to approve.",
+    "page": "https://touchmade.dev/components/approval-card"
+  },
+  {
+    "name": "thinking-trail",
+    "title": "Thinking trail",
+    "group": "Chat",
+    "description": "The steps an agent takes, on a line that draws itself. When the work is done, they gather into one line that opens again.",
+    "page": "https://touchmade.dev/components/thinking-trail"
+  },
+  {
+    "name": "voice-orb",
+    "title": "Voice orb",
+    "group": "Chat",
+    "description": "A light woven from fine rings. It opens with the voice, turns inward to think and sends rings out to speak.",
+    "page": "https://touchmade.dev/components/voice-orb"
+  },
+  {
+    "name": "one-line",
+    "title": "One line",
+    "group": "Chat",
+    "description": "One endless pen line. It rests as a circle, weaves a braid from the voice, ties knots to think and writes to speak.",
+    "page": "https://touchmade.dev/components/one-line"
+  },
+  {
+    "name": "sand-plate",
+    "title": "Sand plate",
+    "group": "Chat",
+    "description": "Fine sand on a metal plate. The voice shakes it into the figures that sound really makes, and each thought is a new figure.",
+    "page": "https://touchmade.dev/components/sand-plate"
+  },
+  {
+    "name": "compass-field",
+    "title": "Compass field",
+    "group": "Chat",
+    "description": "Two hundred compass needles with real weight. They rest to the north, turn to the voice and follow hidden magnets to think.",
+    "page": "https://touchmade.dev/components/compass-field"
+  },
+  {
+    "name": "flock",
+    "title": "Flock",
+    "group": "Chat",
+    "description": "A flock of birds on two wires. It rests, gathers around a voice, turns in the air to think and flies in waves to speak.",
+    "page": "https://touchmade.dev/components/flock"
+  },
+  {
+    "name": "mercury",
+    "title": "Mercury",
+    "group": "Chat",
+    "description": "A drop of liquid metal. Rings run over it when it hears a voice. It splits and melts together to think and throws beads to speak.",
+    "page": "https://touchmade.dev/components/mercury"
+  },
+  {
+    "name": "eclipse",
+    "title": "Eclipse",
+    "group": "Chat",
+    "description": "The light around a dark moon. It hangs down to a voice, bends into arches to think and bursts out with a diamond to speak.",
+    "page": "https://touchmade.dev/components/eclipse"
+  },
+  {
+    "name": "folded-paper",
+    "title": "Folded paper",
+    "group": "Chat",
+    "description": "One square sheet that folds itself. It stands up to listen, tries folds to think, and speaks as a crane that beats its wings.",
+    "page": "https://touchmade.dev/components/folded-paper"
+  },
+  {
+    "name": "listener",
+    "title": "Listener",
+    "group": "Chat",
+    "description": "A dark round body with two calm eyes. It follows your pointer or finger, nods after a sentence and watches a thought circle.",
+    "page": "https://touchmade.dev/components/listener"
+  },
+  {
+    "name": "source-peek",
+    "title": "Source peek",
+    "group": "Chat",
+    "description": "A small number in a sentence that shows where it comes from. Press it or rest the mouse on it, and the card grows out of the number.",
+    "page": "https://touchmade.dev/components/source-peek"
+  },
+  {
+    "name": "confidence-text",
+    "title": "Confidence text",
+    "group": "Chat",
+    "description": "An answer whose less sure words lie on a thread that comes apart. Press them to see why.",
+    "page": "https://touchmade.dev/components/confidence-text"
+  },
+  {
+    "name": "voice-note",
+    "title": "Voice note",
+    "group": "Chat",
+    "description": "Hold to record, watch your voice draw a wave, slide away to cancel.",
+    "page": "https://touchmade.dev/components/voice-note"
+  },
+  {
+    "name": "memory-shelf",
+    "title": "Memory shelf",
+    "group": "Chat",
+    "description": "What an assistant remembers, as notes you can correct, pause or throw away.",
+    "page": "https://touchmade.dev/components/memory-shelf"
+  },
+  {
+    "name": "comment-thread",
+    "title": "Comment thread",
+    "group": "Chat",
+    "description": "A question and its answers, tied to the exact thing they are about. Each person can change their own words, take them back, or close the matter.",
+    "page": "https://touchmade.dev/components/comment-thread"
+  },
+  {
+    "name": "markdown",
+    "title": "Markdown",
+    "group": "Chat",
+    "description": "Headings, lists, tables and code from plain text. While an answer is still being written, no raw sign ever shows and nothing jumps.",
+    "page": "https://touchmade.dev/components/markdown"
+  },
+  {
+    "name": "streaming-text",
+    "title": "Streaming text",
+    "group": "Chat",
+    "description": "Words arrive softly at an even pace, however unevenly the model sends them. Press the text to see all of it at once.",
+    "page": "https://touchmade.dev/components/streaming-text"
+  },
+  {
+    "name": "prompt-suggestions",
+    "title": "Prompt suggestions",
+    "group": "Chat",
+    "description": "Questions to tap when nobody knows what to ask yet. Chips after an answer, cards on an empty screen.",
+    "page": "https://touchmade.dev/components/prompt-suggestions"
+  },
+  {
+    "name": "reply-actions",
+    "title": "Reply actions",
+    "group": "Chat",
+    "description": "Copy, rate, try again or share an answer. Older answers keep their row, only lighter, until somebody reaches for it.",
+    "page": "https://touchmade.dev/components/reply-actions"
+  },
+  {
+    "name": "typing-dots",
+    "title": "Typing dots",
+    "group": "Chat",
+    "description": "Who is writing right now. The dots move in short bursts and pauses, like somebody who types and stops to think.",
+    "page": "https://touchmade.dev/components/typing-dots"
+  },
+  {
+    "name": "reaction-picker",
+    "title": "Reaction picker",
+    "group": "Chat",
+    "description": "Hold a message and slide to a reaction without letting go. It flies to its place and is counted there.",
+    "page": "https://touchmade.dev/components/reaction-picker"
+  },
+  {
+    "name": "swipe-reply",
+    "title": "Swipe reply",
+    "group": "Chat",
+    "description": "Pull a message to the side to answer it. The words you answer stand above the field until you send.",
+    "page": "https://touchmade.dev/components/swipe-reply"
+  },
+  {
+    "name": "mention-input",
+    "title": "Mention input",
+    "group": "Chat",
+    "description": "Type @ and pick a person. The name becomes one piece: it moves as one and is deleted as one.",
+    "page": "https://touchmade.dev/components/mention-input"
+  },
+  {
+    "name": "dictation-button",
+    "title": "Dictation button",
+    "group": "Chat",
+    "description": "Speak, and the words arrive in the field. Tap to start and stop, or hold it like a radio. The microphone fills with your voice.",
+    "page": "https://touchmade.dev/components/dictation-button"
+  },
+  {
+    "name": "link-preview",
+    "title": "Link preview",
+    "group": "Chat",
+    "description": "What is behind a link, before anybody opens it. The site’s name is there at once, the rest unfolds when it arrives.",
+    "page": "https://touchmade.dev/components/link-preview"
+  },
+  {
+    "name": "model-selector",
+    "title": "Model selector",
+    "group": "Chat",
+    "description": "Which AI model answers, what it is good at, how fast it is, what it costs and how long it thinks. It opens from the chat field.",
+    "page": "https://touchmade.dev/components/model-selector"
+  },
+  {
+    "name": "icon",
+    "title": "Icon",
+    "group": "Icons and media",
+    "description": "Touchmade's own line icons, all drawn by one set of rules. They follow the design colors, stay sharp at every size, and fit in buttons, rows and tab bars.",
+    "page": "https://touchmade.dev/components/icon"
+  },
+  {
+    "name": "featured-icon",
+    "title": "Featured icon",
+    "group": "Icons and media",
+    "description": "An icon that speaks before the words. Its plate is round except at the corner towards them. Use it for an empty state, a result or a warning.",
+    "page": "https://touchmade.dev/components/featured-icon"
+  },
+  {
+    "name": "brand-icon",
+    "title": "Brand icon",
+    "group": "Icons and media",
+    "description": "The logos of well-known services, in their own colors or in one color. Use them for sign-in buttons and lists of connected apps.",
+    "page": "https://touchmade.dev/components/brand-icon"
+  },
+  {
+    "name": "file-icon",
+    "title": "File icon",
+    "group": "Icons and media",
+    "description": "A small picture of a file with its type written on it. Use it in file lists and attachments.",
+    "page": "https://touchmade.dev/components/file-icon"
+  },
+  {
+    "name": "flag",
+    "title": "Flag",
+    "group": "Icons and media",
+    "description": "Country flags as a rectangle, a square or a circle. Use them to pick a country, a language or a currency.",
+    "page": "https://touchmade.dev/components/flag"
+  },
+  {
+    "name": "illustration",
+    "title": "Illustrations",
+    "group": "Icons and media",
+    "description": "40 small scenes for the moments when a screen has nothing to show, something went wrong or something went well. Each one plays a short story, and answers when you tap it.",
+    "page": "https://touchmade.dev/components/illustrations"
+  },
+  {
+    "name": "image-comparison",
+    "title": "Image comparison",
+    "group": "Icons and media",
+    "description": "A before and after slider: two pictures on top of each other, and a handle you drag to see what changed.",
+    "page": "https://touchmade.dev/components/image-comparison"
+  },
+  {
+    "name": "video-player",
+    "title": "Video player",
+    "group": "Icons and media",
+    "description": "A video with its own controls to play, seek, mute and fill the screen. The large size adds volume and speed.",
+    "page": "https://touchmade.dev/components/video-player"
+  },
+  {
+    "name": "image-cropper",
+    "title": "Image cropper",
+    "group": "Icons and media",
+    "description": "Drag and pinch a photo until it sits right in its frame. Your app gets the crop and does the cutting.",
+    "page": "https://touchmade.dev/components/image-cropper"
+  },
+  {
+    "name": "story-viewer",
+    "title": "Story viewer",
+    "group": "Icons and media",
+    "description": "Full-screen moments that move on by themselves. Press to go on or back, hold to stay, swipe to the next person.",
+    "page": "https://touchmade.dev/components/story-viewer"
+  },
+  {
+    "name": "document-viewer",
+    "title": "Document viewer",
+    "group": "Icons and media",
+    "description": "A contract, a report or a book of 365 pages, with zoom, small pages and search. Your app draws each page, for example with a PDF package.",
+    "page": "https://touchmade.dev/components/document-viewer"
+  },
+  {
+    "name": "mini-player",
+    "title": "Mini player",
+    "group": "Icons and media",
+    "description": "A small bar above the tabs that grows into the whole player as one shape. Pull it up or tap it, pull it down to put it away.",
+    "page": "https://touchmade.dev/components/mini-player"
+  },
+  {
+    "name": "audio-player",
+    "title": "Audio player",
+    "group": "Icons and media",
+    "description": "A waveform to look through with a finger. Pull the finger away and the wave opens up, so an hour of talk can be searched by the second. Press play: these songs were made for this page.",
+    "page": "https://touchmade.dev/components/audio-player"
+  },
+  {
+    "name": "lyrics",
+    "title": "Lyrics",
+    "group": "Icons and media",
+    "description": "The line being sung stands in the middle and fills word by word. Tap a line to jump there, or scroll to read on your own and come back when you like.",
+    "page": "https://touchmade.dev/components/lyrics"
+  },
+  {
+    "name": "video-feed",
+    "title": "Video feed",
+    "group": "Icons and media",
+    "description": "Whole-screen clips, one swipe at a time. Only the one in sight plays, and the line at the bottom can be pulled.",
+    "page": "https://touchmade.dev/components/video-feed"
+  },
+  {
+    "name": "flying-comments",
+    "title": "Flying comments",
+    "group": "Icons and media",
+    "description": "Short comments that cross a video or a picture in lanes, and never cover each other. With a pause, a limit for the big moments and a calm list for who wants no movement.",
+    "page": "https://touchmade.dev/components/flying-comments"
+  },
+  {
+    "name": "double-tap-like",
+    "title": "Double tap like",
+    "group": "Icons and media",
+    "description": "Tap a picture twice and a heart lands under your finger, then flies into the button. One tap still opens the picture.",
+    "page": "https://touchmade.dev/components/double-tap-like"
+  },
+  {
+    "name": "photo-grid",
+    "title": "Photo grid",
+    "group": "Icons and media",
+    "description": "All the photos of an app, day by day. Pinch for more or fewer columns, slide over photos to choose many.",
+    "page": "https://touchmade.dev/components/photo-grid"
+  },
+  {
+    "name": "code-scanner",
+    "title": "Code scanner",
+    "group": "Icons and media",
+    "description": "A frame that finds a code in your camera and closes around its corners.",
+    "page": "https://touchmade.dev/components/code-scanner"
+  },
+  {
+    "name": "camera-capture",
+    "title": "Camera capture",
+    "group": "Icons and media",
+    "description": "Shutter, zoom and modes around your own camera view. Hold to film, slide up to come closer.",
+    "page": "https://touchmade.dev/components/camera-capture"
+  },
+  {
+    "name": "picture",
+    "title": "Image",
+    "group": "Icons and media",
+    "description": "A picture with a soft preview while it loads, a calm way to try again when it fails, and the important point always in sight. It asks your server for the size it needs.",
+    "page": "https://touchmade.dev/components/picture"
+  },
+  {
+    "name": "video-trimmer",
+    "title": "Video trimmer",
+    "group": "Icons and media",
+    "description": "Cut a video down to the part worth keeping. Two handles move in whole frames, the picture shows where the clip begins and ends, and play runs only that part.",
+    "page": "https://touchmade.dev/components/video-trimmer"
+  }
+]
