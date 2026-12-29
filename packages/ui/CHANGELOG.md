@@ -153,6 +153,7 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A sidebar has a design of its own, with the same names and props. The open page has an ink mark at the edge of the column, however deep it lies. Rows reach from edge to edge, and pages that aren't open are gray
 - `SidebarContent`, `SidebarGroup` and `SidebarMenu` no longer have room at their sides, and there is none between rows. Your own content in them needs `paddingHorizontal: 16`
 - A long name in a sidebar ends in dots before its badge or its button. A badge is a plain number without a frame
+- A sidebar folded to its signs hides the badges and buttons of its rows, because they covered the signs
 - From right to left, a sidebar on a phone opens on the side where it stands on a wide screen
 
 ### New components

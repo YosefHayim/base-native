@@ -623,7 +623,7 @@
     },
     "npx touchmade add header-navigation": {
       "files": 73,
-      "kilobytes": 339,
+      "kilobytes": 340,
       "needsSvg": true
     },
     "npx touchmade add heat-map": {
@@ -1013,7 +1013,7 @@
     },
     "npx touchmade add page-header": {
       "files": 85,
-      "kilobytes": 372,
+      "kilobytes": 373,
       "needsSvg": true
     },
     "npx touchmade add pagination": {
@@ -1123,7 +1123,7 @@
     },
     "npx touchmade add profile-header": {
       "files": 88,
-      "kilobytes": 374,
+      "kilobytes": 375,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
@@ -1273,7 +1273,7 @@
     },
     "npx touchmade add scroll-progress": {
       "files": 55,
-      "kilobytes": 225,
+      "kilobytes": 226,
       "needsSvg": true
     },
     "npx touchmade add search-bar": {
@@ -1353,7 +1353,7 @@
     },
     "npx touchmade add sidebar": {
       "files": 39,
-      "kilobytes": 163,
+      "kilobytes": 165,
       "needsSvg": true
     },
     "npx touchmade add sign-in-screen": {
@@ -1558,7 +1558,7 @@
     },
     "npx touchmade add time-slots": {
       "files": 98,
-      "kilobytes": 407,
+      "kilobytes": 408,
       "needsSvg": true
     },
     "npx touchmade add time-zone-ribbon": {

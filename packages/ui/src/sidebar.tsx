@@ -4,6 +4,8 @@ import {
   isValidElement,
   type ReactNode,
   useContext,
+  useLayoutEffect,
+  useRef,
   useState,
 } from 'react'
 import {
@@ -15,6 +17,7 @@ import {
   type TextStyle,
   useWindowDimensions,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -169,7 +172,6 @@ export function Sidebar({
   const looks = useLooks(describeLooks)
   const { isMobile } = useSidebar()
   const isSlim = layout == 'slim'
-  const isOverThePage = isMobile && collapsible != 'none'
 
   return (
     <Entrance
@@ -184,13 +186,13 @@ export function Sidebar({
         />
       )}
 
-      {isSlim == false && isOverThePage && (
+      {isSlim == false && isMobile && (
         <PhoneColumn side={side} style={style} variant={variant}>
           {children}
         </PhoneColumn>
       )}
 
-      {isSlim == false && isOverThePage == false && (
+      {isSlim == false && isMobile == false && (
         <PageColumn
           collapsible={collapsible}
           side={side}
@@ -278,10 +280,13 @@ function PhoneColumn({ children, side, variant, style }: PhoneColumnProps) {
       <WindowTop coversBars={room.coversBars}>
         <View
           dir={pageDirection}
-          style={[looks.window, side == 'right' && looks.windowFromTheEnd]}
+          style={[
+            looks.window,
+            side == 'right' && looks.windowFromTheEnd,
+            { paddingBottom: room.keyboard },
+          ]}
         >
           <View
-            accessibilityViewIsModal
             style={[
               looks.column,
               looks.phoneColumn,
@@ -465,7 +470,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
       }}
       onPress={toggleSidebar}
     >
-      {children == null && <MenuMark />}
+      <MenuMark />
       <RowWords isCurrent>{children}</RowWords>
     </Pressable>
   )
@@ -475,19 +480,17 @@ interface SidebarStyleProps {
   style?: StyleProp<ViewStyle>
 }
 
-// The edge of the column itself folds it. For a mouse and a finger, because the
-// trigger already is there for the keys and a screen reader.
+// The edge of the column itself folds it. An app may have no other button for it.
 export function SidebarRail({ style }: SidebarStyleProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('sidebar', englishWords)
   const { toggleSidebar } = useSidebar()
 
   return (
     <Pressable
-      accessible={false}
-      aria-hidden
-      focusable={false}
+      accessibilityLabel={words.toggleSidebar}
+      accessibilityRole="button"
       style={[looks.edge, style]}
-      tabIndex={-1}
       onPress={toggleSidebar}
     />
   )
@@ -614,30 +617,96 @@ export function SidebarMenu({ children, style }: SidebarPartProps) {
 // How deep a row lies: 0 for a page, 1 for a page inside it.
 const SharedDepth = createContext(0)
 
-// Something small lies over the end of the row, and the words stop before it.
-const SharedHasRowEnd = createContext(false)
+// How much of the end of a row lies under its badge and buttons. The words of
+// the row stop before it.
+const SharedCoveredEnd = createContext(0)
 
 export function SidebarMenuItem({ children, style }: SidebarPartProps) {
   const looks = useLooks(describeLooks)
-  const hasRowEnd = Children.toArray(children).some(liesOverRowEnd)
+  const isFolded = useContext(SharedIsFolded)
+  const [rowEndsWidth, setRowEndsWidth] = useState(0)
+
+  const parts = Children.toArray(children)
+  const rowEnds = parts.filter(isRowEnd)
+  const rows = parts.filter(function isRow(part) {
+    return isRowEnd(part) == false
+  })
+  const isOverRow = rowEnds.some(takesItsOwnPlace) == false
+  let coveredEnd = 0
+
+  if (rowEnds.length > 0 && isOverRow) {
+    coveredEnd = rowEndsWidth
+  }
 
   return (
-    <SharedHasRowEnd value={hasRowEnd}>
-      <View style={[looks.item, style]}>{children}</View>
-    </SharedHasRowEnd>
+    <SharedCoveredEnd value={coveredEnd}>
+      <View style={[looks.item, style]}>
+        {rows}
+
+        {/* A folded column has room for the sign of the row alone. */}
+        {rowEnds.length > 0 && isFolded == false && (
+          <RowEnds isOverRow={isOverRow} onMeasure={setRowEndsWidth}>
+            {rowEnds}
+          </RowEnds>
+        )}
+      </View>
+    </SharedCoveredEnd>
   )
 }
 
-function liesOverRowEnd(part: ReactNode): boolean {
-  if (isValidElement<SidebarMenuActionProps>(part) == false) {
+function isRowEnd(part: ReactNode): boolean {
+  if (isValidElement(part) == false) {
     return false
   }
 
-  if (part.type == SidebarMenuBadge) {
-    return true
-  }
+  return part.type == SidebarMenuBadge || part.type == SidebarMenuAction
+}
 
-  return part.type == SidebarMenuAction && part.props.inRow != true
+function takesItsOwnPlace(part: ReactNode): boolean {
+  return (
+    isValidElement<SidebarMenuActionProps>(part) && part.props.inRow == true
+  )
+}
+
+interface RowEndsProps {
+  children: ReactNode
+  isOverRow: boolean
+  onMeasure: (width: number) => void
+}
+
+// The badge and the buttons of a row stand side by side and never cover another.
+function RowEnds({ children, isOverRow, onMeasure }: RowEndsProps) {
+  const looks = useLooks(describeLooks)
+  const endsRef = useRef<ViewInstance | null>(null)
+
+  // Before the first picture, or a long name would jump back from its badge.
+  useLayoutEffect(
+    function measureRowEnds() {
+      const place = endsRef.current?.getBoundingClientRect()
+
+      if (place != null) {
+        onMeasure(place.width)
+      }
+    },
+    [onMeasure],
+  )
+
+  return (
+    <View
+      ref={endsRef}
+      pointerEvents="box-none"
+      style={[
+        looks.rowEnds,
+        isOverRow == false && looks.rowEndsBesideRow,
+        isOverRow && looks.rowEndsOverRow,
+      ]}
+      onLayout={function rememberWidth(event) {
+        onMeasure(event.nativeEvent.layout.width)
+      }}
+    >
+      {children}
+    </View>
+  )
 }
 
 interface SidebarMenuButtonProps {
@@ -661,7 +730,7 @@ export function SidebarMenuButton({
 }: SidebarMenuButtonProps) {
   const looks = useLooks(describeLooks)
   const depth = useContext(SharedDepth)
-  const hasRowEnd = useContext(SharedHasRowEnd)
+  const coveredEnd = useContext(SharedCoveredEnd)
   const isFolded = useContext(SharedIsFolded)
 
   return (
@@ -673,7 +742,7 @@ export function SidebarMenuButton({
         size == 'sm' && looks.smallRow,
         size == 'lg' && looks.largeRow,
         depth > 0 && { paddingStart: ROW_START + depth * DEPTH_STEP },
-        hasRowEnd && looks.rowWithEnd,
+        coveredEnd > 0 && { paddingEnd: coveredEnd + ROW_END_GAP },
         isFolded && looks.foldedRow,
         variant == 'outline' && looks.outlineRow,
       ]}
@@ -688,13 +757,13 @@ export function SidebarMenuButton({
 }
 
 interface SidebarMenuActionProps extends SidebarActionProps {
-  // In a place of its own instead of over the end of the row.
+  // In a place of its own instead of over the end of the row. The item around it
+  // reads this.
   inRow?: boolean
 }
 
 export function SidebarMenuAction({
   children,
-  inRow = false,
   onPress,
   style,
 }: SidebarMenuActionProps) {
@@ -705,13 +774,7 @@ export function SidebarMenuAction({
       accessibilityRole="button"
       hitSlop={SMALL_BUTTON_ROOM}
       style={function pickActionLook({ pressed }) {
-        return [
-          looks.action,
-          inRow && looks.actionInRow,
-          inRow == false && looks.rowEnd,
-          pressed && looks.pressed,
-          style,
-        ]
+        return [looks.action, looks.rowEnd, pressed && looks.pressed, style]
       }}
       onPress={onPress}
     >
@@ -785,6 +848,8 @@ const EDGE_WIDTH = 16
 const MARK_WIDTH = 3
 const ROW_START = 16
 const DEPTH_STEP = 16
+// Twice this is the room between the last part and the edge of the column.
+const ROW_END_GAP = 8
 const SMALL_BUTTON = 24
 const SMALL_BUTTON_ROOM = { top: 8, bottom: 8, left: 8, right: 8 }
 
@@ -884,9 +949,6 @@ function describeLooks(design: Design) {
       borderBottomWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
-    },
-    rowWithEnd: {
-      paddingEnd: design.dialogGap + SMALL_BUTTON + design.actionGap,
     },
     currentRow: {
       backgroundColor: design.secondary,
@@ -1005,12 +1067,20 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'center',
     },
-    actionInRow: {
-      marginEnd: design.dialogGap,
+    rowEnds: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingEnd: ROW_END_GAP,
+    },
+    rowEndsBesideRow: {
+      paddingStart: ROW_END_GAP,
+    },
+    rowEndsOverRow: {
+      position: 'absolute',
+      end: 0,
     },
     rowEnd: {
-      position: 'absolute',
-      end: design.dialogGap,
+      marginEnd: ROW_END_GAP,
     },
     badge: {
       alignItems: 'flex-end',

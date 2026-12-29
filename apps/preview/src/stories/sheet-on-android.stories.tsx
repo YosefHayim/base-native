@@ -37,6 +37,13 @@ import {
   SheetHeader,
   SheetTitle,
 } from 'touchmade/sheet'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarProvider,
+  useSidebar,
+} from 'touchmade/sidebar'
 import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/dialog.json'
@@ -256,6 +263,53 @@ export const SideSheetAboveTheKeyboard: Story = {
   args: { side: 'right' },
   beforeEach: showKeyboard,
   play: footerStandsAboveTheKeyboard,
+}
+
+function OpenThePages() {
+  const { openMobile, setOpenMobile } = useSidebar()
+
+  return (
+    <Button
+      disabled={openMobile}
+      entrance="none"
+      label={copy.save}
+      onPress={function openThePages() {
+        setOpenMobile(true)
+      }}
+    />
+  )
+}
+
+function SidebarOnAndroid() {
+  return (
+    <SidebarProvider>
+      <Sidebar entrance="none">
+        <SidebarContent>
+          <Text>{copy.message}</Text>
+        </SidebarContent>
+        <SidebarFooter>
+          <Button entrance="none" label={copy.cancel} onPress={saveNote} />
+        </SidebarFooter>
+      </Sidebar>
+      <OpenThePages />
+    </SidebarProvider>
+  )
+}
+
+async function sidebarFooterStandsAboveTheKeyboard({
+  canvas,
+  userEvent,
+}: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.save }))
+  await footerStandsAboveTheKeyboard()
+}
+
+export const SidebarAboveTheKeyboard: Story = {
+  // 320 wide.
+  globals: { viewport: { value: 'mobile1' } },
+  beforeEach: showKeyboard,
+  render: SidebarOnAndroid,
+  play: sidebarFooterStandsAboveTheKeyboard,
 }
 
 function DialogOnAndroid() {
