@@ -1058,7 +1058,7 @@
     },
     "npx touchmade add product-options": {
       "files": 97,
-      "kilobytes": 435,
+      "kilobytes": 436,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
