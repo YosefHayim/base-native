@@ -90,6 +90,7 @@ interface Lift {
 // Finger and list are measured on the screen, so the row stays under the finger
 // while the page or the list scrolls.
 interface FingerDrag {
+  startX: number
   startY: number
   lastY: number
   rowTop: number
@@ -271,9 +272,14 @@ export function ReorderList<Item extends ReorderListItem>({
     speak('lifted', id, index)
   }
 
-  function letGo() {
+  // The finger is gone, but a row that waits for its new place goes on waiting.
+  function forgetTouch() {
     drag.current = null
     setPressedId(null)
+  }
+
+  function letGo() {
+    forgetTouch()
     setStoredLift(null)
   }
 
@@ -291,16 +297,7 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
-    const isOnlyPressed = isCarriedByFinger && wasOnlyPressed()
-
-    // The next touch on a whole row may be the start of scrolling, so only a
-    // handle waits for the press that says where the row goes.
-    if (isOnlyPressed && layout == 'row') {
-      bringBack()
-      return
-    }
-
-    if (isOnlyPressed) {
+    if (isCarriedByFinger && wasOnlyPressed()) {
       drag.current = null
       setStoredLift({ ...lift, way: 'presses' })
       return
@@ -317,12 +314,12 @@ export function ReorderList<Item extends ReorderListItem>({
     placeItem(lift.id, landingIndex)
   }
 
-  function wasOnlyPressed() {
-    if (drag.current == null || drag.current.wasPickedUp) {
-      return false
-    }
+  function hasFingerStayed() {
+    return drag.current != null && drag.current.hasMoved == false
+  }
 
-    return drag.current.hasMoved == false
+  function wasOnlyPressed() {
+    return hasFingerStayed() && drag.current?.wasPickedUp == false
   }
 
   function placeItem(id: string, toIndex: number) {
@@ -384,14 +381,15 @@ export function ReorderList<Item extends ReorderListItem>({
     const fingerY = readFingerY(event)
     const isWaitingForPlace = lift?.way == 'presses'
 
-    if (lift != null && isWaitingForPlace && lift.id != id) {
-      letGo()
-      vibrate('tick')
-      placeItem(lift.id, findIndex(id))
+    // A touch on a whole row may be the start of scrolling, so there only the
+    // end of the press places the waiting row.
+    if (layout == 'handle' && isWaitingForPlace && lift.id != id) {
+      placeWaitingRow(lift.id, id)
       return true
     }
 
     drag.current = {
+      startX: event.nativeEvent.pageX,
       startY: fingerY,
       lastY: fingerY,
       rowTop: tops.get(id) ?? 0,
@@ -411,6 +409,43 @@ export function ReorderList<Item extends ReorderListItem>({
 
     // Tells Android that the page around the list may not take the finger.
     return true
+  }
+
+  function placeWaitingRow(waitingId: string, pressedPlaceId: string) {
+    letGo()
+    vibrate('tick')
+    placeItem(waitingId, findIndex(pressedPlaceId))
+  }
+
+  function endPress(id: string) {
+    if (layout == 'handle' || isCarriedByFinger) {
+      putDown()
+      return
+    }
+
+    const isPress = hasFingerStayed()
+
+    forgetTouch()
+
+    if (isPress) {
+      pressRow(id, 'presses')
+    }
+  }
+
+  // The first press picks a row up. The next one places it where it lands, and
+  // on the same row that is where it already is.
+  function pressRow(id: string, way: 'keys' | 'presses') {
+    if (lift == null) {
+      liftRow(id, way)
+      return
+    }
+
+    if (lift.way == 'presses' && lift.id != id) {
+      placeWaitingRow(lift.id, id)
+      return
+    }
+
+    putDown()
   }
 
   function readFingerY(event: GestureResponderEvent) {
@@ -435,17 +470,24 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
-    if (pressedId == null || drag.current.hasMoved == false) {
+    if (pressedId == null) {
       return
     }
 
     // A mouse has a wheel to scroll with, so its drag always means the row.
     if (isMouse(event.nativeEvent)) {
-      liftRow(pressedId, 'finger')
+      if (drag.current.hasMoved) {
+        liftRow(pressedId, 'finger')
+      }
+
       return
     }
 
-    letGo()
+    const swipedAcross = Math.abs(event.nativeEvent.pageX - drag.current.startX)
+
+    if (drag.current.hasMoved || swipedAcross >= SMALLEST_MOVE) {
+      forgetTouch()
+    }
   }
 
   function mayLoseTouch() {
@@ -453,9 +495,17 @@ export function ReorderList<Item extends ReorderListItem>({
   }
 
   function loseTouch() {
-    if (drag.current?.isWithFrame != true) {
-      bringBack()
+    if (drag.current?.isWithFrame) {
+      return
     }
+
+    // The page took the finger to scroll. A waiting row is not part of that.
+    if (lift?.way == 'presses') {
+      forgetTouch()
+      return
+    }
+
+    bringBack()
   }
 
   // Android decides at the start of a touch whether the page may scroll. A row
@@ -477,9 +527,12 @@ export function ReorderList<Item extends ReorderListItem>({
     liftRow(id, 'finger')
   })
 
+  // A slow press on the new place still places the waiting row.
+  const isNewPlacePressed = lift?.way == 'presses' && lift.id != pressedId
+
   useEffect(
     function liftAfterHolding() {
-      if (pressedId == null) {
+      if (pressedId == null || isNewPlacePressed) {
         return
       }
 
@@ -489,7 +542,7 @@ export function ReorderList<Item extends ReorderListItem>({
         clearTimeout(holdTimer)
       }
     },
-    [pressedId],
+    [isNewPlacePressed, pressedId],
   )
 
   const catchUpWithFinger = useEffectEvent(followFinger)
@@ -572,15 +625,6 @@ export function ReorderList<Item extends ReorderListItem>({
     })
   }
 
-  function liftOrPutDown(id: string) {
-    if (lift == null) {
-      liftRow(id, 'keys')
-      return
-    }
-
-    putDown()
-  }
-
   function handleKeyDown(id: string, event: KeyDownEvent) {
     const { key, repeat } = event.nativeEvent
 
@@ -588,7 +632,7 @@ export function ReorderList<Item extends ReorderListItem>({
       event.preventDefault()
 
       if (repeat != true) {
-        liftOrPutDown(id)
+        pressRow(id, 'keys')
       }
 
       return
@@ -651,7 +695,7 @@ export function ReorderList<Item extends ReorderListItem>({
 
     function handleWebClick(event: GestureResponderEvent) {
       if (isScreenReaderClick(event.nativeEvent)) {
-        liftOrPutDown(id)
+        pressRow(id, 'presses')
       }
     }
 
@@ -681,7 +725,9 @@ export function ReorderList<Item extends ReorderListItem>({
         return startPress(id, event)
       },
       onResponderMove: movePress,
-      onResponderRelease: putDown,
+      onResponderRelease: function releaseRow() {
+        endPress(id)
+      },
       onResponderTerminate: loseTouch,
       onResponderTerminationRequest: mayLoseTouch,
       tabIndex: 0,

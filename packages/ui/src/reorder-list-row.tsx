@@ -169,6 +169,7 @@ export function ReorderRow({
           looks.card,
           layout == 'row' && grip != null && looks.wholeGrip,
           lifted && looks.liftedCard,
+          lifted && layout == 'row' && looks.liftedWholeRow,
         ]}
         {...(layout == 'row' && grip)}
       >
@@ -304,6 +305,10 @@ function describeLooks(design: Design) {
     },
     liftedCard: {
       borderColor: design.switchTrack,
+    },
+    // No dots change their color here, so the border shows which row waits.
+    liftedWholeRow: {
+      borderColor: design.primaryInk,
     },
     wholeGrip: {
       cursor: 'pointer',
