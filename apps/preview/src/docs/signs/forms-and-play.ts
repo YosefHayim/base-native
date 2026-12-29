@@ -334,6 +334,20 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: slide({ x: 2 }),
     isInFront: true,
   },
+  'repeat-picker': {
+    // Three weeks of dots. The middle day comes back every second week.
+    still: [
+      dot(4.5, 5),
+      dot(19.5, 5),
+      dot(4.5, 12),
+      dot(12, 12),
+      dot(19.5, 12),
+      dot(4.5, 19),
+      dot(19.5, 19),
+    ],
+    moving: [circle(12, 5, 2.25), circle(12, 19, 2.25)],
+    movement: growFrom({ x: 12, y: 12 }),
+  },
   'emoji-picker': {
     moving: readKitShapes('smile'),
     movement: turn(15),

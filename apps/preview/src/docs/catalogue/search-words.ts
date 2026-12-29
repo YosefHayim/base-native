@@ -52,6 +52,10 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     inTitle: 'Drag and drop reorder list',
     others: ['Drag and drop list'],
   },
+  '/components/repeat-picker': {
+    inTitle: 'Repeat and recurrence picker',
+    others: ['Recurring event picker', 'RRULE picker'],
+  },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
   '/components/sign-in-screen': {
     inTitle: 'Sign-in and login screen',

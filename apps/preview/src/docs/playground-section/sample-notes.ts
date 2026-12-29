@@ -77,8 +77,8 @@ export function noteImport(notes: SampleNotes, path: string, name: string) {
   notes.importedNames.set(path, names)
 }
 
-// "PricingTerm[]" and "PricingTerm<Plan>[]" import PricingTerm. "string[]"
-// imports nothing.
+// "PricingTerm[]", "PricingTerm<Plan>[]" and "PricingTerm | null" import
+// PricingTerm. "string[]" imports nothing.
 export function writeTypeOf(notes: SampleNotes, settingName: string) {
   const writtenType = notes.playground.dataTypes?.[settingName]
 
@@ -86,7 +86,8 @@ export function writeTypeOf(notes: SampleNotes, settingName: string) {
     return null
   }
 
-  const [oneType = ''] = writtenType.split('[')
+  const [firstType = ''] = writtenType.split(' | ')
+  const [oneType = ''] = firstType.split('[')
   const [typeName = ''] = oneType.split('<')
   const firstLetter = typeName.charAt(0)
   const isBuiltIntoTypeScript = firstLetter == firstLetter.toLowerCase()

@@ -2643,6 +2643,105 @@ export const language = createLanguage({
         }
       },
     },
+    repeatPicker: {
+      repeats: 'Repeats',
+      doesNotRepeat: 'Does not repeat',
+      // These three start a line that goes on with a choice: "Every 2 weeks",
+      // "On the last Friday", "Ends never".
+      every: 'Every',
+      on: 'On',
+      ends: 'Ends',
+      unitName(unit: 'day' | 'week' | 'month' | 'year', interval: number) {
+        if (interval == 1) {
+          return unit
+        }
+
+        return `${unit}s`
+      },
+      never: 'never',
+      onADay: 'on a day',
+      after: 'after',
+      // Behind the number: "after 10 times".
+      times(count: number) {
+        if (count == 1) {
+          return 'time'
+        }
+
+        return 'times'
+      },
+      everyDays(interval: number) {
+        if (interval == 1) {
+          return 'Every day'
+        }
+
+        return `Every ${interval} days`
+      },
+      everyWeeks(interval: number, days: readonly string[]) {
+        const lastDay = days.at(-1) ?? ''
+        let dayList = lastDay
+
+        if (days.length > 1) {
+          dayList = `${days.slice(0, -1).join(', ')} and ${lastDay}`
+        }
+
+        if (interval == 1) {
+          return `Every week on ${dayList}`
+        }
+
+        return `Every ${interval} weeks on ${dayList}`
+      },
+      everyMonths(interval: number, place: string) {
+        if (interval == 1) {
+          return `Every month on ${place}`
+        }
+
+        return `Every ${interval} months on ${place}`
+      },
+      everyYears(interval: number, place: string) {
+        if (interval == 1) {
+          return `Every year on ${place}`
+        }
+
+        return `Every ${interval} years on ${place}`
+      },
+      untilDay(rhythm: string, day: string) {
+        return `${rhythm}, until ${day}`
+      },
+      forCount(rhythm: string, count: number) {
+        if (count == 1) {
+          return `${rhythm}, once`
+        }
+
+        return `${rhythm}, ${count} times`
+      },
+      dayNumber(date: number) {
+        return `day ${date}`
+      },
+      lastDay: 'the last day',
+      weekdayPlace(place: number, weekday: string) {
+        const placeNames = ['first', 'second', 'third', 'fourth', 'fifth']
+
+        return `the ${placeNames[place - 1]} ${weekday}`
+      },
+      lastWeekday(weekday: string) {
+        return `the last ${weekday}`
+      },
+      inMonth(place: string, month: string) {
+        return `${place} of ${month}`
+      },
+      // When the first day is not one of the chosen weekdays.
+      startsOn(day: string) {
+        return `Starts on ${day}`
+      },
+      keepsOneDay: 'It needs at least one day',
+      skipsMonths: 'Months without this day are skipped',
+      skipsYears: 'Years without this day are skipped',
+      endsTooEarly: 'This ends before the first time',
+      // Only heard, with a screen reader.
+      chooseUnit: 'Days, weeks, months or years',
+      choosePlace: 'Which day',
+      chooseEnd: 'When it ends',
+    },
     replyActions: {
       whatWasWrong: 'What was wrong with it?',
       thanks: 'Thank you. That helps.',

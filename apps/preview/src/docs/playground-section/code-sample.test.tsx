@@ -171,6 +171,28 @@ function typesWhatTheAppHolds() {
   expect(code).toContain("import { Door } from 'touchmade/door'")
 }
 
+function importsATypeThatCanBeNull() {
+  const plannedPlayground = createPlayground({
+    control: Door,
+    apiRows: [{ name: 'guests', kind: 'GuestPlan | null', notes: '' }],
+    importsByPath: { 'touchmade/door': { Door } },
+    dataTypes: { guests: 'GuestPlan | null' },
+    start: (
+      <Door
+        guests={[]}
+        onGuestsChange={changesSetting('guests')}
+        onOpenChange={changesSetting('open')}
+      />
+    ),
+  })
+  const code = writeCodeSample(plannedPlayground, plannedPlayground.start)
+
+  expect(code).toContain('useState<GuestPlan | null>([])')
+  expect(code).toContain(
+    "import { Door, type GuestPlan } from 'touchmade/door'",
+  )
+}
+
 function namesLongListsTheAppHolds() {
   const saturdayGuests = ['Maya Levin', 'Tomás Pereira', 'Ines Carvalho']
   const sundayGuests = ['Noa Friedman', 'Rui Almeida', 'Clara Oliveira']
@@ -314,6 +336,10 @@ function describeCodeSample() {
     keepsAHeldSettingAtItsDefault,
   )
   test('types a list the app holds, without an import', typesWhatTheAppHolds)
+  test(
+    'imports the type of a value that can be null',
+    importsATypeThatCanBeNull,
+  )
   test('gives a long list the app holds a name', namesLongListsTheAppHolds)
   test('writes a part of a group with its group', writesPartsOfAGroup)
   test('quotes typed words safely', quotesTypedWords)

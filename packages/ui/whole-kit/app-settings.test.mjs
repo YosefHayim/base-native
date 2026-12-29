@@ -42,6 +42,7 @@ const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'number-field-rules.ts',
   'paywall-payment-line.tsx',
   'project-timeline-words.ts',
+  'repeat-picker-words.ts',
   'time-slots-rules.ts',
   'valid-days.ts',
   'video-feed-clip.tsx',
