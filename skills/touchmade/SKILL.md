@@ -39,7 +39,13 @@ Check every step, also in an app that has Touchmade already. Only skip what you 
 
 4. Look at the installed version with `npm ls touchmade`. This skill is written for version 4. An app with version 3 has other prop names and no folders in `components/ui/`. Ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md). Without a yes, copy one name per command, and take every prop from the copied file.
 5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
-6. Find the folder of the code. The files land in `components/ui/` **of the folder you are in**. In a new Expo app that is `src`, because `@/` means `src` there, so `cd src` before every `touchmade add`. Without a `src` folder, stay next to `package.json`. In a monorepo, go into the app.
+6. Save where the components go. In a monorepo, go into the app first:
+
+   ```sh
+   npx touchmade init
+   ```
+
+   It writes the folder into `touchmade.json`, and from then on every command works from any folder of the app. In an app with `src` that is `src/components/ui`, because `@/` means `src` there. Is `touchmade.json` there already? Then skip this step. For another folder, add `--path <folder>`.
 7. Add the first components (part 3). They bring `design/design.ts` and `design/design-provider.tsx`.
 8. Put one provider around the whole app. With Expo Router that is the root `_layout.tsx`. Keep what is already in it, and put the provider around it:
 
@@ -74,7 +80,7 @@ Check every step, also in an app that has Touchmade already. Only skip what you 
    ```
 
 2. Read the whole group **Screens** first. One that is close enough saves the most work, because its sentences can be changed. A shop's `checkout-screen` can take the payment for a haircut.
-3. For the rest, read the group that fits. Don't only search for one word: a line describes what a component does, and may not have your word in it.
+3. For the rest, read the group that fits. `npx touchmade search <words>` is quicker, but don't only search for one word: a line describes what a component does, and may not have your word in it.
 4. Read the text of every component you will use, at its address in the list, such as `https://touchmade.dev/components/button.md`. It has an example and every prop. When it and the copied file say different things, the copied file is right.
 5. Only when nothing fits, build it from smaller Touchmade components, with the colors and sizes of `useDesign()`.
 
@@ -104,17 +110,18 @@ npx touchmade add time-slots choice-card button text
 - A name is the last part of the address, `time-slots`, not the title, "Time slots". One wrong name, and nothing is copied. The answer shows the closest names.
 - Every file they need comes along, each in the folder of its purpose. The command prints where.
 - Import from the copied file, with its folder. The examples on the website say `touchmade/time-slots`. In the app it is `@/components/ui/dates-and-times/time-slots`, or a relative path when the app has no `@/`.
-- A file that is already there and differs stays as it is, and is listed under `Kept`. Don't add `--replace` before you know why it differs.
+- A file that is already there and differs stays as it is, and is listed under `Kept`. Run the same command with `--diff`: the line with a minus is the one of the app, the line with a plus is the one of this version. Don't add `--overwrite` before you know why it differs.
+- `--dry-run` shows which files would come, and `--view` shows their code. Both write nothing.
 - It stops at files "of an older version": they are from version 3. Follow [references/change-a-copy.md](references/change-a-copy.md), and don't add `--beside`.
 
-**Only when the user gives you a code from the [Design page](https://touchmade.dev/design)**, run one of these next to `package.json`, not in `src`:
+**Only when the user gives you a code from the [Design page](https://touchmade.dev/design)**, run one of these. The second one needs the `touchmade.json` of part 1:
 
 ```sh
 npx touchmade create my-app --kit <code>
 npx touchmade add --kit <code>
 ```
 
-The first makes a new app, the second adds to this one. Its design is in `kit/app-design.tsx`, and what its screens show is in `kit/data/`: connect a server there. Its components lie in `components/ui/` next to `package.json`, also in an app with `src`.
+The first makes a new app, the second adds to this one. Its design is in `kit/app-design.tsx`, and what its screens show is in `kit/data/`: connect a server there. The folder `kit` lies next to `package.json`, and its components in the folder of `touchmade.json`.
 
 ## 4. Change how it looks
 
@@ -143,8 +150,9 @@ The text of the component has the exact props and an example. Ask the user befor
 
 ## 7. Common mistakes
 
-- **An import with `@/` doesn't find a copied file:** the command ran next to `src`. Run it again inside `src`. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
-- **Type errors inside `components/ui/`:** old and new files are mixed. Look at what the command lists under `Kept`. Don't repair the copied file.- **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
+- **An import with `@/` doesn't find a copied file:** the command ran next to `src`, without `touchmade.json`. Run `npx touchmade init --path src/components/ui`, and add them again. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
+- **Type errors inside `components/ui/`:** old and new files are mixed. Look at what the command lists under `Kept`. Don't repair the copied file.
+- **One component has other corners or colors than the rest:** it is imported from `touchmade/…`, which has a provider of its own. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
 - **A page stays light in the dark:** its styles use `design` imported from `design.ts`, or a fixed color. Use `useLooks` or `useDesign()` inside the component.
 - **The last choices of a `toggle-group` are cut off:** it doesn't wrap. Use a `chip-group`.

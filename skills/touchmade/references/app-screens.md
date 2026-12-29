@@ -41,8 +41,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Button } from '@/components/ui/buttons/button'
 import type { Design } from '@/components/ui/design/design'
 import { useLooks } from '@/components/ui/design/design-provider'
-import { Text } from '@/components/ui/design/text'
 import { TextField } from '@/components/ui/fields/text-field'
+import { Text } from '@/components/ui/words-and-labels/text'
 
 interface NamePageProps {
   onSave: (name: string) => void
@@ -131,7 +131,7 @@ A `section-list`, a chat and every other component that scrolls by itself stands
 
 - **Space:** 20 at the sides, 24 between sections, 8 to 12 inside one. Use `gap`, not margins. A section title has `design.titleSize`.
 - **Light and dark:** a page paints its own `design.background`. The text on it is `design.foreground` or `design.mutedForeground`. Text on `design.primary` is `design.primaryForeground`. Red words are `design.destructiveInk`. Never write a fixed color.
-- **Your own words** use `Text` from `components/ui/design/text`, so they have the font of the design.
+- **Your own words** use `Text` from `components/ui/words-and-labels/text`, so they have the font of the design.
 - **Icons:** `Icon` takes the name of a color, such as `color="mutedForeground"`.
 - **One main button** on a screen. The others are `outline`, `secondary` or `ghost`.
 - **Every request** has a waiting, a failed and an empty state.

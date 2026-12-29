@@ -140,7 +140,7 @@ test('every add command in the skill names files of the kit', function canAdd() 
       return words.split(' ')
     })
     .filter(function isName(word) {
-      return word != '--replace'
+      return word.startsWith('--') == false
     })
 
   expect(addedNames).toContain('time-slots')
