@@ -186,7 +186,7 @@ function Rings({ rings, side, stroke, pitch }: RingsProps) {
 
           return [
             <RingLine
-              key={`${label} way`}
+              key={`way ${label}`}
               color={design.border}
               portion={1}
               radius={radius}

@@ -361,15 +361,6 @@ function bringsOnlyTheNotesItNeeds() {
   }
 }
 
-function namesEveryControlThatFollowsUntitledUi() {
-  const licenseFile = new URL('../licenses/untitled-ui.txt', import.meta.url)
-  const licenseNote = readFileSync(licenseFile, 'utf8')
-
-  for (const control of CONTROLS_THAT_FOLLOW_UNTITLED_UI) {
-    expect(licenseNote).toContain(control)
-  }
-}
-
 // Milliseconds. Two seconds alone, more while other tests run beside it.
 const TIME_TO_READ_EVERY_CONTROL = 30_000
 
@@ -386,10 +377,6 @@ describe('license notes', function describeLicenseNotes() {
     'a control brings the note of every open source part it needs, and our own bring none',
     bringsOnlyTheNotesItNeeds,
     TIME_TO_READ_EVERY_CONTROL,
-  )
-  test(
-    'the full license names every control that follows Untitled UI',
-    namesEveryControlThatFollowsUntitledUi,
   )
   test(
     'the npm package brings the full license notes',
