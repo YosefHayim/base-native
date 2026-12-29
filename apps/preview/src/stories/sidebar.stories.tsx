@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
 import {
   Sidebar,
@@ -12,6 +12,7 @@ import {
   SidebarInput,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -19,6 +20,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
 } from 'touchmade/sidebar'
@@ -364,6 +366,112 @@ async function endsBeforeTheBadge({ canvas }: PlayStep) {
   const badge = canvas.getByText(unreadCount).getBoundingClientRect()
 
   await expect(name.right).toBeLessThanOrEqual(badge.left)
+}
+
+const manyUnread = '12,345'
+const pinName = 'Pin'
+
+function PageWithABadgeAndAButton() {
+  return (
+    <SidebarProvider style={looks.frame}>
+      <Sidebar entrance="none">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>{longName}</SidebarMenuButton>
+            <SidebarMenuBadge>{manyUnread}</SidebarMenuBadge>
+            <SidebarMenuAction inRow>{pinName}</SidebarMenuAction>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>
+  )
+}
+
+async function keepsNameBadgeAndButtonApart({ canvas }: PlayStep) {
+  const name = canvas.getByText(longName).getBoundingClientRect()
+  const badge = canvas.getByText(manyUnread).getBoundingClientRect()
+  const pin = canvas
+    .getByRole('button', { name: pinName })
+    .getBoundingClientRect()
+
+  await expect(name.width).toBeGreaterThan(40)
+  await expect(name.right).toBeLessThan(badge.left)
+  await expect(badge.right).toBeLessThan(pin.left)
+}
+
+function SidebarFoldedToSigns() {
+  return (
+    <SidebarProvider defaultOpen={false} style={looks.frame}>
+      <Sidebar collapsible="icon" entrance="none">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip={copy.firstPage}>
+              {copy.railInbox}
+            </SidebarMenuButton>
+            <SidebarMenuBadge>{unreadCount}</SidebarMenuBadge>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        <SidebarRail />
+      </Sidebar>
+    </SidebarProvider>
+  )
+}
+
+async function showsTheSignAlone({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.queryByText(unreadCount)).not.toBeInTheDocument()
+
+  // The edge of the column is a button for the keys too.
+  await userEvent.tab()
+  await userEvent.tab()
+  await expect(
+    canvas.getByRole('button', { name: 'Toggle sidebar' }),
+  ).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  await expect(canvas.getByText(unreadCount)).toBeVisible()
+}
+
+function SidebarThatNeverFolds() {
+  return (
+    <SidebarProvider style={looks.frame}>
+      <Sidebar collapsible="none" entrance="none">
+        <SidebarMenu>{dailyPages.map(showSidebarPage)}</SidebarMenu>
+      </Sidebar>
+
+      <SidebarInset>
+        <SidebarTrigger>{copy.header}</SidebarTrigger>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+
+async function opensOverThePage({ canvas, userEvent }: PlayStep) {
+  await waitFor(function expectThePageAlone() {
+    expect(screen.queryByText(copy.firstPage)).not.toBeInTheDocument()
+  })
+
+  const trigger = canvas.getByRole('button', { name: 'Toggle sidebar' })
+
+  await expect(trigger).toHaveTextContent(copy.header)
+  await expect(trigger.querySelector('svg')).toBeInTheDocument()
+  await userEvent.click(trigger)
+  await expect(await screen.findByText(copy.firstPage)).toBeInTheDocument()
+}
+
+export const NameBadgeAndButtonStandApart: Story = {
+  render: PageWithABadgeAndAButton,
+  play: keepsNameBadgeAndButtonApart,
+}
+
+export const AFoldedSidebarShowsItsSignsAlone: Story = {
+  render: SidebarFoldedToSigns,
+  play: showsTheSignAlone,
+}
+
+export const OnAPhoneEverySidebarOpensOverThePage: Story = {
+  // 320 wide.
+  globals: { viewport: { value: 'mobile1' } },
+  render: SidebarThatNeverFolds,
+  play: opensOverThePage,
 }
 
 export const EveryDepthHasItsMarkOnOneEdge: Story = {

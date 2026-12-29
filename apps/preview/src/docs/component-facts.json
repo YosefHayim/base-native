@@ -118,7 +118,7 @@
     },
     "npx touchmade add breadcrumb": {
       "files": 52,
-      "kilobytes": 202,
+      "kilobytes": 203,
       "needsSvg": true
     },
     "npx touchmade add breath-pacer": {
@@ -628,7 +628,7 @@
     },
     "npx touchmade add header-navigation": {
       "files": 74,
-      "kilobytes": 337,
+      "kilobytes": 338,
       "needsSvg": true
     },
     "npx touchmade add heat-map": {
@@ -933,7 +933,7 @@
     },
     "npx touchmade add morph-button": {
       "files": 83,
-      "kilobytes": 381,
+      "kilobytes": 382,
       "needsSvg": true
     },
     "npx touchmade add moving-background": {
@@ -1018,12 +1018,12 @@
     },
     "npx touchmade add page-header": {
       "files": 84,
-      "kilobytes": 365,
+      "kilobytes": 366,
       "needsSvg": true
     },
     "npx touchmade add pagination": {
       "files": 33,
-      "kilobytes": 154,
+      "kilobytes": 155,
       "needsSvg": true
     },
     "npx touchmade add parallax-header": {
@@ -1133,7 +1133,7 @@
     },
     "npx touchmade add profile-header": {
       "files": 88,
-      "kilobytes": 367,
+      "kilobytes": 368,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
@@ -1363,7 +1363,7 @@
     },
     "npx touchmade add sidebar": {
       "files": 39,
-      "kilobytes": 161,
+      "kilobytes": 163,
       "needsSvg": true
     },
     "npx touchmade add sign-in-screen": {
@@ -1423,7 +1423,7 @@
     },
     "npx touchmade add split-button": {
       "files": 51,
-      "kilobytes": 198,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add split-view": {

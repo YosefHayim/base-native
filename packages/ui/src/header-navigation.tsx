@@ -151,7 +151,7 @@ export function HeaderNavigation({
   )
 
   return (
-    <Entrance preset={entrance} style={style}>
+    <Entrance preset={entrance} style={[looks.fullWidth, style]}>
       <View
         ref={headerRef}
         style={[looks.header, hasSecondTier == false && looks.closedHeader]}
@@ -350,6 +350,7 @@ function HeaderMenu({
         accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup={pickPopup()}
+        hitSlop={MENU_BUTTON_ROOM}
         style={function pickMenuButtonLook({ pressed }) {
           return [looks.menuButton, pressed && looks.pressed]
         }}
@@ -381,6 +382,7 @@ function HeaderMenu({
           return (
             <PanelRow
               key={name}
+              isCurrentPage={isCurrent}
               role="menuitem"
               style={isCurrent && looks.currentRow}
               onPress={function pickThisLink() {
@@ -475,11 +477,19 @@ const ONE_ROW_WIDTH = 720
 const ACTIONS_WIDTH = 520
 const INK_WIDTH = 2
 const ROW_MARK_WIDTH = 3
+// With this the button is 48 high for a finger.
+const MENU_BUTTON_ROOM = 8
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    // In a parent that puts everything in its middle too.
+    fullWidth: {
+      width: '100%',
+    },
+    // Solid, because a page may scroll under a header that stays in place.
     header: {
       paddingHorizontal: design.dialogGap,
+      backgroundColor: design.background,
     },
     // With a second tier the sheet goes on there, and no line cuts it in two.
     closedHeader: {

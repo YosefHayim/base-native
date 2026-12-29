@@ -61,11 +61,11 @@ export function Pagination({ children, style, entrance }: PaginationProps) {
   const words = useWords('pagination', englishWords)
 
   return (
-    <Entrance preset={entrance} style={[looks.pagination, style]}>
+    <Entrance preset={entrance} style={looks.fullWidth}>
       <View
         accessibilityLabel={words.pagination}
         role="navigation"
-        style={looks.navigation}
+        style={[looks.pagination, style]}
       >
         {children}
       </View>
@@ -119,11 +119,13 @@ export function PaginationLink({
   size = 'icon',
   style,
 }: PaginationLinkProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <PaginationControl
       isSelected={active}
       size={size}
-      style={style}
+      style={[size == 'icon' && looks.numberRoom, style]}
       onPress={onPress}
     >
       <PageWords isCurrent={active}>{children}</PageWords>
@@ -1011,10 +1013,12 @@ const SEGMENT_HEIGHT = 4
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    pagination: {
-      alignSelf: 'stretch',
+    // In a parent that puts everything in its middle too.
+    fullWidth: {
+      width: '100%',
     },
-    navigation: {
+    pagination: {
+      width: '100%',
       flexDirection: 'row',
       justifyContent: 'center',
     },
@@ -1028,6 +1032,7 @@ function describeLooks(design: Design) {
       flexShrink: 0,
     },
     row: {
+      width: '100%',
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
@@ -1072,12 +1077,18 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: design.actionGap,
-      height: design.controlHeight,
+      minHeight: design.controlHeight,
       paddingHorizontal: design.actionGap,
     },
     square: {
       width: design.controlHeight,
       paddingHorizontal: 0,
+    },
+    // A square too, but a long number or large letters make it wider.
+    numberRoom: {
+      width: 'auto',
+      minWidth: design.controlHeight,
+      paddingHorizontal: design.captionGap,
     },
     plate: {
       backgroundColor: design.secondary,
@@ -1096,10 +1107,10 @@ function describeLooks(design: Design) {
     quietWords: {
       color: design.mutedForeground,
     },
-    // A little under its neighbor, or a page on half a pixel leaves a gap.
+    // A little under its neighbors, or a page on half a pixel leaves a gap.
     line: {
       position: 'absolute',
-      start: 0,
+      start: -0.5,
       end: -0.5,
       bottom: 0,
       height: LINE_WIDTH,
@@ -1127,14 +1138,14 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
     },
     groupPage: {
-      width: design.controlHeight,
-      height: design.controlHeight,
+      minWidth: design.controlHeight,
+      minHeight: design.controlHeight,
     },
     groupPageFace: {
-      width: '100%',
-      height: '100%',
+      flexGrow: 1,
       alignItems: 'center',
       justifyContent: 'center',
+      paddingHorizontal: design.captionGap,
     },
     groupStep: {
       flexShrink: 1,
@@ -1148,6 +1159,7 @@ function describeLooks(design: Design) {
       borderStartWidth: 1,
     },
     dotPages: {
+      width: '100%',
       alignItems: 'center',
       gap: design.captionGap,
     },
@@ -1173,8 +1185,8 @@ function describeLooks(design: Design) {
       width: CURRENT_DOT_WIDTH,
     },
     segments: {
+      width: '100%',
       flexDirection: 'row',
-      alignSelf: 'stretch',
       gap: design.captionGap,
     },
     segmentRoom: {

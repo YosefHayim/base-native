@@ -337,6 +337,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The open page has an ink mark at the edge of the column, however deep it lies. Rows reach from edge to edge, and pages that aren't open are gray
 - `SidebarContent`, `SidebarGroup` and `SidebarMenu` no longer have room at their sides, and there is none between rows. Your own content in them needs `paddingHorizontal: 16`
 - A long name ends in dots before its badge or its button. A badge is a plain number without a frame
+- Folded to its signs, it hides the badges and buttons of its rows, because they covered the signs
 - From right to left, a sidebar on a phone opens on the side where it stands on a wide screen
 
 **Social button**
