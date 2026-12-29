@@ -208,8 +208,16 @@ export function Teleprompter({
 
   useEffect(
     function stopAtTheEnd() {
-      if (isAtEnd && wantsToPlay) {
+      if (isAtEnd == false || wantsToPlay == false) {
+        return
+      }
+
+      const nextFrame = requestAnimationFrame(function endReading() {
         finish()
+      })
+
+      return function forgetTheEnd() {
+        cancelAnimationFrame(nextFrame)
       }
     },
     [isAtEnd, wantsToPlay],
@@ -540,6 +548,7 @@ function keepTouch() {
 }
 
 const NO_HEIGHTS: ReadonlyMap<string, number> = new Map()
+const EDGE_ON_BLACK = 'rgba(255, 255, 255, 0.14)'
 const LONGEST_FRAME_SECONDS = 1
 const SHORTEST_PULL = 4
 const LINES_ABOVE = 1.5
@@ -562,7 +571,7 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.viewerBackground,
       borderWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.14)',
+      borderColor: EDGE_ON_BLACK,
     },
     stage: {
       flex: 1,

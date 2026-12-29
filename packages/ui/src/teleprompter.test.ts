@@ -24,9 +24,11 @@ const screen = { paragraphs: speech, heights, lineHeight: 40 }
 
 function readForSeconds(seconds: number, wordsPerMinute: number): number {
   const framesPerSecond = 60
+  let framesLeft = seconds * framesPerSecond
   let place = 0
 
-  for (const _frame of Array.from({ length: seconds * framesPerSecond })) {
+  while (framesLeft > 0) {
+    framesLeft -= 1
     place = readOn({
       place,
       seconds: 1 / framesPerSecond,
