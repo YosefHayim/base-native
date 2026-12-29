@@ -47,13 +47,31 @@ async function openWithoutScripts(path, viewport = phone) {
   return { page, letScriptsCome }
 }
 
-// Runs in the page. The browser adds up what moves while nobody touches it.
+// Runs in the page. The browser adds up what moves while nobody touches it. A
+// test that fails names what moved, from where to where.
 function addUpJumps() {
   window.jumps = 0
+  window.movedParts = []
+
+  function writePlace({ x, y, width, height }) {
+    const sides = [x, y, width, height].map(Math.round)
+
+    return sides.join(' ')
+  }
 
   const observer = new PerformanceObserver(function addJumps(jumps) {
     for (const jump of jumps.getEntries()) {
       window.jumps += jump.value
+
+      for (const { node, previousRect, currentRect } of jump.sources) {
+        const part = (node?.outerHTML ?? node?.data ?? 'gone').slice(0, 120)
+        const placeBefore = writePlace(previousRect)
+        const placeAfter = writePlace(currentRect)
+
+        window.movedParts.push(
+          `${jump.value.toFixed(3)}: ${placeBefore} became ${placeAfter}: ${part}`,
+        )
+      }
     }
   })
 
@@ -76,13 +94,34 @@ async function measureJumps(path, viewport) {
   await page.waitForFunction(isPageAwake)
   await page.waitForLoadState('networkidle')
 
-  const jumps = await page.evaluate(function readJumps() {
-    return window.jumps
+  const measuredJumps = await page.evaluate(function readJumps() {
+    return { jumps: window.jumps, movedParts: window.movedParts.join('\n') }
   })
 
   await page.close()
 
-  return jumps
+  return measuredJumps
+}
+
+// The page as it is while the rest of it still arrives: all that stands before
+// the script that fits the phones into the window.
+async function openUnfinishedPage(path) {
+  const page = await site.browser.newPage({ viewport: phone })
+
+  await page.route(`${site.address}${path}`, async function cutOff(route) {
+    const builtPage = await route.fetch()
+    const html = await builtPage.text()
+    const [arrivedHtml] = html.split('const heightAroundPhones')
+    const startOfScript = arrivedHtml.lastIndexOf('<script>')
+
+    await route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: arrivedHtml.slice(0, startOfScript),
+    })
+  })
+  await page.goto(`${site.address}${path}`)
+
+  return page
 }
 
 function describeSlowPhone() {
@@ -161,12 +200,21 @@ function describeSlowPhone() {
     await page.close()
   }, 30000)
 
+  test('while the page still arrives, the phones are not seen before they have their size', async function waitsForSize() {
+    const page = await openUnfinishedPage('/components/icon')
+
+    await page.locator('#stage-title').waitFor()
+    await page.locator('#stage-phones').waitFor({ state: 'attached' })
+    expect(await page.locator('#stage-phones').isVisible()).toBe(false)
+    await page.close()
+  }, 30000)
+
   test.each(kindsOfPages)(
     'nothing on the page %s jumps while it wakes up',
     async function staysInPlace(path) {
-      const jumps = await measureJumps(path, phone)
+      const { jumps, movedParts } = await measureJumps(path, phone)
 
-      expect(jumps).toBeLessThan(MOST_JUMPS_ON_PHONE)
+      expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_ON_PHONE)
     },
     30000,
   )
@@ -174,9 +222,9 @@ function describeSlowPhone() {
   test.each(kindsOfPages)(
     'nothing on the page %s jumps on a small laptop either',
     async function staysInPlace(path) {
-      const jumps = await measureJumps(path, smallLaptop)
+      const { jumps, movedParts } = await measureJumps(path, smallLaptop)
 
-      expect(jumps).toBeLessThan(MOST_JUMPS_ON_LAPTOP)
+      expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_ON_LAPTOP)
     },
     30000,
   )
