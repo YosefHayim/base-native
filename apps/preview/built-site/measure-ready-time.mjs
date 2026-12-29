@@ -9,7 +9,7 @@ const kindsOfPages = [
   '/design',
   '/components/icon',
 ]
-const RUN_COUNT = 3
+const RUN_COUNT = 1
 
 // The slow 4G and the slow phone of Google's speed test.
 // https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md
@@ -87,7 +87,7 @@ async function measureOnce(site, path) {
   await page.waitForFunction(function isFirstPartReady() {
     return window.readyTimes?.firstPart != null
   })
-  await page.waitForTimeout(6000)
+  await page.waitForTimeout(3000)
 
   const times = await page.evaluate(function readTimes() {
     const [firstPaint] = performance.getEntriesByName('first-contentful-paint')
