@@ -8,11 +8,25 @@ import { KitSection } from './kit-section'
 import { startingSets } from './starting-sets'
 
 interface StartChoicesProps {
+  canUndo: boolean
+  canRemove: boolean
   onRandom: () => void
   onChooseSet: (picks: readonly string[]) => void
+  onUndo: () => void
 }
 
-export function StartChoices({ onRandom, onChooseSet }: StartChoicesProps) {
+// Each of these changes many picks at once, so the way back stands beside them.
+export function StartChoices({
+  canUndo,
+  canRemove,
+  onRandom,
+  onChooseSet,
+  onUndo,
+}: StartChoicesProps) {
+  function handleRemoveAll() {
+    onChooseSet([])
+  }
+
   return (
     <KitSection line={copy.startLine} title={copy.startTitle}>
       <View style={looks.buttons}>
@@ -40,6 +54,26 @@ export function StartChoices({ onRandom, onChooseSet }: StartChoicesProps) {
             />
           )
         })}
+      </View>
+      <View style={looks.buttons}>
+        <Button
+          disabled={canUndo == false}
+          entrance="none"
+          icon={<Icon name="undo" width={14} />}
+          label={copy.undo}
+          size="sm"
+          variant="outline"
+          onPress={onUndo}
+        />
+        <Button
+          disabled={canRemove == false}
+          entrance="none"
+          icon={<Icon name="delete" width={14} />}
+          label={copy.removeAll}
+          size="sm"
+          variant="outline"
+          onPress={handleRemoveAll}
+        />
       </View>
     </KitSection>
   )

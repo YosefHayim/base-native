@@ -1,4 +1,4 @@
-import { settingsOfEmptyCode } from './kit-code.mjs'
+import { readKitCode, settingsOfEmptyCode, writeKitCode } from './kit-code.mjs'
 
 // Writes kit/app-design.tsx: the design somebody chose, around the whole app.
 export function writeDesignFile(settings) {
@@ -56,6 +56,7 @@ export function writeDesignFile(settings) {
 
   const provider = [
     `// ${DESIGN_PAGE_NOTE}`,
+    `${DESIGN_CODE_NOTE}${writeKitCode({ settings, picks: [ONLY_PICK] })}`,
     'export function AppDesign({ children }: { children: ReactNode }) {',
     '  return (',
     `    <${providerWords.join(' ')}>`,
@@ -105,7 +106,25 @@ function listDesignLines(settings) {
   return lines
 }
 
+// The settings that a design file was written for, or null.
+export function readFirstSettings(designContent) {
+  const codeLine = designContent.split('\n').find(function hasCode(line) {
+    return line.startsWith(DESIGN_CODE_NOTE)
+  })
+
+  if (codeLine == null) {
+    return null
+  }
+
+  const { kit } = readKitCode(codeLine.replace(DESIGN_CODE_NOTE, ''))
+
+  return kit?.settings ?? null
+}
+
 const DESIGN_PAGE_NOTE = 'Your design. Every component below it follows.'
+const DESIGN_CODE_NOTE = '// Made from the code '
+// A code needs a pick. With the same one, the same design has the same file.
+const ONLY_PICK = 'button'
 
 export const HAPTICS_IMPORTS = [
   "import type { Feeling } from 'touchmade/vibration'",

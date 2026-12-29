@@ -24,7 +24,7 @@ import {
   writeCode,
   writeKitAddress,
 } from './kit-address'
-import { startingSets } from './starting-sets'
+import { basicPicks, startingSets } from './starting-sets'
 
 const shop: AppKit = {
   settings: {
@@ -46,10 +46,17 @@ describe('the address of a kit', function describeAddress() {
     expect(readKitAddress(writeKitAddress(shop)).kit).toEqual(shop)
   })
 
-  test('is plain while nothing is chosen', function stayPlain() {
-    const address = writeKitAddress({ settings: defaultSettings, picks: [] })
+  test('shows the basics to a first visitor', function startWithBasics() {
+    const { kit } = readKitAddress({})
 
-    expect(address).toEqual({})
+    expect(kit).toEqual({ settings: defaultSettings, picks: basicPicks })
+    expect(writeKitAddress(kit)).toEqual({})
+  })
+
+  test('stays empty after everything was removed', function stayEmpty() {
+    const emptyKit = { settings: defaultSettings, picks: [] }
+
+    expect(readKitAddress(writeKitAddress(emptyKit)).kit).toEqual(emptyKit)
   })
 
   test('opens the same kit from its short code', function openCode() {
@@ -70,6 +77,12 @@ describe('the address of a kit', function describeAddress() {
     const { kit } = readKitAddress({ picks: 'button.nope.corners:round' })
 
     expect(kit.picks).toEqual(['button'])
+  })
+
+  test('knows a component by its old name', function knowOldName() {
+    const { kit } = readKitAddress({ picks: 'button.badge-group' })
+
+    expect(kit.picks).toEqual(['button', 'badge-link'])
   })
 
   test('takes a component once', function takeOnce() {

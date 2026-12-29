@@ -2,31 +2,26 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { writeDesignFile } from './design-file.mjs'
+import { readFirstSettings, writeDesignFile } from './design-file.mjs'
 import { kitComponents, kitScreens } from './kit-list.mjs'
+import { writePickedFile } from './picked-file.mjs'
 import { listRouteFiles } from './route-files.mjs'
+import { isSameCode } from './same-code.mjs'
 
 const templateFolder = fileURLToPath(new URL('../kit', import.meta.url))
 
 const COMPONENTS_FOLDER = 'components/ui'
 const KIT_FOLDER = 'kit'
 
+export const DESIGN_FILE = 'kit/app-design.tsx'
+export const PICKED_FILE = 'kit/picked.ts'
+
 // Everything a kit adds to an app, as { path, content }, and the names of the
 // components those files need. Nothing is written here.
 export function planKitFiles({ kit, routesFolder, isNewApp }) {
-  const pickedComponents = kitComponents.filter(isPicked)
-  const pickedScreens = kitScreens.filter(isPicked)
-
-  function isPicked({ name }) {
-    return kit.picks.includes(name)
-  }
-
   const files = [
-    { path: 'kit/app-design.tsx', content: writeDesignFile(kit.settings) },
-    {
-      path: 'kit/picked.ts',
-      content: writePickedFile({ pickedComponents, pickedScreens }),
-    },
+    { path: DESIGN_FILE, content: writeDesignFile(kit.settings) },
+    { path: PICKED_FILE, content: writePickedFile(kit.picks) },
   ]
 
   if (routesFolder == null) {
@@ -50,9 +45,9 @@ export function planKitFiles({ kit, routesFolder, isNewApp }) {
     componentNames: [...new Set([...kit.picks, ...neededNames])],
     // Any component can stand in a code, but not all of them have an example.
     picksWithoutExample: kit.picks.filter(function hasNoExample(name) {
-      return [...pickedComponents, ...pickedScreens].every(
-        function isAnother(picked) {
-          return picked.name != name
+      return [...kitComponents, ...kitScreens].every(
+        function isAnother(choice) {
+          return choice.name != name
         },
       )
     }),
@@ -101,11 +96,11 @@ function listImportedKitFiles({ path, content }) {
 function addFileEnding(importedPath) {
   // The command writes these two itself, so they are no template.
   if (importedPath == 'kit/picked') {
-    return 'kit/picked.ts'
+    return PICKED_FILE
   }
 
   if (importedPath == 'kit/app-design') {
-    return 'kit/app-design.tsx'
+    return DESIGN_FILE
   }
 
   if (existsSync(findTemplate(`${importedPath}.tsx`))) {
@@ -150,6 +145,22 @@ function connectImports({ path, content }) {
   }
 }
 
+// Whether a design file is still what the command wrote, for whatever code.
+export function isUntouchedDesign(designContent) {
+  const firstSettings = readFirstSettings(designContent)
+
+  if (firstSettings == null) {
+    return false
+  }
+
+  const firstFile = connectImports({
+    path: DESIGN_FILE,
+    content: writeDesignFile(firstSettings),
+  })
+
+  return isSameCode(designContent, firstFile.content)
+}
+
 function writeWay(path, folder) {
   const way = posix.relative(posix.dirname(path), folder)
 
@@ -158,60 +169,6 @@ function writeWay(path, folder) {
   }
 
   return `./${way}`
-}
-
-function writePickedFile({ pickedComponents, pickedScreens }) {
-  const pieces = pickedComponents.map(function describePiece({ name }) {
-    return { name, component: `${writeComponentName(name)}Piece` }
-  })
-  const screens = pickedScreens.map(function describeScreen({ name, title }) {
-    const shortName = name.replace('-screen', '')
-
-    return { name, title, component: `${writeComponentName(shortName)}Page` }
-  })
-
-  const pieceImports = pieces.map(function writeImport({ name, component }) {
-    return `import { ${component} } from './pieces/${name}'`
-  })
-  const screenImports = screens.map(function writeImport({ name, component }) {
-    return `import { ${component} } from './screens/${name}'`
-  })
-  const pieceLines = pieces.map(function writeLine({ name, component }) {
-    return `  { name: '${name}', Piece: ${component} },`
-  })
-  const screenLines = screens.map(function writeLine(screen) {
-    return `  { name: '${screen.name}', title: '${screen.title}', Screen: ${screen.component} },`
-  })
-
-  return [
-    "import type { KitPiece, KitScreen } from './kit-types'",
-    ...pieceImports,
-    ...screenImports,
-    '',
-    '// What you picked, in the order of the first screen.',
-    ...writeList('export const pieces: KitPiece[] =', pieceLines),
-    '',
-    ...writeList('export const screens: KitScreen[] =', screenLines),
-    '',
-  ].join('\n')
-}
-
-function writeList(start, lines) {
-  if (lines.length == 0) {
-    return [`${start} []`]
-  }
-
-  return [`${start} [`, ...lines, ']']
-}
-
-// order-summary becomes OrderSummary.
-function writeComponentName(name) {
-  return name
-    .split('-')
-    .map(function writeCapital(word) {
-      return `${word.slice(0, 1).toUpperCase()}${word.slice(1)}`
-    })
-    .join('')
 }
 
 const MY_KIT_FILE = `import type { ScreenInsets } from 'touchmade/screen-frame'
