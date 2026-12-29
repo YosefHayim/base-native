@@ -25,6 +25,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SomeWords } from './language'
 import type { Clock } from './time-picker-words'
+import { useOwnValue } from './use-own-value'
 import { useWords } from './use-words'
 
 export type { DatePickerWords } from './date-picker-words'
@@ -50,7 +51,7 @@ interface DatePickerProps extends DateLimits {
 }
 
 export function DatePicker({
-  words: ownWords,
+  words: passedWords,
   mode = 'date',
   layout = 'single',
   value,
@@ -64,13 +65,17 @@ export function DatePicker({
   style,
   entrance,
 }: DatePickerProps) {
-  const [ownMoment, setOwnMoment] = useState(defaultValue)
-  const pickerWords = useWords('datePicker', englishDatePickerWords, ownWords)
+  const [moment, takeMoment] = useOwnValue(value, defaultValue, onValueChange)
+  const pickerWords = useWords(
+    'datePicker',
+    englishDatePickerWords,
+    passedWords,
+  )
 
   const words = {
     ...pickerWords,
-    calendar: ownWords?.calendar ?? {},
-    time: ownWords?.time ?? {},
+    calendar: passedWords?.calendar ?? {},
+    time: passedWords?.time ?? {},
   }
   const limits: DateLimits = {}
 
@@ -80,18 +85,6 @@ export function DatePicker({
 
   if (maxDate != null) {
     limits.maxDate = maxDate
-  }
-
-  let moment = ownMoment
-
-  // Null is a choice of the app: nothing is picked. Undefined leaves it to us.
-  if (value !== undefined) {
-    moment = value
-  }
-
-  function takeMoment(nextMoment: Date | null) {
-    setOwnMoment(nextMoment)
-    onValueChange?.(nextMoment)
   }
 
   const isRange = layout == 'range' || layout == 'rangePresets'

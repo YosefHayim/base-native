@@ -172,6 +172,7 @@ function readsThePageOfTheChosenTab() {
   const pages = (
     <TabsPages
       fillsHeight={false}
+      isBesideList={false}
       isRightToLeft={false}
       onSelectTab={ignore}
       pages={[

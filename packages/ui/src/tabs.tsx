@@ -50,6 +50,7 @@ import {
 } from './unread-count-words'
 import { useArrowKeys } from './use-arrow-keys'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useOwnValue } from './use-own-value'
 import { useFadeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -96,7 +97,11 @@ export function Tabs({
   const looks = useLooks(describeLooks)
   const tabsId = useId()
   const isRightToLeft = useRightToLeft()
-  const [ownTab, setOwnTab] = useState(defaultValue)
+  const [currentTab, changeTab] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
   const [disabledTabs, setDisabledTabs] = useState<readonly string[]>([])
 
   const parts = Children.toArray(children)
@@ -115,7 +120,7 @@ export function Tabs({
   const pageTabs = pages.map(function readTab({ tab }) {
     return tab
   })
-  let selectedTab = value ?? ownTab ?? null
+  let selectedTab = currentTab ?? null
 
   // Pages beside each other always show one of them.
   if (selectedTab == null && swipeable) {
@@ -139,8 +144,7 @@ export function Tabs({
       return
     }
 
-    setOwnTab(nextTab)
-    onValueChange?.(nextTab)
+    changeTab(nextTab)
   }
 
   function rememberDisabledTab(tab: string, isDisabled: boolean) {
@@ -368,10 +372,10 @@ export function TabsTrigger({
   disabled = false,
   count = null,
   hasDot = false,
-  words: ownWords,
+  words: passedWords,
 }: TabsTriggerProps) {
   const looks = useLooks(describeLooks)
-  const words = useWords('unreadCount', englishUnreadCountWords, ownWords)
+  const words = useWords('unreadCount', englishUnreadCountWords, passedWords)
   const { tabsId, selectedTab, orientation, rememberDisabledTab } = useTabs()
   const { variant, marker, isMarkerReady } = useTabsList()
 

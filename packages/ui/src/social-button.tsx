@@ -102,7 +102,7 @@ export function SocialButton({
   size = 'lg',
   status = 'idle',
   loadingEffect = pickPlatformEffect(platform),
-  words: ownWords,
+  words: passedWords,
   disabled = false,
   onPress,
   style,
@@ -114,16 +114,16 @@ export function SocialButton({
   const shownStatus = useShownStatus(status)
   const [plateWidth, setPlateWidth] = useState(0)
   const [widths, setWidths] = useState(UNMEASURED_WIDTHS)
-  const spokenWords = useWords('socialButton', englishWords, ownWords)
+  const spokenWords = useWords('socialButton', englishWords, passedWords)
   const colors = pickSocialColors({ platform, variant, design })
   const side = readControlSide(size, design)
   const sizes = pickSocialSizes({ platform, height: side, design })
   const hasWords = label != null
   const words = {
     label: label ?? null,
-    loadingLabel: ownWords?.loading,
-    doneLabel: ownWords?.finished,
-    failedLabel: ownWords?.failed,
+    loadingLabel: passedWords?.loading,
+    doneLabel: passedWords?.finished,
+    failedLabel: passedWords?.failed,
   }
   const shownWidth = pickShownWidth({ words, widths, shownStatus })
   let logoColumn = side

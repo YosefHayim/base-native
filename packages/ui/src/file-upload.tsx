@@ -72,13 +72,13 @@ export function FileUpload({
   onRemove,
   onRetry,
   disabled = false,
-  words: ownWords,
+  words: passedWords,
   style,
   entrance,
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const words = useWords('fileUpload', englishWords, ownWords)
+  const words = useWords('fileUpload', englishWords, passedWords)
 
   function pickAddLook({ pressed }: PressableStateCallbackType) {
     return [

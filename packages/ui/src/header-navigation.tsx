@@ -20,6 +20,7 @@ import { PanelRow } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
+import { useOwnValue } from './use-own-value'
 
 interface HeaderNavigationLink {
   name: string
@@ -73,20 +74,27 @@ export function HeaderNavigation({
   style,
   entrance,
 }: HeaderNavigationProps) {
-  const [ownLinkName, setOwnLinkName] = useState(defaultValue)
-  const [ownSublinkName, setOwnSublinkName] = useState(defaultSublink)
+  const [currentLinkName, changeLinkName] = useOwnValue(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const [currentSublinkName, setCurrentSublinkName] = useOwnValue(
+    sublink,
+    defaultSublink,
+  )
   const [ownWidth, setOwnWidth] = useState<number | null>(null)
   const headerRef = useRef<ViewInstance | null>(null)
   const window = useWindowDimensions()
   const looks = useLooks(describeLooks)
 
-  const linkName = value ?? ownLinkName ?? links[0]?.name ?? ''
+  const linkName = currentLinkName ?? links[0]?.name ?? ''
   // The app may show a page that isn't in the menu. Then no link is current.
   const currentLink = links.find(function isCurrent(link) {
     return link.name == linkName
   })
   const sublinkNames = currentLink?.sublinks ?? []
-  const sublinkName = sublink ?? ownSublinkName ?? sublinkNames[0]
+  const sublinkName = currentSublinkName ?? sublinkNames[0]
   // A smaller link of another page is remembered, and the first one shows here.
   const shownSublinkName = pickKnownName(sublinkName, sublinkNames)
   const hasSecondTier = layout == 'dualTier' && sublinkNames.length > 0
@@ -103,13 +111,12 @@ export function HeaderNavigation({
   })
 
   function openLink(nextLinkName: string) {
-    setOwnLinkName(nextLinkName)
-    setOwnSublinkName(undefined)
-    onValueChange?.(nextLinkName)
+    setCurrentSublinkName(undefined)
+    changeLinkName(nextLinkName)
   }
 
   function openSublink(nextSublinkName: string) {
-    setOwnSublinkName(nextSublinkName)
+    setCurrentSublinkName(nextSublinkName)
     onSublinkChange?.(nextSublinkName, linkName)
   }
 
