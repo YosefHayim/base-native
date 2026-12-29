@@ -257,7 +257,7 @@
       "needsSvg": true
     },
     "npx touchmade add compass-field": {
-      "files": 24,
+      "files": 25,
       "kilobytes": 102,
       "needsSvg": true
     },
@@ -381,6 +381,11 @@
       "kilobytes": 72,
       "needsSvg": true
     },
+    "npx touchmade add dot-globe": {
+      "files": 33,
+      "kilobytes": 139,
+      "needsSvg": true
+    },
     "npx touchmade add double-tap-like": {
       "files": 30,
       "kilobytes": 112,
@@ -392,8 +397,8 @@
       "needsSvg": true
     },
     "npx touchmade add eclipse": {
-      "files": 24,
-      "kilobytes": 106,
+      "files": 25,
+      "kilobytes": 107,
       "needsSvg": true
     },
     "npx touchmade add edit-profile-screen": {
@@ -512,7 +517,7 @@
       "needsSvg": true
     },
     "npx touchmade add flock": {
-      "files": 25,
+      "files": 26,
       "kilobytes": 109,
       "needsSvg": true
     },
@@ -522,7 +527,7 @@
       "needsSvg": true
     },
     "npx touchmade add folded-paper": {
-      "files": 30,
+      "files": 31,
       "kilobytes": 134,
       "needsSvg": true
     },
@@ -737,7 +742,7 @@
       "needsSvg": true
     },
     "npx touchmade add listener": {
-      "files": 25,
+      "files": 26,
       "kilobytes": 113,
       "needsSvg": true
     },
@@ -817,7 +822,7 @@
       "needsSvg": true
     },
     "npx touchmade add mercury": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 125,
       "needsSvg": true
     },
@@ -937,7 +942,7 @@
       "needsSvg": true
     },
     "npx touchmade add one-line": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 115,
       "needsSvg": true
     },
@@ -1172,7 +1177,7 @@
       "needsSvg": true
     },
     "npx touchmade add sand-plate": {
-      "files": 26,
+      "files": 27,
       "kilobytes": 110,
       "needsSvg": true
     },

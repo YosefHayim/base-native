@@ -14,17 +14,21 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { MapPlace } from './places-map-groups'
 import { Text } from './text'
 
+export interface ShowAll {
+  label: string
+  onPress: () => void
+}
+
 interface PlacesMapListProps {
   title: string
   places: readonly MapPlace[]
   chosenId: string | null
   closeLabel: string
-  showAllLabel: string
   showMoreLabel: string
   onChoose: (place: MapPlace) => void
-  // Not there when the map has no places at all.
-  onShowAll: (() => void) | undefined
   onClose: () => void
+  // The way back when none is in view.
+  showAll?: ShowAll | undefined
 }
 
 // On a wide map the list and the card leave the rest of it free.
@@ -40,11 +44,10 @@ export function PlacesMapList({
   places,
   chosenId,
   closeLabel,
-  showAllLabel,
   showMoreLabel,
   onChoose,
-  onShowAll,
   onClose,
+  showAll,
 }: PlacesMapListProps) {
   const looks = useLooks(describeLooks)
   const [rowCount, setRowCount] = useState(ROWS_AT_ONCE)
@@ -101,8 +104,8 @@ export function PlacesMapList({
           <MoreRow label={showMoreLabel} onPress={handleShowMore} />
         )}
 
-        {onShowAll != null && places.length == 0 && (
-          <MoreRow label={showAllLabel} onPress={onShowAll} />
+        {showAll != null && places.length == 0 && (
+          <MoreRow label={showAll.label} onPress={showAll.onPress} />
         )}
       </ScrollView>
     </View>

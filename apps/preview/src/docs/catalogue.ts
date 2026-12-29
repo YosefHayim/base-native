@@ -66,6 +66,7 @@ export type CatalogueHref =
   | '/components/camera-capture'
   | '/components/map-stops'
   | '/components/places-map'
+  | '/components/dot-globe'
   | '/components/run-splits'
   | '/components/poll'
   | '/components/leaderboard'
@@ -436,6 +437,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Camera capture', '/components/camera-capture'),
   createLiveCard('Map stops', '/components/map-stops'),
   createLiveCard('Places map', '/components/places-map'),
+  createLiveCard('Dot globe', '/components/dot-globe'),
   createLiveCard('Run splits', '/components/run-splits'),
   createLiveCard('Poll', '/components/poll'),
   createLiveCard('Leaderboard', '/components/leaderboard'),

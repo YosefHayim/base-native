@@ -42,7 +42,7 @@ import {
 } from './places-map-groups'
 import { readKeyWay, readZoomKey } from './places-map-keys'
 import { PlacesMapLayer } from './places-map-layer'
-import { PANEL_WIDTH, PlacesMapList } from './places-map-list'
+import { PANEL_WIDTH, PlacesMapList, type ShowAll } from './places-map-list'
 import type { MapTiles } from './places-map-tiles'
 import { englishPlacesMapWords, type PlacesMapWords } from './places-map-words'
 import { Text } from './text'
@@ -327,10 +327,10 @@ export function PlacesMap({
   const areButtonsFree =
     list == 'closed' || size.width > PANEL_WIDTH + TOUCH_SIDE + EDGE * 3
   let listTitle = viewTitle
-  let showAll: (() => void) | undefined
+  let showAll: ShowAll | undefined
 
   if (places.length > 0) {
-    showAll = handleShowAll
+    showAll = { label: words.showAllPlaces, onPress: handleShowAll }
   }
 
   if (list != 'view') {
@@ -414,9 +414,8 @@ export function PlacesMap({
             closeLabel={words.close}
             onChoose={choosePlace}
             onClose={handleListClose}
-            onShowAll={showAll}
             places={listedPlaces}
-            showAllLabel={words.showAllPlaces}
+            showAll={showAll}
             showMoreLabel={words.showMore}
             title={listTitle}
           />

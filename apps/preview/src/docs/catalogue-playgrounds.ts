@@ -75,6 +75,7 @@ import { dictationButtonPlayground } from './playgrounds/dictation-button'
 import { directionPlayground } from './playgrounds/direction'
 import { documentViewerPlayground } from './playgrounds/document-viewer'
 import { dotPlayground } from './playgrounds/dot'
+import { dotGlobePlayground } from './playgrounds/dot-globe'
 import { doubleTapLikePlayground } from './playgrounds/double-tap-like'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { eclipsePlayground } from './playgrounds/eclipse'
@@ -417,6 +418,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/camera-capture': cameraCapturePlayground,
   '/components/map-stops': mapStopsPlayground,
   '/components/places-map': placesMapPlayground,
+  '/components/dot-globe': dotGlobePlayground,
   '/components/run-splits': runSplitsPlayground,
   '/components/poll': pollPlayground,
   '/components/leaderboard': leaderboardPlayground,

@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
-import { followLevel, isOnScreen, pickVoiceLevel } from './use-living-picture'
+import { followLevel, pickVoiceLevel } from './use-living-picture'
+import { isOnScreen } from './use-visible-frames'
 
 const screen = { width: 400, height: 800 }
 

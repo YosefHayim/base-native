@@ -224,6 +224,16 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     ],
     movement: arriveFrom({ y: -3 }),
   },
+  'dot-globe': {
+    still: [circle(12, 12, 9)],
+    moving: [
+      line('M7 14.5C8 9 12.5 7 17 10'),
+      dot(7, 14.5),
+      dot(17, 10),
+      dot(13.5, 16.5),
+    ],
+    movement: turn(25),
+  },
   'run-splits': {
     moving: [
       line(

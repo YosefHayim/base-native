@@ -787,6 +787,21 @@ export const language = createLanguage({
       hidePages: 'Hide small pages',
       openingDocument: 'Opening the document',
     },
+    dotGlobe: {
+      // The button that opens the list of all places.
+      allPlaces(count: number, shownCount: string) {
+        if (count == 1) {
+          return '1 place'
+        }
+
+        return `${shownCount} places`
+      },
+      showMore: 'Show more',
+      // Only heard, with a screen reader.
+      globe: 'Globe, turn it with the arrow keys',
+      pause: 'Stop the globe',
+      play: 'Turn the globe',
+    },
     doubleTapLike: {
       // Only heard, with a screen reader.
       like: 'Like',

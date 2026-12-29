@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import type { ComponentProps } from 'react'
 import { expect, fireEvent, fn, waitFor, within } from 'storybook/test'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
@@ -34,7 +35,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
-type MapProps = PlayStep['args']
+type MapProps = ComponentProps<typeof PlacesMap>
 
 interface Finger {
   clientX: number

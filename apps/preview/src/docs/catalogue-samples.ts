@@ -76,6 +76,7 @@ import { DialogSample } from './samples/dialog-sample'
 import { DictationButtonSample } from './samples/dictation-button-sample'
 import { DirectionSample } from './samples/direction-sample'
 import { DocumentViewerSample } from './samples/document-viewer-sample'
+import { DotGlobeSample } from './samples/dot-globe-sample'
 import { DotSample } from './samples/dot-sample'
 import { DoubleTapLikeSample } from './samples/double-tap-like-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
@@ -398,6 +399,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/camera-capture': CameraCaptureSample,
   '/components/map-stops': MapStopsSample,
   '/components/places-map': PlacesMapSample,
+  '/components/dot-globe': DotGlobeSample,
   '/components/run-splits': RunSplitsSample,
   '/components/poll': PollSample,
   '/components/leaderboard': LeaderboardSample,
