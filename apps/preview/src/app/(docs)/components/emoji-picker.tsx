@@ -1,9 +1,9 @@
 import copy from '@/copy/emoji-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { emojiPickerPlayground } from '@/docs/playgrounds/emoji-picker'
-import { EmojiPickerPreview } from '@/pages/emoji-picker-preview'
-import { EmojiPickerShowcase } from '@/pages/emoji-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { emojiPickerPlayground } from '@/docs/playgrounds/choices/emoji-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EmojiPickerExamples } from '@/examples/choices/emoji-picker-examples'
+import { EmojiPickerShowcase } from '@/examples/choices/emoji-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function EmojiPickerPage() {
       showcase={<EmojiPickerShowcase />}
       title={copy.title}
     >
-      <EmojiPickerPreview />
+      <EmojiPickerExamples />
     </ComponentPage>
   )
 }

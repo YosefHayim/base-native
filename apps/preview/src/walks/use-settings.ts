@@ -3,9 +3,9 @@ import type { InvitedFriend } from 'touchmade/invite-screen'
 
 import profileCopy from '@/copy/edit-profile-screen.json'
 import inviteCopy from '@/copy/invite-screen.json'
-import { exampleApp } from '@/docs/example-app'
-import { useExampleNotifications } from '@/docs/notifications-example'
-import { useExampleSettings } from '@/docs/settings-example'
+import { exampleApp } from '@/docs/example-apps/example-app'
+import { useExampleNotifications } from '@/docs/example-apps/notifications-example'
+import { useExampleSettings } from '@/docs/example-apps/settings-example'
 
 import type { SentFile } from './file-rules'
 import { localFiles } from './local-files'

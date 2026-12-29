@@ -2,10 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
-
+import { docsColors } from '@/docs/theme/docs-colors'
 import en from '@/en.json'
-
-import { docsColors } from '../docs-colors'
 import { SettingField } from './setting-field'
 import type { Setting, SettingValues } from './settings'
 

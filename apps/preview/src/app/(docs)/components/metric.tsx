@@ -1,9 +1,9 @@
 import copy from '@/copy/metric.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { metricPlayground } from '@/docs/playgrounds/metric'
-import { MetricPreview } from '@/pages/metric-preview'
-import { MetricShowcase } from '@/pages/metric-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { metricPlayground } from '@/docs/playgrounds/charts/metric'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MetricExamples } from '@/examples/charts/metric-examples'
+import { MetricShowcase } from '@/examples/charts/metric-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MetricPage() {
       showcase={<MetricShowcase />}
       title={copy.title}
     >
-      <MetricPreview />
+      <MetricExamples />
     </ComponentPage>
   )
 }

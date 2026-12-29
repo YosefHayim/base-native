@@ -1,9 +1,9 @@
 import copy from '@/copy/color-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { colorPickerPlayground } from '@/docs/playgrounds/color-picker'
-import { ColorPickerPreview } from '@/pages/color-picker-preview'
-import { ColorPickerShowcase } from '@/pages/color-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { colorPickerPlayground } from '@/docs/playgrounds/choices/color-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ColorPickerExamples } from '@/examples/choices/color-picker-examples'
+import { ColorPickerShowcase } from '@/examples/choices/color-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ColorPickerPage() {
       showcase={<ColorPickerShowcase />}
       title={copy.title}
     >
-      <ColorPickerPreview />
+      <ColorPickerExamples />
     </ComponentPage>
   )
 }

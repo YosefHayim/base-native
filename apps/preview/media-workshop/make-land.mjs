@@ -1,4 +1,4 @@
-// Packs the land of the world into packages/ui/src/land-outlines.ts, for the map
+// Packs the land of the world into packages/ui/src/maps-and-places/land-outlines.ts, for the map
 // and the globe of the kit.
 //
 //   node make-land.mjs <folder>/ne_110m_land.geojson
@@ -21,7 +21,10 @@ const NO_STEP = (STEP_LETTERS.length - 1) / 2
 const LEAST_CORNERS = 3
 
 const landFile = fileURLToPath(
-  new URL('../../../packages/ui/src/land-outlines.ts', import.meta.url),
+  new URL(
+    '../../../packages/ui/src/maps-and-places/land-outlines.ts',
+    import.meta.url,
+  ),
 )
 
 function placeOnSteps([longitude, latitude]) {

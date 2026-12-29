@@ -1,9 +1,9 @@
 import copy from '@/copy/choice-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { choiceCardPlayground } from '@/docs/playgrounds/choice-card'
-import { ChoiceCardPreview } from '@/pages/choice-card-preview'
-import { ChoiceCardShowcase } from '@/pages/choice-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { choiceCardPlayground } from '@/docs/playgrounds/choices/choice-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ChoiceCardExamples } from '@/examples/choices/choice-card-examples'
+import { ChoiceCardShowcase } from '@/examples/choices/choice-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ChoiceCardPage() {
       showcase={<ChoiceCardShowcase />}
       title={copy.title}
     >
-      <ChoiceCardPreview />
+      <ChoiceCardExamples />
     </ComponentPage>
   )
 }

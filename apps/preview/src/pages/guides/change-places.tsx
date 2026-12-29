@@ -11,11 +11,11 @@ import { DesignProvider } from 'touchmade/design-provider'
 import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/your-code.json'
-import { docsColors } from '@/docs/docs-colors'
+import { Segments } from '@/docs/component-page/segments'
 import { GuideScene } from '@/docs/guide/guide-scene'
 import { GuideFile, GuideText } from '@/docs/guide/guide-text'
-import { Segments } from '@/docs/segments'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 type ChangePlace = 'place' | 'app' | 'component'
 

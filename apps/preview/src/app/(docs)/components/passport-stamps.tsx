@@ -1,9 +1,9 @@
 import copy from '@/copy/passport-stamps.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { passportStampsPlayground } from '@/docs/playgrounds/passport-stamps'
-import { PassportStampsPreview } from '@/pages/passport-stamps-preview'
-import { PassportStampsShowcase } from '@/pages/passport-stamps-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { passportStampsPlayground } from '@/docs/playgrounds/play/passport-stamps'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PassportStampsExamples } from '@/examples/play/passport-stamps-examples'
+import { PassportStampsShowcase } from '@/examples/play/passport-stamps-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PassportStampsPage() {
       showcase={<PassportStampsShowcase />}
       title={copy.title}
     >
-      <PassportStampsPreview />
+      <PassportStampsExamples />
     </ComponentPage>
   )
 }

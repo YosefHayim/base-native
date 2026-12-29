@@ -1,9 +1,9 @@
 import copy from '@/copy/accordion.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { accordionPlayground } from '@/docs/playgrounds/accordion'
-import { AccordionPreview } from '@/pages/accordion-preview'
-import { AccordionShowcase } from '@/pages/accordion-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { accordionPlayground } from '@/docs/playgrounds/layout/accordion'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccordionExamples } from '@/examples/layout/accordion-examples'
+import { AccordionShowcase } from '@/examples/layout/accordion-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function AccordionPage() {
       showcase={<AccordionShowcase />}
       title={copy.title}
     >
-      <AccordionPreview />
+      <AccordionExamples />
     </ComponentPage>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { catalogueEntries } from '../catalogue'
-import { cataloguePlaygrounds } from '../catalogue-playgrounds'
+import { catalogueEntries } from '@/docs/catalogue/catalogue'
+import { cataloguePlaygrounds } from '@/docs/catalogue/catalogue-playgrounds'
 import { fitCard, measureCardWidth } from './card-size'
 import { standsInPhone } from './room-messages'
 

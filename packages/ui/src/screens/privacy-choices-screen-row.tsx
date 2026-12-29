@@ -1,0 +1,207 @@
+import { useState } from 'react'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  View,
+} from 'react-native'
+import type { Design } from '../design/design'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { Icon } from '../icons/icon'
+import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
+import type { PrivacyPurpose } from './privacy-choices-rules'
+import type { PrivacyChoicesWords } from './privacy-choices-screen-words'
+import { ScreenRow, ScreenRowArrow } from './screen-row'
+
+interface PurposeRowProps {
+  purpose: PrivacyPurpose
+  accepted: boolean
+  disabled: boolean
+  words: PrivacyChoicesWords
+  onSwitch: (purposeId: string) => void
+}
+
+export function PurposeRow({
+  purpose,
+  accepted,
+  disabled,
+  words,
+  onSwitch,
+}: PurposeRowProps) {
+  const { id, title, line, necessaryBecause } = purpose
+
+  if (necessaryBecause != null) {
+    return (
+      <View>
+        <ScreenRow
+          end={<LockedSign label={words.alwaysOn} />}
+          line={`${line}. ${necessaryBecause}`}
+          title={title}
+        />
+        <PurposeDetails purpose={purpose} words={words} />
+      </View>
+    )
+  }
+
+  return (
+    <View>
+      <ScreenRow
+        checked={accepted}
+        disabled={disabled}
+        line={line}
+        title={title}
+        onPress={function switchThis() {
+          onSwitch(id)
+        }}
+      />
+      <PurposeDetails purpose={purpose} words={words} />
+    </View>
+  )
+}
+
+interface LockedSignProps {
+  label: string
+}
+
+// Stands where the switches of the others are, so nobody tries to press it.
+function LockedSign({ label }: LockedSignProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+
+  return (
+    <View
+      accessibilityLabel={label}
+      accessibilityRole="image"
+      accessible={true}
+      style={looks.locked}
+    >
+      <Icon color={design.mutedForeground} height={20} name="lock" width={20} />
+    </View>
+  )
+}
+
+interface PurposeDetailsProps {
+  purpose: PrivacyPurpose
+  words: PrivacyChoicesWords
+}
+
+function PurposeDetails({ purpose, words }: PurposeDetailsProps) {
+  const looks = useLooks(describeLooks)
+  const [isOpen, setIsOpen] = useState(false)
+  const { title, keeps = [], keptFor, sharedWith = [] } = purpose
+
+  if (keeps.length == 0 && keptFor == null && sharedWith.length == 0) {
+    return null
+  }
+
+  let receivers = words.staysHere
+
+  if (sharedWith.length > 0) {
+    receivers = sharedWith.join(', ')
+  }
+
+  function pickTriggerLook({ pressed }: PressableStateCallbackType) {
+    return [looks.trigger, pressed && looks.pressed]
+  }
+
+  return (
+    <View>
+      <Pressable
+        accessibilityLabel={`${words.details}: ${title}`}
+        accessibilityRole="button"
+        aria-expanded={isOpen}
+        style={pickTriggerLook}
+        onPress={function toggleDetails() {
+          setIsOpen(isOpen == false)
+        }}
+      >
+        <Text style={looks.triggerWords}>{words.details}</Text>
+        <ScreenRowArrow open={isOpen} />
+      </Pressable>
+
+      {isOpen && (
+        <Entrance preset="fade" style={looks.facts}>
+          {keeps.length > 0 && (
+            <PurposeFact label={words.keeps} value={keeps.join(', ')} />
+          )}
+          {keptFor != null && (
+            <PurposeFact label={words.keptFor} value={keptFor} />
+          )}
+          <PurposeFact label={words.goesTo} value={receivers} />
+        </Entrance>
+      )}
+    </View>
+  )
+}
+
+interface PurposeFactProps {
+  label: string
+  value: string
+}
+
+function PurposeFact({ label, value }: PurposeFactProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View accessible={true} style={looks.fact}>
+      <Text style={looks.factLabel}>{label}</Text>
+      <Text style={looks.factValue}>{value}</Text>
+    </View>
+  )
+}
+
+const TOUCH_SIDE = 44
+const SWITCH_WIDTH = 48
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    locked: {
+      width: SWITCH_WIDTH,
+      alignItems: 'center',
+    },
+    trigger: {
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: 4,
+      // The row above ends with the same room, and one of them is enough.
+      marginTop: -10,
+      paddingEnd: 12,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    triggerWords: {
+      color: design.mutedForeground,
+      fontSize: 14,
+      fontWeight: '600',
+      lineHeight: 19,
+    },
+    facts: {
+      gap: 10,
+      marginBottom: 16,
+      paddingStart: 14,
+      borderStartWidth: 2,
+      borderColor: design.border,
+    },
+    fact: {
+      gap: 1,
+    },
+    factLabel: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    factValue: {
+      color: design.foreground,
+      fontSize: 15,
+      lineHeight: 21,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

@@ -1,7 +1,7 @@
 import { copyFile, readFile, writeFile } from 'node:fs/promises'
 
 import { RENAMED_COMPONENTS } from '../../../packages/ui/src/renamed-components.mjs'
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listBuiltPages, NOINDEX_TAG } from './built-pages.mjs'
 import { builtFolder } from './open-built-site.mjs'
 import { saveSitemap } from './sitemap.mjs'

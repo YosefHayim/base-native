@@ -7,7 +7,7 @@ import type { AppKit } from '@/app-kit/kit-address'
 import { KitView } from '@/app-kit/kit-view'
 import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
-import { CodeBox } from '@/docs/code-box'
+import { CodeBox } from '@/docs/component-page/code-box'
 
 import { writeDesignCode } from './code'
 import { EveryWord } from './every-word'

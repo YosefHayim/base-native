@@ -31,12 +31,15 @@ import { Toaster, toast } from 'touchmade/toast'
 
 import help from '@/copy/help-screen.json'
 import settingsCopy from '@/copy/settings-screen.json'
-import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
-import { noa } from '@/docs/example-people'
-import { checkExampleUserName } from '@/docs/example-user-names'
-import { exampleKinds, exampleNow } from '@/docs/notifications-example'
-import { ExamplePaywall } from '@/docs/paywall-example'
-import { ProfileExample } from '@/docs/profile-example'
+import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { noa } from '@/docs/example-apps/example-people'
+import { checkExampleUserName } from '@/docs/example-apps/example-user-names'
+import {
+  exampleKinds,
+  exampleNow,
+} from '@/docs/example-apps/notifications-example'
+import { ExamplePaywall } from '@/docs/example-apps/paywall-example'
+import { ProfileExample } from '@/docs/example-apps/profile-example'
 
 import { PhoneQuestion, type Question } from './account-question'
 import { findFileProblem } from './file-rules'

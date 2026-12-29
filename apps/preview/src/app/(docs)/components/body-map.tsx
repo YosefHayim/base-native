@@ -1,9 +1,9 @@
 import copy from '@/copy/body-map.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { bodyMapPlayground } from '@/docs/playgrounds/body-map'
-import { BodyMapPreview } from '@/pages/body-map-preview'
-import { BodyMapShowcase } from '@/pages/body-map-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { bodyMapPlayground } from '@/docs/playgrounds/choices/body-map'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BodyMapExamples } from '@/examples/choices/body-map-examples'
+import { BodyMapShowcase } from '@/examples/choices/body-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function BodyMapPage() {
       showcase={<BodyMapShowcase />}
       title={copy.title}
     >
-      <BodyMapPreview />
+      <BodyMapExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/shutter-wheel.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { shutterWheelPlayground } from '@/docs/playgrounds/shutter-wheel'
-import { ShutterWheelPreview } from '@/pages/shutter-wheel-preview'
-import { ShutterWheelShowcase } from '@/pages/shutter-wheel-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { shutterWheelPlayground } from '@/docs/playgrounds/dates-and-times/shutter-wheel'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShutterWheelExamples } from '@/examples/dates-and-times/shutter-wheel-examples'
+import { ShutterWheelShowcase } from '@/examples/dates-and-times/shutter-wheel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ShutterWheelPage() {
       showcase={<ShutterWheelShowcase />}
       title={copy.title}
     >
-      <ShutterWheelPreview />
+      <ShutterWheelExamples />
     </ComponentPage>
   )
 }

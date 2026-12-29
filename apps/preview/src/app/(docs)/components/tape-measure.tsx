@@ -1,9 +1,9 @@
 import copy from '@/copy/tape-measure.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tapeMeasurePlayground } from '@/docs/playgrounds/tape-measure'
-import { TapeMeasurePreview } from '@/pages/tape-measure-preview'
-import { TapeMeasureShowcase } from '@/pages/tape-measure-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tapeMeasurePlayground } from '@/docs/playgrounds/sliders/tape-measure'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TapeMeasureExamples } from '@/examples/sliders/tape-measure-examples'
+import { TapeMeasureShowcase } from '@/examples/sliders/tape-measure-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function TapeMeasurePage() {
       showcase={<TapeMeasureShowcase />}
       title={copy.title}
     >
-      <TapeMeasurePreview />
+      <TapeMeasureExamples />
     </ComponentPage>
   )
 }

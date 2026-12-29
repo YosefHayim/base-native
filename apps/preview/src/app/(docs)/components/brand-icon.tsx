@@ -1,9 +1,9 @@
 import copy from '@/copy/brand-icon.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { brandIconPlayground } from '@/docs/playgrounds/brand-icon'
-import { BrandIconPreview } from '@/pages/brand-icon-preview'
-import { BrandIconShowcase } from '@/pages/brand-icon-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { brandIconPlayground } from '@/docs/playgrounds/icons/brand-icon'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BrandIconExamples } from '@/examples/icons/brand-icon-examples'
+import { BrandIconShowcase } from '@/examples/icons/brand-icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function BrandIconPage() {
       showcase={<BrandIconShowcase />}
       title={copy.title}
     >
-      <BrandIconPreview />
+      <BrandIconExamples />
     </ComponentPage>
   )
 }

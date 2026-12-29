@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import firstScreen from '@/copy/first-screen.json'
 import gettingStarted from '@/copy/getting-started.json'
 import yourCode from '@/copy/your-code.json'
-import componentFacts from '@/docs/component-facts.json'
+import componentFacts from '@/docs/catalogue/component-facts.json'
 
 test.each([
   { guide: 'getting started', command: gettingStarted.addCommand },

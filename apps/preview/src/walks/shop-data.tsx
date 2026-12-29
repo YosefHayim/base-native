@@ -17,7 +17,10 @@ import type { SavedCard } from 'touchmade/saved-cards'
 import type { SearchAnswer } from 'touchmade/search-screen'
 
 import prices from '@/copy/buying-flow.json'
-import { doorstepProof, trackingArrivals } from '@/docs/shop-example'
+import {
+  doorstepProof,
+  trackingArrivals,
+} from '@/docs/example-apps/shop-example'
 
 import copy from './shop.json'
 import { ProductPhoto } from './shop-photos'

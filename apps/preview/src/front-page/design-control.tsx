@@ -3,8 +3,8 @@ import type { Corners } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
-import { storeThemeMode } from '@/docs/theme-document'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { storeThemeMode } from '@/docs/theme/theme-document'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import { runOverPage } from './run-over-page'
 import words from './words.json'

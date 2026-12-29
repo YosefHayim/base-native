@@ -1,9 +1,9 @@
 import copy from '@/copy/entrance.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { entrancePlayground } from '@/docs/playgrounds/entrance'
-import { EntrancePreview } from '@/pages/entrance-preview'
-import { EntranceShowcase } from '@/pages/entrance-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { entrancePlayground } from '@/docs/playgrounds/motion/entrance'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { EntranceExamples } from '@/examples/motion/entrance-examples'
+import { EntranceShowcase } from '@/examples/motion/entrance-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function EntrancePage() {
       showcase={<EntranceShowcase />}
       title={copy.title}
     >
-      <EntrancePreview />
+      <EntranceExamples />
     </ComponentPage>
   )
 }

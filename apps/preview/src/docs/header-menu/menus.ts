@@ -1,6 +1,5 @@
+import { guideLinks } from '@/docs/shell/docs-groups'
 import en from '@/en.json'
-
-import { guideLinks } from '../docs-groups'
 
 export type MenuName = 'components' | 'design' | 'icons' | 'start'
 

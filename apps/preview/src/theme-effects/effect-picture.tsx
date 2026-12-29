@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { ThemeSpread } from 'touchmade/theme-toggle'
 
-import { ThemeSpreadSign } from '@/docs/theme-spread-sign'
+import { ThemeSpreadSign } from '@/docs/theme/theme-spread-sign'
 
 export interface EffectPictureProps {
   spread: ThemeSpread

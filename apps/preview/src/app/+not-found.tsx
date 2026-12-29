@@ -2,8 +2,8 @@ import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/not-found.json'
-import { ActionLink } from '@/docs/action-link'
-import { PageTitle } from '@/docs/page-title'
+import { ActionLink } from '@/docs/shell/action-link'
+import { PageTitle } from '@/docs/shell/page-title'
 
 export default function NotFoundRoute() {
   return (

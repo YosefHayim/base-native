@@ -1,9 +1,9 @@
 import copy from '@/copy/scroll-area.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { scrollAreaPlayground } from '@/docs/playgrounds/scroll-area'
-import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
-import { ScrollAreaShowcase } from '@/pages/scroll-area-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { scrollAreaPlayground } from '@/docs/playgrounds/layout/scroll-area'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ScrollAreaExamples } from '@/examples/layout/scroll-area-examples'
+import { ScrollAreaShowcase } from '@/examples/layout/scroll-area-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ScrollAreaPage() {
       showcase={<ScrollAreaShowcase />}
       title={copy.title}
     >
-      <ScrollAreaPreview />
+      <ScrollAreaExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/order-summary.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { orderSummaryPlayground } from '@/docs/playgrounds/order-summary'
-import { OrderSummaryPreview } from '@/pages/order-summary-preview'
-import { OrderSummaryShowcase } from '@/pages/order-summary-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { orderSummaryPlayground } from '@/docs/playgrounds/shop/order-summary'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { OrderSummaryExamples } from '@/examples/shop/order-summary-examples'
+import { OrderSummaryShowcase } from '@/examples/shop/order-summary-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function OrderSummaryPage() {
       showcase={<OrderSummaryShowcase />}
       title={copy.title}
     >
-      <OrderSummaryPreview />
+      <OrderSummaryExamples />
     </ComponentPage>
   )
 }

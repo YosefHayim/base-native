@@ -6,7 +6,17 @@
 
 ### How to update
 
-Nothing in your app changes until you ask for it. Commit first, then run the command for the components you use:
+Nothing in your app changes until you ask for it. Commit first, so that `git diff` shows you everything the commands do.
+
+**1. Move your files.** In version 3 every file lay directly in `components/ui`. Now they lie in folders, such as `buttons` and `charts`. Run this once in your app:
+
+```bash
+npx touchmade@latest move
+```
+
+It moves the files of Touchmade into their folders, with every line you changed, and corrects the imports that lead to them in your whole app. Your own files stay where they are, and a version you made for one platform, such as `button.ios.tsx`, moves along with its component. It lists every file it changed. At the end it names the imports it found that still lead to an old place, for you to do by hand. Then start your app and run its type check: they also find a path that the command can't read, such as one put together in code. If a file is locked, or there twice, it says so and changes nothing. Was it interrupted? Run it again, and it finishes.
+
+**2. Take the new version.** Name the components you use:
 
 ```bash
 npx touchmade@latest add button switch
@@ -409,6 +419,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 ### Repaired
 
 - The type check passes in a new Expo 58 and Expo 59 app. In 3.0.0 it failed in up to 50 files, for example on `dir` in `email-code-field.tsx`
+- The day agenda, event calendar, project timeline and image cropper work in the browser of an Expo 58 app. In 3.0.0 they stopped it with an error
 - Dragging is never the only way. Swiped rows, sortable lists, split panes, the confirm slider and the ticket that tears also work with single presses
 - On Android, the page no longer scrolls away while you drag a control. On a wide control, such as the stars, a song or the tide chart, a finger that moves up or down still scrolls the page and changes nothing
 - A slider reaches its highest value, and its two ends never cross

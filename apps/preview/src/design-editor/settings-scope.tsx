@@ -9,7 +9,7 @@ import {
   readBuiltPageTheme,
   readThemeMode,
   subscribeToTheme,
-} from '@/docs/theme-document'
+} from '@/docs/theme/theme-document'
 
 import { readDirection, readLanguageChoices } from './languages'
 import { createDesignFromSettings, type DesignSettings } from './settings'

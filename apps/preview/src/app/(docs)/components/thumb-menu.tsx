@@ -1,9 +1,9 @@
 import copy from '@/copy/thumb-menu.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { thumbMenuPlayground } from '@/docs/playgrounds/thumb-menu'
-import { ThumbMenuPreview } from '@/pages/thumb-menu-preview'
-import { ThumbMenuShowcase } from '@/pages/thumb-menu-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { thumbMenuPlayground } from '@/docs/playgrounds/buttons/thumb-menu'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ThumbMenuExamples } from '@/examples/buttons/thumb-menu-examples'
+import { ThumbMenuShowcase } from '@/examples/buttons/thumb-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ThumbMenuPage() {
       showcase={<ThumbMenuShowcase />}
       title={copy.title}
     >
-      <ThumbMenuPreview />
+      <ThumbMenuExamples />
     </ComponentPage>
   )
 }

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { docsColors } from '@/docs/docs-colors'
-import { WindowBox, WindowText } from '@/docs/window-box'
-import type { WindowLook } from '@/docs/window-look'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { WindowBox, WindowText } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
 
 import { mediumWindow, narrowWindow } from './window-widths'
 

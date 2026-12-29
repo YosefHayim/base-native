@@ -1,9 +1,9 @@
 import copy from '@/copy/places-map.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { placesMapPlayground } from '@/docs/playgrounds/places-map'
-import { PlacesMapPreview } from '@/pages/places-map-preview'
-import { PlacesMapShowcase } from '@/pages/places-map-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { placesMapPlayground } from '@/docs/playgrounds/maps-and-places/places-map'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PlacesMapExamples } from '@/examples/maps-and-places/places-map-examples'
+import { PlacesMapShowcase } from '@/examples/maps-and-places/places-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PlacesMapPage() {
       showcase={<PlacesMapShowcase />}
       title={copy.title}
     >
-      <PlacesMapPreview />
+      <PlacesMapExamples />
     </ComponentPage>
   )
 }

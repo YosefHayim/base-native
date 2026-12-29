@@ -1,9 +1,9 @@
 import copy from '@/copy/scroll-progress.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { scrollProgressPlayground } from '@/docs/playgrounds/scroll-progress'
-import { ScrollProgressPreview } from '@/pages/scroll-progress-preview'
-import { ScrollProgressShowcase } from '@/pages/scroll-progress-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { scrollProgressPlayground } from '@/docs/playgrounds/navigation/scroll-progress'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ScrollProgressExamples } from '@/examples/navigation/scroll-progress-examples'
+import { ScrollProgressShowcase } from '@/examples/navigation/scroll-progress-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ScrollProgressPage() {
       showcase={<ScrollProgressShowcase />}
       title={copy.title}
     >
-      <ScrollProgressPreview />
+      <ScrollProgressExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/resizable.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { resizablePlayground } from '@/docs/playgrounds/resizable'
-import { ResizablePreview } from '@/pages/resizable-preview'
-import { ResizableShowcase } from '@/pages/resizable-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { resizablePlayground } from '@/docs/playgrounds/layout/resizable'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ResizableExamples } from '@/examples/layout/resizable-examples'
+import { ResizableShowcase } from '@/examples/layout/resizable-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ResizablePage() {
       showcase={<ResizableShowcase />}
       title={copy.title}
     >
-      <ResizablePreview />
+      <ResizableExamples />
     </ComponentPage>
   )
 }

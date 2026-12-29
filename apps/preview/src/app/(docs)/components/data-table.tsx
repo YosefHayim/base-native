@@ -1,9 +1,9 @@
 import copy from '@/copy/data-table.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dataTablePlayground } from '@/docs/playgrounds/data-table'
-import { DataTablePreview } from '@/pages/data-table-preview'
-import { DataTableShowcase } from '@/pages/data-table-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dataTablePlayground } from '@/docs/playgrounds/lists-and-tables/data-table'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DataTableExamples } from '@/examples/lists-and-tables/data-table-examples'
+import { DataTableShowcase } from '@/examples/lists-and-tables/data-table-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DataTablePage() {
       showcase={<DataTableShowcase />}
       title={copy.title}
     >
-      <DataTablePreview />
+      <DataTableExamples />
     </ComponentPage>
   )
 }

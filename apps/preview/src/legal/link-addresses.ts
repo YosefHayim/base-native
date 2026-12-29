@@ -1,4 +1,4 @@
-import { githubUrl } from '@/docs/docs-urls'
+import { githubUrl } from '@/docs/shell/docs-urls'
 
 import { legalFacts } from './facts'
 import type { LegalLink } from './links'

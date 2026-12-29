@@ -3,8 +3,8 @@ import './assistant.css'
 import { type ComponentType, useEffect, useRef, useState } from 'react'
 import { Icon } from 'touchmade/icon'
 
-import { ComponentSearch } from '@/docs/component-search'
-import { waitUntilIdle } from '@/docs/wait-until-idle'
+import { ComponentSearch } from '@/docs/shell/component-search'
+import { waitUntilIdle } from '@/docs/window/wait-until-idle'
 
 import type { AssistantWindowProps } from './assistant-window'
 import { assistant } from './service'

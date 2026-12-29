@@ -6,7 +6,7 @@ import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
 import { SettingsScope } from '@/design-editor/settings-scope'
-import { PhoneStage } from '@/docs/phone-stage'
+import { PhoneStage } from '@/docs/stages/phone-stage'
 
 import type { AppKit } from './kit-address'
 

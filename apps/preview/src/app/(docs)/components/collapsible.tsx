@@ -1,9 +1,9 @@
 import copy from '@/copy/collapsible.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { collapsiblePlayground } from '@/docs/playgrounds/collapsible'
-import { CollapsiblePreview } from '@/pages/collapsible-preview'
-import { CollapsibleShowcase } from '@/pages/collapsible-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { collapsiblePlayground } from '@/docs/playgrounds/layout/collapsible'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CollapsibleExamples } from '@/examples/layout/collapsible-examples'
+import { CollapsibleShowcase } from '@/examples/layout/collapsible-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function CollapsiblePage() {
       showcase={<CollapsibleShowcase />}
       title={copy.title}
     >
-      <CollapsiblePreview />
+      <CollapsibleExamples />
     </ComponentPage>
   )
 }

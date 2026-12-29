@@ -1,9 +1,9 @@
 import copy from '@/copy/number-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { numberFieldPlayground } from '@/docs/playgrounds/number-field'
-import { NumberFieldPreview } from '@/pages/number-field-preview'
-import { NumberFieldShowcase } from '@/pages/number-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { numberFieldPlayground } from '@/docs/playgrounds/fields/number-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NumberFieldExamples } from '@/examples/fields/number-field-examples'
+import { NumberFieldShowcase } from '@/examples/fields/number-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function NumberFieldPage() {
       showcase={<NumberFieldShowcase />}
       title={copy.title}
     >
-      <NumberFieldPreview />
+      <NumberFieldExamples />
     </ComponentPage>
   )
 }

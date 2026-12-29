@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { componentGroups } from '../component-groups'
+import { componentGroups } from '@/docs/catalogue/component-groups'
 import { groupPreviews } from './group-previews'
 import { pickOpenWait, placePanel } from './menu-pointer'
 

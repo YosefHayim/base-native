@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useRef } from 'react'
 import { useDirection } from 'touchmade/direction'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
-import { ThemeScope } from '@/docs/theme-scope'
+import { ThemeScope } from '@/docs/theme/theme-scope'
 
 import { effectClock } from './clock'
 import { drawEffect } from './draw-effect'

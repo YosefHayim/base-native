@@ -3,8 +3,11 @@ import { useState } from 'react'
 
 import copy from '@/copy/site-header.json'
 
-import { catalogueEntries, writeWithComponentCount } from '../catalogue'
-import { componentGroups } from '../component-groups'
+import {
+  catalogueEntries,
+  writeWithComponentCount,
+} from '@/docs/catalogue/catalogue'
+import { componentGroups } from '@/docs/catalogue/component-groups'
 import { groupPreviews } from './group-previews'
 import { GroupSign } from './group-sign'
 import { MenuBoard, MenuEndLink, MenuLink, MenuLive } from './menu-parts'

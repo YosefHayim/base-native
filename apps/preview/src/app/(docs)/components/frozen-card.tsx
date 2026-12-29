@@ -1,9 +1,9 @@
 import copy from '@/copy/frozen-card.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { frozenCardPlayground } from '@/docs/playgrounds/frozen-card'
-import { FrozenCardPreview } from '@/pages/frozen-card-preview'
-import { FrozenCardShowcase } from '@/pages/frozen-card-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { frozenCardPlayground } from '@/docs/playgrounds/play/frozen-card'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FrozenCardExamples } from '@/examples/play/frozen-card-examples'
+import { FrozenCardShowcase } from '@/examples/play/frozen-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function FrozenCardPage() {
       showcase={<FrozenCardShowcase />}
       title={copy.title}
     >
-      <FrozenCardPreview />
+      <FrozenCardExamples />
     </ComponentPage>
   )
 }

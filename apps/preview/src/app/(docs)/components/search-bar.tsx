@@ -1,9 +1,9 @@
 import copy from '@/copy/search-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { searchBarPlayground } from '@/docs/playgrounds/search-bar'
-import { SearchBarPreview } from '@/pages/search-bar-preview'
-import { SearchBarShowcase } from '@/pages/search-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { searchBarPlayground } from '@/docs/playgrounds/fields/search-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SearchBarExamples } from '@/examples/fields/search-bar-examples'
+import { SearchBarShowcase } from '@/examples/fields/search-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SearchBarPage() {
       showcase={<SearchBarShowcase />}
       title={copy.title}
     >
-      <SearchBarPreview />
+      <SearchBarExamples />
     </ComponentPage>
   )
 }

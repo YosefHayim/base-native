@@ -1,9 +1,9 @@
 import copy from '@/copy/icon.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { iconPlayground } from '@/docs/playgrounds/icon'
-import { IconPreview } from '@/pages/icon-preview'
-import { IconShowcase } from '@/pages/icon-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { iconPlayground } from '@/docs/playgrounds/icons/icon'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { IconExamples } from '@/examples/icons/icon-examples'
+import { IconShowcase } from '@/examples/icons/icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/icon', copy.description)
@@ -23,7 +23,7 @@ export default function IconPage() {
       showcase={<IconShowcase />}
       title={copy.title}
     >
-      <IconPreview />
+      <IconExamples />
     </ComponentPage>
   )
 }

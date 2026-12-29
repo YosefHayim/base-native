@@ -1,9 +1,9 @@
 import copy from '@/copy/pagination.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { paginationPlayground } from '@/docs/playgrounds/pagination'
-import { PaginationPreview } from '@/pages/pagination-preview'
-import { PaginationShowcase } from '@/pages/pagination-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { paginationPlayground } from '@/docs/playgrounds/navigation/pagination'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PaginationExamples } from '@/examples/navigation/pagination-examples'
+import { PaginationShowcase } from '@/examples/navigation/pagination-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PaginationPage() {
       showcase={<PaginationShowcase />}
       title={copy.title}
     >
-      <PaginationPreview />
+      <PaginationExamples />
     </ComponentPage>
   )
 }

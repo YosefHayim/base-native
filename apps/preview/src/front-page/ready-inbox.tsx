@@ -1,7 +1,7 @@
 import { InboxScreen, type InboxStatus } from 'touchmade/inbox-screen'
 
-import { exampleApp } from '@/docs/example-app'
-import { exampleConversations } from '@/docs/inbox-example'
+import { exampleApp } from '@/docs/example-apps/example-app'
+import { exampleConversations } from '@/docs/example-apps/inbox-example'
 
 export interface ReadyInboxProps {
   status: InboxStatus

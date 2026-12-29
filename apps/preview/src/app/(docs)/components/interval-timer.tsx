@@ -1,9 +1,9 @@
 import copy from '@/copy/interval-timer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { intervalTimerPlayground } from '@/docs/playgrounds/interval-timer'
-import { IntervalTimerPreview } from '@/pages/interval-timer-preview'
-import { IntervalTimerShowcase } from '@/pages/interval-timer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { intervalTimerPlayground } from '@/docs/playgrounds/dates-and-times/interval-timer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { IntervalTimerExamples } from '@/examples/dates-and-times/interval-timer-examples'
+import { IntervalTimerShowcase } from '@/examples/dates-and-times/interval-timer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function IntervalTimerPage() {
       showcase={<IntervalTimerShowcase />}
       title={copy.title}
     >
-      <IntervalTimerPreview />
+      <IntervalTimerExamples />
     </ComponentPage>
   )
 }

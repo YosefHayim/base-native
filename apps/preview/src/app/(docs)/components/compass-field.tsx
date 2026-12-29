@@ -1,10 +1,10 @@
 import copy from '@/copy/compass-field.json'
 import placeCopy from '@/copy/my-place.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { compassFieldPlayground } from '@/docs/playgrounds/compass-field'
-import { CompassFieldPreview } from '@/pages/compass-field-preview'
-import { CompassFieldShowcase } from '@/pages/compass-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { compassFieldPlayground } from '@/docs/playgrounds/ai/compass-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CompassFieldExamples } from '@/examples/ai/compass-field-examples'
+import { CompassFieldShowcase } from '@/examples/ai/compass-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function CompassFieldPage() {
       showcase={<CompassFieldShowcase />}
       title={copy.title}
     >
-      <CompassFieldPreview />
+      <CompassFieldExamples />
     </ComponentPage>
   )
 }

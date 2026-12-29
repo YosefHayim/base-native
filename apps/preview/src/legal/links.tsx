@@ -2,7 +2,7 @@ import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { HoverLink } from '@/docs/hover-link'
+import { HoverLink } from '@/docs/shell/hover-link'
 
 export interface LegalLink {
   label: string

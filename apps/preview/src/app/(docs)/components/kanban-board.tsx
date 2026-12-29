@@ -1,9 +1,9 @@
 import copy from '@/copy/kanban-board.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { kanbanBoardPlayground } from '@/docs/playgrounds/kanban-board'
-import { KanbanBoardPreview } from '@/pages/kanban-board-preview'
-import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { kanbanBoardPlayground } from '@/docs/playgrounds/lists-and-tables/kanban-board'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { KanbanBoardExamples } from '@/examples/lists-and-tables/kanban-board-examples'
+import { KanbanBoardShowcase } from '@/examples/lists-and-tables/kanban-board-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function KanbanBoardPage() {
       showcase={<KanbanBoardShowcase />}
       title={copy.title}
     >
-      <KanbanBoardPreview />
+      <KanbanBoardExamples />
     </ComponentPage>
   )
 }

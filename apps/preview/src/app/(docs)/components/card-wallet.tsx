@@ -1,9 +1,9 @@
 import copy from '@/copy/card-wallet.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { cardWalletPlayground } from '@/docs/playgrounds/card-wallet'
-import { CardWalletPreview } from '@/pages/card-wallet-preview'
-import { CardWalletShowcase } from '@/pages/card-wallet-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { cardWalletPlayground } from '@/docs/playgrounds/play/card-wallet'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CardWalletExamples } from '@/examples/play/card-wallet-examples'
+import { CardWalletShowcase } from '@/examples/play/card-wallet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function CardWalletPage() {
       showcase={<CardWalletShowcase />}
       title={copy.title}
     >
-      <CardWalletPreview />
+      <CardWalletExamples />
     </ComponentPage>
   )
 }

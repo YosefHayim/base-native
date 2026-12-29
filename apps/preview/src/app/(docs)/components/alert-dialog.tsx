@@ -1,9 +1,9 @@
 import copy from '@/copy/alert-dialog.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { alertDialogPlayground } from '@/docs/playgrounds/alert-dialog'
-import { AlertDialogPreview } from '@/pages/alert-dialog-preview'
-import { AlertDialogShowcase } from '@/pages/alert-dialog-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { alertDialogPlayground } from '@/docs/playgrounds/overlays/alert-dialog'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AlertDialogExamples } from '@/examples/overlays/alert-dialog-examples'
+import { AlertDialogShowcase } from '@/examples/overlays/alert-dialog-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function AlertDialogPage() {
       showcase={<AlertDialogShowcase />}
       title={copy.title}
     >
-      <AlertDialogPreview layout="horizontal" />
+      <AlertDialogExamples layout="horizontal" />
     </ComponentPage>
   )
 }

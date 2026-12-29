@@ -1,10 +1,10 @@
 import copy from '@/copy/sign-in-screen.json'
-import { AccountPhone } from '@/docs/account-phone'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { signInScreenPlayground } from '@/docs/playgrounds/sign-in-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SignInScreenPreview } from '@/pages/sign-in-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { signInScreenPlayground } from '@/docs/playgrounds/screens/sign-in-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { SignInScreenExamples } from '@/examples/screens/sign-in-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -29,7 +29,7 @@ export default function SignInScreenPage() {
       showcase={<AccountPhone startsAt="sign-in" />}
       title={copy.title}
     >
-      <SignInScreenPreview />
+      <SignInScreenExamples />
     </ComponentPage>
   )
 }

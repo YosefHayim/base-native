@@ -1,9 +1,9 @@
 import copy from '@/copy/shape-loader.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { shapeLoaderPlayground } from '@/docs/playgrounds/shape-loader'
-import { ShapeLoaderPreview } from '@/pages/shape-loader-preview'
-import { ShapeLoaderShowcase } from '@/pages/shape-loader-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { shapeLoaderPlayground } from '@/docs/playgrounds/feedback/shape-loader'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ShapeLoaderExamples } from '@/examples/feedback/shape-loader-examples'
+import { ShapeLoaderShowcase } from '@/examples/feedback/shape-loader-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ShapeLoaderPage() {
       showcase={<ShapeLoaderShowcase />}
       title={copy.title}
     >
-      <ShapeLoaderPreview />
+      <ShapeLoaderExamples />
     </ComponentPage>
   )
 }

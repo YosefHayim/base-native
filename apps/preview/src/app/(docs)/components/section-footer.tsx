@@ -1,9 +1,9 @@
 import copy from '@/copy/section-footer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { sectionFooterPlayground } from '@/docs/playgrounds/section-footer'
-import { SectionFooterPreview } from '@/pages/section-footer-preview'
-import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { sectionFooterPlayground } from '@/docs/playgrounds/layout/section-footer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SectionFooterExamples } from '@/examples/layout/section-footer-examples'
+import { SectionFooterShowcase } from '@/examples/layout/section-footer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SectionFooterPage() {
       showcase={<SectionFooterShowcase />}
       title={copy.title}
     >
-      <SectionFooterPreview />
+      <SectionFooterExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/video-trimmer.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { videoTrimmerPlayground } from '@/docs/playgrounds/video-trimmer'
-import { VideoTrimmerPreview } from '@/pages/video-trimmer-preview'
-import { VideoTrimmerShowcase } from '@/pages/video-trimmer-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { videoTrimmerPlayground } from '@/docs/playgrounds/media/video-trimmer'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VideoTrimmerExamples } from '@/examples/media/video-trimmer-examples'
+import { VideoTrimmerShowcase } from '@/examples/media/video-trimmer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function VideoTrimmerPage() {
       showcase={<VideoTrimmerShowcase />}
       title={copy.title}
     >
-      <VideoTrimmerPreview />
+      <VideoTrimmerExamples />
     </ComponentPage>
   )
 }

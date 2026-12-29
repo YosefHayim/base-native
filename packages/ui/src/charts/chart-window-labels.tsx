@@ -1,0 +1,75 @@
+import { StyleSheet, View } from 'react-native'
+import type { Design } from '../design/design'
+import { prepareLooks, useLooks } from '../design/design-provider'
+import { Text } from '../words-and-labels/text'
+import { LABEL_LINE_HEIGHT } from './chart-axis'
+import {
+  fadeBesideWindow,
+  guessWidth,
+  readCenterInWindow,
+  type WindowView,
+} from './chart-window'
+
+interface ChartWindowLabelsProps {
+  labels: readonly string[]
+  view: WindowView
+  plotWidth: number
+}
+
+const LABEL_ROOM = 120
+
+// The names below a plot that can show a part of all places.
+export function ChartWindowLabels({
+  labels,
+  view,
+  plotWidth,
+}: ChartWindowLabelsProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.row}>
+      {view.labels.map(function showLabel({ slot, strength }) {
+        const words = labels[slot] ?? ''
+        const center = readCenterInWindow({
+          slot,
+          shownWindow: view,
+          plotWidth,
+        })
+
+        // The last name ends with the plot instead of hanging out of the card.
+        const lastCenter = plotWidth - guessWidth(words) / 2
+        const place = {
+          start: Math.min(center, lastCenter) - LABEL_ROOM / 2,
+          opacity: strength * fadeBesideWindow(center, plotWidth),
+        }
+
+        return (
+          <Text key={slot} numberOfLines={1} style={[looks.label, place]}>
+            {words}
+          </Text>
+        )
+      })}
+    </View>
+  )
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    row: {
+      height: LABEL_LINE_HEIGHT,
+      pointerEvents: 'none',
+    },
+    label: {
+      position: 'absolute',
+      width: LABEL_ROOM,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: LABEL_LINE_HEIGHT,
+      textAlign: 'center',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

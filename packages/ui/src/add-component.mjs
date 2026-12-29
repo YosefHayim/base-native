@@ -6,16 +6,28 @@ import { fileURLToPath } from 'node:url'
 
 import { copyEveryComponent, pickComponentFile } from './component-files.mjs'
 import { addKitToApp, createAppWithKit } from './kit-command/add-kit.mjs'
+import {
+  findPlaceOutsideTheApp,
+  findSameNames,
+  listPlacesOfCopies,
+  moveOldFiles,
+} from './move-old-files.mjs'
 import { RENAMED_COMPONENTS } from './renamed-components.mjs'
 
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
+const MOST_LINES_WORTH_A_LOOK = 10
+
+const OPTIONS_TO_ADD = ['--replace', '--beside']
+const OPTIONS_TO_CREATE = ['--no-install']
+
 const DESIGN_PAGE = 'https://touchmade.dev/design'
 
 function printUsage() {
-  console.error('usage: touchmade add <name> <name> … [--replace]')
-  console.error('       touchmade add --kit <code> [--replace]')
+  console.error('usage: touchmade add <name> <name> … [--replace] [--beside]')
+  console.error('       touchmade add --kit <code> [--replace] [--beside]')
+  console.error('       touchmade move')
   console.error('       touchmade create <folder> --kit <code> [--no-install]')
   console.error(`Pick a kit and copy its code: ${DESIGN_PAGE}`)
 }
@@ -105,6 +117,147 @@ function printFile(filePath) {
   console.log(filePath)
 }
 
+function printFilesOfTheApp(filesOfTheApp) {
+  if (filesOfTheApp.length == 0) {
+    return
+  }
+
+  console.log('\nNot from Touchmade, so they stay, beside the new ones:')
+  filesOfTheApp.forEach(printFile)
+}
+
+function stopAtOldCopies(sameCommand, oldCopies) {
+  if (oldCopies.length == 0) {
+    return
+  }
+
+  console.error(
+    'Nothing was copied. These files of an older version are already there:',
+  )
+  oldCopies.forEach(function printOldCopy(filePath) {
+    console.error(filePath)
+  })
+  console.error('\nSince version 4 the files lie in folders, such as buttons.')
+  console.error('To move yours, with your changes: npx touchmade move')
+  console.error('Then run this command again.')
+  console.error('\nThey have nothing to do with Touchmade? To leave them there')
+  console.error(`and add the new ones too: ${sameCommand} --beside`)
+  process.exit(2)
+}
+
+function runMove() {
+  const { problem, moved, movedForOnePlatform, corrected, broken, worthALook } =
+    moveOldFiles({
+      sourceDirectory: readSourceDirectory(),
+      destinationDirectory: chooseDestinationDirectory(),
+    })
+
+  if (problem != null) {
+    stopWithProblem(problem)
+  }
+
+  if (moved.length == 0 && corrected.length == 0) {
+    console.log('No files of an older version lie directly in components/ui.')
+    printBrokenLines(broken)
+    printLinesWorthALook(worthALook)
+    return
+  }
+
+  moved.forEach(printFile)
+
+  if (movedForOnePlatform.length > 0) {
+    console.log('\nYour own versions for one platform moved along:')
+    movedForOnePlatform.forEach(printFile)
+  }
+
+  if (corrected.length > 0) {
+    console.log('\nThe imports in these files lead to the new places:')
+    corrected.forEach(printFile)
+  }
+
+  console.log(
+    '\nYour changes are still in the files. To compare them with this',
+  )
+  console.log('version, add your components again: npx touchmade add <name>')
+
+  printBrokenLines(broken)
+  printLinesWorthALook(worthALook)
+
+  console.log(
+    '\nNow start your app and run its type check. They also find a path',
+  )
+  console.log(
+    'that this command can not read, such as one put together in code.',
+  )
+}
+
+function printBrokenLines(lines) {
+  if (lines.length == 0) {
+    return
+  }
+
+  process.exitCode = 1
+  console.log(
+    '\nThe files are moved, but your app is not ready yet. These lines',
+  )
+  console.log('lead to an old place. Correct them by hand:')
+  lines.forEach(printLine)
+}
+
+function printLinesWorthALook(lines) {
+  if (lines.length == 0) {
+    return
+  }
+
+  const shownLines = lines.slice(0, MOST_LINES_WORTH_A_LOOK)
+  const hiddenCount = lines.length - shownLines.length
+
+  console.log('\nThese lines may be worth a look, if they mean a moved file:')
+  shownLines.forEach(printLine)
+
+  if (hiddenCount > 0) {
+    console.log(`and ${hiddenCount} more`)
+  }
+}
+
+function printLine({ file, line, text }) {
+  console.log(`${file}:${line}  ${text}`)
+}
+
+function stopAtLinkOutOfTheApp() {
+  const placeOutside = findPlaceOutsideTheApp(process.cwd())
+
+  if (placeOutside != null) {
+    stopWithProblem(
+      [
+        `components/ui is a link to ${placeOutside}, outside this app.`,
+        'This command only changes the app it runs in. Run it in the app or',
+        'package that this folder belongs to.',
+      ].join('\n'),
+    )
+  }
+}
+
+// The copies an app has already get the new ones too, wherever they lie.
+function chooseDestinationDirectory() {
+  stopAtLinkOutOfTheApp()
+
+  const placeHere = join(process.cwd(), 'components', 'ui')
+  const places = listPlacesOfCopies(process.cwd())
+
+  if (places.length > 1) {
+    stopWithProblem(
+      [
+        'Your app has these components in several places:',
+        ...places,
+        'Run this in the folder that holds the components folder you mean.',
+      ].join('\n'),
+    )
+  }
+
+  return places[0] ?? placeHere
+}
+
 function printKept(sameCommand, kept) {
   if (kept.length == 0) {
     return
@@ -189,9 +342,9 @@ function splitKitOption(word) {
   return [word]
 }
 
-function stopAtUnknownOption(options, knownOption) {
+function stopAtUnknownOption(options, knownOptions) {
   const unknownOption = options.find(function isUnknown(option) {
-    return option != knownOption
+    return knownOptions.includes(option) == false
   })
 
   if (unknownOption != null) {
@@ -216,7 +369,7 @@ function addComponents({ names, options }) {
     stopWithUsage()
   }
 
-  stopAtUnknownOption(options, '--replace')
+  stopAtUnknownOption(options, OPTIONS_TO_ADD)
 
   const unknownNames = names.filter(function isUnknown(name) {
     return pickComponentFile(name, readSourceDirectory()) == null
@@ -229,15 +382,29 @@ function addComponents({ names, options }) {
     process.exit(2)
   }
 
+  const sameCommand = `npx touchmade add ${names.join(' ')}`
+
+  const destinationDirectory = chooseDestinationDirectory()
+  const { oldCopies, filesOfTheApp } = findSameNames({
+    names,
+    sourceDirectory: readSourceDirectory(),
+    destinationDirectory,
+  })
+
+  if (options.includes('--beside') == false) {
+    stopAtOldCopies(sameCommand, oldCopies)
+  }
+
   const { written, kept } = copyEveryComponent({
     names,
     sourceDirectory: readSourceDirectory(),
-    destinationDirectory: join(process.cwd(), 'components', 'ui'),
+    destinationDirectory,
     isReplacing: options.includes('--replace'),
   })
 
   written.forEach(printFile)
-  printKept(`npx touchmade add ${names.join(' ')}`, kept)
+  printFilesOfTheApp(filesOfTheApp)
+  printKept(sameCommand, kept)
 }
 
 function addKit({ code, names, options }) {
@@ -245,21 +412,25 @@ function addKit({ code, names, options }) {
     stopWithUsage()
   }
 
-  stopAtUnknownOption(options, '--replace')
+  stopAtUnknownOption(options, OPTIONS_TO_ADD)
 
+  const sameCommand = `npx touchmade add --kit ${code}`
   const added = addKitToApp({
     code,
     appFolder: process.cwd(),
+    destinationDirectory: chooseDestinationDirectory(),
     isReplacing: options.includes('--replace'),
+    isBeside: options.includes('--beside'),
   })
 
   if (added.problem != null) {
     stopWithProblem(added.problem)
   }
 
-  added.written.forEach(printFile)
-  const sameCommand = `npx touchmade add --kit ${code}`
+  stopAtOldCopies(sameCommand, added.oldCopies)
 
+  added.written.forEach(printFile)
+  printFilesOfTheApp(added.filesOfTheApp)
   printKept(sameCommand, added.kept)
   printKeptData(added.keptData)
   printKeptDesign({ ...added, sameCommand })
@@ -303,7 +474,7 @@ function createApp({ code, names, options }) {
     stopWithUsage()
   }
 
-  stopAtUnknownOption(options, '--no-install')
+  stopAtUnknownOption(options, OPTIONS_TO_CREATE)
 
   const packageManager = readPackageManager()
   const appFolder = resolve(folderName)
@@ -394,11 +565,18 @@ function runCli() {
       addComponents(words)
     } else if (command == 'create') {
       createApp(words)
+    } else if (command == 'move' && wordsAfterCommand.length == 0) {
+      runMove()
     } else {
       stopWithUsage()
     }
   } catch (error) {
     console.error({ error })
+
+    if (command == 'move') {
+      console.error('Your files are all there. Run this again to finish it.')
+    }
+
     process.exit(1)
   }
 }

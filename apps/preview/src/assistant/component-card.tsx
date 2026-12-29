@@ -1,11 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-
-import { CommandLine } from '@/docs/command-line'
-import { docsColors } from '@/docs/docs-colors'
-import { GallerySample } from '@/docs/gallery-sample'
-import { HoverLink } from '@/docs/hover-link'
+import { GalleryCardPicture } from '@/docs/catalogue/gallery-card-picture'
+import { CommandLine } from '@/docs/component-page/command-line'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 import { findKnownComponent } from './known-component'
 
@@ -31,7 +30,7 @@ export function ComponentCard({ name, installCommand }: ComponentCardProps) {
         style={looks.head}
       >
         <View inert={true}>
-          <GallerySample href={entry.href} />
+          <GalleryCardPicture href={entry.href} />
         </View>
         <View style={looks.name}>
           <Text style={looks.nameWords}>{entry.name}</Text>

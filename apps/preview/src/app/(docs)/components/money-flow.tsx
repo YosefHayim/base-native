@@ -1,9 +1,9 @@
 import copy from '@/copy/money-flow.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { moneyFlowPlayground } from '@/docs/playgrounds/money-flow'
-import { MoneyFlowPreview } from '@/pages/money-flow-preview'
-import { MoneyFlowShowcase } from '@/pages/money-flow-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { moneyFlowPlayground } from '@/docs/playgrounds/charts/money-flow'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MoneyFlowExamples } from '@/examples/charts/money-flow-examples'
+import { MoneyFlowShowcase } from '@/examples/charts/money-flow-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MoneyFlowPage() {
       showcase={<MoneyFlowShowcase />}
       title={copy.title}
     >
-      <MoneyFlowPreview />
+      <MoneyFlowExamples />
     </ComponentPage>
   )
 }

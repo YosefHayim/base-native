@@ -1,9 +1,9 @@
 import copy from '@/copy/developing-photo.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { developingPhotoPlayground } from '@/docs/playgrounds/developing-photo'
-import { DevelopingPhotoPreview } from '@/pages/developing-photo-preview'
-import { DevelopingPhotoShowcase } from '@/pages/developing-photo-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { developingPhotoPlayground } from '@/docs/playgrounds/play/developing-photo'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DevelopingPhotoExamples } from '@/examples/play/developing-photo-examples'
+import { DevelopingPhotoShowcase } from '@/examples/play/developing-photo-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DevelopingPhotoPage() {
       showcase={<DevelopingPhotoShowcase />}
       title={copy.title}
     >
-      <DevelopingPhotoPreview />
+      <DevelopingPhotoExamples />
     </ComponentPage>
   )
 }

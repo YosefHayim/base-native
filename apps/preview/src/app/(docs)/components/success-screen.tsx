@@ -1,10 +1,10 @@
 import copy from '@/copy/success-screen.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { successScreenPlayground } from '@/docs/playgrounds/success-screen'
-import { describeWords } from '@/docs/screen-words'
-import { SuccessScreenPreview } from '@/pages/success-screen-preview'
-import { SuccessScreenShowcase } from '@/pages/success-screen-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { successScreenPlayground } from '@/docs/playgrounds/screens/success-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SuccessScreenExamples } from '@/examples/screens/success-screen-examples'
+import { SuccessScreenShowcase } from '@/examples/screens/success-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function SuccessScreenPage() {
       showcase={<SuccessScreenShowcase />}
       title={copy.title}
     >
-      <SuccessScreenPreview />
+      <SuccessScreenExamples />
     </ComponentPage>
   )
 }

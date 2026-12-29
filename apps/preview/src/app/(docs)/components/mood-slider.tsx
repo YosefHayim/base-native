@@ -1,9 +1,9 @@
 import copy from '@/copy/mood-slider.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { moodSliderPlayground } from '@/docs/playgrounds/mood-slider'
-import { MoodSliderPreview } from '@/pages/mood-slider-preview'
-import { MoodSliderShowcase } from '@/pages/mood-slider-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { moodSliderPlayground } from '@/docs/playgrounds/sliders/mood-slider'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { MoodSliderExamples } from '@/examples/sliders/mood-slider-examples'
+import { MoodSliderShowcase } from '@/examples/sliders/mood-slider-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function MoodSliderPage() {
       showcase={<MoodSliderShowcase />}
       title={copy.title}
     >
-      <MoodSliderPreview />
+      <MoodSliderExamples />
     </ComponentPage>
   )
 }

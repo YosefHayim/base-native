@@ -1,9 +1,9 @@
 import copy from '@/copy/flying-progress.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { flyingProgressPlayground } from '@/docs/playgrounds/flying-progress'
-import { FlyingProgressPreview } from '@/pages/flying-progress-preview'
-import { FlyingProgressShowcase } from '@/pages/flying-progress-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { flyingProgressPlayground } from '@/docs/playgrounds/feedback/flying-progress'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FlyingProgressExamples } from '@/examples/feedback/flying-progress-examples'
+import { FlyingProgressShowcase } from '@/examples/feedback/flying-progress-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function FlyingProgressPage() {
       showcase={<FlyingProgressShowcase />}
       title={copy.title}
     >
-      <FlyingProgressPreview />
+      <FlyingProgressExamples />
     </ComponentPage>
   )
 }

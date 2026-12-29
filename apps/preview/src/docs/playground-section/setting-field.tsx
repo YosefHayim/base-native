@@ -15,10 +15,8 @@ import { Stepper } from 'touchmade/stepper'
 import { Switch } from 'touchmade/switch'
 import { TextField } from 'touchmade/text-field'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
-
+import { EntranceTiles } from '@/docs/stages/entrance-tiles'
 import en from '@/en.json'
-
-import { EntranceTiles } from '../entrance-tiles'
 import type { Setting, SettingKind } from './settings'
 
 const FIRST_FIELD_WIDTH = 232

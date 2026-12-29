@@ -1,9 +1,9 @@
 import copy from '@/copy/video-feed.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { videoFeedPlayground } from '@/docs/playgrounds/video-feed'
-import { VideoFeedPreview } from '@/pages/video-feed-preview'
-import { VideoFeedShowcase } from '@/pages/video-feed-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { videoFeedPlayground } from '@/docs/playgrounds/media/video-feed'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VideoFeedExamples } from '@/examples/media/video-feed-examples'
+import { VideoFeedShowcase } from '@/examples/media/video-feed-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function VideoFeedPage() {
       showcase={<VideoFeedShowcase />}
       title={copy.title}
     >
-      <VideoFeedPreview />
+      <VideoFeedExamples />
     </ComponentPage>
   )
 }

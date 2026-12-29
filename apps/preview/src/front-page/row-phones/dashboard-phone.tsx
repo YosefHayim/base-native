@@ -1,4 +1,4 @@
-import { StudioDashboard } from '@/pages/dashboard-screen-studio'
+import { StudioDashboard } from '@/examples/screens/dashboard-screen-studio'
 
 import { RowPhone } from './row-phone'
 

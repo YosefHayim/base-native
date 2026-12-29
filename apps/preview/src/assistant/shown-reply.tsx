@@ -5,7 +5,7 @@ import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
-import { HoverLink } from '@/docs/hover-link'
+import { HoverLink } from '@/docs/shell/hover-link'
 
 import { ComponentCard } from './component-card'
 import type { AssistantAnswer, AssistantReply } from './service'

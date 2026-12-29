@@ -1,9 +1,9 @@
 import copy from '@/copy/speed-dial.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { speedDialPlayground } from '@/docs/playgrounds/speed-dial'
-import { SpeedDialPreview } from '@/pages/speed-dial-preview'
-import { SpeedDialShowcase } from '@/pages/speed-dial-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { speedDialPlayground } from '@/docs/playgrounds/buttons/speed-dial'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SpeedDialExamples } from '@/examples/buttons/speed-dial-examples'
+import { SpeedDialShowcase } from '@/examples/buttons/speed-dial-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SpeedDialPage() {
       showcase={<SpeedDialShowcase />}
       title={copy.title}
     >
-      <SpeedDialPreview />
+      <SpeedDialExamples />
     </ComponentPage>
   )
 }

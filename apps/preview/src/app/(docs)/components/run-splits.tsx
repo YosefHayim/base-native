@@ -1,9 +1,9 @@
 import copy from '@/copy/run-splits.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { runSplitsPlayground } from '@/docs/playgrounds/run-splits'
-import { RunSplitsPreview } from '@/pages/run-splits-preview'
-import { RunSplitsShowcase } from '@/pages/run-splits-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { runSplitsPlayground } from '@/docs/playgrounds/maps-and-places/run-splits'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { RunSplitsExamples } from '@/examples/maps-and-places/run-splits-examples'
+import { RunSplitsShowcase } from '@/examples/maps-and-places/run-splits-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function RunSplitsPage() {
       showcase={<RunSplitsShowcase />}
       title={copy.title}
     >
-      <RunSplitsPreview />
+      <RunSplitsExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/label.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { labelPlayground } from '@/docs/playgrounds/label'
-import { LabelPreview } from '@/pages/label-preview'
-import { LabelShowcase } from '@/pages/label-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { labelPlayground } from '@/docs/playgrounds/fields/label'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LabelExamples } from '@/examples/fields/label-examples'
+import { LabelShowcase } from '@/examples/fields/label-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/label', copy.description)
@@ -23,7 +23,7 @@ export default function LabelPage() {
       showcase={<LabelShowcase />}
       title={copy.title}
     >
-      <LabelPreview />
+      <LabelExamples />
     </ComponentPage>
   )
 }

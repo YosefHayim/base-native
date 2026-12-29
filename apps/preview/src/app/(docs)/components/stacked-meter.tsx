@@ -1,9 +1,9 @@
 import copy from '@/copy/stacked-meter.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { stackedMeterPlayground } from '@/docs/playgrounds/stacked-meter'
-import { StackedMeterPreview } from '@/pages/stacked-meter-preview'
-import { StackedMeterShowcase } from '@/pages/stacked-meter-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { stackedMeterPlayground } from '@/docs/playgrounds/charts/stacked-meter'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { StackedMeterExamples } from '@/examples/charts/stacked-meter-examples'
+import { StackedMeterShowcase } from '@/examples/charts/stacked-meter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function StackedMeterPage() {
       showcase={<StackedMeterShowcase />}
       title={copy.title}
     >
-      <StackedMeterPreview />
+      <StackedMeterExamples />
     </ComponentPage>
   )
 }

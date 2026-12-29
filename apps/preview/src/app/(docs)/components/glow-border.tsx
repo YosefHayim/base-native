@@ -1,9 +1,9 @@
 import copy from '@/copy/glow-border.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { glowBorderPlayground } from '@/docs/playgrounds/glow-border'
-import { GlowBorderPreview } from '@/pages/glow-border-preview'
-import { GlowBorderShowcase } from '@/pages/glow-border-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { glowBorderPlayground } from '@/docs/playgrounds/motion/glow-border'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { GlowBorderExamples } from '@/examples/motion/glow-border-examples'
+import { GlowBorderShowcase } from '@/examples/motion/glow-border-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function GlowBorderPage() {
       showcase={<GlowBorderShowcase />}
       title={copy.title}
     >
-      <GlowBorderPreview />
+      <GlowBorderExamples />
     </ComponentPage>
   )
 }

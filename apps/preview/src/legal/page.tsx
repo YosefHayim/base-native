@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { PageTitle } from '@/docs/page-title'
+import { PageTitle } from '@/docs/shell/page-title'
 
 import { writeFacts } from './facts'
 

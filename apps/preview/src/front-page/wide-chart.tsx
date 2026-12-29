@@ -4,7 +4,7 @@ import { Chart, type ChartType } from 'touchmade/chart'
 import { design } from 'touchmade/design'
 import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
-import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
 
 import words from './words.json'
 

@@ -1,9 +1,9 @@
 import copy from '@/copy/command.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { commandPlayground } from '@/docs/playgrounds/command'
-import { CommandPreview } from '@/pages/command-preview'
-import { CommandShowcase } from '@/pages/command-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { commandPlayground } from '@/docs/playgrounds/overlays/command'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CommandExamples } from '@/examples/overlays/command-examples'
+import { CommandShowcase } from '@/examples/overlays/command-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function CommandPage() {
       showcase={<CommandShowcase />}
       title={copy.title}
     >
-      <CommandPreview />
+      <CommandExamples />
     </ComponentPage>
   )
 }

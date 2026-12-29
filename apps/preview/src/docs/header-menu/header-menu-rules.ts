@@ -1,4 +1,4 @@
-import { narrowestWindowWithTopLinks } from '../window-widths'
+import { narrowestWindowWithTopLinks } from '@/docs/window/window-widths'
 
 const MOVE = 'cubic-bezier(0.22,0.8,0.24,1)'
 

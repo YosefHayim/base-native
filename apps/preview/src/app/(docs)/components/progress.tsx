@@ -1,9 +1,9 @@
 import copy from '@/copy/progress.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { progressPlayground } from '@/docs/playgrounds/progress'
-import { ProgressPreview } from '@/pages/progress-preview'
-import { ProgressShowcase } from '@/pages/progress-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { progressPlayground } from '@/docs/playgrounds/feedback/progress'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ProgressExamples } from '@/examples/feedback/progress-examples'
+import { ProgressShowcase } from '@/examples/feedback/progress-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ProgressPage() {
       }}
       title={copy.title}
     >
-      <ProgressPreview />
+      <ProgressExamples />
     </ComponentPage>
   )
 }

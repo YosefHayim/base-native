@@ -1,9 +1,9 @@
 import copy from '@/copy/compare-changes.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { compareChangesPlayground } from '@/docs/playgrounds/compare-changes'
-import { CompareChangesPreview } from '@/pages/compare-changes-preview'
-import { CompareChangesShowcase } from '@/pages/compare-changes-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { compareChangesPlayground } from '@/docs/playgrounds/words-and-labels/compare-changes'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CompareChangesExamples } from '@/examples/words-and-labels/compare-changes-examples'
+import { CompareChangesShowcase } from '@/examples/words-and-labels/compare-changes-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function CompareChangesPage() {
       showcase={<CompareChangesShowcase />}
       title={copy.title}
     >
-      <CompareChangesPreview />
+      <CompareChangesExamples />
     </ComponentPage>
   )
 }

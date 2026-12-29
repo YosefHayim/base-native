@@ -1,9 +1,9 @@
 import copy from '@/copy/day-agenda.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dayAgendaPlayground } from '@/docs/playgrounds/day-agenda'
-import { DayAgendaPreview } from '@/pages/day-agenda-preview'
-import { DayAgendaShowcase } from '@/pages/day-agenda-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dayAgendaPlayground } from '@/docs/playgrounds/dates-and-times/day-agenda'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DayAgendaExamples } from '@/examples/dates-and-times/day-agenda-examples'
+import { DayAgendaShowcase } from '@/examples/dates-and-times/day-agenda-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DayAgendaPage() {
       showcase={<DayAgendaShowcase />}
       title={copy.title}
     >
-      <DayAgendaPreview />
+      <DayAgendaExamples />
     </ComponentPage>
   )
 }

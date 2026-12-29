@@ -1,38 +1,55 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+} from 'node:fs'
+import { dirname, join, relative } from 'node:path'
 
+// Here lie whole app starts and their command, not single components. The
+// pieces of a kit even have the names of the components they show.
+const FOLDERS_OF_KITS = ['kit', 'kit-command']
+
+export function listComponentFolders(sourceDirectory) {
+  return readdirSync(sourceDirectory, { withFileTypes: true })
+    .filter(function hasComponents(entry) {
+      return (
+        entry.isDirectory() && FOLDERS_OF_KITS.includes(entry.name) == false
+      )
+    })
+    .map(function readName(entry) {
+      return entry.name
+    })
+}
+
+// No two components share a name, so the name finds the folder.
 export function pickComponentFile(name, sourceDirectory) {
-  // Keeps names like button and context-menu, and rejects paths.
-  const isPlainName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)
-
-  if (isPlainName == false) {
+  // A dot is only in the names of tests, web versions and paths. A Mac would
+  // find "Button" too, and other computers would not.
+  if (name.includes('.') || name != name.toLowerCase()) {
     return null
   }
 
-  const tsxFile = join(sourceDirectory, `${name}.tsx`)
-  const isTsxThere = existsSync(tsxFile)
+  const candidates = listComponentFolders(sourceDirectory).flatMap(
+    function listPlaces(folder) {
+      return [
+        join(sourceDirectory, folder, `${name}.tsx`),
+        join(sourceDirectory, folder, `${name}.ts`),
+      ]
+    },
+  )
 
-  if (isTsxThere) {
-    return tsxFile
-  }
-
-  const tsFile = join(sourceDirectory, `${name}.ts`)
-  const isTsThere = existsSync(tsFile)
-
-  if (isTsThere) {
-    return tsFile
-  }
-
-  return null
+  return candidates.find(existsSync) ?? null
 }
 
-function listSiblingFiles(directory, importName) {
+function listImportedFiles(directory, importPath) {
   const candidates = [
-    join(directory, `${importName}.tsx`),
-    join(directory, `${importName}.ts`),
-    join(directory, `${importName}.web.tsx`),
-    join(directory, `${importName}.web.ts`),
-    join(directory, `${importName}.native.tsx`),
+    join(directory, `${importPath}.tsx`),
+    join(directory, `${importPath}.ts`),
+    join(directory, `${importPath}.web.tsx`),
+    join(directory, `${importPath}.web.ts`),
+    join(directory, `${importPath}.native.tsx`),
   ]
 
   function keepExisting(filePath) {
@@ -43,23 +60,15 @@ function listSiblingFiles(directory, importName) {
 }
 
 function readRelativeImport(line) {
-  const marker = "from './"
-  const start = line.indexOf(marker)
-  const isMissing = start == -1
+  const [, afterFrom] = line.split("from '")
 
-  if (isMissing) {
+  if (afterFrom == null || afterFrom.startsWith('.') == false) {
     return null
   }
 
-  const nameStart = start + marker.length
-  const end = line.indexOf("'", nameStart)
-  const isOpen = end == -1
+  const [importPath] = afterFrom.split("'")
 
-  if (isOpen) {
-    return null
-  }
-
-  return line.slice(nameStart, end)
+  return importPath
 }
 
 function listRelativeImports(filePath) {
@@ -68,11 +77,10 @@ function listRelativeImports(filePath) {
   const imports = []
 
   for (const line of lines) {
-    const importName = readRelativeImport(line)
-    const isImport = importName != null
+    const importPath = readRelativeImport(line)
 
-    if (isImport) {
-      imports.push(importName)
+    if (importPath != null) {
+      imports.push(importPath)
     }
   }
 
@@ -106,14 +114,14 @@ export function listComponentFiles(sourceDirectory, name) {
 
     seen.push(filePath)
 
-    const importNames = listRelativeImports(filePath)
+    const importPaths = listRelativeImports(filePath)
     const directory = dirname(filePath)
 
-    for (const importName of importNames) {
-      const siblings = listSiblingFiles(directory, importName)
+    for (const importPath of importPaths) {
+      const importedFiles = listImportedFiles(directory, importPath)
 
-      for (const sibling of siblings) {
-        pending.push(sibling)
+      for (const importedFile of importedFiles) {
+        pending.push(importedFile)
       }
     }
   }
@@ -132,15 +140,14 @@ export function copyComponentFiles(copyRequest) {
     return null
   }
 
-  mkdirSync(copyRequest.destinationDirectory, { recursive: true })
-
   const written = []
   const kept = []
 
   for (const filePath of files) {
+    // The app gets the same folders as the kit, so the imports still fit.
     const destination = join(
       copyRequest.destinationDirectory,
-      basename(filePath),
+      relative(copyRequest.sourceDirectory, filePath),
     )
     const copyState = readCopyState(destination, readFileSync(filePath))
 
@@ -153,6 +160,7 @@ export function copyComponentFiles(copyRequest) {
       continue
     }
 
+    mkdirSync(dirname(destination), { recursive: true })
     copyFileSync(filePath, destination)
     written.push(destination)
   }

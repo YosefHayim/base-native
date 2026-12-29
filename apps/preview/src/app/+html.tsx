@@ -4,16 +4,19 @@ import {
 } from 'expo-router/html'
 import type { ReactNode } from 'react'
 
-import { catalogueSamples } from '@/docs/catalogue-samples'
-import { siteUrl } from '@/docs/docs-urls'
-import { CopyAgainMessage, keepPressesEarly } from '@/docs/early-presses'
-import { loadedSamples } from '@/docs/loaded-samples'
-import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
+import { catalogueCardPictures } from '@/docs/catalogue/catalogue-card-pictures'
+import { loadedCardPictures } from '@/docs/catalogue/loaded-card-pictures'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
+import { siteUrl } from '@/docs/shell/docs-urls'
+import {
+  LostScriptsMessage,
+  watchScriptsEarly,
+} from '@/docs/shell/lost-scripts'
 import {
   applyStoredThemeEarly,
   createPageStyleSheet,
-} from '@/docs/theme-document'
+} from '@/docs/theme/theme-document'
+import { CopyAgainMessage, keepPressesEarly } from '@/docs/window/early-presses'
 import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { builtScreens } from '@/pricing/booking-app/built-screens'
@@ -24,7 +27,7 @@ import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
 // Only the build reads this file, so no visitor loads all of them.
-loadedSamples.addAll(catalogueSamples)
+loadedCardPictures.addAll(catalogueCardPictures)
 loadedRowParts.addAll(builtRowParts)
 loadedScreens.addAll(builtScreens)
 

@@ -10,9 +10,8 @@ import {
   useState,
 } from 'react'
 import type { ThemeMode } from 'touchmade/theme-toggle'
-
-import { useLatePartsTogether } from '@/docs/late-part'
-import { useWasBuiltAhead } from '@/docs/stage/use-was-built-ahead'
+import { useWasBuiltAhead } from '@/docs/component-page/stage/use-was-built-ahead'
+import { useLatePartsTogether } from '@/docs/window/late-part'
 
 import { happenedInside } from './happened-inside'
 import { loadedRowParts } from './loaded-row-parts'

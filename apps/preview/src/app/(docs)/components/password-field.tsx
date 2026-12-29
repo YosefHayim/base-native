@@ -1,9 +1,9 @@
 import copy from '@/copy/password-field.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { passwordFieldPlayground } from '@/docs/playgrounds/password-field'
-import { PasswordFieldPreview } from '@/pages/password-field-preview'
-import { PasswordFieldShowcase } from '@/pages/password-field-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { passwordFieldPlayground } from '@/docs/playgrounds/fields/password-field'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PasswordFieldExamples } from '@/examples/fields/password-field-examples'
+import { PasswordFieldShowcase } from '@/examples/fields/password-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PasswordFieldPage() {
       showcase={<PasswordFieldShowcase />}
       title={copy.title}
     >
-      <PasswordFieldPreview />
+      <PasswordFieldExamples />
     </ComponentPage>
   )
 }

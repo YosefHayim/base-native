@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { catalogueEntries } from '../src/docs/catalogue.ts'
-import { siteUrl } from '../src/docs/docs-urls.ts'
+import { catalogueEntries } from '../src/docs/catalogue/catalogue.ts'
+import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 // WhatsApp leaves out a picture that is larger.

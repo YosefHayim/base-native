@@ -1,9 +1,9 @@
 import copy from '@/copy/voice-orb.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { voiceOrbPlayground } from '@/docs/playgrounds/voice-orb'
-import { VoiceOrbPreview } from '@/pages/voice-orb-preview'
-import { VoiceOrbShowcase } from '@/pages/voice-orb-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { voiceOrbPlayground } from '@/docs/playgrounds/ai/voice-orb'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { VoiceOrbExamples } from '@/examples/ai/voice-orb-examples'
+import { VoiceOrbShowcase } from '@/examples/ai/voice-orb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function VoiceOrbPage() {
       showcase={<VoiceOrbShowcase />}
       title={copy.title}
     >
-      <VoiceOrbPreview />
+      <VoiceOrbExamples />
     </ComponentPage>
   )
 }

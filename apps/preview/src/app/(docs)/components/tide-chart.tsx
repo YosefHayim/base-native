@@ -1,9 +1,9 @@
 import copy from '@/copy/tide-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { tideChartPlayground } from '@/docs/playgrounds/tide-chart'
-import { TideChartPreview } from '@/pages/tide-chart-preview'
-import { TideChartShowcase } from '@/pages/tide-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { tideChartPlayground } from '@/docs/playgrounds/charts/tide-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { TideChartExamples } from '@/examples/charts/tide-chart-examples'
+import { TideChartShowcase } from '@/examples/charts/tide-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function TideChartPage() {
       showcase={<TideChartShowcase />}
       title={copy.title}
     >
-      <TideChartPreview />
+      <TideChartExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/drop-to-add.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { dropToAddPlayground } from '@/docs/playgrounds/drop-to-add'
-import { DropToAddPreview } from '@/pages/drop-to-add-preview'
-import { DropToAddShowcase } from '@/pages/drop-to-add-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { dropToAddPlayground } from '@/docs/playgrounds/lists-and-tables/drop-to-add'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DropToAddExamples } from '@/examples/lists-and-tables/drop-to-add-examples'
+import { DropToAddShowcase } from '@/examples/lists-and-tables/drop-to-add-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DropToAddPage() {
       showcase={<DropToAddShowcase />}
       title={copy.title}
     >
-      <DropToAddPreview />
+      <DropToAddExamples />
     </ComponentPage>
   )
 }

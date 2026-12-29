@@ -1,0 +1,227 @@
+import { usePathname } from 'expo-router'
+import { type ReactNode, useState } from 'react'
+import { ScrollView, StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SCROLLER_ID } from '@/docs/component-page/section-glide'
+import { ListPreview } from '@/docs/list-preview/list-preview'
+import {
+  PreviewRoom,
+  useIsInPreviewRoom,
+} from '@/docs/list-preview/preview-room'
+import { NewsBar } from '@/docs/news/news-bar'
+import { PageTurnLayer, usePageTurn } from '@/docs/page-turn/use-page-turn'
+import { docsColors } from '@/docs/theme/docs-colors'
+import { useIsInDevice } from '@/docs/window/device-page'
+import { WindowBox } from '@/docs/window/window-box'
+import type { WindowLook } from '@/docs/window/window-look'
+import {
+  narrowestWindowWithList,
+  narrowestWindowWithRow,
+  pageSide,
+  pageStart,
+} from '@/docs/window/window-widths'
+import { ComponentList } from './component-list'
+import { DocsFooter } from './docs-footer'
+import { componentLinks, docsGroups } from './docs-groups'
+import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { PageArrivalContext, usePageArrival } from './page-arrival'
+import { PagePreparationContext, usePreparePage } from './page-preparation'
+import { PageWait } from './page-wait'
+
+interface DocsShellProps {
+  children: ReactNode
+}
+
+export function DocsShell({ children }: DocsShellProps) {
+  const isInDevice = useIsInDevice()
+  const isInPreviewRoom = useIsInPreviewRoom()
+
+  if (isInPreviewRoom) {
+    return <PreviewRoom>{children}</PreviewRoom>
+  }
+
+  // On the phone or the tablet of the stage there is only the component.
+  if (isInDevice) {
+    return children
+  }
+
+  return <WebsiteFrame>{children}</WebsiteFrame>
+}
+
+const docsLinks = docsGroups.flatMap(function readLinks(group) {
+  return group.links
+})
+
+function WebsiteFrame({ children }: DocsShellProps) {
+  const pathname = usePathname()
+  const { isPageLoading, isPageLost, reportNews, tryAgain } = usePageArrival()
+  const preparePage = usePreparePage()
+  const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
+
+  const openedLink = docsLinks.find(function leadsHere(link) {
+    return link.href == pathname
+  })
+
+  usePageTurn({
+    isPageLoading,
+    isPageLost,
+    pathname,
+    title: openedLink?.label,
+  })
+
+  const isMenuOpen = menuOpenedOn == pathname
+  const isFrontPage = pathname == '/'
+  const isPricingPage = pathname == '/pricing'
+  // These two go under the header and have no list beside them.
+  const isWidePage = isFrontPage || isPricingPage
+  const isComponentPage = componentLinks.some(function leadsHere(link) {
+    return link.href == pathname
+  })
+
+  function handleMenuToggle() {
+    if (isMenuOpen) {
+      setMenuOpenedOn(null)
+
+      return
+    }
+
+    setMenuOpenedOn(pathname)
+  }
+
+  return (
+    <PageArrivalContext value={reportNews}>
+      <PagePreparationContext value={preparePage}>
+        <NewsBar />
+
+        <View style={looks.shell}>
+          <DocsTopBar
+            isFloating={isWidePage}
+            isMenuOpen={isMenuOpen}
+            onMenuToggle={handleMenuToggle}
+          />
+
+          <View style={looks.belowTopBar}>
+            {isFrontPage && (
+              <ScrollView id="front-page" role="main" style={looks.frontPage}>
+                {children}
+                <DocsFooter isBesideList={false} />
+              </ScrollView>
+            )}
+
+            {isPricingPage && (
+              <ScrollView
+                id={SCROLLER_ID}
+                keyboardShouldPersistTaps="handled"
+                role="main"
+                style={looks.frontPage}
+              >
+                {children}
+                {isPageLoading == false && <DocsFooter isBesideList={false} />}
+              </ScrollView>
+            )}
+
+            {isWidePage == false && (
+              <ScrollView
+                key={pathname}
+                contentContainerStyle={looks.pageColumn}
+                id={SCROLLER_ID}
+                keyboardShouldPersistTaps="handled"
+                role="main"
+                style={looks.page}
+              >
+                {isComponentPage && (
+                  <View style={looks.pageBody}>{children}</View>
+                )}
+
+                {isComponentPage == false && (
+                  <WindowBox
+                    id="docs-page"
+                    style={looks.pagePadding}
+                    windowLooks={pagePaddingLooks}
+                  >
+                    <View style={looks.pageBody}>{children}</View>
+                  </WindowBox>
+                )}
+
+                {isPageLoading == false && <DocsFooter isBesideList={true} />}
+              </ScrollView>
+            )}
+
+            <PageTurnLayer pathname={pathname} />
+
+            <View
+              style={[looks.overPage, isWidePage && looks.belowFloatingBar]}
+            >
+              <ComponentList isDrawer={isWidePage} isDrawerOpen={isMenuOpen} />
+              <ListPreview />
+            </View>
+
+            <View style={looks.overPage}>
+              <PageWait
+                isPageLoading={isPageLoading}
+                isPageLost={isPageLost}
+                onTryAgain={tryAgain}
+              />
+            </View>
+          </View>
+        </View>
+      </PagePreparationContext>
+    </PageArrivalContext>
+  )
+}
+
+const looks = StyleSheet.create({
+  shell: {
+    flex: 1,
+    overflow: 'hidden',
+    backgroundColor: design.background,
+  },
+  belowTopBar: {
+    flex: 1,
+    minHeight: 0,
+  },
+  page: {
+    flex: 1,
+  },
+  pageColumn: {
+    width: '100%',
+    flexGrow: 1,
+  },
+  pageBody: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  pagePadding: {
+    width: '100%',
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
+    paddingTop: 48,
+    paddingBottom: 80,
+  },
+  frontPage: {
+    flex: 1,
+    backgroundColor: docsColors.page,
+  },
+  overPage: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    pointerEvents: 'box-none',
+  },
+  belowFloatingBar: {
+    top: topBarHeight,
+  },
+})
+
+const pagePaddingLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithList,
+    look: { paddingInlineStart: pageSide },
+  },
+  {
+    below: narrowestWindowWithRow,
+    look: { paddingInline: 16, paddingTop: 32, paddingBottom: 56 },
+  },
+]

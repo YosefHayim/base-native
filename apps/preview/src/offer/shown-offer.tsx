@@ -3,10 +3,9 @@ import './offer.css'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { useDirection } from 'touchmade/direction'
-
-import { useIsPhone } from '@/docs/use-is-phone'
-import { usePageTheme } from '@/docs/use-page-theme'
-import { usePlaceAboveKeyboard } from '@/docs/use-place-above-keyboard'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
+import { useIsPhone } from '@/docs/window/use-is-phone'
+import { usePlaceAboveKeyboard } from '@/docs/window/use-place-above-keyboard'
 
 import { OfferPopup } from './popup'
 import type { Offer } from './use-offer'

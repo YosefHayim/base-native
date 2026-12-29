@@ -1,9 +1,9 @@
 import copy from '@/copy/action-sheet.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { actionSheetPlayground } from '@/docs/playgrounds/action-sheet'
-import { ActionSheetPreview } from '@/pages/action-sheet-preview'
-import { ActionSheetShowcase } from '@/pages/action-sheet-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { actionSheetPlayground } from '@/docs/playgrounds/overlays/action-sheet'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ActionSheetExamples } from '@/examples/overlays/action-sheet-examples'
+import { ActionSheetShowcase } from '@/examples/overlays/action-sheet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ActionSheetPage() {
       showcase={<ActionSheetShowcase />}
       title={copy.title}
     >
-      <ActionSheetPreview />
+      <ActionSheetExamples />
     </ComponentPage>
   )
 }

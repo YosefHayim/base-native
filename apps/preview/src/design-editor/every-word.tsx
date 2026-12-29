@@ -5,7 +5,7 @@ import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
-import { githubUrl } from '@/docs/docs-urls'
+import { githubUrl } from '@/docs/shell/docs-urls'
 
 const WORDS_ON_GITHUB = `${githubUrl}/raw/main/apps/preview/public/english-words.ts`
 

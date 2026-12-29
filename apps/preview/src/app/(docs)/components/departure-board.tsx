@@ -1,9 +1,9 @@
 import copy from '@/copy/departure-board.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { departureBoardPlayground } from '@/docs/playgrounds/departure-board'
-import { DepartureBoardPreview } from '@/pages/departure-board-preview'
-import { DepartureBoardShowcase } from '@/pages/departure-board-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { departureBoardPlayground } from '@/docs/playgrounds/motion/departure-board'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { DepartureBoardExamples } from '@/examples/motion/departure-board-examples'
+import { DepartureBoardShowcase } from '@/examples/motion/departure-board-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function DepartureBoardPage() {
       showcase={<DepartureBoardShowcase />}
       title={copy.title}
     >
-      <DepartureBoardPreview />
+      <DepartureBoardExamples />
     </ComponentPage>
   )
 }

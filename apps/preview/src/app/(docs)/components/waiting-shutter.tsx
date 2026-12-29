@@ -1,9 +1,9 @@
 import copy from '@/copy/waiting-shutter.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { waitingShutterPlayground } from '@/docs/playgrounds/waiting-shutter'
-import { WaitingShutterPreview } from '@/pages/waiting-shutter-preview'
-import { WaitingShutterShowcase } from '@/pages/waiting-shutter-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { waitingShutterPlayground } from '@/docs/playgrounds/play/waiting-shutter'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WaitingShutterExamples } from '@/examples/play/waiting-shutter-examples'
+import { WaitingShutterShowcase } from '@/examples/play/waiting-shutter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function WaitingShutterPage() {
       showcase={<WaitingShutterShowcase />}
       title={copy.title}
     >
-      <WaitingShutterPreview />
+      <WaitingShutterExamples />
     </ComponentPage>
   )
 }

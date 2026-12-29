@@ -1,9 +1,9 @@
 import copy from '@/copy/plan-comparison.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { planComparisonPlayground } from '@/docs/playgrounds/plan-comparison'
-import { PlanComparisonPreview } from '@/pages/plan-comparison-preview'
-import { PlanComparisonShowcase } from '@/pages/plan-comparison-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { planComparisonPlayground } from '@/docs/playgrounds/shop/plan-comparison'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PlanComparisonExamples } from '@/examples/shop/plan-comparison-examples'
+import { PlanComparisonShowcase } from '@/examples/shop/plan-comparison-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PlanComparisonPage() {
       showcase={<PlanComparisonShowcase />}
       title={copy.title}
     >
-      <PlanComparisonPreview />
+      <PlanComparisonExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/number-ticker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { numberTickerPlayground } from '@/docs/playgrounds/number-ticker'
-import { NumberTickerPreview } from '@/pages/number-ticker-preview'
-import { NumberTickerShowcase } from '@/pages/number-ticker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { numberTickerPlayground } from '@/docs/playgrounds/motion/number-ticker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { NumberTickerExamples } from '@/examples/motion/number-ticker-examples'
+import { NumberTickerShowcase } from '@/examples/motion/number-ticker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function NumberTickerPage() {
       showcase={<NumberTickerShowcase />}
       title={copy.title}
     >
-      <NumberTickerPreview />
+      <NumberTickerExamples />
     </ComponentPage>
   )
 }

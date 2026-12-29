@@ -1,4 +1,4 @@
-import { createLateParts } from '@/docs/late-parts'
+import { createLateParts } from '@/docs/window/late-parts'
 
 import { type RowPartName, rowPartLoaders } from './row-part-loaders'
 

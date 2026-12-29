@@ -1,9 +1,9 @@
 import copy from '@/copy/waterfall-chart.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { waterfallChartPlayground } from '@/docs/playgrounds/waterfall-chart'
-import { WaterfallChartPreview } from '@/pages/waterfall-chart-preview'
-import { WaterfallChartShowcase } from '@/pages/waterfall-chart-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { waterfallChartPlayground } from '@/docs/playgrounds/charts/waterfall-chart'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WaterfallChartExamples } from '@/examples/charts/waterfall-chart-examples'
+import { WaterfallChartShowcase } from '@/examples/charts/waterfall-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function WaterfallChartPage() {
       showcase={<WaterfallChartShowcase />}
       title={copy.title}
     >
-      <WaterfallChartPreview />
+      <WaterfallChartExamples />
     </ComponentPage>
   )
 }

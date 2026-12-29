@@ -1,10 +1,10 @@
 import copy from '@/copy/ask-permission-screen.json'
-import { AccountPhone } from '@/docs/account-phone'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { askPermissionScreenPlayground } from '@/docs/playgrounds/ask-permission-screen'
-import { describeWords } from '@/docs/screen-words'
-import { AskPermissionScreenPreview } from '@/pages/ask-permission-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { askPermissionScreenPlayground } from '@/docs/playgrounds/screens/ask-permission-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { AskPermissionScreenExamples } from '@/examples/screens/ask-permission-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -31,7 +31,7 @@ export default function AskPermissionScreenPage() {
       showcase={<AccountPhone startsAt="notifications" />}
       title={copy.title}
     >
-      <AskPermissionScreenPreview />
+      <AskPermissionScreenExamples />
     </ComponentPage>
   )
 }

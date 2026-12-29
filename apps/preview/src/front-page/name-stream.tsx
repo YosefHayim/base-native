@@ -3,11 +3,11 @@ import { type MouseEvent, memo } from 'react'
 import { StyleSheet, Text } from 'react-native'
 import { design } from 'touchmade/design'
 
-import { catalogueEntries } from '@/docs/catalogue'
-import type { CatalogueEntry } from '@/docs/component-groups'
-import { docsColors } from '@/docs/docs-colors'
-import { HoverLink } from '@/docs/hover-link'
-import { writeWithKitCounts } from '@/docs/kit-counts'
+import { catalogueEntries } from '@/docs/catalogue/catalogue'
+import type { CatalogueEntry } from '@/docs/catalogue/component-groups'
+import { writeWithKitCounts } from '@/docs/catalogue/kit-counts'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 import words from './words.json'
 

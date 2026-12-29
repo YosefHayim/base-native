@@ -1,9 +1,9 @@
 import copy from '@/copy/badge.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { badgePlayground } from '@/docs/playgrounds/badge'
-import { BadgePreview } from '@/pages/badge-preview'
-import { BadgeShowcase } from '@/pages/badge-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { badgePlayground } from '@/docs/playgrounds/words-and-labels/badge'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BadgeExamples } from '@/examples/words-and-labels/badge-examples'
+import { BadgeShowcase } from '@/examples/words-and-labels/badge-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/badge', copy.description)
@@ -23,7 +23,7 @@ export default function BadgePage() {
       showcase={<BadgeShowcase />}
       title={copy.title}
     >
-      <BadgePreview />
+      <BadgeExamples />
     </ComponentPage>
   )
 }

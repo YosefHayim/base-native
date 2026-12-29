@@ -1,9 +1,9 @@
 import copy from '@/copy/select.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { selectPlayground } from '@/docs/playgrounds/select'
-import { SelectSamples } from '@/pages/select-preview'
-import { SelectShowcase } from '@/pages/select-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { selectPlayground } from '@/docs/playgrounds/choices/select'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SelectExamples } from '@/examples/choices/select-examples'
+import { SelectShowcase } from '@/examples/choices/select-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SelectPage() {
       showcase={<SelectShowcase />}
       title={copy.title}
     >
-      <SelectSamples />
+      <SelectExamples />
     </ComponentPage>
   )
 }

@@ -1,9 +1,9 @@
 import copy from '@/copy/hint.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { hintPlayground } from '@/docs/playgrounds/hint'
-import { HintPreview } from '@/pages/hint-preview'
-import { HintShowcase } from '@/pages/hint-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { hintPlayground } from '@/docs/playgrounds/overlays/hint'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { HintExamples } from '@/examples/overlays/hint-examples'
+import { HintShowcase } from '@/examples/overlays/hint-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/hint', copy.description)
@@ -23,7 +23,7 @@ export default function HintPage() {
       showcase={<HintShowcase />}
       title={copy.title}
     >
-      <HintPreview />
+      <HintExamples />
     </ComponentPage>
   )
 }

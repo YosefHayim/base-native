@@ -1,9 +1,9 @@
 import copy from '@/copy/page-header.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { pageHeaderPlayground } from '@/docs/playgrounds/page-header'
-import { PageHeaderPreview } from '@/pages/page-header-preview'
-import { PageHeaderShowcase } from '@/pages/page-header-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { pageHeaderPlayground } from '@/docs/playgrounds/navigation/page-header'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { PageHeaderExamples } from '@/examples/navigation/page-header-examples'
+import { PageHeaderShowcase } from '@/examples/navigation/page-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function PageHeaderPage() {
       showcase={<PageHeaderShowcase />}
       title={copy.title}
     >
-      <PageHeaderPreview />
+      <PageHeaderExamples />
     </ComponentPage>
   )
 }

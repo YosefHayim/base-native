@@ -1,9 +1,9 @@
 import copy from '@/copy/lyrics.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { lyricsPlayground } from '@/docs/playgrounds/lyrics'
-import { LyricsPreview } from '@/pages/lyrics-preview'
-import { LyricsShowcase } from '@/pages/lyrics-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { lyricsPlayground } from '@/docs/playgrounds/media/lyrics'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { LyricsExamples } from '@/examples/media/lyrics-examples'
+import { LyricsShowcase } from '@/examples/media/lyrics-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function LyricsPage() {
       showcase={<LyricsShowcase />}
       title={copy.title}
     >
-      <LyricsPreview />
+      <LyricsExamples />
     </ComponentPage>
   )
 }

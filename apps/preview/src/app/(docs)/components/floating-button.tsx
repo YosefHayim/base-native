@@ -1,9 +1,9 @@
 import copy from '@/copy/floating-button.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { floatingButtonPlayground } from '@/docs/playgrounds/floating-button'
-import { FloatingButtonPreview } from '@/pages/floating-button-preview'
-import { FloatingButtonShowcase } from '@/pages/floating-button-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { floatingButtonPlayground } from '@/docs/playgrounds/buttons/floating-button'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { FloatingButtonExamples } from '@/examples/buttons/floating-button-examples'
+import { FloatingButtonShowcase } from '@/examples/buttons/floating-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function FloatingButtonPage() {
       showcase={<FloatingButtonShowcase />}
       title={copy.title}
     >
-      <FloatingButtonPreview />
+      <FloatingButtonExamples />
     </ComponentPage>
   )
 }

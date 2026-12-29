@@ -1,9 +1,9 @@
 import copy from '@/copy/buy-bar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { buyBarPlayground } from '@/docs/playgrounds/buy-bar'
-import { BuyBarPreview } from '@/pages/buy-bar-preview'
-import { BuyBarShowcase } from '@/pages/buy-bar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { buyBarPlayground } from '@/docs/playgrounds/shop/buy-bar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { BuyBarExamples } from '@/examples/shop/buy-bar-examples'
+import { BuyBarShowcase } from '@/examples/shop/buy-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function BuyBarPage() {
       showcase={<BuyBarShowcase />}
       title={copy.title}
     >
-      <BuyBarPreview />
+      <BuyBarExamples />
     </ComponentPage>
   )
 }

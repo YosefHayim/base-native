@@ -1,0 +1,292 @@
+import type { Ref } from 'react'
+import {
+  type AccessibilityActionEvent,
+  type KeyDownEvent,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type ViewInstance,
+} from 'react-native'
+import type { Design } from '../design/design'
+import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { CheckMark } from '../icons/check-mark'
+import { Icon } from '../icons/icon'
+import { ChevronDownMark, ChevronRightMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
+import type { CategoryRow, PickedPart } from './category-tree-rules'
+
+interface CategoryTreeRowProps {
+  row: CategoryRow
+  pickedPart: PickedPart
+  // Beside a category that is picked in part, such as "2 of 5".
+  countWords: string
+  // Tab reaches one row of the tree. The arrow keys reach the others.
+  isTabStop: boolean
+  onOpenChange: (isOpen: boolean) => void
+  onPick: () => void
+  onKeyDown: (event: KeyDownEvent) => void
+  onFocus: () => void
+  ref: Ref<ViewInstance>
+}
+
+export function CategoryTreeRow({
+  row,
+  pickedPart,
+  countWords,
+  isTabStop,
+  onOpenChange,
+  onPick,
+  onKeyDown,
+  onFocus,
+  ref,
+}: CategoryTreeRowProps) {
+  const { category, level, hasChildren, isOpen, isDisabled } = row
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const indentSteps = Math.min(level - 1, MOST_INDENT_STEPS)
+
+  function handleChevronPress() {
+    onOpenChange(isOpen == false)
+  }
+
+  // A screen reader on a phone opens and closes here.
+  function handleAccessibilityAction({
+    nativeEvent,
+  }: AccessibilityActionEvent) {
+    switch (nativeEvent.actionName) {
+      case 'expand':
+        onOpenChange(true)
+        return
+
+      case 'collapse':
+        onOpenChange(false)
+        return
+
+      case 'activate':
+        onPick()
+    }
+  }
+
+  return (
+    <Pressable
+      {...describeRow(row, pickedPart)}
+      ref={ref}
+      accessibilityActions={listActions(row)}
+      accessibilityLabel={joinWords(category.label, countWords)}
+      style={function pickRowLook({ pressed }) {
+        return [
+          looks.row,
+          { paddingStart: indentSteps * INDENT },
+          pressed && isDisabled == false && looks.pressedRow,
+        ]
+      }}
+      tabIndex={pickTabIndex(isTabStop)}
+      onAccessibilityAction={handleAccessibilityAction}
+      onFocus={onFocus}
+      onKeyDown={onKeyDown}
+      onPress={onPick}
+    >
+      {listSteps(indentSteps).map(function drawGuide(step) {
+        return (
+          <View
+            key={step}
+            style={[looks.guide, { start: step * INDENT + CHEVRON_WIDTH / 2 }]}
+          />
+        )
+      })}
+
+      {hasChildren == false && <View style={looks.chevron} />}
+
+      {hasChildren && (
+        <Pressable
+          accessible={false}
+          aria-hidden={true}
+          focusable={false}
+          style={looks.chevron}
+          tabIndex={-1}
+          onPress={handleChevronPress}
+        >
+          {isOpen && <ChevronDownMark color={design.mutedForeground} />}
+          {isOpen == false && (
+            <ChevronRightMark color={design.mutedForeground} />
+          )}
+        </Pressable>
+      )}
+
+      <View
+        style={[
+          looks.box,
+          pickedPart != 'none' && looks.filledBox,
+          isDisabled && looks.disabled,
+        ]}
+      >
+        {pickedPart == 'all' && <CheckMark color={design.primaryForeground} />}
+        {pickedPart == 'some' && (
+          <Icon
+            color="primaryForeground"
+            height={PARTLY_MARK_SIDE}
+            name="minus"
+            strokeWidth={2.5}
+            width={PARTLY_MARK_SIDE}
+          />
+        )}
+      </View>
+
+      <Text style={[looks.label, isDisabled && looks.disabled]}>
+        {category.label}
+      </Text>
+
+      {countWords != '' && <Text style={looks.count}>{countWords}</Text>}
+    </Pressable>
+  )
+}
+
+const ROW_HEIGHT = 44
+const INDENT = 20
+const CHEVRON_WIDTH = 28
+const PARTLY_MARK_SIDE = 14
+
+// A deeper category stays at this step, so its name keeps room on a phone.
+const MOST_INDENT_STEPS = 6
+
+// A browser knows trees. The screen reader of a phone doesn't, and hears a
+// checkbox that opens and closes.
+function describeRow(row: CategoryRow, pickedPart: PickedPart): object {
+  const { hasChildren, isOpen, isDisabled, level, place, siblingCount } = row
+  const checked = pickChecked(pickedPart)
+  let expanded: boolean | undefined
+
+  if (hasChildren) {
+    expanded = isOpen
+  }
+
+  if (Platform.OS != 'web') {
+    return {
+      accessibilityRole: 'checkbox',
+      accessibilityState: { checked, disabled: isDisabled, expanded },
+    }
+  }
+
+  return {
+    role: 'treeitem',
+    'aria-checked': checked,
+    'aria-disabled': isDisabled,
+    'aria-expanded': expanded,
+    'aria-level': level,
+    'aria-posinset': place,
+    'aria-setsize': siblingCount,
+  }
+}
+
+function listActions({ hasChildren, isOpen }: CategoryRow) {
+  if (hasChildren == false) {
+    return [{ name: 'activate' }]
+  }
+
+  if (isOpen) {
+    return [{ name: 'activate' }, { name: 'collapse' }]
+  }
+
+  return [{ name: 'activate' }, { name: 'expand' }]
+}
+
+function pickChecked(pickedPart: PickedPart): boolean | 'mixed' {
+  switch (pickedPart) {
+    case 'all':
+      return true
+
+    case 'some':
+      return 'mixed'
+
+    case 'none':
+      return false
+  }
+}
+
+function pickTabIndex(isTabStop: boolean): 0 | -1 {
+  if (isTabStop) {
+    return 0
+  }
+
+  return -1
+}
+
+function joinWords(label: string, countWords: string): string {
+  if (countWords == '') {
+    return label
+  }
+
+  return `${label}, ${countWords}`
+}
+
+function listSteps(stepCount: number): readonly number[] {
+  return [...Array(stepCount).keys()]
+}
+
+function describeLooks(design: Design) {
+  const roundestCorner = 5
+
+  const looks = StyleSheet.create({
+    row: {
+      minHeight: ROW_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingEnd: design.actionGap,
+      borderRadius: design.radiusMedium,
+    },
+    pressedRow: {
+      backgroundColor: design.accent,
+    },
+    guide: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      width: 1,
+      backgroundColor: design.border,
+    },
+    chevron: {
+      width: CHEVRON_WIDTH,
+      height: ROW_HEIGHT,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    box: {
+      width: design.switchThumb,
+      height: design.switchThumb,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderColor: design.emptyControl,
+      borderRadius: Math.min(design.radiusMedium / 2, roundestCorner),
+      backgroundColor: design.background,
+    },
+    filledBox: {
+      borderColor: design.chosenControl,
+      backgroundColor: design.primary,
+    },
+    label: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: 0,
+      marginStart: design.fieldPaddingHorizontal,
+      paddingVertical: design.actionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize * 1.4,
+    },
+    count: {
+      marginStart: design.actionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    disabled: {
+      opacity: design.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

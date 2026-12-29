@@ -1,9 +1,9 @@
 import copy from '@/copy/product-options.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { productOptionsPlayground } from '@/docs/playgrounds/product-options'
-import { ProductOptionsPreview } from '@/pages/product-options-preview'
-import { ProductOptionsShowcase } from '@/pages/product-options-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { productOptionsPlayground } from '@/docs/playgrounds/shop/product-options'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ProductOptionsExamples } from '@/examples/shop/product-options-examples'
+import { ProductOptionsShowcase } from '@/examples/shop/product-options-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ProductOptionsPage() {
       showcase={<ProductOptionsShowcase />}
       title={copy.title}
     >
-      <ProductOptionsPreview />
+      <ProductOptionsExamples />
     </ComponentPage>
   )
 }

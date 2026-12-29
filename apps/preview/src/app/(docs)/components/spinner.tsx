@@ -1,9 +1,9 @@
 import copy from '@/copy/spinner.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { spinnerPlayground } from '@/docs/playgrounds/spinner'
-import { SpinnerPreview } from '@/pages/spinner-preview'
-import { SpinnerShowcase } from '@/pages/spinner-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { spinnerPlayground } from '@/docs/playgrounds/feedback/spinner'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { SpinnerExamples } from '@/examples/feedback/spinner-examples'
+import { SpinnerShowcase } from '@/examples/feedback/spinner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function SpinnerPage() {
       }}
       title={copy.title}
     >
-      <SpinnerPreview />
+      <SpinnerExamples />
     </ComponentPage>
   )
 }

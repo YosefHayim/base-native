@@ -1,9 +1,9 @@
 import copy from '@/copy/wave-progress.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { waveProgressPlayground } from '@/docs/playgrounds/wave-progress'
-import { WaveProgressPreview } from '@/pages/wave-progress-preview'
-import { WaveProgressShowcase } from '@/pages/wave-progress-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { waveProgressPlayground } from '@/docs/playgrounds/feedback/wave-progress'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { WaveProgressExamples } from '@/examples/feedback/wave-progress-examples'
+import { WaveProgressShowcase } from '@/examples/feedback/wave-progress-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function WaveProgressPage() {
       showcase={<WaveProgressShowcase />}
       title={copy.title}
     >
-      <WaveProgressPreview />
+      <WaveProgressExamples />
     </ComponentPage>
   )
 }

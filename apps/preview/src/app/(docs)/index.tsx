@@ -1,8 +1,8 @@
 import copy from '@/copy/home.json'
-import { writeWithComponentCount } from '@/docs/catalogue'
-import { writePageMetadata } from '@/docs/page-metadata'
-import { PageTitle } from '@/docs/page-title'
-import { HomeStructuredData } from '@/docs/structured-data'
+import { writeWithComponentCount } from '@/docs/catalogue/catalogue'
+import { HomeStructuredData } from '@/docs/component-page/structured-data'
+import { writePageMetadata } from '@/docs/shell/page-metadata'
+import { PageTitle } from '@/docs/shell/page-title'
 import { FrontPage } from '@/front-page/front-page'
 
 export function generateMetadata() {

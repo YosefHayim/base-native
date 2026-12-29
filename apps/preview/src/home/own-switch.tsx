@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { Animated, Pressable, StyleSheet, useAnimatedValue } from 'react-native'
+import { Animated, Pressable, StyleSheet } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import { canUseNativeDriver } from 'touchmade/native-driver'
+import { useAnimatedValue } from 'touchmade/use-animated-value'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 const SLIDE_MILLISECONDS = 180

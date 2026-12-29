@@ -3,15 +3,15 @@ import { design } from 'touchmade/design'
 import { TapeMeasure } from 'touchmade/tape-measure'
 
 import copy from '@/copy/why.json'
-import { writeWithComponentCount } from '@/docs/catalogue'
-import componentFacts from '@/docs/component-facts.json'
-import { docsColors } from '@/docs/docs-colors'
-import { githubUrl } from '@/docs/docs-urls'
+import { TearTicketCardPicture } from '@/docs/card-pictures/play/tear-ticket-card-picture'
+import { writeWithComponentCount } from '@/docs/catalogue/catalogue'
+import componentFacts from '@/docs/catalogue/component-facts.json'
 import { GuidePage } from '@/docs/guide/guide-page'
 import { GuideScene } from '@/docs/guide/guide-scene'
 import { GuideLink, GuideSection, GuideText } from '@/docs/guide/guide-text'
-import { HoverLink } from '@/docs/hover-link'
-import { TearTicketSample } from '@/docs/samples/tear-ticket-sample'
+import { githubUrl } from '@/docs/shell/docs-urls'
+import { HoverLink } from '@/docs/shell/hover-link'
+import { docsColors } from '@/docs/theme/docs-colors'
 
 import { DressedBooking } from './dressed-booking'
 import { MeasuredSignUp } from './measured-sign-up'
@@ -98,7 +98,7 @@ export function WhyGuide() {
             </View>
             <View style={looks.piece}>
               <View style={looks.toy}>
-                <TearTicketSample />
+                <TearTicketCardPicture />
               </View>
               <Text style={looks.toyName}>{copy.looks.ticketCaption}</Text>
             </View>

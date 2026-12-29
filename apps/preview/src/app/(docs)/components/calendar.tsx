@@ -1,9 +1,9 @@
 import copy from '@/copy/calendar.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { calendarPlayground } from '@/docs/playgrounds/calendar'
-import { CalendarPreview } from '@/pages/calendar-preview'
-import { CalendarShowcase } from '@/pages/calendar-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { calendarPlayground } from '@/docs/playgrounds/dates-and-times/calendar'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { CalendarExamples } from '@/examples/dates-and-times/calendar-examples'
+import { CalendarShowcase } from '@/examples/dates-and-times/calendar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function CalendarPage() {
       showcase={<CalendarShowcase />}
       title={copy.title}
     >
-      <CalendarPreview />
+      <CalendarExamples />
     </ComponentPage>
   )
 }

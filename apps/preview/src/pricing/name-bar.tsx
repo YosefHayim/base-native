@@ -4,7 +4,7 @@ import { Button } from 'touchmade/button'
 import { Icon, type IconName } from 'touchmade/icon'
 
 import words from '@/copy/pricing.json'
-import { glideToSection } from '@/docs/section-glide'
+import { glideToSection } from '@/docs/component-page/section-glide'
 
 import { AppIcon } from './booking-app/app-icon'
 import { type Business, LONGEST_NAME } from './business'

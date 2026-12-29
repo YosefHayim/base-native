@@ -1,10 +1,10 @@
 import copy from '@/copy/invite-screen.json'
-import { AccountPhone } from '@/docs/account-phone'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { inviteScreenPlayground } from '@/docs/playgrounds/invite-screen'
-import { describeWords } from '@/docs/screen-words'
-import { InviteScreenPreview } from '@/pages/invite-screen-preview'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { describeWords } from '@/docs/component-page/screen-words'
+import { inviteScreenPlayground } from '@/docs/playgrounds/screens/invite-screen'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { AccountPhone } from '@/docs/stages/account-phone'
+import { InviteScreenExamples } from '@/examples/screens/invite-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -28,7 +28,7 @@ export default function InviteScreenPage() {
       showcase={<AccountPhone startsAt="invite" />}
       title={copy.title}
     >
-      <InviteScreenPreview />
+      <InviteScreenExamples />
     </ComponentPage>
   )
 }

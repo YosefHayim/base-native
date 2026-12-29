@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import type { Design } from '../design/design'
+import { prepareLooks, useLooks } from '../design/design-provider'
+import { Text } from '../words-and-labels/text'
+
+interface PlacesMapHintProps {
+  words: string
+}
+
+const HINT_MILLISECONDS = 1600
+
+// Goes away a moment after it was last asked for.
+export function useShortHint() {
+  const [isShown, setIsShown] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(function stopWhenGone() {
+    return function stop() {
+      clearTimeout(timer.current)
+    }
+  }, [])
+
+  function show() {
+    setIsShown(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(function hide() {
+      setIsShown(false)
+    }, HINT_MILLISECONDS)
+  }
+
+  return { isShown, show }
+}
+
+// Only for a finger on a screen, so a screen reader doesn't say it.
+export function PlacesMapHint({ words }: PlacesMapHintProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View aria-hidden pointerEvents="none" style={looks.cover}>
+      <View style={looks.plate}>
+        <Text style={looks.words}>{words}</Text>
+      </View>
+    </View>
+  )
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    cover: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 24,
+    },
+    plate: {
+      paddingHorizontal: 16,
+      paddingVertical: 10,
+      borderRadius: design.radiusPanel,
+      borderCurve: 'continuous',
+      backgroundColor: design.primary,
+    },
+    words: {
+      color: design.primaryForeground,
+      fontSize: 15,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

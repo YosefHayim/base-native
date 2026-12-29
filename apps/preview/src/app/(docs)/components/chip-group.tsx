@@ -1,9 +1,9 @@
 import copy from '@/copy/chip-group.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { chipGroupPlayground } from '@/docs/playgrounds/chip-group'
-import { ChipGroupPreview } from '@/pages/chip-group-preview'
-import { ChipGroupShowcase } from '@/pages/chip-group-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { chipGroupPlayground } from '@/docs/playgrounds/choices/chip-group'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ChipGroupExamples } from '@/examples/choices/chip-group-examples'
+import { ChipGroupShowcase } from '@/examples/choices/chip-group-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ChipGroupPage() {
       showcase={<ChipGroupShowcase />}
       title={copy.title}
     >
-      <ChipGroupPreview />
+      <ChipGroupExamples />
     </ComponentPage>
   )
 }

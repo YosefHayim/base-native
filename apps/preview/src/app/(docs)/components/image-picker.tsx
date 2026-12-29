@@ -1,9 +1,9 @@
 import copy from '@/copy/image-picker.json'
-import { ComponentPage } from '@/docs/component-page'
-import { writeControlMetadata } from '@/docs/page-metadata'
-import { imagePickerPlayground } from '@/docs/playgrounds/image-picker'
-import { ImagePickerPreview } from '@/pages/image-picker-preview'
-import { ImagePickerShowcase } from '@/pages/image-picker-showcase'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { imagePickerPlayground } from '@/docs/playgrounds/media/image-picker'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
+import { ImagePickerExamples } from '@/examples/media/image-picker-examples'
+import { ImagePickerShowcase } from '@/examples/media/image-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
@@ -27,7 +27,7 @@ export default function ImagePickerPage() {
       showcase={<ImagePickerShowcase />}
       title={copy.title}
     >
-      <ImagePickerPreview />
+      <ImagePickerExamples />
     </ComponentPage>
   )
 }

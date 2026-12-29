@@ -3,7 +3,7 @@ import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { Switch } from 'touchmade/switch'
 
-import { HoverLink } from '@/docs/hover-link'
+import { HoverLink } from '@/docs/shell/hover-link'
 
 import { purposeIds } from './purposes'
 import type { Consent } from './use-consent'
