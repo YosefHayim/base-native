@@ -213,6 +213,22 @@ describe('a new app from a code', function describeNewApp() {
 
     expect(stdout).toContain('pnpm install')
   })
+
+  test('stays when its packages can not be installed', function stay() {
+    // Without a PATH no package manager is found, so the installation fails.
+    const { status, stdout, stderr } = spawnSync(
+      process.execPath,
+      [commandFile, 'create', 'my-app', '--kit', writeCode(['button'])],
+      { cwd: workFolder, encoding: 'utf8', env: { PATH: workFolder } },
+    )
+
+    expect(status).toBe(1)
+    expect(stderr).toContain('npm could not install the packages')
+    expect(stdout).toContain('npm install')
+    expect(existsSync(join(workFolder, 'my-app/kit/pieces/button.tsx'))).toBe(
+      true,
+    )
+  })
 })
 
 describe('a code that can not be used', function describeBadCodes() {

@@ -270,10 +270,8 @@ function createApp({ code, names, options }) {
     return
   }
 
-  console.error(
-    '\nThe packages could not be installed, such as without internet.',
-  )
-  console.error('Your app is complete. Try the installation again later.')
+  console.error(`\n${packageManager} could not install the packages.`)
+  console.error('Your files are there. Check your internet, and try again.')
   printWayToStart(folderName, `${packageManager} install`)
   process.exit(1)
 }
