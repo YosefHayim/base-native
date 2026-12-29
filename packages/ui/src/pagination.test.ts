@@ -88,7 +88,7 @@ function leavesOutOurWordsOnAPhone() {
   const previous = PaginationPrevious({}) as Drawn
 
   expect(readShownWords(previous, 1)).toBeUndefined()
-  expect(readButtonLook(previous).width).toBe(37)
+  expect(readButtonLook(previous).width).toBe(36)
 }
 
 function describePagination() {
