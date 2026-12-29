@@ -180,8 +180,9 @@
 
 @media (width < 640px) {
   .support-place {
+    /* Here the bar of the stage lies in the page, so nothing has to be lifted. */
     inset-inline: 12px;
-    inset-block-end: clamp(12px, 100dvh - 560px, var(--support-lift, 12px));
+    inset-block-end: 12px;
     width: auto;
     max-width: 392px;
     margin-inline: auto;

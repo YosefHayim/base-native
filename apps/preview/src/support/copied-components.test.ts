@@ -34,6 +34,7 @@ describe('the components somebody copied in this visit', () => {
   test('a command from a guide or from the front page is no component', () => {
     copiedComponents.note('/')
     copiedComponents.note('/getting-started')
+    copiedComponents.note('/guides/your-code')
     copiedComponents.note('/components')
     copiedComponents.note('/components/')
 

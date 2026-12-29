@@ -1016,7 +1016,7 @@ describe('the thank you', { timeout: LONGEST_VISIT_MILLISECONDS }, () => {
     expect(askedAt).toBe(null)
   })
 
-  test('support is asked for once ever, and leaves by itself', async () => {
+  test('support is asked for once in 90 days, and leaves by itself', async () => {
     await startVisit({ supportAddress: TEST_SUPPORT_ADDRESS })
     await findInBanner('OK').click()
 

@@ -2,8 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import { DirectionProvider } from 'touchmade/direction'
 
+import { docsColors } from '@/docs/docs-colors'
 import { readThemeMode, storeThemeMode } from '@/docs/theme-document'
 import { ArrivingSupport } from '@/support/arriving-support'
 import { copiedComponents } from '@/support/copied-components'
@@ -339,12 +341,12 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: 'var(--docs-hairline)',
+    borderColor: docsColors.hairline,
     borderRadius: 12,
-    backgroundColor: 'var(--docs-surface)',
+    backgroundColor: docsColors.surface,
   },
   words: {
-    color: 'var(--tm-foreground)',
+    color: design.foreground,
     fontSize: 14,
   },
   stands: {
@@ -360,13 +362,13 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     padding: 20,
     borderWidth: 1,
-    borderColor: 'var(--docs-hairline)',
+    borderColor: docsColors.hairline,
     borderRadius: 24,
-    backgroundColor: 'var(--docs-stage)',
+    backgroundColor: docsColors.stage,
     transform: 'translateZ(0px)',
   },
   name: {
-    color: 'var(--tm-foreground)',
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
