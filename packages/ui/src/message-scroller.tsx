@@ -569,14 +569,12 @@ function OneChatList<Message extends PlacedMessage>({
   }
 
   function showLine({ item: line }: { item: ScrollerListLine<Message> }) {
-    const hasOlderAbove = line.message != messages[0]
-
     return (
       <View
         ref={function remember(row) {
           rememberRow(line.key, row)
         }}
-        style={hasOlderAbove && looks.listRowBelow}
+        style={looks.listRow}
         onLayout={function rememberRowHeight({ nativeEvent }) {
           rowPlaces.rememberRowHeight(line.key, nativeEvent.layout.height)
         }}
@@ -601,7 +599,6 @@ function OneChatList<Message extends PlacedMessage>({
   // React Native's types leave out the keys of a browser.
   const keyWatcher = { onKeyDown: followKeys }
   // An app often writes isTyping && <TypingDots />, which can be false.
-  const hasHeader = header != null && header != false
   const hasFooter = footer != null && footer != false
 
   return (
@@ -618,9 +615,7 @@ function OneChatList<Message extends PlacedMessage>({
           keyboardShouldPersistTaps="handled"
           keyExtractor={readLineKey}
           // Upside down, the head of the list is under the newest message.
-          ListFooterComponent={
-            <View style={hasHeader && looks.listHeader}>{header}</View>
-          }
+          ListFooterComponent={<View>{header}</View>}
           ListHeaderComponent={
             <View
               style={hasFooter && looks.listFooter}
@@ -788,11 +783,10 @@ function describeLooks(design: Design) {
       flexGrow: 1,
       justifyContent: 'flex-end',
     },
-    listRowBelow: {
+    // The oldest message has it too. Getting it only once older ones load above
+    // would move the messages somebody is reading.
+    listRow: {
       paddingTop: design.dialogGap,
-    },
-    listHeader: {
-      paddingBottom: design.dialogGap,
     },
     listFooter: {
       paddingTop: design.dialogGap,
