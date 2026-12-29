@@ -9,7 +9,7 @@ import { DirectionProvider } from 'touchmade/direction'
 import copy from '@/copy/audio-player.json'
 import { AudioPlayerPreview } from '@/pages/audio-player-preview'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'
-import { wait, waitForTwoFrames } from '@/stories/wait'
+import { wait, waitForFirstLayout } from '@/stories/wait'
 
 // An hour of talk, without its sound.
 function TalkPlayer() {
@@ -318,7 +318,7 @@ async function timeRunsToTheRight(step: PlayStep) {
 
   const wave = findWave(step)
 
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.pointer({
     keys: '[MouseLeft]',
     target: wave,
@@ -347,7 +347,7 @@ async function pullAwayForFinerSteps(step: PlayStep) {
   const { userEvent, canvas } = step
   const wave = findWave(step)
 
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await userEvent.pointer({
     keys: '[MouseLeft>]',
     target: wave,
@@ -357,23 +357,25 @@ async function pullAwayForFinerSteps(step: PlayStep) {
     target: wave,
     coords: readPlaceOn(wave, { across: 110, down: 0 }),
   })
-  await expect(canvas.getByText('Pull away to refine')).toBeVisible()
+  await expect(await canvas.findByText('Pull away to refine')).toBeVisible()
 
   await userEvent.pointer({
     target: wave,
     coords: readPlaceOn(wave, { across: 120, down: 0 }),
   })
-  const afterNearMove = Number(wave.getAttribute('aria-valuenow'))
+  await waitFor(async function followsTheNearMove() {
+    await expect(wave).toHaveAttribute('aria-valuenow', '1100')
+  })
 
   await userEvent.pointer({
     target: wave,
     coords: readPlaceOn(wave, { across: 130, down: 400 }),
   })
+  await expect(await canvas.findByText(/× finer/)).toBeVisible()
+
   const afterFarMove = Number(wave.getAttribute('aria-valuenow'))
 
-  await expect(afterNearMove).toBe(1100)
-  await expect(afterFarMove - afterNearMove).toBeLessThan(10)
-  await expect(canvas.getByText(/× finer/)).toBeVisible()
+  await expect(afterFarMove - 1100).toBeLessThan(10)
   await expect(heardSeek).not.toHaveBeenCalled()
 
   await userEvent.pointer({ keys: '[/MouseLeft]', target: wave })

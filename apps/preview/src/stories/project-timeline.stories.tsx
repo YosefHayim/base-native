@@ -10,7 +10,7 @@ import {
   shopTasks,
   shopToday,
 } from '@/pages/project-timeline-tasks'
-import { waitForTwoFrames } from '@/stories/wait'
+import { waitForFirstLayout, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Project timeline',
@@ -47,7 +47,7 @@ function describeDrag(target: HTMLElement, movedRight: number) {
 }
 
 async function movesATaskAndTheOnesBehindIt({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
   const paint = canvas.getByRole('button', { name: /^Paint the walls/ })
@@ -67,7 +67,7 @@ async function movesATaskAndTheOnesBehindIt({ canvas, userEvent }: PlayStep) {
 }
 
 async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const invitations = canvas.getByRole('button', { name: /^Invitations/ })
 
@@ -84,7 +84,7 @@ async function movesWithTheKeyboard({ canvas, userEvent }: PlayStep) {
 }
 
 async function changesTheZoom({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
   const widthInWeeks = floor.getBoundingClientRect().width
@@ -101,7 +101,7 @@ function showEarlyTasks() {
 }
 
 async function saysWhatIsTooEarly({ canvas }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await expect(canvas.getByText('5 days too early')).toBeVisible()
   await expect(
     canvas.getByRole('button', { name: /^Photos for the shop, / }),
@@ -113,7 +113,7 @@ function showReadOnly() {
 }
 
 async function staysWhereItIs({ canvas }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
   await expect(
     canvas.queryByRole('button', { name: /^Mix the glaze/ }),
   ).toBeNull()
@@ -147,7 +147,7 @@ function showTimelineOfApp() {
 }
 
 async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const floor = canvas.getByRole('button', { name: /^New floor/ })
 

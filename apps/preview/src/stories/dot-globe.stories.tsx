@@ -9,7 +9,7 @@ import { DotGlobe } from 'touchmade/dot-globe'
 import copy from '@/copy/dot-globe.json'
 import { DotGlobeShowcase } from '@/pages/dot-globe-showcase'
 
-import { wait, waitForTwoFrames } from '@/stories/wait'
+import { wait, waitForFirstLayout, waitForTwoFrames } from '@/stories/wait'
 
 const LISBON = { latitude: 38.72, longitude: -9.14 }
 const PACIFIC = { latitude: 20, longitude: -160 }
@@ -126,6 +126,8 @@ export const PressOnTheSeaClosesThePlace: Story = {
 }
 
 async function turnByHand({ canvas, args }: PlayStep) {
+  await waitForFirstLayout()
+
   const globe = canvas.getByRole('application')
 
   await dragSideways(globe, 90)
@@ -140,6 +142,8 @@ async function turnByHand({ canvas, args }: PlayStep) {
 }
 
 async function addSecondFinger(step: PlayStep) {
+  await waitForFirstLayout()
+
   const globe = step.canvas.getByRole('application')
   const { clientX, clientY } = findMiddle(globe)
 
@@ -183,6 +187,8 @@ export const SecondFingerNeverMakesItJump: Story = {
 }
 
 async function moveTwoFingers(step: PlayStep) {
+  await waitForFirstLayout()
+
   const globe = step.canvas.getByRole('application')
   const { clientX, clientY } = findMiddle(globe)
 
@@ -255,6 +261,8 @@ export const PlaceFromTheListTurnsToTheFront: Story = {
 }
 
 async function turnWithKeys({ canvas, userEvent }: PlayStep) {
+  await waitForFirstLayout()
+
   canvas.getByRole('application').focus()
   await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}')
   pressMiddle(canvas.getByRole('application'))
@@ -337,6 +345,10 @@ export const StoppedGlobeRests: Story = {
   play: stopAndRest,
 }
 
+function readDrawing(globe: HTMLElement) {
+  return globe.querySelector('path')?.getAttribute('d')
+}
+
 async function chooseTwice({ canvas, userEvent }: PlayStep) {
   const globe = canvas.getByRole('application')
   const listButton = canvas.getByRole('button', { name: '9 places' })
@@ -350,14 +362,28 @@ async function chooseTwice({ canvas, userEvent }: PlayStep) {
     )
   }
 
+  await waitForFirstLayout()
   await chooseLisbon()
   await expect(listButton).toHaveFocus()
+  await waitForTwoFrames()
+
+  const drawnInFront = readDrawing(globe)
+
   await dragSideways(globe, 90)
+  await waitFor(async function isTurnedAway() {
+    await expect(readDrawing(globe)).not.toBe(drawnInFront)
+  })
   await chooseLisbon()
+  await waitFor(async function isInFrontAgain() {
+    await expect(readDrawing(globe)).toBe(drawnInFront)
+  })
+
+  // React Native Web hands a press to the newest drawing only a moment later.
   await waitForTwoFrames()
 
   // Beside the place, this press would close its card.
   pressMiddle(globe)
+  await waitForTwoFrames()
   await expect(await canvas.findByText('The roastery')).toBeVisible()
 }
 
@@ -376,6 +402,8 @@ export const BrowserKeepsItsOwnKeys: Story = {
 }
 
 async function tellTheApp({ canvas, args }: PlayStep) {
+  await waitForFirstLayout()
+
   await dragSideways(canvas.getByRole('application'), 60)
   await expect(args.onLiftedChange).toHaveBeenNthCalledWith(1, true)
   await expect(args.onLiftedChange).toHaveBeenLastCalledWith(false)

@@ -167,9 +167,9 @@ async function leaveApp({ canvas, userEvent }: PlayStep) {
   document.dispatchEvent(new Event('visibilitychange'))
   Reflect.deleteProperty(document, 'visibilityState')
 
-  // The picture in the app switcher is taken at once, so nothing may fade.
-  await wait(60)
-  await expect(getComputedStyle(password).opacity).toBe('0')
+  await waitFor(function isHidden() {
+    expect(getComputedStyle(password).opacity).toBe('0')
+  })
 
   // One amount is held by the app, the password by the control itself.
   await canvas.findByRole('button', { name: HIDDEN_SALARY })

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
 import { SortDeck } from 'touchmade/sort-deck'
-import { waitForTwoFrames } from '@/stories/wait'
+import { waitForFirstLayout, waitForTwoFrames } from '@/stories/wait'
 
 const taxi = { id: 'taxi', label: 'Taxi', content: <Text>Taxi card</Text> }
 const hotel = { id: 'hotel', label: 'Hotel', content: <Text>Hotel card</Text> }
@@ -70,7 +70,7 @@ async function throwWhileCardsChange(
   { canvas, userEvent }: PlayStep,
   change: string,
 ) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const card = canvas.getByText('Taxi card')
   const place = card.getBoundingClientRect()

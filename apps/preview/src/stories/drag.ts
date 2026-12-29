@@ -1,11 +1,13 @@
 import { fireEvent } from 'storybook/test'
-import { wait } from '@/stories/wait'
+import { wait, waitForFirstLayout } from '@/stories/wait'
 
 const RESTING_MILLISECONDS = 200
 const BETWEEN_MOVES_MILLISECONDS = 16
 
 // The mouse rests before it lets go, so only the distance counts, not the speed.
 export async function dragSlowly(plate: HTMLElement, distance: number) {
+  await waitForFirstLayout()
+
   const frame = plate.getBoundingClientRect()
   const clientX = frame.left + 4
   const clientY = frame.top + 4

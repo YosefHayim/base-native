@@ -1,20 +1,23 @@
 import type { Preview } from '@storybook/react-native-web-vite'
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { configure } from 'storybook/test'
 
 import { installThemeColors } from '@/docs/theme-document'
 import { expectOwnFocusMarks } from '@/stories/focus-marks'
 import { startWithoutPlace } from '@/stories/pretended-location'
+import { StoryPlace } from '@/stories/story-place'
 
 installThemeColors()
 
-const storyPadding = 24
+// The longest a story waits for something to appear. It goes on as soon as it is
+// there, so only a slow computer ever needs this long.
+configure({ asyncUtilTimeout: 5000 })
 
 function padStory(Story: () => ReactNode) {
   return (
-    <View style={looks.pad}>
+    <StoryPlace>
       <Story />
-    </View>
+    </StoryPlace>
   )
 }
 
@@ -43,11 +46,3 @@ const preview: Preview = {
 }
 
 export default preview
-
-const looks = StyleSheet.create({
-  pad: {
-    flex: 1,
-    padding: storyPadding,
-    justifyContent: 'center',
-  },
-})

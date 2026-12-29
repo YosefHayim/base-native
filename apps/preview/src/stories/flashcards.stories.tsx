@@ -4,7 +4,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 
 import { FlashcardsShowcase } from '@/pages/flashcards-showcase'
-import { wait, waitForTwoFrames } from '@/stories/wait'
+import { wait, waitForFirstLayout, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Flashcards',
@@ -68,7 +68,7 @@ async function learnWithTheKeyboard(step: PlayStep) {
 }
 
 async function dragTopCard({ canvas }: PlayStep, distance: number) {
-  await waitForTwoFrames()
+  await waitForFirstLayout()
 
   const words = canvas.getAllByText('a conta')[0]
 

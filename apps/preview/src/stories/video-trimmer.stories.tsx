@@ -113,17 +113,23 @@ async function dragBothHandles({ canvas, userEvent }: PlayStep) {
   const range = canvas.getByTestId('range')
   const start = canvas.getByRole('slider', { name: 'Start' })
 
+  async function expectRange(words: string) {
+    await waitFor(async function isTrimmed() {
+      await expect(range).toHaveTextContent(words)
+    })
+  }
+
   await dragHandle(userEvent, { handle: start, distance: 30 })
-  await expect(range).toHaveTextContent('13.00 to 20.00')
+  await expectRange('13.00 to 20.00')
   await expect(canvas.getByTestId('position')).toHaveTextContent('13.00')
 
   // Two seconds are the shortest, so it stops before the other handle.
   await dragHandle(userEvent, { handle: start, distance: 100 })
-  await expect(range).toHaveTextContent('18.00 to 20.00')
+  await expectRange('18.00 to 20.00')
 
   // Twelve seconds are the longest, so the other handle comes along.
   await dragHandle(userEvent, { handle: start, distance: -150 })
-  await expect(range).toHaveTextContent('3.00 to 15.00')
+  await expectRange('3.00 to 15.00')
 }
 
 async function trimWithTheKeyboard({ canvas, userEvent }: PlayStep) {

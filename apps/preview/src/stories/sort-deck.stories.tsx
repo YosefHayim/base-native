@@ -3,7 +3,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/sort-deck.json'
 import { SortDeckShowcase } from '@/pages/sort-deck-showcase'
-import { wait, waitForTwoFrames } from '@/stories/wait'
+import { waitForFirstLayout, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Sort deck',
@@ -43,15 +43,17 @@ async function throwAndUndo({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('6 left')).toBeVisible()
 }
 
-async function dragTopCard({ canvas }: PlayStep, distance: number) {
-  await waitForTwoFrames()
-
+function findTopCard({ canvas }: PlayStep) {
   const card = canvas.getAllByText(right.slice(0), { exact: true })[0]
 
   if (card == null) {
     throw new Error('no card')
   }
 
+  return card
+}
+
+async function dragCard(card: HTMLElement, distance: number) {
   const place = card.getBoundingClientRect()
   const startX = place.left + 4
   const startY = place.top + 4
@@ -73,11 +75,18 @@ async function dragTopCard({ canvas }: PlayStep, distance: number) {
 }
 
 async function dragFarAndShort(step: PlayStep) {
-  await dragTopCard(step, 20)
+  await waitForFirstLayout()
+
+  const card = findTopCard(step)
+  const restingLeft = card.getBoundingClientRect().left
+
+  await dragCard(card, 20)
+  await waitFor(async function isBackInItsPlace() {
+    await expect(card.getBoundingClientRect().left).toBeCloseTo(restingLeft, 0)
+  })
   await expect(step.canvas.getByText('6 left')).toBeVisible()
 
-  await wait(500)
-  await dragTopCard(step, 220)
+  await dragCard(card, 220)
 
   await waitFor(async function expectOneDecided() {
     await expect(step.canvas.getByText('5 left')).toBeVisible()
