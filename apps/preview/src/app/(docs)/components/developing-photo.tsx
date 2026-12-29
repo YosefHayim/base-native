@@ -1,15 +1,33 @@
 import copy from '@/copy/developing-photo.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DevelopingPhotoPage } from '@/pages/developing-photo-page'
+import { developingPhotoPlayground } from '@/docs/playgrounds/developing-photo'
+import { DevelopingPhotoPreview } from '@/pages/developing-photo-preview'
+import { DevelopingPhotoShowcase } from '@/pages/developing-photo-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Developing photo',
+    copy.title,
     '/components/developing-photo',
     copy.description,
   )
 }
 
-export default function DevelopingPhotoRoute() {
-  return <DevelopingPhotoPage />
+export default function DevelopingPhotoPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={developingPhotoPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<DevelopingPhotoShowcase />}
+      title={copy.title}
+    >
+      <DevelopingPhotoPreview />
+    </ComponentPage>
+  )
 }

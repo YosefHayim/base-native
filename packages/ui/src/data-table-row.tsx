@@ -77,13 +77,13 @@ function takeNoWish() {
 
 // True once, for the cell a key has just moved to. A new row that takes this
 // place later must not pull the focus out of the search.
-export const sharedFocusWish = createContext<() => boolean>(takeNoWish)
+export const SharedFocusWish = createContext<() => boolean>(takeNoWish)
 
 export function useCellFocus<Host extends { focus: () => void }>(
   isActive: boolean,
 ) {
   const cellRef = useRef<Host | null>(null)
-  const takeFocusWish = useContext(sharedFocusWish)
+  const takeFocusWish = useContext(SharedFocusWish)
 
   useEffect(function takeTheFocus() {
     if (isActive && takeFocusWish()) {

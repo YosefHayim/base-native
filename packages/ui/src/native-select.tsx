@@ -204,7 +204,7 @@ export function NativeSelect({
 
   return (
     <Entrance preset={entrance}>
-      <sharedNativeSelect.Provider value={share}>
+      <SharedNativeSelect value={share}>
         <View ref={anchorNode} collapsable={false} style={looks.anchor}>
           <Pressable
             accessibilityLabel={nameWithChoice(label, chosenLabel)}
@@ -234,7 +234,7 @@ export function NativeSelect({
         >
           {children}
         </FloatingPanel>
-      </sharedNativeSelect.Provider>
+      </SharedNativeSelect>
     </Entrance>
   )
 }
@@ -367,7 +367,7 @@ function readIsOptionBlocked(
 }
 
 function useNativeSelectShare(): NativeSelectShare {
-  const shared = useContext(sharedNativeSelect)
+  const shared = useContext(SharedNativeSelect)
   const isMissing = shared == null
 
   if (isMissing) {
@@ -469,6 +469,6 @@ function readChosenLabel(
   return findChosenLabel(children, selectedChoice)
 }
 
-const sharedNativeSelect = createContext<NativeSelectShare | null>(null)
+const SharedNativeSelect = createContext<NativeSelectShare | null>(null)
 
 prepareLooks(describeLooks)

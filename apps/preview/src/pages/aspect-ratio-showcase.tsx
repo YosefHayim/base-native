@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Image, StyleSheet, View } from 'react-native'
 import { AspectRatio } from 'touchmade/aspect-ratio'
 import { Button, type ButtonVariant } from 'touchmade/button'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/aspect-ratio.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Crop {
   label: string
@@ -42,7 +43,7 @@ export function AspectRatioShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <AspectRatio entrance="none" ratio={chosenCrop.ratio} style={looks.photo}>
         <Image
@@ -66,12 +67,6 @@ function pickVariant(isChosen: boolean): ButtonVariant {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   photo: {
     borderRadius: design.radiusLarge,
     backgroundColor: design.secondary,

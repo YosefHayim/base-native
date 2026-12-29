@@ -2,11 +2,9 @@ import en from '../en.json'
 
 import {
   type CatalogueHref,
-  type CatalogueLiveEntry,
-  catalogueEntries,
-  pickLiveEntries,
-} from './catalogue'
-import { type ComponentGroup, componentGroups } from './component-groups'
+  type ComponentGroup,
+  componentGroups,
+} from './component-groups'
 
 export interface DocsLink {
   href: '/' | GuideHref | '/design' | '/components' | '/pricing' | CatalogueHref
@@ -22,21 +20,9 @@ export interface DocsGroup {
   links: DocsLink[]
 }
 
-const liveEntries = pickLiveEntries(catalogueEntries)
-
-export function listGroupEntries(group: ComponentGroup): CatalogueLiveEntry[] {
-  return group.hrefs.flatMap(function findEntry(href) {
-    return liveEntries.filter(function hasHref(entry) {
-      return entry.href == href
-    })
-  })
-}
-
 function createDocsGroup(group: ComponentGroup): DocsGroup {
-  const entries = listGroupEntries(group)
-
-  const links = entries.map(function createComponentLink(entry) {
-    return { href: entry.href, label: entry.name }
+  const links = group.components.map(function createComponentLink(component) {
+    return { href: component.href, label: component.name }
   })
 
   return { id: group.id, title: group.title, links }

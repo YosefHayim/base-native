@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import {
   type ActivityChange,
   MOST_PEOPLE_IN_PILE,
@@ -148,9 +148,7 @@ function Person({ place, lineTop, pileTop, isNewcomer }: PersonProps) {
 // Starts at rest and moves whenever its target is another one.
 function useGlidingNumber({ start, target }: Glide): Animated.Value {
   const timeScale = useTimeScale()
-  const [amount] = useState(function createAmount() {
-    return new Animated.Value(start)
-  })
+  const amount = useAnimatedValue(start)
 
   useEffect(
     function glideToTarget() {

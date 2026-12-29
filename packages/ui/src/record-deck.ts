@@ -1,6 +1,6 @@
 import { type SeenBoard, seeOnBoard } from './figure-on-pages'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   drawLine,
   drawOval,
   mix,
@@ -175,7 +175,7 @@ interface Sector {
 // A slice of the record. The largest circle in it is what a phone shows.
 function cutSector(middle: Point, radius: number, sector: Sector): PageCut {
   const halfAngle = (sector.end - sector.start) / 2
-  const wide = Math.sin((clamp(halfAngle, 0, 90) * Math.PI) / 180)
+  const wide = Math.sin((keepBetween(halfAngle, 0, 90) * Math.PI) / 180)
   const circleRadius = (radius * wide) / (1 + wide)
 
   return {

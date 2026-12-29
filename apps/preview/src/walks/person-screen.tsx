@@ -13,7 +13,7 @@ import { Icon, type IconName } from 'touchmade/icon'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { PhotoGrid } from 'touchmade/photo-grid'
 import { ProfileScreen, type ProfileSection } from 'touchmade/profile-screen'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import { listSharedFiles, listSharedLinks } from './chat-rules'

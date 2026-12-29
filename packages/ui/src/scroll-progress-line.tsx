@@ -3,6 +3,7 @@ import {
   Animated,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -132,9 +133,7 @@ function usePieceThickness(isCurrent: boolean) {
     goal = CURRENT_THICKNESS
   }
 
-  const [thickness] = useState(function createThickness() {
-    return new Animated.Value(goal)
-  })
+  const thickness = useAnimatedValue(goal)
 
   useEffect(
     function growOrShrink() {

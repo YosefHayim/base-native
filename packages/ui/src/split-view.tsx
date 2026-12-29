@@ -17,6 +17,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -81,14 +82,14 @@ interface SplitViewNow {
   goBack: () => void
 }
 
-const sharedSplitView = createContext<SplitViewNow>({
+const SharedSplitView = createContext<SplitViewNow>({
   isSplit: false,
   goBack() {},
 })
 
 // For a detail with a header of its own.
 export function useSplitView(): SplitViewNow {
-  return useContext(sharedSplitView)
+  return useContext(SharedSplitView)
 }
 
 const NOT_MEASURED = 0
@@ -196,7 +197,7 @@ export function SplitView({
   const seemsSplit = isSplit || needsRules
 
   return (
-    <sharedSplitView.Provider value={{ isSplit: seemsSplit, goBack }}>
+    <SharedSplitView value={{ isSplit: seemsSplit, goBack }}>
       <Entrance preset={entrance} style={[looks.frame, style]}>
         {needsRules && (
           <FirstFrameRules
@@ -276,7 +277,7 @@ export function SplitView({
           )}
         </View>
       </Entrance>
-    </sharedSplitView.Provider>
+    </SharedSplitView>
   )
 }
 
@@ -368,9 +369,7 @@ function useDetailSlide({ isOpen, isStacked, viewWidth }: DetailSlide) {
   const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const goal = Number(isOpen)
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(goal)
-  })
+  const progress = useAnimatedValue(goal)
 
   useEffect(
     function slideToGoal() {

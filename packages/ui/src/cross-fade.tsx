@@ -12,6 +12,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -59,9 +60,7 @@ export function CrossFade({
   const [current, setCurrent] = useState<Sheet>({ name, children })
   const [leavingSheets, setLeavingSheets] = useState<readonly Sheet[]>([])
   const [isHeightHeld, setIsHeightHeld] = useState(false)
-  const [height] = useState(function createHeight() {
-    return new Animated.Value(0)
-  })
+  const height = useAnimatedValue(0)
   const [hasHeight, setHasHeight] = useState(false)
   const lastHeight = useRef(0)
   const [isShrinking, setIsShrinking] = useState(false)
@@ -172,9 +171,7 @@ function FadingSheet({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const ownHeight = useRef<number | null>(null)
-  const [strength] = useState(function createStrength() {
-    return new Animated.Value(Number(startsVisible))
-  })
+  const strength = useAnimatedValue(Number(startsVisible))
 
   useEffect(
     function fadeSheet() {

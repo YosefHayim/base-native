@@ -15,7 +15,6 @@ import {
   PLOT_PAD,
   SIDE_COLUMN_WIDTH,
   TickColumn,
-  useIsRightToLeft,
 } from './chart-axis'
 import {
   describeRangeScale,
@@ -50,6 +49,7 @@ import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { useControlledOpen } from './use-controlled-open'
 import { useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { LivePoint } from './live-chart-line'
@@ -189,7 +189,7 @@ export function LiveChart({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shownWords = useWords('liveChart', englishWords, words)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const { isOpen: isPaused, changeOpen: changePaused } = useControlledOpen(
     paused,

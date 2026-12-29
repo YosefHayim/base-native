@@ -14,6 +14,7 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -27,6 +28,7 @@ import {
   readConfettiMilliseconds,
 } from './confetti-flight'
 import { useDesign } from './design-provider'
+import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -201,19 +203,15 @@ export function Confetti({
 function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
   const design = useDesign()
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function playShower() {
-      const isWeb = Platform.OS == 'web'
-
       const shownFlight = Animated.timing(progress, {
         toValue: 1,
         duration: shower.milliseconds,
         easing: Easing.linear,
-        useNativeDriver: isWeb == false,
+        useNativeDriver: canUseNativeDriver(),
       })
 
       shownFlight.start(function endShower({ finished }) {

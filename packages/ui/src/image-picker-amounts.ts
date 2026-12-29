@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type PhotoTool = 'light' | 'contrast' | 'color' | 'warmth'
 
 // Every amount goes from -100 to 100, and 0 leaves the photo as it is.
@@ -46,7 +48,7 @@ export function fillAmounts(amounts: SomePhotoAmounts): PhotoAmounts {
 export function keepAmount(amount = 0): number {
   const wholeAmount = Math.round(amount)
 
-  return Math.min(Math.max(wholeAmount, -MOST_AMOUNT), MOST_AMOUNT)
+  return keepBetween(wholeAmount, -MOST_AMOUNT, MOST_AMOUNT)
 }
 
 export function findNearestBand(amount: number): number {

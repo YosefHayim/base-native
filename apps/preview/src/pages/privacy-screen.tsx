@@ -15,6 +15,7 @@ import {
   assistantLinks,
   countingLinks,
   hostingLinks,
+  pageTotalsLinks,
   pictureLinks,
   rightsLinks,
 } from './privacy-links'
@@ -22,7 +23,7 @@ import {
 // Says only what the website really does. Whoever adds something that keeps or
 // sends data changes privacy.json in the same step.
 export function PrivacyScreen() {
-  const { responsible, counting, keeping, waitingList } = copy
+  const { responsible, counting, pageTotals, keeping, waitingList } = copy
   const { assistant, hosting, pictures, rights } = copy
 
   return (
@@ -39,6 +40,11 @@ export function PrivacyScreen() {
         />
         <LegalPoints points={counting.points} />
         <LegalLinks links={countingLinks} />
+      </LegalSection>
+
+      <LegalSection line={pageTotals.line} title={pageTotals.title}>
+        <LegalPoints points={pageTotals.points} />
+        <LegalLinks links={pageTotalsLinks} />
       </LegalSection>
 
       <LegalSection line={keeping.line} title={keeping.title}>

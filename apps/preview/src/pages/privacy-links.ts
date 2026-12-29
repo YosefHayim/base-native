@@ -16,6 +16,13 @@ export const assistantLinks: readonly LegalLink[] = [
   },
 ]
 
+export const pageTotalsLinks: readonly LegalLink[] = [
+  {
+    label: 'How Cloudflare counts',
+    href: 'https://developers.cloudflare.com/web-analytics/about/',
+  },
+]
+
 export const hostingLinks: readonly LegalLink[] = [
   {
     label: "GitHub's privacy page",

@@ -5,6 +5,7 @@ import {
   type LayoutChangeEvent,
   Modal,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
@@ -58,12 +59,8 @@ export function ThemeSpreadLayer({
   const drawingPause = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [progress, setProgress] = useState(0)
   const [size, setSize] = useState<ScreenSize | null>(null)
-  const [cover] = useState(function createCover() {
-    return new Animated.Value(0)
-  })
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(1)
-  })
+  const cover = useAnimatedValue(0)
+  const opacity = useAnimatedValue(1)
 
   useEffect(
     function followCover() {

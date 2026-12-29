@@ -1,5 +1,11 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, View } from 'react-native'
+import { type ReactNode, useEffect } from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
@@ -52,9 +58,7 @@ function GrowingCheck({ ink }: { ink: string }) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function growCheck() {
@@ -159,9 +163,7 @@ export function FailureShake({ children, hasFailed }: FailureShakeProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const [shake] = useState(function createShake() {
-    return new Animated.Value(0)
-  })
+  const shake = useAnimatedValue(0)
 
   useEffect(
     function shakeOnce() {

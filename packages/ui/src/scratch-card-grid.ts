@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface ScratchPoint {
   x: number
   y: number
@@ -86,7 +88,7 @@ export function measureDistanceToLine(
 
 // A small card gets a small coin, so it still takes a few strokes.
 export function pickCoinWidth(cardSize: ScratchCardSize): number {
-  return Math.min(Math.max(cardSize.height * 0.24, 28), 56)
+  return keepBetween(cardSize.height * 0.24, 28, 56)
 }
 
 // The foil is one drawing of a fixed size. It lies in the middle of the card, is

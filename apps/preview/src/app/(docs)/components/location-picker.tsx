@@ -1,15 +1,35 @@
 import copy from '@/copy/location-picker.json'
+import placeCopy from '@/copy/my-place.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { LocationPickerPage } from '@/pages/location-picker-page'
+import { locationPickerPlayground } from '@/docs/playgrounds/location-picker'
+import { LocationPickerPreview } from '@/pages/location-picker-preview'
+import { LocationPickerShowcase } from '@/pages/location-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Location picker',
+    copy.title,
     '/components/location-picker',
     copy.description,
   )
 }
 
-export default function LocationPickerRoute() {
-  return <LocationPickerPage />
+export default function LocationPickerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={locationPickerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
+      }}
+      showcase={<LocationPickerShowcase />}
+      title={copy.title}
+    >
+      <LocationPickerPreview />
+    </ComponentPage>
+  )
 }

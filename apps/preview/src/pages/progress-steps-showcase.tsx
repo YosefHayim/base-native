@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
 import { Button } from 'touchmade/button'
-import { design } from 'touchmade/design'
 import { ProgressSteps } from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const STARTING_STAGE = 1
 
@@ -41,7 +40,7 @@ export function ProgressStepsShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <ProgressSteps
         key={currentStage.id}
@@ -61,12 +60,3 @@ export function ProgressStepsShowcase() {
     </ShowcaseSheet>
   )
 }
-
-const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
-})

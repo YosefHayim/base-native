@@ -6,6 +6,7 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -87,12 +88,8 @@ export function GroupedBarsStrip({
   const endEdge = (span.last + 1) * slotWidth
   const drag = useRef<Drag | null>(null)
   const [isDragged, setIsDragged] = useState(false)
-  const [startPlace] = useState(function createStart() {
-    return new Animated.Value(startEdge)
-  })
-  const [endPlace] = useState(function createEnd() {
-    return new Animated.Value(endEdge)
-  })
+  const startPlace = useAnimatedValue(startEdge)
+  const endPlace = useAnimatedValue(endEdge)
   const hasStood = useRef(false)
 
   // Under a finger the frame follows it. Otherwise it glides to its places.

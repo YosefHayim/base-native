@@ -4,6 +4,7 @@ import { expect, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/theme-toggle.json'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
+import { wait } from '@/stories/wait'
 
 const longerThanOneMovement = 2000
 
@@ -36,9 +37,7 @@ async function standStillHalfway({ canvas }: PlayStep) {
     return expect(darkPage?.style.opacity).toBe('0.5')
   })
 
-  await new Promise(function waitForMovement(resolve) {
-    setTimeout(resolve, longerThanOneMovement)
-  })
+  await wait(longerThanOneMovement)
 
   await expect(darkPage?.style.opacity).toBe('0.5')
   await expect(

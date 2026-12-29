@@ -12,6 +12,7 @@ import {
 import copy from '@/copy/notification-stack.json'
 import { facesByName } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 const firstMessages = copy.messages.map(showSender)
 const firstDeliveries = copy.deliveries.map(showParcel)
@@ -47,7 +48,7 @@ export function NotificationStackShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View style={looks.stacks}>
         <NotificationStack
@@ -123,12 +124,6 @@ export function dropNotifications(
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   stacks: {
     minHeight: 230,
     gap: 20,

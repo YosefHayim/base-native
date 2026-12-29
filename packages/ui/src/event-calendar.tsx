@@ -7,12 +7,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { listMonthWeeks, readWeekdayNumber } from './calendar-days'
-import { useIsRightToLeft } from './calendar-page-stack'
-import { ChangeLine } from './change-line'
 import type { Design } from './design'
 import {
   prepareLooks,
@@ -44,8 +41,10 @@ import {
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
+import { MovedNotice } from './moved-notice'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { addDays, listWeekDays, startOfWeek } from './week-strip-days'
 
@@ -117,7 +116,7 @@ export function EventCalendar({
   const language = useLanguage()
   const locale = useLocale()
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const hintId = useId()
 
   const [ownEvents, setOwnEvents] = useState(defaultEvents)
@@ -541,7 +540,7 @@ export function EventCalendar({
         </EventCalendarPage>
 
         {changedEvent != null && (
-          <ChangeLine
+          <MovedNotice
             actions={[{ label: allLabels.undo, onPress: takeBack }]}
             key={changedEvent.id}
             title={changedEvent.title}

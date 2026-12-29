@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import { drawSlit } from './ninja-figure'
 import {
   drawNightTrick,
@@ -15,14 +16,7 @@ import {
 } from './ninja-to-light'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
-import {
-  clamp,
-  drawOval,
-  readShare,
-  readTrack,
-  shake,
-  smoothen,
-} from './scene-motion'
+import { drawOval, readShare, readTrack, shake, smoothen } from './scene-motion'
 import type {
   PlacedSceneMoment,
   SceneArt,
@@ -182,7 +176,7 @@ function drawHoodOnButton(
     left: button.x - reach,
     top: button.y - reach,
     width: reach * 2,
-    height: reach * 2 * clamp(hood, 0, 1),
+    height: reach * 2 * keepBetween(hood, 0, 1),
   }
   const glance = readTrack(
     [

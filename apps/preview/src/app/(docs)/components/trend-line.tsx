@@ -1,15 +1,33 @@
 import copy from '@/copy/trend-line.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { TrendLinePage } from '@/pages/trend-line-page'
+import { trendLinePlayground } from '@/docs/playgrounds/trend-line'
+import { TrendLinePreview } from '@/pages/trend-line-preview'
+import { TrendLineShowcase } from '@/pages/trend-line-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Trend line',
+    copy.title,
     '/components/trend-line',
     copy.description,
   )
 }
 
-export default function TrendLineRoute() {
-  return <TrendLinePage />
+export default function TrendLinePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={trendLinePlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TrendLineShowcase />}
+      title={copy.title}
+    >
+      <TrendLinePreview />
+    </ComponentPage>
+  )
 }

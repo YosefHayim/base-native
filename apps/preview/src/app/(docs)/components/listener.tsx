@@ -1,15 +1,33 @@
 import copy from '@/copy/listener.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ListenerPage } from '@/pages/listener-page'
+import { listenerPlayground } from '@/docs/playgrounds/listener'
+import { ListenerPreview } from '@/pages/listener-preview'
+import { ListenerShowcase } from '@/pages/listener-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Listener',
+    copy.title,
     '/components/listener',
     copy.description,
   )
 }
 
-export default function ListenerRoute() {
-  return <ListenerPage />
+export default function ListenerPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={listenerPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ListenerShowcase />}
+      title={copy.title}
+    >
+      <ListenerPreview />
+    </ComponentPage>
+  )
 }

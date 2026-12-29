@@ -1,9 +1,10 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import {
-  Animated,
+  type Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -15,7 +16,8 @@ import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -95,8 +97,6 @@ const englishWords = {
   },
 }
 
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
-
 export function DeleteAccountScreen({
   losses,
   reasons = [],
@@ -119,9 +119,7 @@ export function DeleteAccountScreen({
   const [isDeleted, setIsDeleted] = useState(false)
   const { isSending, problem, send } = useScreenSend(words.failed)
 
-  const [holdProgress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const holdProgress = useAnimatedValue(0)
 
   function deleteAccount() {
     send(async function askApp() {

@@ -1,5 +1,5 @@
 import { expect, waitFor } from 'storybook/test'
-
+import { wait, waitForTwoFrames } from '@/stories/wait'
 import { readContrast } from '../../../../packages/ui/src/brand-colors'
 
 const TEXT_BOXES = [
@@ -45,7 +45,7 @@ export async function expectOwnFocusMarks() {
 
     if (findRingFaults(part).length > 0) {
       // A color on its way to the next one is no fault.
-      await waitForColors()
+      await wait(COLOR_CHANGE_MILLISECONDS)
       ringFaults.push(...findRingFaults(part))
     }
 
@@ -71,25 +71,19 @@ async function staysTheSame(part: HTMLElement) {
   }
 
   leaveFocusedPart()
-  await waitForColors()
+  await wait(COLOR_CHANGE_MILLISECONDS)
 
   const shapes = [...listFrames(part), ...part.querySelectorAll('*')]
   const looksBefore = shapes.map(describeLook)
 
   part.focus({ preventScroll: true })
-  await waitForColors()
+  await wait(COLOR_CHANGE_MILLISECONDS)
 
   const looksNow = shapes.map(describeLook)
 
   return (
     document.activeElement == part && String(looksNow) == String(looksBefore)
   )
-}
-
-function waitForColors() {
-  return new Promise(function wait(resolve) {
-    setTimeout(resolve, COLOR_CHANGE_MILLISECONDS)
-  })
 }
 
 function findRingFaults(part: HTMLElement) {
@@ -305,7 +299,7 @@ function coversRingLine(cover: Element, part: HTMLElement) {
 
 async function expectMarkAround(field: HTMLElement) {
   leaveFocusedPart()
-  await waitForDrawing()
+  await waitForTwoFrames()
 
   if (field.isConnected == false) {
     return
@@ -356,14 +350,6 @@ function leaveFocusedPart() {
   if (document.activeElement instanceof HTMLElement) {
     document.activeElement.blur()
   }
-}
-
-function waitForDrawing() {
-  return new Promise(function drawTwice(goOn) {
-    requestAnimationFrame(function drawOnce() {
-      requestAnimationFrame(goOn)
-    })
-  })
 }
 
 function listFrames(field: HTMLElement) {

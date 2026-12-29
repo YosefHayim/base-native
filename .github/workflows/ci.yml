@@ -13,10 +13,49 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  code:
-    name: Code and unit tests
+  changes:
+    name: What changed
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      only-texts: ${{ steps.look.outputs.only-texts }}
+    steps:
+      # The merge of the pull request, and the main branch it is merged into.
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Look whether only texts of the website changed
+        id: look
+        run: |
+          # On a line of its own, so the step fails when git does. No changed
+          # files give one empty line, which is not a text.
+          changed_files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          only_texts=true
+
+          while read -r changed_file; do
+            case "$changed_file" in
+              # A test of the kit reads this text.
+              apps/preview/src/copy/checkout-screen.json) only_texts=false ;;
+              apps/preview/src/copy/*) ;;
+              *) only_texts=false ;;
+            esac
+          done <<< "$changed_files"
+
+          echo "only-texts=$only_texts" | tee -a "$GITHUB_OUTPUT"
+
+  code:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: Lint
+            command: pnpm lint && pnpm lint:eslint
+          - part: Types and website unit tests
+            command: pnpm typecheck && pnpm --filter preview exec vitest run --project=unit
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -33,17 +72,40 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check
-        run: |
-          pnpm lint
-          pnpm lint:eslint
-          pnpm typecheck
-          pnpm --filter touchmade test
-          pnpm --filter preview exec vitest run --project=unit
+        run: ${{ matrix.command }}
+
+  kit:
+    name: Kit unit tests
+    needs: changes
+    if: needs.changes.outputs.only-texts == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: The kit follows its rules
+        run: pnpm --filter touchmade test
 
   stories:
-    name: Stories
+    name: Stories ${{ matrix.part }} of 3
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -61,15 +123,19 @@ jobs:
 
       - name: Install Playwright Chromium
         working-directory: apps/preview
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --only-shell chromium
 
       - name: Every component does what its stories say
-        run: pnpm --filter preview exec vitest run --project=storybook
+        run: pnpm --filter preview exec vitest run --project=storybook --shard=${{ matrix.part }}/3
 
-  built-site:
-    name: Built site
+  website:
+    name: Website build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    env:
+      # Metro looks at the content of each file, so a changed file is always
+      # built again. Only what didn't change comes from the last build.
+      EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -87,13 +153,83 @@ jobs:
 
       - name: Install Playwright Chromium
         working-directory: apps/preview
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --only-shell chromium
+
+      # The deploy of the main branch saves it. The first part of the key holds
+      # Node, Expo and the settings of the build.
+      - name: Get the unchanged parts of the last build
+        id: last-build
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: .metro-cache
+          key: metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/preview/app.json', 'apps/preview/*.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/preview/app.json', 'apps/preview/*.config.js') }}-
+
+      - name: Build the site with its pictures and texts
+        run: pnpm --filter preview build:site
+
+      # New packages or settings have no last build yet, so the next push gets this one.
+      - name: Keep the first build with new packages or settings
+        if: steps.last-build.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: .metro-cache
+          key: ${{ steps.last-build.outputs.cache-primary-key }}
+
+      # One packed file goes to the other jobs much faster than thousands.
+      - name: Pack the site
+        run: tar --zstd -cf website.tar.zst -C apps/preview dist
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          path: website.tar.zst
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+
+  built-site:
+    name: Built site ${{ matrix.part }} of 6
+    needs: website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        working-directory: apps/preview
+        run: pnpm exec playwright install --only-shell chromium
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: website.tar.zst
+
+      - name: Unpack the site
+        run: tar --zstd -xf website.tar.zst -C apps/preview
 
       - name: The built site follows its rules
-        run: pnpm --filter preview test:built-site
+        run: pnpm --filter preview exec vitest run --config built-site/vitest.config.mts --project rules --shard=${{ matrix.part }}/6
 
   new-app:
     name: New app
+    needs: changes
+    if: needs.changes.outputs.only-texts == 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -133,19 +269,32 @@ jobs:
           npx --no-install tsc --noEmit --types expo/types
 
   # The one check that a pull request needs. A job that was skipped or stopped
-  # counts as failed.
+  # counts as failed. Only the jobs of the kit may be skipped, for texts alone.
   checks:
     name: CI checks
-    needs: [code, stories, built-site, new-app]
+    needs: [changes, code, kit, stories, website, built-site, new-app]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Every job passed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          ONLY_TEXTS: ${{ needs.changes.outputs.only-texts }}
+          KIT_RESULTS: ${{ needs.kit.result }} ${{ needs.new-app.result }}
+          OTHER_RESULTS: ${{ needs.changes.result }} ${{ needs.code.result }} ${{ needs.stories.result }} ${{ needs.website.result }} ${{ needs.built-site.result }}
         run: |
-          echo "$RESULTS"
-          test "$RESULTS" = "success success success success"
+          echo "Only texts: $ONLY_TEXTS"
+          echo "Kit: $KIT_RESULTS"
+          echo "Others: $OTHER_RESULTS"
+
+          expected_kit_results="success success"
+
+          if [ "$ONLY_TEXTS" = "true" ]; then
+            expected_kit_results="skipped skipped"
+          fi
+
+          test "$KIT_RESULTS" = "$expected_kit_results"
+          test "$OTHER_RESULTS" = "success success success success success"
 
   notify:
     name: CI notify

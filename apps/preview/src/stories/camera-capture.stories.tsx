@@ -6,7 +6,7 @@ import { CameraCapture } from 'touchmade/camera-capture'
 
 import copy from '@/copy/camera-capture.json'
 import { CameraCaptureShowcase } from '@/pages/camera-capture-showcase'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Camera capture',
@@ -96,9 +96,9 @@ async function lockDuringTheHold({ canvas, userEvent }: PlayStep) {
   const shutter = canvas.getByRole('button', { name: 'Take a picture' })
 
   await userEvent.pointer({ keys: '[MouseLeft>]', target: shutter })
-  await waitMilliseconds(100)
+  await wait(100)
   canvas.getByRole('button', { name: 'Lock the camera' }).click()
-  await waitMilliseconds(600)
+  await wait(600)
   await expect(shutter).toHaveAccessibleName('Take a picture')
   await userEvent.pointer({ keys: '[/MouseLeft]', target: shutter })
 }

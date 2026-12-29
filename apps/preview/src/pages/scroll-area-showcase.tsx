@@ -5,6 +5,7 @@ import { ScrollArea } from 'touchmade/scroll-area'
 
 import copy from '@/copy/scroll-area.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Departure {
   time: string
@@ -38,7 +39,7 @@ export function ScrollAreaShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.line}>
           {copy.showcaseChosen} {chosenTime}
         </Text>
@@ -62,12 +63,6 @@ function pickRowLook(isChosen: boolean) {
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

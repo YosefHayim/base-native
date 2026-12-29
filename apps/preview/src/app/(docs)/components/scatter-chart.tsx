@@ -1,15 +1,33 @@
 import copy from '@/copy/scatter-chart.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { ScatterChartPage } from '@/pages/scatter-chart-page'
+import { scatterChartPlayground } from '@/docs/playgrounds/scatter-chart'
+import { ScatterChartPreview } from '@/pages/scatter-chart-preview'
+import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Scatter chart',
+    copy.title,
     '/components/scatter-chart',
     copy.description,
   )
 }
 
-export default function ScatterChartRoute() {
-  return <ScatterChartPage />
+export default function ScatterChartPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={scatterChartPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<ScatterChartShowcase />}
+      title={copy.title}
+    >
+      <ScatterChartPreview />
+    </ComponentPage>
+  )
 }

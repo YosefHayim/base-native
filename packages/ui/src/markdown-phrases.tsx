@@ -12,7 +12,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
-  sharedReading,
+  SharedReading,
   useLetterSize,
 } from './markdown-reading'
 import {
@@ -74,7 +74,7 @@ function listShownPhrases(
 
 function PhraseText({ phrase }: PhraseTextProps) {
   const looks = useLooks(describeLooks)
-  const { onLinkPress } = useContext(sharedReading)
+  const { onLinkPress } = useContext(SharedReading)
   const phraseLook = [
     looks.phrase,
     phrase.isBold && looks.bold,

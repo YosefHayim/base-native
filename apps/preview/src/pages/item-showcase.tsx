@@ -16,6 +16,7 @@ import {
 
 import copy from '@/copy/item.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Device {
   name: string
@@ -84,7 +85,7 @@ export function ItemShowcase() {
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
 
       <View onLayout={rememberFullHeight} style={room.held}>
         <CrossFade name={String(devices.length)}>
@@ -104,12 +105,6 @@ export function ItemShowcase() {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   row: {
     paddingHorizontal: 0,
   },

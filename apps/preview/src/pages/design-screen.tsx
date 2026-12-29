@@ -4,24 +4,25 @@ import { StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
-import copy from '@/copy/design-editor.json'
 import {
-  type DesignAddress,
-  readDesignAddress,
-  writeDesignAddress,
-} from '@/design-editor/address'
+  type AppKit,
+  type KitAddress,
+  readKitAddress,
+  writeKitAddress,
+} from '@/app-kit/kit-address'
+import copy from '@/copy/design-editor.json'
 import { DesignEditor } from '@/design-editor/editor'
-import type { DesignSettings } from '@/design-editor/settings'
 import { PageTitle } from '@/docs/page-title'
 
 export function DesignScreen() {
   const looks = useLooks(describeLooks)
   const router = useRouter()
-  const address: DesignAddress = useLocalSearchParams()
+  const address: KitAddress = useLocalSearchParams()
   const isAddressKnown = useIsAddressKnown()
+  const { kit, problem } = readKitAddress(address)
 
-  function handleSettingsChange(settings: DesignSettings) {
-    router.setParams(writeDesignAddress(settings))
+  function handleKitChange(nextKit: AppKit) {
+    router.setParams(writeKitAddress(nextKit))
   }
 
   return (
@@ -36,11 +37,13 @@ export function DesignScreen() {
       </View>
 
       <View style={looks.editor}>
+        {isAddressKnown && problem != null && (
+          <Text role="alert" style={looks.problem}>
+            {problem}
+          </Text>
+        )}
         {isAddressKnown && (
-          <DesignEditor
-            settings={readDesignAddress(address)}
-            onSettingsChange={handleSettingsChange}
-          />
+          <DesignEditor kit={kit} onKitChange={handleKitChange} />
         )}
       </View>
     </View>
@@ -87,6 +90,13 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 26,
+    },
+    problem: {
+      maxWidth: 620,
+      marginBottom: 20,
+      color: design.destructiveInk,
+      fontSize: 15,
+      lineHeight: 24,
     },
     editor: {
       width: '100%',

@@ -8,7 +8,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   ChartLegendRow,
   LABEL_LINE_HEIGHT,
@@ -21,7 +20,6 @@ import {
   TickColumn,
   TickRow,
   UprightLines,
-  useIsRightToLeft,
 } from './chart-axis'
 import {
   ChartReadingMark,
@@ -48,6 +46,7 @@ import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ChartFrameProps {
   series: readonly ChartSeries[]
@@ -81,7 +80,7 @@ export function ChartFrame({
   widest,
 }: ChartFrameProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [slot, setSlot] = useState<number | null>(null)
   const labels = listLabels(series)

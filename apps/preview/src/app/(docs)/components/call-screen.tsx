@@ -1,15 +1,34 @@
 import copy from '@/copy/call-screen.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { CallScreenPage } from '@/pages/call-screen-page'
+import { callScreenPlayground } from '@/docs/playgrounds/call-screen'
+import { describeWords } from '@/docs/screen-words'
+import { CallScreenPreview } from '@/pages/call-screen-preview'
+import { CallScreenShowcase } from '@/pages/call-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Call screen',
+    copy.title,
     '/components/call-screen',
     copy.description,
   )
 }
 
-export default function CallScreenRoute() {
-  return <CallScreenPage />
+export default function CallScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={callScreenPlayground}
+      reference={{
+        apiRows: [...copy.api, ...describeWords('CallWords', copy.words)],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<CallScreenShowcase />}
+      title={copy.title}
+    >
+      <CallScreenPreview />
+    </ComponentPage>
+  )
 }

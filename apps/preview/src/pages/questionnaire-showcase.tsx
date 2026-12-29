@@ -20,6 +20,7 @@ import {
 
 import copy from '@/copy/questionnaire.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface DogChoice {
   value: string
@@ -44,7 +45,7 @@ export function QuestionnaireShowcase() {
     return (
       <ShowcaseSheet>
         <View style={looks.thanks}>
-          <Text style={looks.thanksTitle}>{copy.showcaseSentTitle}</Text>
+          <ShowcaseTitle>{copy.showcaseSentTitle}</ShowcaseTitle>
           <Text style={looks.thanksLine}>{copy.showcaseSentLine}</Text>
         </View>
 
@@ -115,12 +116,6 @@ function showDogChoice(choice: DogChoice) {
 const looks = StyleSheet.create({
   thanks: {
     gap: 4,
-  },
-  thanksTitle: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   thanksLine: {
     color: design.mutedForeground,

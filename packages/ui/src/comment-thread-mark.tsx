@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -41,9 +42,7 @@ export function CommentMark({
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(pickSize(selected))
-  })
+  const growth = useAnimatedValue(pickSize(selected))
 
   useEffect(
     function growWhenSelected() {

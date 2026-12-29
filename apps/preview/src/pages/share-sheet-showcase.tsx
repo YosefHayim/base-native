@@ -8,6 +8,7 @@ import { ShareSheet } from 'touchmade/share-sheet'
 import copy from '@/copy/share-sheet.json'
 import { giveFace } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 // The cake's own colors: a photograph keeps them in light and in dark.
 const PAINT = {
@@ -88,7 +89,7 @@ export function ShareSheetShowcase() {
       </View>
 
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.recipe}</Text>
+        <ShowcaseTitle>{copy.recipe}</ShowcaseTitle>
         <Text style={looks.quiet}>{copy.recipeAbout}</Text>
       </View>
 
@@ -278,12 +279,6 @@ const looks = StyleSheet.create({
   },
   words: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   quiet: {
     color: design.mutedForeground,

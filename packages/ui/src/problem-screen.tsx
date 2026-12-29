@@ -30,7 +30,8 @@ import {
   type ProblemWords,
 } from './problem-screen-words'
 import { ScreenButton } from './screen-button'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import type { ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

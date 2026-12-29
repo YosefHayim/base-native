@@ -7,6 +7,7 @@ import { type ReviewFilter, ReviewSummary } from 'touchmade/review-summary'
 
 import copy from '@/copy/review-summary.json'
 import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 import { WindowBox } from '@/docs/window-box'
 import { narrowestTablet } from '@/docs/window-widths'
 
@@ -21,7 +22,7 @@ export function ReviewSummaryShowcase() {
   return (
     <WindowBox id="reviews" style={looks.sheet} windowLooks={sheetLooks}>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text style={looks.note}>{copy.showcaseNote}</Text>
       </View>
 
@@ -107,12 +108,6 @@ const looks = StyleSheet.create({
   },
   heading: {
     gap: 2,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   note: {
     color: design.mutedForeground,

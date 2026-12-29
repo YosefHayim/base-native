@@ -6,6 +6,7 @@ import { Dot } from 'touchmade/dot'
 
 import copy from '@/copy/dot.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 interface Message {
   sender: string
@@ -61,11 +62,11 @@ export function DotShowcase() {
     )
   }
 
+  const unreadTitle = `${unreadCount} ${copy.showcaseUnread}`
+
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>
-        {unreadCount} {copy.showcaseUnread}
-      </Text>
+      <ShowcaseTitle>{unreadTitle}</ShowcaseTitle>
 
       {copy.showcaseMessages.map(showMessage)}
 
@@ -89,12 +90,6 @@ function pickToggleLabel(unreadCount: number) {
 }
 
 const looks = StyleSheet.create({
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
   message: {
     flexDirection: 'row',
     gap: 10,

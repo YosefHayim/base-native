@@ -1,11 +1,29 @@
 import copy from '@/copy/sheet.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SheetPage } from '@/pages/sheet-page'
+import { sheetPlayground } from '@/docs/playgrounds/sheet'
+import { SheetPreview } from '@/pages/sheet-preview'
+import { SheetShowcase } from '@/pages/sheet-showcase'
 
 export function generateMetadata() {
-  return writeControlMetadata('Sheet', '/components/sheet', copy.description)
+  return writeControlMetadata(copy.title, '/components/sheet', copy.description)
 }
 
-export default function SheetRoute() {
-  return <SheetPage />
+export default function SheetPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={sheetPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SheetShowcase />}
+      title={copy.title}
+    >
+      <SheetPreview />
+    </ComponentPage>
+  )
 }

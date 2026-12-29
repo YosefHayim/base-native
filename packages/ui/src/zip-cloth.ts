@@ -1,5 +1,6 @@
+import { keepBetween } from './keep-between'
 import { followKeys, type MotionKeys } from './scene-keys'
-import { clamp, mixPoints } from './scene-motion'
+import { mixPoints } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { SceneScreen } from './theme-scene'
 
@@ -90,7 +91,7 @@ export function findSeam({ width, height, button }: SceneScreen): Seam {
     clothEnd: Math.min(wayDown, button.x * length),
     toRight: { x: down.y, y: -down.x },
     tilt: (Math.atan2(-down.x, down.y) * 180) / Math.PI,
-    size: clamp(Math.sqrt(width * height) / 480, 1, 1.5),
+    size: keepBetween(Math.sqrt(width * height) / 480, 1, 1.5),
   }
 }
 

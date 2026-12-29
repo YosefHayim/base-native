@@ -16,12 +16,13 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useIsRightToLeft, useMarkerPose } from './moving-marker'
+import { useMarkerPose } from './moving-marker'
 import {
   type MarkerGoal,
   readMarkerBox,
   readRestingGoal,
 } from './moving-marker-shape'
+import { useRightToLeft } from './use-right-to-left'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 
 type SliderOrientation = 'horizontal' | 'vertical'
@@ -189,7 +190,7 @@ export function Slider({
     return startingThumbs.slice()
   }
 
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const selectionMotion = useSelectionMotion()
   // Stays unknown for the classic slider, whose thumb jumps under the finger.
   const [trackLength, setTrackLength] = useState<number | null>(null)

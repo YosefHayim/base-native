@@ -28,7 +28,6 @@ import {
   PLOT_PAD,
   SIDE_COLUMN_WIDTH,
   TickColumn,
-  useIsRightToLeft,
 } from './chart-axis'
 import { mixRangeScales, writeRangeTick, writeShortAmount } from './chart-range'
 import { type FormatValue, ReadingArea } from './chart-reading'
@@ -47,6 +46,7 @@ import { Icon, type IconName } from './icon'
 import { Text } from './text'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { CandleDay } from './candlestick-chart-candles'
@@ -190,7 +190,7 @@ function CandlestickFrame({
 }: CandlestickFrameProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
 
   const plotWidth = width - SIDE_COLUMN_WIDTH

@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -12,6 +11,7 @@ import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import type { MapStop, MapStopsView } from 'touchmade/map-stops'
 import { MapStopPin } from 'touchmade/map-stops'
+import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/map-stops.json'
@@ -292,7 +292,7 @@ function useMovingView({ scale, middle }: MapView) {
       const move = {
         duration: LOOK_AROUND_MILLISECONDS,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: Platform.OS != 'web',
+        useNativeDriver: canUseNativeDriver(),
       }
 
       if (isMotionReduced) {

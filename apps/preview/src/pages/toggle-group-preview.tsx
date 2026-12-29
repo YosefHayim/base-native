@@ -5,11 +5,6 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const TOGGLE_CHOICES = [copy.left, copy.center, copy.right]
 
-interface ToggleGroupPreviewProps {
-  onChoiceChange?: (nextChoice: string) => void
-  pickedChoice?: string
-}
-
 function showChoice(choice: string) {
   return (
     <ToggleGroupItem key={choice} value={choice}>
@@ -18,28 +13,8 @@ function showChoice(choice: string) {
   )
 }
 
-export function ToggleGroupPreview({
-  onChoiceChange,
-  pickedChoice,
-}: ToggleGroupPreviewProps) {
-  const [storedChoice, setStoredChoice] = useState(copy.left)
-  const shownChoice = pickedChoice ?? storedChoice
-
-  function handleChoiceChange(nextChoice: string) {
-    const isKeptHere = pickedChoice == null
-
-    if (isKeptHere) {
-      setStoredChoice(nextChoice)
-    }
-
-    const isMissingChange = onChoiceChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onChoiceChange(nextChoice)
-  }
+export function ToggleGroupPreview() {
+  const [pickedChoice, setPickedChoice] = useState(copy.left)
 
   return (
     <SampleBoard>
@@ -49,8 +24,8 @@ export function ToggleGroupPreview({
             entrance="none"
             label={copy.sideLabel}
             type="single"
-            value={shownChoice}
-            onValueChange={handleChoiceChange}
+            value={pickedChoice}
+            onValueChange={setPickedChoice}
           >
             {TOGGLE_CHOICES.map(showChoice)}
           </ToggleGroup>

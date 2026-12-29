@@ -1,0 +1,86 @@
+{
+  "title": "Text link",
+  "description": "A link inside a sentence. It breaks across lines with the words around it, and an arrow says when it leaves the app.",
+  "sampleBefore": "Read our ",
+  "sampleLink": "house rules",
+  "sampleAfter": " first.",
+  "playgroundLink": "the full price list",
+  "playgroundAddress": "https://example.com/prices",
+  "showcaseTitle": "Before you come",
+  "showcaseRulesBefore": "Please arrive five minutes early. You can move or cancel your visit until the evening before, as our ",
+  "showcaseRulesLink": "rules for moving and cancelling a visit",
+  "showcaseRulesAfter": " say.",
+  "showcaseWayBefore": "The door is around the corner, next to the bakery. See ",
+  "showcaseWayLink": "how to walk from the central station",
+  "showcaseWayAfter": ", or send us an ",
+  "showcaseMailLink": "email",
+  "showcaseMailAfter": ".",
+  "openedPage": "Your app opens ",
+  "placesTitle": "In the app or outside it",
+  "placesNote": "The link reads its address. A page of your app goes to your router, and anything else opens beside the app.",
+  "inAppName": "A page of the app",
+  "inAppApi": "href=\"/rules\"",
+  "outsideName": "Another site",
+  "outsideApi": "href=\"https://example.com\"",
+  "outsideBefore": "The colours come from ",
+  "outsideLink": "this museum",
+  "outsideAfter": " and its garden.",
+  "phoneName": "A phone number",
+  "phoneApi": "href=\"tel:+31201234567\"",
+  "phoneBefore": "Call us on ",
+  "phoneLink": "020 123 4567",
+  "phoneAfter": " until six.",
+  "refusedName": "An address that runs code",
+  "refusedApi": "href=\"javascript:run()\"",
+  "refusedAddress": "javascript:run()",
+  "refusedBefore": "Somebody wrote ",
+  "refusedLink": "press here",
+  "refusedAfter": ", and it stays plain words.",
+  "linesTitle": "Across lines",
+  "linesNote": "The arrow never stands alone at the start of a line. A long address breaks before it leaves the screen.",
+  "longName": "Many words",
+  "longApi": "a sentence as a link",
+  "longBefore": "We wrote down ",
+  "longLink": "everything we learned about colouring curly hair in eleven years behind the chair",
+  "longAfter": " for you.",
+  "addressName": "A written address",
+  "addressApi": "one long word",
+  "addressBefore": "It is all at ",
+  "addressLink": "https://example.com/journal/colouring-curly-hair-without-heat-or-regret",
+  "addressAfter": " to read.",
+  "installCommand": "npx touchmade add text-link",
+  "manualImport": "import { TextLink } from 'touchmade/text-link'",
+  "codeSample": "import { router } from 'expo-router'\nimport { Text } from 'touchmade/text'\nimport { TextLink } from 'touchmade/text-link'\n\nfunction openPage(href: string) {\n  router.push(href)\n}\n\nexport function HouseRules() {\n  return (\n    <Text>\n      Read our{' '}\n      <TextLink href=\"/rules\" onOpenInApp={openPage}>\n        house rules\n      </TextLink>{' '}\n      or see{' '}\n      <TextLink href=\"https://example.com/route\">how to get here</TextLink>.\n    </Text>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "string",
+      "notes": "The words of the link. It stands inside a Text. Required."
+    },
+    {
+      "name": "href",
+      "kind": "string",
+      "notes": "A page such as /rules, a website, mailto:, tel: or sms:. Other kinds stay plain words. Required."
+    },
+    {
+      "name": "onOpenInApp",
+      "kind": "(href: string) => void",
+      "notes": "Your router, for a page of the app. A phone needs it for such a page."
+    },
+    {
+      "name": "leavesApp",
+      "kind": "boolean",
+      "notes": "Default: read from the address. Pass false for your own website."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<TextLinkWords>",
+      "notes": "Other words for leavesApp, which a screen reader says."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra look on the words."
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 function createStyles<Styles extends object>(styles: Styles): Styles {
   return styles
 }
@@ -33,6 +35,17 @@ class AnimatedValue {
   interpolate() {
     return 0
   }
+}
+
+// Keeps one value from the first drawing on, as React Native does.
+export function useAnimatedValue(_start: number) {
+  const kept = useRef<AnimatedValue | null>(null)
+
+  if (kept.current == null) {
+    kept.current = new AnimatedValue()
+  }
+
+  return kept.current
 }
 
 export const StyleSheet = {

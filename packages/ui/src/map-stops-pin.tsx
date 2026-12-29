@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -15,9 +15,7 @@ interface MapStopPinProps {
 export function MapStopPin({ number, chosen = false }: MapStopPinProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(Number(chosen))
-  })
+  const growth = useAnimatedValue(Number(chosen))
 
   useEffect(
     function growWhenChosen() {

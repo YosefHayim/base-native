@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import { type GlideChange, mixNumbers } from './use-glide'
 
 export interface TreemapPart {
@@ -444,7 +445,7 @@ function pickTileGap(depthBelowView: number): number {
 }
 
 function keepShare(share: number): number {
-  return Math.min(1, Math.max(0, share))
+  return keepBetween(share, 0, 1)
 }
 
 function isInRoom(box: AreaBox, room: AreaBox): boolean {

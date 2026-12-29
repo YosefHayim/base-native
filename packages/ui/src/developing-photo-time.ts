@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type DevelopingPhotoState = 'loading' | 'ready' | 'failed'
 
 interface AppStanding {
@@ -26,7 +28,7 @@ export function limitShare(share: number): number {
     return 0
   }
 
-  return Math.min(Math.max(share, 0), 1)
+  return keepBetween(share, 0, 1)
 }
 
 // How far the print may come with what the app has now.

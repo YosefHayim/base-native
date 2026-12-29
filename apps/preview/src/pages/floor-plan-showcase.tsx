@@ -13,6 +13,7 @@ import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/floor-plan.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/showcase-title'
 
 export function FloorPlanShowcase() {
   const [lights, setLights] = useState<FloorLights>(eveningLights)
@@ -44,7 +45,7 @@ export function FloorPlanShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
         <Text accessibilityLiveRegion="polite" style={looks.line}>
           {writeLightCount(litRooms.length)}
         </Text>
@@ -215,12 +216,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
   },
   line: {
     color: design.mutedForeground,

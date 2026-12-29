@@ -1,15 +1,33 @@
 import copy from '@/copy/kanban-board.json'
+import { ComponentPage } from '@/docs/component-page'
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { KanbanBoardPage } from '@/pages/kanban-board-page'
+import { kanbanBoardPlayground } from '@/docs/playgrounds/kanban-board'
+import { KanbanBoardPreview } from '@/pages/kanban-board-preview'
+import { KanbanBoardShowcase } from '@/pages/kanban-board-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Kanban board',
+    copy.title,
     '/components/kanban-board',
     copy.description,
   )
 }
 
-export default function KanbanBoardRoute() {
-  return <KanbanBoardPage />
+export default function KanbanBoardPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      playground={kanbanBoardPlayground}
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<KanbanBoardShowcase />}
+      title={copy.title}
+    >
+      <KanbanBoardPreview />
+    </ComponentPage>
+  )
 }

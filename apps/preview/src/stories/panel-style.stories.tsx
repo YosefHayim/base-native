@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from 'touchmade/select'
-
+import { wait } from '@/stories/wait'
 import { AppWithMotion } from './app-with-motion'
 
 const OPEN = 'Open'
@@ -164,9 +164,7 @@ async function readPanelPlace(step: PlayStep, motion: SelectionMotion) {
 
   const choice = await screen.findByText(CHOICE)
 
-  await new Promise(function waitUntilOpen(resolve) {
-    setTimeout(resolve, fullyOpenAfter)
-  })
+  await wait(fullyOpenAfter)
 
   const panelPlace = findPanel(choice).getBoundingClientRect()
   const openerPlace = opener.getBoundingClientRect()

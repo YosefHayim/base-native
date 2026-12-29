@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import { type Mind, measureBlink, type Place } from './listener-mind'
 import { writeLine } from './path-text'
 
@@ -289,7 +290,7 @@ function drawEye(mind: Mind, { head, placeOnBody, side }: EyeSetting) {
 }
 
 function limit(value: number, most: number): number {
-  return Math.max(-most, Math.min(most, value))
+  return keepBetween(value, -most, most)
 }
 
 function drawLids(

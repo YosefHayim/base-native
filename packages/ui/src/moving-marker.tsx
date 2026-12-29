@@ -1,6 +1,5 @@
 import { type ReactNode, useEffect, useEffectEvent } from 'react'
 import {
-  I18nManager,
   Platform,
   type StyleProp,
   StyleSheet,
@@ -9,7 +8,6 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import {
   createRestingMarker,
   isMarkerStill,
@@ -137,17 +135,6 @@ export function MarkerLane({ children, style }: MarkerLaneProps) {
 }
 
 const FROM_THE_LEFT = { direction: 'ltr' } as const
-
-// A phone follows its own language, the web follows the DirectionProvider.
-export function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
 
 function writeShadow(lift: number): string {
   const down = 1 + lift * 3

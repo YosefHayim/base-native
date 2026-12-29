@@ -26,7 +26,7 @@ import {
 } from './incoming-call-screen-words'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
-import type { ScreenInsets } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -69,8 +69,6 @@ interface IncomingCallScreenProps {
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function IncomingCallScreen({
   callId,
