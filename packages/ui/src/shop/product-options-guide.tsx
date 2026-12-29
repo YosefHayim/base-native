@@ -2,7 +2,6 @@ import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { Icon } from '../icons/icon'
@@ -14,6 +13,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '../overlays/popover'
+import { Text } from '../words-and-labels/text'
 
 export interface ProductGuideRow {
   // The value that a press on this row chooses.
@@ -135,7 +135,7 @@ function GuideRow({ columns, row, isChosen, ...radioParts }: GuideRowProps) {
       {...pointerParts}
       {...radioParts}
       accessibilityLabel={spokenCells.join(', ')}
-      accessibilityState={{ checked: isChosen }}
+      aria-checked={isChosen}
       style={[
         looks.row,
         looks.pressableRow,

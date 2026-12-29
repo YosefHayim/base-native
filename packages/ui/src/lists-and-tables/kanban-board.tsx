@@ -26,11 +26,12 @@ import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { keepFinger } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   CardWords,
   type KanbanCardActions,
@@ -934,7 +935,7 @@ export function KanbanBoard<Card extends KanbanCard>({
         aria-label={label}
         onLayout={measureFrame}
         onMoveShouldSetResponderCapture={takeLiftedCard}
-        onResponderGrant={takeTouch}
+        onResponderGrant={keepFinger}
         onResponderMove={movePress}
         onResponderRelease={putDown}
         onResponderTerminate={bringBack}

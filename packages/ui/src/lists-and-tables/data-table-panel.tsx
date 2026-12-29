@@ -1,11 +1,11 @@
 import type { ReactNode, RefObject } from 'react'
 import { Pressable, type PressableInstance } from 'react-native'
 import { useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRowHeight } from '../hooks/use-row-height'
 import { Icon, type IconName } from '../icons/icon'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
+import { Text } from '../words-and-labels/text'
 
 interface TablePanelProps {
   anchorRef: RefObject<PressableInstance | null>
@@ -62,7 +62,7 @@ export function PanelLine({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={pickLineLook}

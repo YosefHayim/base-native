@@ -11,8 +11,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { PageSheet, type RenderPage } from './document-viewer-page'
 import {
   countHitsByPage,
@@ -183,7 +183,7 @@ function SmallPage({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: shown }}
+      aria-selected={shown}
       aria-current={shown && 'page'}
       onPress={goToPage}
       style={looks.press}

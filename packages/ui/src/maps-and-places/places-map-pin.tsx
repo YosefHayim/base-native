@@ -1,16 +1,11 @@
 import { useEffect } from 'react'
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import type { PlacesGroup } from './places-map-groups'
 
 interface PlacesMapPinProps {
@@ -63,7 +58,7 @@ export function PlacesMapPin({
         <Pressable
           accessibilityLabel={label}
           accessibilityRole="button"
-          accessibilityState={{ selected: chosen }}
+          aria-selected={chosen}
           onPress={handlePress}
           style={[looks.touch, isAlone && looks.touchOnPin]}
           // The list of places is the way for the keys, not a hundred stops.

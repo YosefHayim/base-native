@@ -8,10 +8,10 @@ import {
   StyleSheet,
   type TextStyle,
 } from 'react-native'
+import type { DesignFont, FontPerWeight } from '../design/design'
+import { useDesign } from '../design/design-provider'
+import { SharedDirection } from '../design/shared-direction'
 import { useFieldFocus } from '../hooks/use-field-focus'
-import type { DesignFont, FontPerWeight } from './design'
-import { useDesign } from './design-provider'
-import { SharedDirection } from './shared-direction'
 
 const SharedIsInsideText = createContext(false)
 

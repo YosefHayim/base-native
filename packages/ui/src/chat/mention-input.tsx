@@ -14,12 +14,12 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { ArrowUpMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { isSendKey } from './chat-input'
 import { MentionField, readTouchArea } from './mention-input-field'
 import { PeopleList } from './mention-input-people'
@@ -275,7 +275,7 @@ export function MentionInput({
           <Pressable
             accessibilityLabel={words.send}
             accessibilityRole="button"
-            accessibilityState={{ disabled: canSend == false }}
+            aria-disabled={canSend == false}
             disabled={canSend == false}
             onPress={sendMessage}
             style={looks.touchArea}

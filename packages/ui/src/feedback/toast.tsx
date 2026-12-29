@@ -19,7 +19,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -28,14 +27,15 @@ import type { PressedButton } from '../buttons/pressed-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { CloseMark, InfoMark, WarningMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { Spinner } from './spinner'
 import { ToastFlight } from './toast-flight'

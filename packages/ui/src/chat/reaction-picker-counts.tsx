@@ -8,8 +8,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import type { ReactionCount } from './reaction-picker-rules'
 
 interface ReactionCountsProps {
@@ -104,7 +104,8 @@ function CountPill({ reaction, mineLabel, disabled, onPress }: CountPillProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isMine, disabled }}
+      aria-selected={isMine}
+      aria-disabled={disabled}
       disabled={disabled}
       hitSlop={{ top: 6, bottom: 12, left: 3, right: 3 }}
       onPress={handlePress}

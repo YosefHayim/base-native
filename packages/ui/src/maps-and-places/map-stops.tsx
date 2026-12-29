@@ -10,12 +10,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { ReorderList } from '../lists-and-tables/reorder-list'
 import type { ReorderMove } from '../lists-and-tables/reorder-list-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { formatClockTime } from './journey-line-route'
 import { MapStopPin } from './map-stops-pin'
 import { MapStopsSheet, readCoveredBottom } from './map-stops-sheet'
@@ -332,7 +332,7 @@ function StopRow({
     <Pressable
       accessibilityLabel={`${position}, ${stop.label}, ${time}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: chosen }}
+      aria-selected={chosen}
       aria-pressed={chosen}
       onPress={press}
       style={looks.words}

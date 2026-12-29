@@ -13,7 +13,6 @@ import { Button, type ButtonStatus } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { focusFirstButton } from '../device/undo-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -25,6 +24,7 @@ import { Icon, type IconName } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { RisingWindow } from './rising-window'
 import {
   listChangeIds,
@@ -310,7 +310,6 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ expanded: isListOpen }}
       aria-expanded={isListOpen}
       onPress={onToggleList}
       style={pickSummaryLook}

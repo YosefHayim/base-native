@@ -2,10 +2,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 
 export interface ScreenChoice {
   id: string

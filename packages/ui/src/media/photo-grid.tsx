@@ -25,7 +25,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -36,6 +36,7 @@ import {
   useStillPage,
 } from '../lists-and-tables/reorder-list-page'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { useWheel } from './image-cropper-wheel'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
@@ -476,7 +477,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     if (spread > 0) {
       beginFingerPinch(event, spread)
-      return
+
+      return KEEP_FINGER
     }
 
     if (sweep.current == null) {
@@ -484,6 +486,8 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
       beginSweep(touched?.index ?? 0)
     }
+
+    return KEEP_FINGER
   }
 
   function beginFingerPinch(event: GestureResponderEvent, spread: number) {

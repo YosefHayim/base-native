@@ -3,10 +3,10 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   type AiModel,
   MOST_SCORE,
@@ -36,7 +36,8 @@ export function ModelRow({
       {...pointerParts}
       {...radioParts}
       accessibilityLabel={describeModel(model, words)}
-      accessibilityState={{ checked: isChosen, disabled: isGone }}
+      aria-checked={isChosen}
+      aria-disabled={isGone}
       disabled={isGone}
       style={[
         looks.row,

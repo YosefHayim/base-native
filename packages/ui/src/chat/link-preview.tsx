@@ -13,12 +13,12 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { CloseMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { Fold } from './swipe-reply-fold'
 
@@ -118,7 +118,7 @@ export function LinkPreview({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="link"
-        accessibilityState={{ busy: busy }}
+        aria-busy={busy}
         disabled={isPressable == false}
         style={looks.pressArea}
         {...(isPressable && press)}

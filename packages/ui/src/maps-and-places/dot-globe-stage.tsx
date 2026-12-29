@@ -12,6 +12,7 @@ import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { type LiftedAnswer, useLiftedChange } from '../hooks/use-lifted-change'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { type FrameTime, useVisibleFrames } from '../hooks/use-visible-frames'
 import { BALL_SHARE, DotGlobePicture } from './dot-globe-picture'
 import {
@@ -314,9 +315,14 @@ export function DotGlobeStage({
     changeLifted(false)
   }
 
-  function letsPageScroll() {
-    return drag.current?.isSideways != true
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    hearsEveryMove: true,
+    canStart: takesFinger,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: letGo,
+    onLose: stopDrag,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     if (isBrowserShortcut(event.nativeEvent)) {
@@ -342,30 +348,27 @@ export function DotGlobeStage({
   }
 
   return (
-    <View
-      accessibilityLabel={label}
-      accessible={true}
-      onKeyDown={handleKeyDown}
-      onLayout={handleLayout}
-      onResponderGrant={startDrag}
-      onResponderMove={followDrag}
-      onResponderRelease={letGo}
-      onResponderTerminate={stopDrag}
-      onResponderTerminationRequest={letsPageScroll}
-      onStartShouldSetResponder={takesFinger}
-      ref={area}
-      role="application"
-      style={[looks.stage, scrollsUpAndDown]}
-      tabIndex={0}
-    >
-      <View style={looks.picture}>
-        <DotGlobePicture
-          arcs={arcs}
-          chosenId={chosenPlace?.id ?? null}
-          places={places}
-          travelShare={pickTravelShare()}
-          turn={turn}
-        />
+    <View style={StyleSheet.absoluteFill} {...frameTouches}>
+      <View
+        accessibilityLabel={label}
+        accessible={true}
+        onKeyDown={handleKeyDown}
+        onLayout={handleLayout}
+        ref={area}
+        role="application"
+        style={[looks.stage, scrollsUpAndDown]}
+        tabIndex={0}
+        {...pictureTouches}
+      >
+        <View style={looks.picture}>
+          <DotGlobePicture
+            arcs={arcs}
+            chosenId={chosenPlace?.id ?? null}
+            places={places}
+            travelShare={pickTravelShare()}
+            turn={turn}
+          />
+        </View>
       </View>
     </View>
   )

@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react'
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
 
@@ -95,7 +90,7 @@ export function SuggestionButton({
       <Pressable
         accessibilityLabel={writeSpokenWords(suggestion)}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         disabled={isDisabled}
         onBlur={handleLeave}
         onFocus={handleReach}

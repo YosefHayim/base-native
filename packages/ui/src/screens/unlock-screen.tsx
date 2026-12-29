@@ -14,7 +14,6 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
-import { Text } from '../design/text'
 import type { Feeling } from '../design/vibration'
 import { Announcement } from '../device/announcement'
 import { NumberKeypad } from '../fields/number-keypad'
@@ -23,6 +22,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Avatar } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { Text } from '../words-and-labels/text'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame } from './screen-frame'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'

@@ -16,11 +16,11 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
 import {
   type AppNotification,
@@ -396,7 +396,8 @@ function AnswerButton({
     <Pressable
       accessibilityLabel={action.label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isWaiting, disabled }}
+      aria-busy={isWaiting}
+      aria-disabled={disabled}
       disabled={disabled}
       style={pickTouchLook}
       onPress={function choose() {

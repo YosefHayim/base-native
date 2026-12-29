@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { type AudioChapter, formatPlayTime } from './audio-player-rules'
 
 interface AudioPlayerChaptersProps {
@@ -41,7 +41,7 @@ export function AudioPlayerChapters({
             <Pressable
               accessibilityLabel={`${chapter.title}, ${formatPlayTime(chapter.start)}`}
               accessibilityRole="button"
-              accessibilityState={{ selected: isCurrent }}
+              aria-selected={isCurrent}
               aria-current={isCurrent}
               disabled={disabled}
               onPress={startChapter}

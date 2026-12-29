@@ -19,9 +19,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import type { DataTableLine, HeaderCheck } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
 import { CHECK_COLUMN_WIDTH, type ShownColumn } from './data-table-state'
@@ -230,7 +230,7 @@ export const DataTableRowLine = memo(function DataTableRowLine({
   const phoneReading: ViewProps = {
     accessibilityActions: listRowActions(isSelectable, canOpen, selectLabel),
     accessibilityLabel: readWholeRow(line, columns),
-    accessibilityState: { selected: isChosen },
+    'aria-selected': isChosen,
     onAccessibilityAction: handleAccessibilityAction,
   }
 
@@ -339,7 +339,6 @@ export function RowCheck({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: readSpokenCheck(checked) }}
       aria-checked={readSpokenCheck(checked)}
       onFocus={onFocus}
       onPress={handlePress}

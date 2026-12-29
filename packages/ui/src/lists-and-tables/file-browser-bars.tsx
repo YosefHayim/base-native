@@ -11,7 +11,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon, type IconName } from '../icons/icon'
@@ -23,6 +22,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '../overlays/dropdown-menu'
+import { Text } from '../words-and-labels/text'
 import type { FileLayout } from './file-browser-entry'
 import type { BrowserEntry, FileOrder } from './file-browser-rules'
 import type { FileBrowserAllWords } from './file-browser-words'
@@ -394,7 +394,7 @@ function OrderButton({ choice, order, onPress }: OrderButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn }}
+      aria-selected={isOn}
       aria-pressed={isOn}
       onPress={changeOrder}
       style={pickLook}
@@ -430,7 +430,7 @@ function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn }}
+      aria-selected={isOn}
       onPress={onPress}
       style={pickLook}
     >

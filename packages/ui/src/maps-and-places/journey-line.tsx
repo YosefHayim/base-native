@@ -4,16 +4,16 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   formatClockTime,
   type JourneyRoute,
@@ -128,22 +128,15 @@ function Status({
     time,
     delay,
   })
-  const spokenValue = {
-    min: 0,
-    max: route.servedCount,
-    now: route.passedCount,
-    text: sentence,
-  }
 
   return (
     <View
       accessibilityLabel={label}
-      accessibilityValue={spokenValue}
       accessible
       aria-label={label}
-      aria-valuemax={spokenValue.max}
-      aria-valuemin={spokenValue.min}
-      aria-valuenow={spokenValue.now}
+      aria-valuemax={route.servedCount}
+      aria-valuemin={0}
+      aria-valuenow={route.passedCount}
       aria-valuetext={sentence}
       role="progressbar"
       style={looks.status}

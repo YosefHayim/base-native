@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { CalendarEvent, EventSource } from './event-calendar-times'
 
 interface EventSourcesProps {
@@ -43,7 +43,7 @@ export function EventSources({
           <Pressable
             accessibilityLabel={name}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: isShown }}
+            aria-checked={isShown}
             hitSlop={{ top: 6, bottom: 6 }}
             key={name}
             onPress={toggle}

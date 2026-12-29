@@ -2,8 +2,8 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 
 export type TypewriterSize = 'sm' | 'md' | 'lg'
 export type TypewriterVariant = 'default' | 'muted'
@@ -67,21 +67,32 @@ function TypedLines({
   const isAtEnd = isStandingStill && isLooping == false
   const pauseMilliseconds = pickPause({ step, plan, lettersPerSecond })
 
+  const typeOnFrom = useEffectEvent(function typeOnFrom(
+    lastStep: TypingStep,
+    passedMilliseconds: number,
+  ) {
+    setStep(
+      typeFor({ step: lastStep, plan, lettersPerSecond, passedMilliseconds }),
+    )
+  })
+
   useEffect(
     function typeNextLetter() {
       if (isStandingStill) {
         return
       }
 
-      const nextLetter = setTimeout(function showNextLetter() {
-        setStep(moveOn(step, { letterCounts, isLooping }))
+      const startedAt = Date.now()
+
+      const nextLetter = setTimeout(function showNextLetters() {
+        typeOnFrom(step, Date.now() - startedAt)
       }, pauseMilliseconds)
 
       return function stopTyping() {
         clearTimeout(nextLetter)
       }
     },
-    [isLooping, isStandingStill, letterCounts, pauseMilliseconds, step],
+    [isStandingStill, pauseMilliseconds, step],
   )
 
   const tellTheEnd = useEffectEvent(function tellTheEnd() {
@@ -370,6 +381,36 @@ function pickPause({ step, plan, lettersPerSecond }: PauseChoice): number {
   }
 
   return letterMilliseconds
+}
+
+interface TypingTime extends PauseChoice {
+  passedMilliseconds: number
+}
+
+// A busy phone comes back late. Then every letter that is due by now appears at
+// once, so a text doesn't take longer on a slow phone.
+export function typeFor({
+  step,
+  plan,
+  lettersPerSecond,
+  passedMilliseconds,
+}: TypingTime): TypingStep {
+  let shownStep = moveOn(step, plan)
+  let millisecondsLeft =
+    passedMilliseconds - pickPause({ step, plan, lettersPerSecond })
+
+  while (isLastStep(shownStep, plan) == false) {
+    const pause = pickPause({ step: shownStep, plan, lettersPerSecond })
+
+    if (pause > millisecondsLeft) {
+      return shownStep
+    }
+
+    millisecondsLeft -= pause
+    shownStep = moveOn(shownStep, plan)
+  }
+
+  return shownStep
 }
 
 interface LineOnScreen {

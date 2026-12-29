@@ -2,7 +2,6 @@ import { memo, useContext } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import type { ListBlock, ListItem, MarkdownBlock } from './markdown-blocks'
 import { MarkdownCode } from './markdown-code-box'
@@ -14,6 +13,7 @@ import {
 } from './markdown-reading'
 import { MarkdownTable } from './markdown-table'
 import { readPhrases } from './markdown-words'
+import { Text } from './text'
 
 interface MarkdownBlocksProps {
   blocks: readonly MarkdownBlock[]
@@ -252,7 +252,7 @@ function TaskBox({ item }: { item: ListItem }) {
     <Pressable
       accessibilityLabel={readTaskWords(item)}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: isDone, disabled: !canChangeTasks }}
+      aria-disabled={canChangeTasks == false}
       aria-checked={isDone}
       disabled={canChangeTasks == false}
       hitSlop={TASK_BOX_TOUCH_ROOM}

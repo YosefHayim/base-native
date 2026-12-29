@@ -7,9 +7,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Skeleton } from '../feedback/skeleton'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import { CalendarCell } from './calendar-cell'
 import { type TimeFormat, writeTime } from './time-picker-words'
 import {
@@ -185,7 +185,7 @@ export function TimeSlotsWaiting({ words }: { words: TimeSlotsWords }) {
   return (
     <View
       accessibilityLabel={words.loading}
-      accessibilityState={{ busy: true }}
+      aria-busy={true}
       accessible
       role="status"
       style={looks.parts}

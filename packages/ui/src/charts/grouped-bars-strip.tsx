@@ -6,15 +6,16 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { CHANGE_MILLISECONDS, glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { writeBox } from './chart-boxes'
 import type { SeriesAmounts } from './chart-scale'
 import { listStacks, readBarsRange } from './grouped-bars-places'
@@ -177,6 +178,14 @@ export function GroupedBarsStrip({
     setIsDragged(false)
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: takeTouch,
+    onStart: startDrag,
+    onMove: followFinger,
+    onEnd: endDrag,
+    onLose: endDrag,
+  })
+
   function drawGrip({ part, name, slot, written }: GripProps) {
     function step(moved: number) {
       changeSpan(moveSpan({ span, part, moved, slotCount }))
@@ -206,7 +215,7 @@ export function GroupedBarsStrip({
       <View
         accessibilityActions={READING_ACTIONS}
         accessibilityLabel={name}
-        accessibilityValue={describeSpokenPlace({
+        {...describeSpokenPlace({
           place: slot,
           placeCount: slotCount,
           words: written,
@@ -234,64 +243,57 @@ export function GroupedBarsStrip({
   const frameWidth = Animated.subtract(endPlace, startPlace)
 
   return (
-    <View
-      onMoveShouldSetResponder={takeTouch}
-      onResponderGrant={startDrag}
-      onResponderMove={followFinger}
-      onResponderRelease={endDrag}
-      onResponderTerminate={endDrag}
-      onResponderTerminationRequest={keepTouch}
-      onStartShouldSetResponder={takeTouch}
-      style={[looks.strip, { width }]}
-    >
-      <View aria-hidden={true} style={[looks.bars, looks.quietBars]}>
-        <StripBars
-          color={design.mutedForeground}
-          isRightToLeft={isRightToLeft}
-          path={barsPath}
-          width={width}
-        />
-      </View>
-
-      <Animated.View
-        pointerEvents={FRAME_TOUCHES}
-        style={[looks.frame, { start: startPlace, width: frameWidth }]}
-      >
-        <View aria-hidden={true} style={looks.lens}>
-          <Animated.View
-            style={[
-              looks.shownBars,
-              { width, start: Animated.multiply(startPlace, -1) },
-            ]}
-          >
-            <StripBars
-              color={design.primaryInk}
-              isRightToLeft={isRightToLeft}
-              path={barsPath}
-              width={width}
-            />
-          </Animated.View>
+    <View {...frameTouches}>
+      <View {...pictureTouches} style={[looks.strip, { width }]}>
+        <View aria-hidden={true} style={[looks.bars, looks.quietBars]}>
+          <StripBars
+            color={design.mutedForeground}
+            isRightToLeft={isRightToLeft}
+            path={barsPath}
+            width={width}
+          />
         </View>
 
-        {drawGrip({
-          part: 'both',
-          name: words.span,
-          slot: span.first,
-          written: `${firstLabel} - ${lastLabel}`,
-        })}
-        {drawGrip({
-          part: 'first',
-          name: words.spanStart,
-          slot: span.first,
-          written: firstLabel,
-        })}
-        {drawGrip({
-          part: 'last',
-          name: words.spanEnd,
-          slot: span.last,
-          written: lastLabel,
-        })}
-      </Animated.View>
+        <Animated.View
+          pointerEvents={FRAME_TOUCHES}
+          style={[looks.frame, { start: startPlace, width: frameWidth }]}
+        >
+          <View aria-hidden={true} style={looks.lens}>
+            <Animated.View
+              style={[
+                looks.shownBars,
+                { width, start: Animated.multiply(startPlace, -1) },
+              ]}
+            >
+              <StripBars
+                color={design.primaryInk}
+                isRightToLeft={isRightToLeft}
+                path={barsPath}
+                width={width}
+              />
+            </Animated.View>
+          </View>
+
+          {drawGrip({
+            part: 'both',
+            name: words.span,
+            slot: span.first,
+            written: `${firstLabel} - ${lastLabel}`,
+          })}
+          {drawGrip({
+            part: 'first',
+            name: words.spanStart,
+            slot: span.first,
+            written: firstLabel,
+          })}
+          {drawGrip({
+            part: 'last',
+            name: words.spanEnd,
+            slot: span.last,
+            written: lastLabel,
+          })}
+        </Animated.View>
+      </View>
     </View>
   )
 }
@@ -321,10 +323,6 @@ const mirror = StyleSheet.create({
 
 function takeTouch() {
   return true
-}
-
-function keepTouch() {
-  return false
 }
 
 interface StripRequest {

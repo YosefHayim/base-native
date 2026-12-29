@@ -15,19 +15,19 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   type View,
   type ViewStyle,
 } from 'react-native'
+import { readButtonTouch } from '../buttons/button-touch'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { readButtonTouch } from './button-touch'
+import { Text } from '../words-and-labels/text'
 import { type SpreadPlace, ToggleSpread } from './toggle-spread'
 
 type ToggleVariant = 'default' | 'outline'
@@ -205,7 +205,7 @@ export function Toggle({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole={pickToggleRole()}
-        accessibilityState={describeState(disabled, shownPressed)}
+        {...describeState(disabled, shownPressed)}
         aria-pressed={shownPressed}
         disabled={disabled}
         onPress={handlePress}
@@ -246,10 +246,10 @@ function pickToggleRole(): AccessibilityRole {
 // And "selected" isn't allowed for a button there.
 function describeState(disabled: boolean, isPressed: boolean) {
   if (Platform.OS == 'web') {
-    return { disabled }
+    return { 'aria-disabled': disabled }
   }
 
-  return { disabled, selected: isPressed }
+  return { 'aria-disabled': disabled, 'aria-selected': isPressed }
 }
 
 function describeLooks(design: Design) {

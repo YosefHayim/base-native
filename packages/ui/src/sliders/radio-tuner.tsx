@@ -9,19 +9,20 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   findNearestStation,
   findTunedStation,
@@ -254,7 +255,6 @@ function Tuner({
     // Where the finger has pulled the scale to, before any station holds it.
     pulledPosition: position,
     startX: 0,
-    startY: 0,
     lastX: 0,
     lastTime: 0,
     speed: 0,
@@ -383,12 +383,11 @@ function Tuner({
   }
 
   function grab(event: GestureResponderEvent) {
-    const { pageX, pageY, timestamp } = event.nativeEvent
+    const { pageX, timestamp } = event.nativeEvent
 
     drag.current = {
       pulledPosition: position,
       startX: pageX,
-      startY: pageY,
       lastX: pageX,
       lastTime: timestamp,
       speed: 0,
@@ -434,7 +433,7 @@ function Tuner({
   }
 
   function release(event: GestureResponderEvent) {
-    const { pageX, pageY, locationX, timestamp } = event.nativeEvent
+    const { pageX, locationX, timestamp } = event.nativeEvent
 
     if (disabled) {
       takeBack()
@@ -458,12 +457,6 @@ function Tuner({
       const restOfTheWay = readScaleWay(lastMove + carriedRight)
 
       runTo(findRest(drag.current.pulledPosition - restOfTheWay))
-      return
-    }
-
-    // A finger that slid up or down was no press.
-    if (Math.abs(pageY - drag.current.startY) >= SHORTEST_PULL) {
-      takeBack()
       return
     }
 
@@ -497,10 +490,13 @@ function Tuner({
     setMotion('still')
   }
 
-  // Until the strip follows, the finger may still belong to the scrolling page.
-  function mayTakeTouch() {
-    return Platform.OS != 'web' && drag.current.isFollowing == false
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canPull,
+    onStart: grab,
+    onMove: pull,
+    onEnd: release,
+    onLose: takeBack,
+  })
 
   function moveBy(stops: number) {
     if (disabled) {
@@ -578,10 +574,15 @@ function Tuner({
     const text = describeTuned()
 
     if (Platform.OS == 'web') {
-      return { min, max, now: tunedPosition ?? position, text }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': tunedPosition ?? position,
+        'aria-valuetext': text,
+      }
     }
 
-    return { text }
+    return { 'aria-valuetext': text }
   }
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -599,43 +600,40 @@ function Tuner({
   const mark = formatMark(settleOnStep(position, scale))
 
   return (
-    <View
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={describeForScreenReader()}
-      accessible={true}
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      onResponderGrant={grab}
-      onResponderMove={pull}
-      onResponderRelease={release}
-      onResponderTerminate={takeBack}
-      onResponderTerminationRequest={mayTakeTouch}
-      onStartShouldSetResponder={canPull}
-      style={[looks.window, disabled && looks.disabled, style]}
-      tabIndex={0}
-    >
-      <View aria-hidden={true} onLayout={rememberWidth} style={looks.inside}>
-        <TunerLamp signal={readLampPower()} />
-        <TunerReadout
-          hasNumbersOnly={hasNumbersOnly}
-          mark={mark}
-          position={position}
-          stations={stations}
-          step={step}
-          unitLabel={unitLabel}
-        />
-        <TunerStrip
-          formatMark={formatMark}
-          isRightToLeft={isRightToLeft}
-          majorEvery={majorEvery}
-          position={position}
-          scale={scale}
-          stations={stations}
-          width={width}
-        />
+    <View {...frameTouches} style={[looks.frame, style]}>
+      <View
+        {...pictureTouches}
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={label}
+        accessibilityRole="adjustable"
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
+        accessible={true}
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        style={[looks.window, disabled && looks.disabled]}
+        tabIndex={0}
+      >
+        <View aria-hidden={true} onLayout={rememberWidth} style={looks.inside}>
+          <TunerLamp signal={readLampPower()} />
+          <TunerReadout
+            hasNumbersOnly={hasNumbersOnly}
+            mark={mark}
+            position={position}
+            stations={stations}
+            step={step}
+            unitLabel={unitLabel}
+          />
+          <TunerStrip
+            formatMark={formatMark}
+            isRightToLeft={isRightToLeft}
+            majorEvery={majorEvery}
+            position={position}
+            scale={scale}
+            stations={stations}
+            width={width}
+          />
+        </View>
       </View>
     </View>
   )
@@ -735,8 +733,10 @@ function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    window: {
+    frame: {
       alignSelf: 'stretch',
+    },
+    window: {
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',

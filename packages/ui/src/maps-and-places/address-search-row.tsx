@@ -9,10 +9,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { Spinner } from '../feedback/spinner'
 import { Icon, type IconName } from '../icons/icon'
 import { HighlightText } from '../words-and-labels/highlight-text'
+import { Text } from '../words-and-labels/text'
 
 export type AddressRowElement = ComponentRef<typeof Pressable>
 
@@ -93,7 +93,8 @@ export function AddressSearchRow({
     <Pressable
       accessibilityLabel={spokenParts.join(', ')}
       accessibilityRole="button"
-      accessibilityState={{ busy: isBusy, disabled: isOutdated }}
+      aria-busy={isBusy}
+      aria-disabled={isOutdated}
       disabled={isOutdated}
       ref={keep}
       style={pickRowLook}

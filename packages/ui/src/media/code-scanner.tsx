@@ -12,7 +12,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -20,13 +19,14 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   drawBrackets,
   drawOutline,
@@ -377,7 +377,6 @@ function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="switch"
-      accessibilityState={{ checked: isOn }}
       aria-checked={isOn}
       onPress={onPress}
       style={pickLook}

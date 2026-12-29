@@ -25,10 +25,11 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   BAND_WIDTH,
   DayRingDrawing,
@@ -296,7 +297,7 @@ export function DayRing({
     const grip = readGrip({ across, down })
 
     if (grip == null) {
-      return
+      return false
     }
 
     drag.current = {
@@ -310,6 +311,8 @@ export function DayRing({
     }
 
     setHeldGrip(grip)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {
@@ -433,10 +436,15 @@ function Handle({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
-      return { min: 0, max: DAY_MINUTES - 1, now: minute, text: words }
+      return {
+        'aria-valuemin': 0,
+        'aria-valuemax': DAY_MINUTES - 1,
+        'aria-valuenow': minute,
+        'aria-valuetext': words,
+      }
     }
 
-    return { text: words }
+    return { 'aria-valuetext': words }
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -468,8 +476,8 @@ function Handle({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeForScreenReader()}
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

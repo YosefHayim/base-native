@@ -16,13 +16,13 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import { drawInsideRing } from '../design/inside-ring'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
 import { MovingMarker } from '../motion/moving-marker'
 import { readRestingGoal } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { CalendarCell } from './calendar-cell'
 import {
   DAY_GAP,
@@ -284,7 +284,7 @@ export function TimeSlotsDays({
             <Pressable
               accessibilityLabel={words.previousDays}
               accessibilityRole="button"
-              accessibilityState={{ disabled: canGoBack == false }}
+              aria-disabled={canGoBack == false}
               disabled={canGoBack == false}
               onPress={function goBack() {
                 showDays(-1)
@@ -296,7 +296,7 @@ export function TimeSlotsDays({
             <Pressable
               accessibilityLabel={words.nextDays}
               accessibilityRole="button"
-              accessibilityState={{ disabled: canGoOn == false }}
+              aria-disabled={canGoOn == false}
               disabled={canGoOn == false}
               onPress={function goOn() {
                 showDays(1)

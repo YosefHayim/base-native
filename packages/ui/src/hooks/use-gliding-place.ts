@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
+import { Animated } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from './use-animated-value'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface Glide {

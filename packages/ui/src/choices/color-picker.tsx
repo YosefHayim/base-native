@@ -10,10 +10,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Slider } from '../sliders/slider'
+import { Text } from '../words-and-labels/text'
 
 export interface ColorSwatch extends ColorChannels {
   name: string
@@ -245,7 +245,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
     <Pressable
       accessibilityLabel={choice.label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isSelected }}
+      aria-selected={isSelected}
       onPress={handleFormatPress}
       style={[looks.formatChoice, formatLook]}
     >
@@ -309,7 +309,7 @@ function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
     <Pressable
       accessibilityLabel={swatch.name}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      aria-selected={isChosen}
       hitSlop={design.actionGap / 2}
       onPress={handleSwatchPress}
       style={[looks.swatch, frame, { backgroundColor: swatchColor }]}

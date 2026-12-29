@@ -247,10 +247,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Every copied control fits a new Expo 58 app
+      - name: Install Playwright Chromium
+        working-directory: apps/preview
+        run: pnpm exec playwright install --only-shell chromium
+
+      - name: Make a new Expo 58 app with every component
         run: |
           npm pack ./packages/ui --pack-destination "$RUNNER_TEMP"
-          control_names=$(node -p "Object.keys(require('./packages/ui/package.json').exports).map((path) => path.replace('./', '')).join('\n')")
+          control_names=$(node -p "Object.keys(require('./packages/ui/package.json').exports).map((path) => path.replace('./', '')).join(' ')")
 
           cd "$RUNNER_TEMP"
           npm pack expo-template-blank-typescript@58.0.41
@@ -258,15 +262,41 @@ jobs:
           tar -xzf expo-template-blank-typescript-58.0.41.tgz -C expo-app --strip-components=1
 
           cd expo-app
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/touchmade-*.tgz
+          # The versions of Expo 58. The players of the website need the last two.
+          npm install --no-audit --no-fund --save-exact \
+            "$RUNNER_TEMP"/touchmade-*.tgz react-native-svg@15.16.0 \
+            react-dom@19.3.0 react-native-web@0.21.4 \
+            expo-audio@58.0.12 expo-video@58.0.14
+          ./node_modules/.bin/touchmade add $control_names > /dev/null
 
-          for control_name in $control_names; do
-            ./node_modules/.bin/touchmade add "$control_name" > /dev/null
-          done
+      # A second app also has the website's showcases, so the types of the first
+      # one are those of the kit alone.
+      - name: Its types are right, and it is built for the browser
+        run: |
+          mkdir "$RUNNER_TEMP/browser-app"
+          cp -r --link "$RUNNER_TEMP/expo-app/node_modules" "$RUNNER_TEMP/browser-app"
+          cd "$RUNNER_TEMP/expo-app"
+          cp -r app.json assets components index.ts package.json ../browser-app
+          node "$GITHUB_WORKSPACE/apps/preview/new-app/fill-new-app.mjs" ../browser-app
 
-          npx --no-install tsc --noEmit
-          # Once more as in an app with Expo Router, which has these web types.
-          npx --no-install tsc --noEmit --types expo/types
+          # The three don't need each other, so they run at the same time.
+          npx --no-install tsc --noEmit &
+          types=$!
+          # As in an app with Expo Router, which has these web types.
+          npx --no-install tsc --noEmit --types expo/types &
+          web_types=$!
+
+          cd ../browser-app
+          npx --no-install expo export --platform web
+
+          wait $types
+          wait $web_types
+
+      - name: The browser shows every component
+        working-directory: apps/preview
+        env:
+          NEW_APP: ${{ runner.temp }}/browser-app
+        run: pnpm exec vitest run --config new-app/vitest.config.mts
 
   # The one check that a pull request needs. A job that was skipped or stopped
   # counts as failed. Only the jobs of the kit may be skipped, for texts alone.

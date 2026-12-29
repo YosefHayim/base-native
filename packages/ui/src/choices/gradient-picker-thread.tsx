@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { Icon } from '../icons/icon'
 import {
@@ -173,6 +174,8 @@ export function Bead({
 
     start.current = { x: pageX, y: pageY }
     onChoose(bead.id)
+
+    return KEEP_FINGER
   }
 
   function carry(event: GestureResponderEvent) {
@@ -228,13 +231,12 @@ export function Bead({
       ]}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityState={{ selected: isChosen, disabled }}
-      accessibilityValue={{
-        min: 0,
-        max: 100,
-        now: percent,
-        text: `${percent}%`,
-      }}
+      aria-selected={isChosen}
+      aria-disabled={disabled}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      aria-valuetext={`${percent}%`}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onFocus={choose}

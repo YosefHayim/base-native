@@ -11,8 +11,8 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   findClosestTime,
   listAllowedTimes,
@@ -169,7 +169,7 @@ function TypedTimeField({
       <View style={pickFieldLook(state, looks)}>
         <TextInput
           accessibilityLabel={label}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           aria-invalid={isInvalid}
           autoCapitalize="none"
           autoCorrect={false}
@@ -191,7 +191,8 @@ function TypedTimeField({
         <Pressable
           accessibilityLabel={`${label}: ${words.open}`}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: isOpen }}
+          aria-disabled={disabled}
+          aria-expanded={isOpen}
           disabled={disabled}
           onPress={onOpenPress}
           style={looks.clockButton}
@@ -241,8 +242,9 @@ function PressedTimeField({
       accessibilityHint={words.open}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityState={{ disabled, expanded: isOpen }}
-      accessibilityValue={{ text: shownTime }}
+      aria-disabled={disabled}
+      aria-expanded={isOpen}
+      aria-valuetext={shownTime}
       disabled={disabled}
       onAccessibilityAction={handleAccessibilityAction}
       onPress={onOpenPress}

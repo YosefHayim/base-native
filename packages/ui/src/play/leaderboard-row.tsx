@@ -4,10 +4,10 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { useGlidingPlace } from '../hooks/use-gliding-place'
 import { MovingNumber } from '../motion/moving-number'
 import { Avatar } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
 
 interface PlayerLineProps {

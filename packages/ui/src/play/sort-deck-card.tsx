@@ -12,17 +12,18 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
+import { Text } from '../words-and-labels/text'
 import {
   readThrownSide,
   type SortDeckSide,
@@ -187,14 +188,15 @@ export function SortDeckCard({
     return isTop && disabled == false
   }
 
-  // Without an up side, a finger moving up or down is scrolling the page.
-  function mayScrollInstead() {
-    const { start, latest } = finger.current
-    const movedDown = Math.abs(latest.pageY - start.pageY)
-    const movedSideways = Math.abs(latest.pageX - start.pageX)
-
-    return sides.up == null && movedDown > movedSideways
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    // Without an up side, a finger moving up or down is scrolling the page.
+    alsoGoesUpOrDown: sides.up != null,
+    canStart: canTake,
+    onStart: takeHold,
+    onMove: follow,
+    onEnd: letGo,
+    onLose: giveBack,
+  })
 
   let turnDirection = 1
 
@@ -303,6 +305,7 @@ export function SortDeckCard({
       importantForAccessibility={pickImportance(isTop == false)}
       pointerEvents={pickPointerEvents(isTop)}
       style={[looks.slot, layerStyle, depthStyle]}
+      {...frameTouches}
     >
       <Animated.View
         style={[
@@ -311,12 +314,7 @@ export function SortDeckCard({
           isTop && sides.up == null && SCROLL_LOOK,
           flightStyle,
         ]}
-        onResponderGrant={takeHold}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onResponderTerminate={giveBack}
-        onResponderTerminationRequest={mayScrollInstead}
-        onStartShouldSetResponder={canTake}
+        {...pictureTouches}
       >
         <View
           pointerEvents="none"

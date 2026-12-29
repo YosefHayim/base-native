@@ -17,12 +17,12 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { type DrawnPerson, PersonDrawing } from '../people/person-drawing'
+import { Text } from '../words-and-labels/text'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
 
@@ -425,7 +425,8 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
     <Pressable
       accessibilityLabel={spokenName}
       accessibilityRole="button"
-      accessibilityState={{ busy: state == 'sending', disabled: isSent }}
+      aria-busy={state == 'sending'}
+      aria-disabled={isSent}
       onPress={onPress}
       style={pickTileLook}
     >

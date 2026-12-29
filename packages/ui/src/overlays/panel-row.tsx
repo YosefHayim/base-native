@@ -18,8 +18,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRowHeight } from '../hooks/use-row-height'
+import { Text } from '../words-and-labels/text'
 import { SharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
 import { describePanelLooks } from './panel-looks'
@@ -92,12 +92,9 @@ export function PanelRow({
   return (
     <Pressable
       accessibilityRole={pickPhoneRole(role)}
-      accessibilityState={{
-        disabled,
-        expanded: isExpanded,
-        ...describeChoice(role, isChosen),
-        ...describeCurrentPage(isCurrentPage),
-      }}
+      aria-disabled={disabled}
+      {...describeChoice(role, isChosen)}
+      {...describeCurrentPage(isCurrentPage)}
       aria-current={isCurrentPage && 'page'}
       aria-expanded={isExpanded}
       aria-haspopup={pickPopup(isExpanded)}
@@ -160,10 +157,10 @@ function describeChoice(
   }
 
   if (role == 'option') {
-    return { selected: isChosen == true }
+    return { 'aria-selected': isChosen == true }
   }
 
-  return { checked: isChosen }
+  return { 'aria-checked': isChosen }
 }
 
 // A browser hears it from aria-current. A phone knows only selected.
@@ -172,7 +169,7 @@ function describeCurrentPage(isCurrentPage: boolean) {
     return {}
   }
 
-  return { selected: true }
+  return { 'aria-selected': true }
 }
 
 function pickPopup(isExpanded: boolean | undefined) {

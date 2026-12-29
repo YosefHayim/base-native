@@ -1,14 +1,9 @@
 import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 
 export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'

@@ -3,8 +3,8 @@ import { expect, screen, waitFor } from 'storybook/test'
 import { Metric } from 'touchmade/metric'
 
 import copy from '@/copy/metric.json'
-import { MetricExamples } from '@/examples/lists-and-tables/metric-examples'
-import { MetricShowcase } from '@/examples/lists-and-tables/metric-showcase'
+import { MetricExamples } from '@/examples/charts/metric-examples'
+import { MetricShowcase } from '@/examples/charts/metric-showcase'
 
 import { holdMovements } from '@/stories/steps/held-movements'
 

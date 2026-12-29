@@ -11,9 +11,9 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   putLink,
   putPicture,
@@ -341,7 +341,8 @@ function EditorButton({ name }: EditorButtonProps) {
     <Pressable
       accessibilityLabel={share.words[name]}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled, selected: isActive }}
+      aria-disabled={isDisabled}
+      aria-selected={isActive}
       aria-pressed={isActive}
       disabled={isDisabled}
       style={looks.button}

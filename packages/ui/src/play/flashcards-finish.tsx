@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { Flashcard } from './flashcards-card'
 import {
   countMisses,

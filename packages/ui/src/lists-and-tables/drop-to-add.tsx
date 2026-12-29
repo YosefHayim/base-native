@@ -30,8 +30,8 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useBackButton } from '../hooks/use-back-button'
@@ -42,6 +42,7 @@ import { useTellWhileLifted } from '../hooks/use-tell-while-lifted'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { focusOn } from '../navigation/menu-button-focus'
+import { Text } from '../words-and-labels/text'
 import { DropToAddRow, PLUS_SIZE, type PlusEdges } from './drop-to-add-row'
 import {
   findGapIndex,
@@ -432,8 +433,7 @@ export function DropToAdd<Item extends DropToAddItem>({
 
     drag.current = { pageX, pageY, hasMoved: false }
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function carryPlus(event: GestureResponderEvent) {
@@ -722,7 +722,7 @@ export function DropToAdd<Item extends DropToAddItem>({
             accessibilityHint={spokenHint}
             accessibilityLabel={words.add}
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             accessible
             onAccessibilityAction={handleAction}
             onKeyDown={handleKeyDown}

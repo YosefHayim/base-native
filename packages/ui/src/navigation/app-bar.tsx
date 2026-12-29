@@ -3,17 +3,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 // A phone app bar is taller than a button.
 const appBarHeight = 56
@@ -94,7 +94,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     <Pressable
       accessibilityLabel={command.label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: command.disabled }}
+      aria-disabled={command.disabled}
       disabled={command.disabled}
       onPress={handlePress}
       onPressIn={handlePressIn}

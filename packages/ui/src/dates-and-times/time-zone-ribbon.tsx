@@ -7,7 +7,6 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -15,13 +14,15 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
 import {
   dragRibbon,
@@ -294,10 +295,13 @@ export function TimeZoneRibbon({
     setIsDragging(false)
   }
 
-  // Until the finger moves sideways, the page may still take it to scroll.
-  function canPageTakeTouch() {
-    return drag.current?.hasMoved != true
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: finishDrag,
+    onLose: stopDrag,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const nextValue = readKeyedValue({
@@ -365,48 +369,43 @@ export function TimeZoneRibbon({
   })
 
   return (
-    <View
-      accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={words.time}
-      accessibilityRole="adjustable"
-      accessibilityState={{ disabled }}
-      accessibilityValue={{
-        min: 0,
-        max: readLastStep(step),
-        now: value,
-        text: describeTimes(shownCities, words.everyoneAtWork),
-      }}
-      accessible
-      onAccessibilityAction={handleAccessibilityAction}
-      onKeyDown={handleKeyDown}
-      onLayout={rememberWidth}
-      onResponderGrant={startDrag}
-      onResponderMove={followDrag}
-      onResponderRelease={finishDrag}
-      onResponderTerminate={stopDrag}
-      onResponderTerminationRequest={canPageTakeTouch}
-      onStartShouldSetResponder={canDrag}
-      style={[looks.frame, disabled && looks.disabled, style]}
-      tabIndex={pickTabIndex(disabled)}
-    >
-      <SharedBands cities={cities} dayWidth={dayWidth} slide={slide} />
+    <View style={style} {...frameTouches}>
+      <View
+        accessibilityActions={ADJUST_ACTIONS}
+        accessibilityLabel={words.time}
+        accessibilityRole="adjustable"
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={readLastStep(step)}
+        aria-valuenow={value}
+        aria-valuetext={describeTimes(shownCities, words.everyoneAtWork)}
+        accessible
+        onAccessibilityAction={handleAccessibilityAction}
+        onKeyDown={handleKeyDown}
+        onLayout={rememberWidth}
+        style={[looks.frame, disabled && looks.disabled]}
+        tabIndex={pickTabIndex(disabled)}
+        {...pictureTouches}
+      >
+        <SharedBands cities={cities} dayWidth={dayWidth} slide={slide} />
 
-      {shownCities.map(function showCityRow(shownCity) {
-        return (
-          <CityRow
-            {...shownCity}
-            dayWidth={dayWidth}
-            homeCity={homeCity}
-            hourCycle={hourCycle}
-            key={shownCity.city.name}
-            slide={slide}
-            value={value}
-          />
-        )
-      })}
+        {shownCities.map(function showCityRow(shownCity) {
+          return (
+            <CityRow
+              {...shownCity}
+              dayWidth={dayWidth}
+              homeCity={homeCity}
+              hourCycle={hourCycle}
+              key={shownCity.city.name}
+              slide={slide}
+              value={value}
+            />
+          )
+        })}
 
-      <View style={looks.line}>
-        <View style={looks.lineHead} />
+        <View style={looks.line}>
+          <View style={looks.lineHead} />
+        </View>
       </View>
     </View>
   )

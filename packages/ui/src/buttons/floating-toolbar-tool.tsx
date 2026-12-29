@@ -7,9 +7,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import type { MarkerChoices } from '../hooks/use-marker-choices'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   MORE_ROW_HEIGHT,
   PILL_PADDING,
@@ -91,7 +91,7 @@ export function RowTool({
     <Pressable
       accessibilityLabel={tool.label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       aria-expanded={isExpanded}
       aria-pressed={pickPressedState(tool, isChosen, isExpanded)}
       disabled={isDisabled}
@@ -133,7 +133,7 @@ export function MoreTool({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       aria-pressed={pickPressedState(tool, isChosen, undefined)}
       disabled={isDisabled}
       onFocus={function tellFocus() {

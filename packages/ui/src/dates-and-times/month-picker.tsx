@@ -10,11 +10,11 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { FloatingPanel } from '../overlays/floating-panel'
+import { Text } from '../words-and-labels/text'
 import type { CalendarSpan } from './calendar-days'
 import { MonthPickerPages } from './month-picker-pages'
 import { pickNextSpan, readFirstDay } from './month-picker-rules'
@@ -228,7 +228,8 @@ function MonthField({
       <Pressable
         accessibilityLabel={[label, spokenWords].filter(Boolean).join(', ')}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: isOpen }}
+        aria-disabled={disabled}
+        aria-expanded={isOpen}
         disabled={disabled}
         hitSlop={FIELD_TOUCH_MARGIN}
         onPress={toggle}

@@ -1,17 +1,11 @@
 import { type ReactNode, useLayoutEffect, useRef } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import type { EventTools } from './event-calendar-handle'
 import { DayNumber } from './event-calendar-hours'
 import { listEventsOfDay } from './event-calendar-places'
@@ -134,7 +128,7 @@ export function EventDayStrip({
           <Pressable
             accessibilityLabel={`${writer.longDay(day)}, ${words.events(eventCount)}`}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen }}
+            aria-selected={isChosen}
             key={day.getTime()}
             onPress={pressDay}
             style={[

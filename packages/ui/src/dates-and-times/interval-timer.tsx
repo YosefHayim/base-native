@@ -10,13 +10,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import type { NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { formatClockTime } from './candle-timer-clock'
 import { IntervalTimerBar } from './interval-timer-bar'
 import { IntervalTimerFace } from './interval-timer-face'
@@ -317,7 +317,7 @@ function RoundButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={function pickStyle({ pressed }) {

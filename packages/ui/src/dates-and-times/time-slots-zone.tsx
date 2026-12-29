@@ -2,13 +2,13 @@ import { useRef, useState } from 'react'
 import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
 import { ChevronDownMark } from '../icons/marks'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 import { type TimeFormat, writeTime } from './time-picker-words'
 import { placeSlots, type TimeSlot } from './time-slots-rules'
 import type { TimeSlotsWords } from './time-slots-words'
@@ -92,7 +92,7 @@ export function TimeSlotsZone({
     <View style={looks.place}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
         onPress={function open() {
           setIsOpen(isOpen == false)
         }}

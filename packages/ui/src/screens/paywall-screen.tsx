@@ -12,10 +12,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import type { PaywallPeriod } from './paywall-dates'
 import { PaywallPaymentLine } from './paywall-payment-line'
 import { PaywallPlanChoice } from './paywall-plan-choice'
@@ -285,7 +285,7 @@ function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       style={looks.link}
       onPress={onPress}

@@ -10,10 +10,10 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 import { englishHelpScreenWords, type HelpWords } from './help-screen-words'
 import {
   findQuestions,
@@ -318,7 +318,6 @@ function Question({
       <Pressable
         accessibilityLabel={spokenQuestion}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         style={pickRowLook}
         onPress={function pressRow() {

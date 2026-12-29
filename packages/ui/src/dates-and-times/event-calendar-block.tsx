@@ -1,17 +1,11 @@
 import { useLayoutEffect } from 'react'
-import {
-  Animated,
-  Easing,
-  Platform,
-  StyleSheet,
-  useAnimatedValue,
-  View,
-} from 'react-native'
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { usePointedAt } from '../hooks/use-pointed-at'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { type EventTools, useEventHandle } from './event-calendar-handle'
 import type { PlacedPiece } from './event-calendar-places'
 import type { CarryHandle, CarryTouches } from './event-carry'

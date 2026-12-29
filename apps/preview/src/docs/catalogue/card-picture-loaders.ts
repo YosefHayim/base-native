@@ -1043,7 +1043,7 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
   },
   async '/components/bill-splitter'() {
     return (
-      await import('@/docs/card-pictures/sliders/bill-splitter-card-picture')
+      await import('@/docs/card-pictures/shop/bill-splitter-card-picture')
     ).BillSplitterCardPicture
   },
   async '/components/time-zone-ribbon'() {
@@ -1317,9 +1317,8 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     ).MessageScrollerCardPicture
   },
   async '/components/metric'() {
-    return (
-      await import('@/docs/card-pictures/lists-and-tables/metric-card-picture')
-    ).MetricCardPicture
+    return (await import('@/docs/card-pictures/charts/metric-card-picture'))
+      .MetricCardPicture
   },
   async '/components/mobile-app-store-buttons'() {
     return (
@@ -1399,9 +1398,8 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     ).PullToRefreshCardPicture
   },
   async '/components/qr-code'() {
-    return (
-      await import('@/docs/card-pictures/words-and-labels/qr-code-card-picture')
-    ).QrCodeCardPicture
+    return (await import('@/docs/card-pictures/media/qr-code-card-picture'))
+      .QrCodeCardPicture
   },
   async '/components/ripple-code'() {
     return (
@@ -1426,7 +1424,7 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
     ).RadioGroupCardPicture
   },
   async '/components/rating'() {
-    return (await import('@/docs/card-pictures/sliders/rating-card-picture'))
+    return (await import('@/docs/card-pictures/choices/rating-card-picture'))
       .RatingCardPicture
   },
   async '/components/resizable'() {
@@ -1776,12 +1774,12 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       .ToastCardPicture
   },
   async '/components/toggle'() {
-    return (await import('@/docs/card-pictures/buttons/toggle-card-picture'))
+    return (await import('@/docs/card-pictures/choices/toggle-card-picture'))
       .ToggleCardPicture
   },
   async '/components/toggle-group'() {
     return (
-      await import('@/docs/card-pictures/buttons/toggle-group-card-picture')
+      await import('@/docs/card-pictures/choices/toggle-group-card-picture')
     ).ToggleGroupCardPicture
   },
   async '/components/tooltip'() {

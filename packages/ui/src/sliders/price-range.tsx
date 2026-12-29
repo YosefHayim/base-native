@@ -8,7 +8,6 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,14 +17,16 @@ import { ChartShape } from '../charts/chart-shape'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { PriceField } from './price-range-fields'
 import {
   countInRange,
@@ -219,7 +220,6 @@ export function PriceRange({
     }
 
     setHeldPart(part)
-    follow(event)
   }
 
   function follow(event: GestureResponderEvent) {
@@ -245,6 +245,12 @@ export function PriceRange({
     changeRange(settleRange(start, movedPrice, scale))
   }
 
+  // A press never moved, so only here its handle comes to the finger.
+  function finish(event: GestureResponderEvent) {
+    follow(event)
+    letGo()
+  }
+
   function letGo() {
     fingerStart.current = null
     setHeldPart(null)
@@ -253,6 +259,14 @@ export function PriceRange({
   function canTakeTouch() {
     return disabled == false && railWidth > 0
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canTakeTouch,
+    onStart: grab,
+    onMove: follow,
+    onEnd: finish,
+    onLose: letGo,
+  })
 
   function stepHandle(handle: PriceHandle, steps: number) {
     let price = highest
@@ -327,73 +341,69 @@ export function PriceRange({
         )}
       </View>
 
-      <View
-        onLayout={measureRail}
-        onMoveShouldSetResponder={canTakeTouch}
-        onResponderGrant={grab}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onResponderTerminate={letGo}
-        onResponderTerminationRequest={keepTouch}
-        onStartShouldSetResponder={canTakeTouch}
-        style={[looks.touchArea, disabled && looks.disabled]}
-      >
-        {railWidth > 0 && (
-          <>
-            <View style={looks.plot}>
-              <View style={looks.otherBars}>{bars}</View>
-              <View style={looks.rail} />
+      <View {...frameTouches}>
+        <View
+          {...pictureTouches}
+          onLayout={measureRail}
+          style={[looks.touchArea, disabled && looks.disabled]}
+        >
+          {railWidth > 0 && (
+            <>
+              <View style={looks.plot}>
+                <View style={looks.otherBars}>{bars}</View>
+                <View style={looks.rail} />
 
-              <Animated.View
-                style={[
-                  looks.chosenPart,
-                  {
-                    width: chosenWidth,
-                    transform: [{ translateX: chosenStart }],
-                  },
-                ]}
-              >
                 <Animated.View
                   style={[
-                    looks.chosenBars,
+                    looks.chosenPart,
                     {
-                      width: railWidth,
-                      transform: [{ translateX: barsStart }],
+                      width: chosenWidth,
+                      transform: [{ translateX: chosenStart }],
                     },
                   ]}
                 >
-                  {bars}
+                  <Animated.View
+                    style={[
+                      looks.chosenBars,
+                      {
+                        width: railWidth,
+                        transform: [{ translateX: barsStart }],
+                      },
+                    ]}
+                  >
+                    {bars}
+                  </Animated.View>
+
+                  <View style={looks.chosenRail} />
                 </Animated.View>
+              </View>
 
-                <View style={looks.chosenRail} />
-              </Animated.View>
-            </View>
+              <RangeHandle
+                disabled={disabled}
+                handle="lowest"
+                held={heldPart == 'lowest' || heldPart == 'both'}
+                label={words.lowestPrice}
+                limits={[min, highest]}
+                onStep={stepHandle}
+                place={chosenStart}
+                price={lowest}
+                spokenPrice={formatValue(lowest)}
+              />
 
-            <RangeHandle
-              disabled={disabled}
-              handle="lowest"
-              held={heldPart == 'lowest' || heldPart == 'both'}
-              label={words.lowestPrice}
-              limits={[min, highest]}
-              onStep={stepHandle}
-              place={chosenStart}
-              price={lowest}
-              spokenPrice={formatValue(lowest)}
-            />
-
-            <RangeHandle
-              disabled={disabled}
-              handle="highest"
-              held={heldPart == 'highest' || heldPart == 'both'}
-              label={words.highestPrice}
-              limits={[lowest, max]}
-              onStep={stepHandle}
-              place={placeOnRail(highestShare)}
-              price={highest}
-              spokenPrice={writeHighest()}
-            />
-          </>
-        )}
+              <RangeHandle
+                disabled={disabled}
+                handle="highest"
+                held={heldPart == 'highest' || heldPart == 'both'}
+                label={words.highestPrice}
+                limits={[lowest, max]}
+                onStep={stepHandle}
+                place={placeOnRail(highestShare)}
+                price={highest}
+                spokenPrice={writeHighest()}
+              />
+            </>
+          )}
+        </View>
       </View>
 
       <View style={looks.fields}>
@@ -485,14 +495,14 @@ function RangeHandle({
       const [lowestAllowed, highestAllowed] = limits
 
       return {
-        min: lowestAllowed,
-        max: highestAllowed,
-        now: price,
-        text: spokenPrice,
+        'aria-valuemin': lowestAllowed,
+        'aria-valuemax': highestAllowed,
+        'aria-valuenow': price,
+        'aria-valuetext': spokenPrice,
       }
     }
 
-    return { text: spokenPrice }
+    return { 'aria-valuetext': spokenPrice }
   }
 
   function pickTabIndex() {
@@ -507,8 +517,8 @@ function RangeHandle({
     <Animated.View
       accessibilityActions={HANDLE_ACTIONS}
       accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      accessibilityValue={describeForScreenReader()}
+      aria-disabled={disabled}
+      {...describeForScreenReader()}
       accessible={true}
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}
@@ -568,10 +578,6 @@ function readKeySteps(key: string, isRightToLeft: boolean): number {
   }
 
   return 0
-}
-
-function keepTouch() {
-  return false
 }
 
 function describeLooks(design: Design) {

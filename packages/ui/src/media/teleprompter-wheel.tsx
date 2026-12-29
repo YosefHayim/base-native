@@ -21,6 +21,7 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -96,8 +97,7 @@ export function ThumbWheel({
     drag.current = { startPageY: event.nativeEvent.pageY, startValue: value }
     setHeldValue(value)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function roll(event: GestureResponderEvent) {
@@ -145,12 +145,10 @@ export function ThumbWheel({
       accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        min: scale.min,
-        max: scale.max,
-        now: value,
-        text: spokenValue,
-      }}
+      aria-valuemin={scale.min}
+      aria-valuemax={scale.max}
+      aria-valuenow={value}
+      aria-valuetext={spokenValue}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

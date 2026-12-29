@@ -13,6 +13,7 @@ import {
   type View,
 } from 'react-native'
 import { useVibration } from '../design/design-provider'
+import { keepFinger } from '../device/keep-finger'
 import {
   type AgendaEvent,
   type AgendaGrip,
@@ -405,9 +406,7 @@ export function useAgendaDrag({
 
       return true
     },
-    onResponderGrant: function stopNativeScrolling() {
-      return true
-    },
+    onResponderGrant: keepFinger,
     onResponderMove: follow,
     onResponderRelease: release,
     onResponderTerminate: letGo,

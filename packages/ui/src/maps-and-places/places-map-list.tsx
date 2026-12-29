@@ -11,7 +11,7 @@ import Svg, { Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import type { MapPlace } from './places-map-groups'
 
 export interface ShowAll {
@@ -128,7 +128,7 @@ function PlaceRow({ place, chosen, onChoose }: PlaceRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: chosen }}
+      aria-selected={chosen}
       onPress={handlePress}
       style={function pickStyle({ pressed }) {
         return [looks.row, (pressed || chosen) && looks.markedRow]

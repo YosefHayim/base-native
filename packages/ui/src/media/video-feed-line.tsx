@@ -6,16 +6,17 @@ import {
   type GestureResponderEvent,
   type KeyDownEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { keepShare, readScrubShare, writeClock } from './video-feed-rules'
 
 interface FilmLineProps {
@@ -102,8 +103,7 @@ export function FilmLine({
     setScrubShare(progress)
     onScrubbingChange(true)
 
-    // Tells Android that the feed may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function scrub(event: GestureResponderEvent) {
@@ -221,12 +221,10 @@ export function FilmLine({
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          min: 0,
-          max: 100,
-          now: Math.round(shownShare * 100),
-          text: writePlace(),
-        }}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(shownShare * 100)}
+        aria-valuetext={writePlace()}
         accessible={true}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

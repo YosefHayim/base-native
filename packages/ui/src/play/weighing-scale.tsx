@@ -11,7 +11,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -20,6 +19,7 @@ import {
   moveSpring,
   type Spring,
 } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { WeightBlock } from './weighing-scale-block'
 import {
   PAN_HEIGHT,

@@ -14,7 +14,6 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -24,6 +23,7 @@ import {
   ChevronRightMark,
   ChevronUpMark,
 } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import type { CellKeyboard } from './calendar-cell'
 import type { CalendarSpan } from './calendar-days'
 import { CalendarPageStack } from './calendar-page-stack'
@@ -255,7 +255,7 @@ export function MonthPickerPages({
           <Pressable
             accessibilityLabel={`${title}, ${hintAtTitle()}`}
             accessibilityRole="button"
-            accessibilityState={{ expanded: isInYears }}
+            aria-expanded={isInYears}
             onPress={changeView}
             ref={titleRef}
             style={pickTitleLook}
@@ -337,7 +337,7 @@ function TurnButton({ label, step, isDisabled, onTurn }: TurnButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={function turn() {
         onTurn(step)

@@ -113,7 +113,7 @@ export function HourChoice({
       accessibilityActions={CHOICE_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={describeHour(from, day, timeWords)}
+      {...describeHour(from, day, timeWords)}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}
@@ -133,10 +133,15 @@ function takeTouch() {
 
 function describeHour(minute: number, day: AgendaTimes, words: string) {
   if (Platform.OS == 'web') {
-    return { min: day.from, max: day.to, now: minute, text: words }
+    return {
+      'aria-valuemin': day.from,
+      'aria-valuemax': day.to,
+      'aria-valuenow': minute,
+      'aria-valuetext': words,
+    }
   }
 
-  return { text: words }
+  return { 'aria-valuetext': words }
 }
 
 const looks = StyleSheet.create({

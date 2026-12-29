@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
+import { Text, TextInput } from '../words-and-labels/text'
 import { listPieces, type MentionMessage } from './mention-input-rules'
 
 // React Native's styles leave out caretColor. React Native Web gives it to the
@@ -74,7 +74,7 @@ export function MentionField({
   const fieldProps: TextInputProps = {
     ...caretPlace,
     accessibilityLabel: label,
-    accessibilityState: { disabled },
+    'aria-disabled': disabled,
     editable: disabled == false,
     multiline: true,
     onBlur,

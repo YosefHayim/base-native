@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 interface PaywallPlanChoiceProps {
   name: string
@@ -35,7 +35,7 @@ export function PaywallPlanChoice({
       accessibilityHint={line}
       accessibilityLabel={`${name}, ${price} ${period}`}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-disabled={disabled}
       aria-checked={isChosen}
       disabled={disabled}
       style={[

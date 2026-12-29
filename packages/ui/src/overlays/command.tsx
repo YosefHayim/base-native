@@ -20,12 +20,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { SearchLine } from '../fields/search-line'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useSharedWords } from '../hooks/use-words'
 import { CloseMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { useModalRoom } from './modal-room'
 import { drawRowRing } from './panel-looks'
 import { WindowBackdrop } from './window-backdrop'
@@ -280,7 +280,7 @@ export function CommandInput({
 
   return (
     <SearchLine
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       autoFocus={startsInField}
       editable={disabled == false}
       placeholder={placeholder}
@@ -401,7 +401,8 @@ export function CommandItem({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled, selected: isHighlighted }}
+      aria-disabled={disabled}
+      aria-selected={isHighlighted}
       disabled={disabled}
       style={pickChoiceLook}
       onPress={handleChoicePress}

@@ -17,17 +17,17 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { FirstFrameRules } from '../device/first-frame-rules'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { focusFirstButton } from '../device/undo-focus'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { glideEase } from '../hooks/use-glide'
@@ -37,6 +37,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { SplitViewDivider } from './split-view-divider'
 import { giveFocusBack, readFocusedElement } from './split-view-focus'
 import {
@@ -454,6 +455,8 @@ function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
     event.preventDefault()
     start.current = event.nativeEvent.pageX
     latest.current = { share: 0, time: Date.now(), speed: 0 }
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

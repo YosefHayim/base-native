@@ -6,13 +6,23 @@
 
 ### How to update
 
-Nothing in your app changes until you ask for it. Commit first, then run the command for the components you use:
+Nothing in your app changes until you ask for it. Commit first, so that `git diff` shows you everything the commands do.
+
+**1. Move your files.** In version 3 every file lay directly in `components/ui`. Now they lie in folders, such as `buttons` and `charts`. Run this once in your app:
+
+```bash
+npx touchmade@latest move
+```
+
+It moves the files of Touchmade into their folders, with every line you changed, and corrects the imports that lead to them in your whole app. Your own files stay where they are, and a version you made for one platform, such as `button.ios.tsx`, moves along with its component. It lists every file it changed. At the end it names the imports it found that still lead to an old place, for you to do by hand. Then start your app and run its type check: they also find a path that the command can't read, such as one put together in code. If a file is locked, or there twice, it says so and changes nothing. Was it interrupted? Run it again, and it finishes.
+
+**2. Take the new version.** Name the components you use:
 
 ```bash
 npx touchmade@latest add button switch
 ```
 
-Files that differ from this version stay as they are, and the command lists them. Add `--replace` to take the new ones. That also replaces the lines you changed yourself, and your commit still has them.
+Files that differ from this version stay as they are, and the command lists them. Add `--diff` to see the lines, and `--overwrite` to take the new files. That also replaces the lines you changed yourself, and your commit still has them.
 
 Take the new files of all your components together. They share files such as `design.ts`, and a mix of old and new ones can fail the type check or stop on the screen: an old `toggle.tsx` looks for `useIsRightToLeft` in `moving-marker.tsx`, and it now lies in `use-right-to-left.ts`.
 
@@ -385,8 +395,16 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 
 - Pick components, screens and a design on [the Design page](https://touchmade.dev/design), or press Random. The page writes all of it into one short code
 - `npx touchmade create my-app --kit <code>` makes a new Expo app with them, and it starts right away
-- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it. A second kit joins the first one, and your app keeps its design. Add `--replace` to take the design of the new kit. Nothing replaces a design or data you changed
+- `npx touchmade add --kit <code>` puts them into an app you have. With Expo Router they stand under `/kit`, and without it they are one component. It keeps every file you changed and lists it. A second kit joins the first one, and your app keeps its design. Add `--overwrite` to take the design of the new kit. Nothing replaces a design or data you changed
 - Every screen reads its content from one file in `kit/data`. To connect your server, change only those files
+
+### Commands you may know from shadcn/ui
+
+- `npx touchmade init` saves the folder of your components in `touchmade.json`. After that the commands work from any folder of your app, and `--path` chooses another place for the components
+- `add` has `--diff`, `--dry-run` and `--view`. They show what is different, which files would come and their code, and write nothing
+- `--overwrite` is the new name of `--replace`, which still works. `--all` brings every component
+- `search`, `view`, `docs` and `info` find a component, show its code, give you its page and say what your app has. With `--json`, `search`, `docs` and `info` answer for a script or an assistant
+- Every command takes `--cwd <folder>` and `--silent`
 
 ### New in the components you know
 
@@ -409,10 +427,13 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 ### Repaired
 
 - The type check passes in a new Expo 58 and Expo 59 app. In 3.0.0 it failed in up to 50 files, for example on `dir` in `email-code-field.tsx`
+- The day agenda, event calendar, project timeline and image cropper work in the browser of an Expo 58 app. In 3.0.0 they stopped it with an error
 - Dragging is never the only way. Swiped rows, sortable lists, split panes, the confirm slider and the ticket that tears also work with single presses
+- On Android, the page no longer scrolls away while you drag a control. On a wide control, such as the stars, a song or the tide chart, a finger that moves up or down still scrolls the page and changes nothing
 - A slider reaches its highest value, and its two ends never cross
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
+- In the browser of an Expo 58 app, a screen reader says what is chosen, open, busy or set, such as the open tab and the value of a slider
 - The first press in a chat works while the keyboard is open
 - In a browser, the Tab key and a screen reader go through the conversation screen from the oldest message to the newest. They went the other way round
 - On an iPhone, somebody who starts writing no longer appears out of sight under the newest message of the conversation screen

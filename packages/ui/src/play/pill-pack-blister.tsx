@@ -6,15 +6,15 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import {
   BLISTER_WIDTH,
   DomeDent,
@@ -226,6 +226,8 @@ export function Blister({
       accessibilityActions={[{ name: 'activate' }]}
       accessibilityLabel={spokenName}
       accessibilityRole="button"
+      // With aria-disabled, the arrow keys couldn't reach a taken pill in the
+      // browser of an Expo 58 app. Its name already says that it is taken.
       accessibilityState={{ disabled: takeable == false }}
       accessible={true}
       onAccessibilityAction={takeNow}

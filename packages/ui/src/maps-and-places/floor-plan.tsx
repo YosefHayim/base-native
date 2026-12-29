@@ -10,9 +10,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { PlanGround, PlanWalls, RoomLight } from './floor-plan-drawing'
 import {
   type Area,
@@ -455,7 +455,7 @@ function ItemPlace({
       <Pressable
         accessibilityLabel={spokenWords}
         accessibilityRole="button"
-        accessibilityState={{ disabled: blocked }}
+        aria-disabled={blocked}
         disabled={blocked}
         onPress={onPress}
         style={looks.pressArea}
@@ -588,13 +588,14 @@ function readRoomAccessibility(
   if (lightLevel == null) {
     return {
       accessibilityRole: 'button' as const,
-      accessibilityState: { disabled: isBlocked },
+      'aria-disabled': isBlocked,
     }
   }
 
   return {
     accessibilityRole: 'switch' as const,
-    accessibilityState: { disabled: isBlocked, checked: lightLevel > 0 },
+    'aria-disabled': isBlocked,
+    'aria-checked': lightLevel > 0,
   }
 }
 

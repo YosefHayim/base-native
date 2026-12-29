@@ -5,7 +5,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -13,14 +12,15 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { type CopyForApp, copyText } from '../device/copy-text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 export type CopyButtonVariant = 'words' | 'icon'
 export type CopyButtonSize = 'sm' | 'md' | 'lg'
@@ -121,7 +121,7 @@ export function CopyButton({
       <Pressable
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         hitSlop={readTouchMargin(plateHeight)}
         onPress={handlePress}

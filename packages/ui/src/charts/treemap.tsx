@@ -14,7 +14,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -23,6 +22,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   type AreaBox,
   describeOpenView,

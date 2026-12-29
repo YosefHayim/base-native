@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { Animated, Easing, useAnimatedValue } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import {
   feelPull,

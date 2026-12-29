@@ -7,14 +7,14 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import type { EventHandle } from './day-agenda-drag'
 import type { AgendaEvent, AgendaGrip } from './day-agenda-places'
 
@@ -306,7 +306,7 @@ export function AgendaBlock({
         <View
           accessibilityLabel={`${words.end}, ${event.title}`}
           accessibilityRole="adjustable"
-          accessibilityValue={describeEnd(event.to, endWords)}
+          {...describeEnd(event.to, endWords)}
           accessible={Platform.OS == 'web'}
           importantForAccessibility="no"
           onKeyDown={handleGripKeyDown}
@@ -432,10 +432,15 @@ function pickHintId(isChangeable: boolean, hintId: string) {
 
 function describeEnd(minute: number, words: string) {
   if (Platform.OS == 'web') {
-    return { min: 0, max: 1440, now: minute, text: words }
+    return {
+      'aria-valuemin': 0,
+      'aria-valuemax': 1440,
+      'aria-valuenow': minute,
+      'aria-valuetext': words,
+    }
   }
 
-  return { text: words }
+  return { 'aria-valuetext': words }
 }
 
 export function readKeySteps(key: string): number {

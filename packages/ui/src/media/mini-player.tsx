@@ -7,7 +7,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -16,13 +15,15 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
 import { PlayingDirection } from './audio-player-wave'
 import {
@@ -364,7 +365,7 @@ export function MiniPlayer({
     const finger = touch.current
 
     if (finger == null) {
-      return
+      return false
     }
 
     finger.isDragging = true
@@ -373,6 +374,8 @@ export function MiniPlayer({
       finger.startGrowth = stoppedGrowth
     })
     setIsGrown(true)
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {

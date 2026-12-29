@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { ChartAmount, countMostLetters } from './chart-details'
 
 export interface HeadingFigure {

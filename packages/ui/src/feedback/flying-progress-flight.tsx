@@ -5,13 +5,13 @@ import {
   Easing,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Icon } from '../icons/icon'
 import type { IconName } from '../icons/icon-registry'

@@ -21,7 +21,6 @@ import { Button } from '../buttons/button'
 import { type Carry, useCarry } from '../dates-and-times/event-carry'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useBackButton } from '../hooks/use-back-button'
@@ -29,6 +28,7 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { focusOn } from '../navigation/menu-button-focus'
+import { Text } from '../words-and-labels/text'
 import {
   countTicks,
   isShreddedWhenReleased,
@@ -411,7 +411,8 @@ export function Shredder({
         <Animated.View
           accessibilityLabel={`${words.shred}, ${label}`}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: stage == 'asking' }}
+          aria-disabled={disabled}
+          aria-expanded={stage == 'asking'}
           accessible={isShredded == false}
           aria-hidden={isShredded}
           onAccessibilityTap={pressPaper}

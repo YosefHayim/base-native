@@ -1,5 +1,6 @@
 import { type ComponentRef, type RefObject, useRef } from 'react'
 import type { GestureResponderEvent, View } from 'react-native'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { type LiftedAnswer, useLiftedChange } from '../hooks/use-lifted-change'
 import { readFingerOnScreen } from '../lists-and-tables/reorder-list-page'
 import {
@@ -156,8 +157,7 @@ export function usePlacesMapTouch({
       changeLifted(true)
     }
 
-    // Tells Android that the page around the map may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {

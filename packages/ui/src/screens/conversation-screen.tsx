@@ -19,7 +19,6 @@ import {
 import type { ChatFile, ChatInputInstance } from '../chat/chat-input'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { useConversationPlace } from '../hooks/use-conversation-place'
@@ -38,6 +37,7 @@ import {
   pickAvatarSize,
 } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { Text } from '../words-and-labels/text'
 import {
   type ConversationLine,
   type ConversationMessage,

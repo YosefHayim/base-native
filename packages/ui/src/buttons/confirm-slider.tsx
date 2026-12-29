@@ -8,7 +8,6 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -21,8 +20,9 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -30,6 +30,7 @@ import { useWords } from '../hooks/use-words'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -301,6 +302,8 @@ export function ConfirmSlider({
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
       dragStart.current = { pageX, progress: stoppedProgress }
     })
+
+    return KEEP_FINGER
   }
 
   function readProgress(event: GestureResponderEvent) {
@@ -416,7 +419,10 @@ export function ConfirmSlider({
         accessibilityHint={hint ?? pickHint(words)}
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
-        accessibilityState={{ busy, disabled: isLocked }}
+        aria-busy={busy}
+        // With aria-disabled, it would lose the focus once it is confirmed, in
+        // the browser of an Expo 58 app. Its name then says what happened.
+        accessibilityState={{ disabled: isLocked }}
         accessible={true}
         onAccessibilityAction={confirm}
         onBlur={leave}

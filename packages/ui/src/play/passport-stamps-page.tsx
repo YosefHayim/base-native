@@ -11,8 +11,8 @@ import Svg, {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { mixColors } from '../design/mix-colors'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import type { SeatedStamp, StampLanding } from './passport-stamps-book'
 import {
   drawPaperRosette,

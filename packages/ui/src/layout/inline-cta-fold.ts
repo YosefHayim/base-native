@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
-
+import { Animated } from 'react-native'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 

@@ -21,10 +21,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { describeButton, silenceWindow } from './floating-panel-page'
 import { useModalRoom } from './modal-room'
 import { focusWindow } from './window-focus'
@@ -196,7 +196,7 @@ export function AlertDialogTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: openFlags.isOpen }}
+      aria-expanded={openFlags.isOpen}
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}
     >

@@ -18,9 +18,9 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { PANEL_GAP, type PanelSide } from './floating-panel-rules'
 

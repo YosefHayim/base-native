@@ -16,7 +16,6 @@ import { Button, readButtonHeight } from '../buttons/button'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { FirstFrameRules } from '../device/first-frame-rules'
 import { isCancelKey } from '../fields/search-bar'
@@ -29,6 +28,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   fadeEarly,
   fadeLate,
@@ -367,7 +367,6 @@ export function SectionHeader({
               <Pressable
                 accessibilityLabel={words.search}
                 accessibilityRole="button"
-                accessibilityState={{ expanded: isOpen }}
                 aria-expanded={isOpen}
                 disabled={isOpen}
                 hitSlop={TOUCH_MARGIN}

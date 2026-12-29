@@ -11,11 +11,12 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSprungNumber } from '../hooks/use-sprung-number'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './dial-drawing'
 import {
   countDecimals,
@@ -119,10 +120,15 @@ export function Dial({
     const text = joinSpokenWords(words, unit)
 
     if (Platform.OS == 'web') {
-      return { min, max, now: shownValue, text }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': shownValue,
+        'aria-valuetext': text,
+      }
     }
 
-    return { text }
+    return { 'aria-valuetext': text }
   }
 
   function changeValue(nextValue: number) {
@@ -160,6 +166,8 @@ export function Dial({
     }
 
     turnKnob(startTurn)
+
+    return KEEP_FINGER
   }
 
   function followDrag(event: GestureResponderEvent) {
@@ -243,8 +251,8 @@ export function Dial({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={describeForScreenReader()}
+        aria-disabled={disabled}
+        {...describeForScreenReader()}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}

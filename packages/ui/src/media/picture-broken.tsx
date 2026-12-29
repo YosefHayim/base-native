@@ -3,8 +3,8 @@ import Svg, { Path } from 'react-native-svg'
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import type { PictureSize } from './picture-rules'
 import type { PictureWords } from './picture-words'
 
@@ -36,7 +36,7 @@ export function BrokenPicture({
         accessibilityHint={words.broken}
         accessibilityLabel={spokenButton}
         accessibilityRole="button"
-        accessibilityState={{ busy: retrying }}
+        aria-busy={retrying}
         disabled={retrying}
         hitSlop={readTouchMargin(box)}
         onPress={onTryAgain}

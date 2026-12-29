@@ -15,7 +15,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -23,12 +22,14 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   CHEMISTRY,
   DevelopingLayers,
@@ -306,6 +307,8 @@ export function DevelopingPhoto({
     dragStart.current = { pageX, pageY }
     shakeTrack.current = startShakeTrack(pageX)
     hasJustDragged.current = true
+
+    return KEEP_FINGER
   }
 
   function shake(event: GestureResponderEvent) {

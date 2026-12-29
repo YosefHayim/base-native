@@ -11,7 +11,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useSharedWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
@@ -19,6 +18,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import type { PanelAlign } from '../overlays/floating-panel-rules'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 import { Button } from './button'
 import {
   MorphButtonFace,
@@ -170,7 +170,7 @@ export function MorphButton({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: isOpen }}
+        aria-disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup={pickPopup(isMenu)}
         disabled={disabled}

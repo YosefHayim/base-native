@@ -8,17 +8,17 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useFadeScale, useReducedMotion } from '../hooks/use-reduced-motion'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { FilmLine } from './video-feed-line'
@@ -329,7 +329,7 @@ function ActionButton({
     <Pressable
       accessibilityLabel={action.label}
       accessibilityRole="button"
-      accessibilityValue={{ text: action.count?.toLocaleString(locale) ?? '' }}
+      aria-valuetext={action.count?.toLocaleString(locale) ?? ''}
       aria-pressed={action.pressed}
       onLayout={measure}
       onPress={press}

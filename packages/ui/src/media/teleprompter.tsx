@@ -20,7 +20,7 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import { writeDuration } from '../dates-and-times/duration-text'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { readFrameSeconds } from '../hooks/use-moving-pose'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -28,6 +28,7 @@ import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   countAllWords,
   countSecondsLeft,
@@ -257,8 +258,7 @@ export function Teleprompter({
     }
     setIsHeld(true)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function pullText(event: GestureResponderEvent) {

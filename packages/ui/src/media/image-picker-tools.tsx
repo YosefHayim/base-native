@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import {
   type MarkerChoices,
@@ -10,6 +9,7 @@ import {
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useSelectionMotion } from '../hooks/use-selection-motion'
 import { MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 import {
   PHOTO_TOOLS,
   type PhotoAmounts,
@@ -109,7 +109,8 @@ function ToolChoice({
     <Pressable
       accessibilityLabel={`${label} ${writeAmount(amount)}`}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen, disabled }}
+      aria-selected={isChosen}
+      aria-disabled={disabled}
       aria-pressed={isChosen}
       disabled={disabled}
       style={looks.tool}

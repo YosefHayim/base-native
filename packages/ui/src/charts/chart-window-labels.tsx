@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { LABEL_LINE_HEIGHT } from './chart-axis'
 import {
   fadeBesideWindow,

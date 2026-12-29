@@ -8,10 +8,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { CheckMark } from '../icons/check-mark'
 import { CloseMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 
 interface ReasonsProps {
   isOpen: boolean

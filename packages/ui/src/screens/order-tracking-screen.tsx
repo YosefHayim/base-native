@@ -10,7 +10,6 @@ import {
 import { CopyButton } from '../buttons/copy-button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import type { CopyForApp } from '../device/copy-text'
 import { Skeleton } from '../feedback/skeleton'
@@ -22,6 +21,7 @@ import { Timeline } from '../lists-and-tables/timeline'
 import { CrossFade } from '../motion/cross-fade'
 import { Avatar } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { Text } from '../words-and-labels/text'
 import {
   LoadFailed,
   type OrderScreenStatus,
@@ -434,7 +434,7 @@ function FreshLine({
         <Pressable
           accessibilityLabel={words.refresh}
           accessibilityRole="button"
-          accessibilityState={{ busy: isRefreshing }}
+          aria-busy={isRefreshing}
           style={pickLook}
           onPress={onRefresh}
         >

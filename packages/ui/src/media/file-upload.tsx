@@ -9,12 +9,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { useWords } from '../hooks/use-words'
 import { FileIcon } from '../icons/file-icon'
 import { CloseMark, PlusMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { ArrivalLine } from './file-upload-line'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -94,7 +94,7 @@ export function FileUpload({
       <Pressable
         accessibilityLabel={prompt}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        aria-disabled={disabled}
         disabled={disabled}
         style={pickAddLook}
         onPress={onPress}

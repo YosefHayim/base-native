@@ -1,12 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import {
-  Animated,
-  AppState,
-  type AppStateStatus,
-  Easing,
-  useAnimatedValue,
-} from 'react-native'
+import { Animated, AppState, type AppStateStatus, Easing } from 'react-native'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import {
   type BreathParts,
   type BreathPhase,

@@ -10,9 +10,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 import type { DocumentViewerWords } from './document-viewer-words'
 
 interface RailMark {
@@ -79,6 +80,8 @@ export function DocumentRail({
     })
     setIsHeld(true)
     onFlyingChange(true)
+
+    return KEEP_FINGER
   }
 
   function moveGrip(event: GestureResponderEvent) {
@@ -152,12 +155,6 @@ export function DocumentRail({
         accessibilityActions={SPOKEN_STEPS}
         accessibilityLabel={words.page}
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          min: 1,
-          max: pageCount,
-          now: pageNumber,
-          text: words.formatPage(pageNumber, pageCount),
-        }}
         accessible={true}
         aria-valuemax={pageCount}
         aria-valuemin={1}

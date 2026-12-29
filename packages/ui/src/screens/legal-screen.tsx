@@ -14,11 +14,11 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { countMinutesLeft, countWords } from './reading-time'
 import { ScreenButton } from './screen-button'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
@@ -332,7 +332,6 @@ function VersionTab({ isChosen, label, minutes, onPress }: VersionTabProps) {
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityState={{ selected: isChosen }}
       aria-selected={isChosen}
       style={[looks.tab, isChosen && looks.tabChosen]}
       onPress={onPress}
@@ -447,7 +446,6 @@ function ContentsButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       style={looks.contentsButton}
       onPress={onPress}
@@ -499,7 +497,7 @@ function Contents({
             <Pressable
               accessibilityLabel={spokenTitle}
               accessibilityRole="button"
-              accessibilityState={{ selected: isCurrent }}
+              aria-selected={isCurrent}
               key={section.id}
               style={pickRowLook}
               onPress={function openSection() {

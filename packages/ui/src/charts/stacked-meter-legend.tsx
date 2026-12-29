@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   readPartShade,
   readShareOfTotal,
@@ -51,7 +51,7 @@ export function MeterLegend({
           <Pressable
             accessibilityLabel={`${part.label}, ${amount}, ${percent}%`}
             accessibilityRole="button"
-            accessibilityState={{ selected: chosenId == part.id }}
+            aria-selected={chosenId == part.id}
             aria-pressed={chosenId == part.id}
             key={part.id}
             style={[

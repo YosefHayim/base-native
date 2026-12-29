@@ -23,10 +23,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 
@@ -316,7 +316,7 @@ function CarouselStep({
     <Pressable
       accessibilityLabel={accessibleLabel}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       style={pickPressedLook}
       onPress={onPress}
@@ -331,7 +331,7 @@ function SlideDot({ isCurrent }: SlideDotProps) {
   const looks = useLooks(describeLooks)
   const tone = pickDotTone(isCurrent, looks)
 
-  return <View accessibilityState={{ selected: isCurrent }} style={tone} />
+  return <View aria-selected={isCurrent} style={tone} />
 }
 
 export function CarouselDots({

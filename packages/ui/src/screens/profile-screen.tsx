@@ -6,15 +6,14 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { AnimatedText, Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
@@ -22,6 +21,7 @@ import { FlyingPicture } from '../media/flying-picture'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
 import type { AvatarDrawingFamily } from '../people/avatar'
 import type { DrawnPerson } from '../people/people-description'
+import { AnimatedText, Text } from '../words-and-labels/text'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenPicture } from './screen-picture'
 

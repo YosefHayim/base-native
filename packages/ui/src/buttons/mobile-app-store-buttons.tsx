@@ -6,9 +6,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import { Text } from '../design/text'
 import { BrandIcon } from '../icons/brand-icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   type MobileAppStore,
   type MobileAppStoreSize,

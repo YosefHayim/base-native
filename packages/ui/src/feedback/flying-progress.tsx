@@ -9,13 +9,13 @@ import {
 import {
   Animated,
   type StyleProp,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from '../device/announcement'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import type { IconName } from '../icons/icon-registry'

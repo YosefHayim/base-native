@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 
 interface ScreenOfflineNoteProps {
   words: string

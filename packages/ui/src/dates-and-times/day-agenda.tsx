@@ -13,9 +13,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import { AgendaBlock, type AgendaWords, readKeySteps } from './day-agenda-block'
 import {
   type EventCarry,
@@ -514,7 +514,7 @@ function EmptyTime({
         accessibilityActions={SLOT_ACTIONS}
         accessibilityLabel={addLabel}
         accessibilityRole="adjustable"
-        accessibilityValue={describeSlot(slot.minute, day, timeWords)}
+        {...describeSlot(slot.minute, day, timeWords)}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onBlur={hideSlot}
@@ -546,10 +546,15 @@ function takeTouch() {
 
 function describeSlot(minute: number, day: AgendaTimes, words: string) {
   if (Platform.OS == 'web') {
-    return { min: day.from, max: day.to, now: minute, text: words }
+    return {
+      'aria-valuemin': day.from,
+      'aria-valuemax': day.to,
+      'aria-valuenow': minute,
+      'aria-valuetext': words,
+    }
   }
 
-  return { text: words }
+  return { 'aria-valuetext': words }
 }
 
 function pickGripTime(times: AgendaTimes, { grip }: EventHandle) {

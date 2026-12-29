@@ -3,9 +3,9 @@ import { Button } from '../buttons/button'
 import { Switch } from '../choices/switch'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
 import { ChevronDownMark, ChevronUpMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import type { TimeFormat } from './time-picker-words'
 import { WeeklyHoursCopy } from './weekly-hours-copy'
 import { WeeklyHoursFields } from './weekly-hours-fields'
@@ -111,7 +111,7 @@ export function WeeklyHoursDay({
         <Pressable
           accessibilityLabel={`${dayName}, ${hoursWords.join(', ')}`}
           accessibilityRole="button"
-          accessibilityState={{ disabled, expanded: showsFields }}
+          aria-disabled={disabled}
           aria-expanded={showsFields}
           aria-hidden={isOpen == false}
           disabled={disabled || isOpen == false}

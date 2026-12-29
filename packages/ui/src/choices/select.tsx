@@ -30,7 +30,6 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -45,6 +44,7 @@ import {
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 
 export type SelectPosition = 'item-aligned' | 'popper'
 export type SelectTriggerSize = 'sm' | 'md'
@@ -327,7 +327,7 @@ export function SelectTrigger({
       <Pressable
         accessibilityLabel={nameWithChoice(label, select.selectedLabel)}
         accessibilityRole={pickTriggerRole(label)}
-        accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+        aria-disabled={isBlocked}
         aria-expanded={isOpen}
         aria-haspopup={pickListPopup()}
         disabled={isBlocked}

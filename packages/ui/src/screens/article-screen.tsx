@@ -11,12 +11,12 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { countMinutesLeft, countWords } from './reading-time'
 import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import { ScreenReadingFrame } from './screen-reading-frame'
@@ -330,7 +330,6 @@ function LetterSizeButton({ label, isOpen, onPress }: LetterSizeButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       style={looks.sizeButton}
       onPress={onPress}
@@ -372,7 +371,6 @@ function LetterSizes({ chosen, words, onChoose }: LetterSizesProps) {
             <Pressable
               accessibilityLabel={words[letterSize]}
               accessibilityRole="radio"
-              accessibilityState={{ checked: isChosen }}
               aria-checked={isChosen}
               key={letterSize}
               style={looks.size}

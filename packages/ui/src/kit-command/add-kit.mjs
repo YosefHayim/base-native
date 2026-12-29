@@ -7,7 +7,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
@@ -20,6 +20,7 @@ import { findSameNames } from '../move-old-files.mjs'
 import { readNewNames } from '../renamed-components.mjs'
 import { readKitCode } from './kit-code.mjs'
 import {
+  COMPONENTS_FOLDER,
   DESIGN_FILE,
   isUntouchedDesign,
   PICKED_FILE,
@@ -33,7 +34,13 @@ const sourceDirectory = fileURLToPath(new URL('..', import.meta.url))
 // Puts a kit into the app in this folder. Gives { problem } when nothing could
 // be written, { oldCopies } when files of an older version are in the way, or
 // else what was written, what was kept and how to go on.
-export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
+export function addKitToApp({
+  code,
+  appFolder,
+  destinationDirectory,
+  isReplacing,
+  isBeside,
+}) {
   const { kit, problem } = readKitForThisVersion(code)
 
   if (problem != null) {
@@ -54,11 +61,19 @@ export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
 
   const routesFolder = findRoutesFolder(appFolder, packages)
   const isKitTheApp = startsWithKit(appFolder, routesFolder)
-  const plan = planKitFiles({ kit, routesFolder, isNewApp: isKitTheApp })
+  const componentsFolder = relative(appFolder, destinationDirectory)
+    .split(sep)
+    .join('/')
+  const plan = planKitFiles({
+    kit,
+    routesFolder,
+    isNewApp: isKitTheApp,
+    componentsFolder,
+  })
   const { oldCopies, filesOfTheApp } = findSameNames({
     names: plan.componentNames,
     sourceDirectory,
-    destinationDirectory: join(appFolder, 'components', 'ui'),
+    destinationDirectory,
   })
 
   if (oldCopies.length > 0 && isBeside == false) {
@@ -66,7 +81,12 @@ export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
   }
 
   const { files, missingLines } = joinEarlierPicks({ plan, kit, appFolder })
-  const keptDesign = readKeptDesign({ plan, appFolder, isReplacing })
+  const keptDesign = readKeptDesign({
+    plan,
+    appFolder,
+    componentsFolder,
+    isReplacing,
+  })
   const outcome = writeKit({
     plan: {
       ...plan,
@@ -75,6 +95,7 @@ export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
       }),
     },
     appFolder,
+    destinationDirectory,
     isReplacing,
   })
 
@@ -105,7 +126,7 @@ export function addKitToApp({ code, appFolder, isReplacing, isBeside }) {
 
 // Null when the design of the kit can be written. Otherwise the app keeps its
 // own: 'edited' by a person, or 'untouched' since an earlier kit.
-function readKeptDesign({ plan, appFolder, isReplacing }) {
+function readKeptDesign({ plan, appFolder, componentsFolder, isReplacing }) {
   const designFile = join(appFolder, DESIGN_FILE)
 
   if (existsSync(designFile) == false) {
@@ -121,7 +142,7 @@ function readKeptDesign({ plan, appFolder, isReplacing }) {
     return null
   }
 
-  if (isUntouchedDesign(earlierDesign) == false) {
+  if (isUntouchedDesign(earlierDesign, componentsFolder) == false) {
     return 'edited'
   }
 
@@ -183,7 +204,12 @@ export function createAppWithKit({ code, appFolder, packageManager }) {
     }
   }
 
-  const kitPlan = planKitFiles({ kit, routesFolder: 'app', isNewApp: true })
+  const kitPlan = planKitFiles({
+    kit,
+    routesFolder: 'app',
+    isNewApp: true,
+    componentsFolder: COMPONENTS_FOLDER,
+  })
   const newAppFiles = listNewAppFiles({
     appName: basename(resolve(appFolder)),
     code: code.trim().toLowerCase(),
@@ -202,7 +228,12 @@ export function createAppWithKit({ code, appFolder, packageManager }) {
     }
   }
 
-  writeKit({ plan, appFolder, isReplacing: false })
+  writeKit({
+    plan,
+    appFolder,
+    destinationDirectory: join(appFolder, 'components', 'ui'),
+    isReplacing: false,
+  })
 
   return { problem: null, picksWithoutExample: plan.picksWithoutExample }
 }
@@ -346,7 +377,7 @@ function startsWithKit(appFolder, routesFolder) {
   )
 }
 
-function writeKit({ plan, appFolder, isReplacing }) {
+function writeKit({ plan, appFolder, destinationDirectory, isReplacing }) {
   const written = []
   const kept = []
   const keptData = []
@@ -379,7 +410,7 @@ function writeKit({ plan, appFolder, isReplacing }) {
   const components = copyEveryComponent({
     names: plan.componentNames,
     sourceDirectory,
-    destinationDirectory: join(appFolder, 'components', 'ui'),
+    destinationDirectory,
     isReplacing,
   })
 

@@ -15,12 +15,13 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 
 import { isScreenReaderClick } from '../buttons/confirm-slider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { StickerFigure } from './sticker-peel-figure'
 import {
@@ -257,6 +258,8 @@ export function LooseSticker({
     gripTimer.current = setTimeout(grip, GRIP_MILLISECONDS)
 
     onGrab()
+
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {
@@ -408,7 +411,7 @@ export function LooseSticker({
       accessibilityHint={hint}
       accessibilityLabel={spokenLabel}
       accessibilityRole="button"
-      accessibilityState={{ disabled: locked }}
+      aria-disabled={locked}
       accessible={true}
       dir="ltr"
       onAccessibilityAction={onAction}

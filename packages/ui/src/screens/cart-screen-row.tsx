@@ -7,10 +7,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon, type IconName } from '../icons/icon'
 import { CrossFade } from '../motion/cross-fade'
 import { MovingNumber } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { type CartItem, isSoldOut, readBuyableQuantity } from './cart-items'
 import type { CartWords } from './cart-screen-words'
 

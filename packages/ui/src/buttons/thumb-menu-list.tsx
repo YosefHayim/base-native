@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { ActionIcon, type ThumbMenuAction } from './thumb-menu-disc'
 
 export const LIST_WIDTH = 208

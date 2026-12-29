@@ -1,4 +1,4 @@
-The drawings in src/flag.tsx come from three open sets.
+The drawings in src/icons/flag.tsx come from three open sets.
 
 1. The rectangles: country-flag-icons
    https://gitlab.com/catamphetamine/country-flag-icons

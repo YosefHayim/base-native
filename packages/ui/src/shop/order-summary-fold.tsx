@@ -3,10 +3,9 @@ import {
   Animated,
   type LayoutChangeEvent,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
-
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 

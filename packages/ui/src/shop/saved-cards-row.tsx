@@ -10,9 +10,9 @@ import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   PICTURE_HEIGHT,
   PICTURE_WIDTH,
@@ -139,7 +139,7 @@ export function SavedCardsRow({
       <Pressable
         accessibilityLabel={`${cardName}, ${expiryWords}`}
         accessibilityRole="radio"
-        accessibilityState={{ checked: isChosen, disabled: isExpired }}
+        aria-disabled={isExpired}
         aria-checked={isChosen}
         disabled={isExpired}
         ref={keep}

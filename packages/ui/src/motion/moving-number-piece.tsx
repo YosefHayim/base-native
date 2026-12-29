@@ -7,9 +7,9 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { DigitReel } from './digit-reel'
 
 export type NumberEffect =

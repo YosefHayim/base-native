@@ -16,7 +16,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -30,8 +29,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useArrowKeys } from '../hooks/use-arrow-keys'
 import {
   type MarkerChoices,
@@ -44,6 +43,7 @@ import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane } from '../motion/moving-marker'
 import type { MarkerFrame } from '../motion/moving-marker-shape'
+import { Text } from '../words-and-labels/text'
 import { TabsLane } from './tabs-lane'
 import { pickLaneLook, pickTabsLook } from './tabs-list-look'
 import {
@@ -418,7 +418,8 @@ export function TabsTrigger({
     <Pressable
       accessibilityLabel={spokenLabel}
       accessibilityRole="tab"
-      accessibilityState={{ selected: isOpen, disabled }}
+      aria-selected={isOpen}
+      aria-disabled={disabled}
       disabled={disabled}
       hitSlop={FINGER_ROOM}
       id={writeTabId(tabsId, value)}

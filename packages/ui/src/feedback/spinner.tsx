@@ -2,12 +2,12 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useSharedWords } from '../hooks/use-words'
 import { EndlessMove } from '../motion/endless-move'
 import type { MoveStop } from '../motion/endless-move-stops'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl'
 

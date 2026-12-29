@@ -19,13 +19,13 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLanguage, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { useWheel } from '../media/image-cropper-wheel'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import type { MapPoint } from './location-picker-points'
 import { PlacesMapButtons } from './places-map-buttons'
 import {
@@ -439,7 +439,7 @@ export function PlacesMap({
         <View pointerEvents="box-none" style={looks.topStart}>
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ expanded: list != 'closed' }}
+            aria-expanded={list != 'closed'}
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {

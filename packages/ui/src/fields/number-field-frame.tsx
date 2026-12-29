@@ -12,8 +12,8 @@ import {
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {

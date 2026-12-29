@@ -18,13 +18,13 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Skeleton } from '../feedback/skeleton'
 import { Spinner } from '../feedback/spinner'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { LocationPickerPin } from './location-picker-pin'
 import {
   formatPoint,
@@ -271,7 +271,8 @@ export function LocationPicker({
           <Pressable
             accessibilityLabel={words.myPlace}
             accessibilityRole="button"
-            accessibilityState={{ busy: myPlace == 'looking', disabled }}
+            aria-busy={myPlace == 'looking'}
+            aria-disabled={disabled}
             disabled={disabled || myPlace == 'looking'}
             onPress={goToMyPlace}
             style={function pickStyle({ pressed }) {

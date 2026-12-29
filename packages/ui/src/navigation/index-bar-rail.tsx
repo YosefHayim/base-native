@@ -12,7 +12,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
+import { Text } from '../words-and-labels/text'
 import {
   findNeighborLetter,
   findUsedLetter,
@@ -87,6 +88,8 @@ export function IndexBarRail({
     upperEdge.current = nativeEvent.pageY - nativeEvent.locationY
     touchedLetter.current = null
     selectLetterUnderFinger(nativeEvent.pageY)
+
+    return KEEP_FINGER
   }
 
   function keepSliding({ nativeEvent }: GestureResponderEvent) {
@@ -150,7 +153,7 @@ export function IndexBarRail({
       accessibilityActions={STEP_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{ text: letter ?? '' }}
+      aria-valuetext={letter ?? ''}
       accessible={true}
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

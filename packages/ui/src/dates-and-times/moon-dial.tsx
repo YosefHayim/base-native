@@ -11,7 +11,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { useMovingPose } from '../hooks/use-moving-pose'
@@ -24,6 +24,7 @@ import {
 } from '../motion/moving-marker-shape'
 import { isSameDay } from '../shop/valid-days'
 import { readAngleChange, readFingerAngle } from '../sliders/dial-turn'
+import { Text } from '../words-and-labels/text'
 import { MoonDialDrawing } from './moon-dial-drawing'
 import type { Hemisphere } from './moon-dial-shadow'
 import {
@@ -205,8 +206,7 @@ export function MoonDial({
 
     turnTo(drag.current)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {
@@ -271,13 +271,11 @@ export function MoonDial({
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={words.moon}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: Math.round(DAYS_IN_MOON_MONTH),
-          now: Math.round(readDays(readMoonAngle(moment))),
-          text: `${dateWords}, ${words[phase]}, ${litWords}`,
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(DAYS_IN_MOON_MONTH)}
+        aria-valuenow={Math.round(readDays(readMoonAngle(moment)))}
+        aria-valuetext={`${dateWords}, ${words[phase]}, ${litWords}`}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
@@ -314,7 +312,11 @@ export function MoonDial({
         </SeenOnly>
         <View style={looks.lastLine}>
           <SeenOnly>
-            <Text style={looks.line}>{`${litWords} · `}</Text>
+            <Text style={looks.line}>{litWords}</Text>
+          </SeenOnly>
+          {/* On its own, or a phone puts it at the wrong end from right to left. */}
+          <SeenOnly>
+            <Text style={looks.line}>·</Text>
           </SeenOnly>
           <Text numberOfLines={2} style={looks.line}>
             {fullMoonWords}
@@ -454,6 +456,7 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'center',
+      columnGap: 4,
     },
     line: {
       color: design.mutedForeground,

@@ -12,7 +12,6 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -25,9 +24,9 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { AnimatedText, Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { keepFocusInNewSheet } from '../device/cross-fade-focus'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -36,6 +35,7 @@ import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { AnimatedText, Text } from '../words-and-labels/text'
 import {
   type AnswerPlace,
   type FoldHeights,

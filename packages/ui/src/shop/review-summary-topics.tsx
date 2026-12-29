@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { type ReviewTopic, readHappyPercent } from './review-summary-rules'
 
 interface TopicChipsProps {
@@ -33,7 +33,7 @@ export function TopicChips({
           <Pressable
             accessibilityLabel={describeTopic(topic)}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen }}
+            aria-selected={isChosen}
             aria-pressed={isChosen}
             key={topic.id}
             style={[looks.chip, isChosen && looks.chosenChip]}

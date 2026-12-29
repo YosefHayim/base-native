@@ -6,15 +6,16 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { isScreenReaderClick } from '../buttons/confirm-slider'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { pickSheetEnd } from './map-stops-times'
 
@@ -122,6 +123,8 @@ export function MapStopsSheet({
     shift.stopAnimation(function rememberShift(startShift) {
       drag.current = { pageY, startShift, movedDown: 0 }
     })
+
+    return KEEP_FINGER
   }
 
   function followFinger(event: GestureResponderEvent) {
@@ -215,7 +218,6 @@ export function MapStopsSheet({
           accessibilityActions={[{ name: 'activate', label: handleLabel }]}
           accessibilityLabel={handleLabel}
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
           accessible={true}
           aria-expanded={open}
           onAccessibilityAction={toggle}

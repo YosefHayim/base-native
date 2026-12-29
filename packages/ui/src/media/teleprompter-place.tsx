@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { keepInText, readPlaceAfterKey } from './teleprompter-pace'
@@ -72,8 +73,7 @@ export function PlaceLine({
     onHoldChange(true)
     moveToFinger(pageX)
 
-    // On Android, a list around it would take the finger away without this.
-    return true
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {
@@ -121,12 +121,10 @@ export function PlaceLine({
       accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        min: 0,
-        max: wordCount,
-        now: Math.round(place),
-        text: spokenPlace,
-      }}
+      aria-valuemin={0}
+      aria-valuemax={wordCount}
+      aria-valuenow={Math.round(place)}
+      aria-valuetext={spokenPlace}
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}

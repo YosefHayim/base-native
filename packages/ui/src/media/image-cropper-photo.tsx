@@ -6,9 +6,9 @@ import {
   type ImageLoadEvent,
   type ImageSourcePropType,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import {
   type CropShapes,

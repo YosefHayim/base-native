@@ -3,13 +3,13 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import {
   ChevronDownMark,
   ChevronLeftMark,
   ChevronRightMark,
   ChevronUpMark,
 } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -176,7 +176,7 @@ function TurnButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={turn}
       style={[

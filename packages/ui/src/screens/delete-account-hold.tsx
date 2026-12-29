@@ -15,10 +15,10 @@ import {
   useLooks,
   useVibration,
 } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
+import { Text } from '../words-and-labels/text'
 
 export interface DeleteHoldWords {
   hold: string
@@ -143,7 +143,8 @@ export function DeleteHoldButton({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
-        accessibilityState={{ busy: isWaiting, disabled: isWaiting }}
+        aria-busy={isWaiting}
+        aria-disabled={isWaiting}
         delayLongPress={HOLD_MILLISECONDS}
         disabled={isWaiting}
         style={looks.button}

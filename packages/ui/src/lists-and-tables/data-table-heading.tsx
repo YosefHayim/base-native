@@ -12,10 +12,11 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { ColumnFilter, findFilter } from './data-table-column-filter'
 import { PanelLine, TablePanel } from './data-table-panel'
 import { describeOnWeb, pickTabIndex, useCellFocus } from './data-table-row'
@@ -113,7 +114,7 @@ export function ColumnHeading({
         <Pressable
           accessibilityLabel={joinSpokenWords(column.heading, spokenDirection)}
           accessibilityRole="button"
-          accessibilityState={{ disabled: column.isSortable == false }}
+          aria-disabled={column.isSortable == false}
           onFocus={onFocus}
           onPress={handleSort}
           ref={sortRef}
@@ -194,7 +195,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
       <Pressable
         accessibilityLabel={words.columnOptions(column.heading)}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
         hitSlop={MENU_HIT_SLOP}
         onKeyDown={keepPressKeys}
         onPress={openMenu}
@@ -259,6 +260,8 @@ function ResizeEdge({ column }: ResizeEdgeProps) {
       width: table.readColumnWidth(column),
     }
     setIsHeld(true)
+
+    return KEEP_FINGER
   }
 
   function resize(event: GestureResponderEvent) {

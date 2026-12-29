@@ -12,7 +12,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { type Direction, useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useGlidingMinute } from '../hooks/use-gliding-minute'
 import { useMinuteSlider } from '../hooks/use-minute-slider'
@@ -23,6 +22,7 @@ import {
   type NumberEffect,
   useNumberEffect,
 } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   keepInDay,
   measureSunHeight,
@@ -130,7 +130,7 @@ export function SunPath({
   const minute = keepInDay(currentMinute)
   const spokenTime = formatTime(minute)
 
-  const { isDragging, sliderSettings } = useMinuteSlider({
+  const { isDragging, sliderSettings, frameTouches } = useMinuteSlider({
     minute,
     step,
     width,
@@ -171,7 +171,7 @@ export function SunPath({
   } as const
 
   return (
-    <View style={[looks.root, style]}>
+    <View style={[looks.root, style]} {...frameTouches}>
       <View
         accessible
         onLayout={rememberWidth}

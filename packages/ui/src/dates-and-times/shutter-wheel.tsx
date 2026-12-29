@@ -8,17 +8,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useSprungNumber } from '../hooks/use-sprung-number'
@@ -40,6 +40,7 @@ import {
   readFlickSpeed,
   type WheelMove,
 } from '../sliders/wheel-picker-roll'
+import { Text } from '../words-and-labels/text'
 import {
   BUTTON_SHARE,
   MARK_SHARE,
@@ -224,8 +225,7 @@ export function ShutterWheel({
 
     setHeldTurn(turn)
 
-    // On Android this stops the page from scrolling under the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // The values lie on the wheel and follow the finger, so pulling them to the
@@ -306,10 +306,15 @@ export function ShutterWheel({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeForScreenReader() {
     if (Platform.OS == 'web') {
-      return { min, max, now: chosenValue, text: spokenValue }
+      return {
+        'aria-valuemin': min,
+        'aria-valuemax': max,
+        'aria-valuenow': chosenValue,
+        'aria-valuetext': spokenValue,
+      }
     }
 
-    return { text: spokenValue }
+    return { 'aria-valuetext': spokenValue }
   }
 
   let buttonLabel = `${words.start}, ${spokenValue}`
@@ -332,8 +337,8 @@ export function ShutterWheel({
           accessibilityActions={ADJUST_ACTIONS}
           accessibilityLabel={label}
           accessibilityRole="adjustable"
-          accessibilityState={{ disabled: isWheelLocked }}
-          accessibilityValue={describeForScreenReader()}
+          aria-disabled={isWheelLocked}
+          {...describeForScreenReader()}
           accessible
           onAccessibilityAction={handleAccessibilityAction}
           onKeyDown={handleKeyDown}

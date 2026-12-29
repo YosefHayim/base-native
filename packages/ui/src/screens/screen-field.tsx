@@ -10,8 +10,8 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface ScreenFieldProps extends TextInputProps {
   label: string

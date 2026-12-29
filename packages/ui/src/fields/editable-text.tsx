@@ -12,13 +12,13 @@ import Svg, { Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 import { readTextToSave } from './editable-text-rules'
 
 export interface EditableTextWords {
@@ -194,7 +194,7 @@ export function EditableText({
           <TextInput
             ref={field}
             accessibilityLabel={label}
-            accessibilityState={{ busy: isSaving, disabled }}
+            aria-disabled={disabled}
             aria-busy={isSaving}
             aria-invalid={saveState == 'refused'}
             editable={disabled == false && isSaving == false}

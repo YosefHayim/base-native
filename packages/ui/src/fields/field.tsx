@@ -17,8 +17,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { tieNoteToField } from './field-note'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
@@ -141,7 +141,7 @@ export function Field({
       <SharedFieldInvalid value={fieldInvalid}>
         <View
           accessibilityRole="group"
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           ref={fieldRef}
           style={fieldStyle}
         >

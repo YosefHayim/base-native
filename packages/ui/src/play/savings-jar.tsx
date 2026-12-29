@@ -3,17 +3,17 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { type NumberEffect, useNumberEffect } from '../motion/moving-number'
 import { NumberTicker, useNumberWriter } from '../motion/number-ticker'
+import { Text } from '../words-and-labels/text'
 import { JarBack, JarFront, JarGlow, JarLid } from './savings-jar-glass'
 import {
   findFilledShare,
@@ -88,12 +88,10 @@ export function SavingsJar({
     <View
       accessibilityLabel={label}
       accessibilityRole="progressbar"
-      accessibilityValue={{
-        min: 0,
-        max,
-        now: filledShare * max,
-        text: `${format(value)} / ${format(max)}`,
-      }}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={filledShare * max}
+      aria-valuetext={`${format(value)} / ${format(max)}`}
       accessible
       style={[looks.frame, style]}
     >

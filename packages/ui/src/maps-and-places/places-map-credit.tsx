@@ -7,12 +7,12 @@ import {
 
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import {
   describeWebLink,
   openOnPhone,
   opensBesidePage,
 } from '../navigation/menu-button-link'
+import { Text } from '../words-and-labels/text'
 import type { MapTiles } from './places-map-tiles'
 
 interface PlacesMapCreditProps {

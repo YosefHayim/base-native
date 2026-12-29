@@ -14,12 +14,12 @@ import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { RopeDrawing } from './price-tug-drawing'
 import { useKnotGrip } from './price-tug-grip'
 import {
@@ -151,7 +151,7 @@ export function PriceTug({
   const hasLikelyPart = likelyFrom != null && likelyTo != null
   const isLikely = hasLikelyPart && price >= likelyFrom && price <= likelyTo
 
-  const { grip, touches } = useKnotGrip({
+  const { grip, pictureTouches, frameTouches } = useKnotGrip({
     knotPlace: place,
     width,
     isRightToLeft,
@@ -313,53 +313,53 @@ export function PriceTug({
         />
       </View>
 
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={words.price}
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: Math.min(yourPrice, theirPrice),
-          max: Math.max(yourPrice, theirPrice),
-          now: price,
-          text: describePrice(),
-        }}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        style={[looks.stage, disabled && looks.stageDisabled]}
-        tabIndex={pickTabIndex(disabled)}
-        {...touches}
-      >
-        <View style={[looks.drawing, isRightToLeft && looks.mirrored]}>
-          <RopeDrawing
-            dyedPart={readDyedPart()}
-            height={STAGE_HEIGHT}
-            shape={shape}
-            width={width}
-          />
-        </View>
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={words.price}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={Math.min(yourPrice, theirPrice)}
+          aria-valuemax={Math.max(yourPrice, theirPrice)}
+          aria-valuenow={price}
+          aria-valuetext={describePrice()}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[looks.stage, disabled && looks.stageDisabled]}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          <View style={[looks.drawing, isRightToLeft && looks.mirrored]}>
+            <RopeDrawing
+              dyedPart={readDyedPart()}
+              height={STAGE_HEIGHT}
+              shape={shape}
+              width={width}
+            />
+          </View>
 
-        <GapLabel
-          gap={yourGap}
-          middleDown={shape.yourMiddle.down}
-          middleShare={shape.yourMiddle.across / width}
-          ropeShare={knotShare}
-        />
-        <GapLabel
-          gap={theirGap}
-          middleDown={shape.theirMiddle.down}
-          middleShare={shape.theirMiddle.across / width}
-          ropeShare={1 - knotShare}
-        />
-
-        <View style={[looks.hanging, underKnot]}>
-          <PriceTag
-            isFilled={isLikely || hasLikelyPart == false}
-            numberEffect={numberEffect}
-            price={formatPrice(price)}
+          <GapLabel
+            gap={yourGap}
+            middleDown={shape.yourMiddle.down}
+            middleShare={shape.yourMiddle.across / width}
+            ropeShare={knotShare}
           />
+          <GapLabel
+            gap={theirGap}
+            middleDown={shape.theirMiddle.down}
+            middleShare={shape.theirMiddle.across / width}
+            ropeShare={1 - knotShare}
+          />
+
+          <View style={[looks.hanging, underKnot]}>
+            <PriceTag
+              isFilled={isLikely || hasLikelyPart == false}
+              numberEffect={numberEffect}
+              price={formatPrice(price)}
+            />
+          </View>
         </View>
       </View>
     </View>

@@ -10,18 +10,18 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { ChevronRightMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 type AccordionSelection = 'single' | 'multiple'
 
@@ -212,7 +212,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+      aria-disabled={isBlocked}
       aria-expanded={isOpen}
       disabled={isBlocked}
       style={pickPressedLook}

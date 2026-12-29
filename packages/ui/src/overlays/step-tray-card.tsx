@@ -12,12 +12,12 @@ import {
 import { Button } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { ChevronLeftMark, ChevronRightMark, CloseMark } from '../icons/marks'
 import { CrossFade } from '../motion/cross-fade'
+import { Text } from '../words-and-labels/text'
 
 export interface StepTrayStep {
   id: string

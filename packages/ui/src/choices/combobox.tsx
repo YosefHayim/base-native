@@ -28,7 +28,6 @@ import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text, TextInput } from '../design/text'
 import { useBackButton } from '../hooks/use-back-button'
 import { useWords } from '../hooks/use-words'
 import { CheckMark } from '../icons/check-mark'
@@ -43,6 +42,7 @@ import {
 import { opensPanel } from '../overlays/panel-keys'
 import { describePanelLooks } from '../overlays/panel-looks'
 import { PanelRow, PanelWords } from '../overlays/panel-row'
+import { Text, TextInput } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -240,7 +240,7 @@ function ComboboxMarkButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked }}
+      aria-disabled={isBlocked}
       disabled={isBlocked}
       style={looks.markButton}
       onPress={onPress}
@@ -881,10 +881,8 @@ export function ComboboxTrigger({
     <Pressable
       accessibilityLabel={nameWithChoice(label, shared.pickedLabel)}
       accessibilityRole="button"
-      accessibilityState={{
-        disabled: shared.isParentDisabled,
-        expanded: shared.isOpen,
-      }}
+      aria-disabled={shared.isParentDisabled}
+      aria-expanded={shared.isOpen}
       disabled={shared.isParentDisabled}
       style={[looks.field, shared.isParentDisabled && looks.disabled, style]}
       onPress={handleTriggerPressEvent}

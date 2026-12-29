@@ -15,7 +15,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -30,15 +29,16 @@ import { useDirection } from '../design/direction'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { pickImportance } from '../device/screen-reader-reach'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWeekStart } from '../hooks/use-week-start'
 import { useWords } from '../hooks/use-words'
 import { ChevronLeftMark, ChevronRightMark } from '../icons/marks'
+import { Text } from '../words-and-labels/text'
 import {
   addDays,
   DAYS_IN_WEEK,
@@ -591,7 +591,7 @@ export function WeekStrip({
         <Pressable
           accessibilityLabel={words.previousWeek}
           accessibilityRole="button"
-          accessibilityState={{ disabled: !canGoBack }}
+          aria-disabled={!canGoBack}
           disabled={!canGoBack}
           onPress={function goBack() {
             turnToWeek(-1)
@@ -604,7 +604,7 @@ export function WeekStrip({
         <Pressable
           accessibilityLabel={words.nextWeek}
           accessibilityRole="button"
-          accessibilityState={{ disabled: !canGoOn }}
+          aria-disabled={!canGoOn}
           disabled={!canGoOn}
           onPress={function goOn() {
             turnToWeek(1)
@@ -669,7 +669,8 @@ function DayCell({
     <Pressable
       accessibilityLabel={words.spoken}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen, disabled: !isAllowed }}
+      aria-selected={isChosen}
+      aria-disabled={!isAllowed}
       aria-pressed={isChosen}
       disabled={!isAllowed}
       onKeyDown={function handleKeyDown(event: KeyDownEvent) {

@@ -14,11 +14,12 @@ import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { type Direction, useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 
 interface ImageComparisonProps {
   before: ReactNode
@@ -152,6 +153,14 @@ export function ImageComparison({
     drag.current = null
   }
 
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: startDrag,
+    onMove: followDrag,
+    onEnd: finishDrag,
+    onLose: forgetDrag,
+  })
+
   function handleKeyDown(event: KeyDownEvent) {
     const nextPercent = readKeyedPercent({
       key: event.nativeEvent.key,
@@ -183,44 +192,40 @@ export function ImageComparison({
   // control and a browser does not start to drag the picture itself.
   return (
     <Entrance preset={entrance} style={[looks.root, style]}>
-      <View
-        accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: 100,
-          now: spokenPercent,
-          text: describePercent(spokenPercent, beforeLabel),
-        }}
-        accessible
-        onAccessibilityAction={handleAccessibilityAction}
-        onKeyDown={handleKeyDown}
-        onLayout={rememberWidth}
-        onResponderGrant={startDrag}
-        onResponderMove={followDrag}
-        onResponderRelease={finishDrag}
-        onResponderTerminate={forgetDrag}
-        onStartShouldSetResponder={canDrag}
-        style={[looks.frame, disabled && looks.frameDisabled]}
-        tabIndex={pickTabIndex(disabled)}
-      >
-        <View style={looks.still}>
-          {after}
-          <CornerLabel corner="end" label={afterLabel} />
-        </View>
-
-        <View style={[looks.uncovered, { width: `${percent}%` }]}>
-          <View style={[looks.fullWidth, { width: readFullWidth(percent) }]}>
-            {before}
-            <CornerLabel corner="start" label={beforeLabel} />
+      <View {...frameTouches}>
+        <View
+          accessibilityActions={ADJUST_ACTIONS}
+          accessibilityLabel={label}
+          accessibilityRole="adjustable"
+          aria-disabled={disabled}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={spokenPercent}
+          aria-valuetext={describePercent(spokenPercent, beforeLabel)}
+          accessible
+          onAccessibilityAction={handleAccessibilityAction}
+          onKeyDown={handleKeyDown}
+          onLayout={rememberWidth}
+          style={[looks.frame, disabled && looks.frameDisabled]}
+          tabIndex={pickTabIndex(disabled)}
+          {...pictureTouches}
+        >
+          <View style={looks.still}>
+            {after}
+            <CornerLabel corner="end" label={afterLabel} />
           </View>
-        </View>
 
-        <View style={[looks.divider, { start: `${percent}%` }]}>
-          <View style={looks.handle}>
-            <HandleArrows />
+          <View style={[looks.uncovered, { width: `${percent}%` }]}>
+            <View style={[looks.fullWidth, { width: readFullWidth(percent) }]}>
+              {before}
+              <CornerLabel corner="start" label={beforeLabel} />
+            </View>
+          </View>
+
+          <View style={[looks.divider, { start: `${percent}%` }]}>
+            <View style={looks.handle}>
+              <HandleArrows />
+            </View>
           </View>
         </View>
       </View>

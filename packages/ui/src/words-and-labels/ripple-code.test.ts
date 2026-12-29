@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { readQrModules } from './qr-code'
+import { readQrModules } from '../media/qr-code'
 import {
   ageRipples,
   floatSquare,

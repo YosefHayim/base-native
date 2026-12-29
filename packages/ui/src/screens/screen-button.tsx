@@ -9,7 +9,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 
 type ScreenButtonVariant = 'main' | 'outline' | 'quiet' | 'danger'
 
@@ -70,7 +70,8 @@ export function ScreenButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ busy: isWaiting, disabled: isClosed }}
+      aria-busy={isWaiting}
+      aria-disabled={isClosed}
       disabled={isClosed}
       style={pickPlateLook}
       onPress={onPress}

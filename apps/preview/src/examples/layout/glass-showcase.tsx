@@ -54,7 +54,6 @@ export function GlassShowcase() {
               <Pressable
                 accessibilityLabel={tab.label}
                 accessibilityRole="tab"
-                accessibilityState={{ selected: isChosen }}
                 aria-selected={isChosen}
                 key={tab.label}
                 onPress={function chooseTab() {

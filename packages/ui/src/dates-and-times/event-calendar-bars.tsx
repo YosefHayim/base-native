@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
+import { Text } from '../words-and-labels/text'
 import { type EventTools, useEventHandle } from './event-calendar-handle'
 import { type EventBar, limitBars, placeBars } from './event-calendar-places'
 import {

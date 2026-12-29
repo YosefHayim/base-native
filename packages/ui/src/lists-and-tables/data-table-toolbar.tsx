@@ -11,10 +11,10 @@ import {
 import { FilterClause } from '../choices/filter-bar'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { SearchBar } from '../fields/search-bar'
 import { Icon, type IconName } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import {
   ChoiceLine,
   ColumnFilter,
@@ -424,7 +424,8 @@ export function ToolButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled, expanded }}
+      aria-disabled={disabled}
+      aria-expanded={expanded}
       disabled={disabled}
       onPress={onPress}
       ref={buttonRef}

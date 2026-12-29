@@ -10,8 +10,8 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 import { splitFieldLook } from './android-field-look'
 
 export type FieldKind =
@@ -64,7 +64,7 @@ export function TextField({
       <TextInput
         accessibilityLabel={label}
         accessibilityLabelledBy={labelId}
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         aria-invalid={isInvalid}
         autoCapitalize={autoCapitalize}
         editable={isDisabled == false}

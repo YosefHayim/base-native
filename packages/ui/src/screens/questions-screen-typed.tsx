@@ -7,8 +7,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { TextInput } from '../design/text'
 import { Icon } from '../icons/icon'
+import { TextInput } from '../words-and-labels/text'
 import {
   keepInRange,
   type NumberQuestion,
@@ -162,7 +162,7 @@ function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       style={function pickRoundLook({ pressed }) {
         return [

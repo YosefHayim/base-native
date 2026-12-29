@@ -16,7 +16,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -24,9 +23,9 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -34,6 +33,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { CloseMark } from '../icons/marks'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   HEADER_HEIGHT,
   placeCard,
@@ -494,7 +494,7 @@ function StackCard({
         accessibilityActions={describeActions(onRemove != null, removeLabel)}
         accessibilityLabel={spokenName}
         accessibilityRole={pickRole(isPressable)}
-        accessibilityState={pickOpenState(isPile && index == 0, isOpen)}
+        {...pickOpenState(isPile && index == 0, isOpen)}
         focusable={isBehind == false}
         onAccessibilityAction={remove}
         onKeyDown={handleKeyDown}
@@ -594,7 +594,7 @@ function pickRole(isPressable: boolean) {
 
 function pickOpenState(isFirstOfPile: boolean, isOpen: boolean) {
   if (isFirstOfPile) {
-    return { expanded: isOpen }
+    return { 'aria-expanded': isOpen }
   }
 
   return {}

@@ -9,9 +9,9 @@ import Svg, { Path } from 'react-native-svg'
 
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from './text'
 
 interface BadgeLinkProps {
   badge: string

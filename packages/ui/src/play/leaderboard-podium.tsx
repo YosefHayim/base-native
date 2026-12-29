@@ -9,13 +9,13 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { createGlide } from '../hooks/use-gliding-place'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { MovingNumber } from '../motion/moving-number'
 import { Avatar } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import {
   PODIUM_PLACES,
   type RankedPlayer,

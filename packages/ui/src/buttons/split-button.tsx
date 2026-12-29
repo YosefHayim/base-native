@@ -5,7 +5,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -13,13 +12,14 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
 
 export type { SplitButtonAction } from './split-button-menu'
@@ -174,7 +174,7 @@ export function SplitButton({
         <View collapsable={false} ref={buttonRef} style={looks.halves}>
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             disabled={disabled}
             hitSlop={{ top: touchMargin, bottom: touchMargin }}
             onPress={onPress}
@@ -195,7 +195,7 @@ export function SplitButton({
           <Pressable
             accessibilityLabel={words.moreOptions}
             accessibilityRole="button"
-            accessibilityState={{ disabled, expanded: isOpen }}
+            aria-disabled={disabled}
             aria-expanded={isOpen}
             aria-haspopup="menu"
             disabled={disabled}

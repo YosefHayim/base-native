@@ -5,7 +5,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,10 +17,11 @@ import {
   useVibration,
 } from '../design/design-provider'
 import { useDirection } from '../design/direction'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
+import { Text } from '../words-and-labels/text'
 import { readNeighborId, toggleChoice } from './choice-card-order'
 
 export interface Choice {
@@ -304,7 +304,7 @@ function ChoiceCard({
       <Pressable
         accessibilityLabel={spokenParts.filter(Boolean).join(', ')}
         accessibilityRole={role}
-        accessibilityState={{ checked: isChosen, disabled: isDisabled }}
+        aria-disabled={isDisabled}
         aria-checked={isChosen}
         disabled={isDisabled}
         ref={keep}

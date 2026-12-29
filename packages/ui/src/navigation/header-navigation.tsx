@@ -14,13 +14,13 @@ import { Button, type ButtonVariant } from '../buttons/button'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { FloatingPanel } from '../overlays/floating-panel'
 import { describePanelLooks, LEAST_MENU_WIDTH } from '../overlays/panel-looks'
 import { PanelRow } from '../overlays/panel-row'
+import { Text } from '../words-and-labels/text'
 
 interface HeaderNavigationLink {
   name: string
@@ -255,7 +255,7 @@ function HeaderLink({ isCurrent, name, onPick }: HeaderLinkProps) {
     <Pressable
       ref={stopRef}
       accessibilityRole="link"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickLinkLook({ pressed }) {
         return [looks.link, hasOwnMark && looks.sheet, pressed && looks.pressed]
@@ -278,7 +278,7 @@ function HeaderSublink({ isCurrent, name, onPick }: HeaderLinkProps) {
     <Pressable
       ref={stopRef}
       accessibilityRole="link"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickSublinkLook({ pressed }) {
         return [
@@ -354,7 +354,6 @@ function HeaderMenu({
         ref={buttonRef}
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
         aria-expanded={isOpen}
         aria-haspopup={pickPopup()}
         hitSlop={MENU_BUTTON_ROOM}

@@ -11,10 +11,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Progress } from '../feedback/progress'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { FilePicture, FolderPicture } from './file-browser-folder'
 import {
   type BrowserEntry,
@@ -145,8 +145,7 @@ export function EntryView({
       <Pressable
         accessibilityLabel={`${entry.name}, ${allFacts}`}
         accessibilityRole={pickRole(canBeChosen)}
-        accessibilityState={{ checked: canBeChosen && chosen }}
-        aria-checked={readChecked(canBeChosen, chosen)}
+        aria-checked={canBeChosen && chosen}
         delayLongPress={320}
         onHoverIn={startTouch}
         onHoverOut={endTouch}
@@ -353,14 +352,6 @@ function pickRole(canBeChosen: boolean) {
   }
 
   return 'button'
-}
-
-function readChecked(canBeChosen: boolean, isChosen: boolean) {
-  if (canBeChosen) {
-    return isChosen
-  }
-
-  return undefined
 }
 
 const ROW_HEIGHT = 60

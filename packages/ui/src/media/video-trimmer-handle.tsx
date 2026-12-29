@@ -6,13 +6,13 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { FILM_HEIGHT, writePercent } from './video-trimmer-film'
 import {
@@ -198,14 +198,14 @@ function useSpokenSlider({
   // A phone takes only whole numbers here, so it gets the words alone.
   function describeValue() {
     if (Platform.OS != 'web') {
-      return { text: writeTime(seconds) }
+      return { 'aria-valuetext': writeTime(seconds) }
     }
 
     return {
-      min: limits.start,
-      max: Math.min(limits.end, duration),
-      now: seconds,
-      text: writeTime(seconds),
+      'aria-valuemin': limits.start,
+      'aria-valuemax': Math.min(limits.end, duration),
+      'aria-valuenow': seconds,
+      'aria-valuetext': writeTime(seconds),
     }
   }
 
@@ -220,8 +220,8 @@ function useSpokenSlider({
   return {
     accessibilityActions: STEP_ACTIONS,
     accessibilityLabel: label,
-    accessibilityState: { disabled },
-    accessibilityValue: describeValue(),
+    'aria-disabled': disabled,
+    ...describeValue(),
     accessible: true,
     onAccessibilityAction: handleAction,
     onKeyDown: handleKeyDown,

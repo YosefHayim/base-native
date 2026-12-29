@@ -5,7 +5,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -13,8 +12,8 @@ import Svg, { G, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { glideEase, listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
@@ -22,6 +21,7 @@ import { useWords } from '../hooks/use-words'
 import { CrossFade } from '../motion/cross-fade'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Badge } from '../words-and-labels/badge'
+import { Text } from '../words-and-labels/text'
 import type { FormatValue } from './chart-reading'
 import {
   type FunnelStep,
@@ -173,7 +173,7 @@ export function FunnelChart({
               <Pressable
                 accessibilityLabel={spokenStep}
                 accessibilityRole="button"
-                accessibilityState={{ selected: isShown }}
+                aria-selected={isShown}
                 aria-pressed={isShown}
                 hitSlop={STEP_TOUCH_MARGIN}
                 onPress={chooseStep}

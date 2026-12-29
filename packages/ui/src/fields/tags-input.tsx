@@ -15,11 +15,11 @@ import Svg, { Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text, TextInput } from '../words-and-labels/text'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -262,7 +262,7 @@ export function TagsInput({
           ref={field}
           accessibilityLabel={label}
           accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           aria-invalid={invalid}
           autoCapitalize="none"
           editable={disabled == false}
@@ -340,7 +340,7 @@ function ChosenTag({
       <Pressable
         accessibilityLabel={removeLabel}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        aria-disabled={isDisabled}
         disabled={isDisabled}
         hitSlop={REMOVE_TOUCH_MARGIN}
         onPress={handleRemove}

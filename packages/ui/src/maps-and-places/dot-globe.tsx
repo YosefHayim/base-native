@@ -15,12 +15,12 @@ import {
   useLooks,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import type { GlobeArc } from './dot-globe-sphere'
 import { DotGlobeStage } from './dot-globe-stage'
 import { type DotGlobeWords, englishDotGlobeWords } from './dot-globe-words'
@@ -151,7 +151,7 @@ export function DotGlobe({
         {places.length > 0 && (
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ expanded: isListOpen }}
+            aria-expanded={isListOpen}
             onPress={handleListPress}
             ref={listButton}
             style={function pickStyle({ pressed }) {

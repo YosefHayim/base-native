@@ -5,7 +5,6 @@ import {
   type StyleProp,
   StyleSheet,
   type TextInputKeyPressEvent,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -13,10 +12,11 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text, TextInput } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   type PasswordRule,
   readStrength,
@@ -186,7 +186,7 @@ export function PasswordField({
         <TextInput
           accessibilityLabel={words.password}
           accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           autoCapitalize="none"
           autoComplete={autoComplete}
           autoCorrect={false}
@@ -225,7 +225,6 @@ export function PasswordField({
         <View
           accessibilityLabel={words.strength}
           accessibilityRole="progressbar"
-          accessibilityValue={{ text: strengthWord }}
           accessible
           aria-valuemax={STRENGTH_PARTS}
           aria-valuemin={0}

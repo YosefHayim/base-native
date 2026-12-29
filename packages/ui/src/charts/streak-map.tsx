@@ -21,11 +21,12 @@ import { prepareLooks, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
-import { Text } from '../design/text'
+import { keepFinger } from '../device/keep-finger'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWeekStart } from '../hooks/use-week-start'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   listMapWeeks,
   listMonthStarts,
@@ -423,7 +424,6 @@ export function StreakMap({
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         accessibilityLabel={`${words.activity}, ${summary}`}
         accessibilityRole="adjustable"
-        accessibilityValue={{ text: line }}
         accessible={true}
         aria-valuemax={rangeKeys.length}
         aria-valuemin={1}
@@ -432,7 +432,7 @@ export function StreakMap({
         onAccessibilityAction={handleScreenReaderAction}
         onKeyDown={handleKeyDown}
         onMoveShouldSetResponderCapture={isSlidAcross}
-        onResponderGrant={keepPageStill}
+        onResponderGrant={keepFinger}
         onResponderMove={readDayBelowFinger}
         onResponderTerminationRequest={keepTouch}
         onStartShouldSetResponderCapture={forgetLastPress}
@@ -510,10 +510,6 @@ const webTouches: ViewStyle = Platform.select({
   web: { ...scrollsUpAndDown, userSelect: 'none' },
   default: {},
 })
-
-function keepPageStill() {
-  return true
-}
 
 function keepTouch() {
   return false

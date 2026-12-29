@@ -12,11 +12,11 @@ import { SwipeReply } from '../chat/swipe-reply'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Avatar, AvatarImage } from '../people/avatar'
+import { Text } from '../words-and-labels/text'
 import {
   type ConversationMessage,
   type MessageLine,

@@ -9,10 +9,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { SearchBar } from '../fields/search-bar'
 import { CheckMark } from '../icons/check-mark'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { type ShownLanguage, searchLanguages } from './language-picker-rules'
 import type { LanguagePickerWords } from './language-picker-words'
 
@@ -223,7 +223,8 @@ function LanguageRow({
     <Pressable
       accessibilityLabel={spokenParts.join(', ')}
       accessibilityRole="radio"
-      accessibilityState={{ checked: isChosen, disabled }}
+      aria-checked={isChosen}
+      aria-disabled={disabled}
       disabled={disabled}
       onKeyDown={onKeyDown}
       onPress={function choose() {

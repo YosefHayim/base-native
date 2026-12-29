@@ -127,6 +127,9 @@ export function TownMap({
       spot: spot.current,
       hasMoved: false,
     }
+
+    // On Android this stops the page from scrolling under the finger.
+    return true
   }
 
   function moveMap(event: GestureResponderEvent) {

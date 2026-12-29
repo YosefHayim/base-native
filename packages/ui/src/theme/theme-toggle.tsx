@@ -6,7 +6,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -18,9 +17,10 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import type { SceneChoice, ThemeChange } from './scene-choice'
 import { drawSunAndMoon } from './sun-and-moon'
 import type { ThemeSpread } from './theme-spreads'
@@ -127,7 +127,7 @@ function describeStateOnPhone(stateLabel: string) {
     return {}
   }
 
-  return { accessibilityValue: { text: stateLabel } }
+  return { 'aria-valuetext': stateLabel }
 }
 
 function pickScene(spread: ThemeSpread | SceneChoice | undefined) {

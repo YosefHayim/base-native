@@ -15,9 +15,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
+import { useHeldFinger } from '../hooks/use-held-finger'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   type Arc,
   DISC_SIZE,
@@ -404,6 +405,13 @@ export function ThumbMenu(props: ThumbMenuProps) {
     }
   }
 
+  const { contentTouches, frameTouches } = useHeldFinger({
+    isHeldOpen: function isOpenedByHold() {
+      return isHeldOpen.current
+    },
+    onLose: close,
+  })
+
   function readLeft(left: number, width: number) {
     return readStyleLeft({ left, width, screenWidth: screen.width })
   }
@@ -523,18 +531,12 @@ export function ThumbMenu(props: ThumbMenuProps) {
   }
 
   return (
-    <View style={style} {...watchers}>
+    <View style={style} {...watchers} {...frameTouches}>
       <View
         accessibilityActions={spokenActions}
         accessibilityLabel={label}
         onAccessibilityAction={runSpokenAction}
-        onMoveShouldSetResponderCapture={function takeOverFromChild() {
-          return isHeldOpen.current
-        }}
-        onResponderTerminate={close}
-        onResponderTerminationRequest={function giveTouchToScrolling() {
-          return isHeldOpen.current == false
-        }}
+        {...contentTouches}
         onStartShouldSetResponder={function takeTouch() {
           return disabled == false
         }}
@@ -549,7 +551,8 @@ export function ThumbMenu(props: ThumbMenuProps) {
       <Pressable
         accessibilityLabel={`${words.actions}, ${label}`}
         accessibilityRole="button"
-        accessibilityState={{ expanded: shownMenu != null, disabled }}
+        aria-expanded={shownMenu != null}
+        aria-disabled={disabled}
         disabled={disabled}
         onBlur={function hideButton() {
           setIsButtonFocused(false)

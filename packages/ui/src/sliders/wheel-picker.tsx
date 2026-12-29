@@ -15,7 +15,6 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewInstance,
@@ -30,12 +29,13 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { keepBetween } from '../device/keep-between'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
+import { Text } from '../words-and-labels/text'
 import {
   keepRecentMoves,
   readFlickSpeed,
@@ -501,11 +501,9 @@ function WheelColumnLane({
     return (
       <View
         accessibilityRole="adjustable"
-        accessibilityValue={{
-          max: lastPlace,
-          min: 0,
-          now: shownIndex,
-        }}
+        aria-valuemax={lastPlace}
+        aria-valuemin={0}
+        aria-valuenow={shownIndex}
         onKeyDown={turnWithKeys}
         ref={laneHost}
         style={laneLook}
@@ -521,11 +519,9 @@ function WheelColumnLane({
     <View
       accessibilityLabel={laneLabel}
       accessibilityRole="adjustable"
-      accessibilityValue={{
-        max: lastPlace,
-        min: 0,
-        now: shownIndex,
-      }}
+      aria-valuemax={lastPlace}
+      aria-valuemin={0}
+      aria-valuenow={shownIndex}
       onKeyDown={turnWithKeys}
       ref={laneHost}
       style={laneLook}

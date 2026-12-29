@@ -11,7 +11,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { pickImportance } from '../device/screen-reader-reach'
 import { useWords } from '../hooks/use-words'
 import { Icon } from '../icons/icon'
@@ -21,6 +20,7 @@ import {
   type CompareChangesWords,
   englishCompareChangesWords,
 } from './compare-changes-words'
+import { Text } from './text'
 import {
   type ComparedLine,
   compareTexts,

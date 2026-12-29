@@ -7,10 +7,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
-import { Text } from '../design/text'
 import type { useRadioKeys } from '../hooks/use-radio-keys'
 import { Icon, type IconName } from '../icons/icon'
 import { Badge } from '../words-and-labels/badge'
+import { Text } from '../words-and-labels/text'
 import {
   canSendTo,
   listWrittenLines,
@@ -97,7 +97,8 @@ export function AddressBookRow({
         <Pressable
           {...radioParts}
           accessibilityLabel={spokenParts.join(', ')}
-          accessibilityState={{ checked: isChosen, disabled: isBlocked }}
+          aria-checked={isChosen}
+          aria-disabled={isBlocked}
           disabled={isBlocked}
           style={pickChoiceLook}
           onPress={onChoose}
@@ -133,7 +134,6 @@ export function AddressBookRow({
           <Pressable
             accessibilityLabel={words.moreFor(name)}
             accessibilityRole="button"
-            accessibilityState={{ expanded: isUnfolded }}
             aria-expanded={isUnfolded}
             style={pickMoreLook}
             onPress={onUnfold}

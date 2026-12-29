@@ -9,10 +9,10 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { openOnPhone, opensBesidePage } from '../navigation/menu-button-link'
+import { Text } from './text'
 import { type LinkPlace, readLinkPlace } from './text-link-address'
 
 // The app's list of words knows the words of the controls it uses, and no others.

@@ -13,6 +13,7 @@ import {
   readKeyedMinute,
   readTappedMinute,
 } from '../maps-and-places/sun-path-day'
+import { useSidewaysDrag } from './use-sideways-drag'
 
 interface MinuteSlider {
   minute: number
@@ -37,7 +38,8 @@ const SHORTEST_DRAG = 4
 const SPOKEN_STEP = 30
 
 // A picture of one day that a finger, the keys and a screen reader can slide
-// through. The day is laid out as in sun-path-day.
+// through. The day is laid out as in sun-path-day. frameTouches go on the view
+// around the picture.
 export function useMinuteSlider({
   minute,
   step,
@@ -126,10 +128,13 @@ export function useMinuteSlider({
     setIsDragging(false)
   }
 
-  // Until the day moves, the page may still take the finger to scroll.
-  function letPageScroll() {
-    return touch.current?.hasMoved != true
-  }
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: takeTouch,
+    onStart: startTouch,
+    onMove: followFinger,
+    onEnd: finishTouch,
+    onLose: endTouch,
+  })
 
   function handleKeyDown(event: KeyDownEvent) {
     const nextMinute = readKeyedMinute({
@@ -163,22 +168,15 @@ export function useMinuteSlider({
     accessibilityActions: ADJUST_ACTIONS,
     accessibilityLabel: label,
     accessibilityRole: 'adjustable',
-    accessibilityValue: {
-      min: 0,
-      max: LAST_MINUTE,
-      now: minute,
-      text: spokenMoment,
-    },
+    'aria-valuemin': 0,
+    'aria-valuemax': LAST_MINUTE,
+    'aria-valuenow': minute,
+    'aria-valuetext': spokenMoment,
     onAccessibilityAction: handleAccessibilityAction,
     onKeyDown: handleKeyDown,
-    onResponderGrant: startTouch,
-    onResponderMove: followFinger,
-    onResponderRelease: finishTouch,
-    onResponderTerminate: endTouch,
-    onResponderTerminationRequest: letPageScroll,
-    onStartShouldSetResponder: takeTouch,
     tabIndex: 0,
+    ...pictureTouches,
   } as const
 
-  return { isDragging, sliderSettings }
+  return { isDragging, sliderSettings, frameTouches }
 }

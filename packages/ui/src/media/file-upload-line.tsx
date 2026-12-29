@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 
 interface ArrivalLineProps {
@@ -48,7 +49,9 @@ export function ArrivalLine({
     <View
       accessibilityLabel={fileName}
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(progress) }}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress)}
       style={looks.line}
     >
       <Animated.View

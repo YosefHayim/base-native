@@ -1,7 +1,8 @@
 import { Component, useEffect, useId } from 'react'
-import { Animated, useAnimatedValue } from 'react-native'
+import { Animated } from 'react-native'
 import { ClipPath, Defs, G, Path, Svg } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { BODY_AREAS, type BodyAreaId } from './body-map-areas'
 import {

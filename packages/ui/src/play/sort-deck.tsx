@@ -12,10 +12,10 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks, useVibration } from '../design/design-provider'
 import type { Direction } from '../design/direction'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
 import {
   findLastUndoable,

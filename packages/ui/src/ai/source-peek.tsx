@@ -15,11 +15,11 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { SharedWords, SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { readStatusBarHeight, useModalSize } from '../device/status-bar-height'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useWords } from '../hooks/use-words'
 import { followPageMoves } from '../overlays/feature-tour-page'
+import { Text } from '../words-and-labels/text'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
   isOnScreen,
@@ -239,7 +239,6 @@ export function SourcePeek({
         <Pressable
           accessibilityLabel={spokenName}
           accessibilityRole="button"
-          accessibilityState={{ expanded: isOpen }}
           aria-expanded={isOpen}
           hitSlop={TOUCH_MARGIN}
           onHoverIn={startHover}

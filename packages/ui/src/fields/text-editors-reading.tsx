@@ -10,8 +10,8 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { Icon } from '../icons/icon'
+import { Text } from '../words-and-labels/text'
 import { listLines, readAddress } from './text-editors-changes'
 import {
   type EditorLetter,
@@ -132,7 +132,8 @@ function ListSign({ line }: ListSignProps) {
     return (
       <View
         accessibilityRole="checkbox"
-        accessibilityState={{ checked: line.isTaskDone, disabled: true }}
+        aria-checked={line.isTaskDone}
+        aria-disabled={true}
         style={[looks.task, line.isTaskDone && looks.taskDone]}
       >
         {line.isTaskDone && (

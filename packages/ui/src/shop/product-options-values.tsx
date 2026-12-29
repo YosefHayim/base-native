@@ -8,11 +8,11 @@ import {
 import Svg, { Line } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
 import { useRadioKeys } from '../hooks/use-radio-keys'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 import { splitIntoRows, type ValueState } from './product-options-rules'
 
 export interface ShownValue {
@@ -178,7 +178,7 @@ function ValueRow({
           <Pressable
             {...readRadioParts(value.id)}
             accessibilityLabel={value.spokenLabel}
-            accessibilityState={{ checked: isChosen }}
+            aria-checked={isChosen}
             key={value.id}
             style={[looks.place, isSwatch && looks.swatchPlace]}
             onLayout={onLayout}

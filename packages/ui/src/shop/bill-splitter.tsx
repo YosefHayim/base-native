@@ -15,7 +15,6 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -25,12 +24,14 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { useSidewaysDrag } from '../hooks/use-sideways-drag'
 import { useWords } from '../hooks/use-words'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   BORDER_WIDTH,
   type PlacedFlag,
@@ -161,6 +162,7 @@ export function BillSplitter({
   const [barWidth, setBarWidth] = useState(USUAL_BAR_WIDTH)
   const [liftedBorder, setLiftedBorder] = useState<number | null>(null)
   const [isHolding, setIsHolding] = useState(false)
+  const touchedBorder = useRef(0)
   const heldBorder = useRef<HeldBorder | null>(null)
   const hold = useAnimatedValue(0)
 
@@ -263,7 +265,9 @@ export function BillSplitter({
     holding.start()
   }
 
-  function takeBorder(borderIndex: number, event: GestureResponderEvent) {
+  function takeBorder(event: GestureResponderEvent) {
+    const borderIndex = touchedBorder.current
+
     heldBorder.current = {
       borderIndex,
       startShares: shares,
@@ -317,14 +321,17 @@ export function BillSplitter({
     moveHold(0)
   }
 
-  // Until the finger moves sideways, the page may still take it for scrolling.
-  function mayPageTakeTouch() {
-    return heldBorder.current?.hasMoved != true
-  }
-
   function canDrag() {
     return disabled == false
   }
+
+  const { pictureTouches, frameTouches } = useSidewaysDrag({
+    canStart: canDrag,
+    onStart: takeBorder,
+    onMove: dragBorder,
+    onEnd: letBorderGo,
+    onLose: letBorderGo,
+  })
 
   function placeBorderAt(borderIndex: number, wantedShare: number) {
     changeShares(moveBorder({ shares, borderIndex, wantedShare, step }))
@@ -344,7 +351,9 @@ export function BillSplitter({
     const reach = readReach(places, borderIndex)
 
     function handleTouch(event: GestureResponderEvent) {
-      takeBorder(borderIndex, event)
+      touchedBorder.current = borderIndex
+
+      return pictureTouches.onResponderGrant(event)
     }
 
     function handleKeyDown(event: KeyDownEvent) {
@@ -377,28 +386,22 @@ export function BillSplitter({
 
     return (
       <View
+        {...pictureTouches}
         accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={billWords.moveMoneyBetween(
           personBefore,
           personAfter,
         )}
         accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min: 0,
-          max: pairTotal,
-          now: share,
-          text: `${personBefore} ${amountBefore}, ${personAfter} ${amountAfter}`,
-        }}
+        aria-disabled={disabled}
+        aria-valuemin={0}
+        aria-valuemax={pairTotal}
+        aria-valuenow={share}
+        aria-valuetext={`${personBefore} ${amountBefore}, ${personAfter} ${amountAfter}`}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onResponderGrant={handleTouch}
-        onResponderMove={dragBorder}
-        onResponderRelease={letBorderGo}
-        onResponderTerminate={letBorderGo}
-        onResponderTerminationRequest={mayPageTakeTouch}
-        onStartShouldSetResponder={canDrag}
         style={[
           looks.border,
           describeReach(reach),
@@ -445,6 +448,7 @@ export function BillSplitter({
       <Flags barWidth={barWidth} flags={placeFlags(flags, barWidth)} />
 
       <View
+        {...frameTouches}
         onLayout={rememberBarWidth}
         style={[looks.bar, disabled && looks.disabled]}
       >

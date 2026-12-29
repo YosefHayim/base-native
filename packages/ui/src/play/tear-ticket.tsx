@@ -28,13 +28,14 @@ import {
   useVibration,
 } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
+import { Text } from '../words-and-labels/text'
 import {
   bendPoint,
   listBend,
@@ -231,6 +232,8 @@ export function TearTicket({
     hasHandTorn.current = false
     setIsHeld(true)
     setIsHeldStill(true)
+
+    return KEEP_FINGER
   }
 
   // An app may refuse, and then the same finger must not ask again.
@@ -419,7 +422,7 @@ export function TearTicket({
             ]}
             accessibilityLabel={words.tearOffStub}
             accessibilityRole="button"
-            accessibilityState={{ disabled }}
+            aria-disabled={disabled}
             accessible={true}
             onAccessibilityAction={tearOff}
             onKeyDown={handleKeyDown}

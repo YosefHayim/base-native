@@ -9,8 +9,8 @@ import {
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
-import { Text, TextInput } from '../design/text'
 import { useOwnValue } from '../hooks/use-own-value'
+import { Text, TextInput } from '../words-and-labels/text'
 import {
   type CurrencyLook,
   formatCents,
@@ -162,7 +162,7 @@ export function MoneyField({
         <TextInput
           ref={inputRef}
           accessibilityLabel={`${label}, ${currency}`}
-          accessibilityState={{ disabled }}
+          aria-disabled={disabled}
           editable={disabled == false}
           keyboardType={pickKeyboard(allowNegative, decimals)}
           placeholder={placeholder ?? formatCents(0, signs, decimals)}

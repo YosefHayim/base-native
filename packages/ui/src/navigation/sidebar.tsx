@@ -24,7 +24,6 @@ import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SharedWords } from '../design/language'
 import { SharedDirection } from '../design/shared-direction'
-import { Text, TextInput } from '../design/text'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -34,6 +33,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
 import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
 import { WindowTop } from '../overlays/window-top'
+import { Text, TextInput } from '../words-and-labels/text'
 
 interface SidebarWords extends Pick<SharedWords, 'close'> {
   toggleSidebar: string
@@ -398,7 +398,7 @@ function SidebarRow({
       ref={stopRef}
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       aria-current={isCurrent && 'page'}
       style={function pickRowLook({ pressed }) {
         return [
@@ -459,7 +459,6 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
     <Pressable
       accessibilityLabel={words.toggleSidebar}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isShown }}
       aria-expanded={isShown}
       style={function pickTriggerLook({ pressed }) {
         return [

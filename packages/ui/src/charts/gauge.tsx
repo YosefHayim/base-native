@@ -7,10 +7,10 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text } from '../design/text'
 import { listZeros, mixAmounts, useGlide } from '../hooks/use-glide'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
+import { Text } from '../words-and-labels/text'
 import {
   DRAWING_WIDTH,
   describeGaugeBox,
@@ -210,7 +210,11 @@ export function Gauge({
   let spokenRange = {}
 
   if (Platform.OS == 'web') {
-    spokenRange = { min, max, now: value }
+    spokenRange = {
+      'aria-valuemin': min,
+      'aria-valuemax': max,
+      'aria-valuenow': value,
+    }
   }
 
   const spokenWords = writeSpokenWords({
@@ -260,7 +264,8 @@ export function Gauge({
     >
       <View
         accessibilityLabel={label}
-        accessibilityValue={{ ...spokenRange, text: spokenWords }}
+        {...spokenRange}
+        aria-valuetext={spokenWords}
         accessible={true}
         role="meter"
         style={looks.frame}

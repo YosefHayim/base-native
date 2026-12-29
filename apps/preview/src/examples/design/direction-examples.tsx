@@ -87,7 +87,7 @@ function DirectionChoiceButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isPicked }}
+      aria-selected={isPicked}
       onPress={handlePickPress}
       style={chosenLook}
     >

@@ -177,7 +177,8 @@ export function SocialButton({
       <Pressable
         accessibilityLabel={nameButton(name, statusWords)}
         accessibilityRole="button"
-        accessibilityState={{ disabled, busy: shownStatus == 'loading' }}
+        aria-disabled={disabled}
+        aria-busy={shownStatus == 'loading'}
         disabled={disabled}
         hitSlop={readTouchMargin(side)}
         onLayout={measurePlate}

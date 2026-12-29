@@ -8,11 +8,11 @@ import {
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { Announcement } from '../device/announcement'
 import { Spinner } from '../feedback/spinner'
 import { useFieldFocus } from '../hooks/use-field-focus'
 import { Icon, type IconName } from '../icons/icon'
+import { Text, TextInput } from '../words-and-labels/text'
 import { readTypedPage } from './document-viewer-rules'
 import type { DocumentViewerWords } from './document-viewer-words'
 
@@ -339,7 +339,8 @@ export function ViewerButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isOn, disabled }}
+      aria-selected={isOn}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={pickLook}

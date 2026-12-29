@@ -23,6 +23,7 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls, scrollsUpAndDown } from '../device/web-touches'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
@@ -56,6 +57,8 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
+import { tellLoadedSize } from './loaded-picture-size'
+import { hasSize } from './picture-rules'
 
 export type ImageCropperShape = 'rectangle' | 'circle'
 
@@ -320,8 +323,7 @@ export function ImageCropper({
       stageY: pageY - locationY,
     })
 
-    // Tells Android that the list around the photo may not take the finger.
-    return true
+    return KEEP_FINGER
   }
 
   // A finger that lands or leaves starts a new measure from where the photo is.
@@ -462,7 +464,7 @@ export function ImageCropper({
         ]}
         accessibilityHint={words.hint}
         accessibilityLabel={words.photo}
-        accessibilityState={{ disabled: isLocked }}
+        aria-disabled={isLocked}
         accessible
         onAccessibilityAction={handleAccessibilityAction}
         onBlur={forgetFocus}
@@ -632,11 +634,15 @@ function usePhotoRatio(
   const [loadedRatio, setLoadedRatio] = useState<number | undefined>()
 
   function readLoadedRatio(event: ImageLoadEvent) {
-    const { width, height } = event.nativeEvent.source
-
-    if (width > 0 && height > 0) {
-      setLoadedRatio(width / height)
-    }
+    tellLoadedSize({
+      event,
+      source,
+      onSize: function rememberRatio(size) {
+        if (hasSize(size)) {
+          setLoadedRatio(size.width / size.height)
+        }
+      },
+    })
   }
 
   function readKnownRatio() {

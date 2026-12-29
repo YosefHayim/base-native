@@ -4,8 +4,8 @@ import type { Design } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { nameWithChoice } from '../design/spoken-name'
-import { Text } from '../design/text'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
+import { Text } from '../words-and-labels/text'
 import { Calendar } from './calendar'
 import type { CalendarSpan } from './calendar-days'
 import { MonthCard, readMonthCardWidth } from './date-picker-card'
@@ -174,7 +174,8 @@ function Presets({ chosenPreset, limits, words, onPresetPress }: PresetsProps) {
           <Pressable
             key={label}
             accessibilityRole="button"
-            accessibilityState={{ selected: isChosen, disabled: isDisabled }}
+            aria-selected={isChosen}
+            aria-disabled={isDisabled}
             disabled={isDisabled}
             style={function pickPresetLook({ pressed }) {
               return [

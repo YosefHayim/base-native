@@ -5,14 +5,14 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  useAnimatedValue,
   View,
 } from 'react-native'
 import { type Design, drawFocusRing } from '../design/design'
 import { prepareLooks, useLooks } from '../design/design-provider'
-import { Text, TextInput } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
+import { Text, TextInput } from '../words-and-labels/text'
 import type { Memory } from './memory-shelf-list'
 import { PaperLight } from './memory-shelf-note'
 import type { MemoryShelfWords } from './memory-shelf-words'

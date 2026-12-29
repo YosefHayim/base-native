@@ -5,7 +5,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -19,9 +18,9 @@ import {
 import type { ColorToken, Design } from '../design/design'
 import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
-import { Text } from '../design/text'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
+import { useAnimatedValue } from '../hooks/use-animated-value'
 import {
   type MarkerChoices,
   useMarkerChoices,
@@ -34,6 +33,7 @@ import { useWords } from '../hooks/use-words'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { MarkerLane, MovingMarker } from '../motion/moving-marker'
+import { Text } from '../words-and-labels/text'
 
 const INDICATOR_WIDTH = 56
 
@@ -248,7 +248,7 @@ function TabBarTabButton({
     <Pressable
       accessibilityLabel={unreadLabel}
       accessibilityRole="tab"
-      accessibilityState={{ selected: isActive }}
+      aria-selected={isActive}
       onLayout={handleTabLayout}
       onPress={handlePress}
       onPressIn={markerEvents?.onPressIn}
