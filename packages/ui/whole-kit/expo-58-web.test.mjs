@@ -24,8 +24,8 @@ const KEEPS_THE_FOCUS = [
 ]
 
 // These look disabled and still take a press, which nobody hears there: its
-// Pressable says only its own "disabled". The number field and the punch card
-// give that one another value, so nobody hears it anywhere.
+// Pressable says only its own "disabled". The name of the punch card says that it
+// is full.
 const PRESSED_WHILE_DISABLED = [
   'buttons/button.tsx',
   'fields/input-group.tsx',

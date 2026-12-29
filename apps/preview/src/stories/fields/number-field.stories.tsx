@@ -25,6 +25,12 @@ async function typePastTheLimit({ canvas, userEvent }: PlayStep) {
 
   await userEvent.tab()
   await expect(guests).toHaveValue('8')
+
+  const [increase] = canvas.getAllByRole('button', { name: 'Increase' })
+  const [decrease] = canvas.getAllByRole('button', { name: 'Decrease' })
+
+  await expect(increase).toHaveAttribute('aria-disabled', 'true')
+  await expect(decrease).not.toHaveAttribute('aria-disabled', 'true')
 }
 
 async function stepWithButtonsAndKeys({ canvas, userEvent }: PlayStep) {

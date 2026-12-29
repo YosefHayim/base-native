@@ -383,7 +383,8 @@ function StepButton({
         accessibilityRole="button"
         aria-disabled={isBlocked}
         delayLongPress={HOLD_MILLISECONDS}
-        disabled={isDisabled}
+        // With false, React Native would say that a button at its limit works.
+        disabled={isDisabled || undefined}
         style={pickPlate}
         onLongPress={startHolding}
         onPress={step}
