@@ -1,6 +1,12 @@
 // Where the components of an app lie. The app can say it in touchmade.json, so
 // that every command finds them from any folder of the app.
-import { existsSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  lstatSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 
 import {
@@ -100,6 +106,57 @@ function checkPlace(folder, place) {
       'package that this folder belongs to.',
     ].join('\n'),
   }
+}
+
+// A folder inside the components can be a link too, and so can a single file.
+// Gives the first problem, or null when every file can be written.
+export function findWriteProblem(folder, destinations) {
+  for (const destination of destinations) {
+    const { problem } = checkPlace(folder, dirname(destination))
+
+    if (problem != null) {
+      return problem
+    }
+
+    const deadLink = listFoldersUpwards(destination).find(isDeadLink)
+
+    if (deadLink != null) {
+      return `${deadLink} is a link to something that is gone.`
+    }
+
+    const fileProblem = findFileProblem(folder, destination)
+
+    if (fileProblem != null) {
+      return fileProblem
+    }
+  }
+
+  return null
+}
+
+function isDeadLink(path) {
+  const entry = lstatSync(path, { throwIfNoEntry: false })
+
+  return entry?.isSymbolicLink() && existsSync(path) == false
+}
+
+function findFileProblem(folder, destination) {
+  if (existsSync(destination) == false) {
+    return null
+  }
+
+  if (statSync(destination).isDirectory()) {
+    return `${destination} is a folder, so the file can't go there.`
+  }
+
+  const appRoot = realpathSync(findAppRoot(folder))
+  const realFile = realpathSync(destination)
+
+  if (isInside(appRoot, realFile)) {
+    return null
+  }
+
+  return `${destination} is a link to ${realFile}, outside this app.`
 }
 
 // A new Expo app keeps its code in src, an older one beside its package.json.

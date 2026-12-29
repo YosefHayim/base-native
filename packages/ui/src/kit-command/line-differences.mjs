@@ -1,4 +1,5 @@
 const LINES_AROUND_A_CHANGE = 3
+const MOST_WORDS_TO_COMPARE = 1000
 
 // The lines of two files as one list: { change, text, parts }. A change is 'same',
 // 'removed' (only in the first file) or 'added' (only in the second). The parts
@@ -117,13 +118,20 @@ function markPairs(removedLines, addedLines) {
 
     const removedWords = splitWords(removedLine.text)
     const addedWords = splitWords(addedLine.text)
-    const words = comparePieces(removedWords, addedWords)
-
-    // Two lines without a word in common are two lines, and not one that changed.
-    if (words.some(isSharedWord)) {
-      removedLine.parts = listParts(words, 'removed')
-      addedLine.parts = listParts(words, 'added')
+    // The drawing of a flag is one line with thousands of numbers.
+    if (removedWords.length + addedWords.length <= MOST_WORDS_TO_COMPARE) {
+      markWordsOfPair({ removedLine, addedLine, removedWords, addedWords })
     }
+  }
+}
+
+function markWordsOfPair({ removedLine, addedLine, removedWords, addedWords }) {
+  const words = comparePieces(removedWords, addedWords)
+
+  // Two lines without a word in common are two lines, and not one that changed.
+  if (words.some(isSharedWord)) {
+    removedLine.parts = listParts(words, 'removed')
+    addedLine.parts = listParts(words, 'added')
   }
 }
 

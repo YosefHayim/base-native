@@ -168,6 +168,23 @@ export function copyComponentFiles(copyRequest) {
   return { written, kept }
 }
 
+function listOriginals({ names, sourceDirectory }) {
+  const files = names.flatMap(function listFiles(name) {
+    return listComponentFiles(sourceDirectory, name)
+  })
+
+  return [...new Set(files)]
+}
+
+// Where the files of these components go in the app.
+export function listDestinations({ destinationDirectory, ...components }) {
+  return listOriginals(components).map(function findDestination(original) {
+    const path = relative(components.sourceDirectory, original)
+
+    return join(destinationDirectory, path)
+  })
+}
+
 // Every file that these components bring, with its place in the app and how the
 // file there compares with it. Writes nothing.
 export function planComponentCopies({
@@ -175,11 +192,9 @@ export function planComponentCopies({
   sourceDirectory,
   destinationDirectory,
 }) {
-  const files = names.flatMap(function listFiles(name) {
-    return listComponentFiles(sourceDirectory, name)
-  })
+  const originals = listOriginals({ names, sourceDirectory })
 
-  return [...new Set(files)].map(function planCopy(original) {
+  return originals.map(function planCopy(original) {
     const path = relative(sourceDirectory, original)
     const destination = join(destinationDirectory, path)
 
