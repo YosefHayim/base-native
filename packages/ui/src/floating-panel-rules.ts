@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export type PanelSide = 'top' | 'right' | 'bottom' | 'left'
 export type PanelAlign = 'start' | 'center' | 'end'
 
@@ -221,9 +223,10 @@ function alignDown(
 }
 
 function keepInside(start: number, size: number, windowSize: number): number {
-  const lastStart = windowSize - WINDOW_MARGIN - size
+  // A panel too large for the window keeps its start in sight.
+  const lastStart = Math.max(windowSize - WINDOW_MARGIN - size, WINDOW_MARGIN)
 
-  return Math.max(Math.min(start, lastStart), WINDOW_MARGIN)
+  return keepBetween(start, WINDOW_MARGIN, lastStart)
 }
 
 // The words decide between the two, and the window is always wide enough.

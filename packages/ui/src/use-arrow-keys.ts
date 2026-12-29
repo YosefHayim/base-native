@@ -1,12 +1,11 @@
 import { type RefObject, useEffect, useLayoutEffect } from 'react'
 import type { ViewInstance } from 'react-native'
-
 import {
   type ArrowKeyGroup,
   followArrowKeys,
   keepOneTabStop,
 } from './arrow-keys-page'
-import { useIsRightToLeft } from './shared-direction'
+import { useRightToLeft } from './use-right-to-left'
 
 interface ArrowKeys extends Pick<ArrowKeyGroup, 'axis' | 'stopRole'> {
   groupRef: RefObject<ViewInstance | null>
@@ -14,7 +13,7 @@ interface ArrowKeys extends Pick<ArrowKeyGroup, 'axis' | 'stopRole'> {
 
 // Tab reaches a group of tabs or choices once, and the arrow keys move in it.
 export function useArrowKeys({ groupRef, stopRole, axis }: ArrowKeys) {
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   // After every drawing, because the chosen one or the disabled ones changed.
   useLayoutEffect(function moveTabStop() {

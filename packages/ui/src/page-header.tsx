@@ -12,6 +12,7 @@ import {
   type NativeSyntheticEvent,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -68,9 +69,7 @@ export function PageHeaderTop() {
 }
 
 export function usePageHeaderScroll(): PageHeaderScroll {
-  const [scrolledDown] = useState(function createScrolledDown() {
-    return new Animated.Value(0)
-  })
+  const scrolledDown = useAnimatedValue(0)
 
   function onScroll({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) {
     scrolledDown.setValue(nativeEvent.contentOffset.y)

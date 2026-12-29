@@ -8,7 +8,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg from 'react-native-svg'
-
 import { MISSING_AMOUNT, writeKnownAmount } from './chart-amounts'
 import { ChartAmount, countMostLetters } from './chart-details'
 import type { FormatValue } from './chart-reading'
@@ -30,8 +29,8 @@ import {
 import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { ScatterTouchArea } from './scatter-chart-touch'
-import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { SquaresPart } from './hundred-squares-rules'
@@ -117,7 +116,7 @@ export function HundredSquares({
 }: HundredSquaresProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('hundredSquares', englishWords, ownWords)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [width, setWidth] = useState(0)
   const [storedName, setStoredName] = useState(defaultValue)
   const [touchedName, setTouchedName] = useState<string | null>(null)

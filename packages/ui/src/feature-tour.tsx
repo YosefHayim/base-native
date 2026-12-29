@@ -15,6 +15,7 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -29,6 +30,7 @@ import {
   keepReaderOnCard,
   moveReaderToCard,
 } from './feature-tour-page'
+import { keepBetween } from './keep-between'
 import type { SharedWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
@@ -374,9 +376,7 @@ function useTourGlide(goal: number, place: number): Animated.Value {
   const timeScale = useTimeScale()
   const shownPlace = useRef(place)
   const isGliding = useRef(false)
-  const [position] = useState(function createPosition() {
-    return new Animated.Value(goal)
-  })
+  const position = useAnimatedValue(goal)
 
   useEffect(
     function goToGoal() {
@@ -556,10 +556,14 @@ export function placeTourCard({ target, cardSize, stage }: TourCardRoom) {
   const lastY = stage.height - cardSize.height - SCREEN_MARGIN
   const distance = SPOTLIGHT_ROOM + CARD_GAP
 
+  // A card too large for the screen keeps its start in sight.
+  const farthestX = Math.max(lastX, SCREEN_MARGIN)
+  const farthestY = Math.max(lastY, SCREEN_MARGIN)
+
   const alignedX = target.x + (target.width - cardSize.width) / 2
   const alignedY = target.y + (target.height - cardSize.height) / 2
-  const x = keepBetween(SCREEN_MARGIN, alignedX, lastX)
-  const y = keepBetween(SCREEN_MARGIN, alignedY, lastY)
+  const x = keepBetween(alignedX, SCREEN_MARGIN, farthestX)
+  const y = keepBetween(alignedY, SCREEN_MARGIN, farthestY)
 
   const underTarget = target.y + target.height + distance
   const aboveTarget = target.y - distance - cardSize.height
@@ -567,26 +571,22 @@ export function placeTourCard({ target, cardSize, stage }: TourCardRoom) {
   const leftOfTarget = target.x - distance - cardSize.width
 
   if (underTarget <= lastY) {
-    return { x, y: keepBetween(SCREEN_MARGIN, underTarget, lastY) }
+    return { x, y: keepBetween(underTarget, SCREEN_MARGIN, farthestY) }
   }
 
   if (aboveTarget >= SCREEN_MARGIN) {
-    return { x, y: keepBetween(SCREEN_MARGIN, aboveTarget, lastY) }
+    return { x, y: keepBetween(aboveTarget, SCREEN_MARGIN, farthestY) }
   }
 
   if (rightOfTarget <= lastX) {
-    return { x: keepBetween(SCREEN_MARGIN, rightOfTarget, lastX), y }
+    return { x: keepBetween(rightOfTarget, SCREEN_MARGIN, farthestX), y }
   }
 
   if (leftOfTarget >= SCREEN_MARGIN) {
-    return { x: keepBetween(SCREEN_MARGIN, leftOfTarget, lastX), y }
+    return { x: keepBetween(leftOfTarget, SCREEN_MARGIN, farthestX), y }
   }
 
   return { x, y: lastY }
-}
-
-function keepBetween(first: number, wanted: number, last: number): number {
-  return Math.max(first, Math.min(wanted, last))
 }
 
 // A phone that reads from right to left counts `left` from the right side. A

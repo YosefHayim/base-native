@@ -9,7 +9,6 @@ import {
   AccessibilityInfo,
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   type LayoutChangeEvent,
   Modal,
   type NativeScrollEvent,
@@ -18,12 +17,13 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { type Direction, useDirection } from './direction'
+import type { Direction } from './direction'
 import {
   type CardParts,
   describeTravel,
@@ -35,6 +35,7 @@ import { CloseMark } from './marks'
 import { AnimatedText } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { WindowTop } from './window-top'
 
 interface ExpandingCardPageProps {
@@ -88,7 +89,7 @@ export function ExpandingCardPage({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const goBack = useWindowBackButton(open, onClose)
 
   const stageRef = useRef<ViewInstance>(null)
@@ -103,9 +104,7 @@ export function ExpandingCardPage({
   const [stageHeight, setStageHeight] = useState(0)
 
   // 0 is the card in its place, 1 the open page.
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
   const [pull] = useState(function createPull() {
     return new Animated.ValueXY({ x: 0, y: 0 })
   })
@@ -640,16 +639,6 @@ function focusOn(target: ViewInstance) {
   }
 
   AccessibilityInfo.sendAccessibilityEvent(target, 'focus')
-}
-
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function pickDirection(isRightToLeft: boolean): Direction {

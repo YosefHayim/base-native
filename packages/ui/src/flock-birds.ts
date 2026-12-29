@@ -12,6 +12,7 @@ import {
   readWireY,
   type WireSeat,
 } from './flock-places'
+import { keepBetween } from './keep-between'
 import type { SceneMoment } from './use-living-picture'
 import type { VoiceOrbState } from './voice-orb-motion'
 
@@ -334,7 +335,7 @@ function readHover(bird: Bird, missingX: number): number {
 }
 
 function limitForce(force: number): number {
-  return Math.max(-HIGHEST_FORCE, Math.min(HIGHEST_FORCE, force))
+  return keepBetween(force, -HIGHEST_FORCE, HIGHEST_FORCE)
 }
 
 function turnBird(bird: Bird, wishedAhead: Place, share: number) {

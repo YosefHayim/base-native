@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BackHandler, Platform } from 'react-native'
-import type { ScreenInsets } from 'touchmade/screen-frame'
-
+import { NO_INSETS, type ScreenInsets } from 'touchmade/screen-insets'
 import { KitHome } from './kit-home'
 import type { KitPiece, KitScreen } from './kit-types'
 import { MissingScreen } from './missing-screen'
@@ -19,8 +18,6 @@ interface OpenScreen {
   name: string
   id: string | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 // Connects the screens you picked without a package for navigation. An app with
 // Expo Router has routes instead.

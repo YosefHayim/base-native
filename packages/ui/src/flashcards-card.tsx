@@ -10,6 +10,7 @@ import {
   Easing,
   type GestureResponderEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -17,10 +18,10 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { FlipCard } from './flip-card'
 import { canUseNativeDriver } from './native-driver'
-import { useIsRightToLeft } from './shared-direction'
 import { readThrownSide } from './sort-deck-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export interface Flashcard {
   id: string
@@ -77,7 +78,7 @@ export function FlashcardsCard({
 }: FlashcardsCardProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isTop = depth == 0 && leaving == null
   const forward = readForward(isRightToLeft)
   const [isSlidingUnder, setIsSlidingUnder] = useState(false)
@@ -88,18 +89,10 @@ export function FlashcardsCard({
     latest: NO_TOUCH,
   })
 
-  const [across] = useState(function createAcross() {
-    return new Animated.Value(readSidePlace(arriving) * forward * width)
-  })
-  const [down] = useState(function createDown() {
-    return new Animated.Value(0)
-  })
-  const [sunk] = useState(function createDepth() {
-    return new Animated.Value(depth)
-  })
-  const [shade] = useState(function createShade() {
-    return new Animated.Value(1)
-  })
+  const across = useAnimatedValue(readSidePlace(arriving) * forward * width)
+  const down = useAnimatedValue(0)
+  const sunk = useAnimatedValue(depth)
+  const shade = useAnimatedValue(1)
   const wasTurned = useRef(isTurned)
 
   const liftShadow = useEffectEvent(function liftShadow() {

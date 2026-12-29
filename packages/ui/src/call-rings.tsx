@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   Animated,
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   type ViewStyle,
 } from 'react-native'
-
 import {
   RING_GROWTH,
   RING_MILLISECONDS,
@@ -37,9 +37,7 @@ interface CallRingProps extends CallRingsProps {
 
 function CallRing({ ringNumber, side, color, style }: CallRingProps) {
   const isMotionReduced = useReducedMotion()
-  const [progress] = useState(function createProgress() {
-    return new Animated.Value(0)
-  })
+  const progress = useAnimatedValue(0)
 
   useEffect(
     function keepRinging() {

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   Animated,
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -184,9 +185,7 @@ function Status({
 // Starts at its first value, so a page built on a server matches the screen.
 function useJourneyGlide(target: number, stopsKey: string) {
   const timeScale = useTimeScale()
-  const [glide] = useState(function createGlide() {
-    return new Animated.Value(target)
-  })
+  const glide = useAnimatedValue(target)
   const shownStopsKey = useRef(stopsKey)
 
   useEffect(

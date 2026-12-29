@@ -9,6 +9,7 @@ import {
   type SeriesAmounts,
   sumOfSlot,
 } from './chart-scale'
+import { keepBetween } from './keep-between'
 import { mixNumbers } from './use-glide'
 
 interface PointsRequest {
@@ -190,7 +191,7 @@ export function readBarGrowth({ reach, slot, slotCount }: GrowingSlot): number {
 }
 
 function keepShare(share: number): number {
-  return Math.min(1, Math.max(0, share))
+  return keepBetween(share, 0, 1)
 }
 
 export function placeBars({

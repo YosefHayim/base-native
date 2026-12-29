@@ -7,12 +7,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
-import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
+import { PlayingDirection } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { drawInsideRing } from './inside-ring'
@@ -36,6 +37,7 @@ import { Text } from './text'
 import { useBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { neverScrolls } from './web-touches'
 
@@ -162,7 +164,7 @@ export function MiniPlayer({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -191,16 +193,10 @@ export function MiniPlayer({
   const wasOpen = useRef(isOpen)
 
   // 0 is the bar, 1 the grown player.
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(Number(isOpen))
-  })
+  const growth = useAnimatedValue(Number(isOpen))
   // 0 is the large cover, 1 the small one with the panel under it.
-  const [panelShare] = useState(function createPanelShare() {
-    return new Animated.Value(Number(isPanelOpen))
-  })
-  const [liveliness] = useState(function createLiveliness() {
-    return new Animated.Value(Number(playing))
-  })
+  const panelShare = useAnimatedValue(Number(isPanelOpen))
+  const liveliness = useAnimatedValue(Number(playing))
 
   if (isOpen && isGrown == false) {
     setIsGrown(true)

@@ -10,6 +10,7 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -218,32 +219,25 @@ function TraceMark() {
   const design = useDesign()
   const openFlags = useTraceOpen()
   const timeScale = useTimeScale()
+  let markTurn = MARK_FLAT
 
-  function createTurn() {
-    const isRowOpen = openFlags.isOpen
-
-    if (isRowOpen) {
-      return new Animated.Value(MARK_TURNED)
-    }
-
-    return new Animated.Value(MARK_FLAT)
+  if (openFlags.isOpen) {
+    markTurn = MARK_TURNED
   }
 
-  const [turn] = useState(createTurn)
+  const turn = useAnimatedValue(markTurn)
 
   useEffect(
     function turnMark() {
       const markTurnMilliseconds = 150
-      const isRowOpen = openFlags.isOpen
-      const nextTurn = isRowOpen ? MARK_TURNED : MARK_FLAT
 
       Animated.timing(turn, {
-        toValue: nextTurn,
+        toValue: markTurn,
         duration: markTurnMilliseconds * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [openFlags.isOpen, turn, timeScale],
+    [markTurn, turn, timeScale],
   )
 
   const rotation = turn.interpolate({

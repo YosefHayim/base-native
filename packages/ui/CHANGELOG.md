@@ -14,7 +14,7 @@ npx touchmade@latest add button switch
 
 Files that differ from this version stay as they are, and the command lists them. Add `--replace` to take the new ones. That also replaces the lines you changed yourself, and your commit still has them.
 
-Take the new files of all your components together. They share files such as `design.ts`, and a mix of old and new ones can fail the type check.
+Take the new files of all your components together. They share files such as `design.ts`, and a mix of old and new ones can fail the type check or stop on the screen: an old `toggle.tsx` looks for `useIsRightToLeft` in `moving-marker.tsx`, and it now lies in `use-right-to-left.ts`.
 
 ### What breaks for everybody
 

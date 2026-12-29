@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { Text } from 'touchmade/text'
 
 interface MissingScreenProps {

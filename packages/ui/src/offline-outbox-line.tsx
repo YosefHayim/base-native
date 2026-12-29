@@ -4,6 +4,7 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
+  useAnimatedValue,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -145,9 +146,7 @@ const TRAVEL_MILLISECONDS = 620
 
 function useMovingValue(target: number, useNativeDriver: boolean) {
   const timeScale = useTimeScale()
-  const [movingValue] = useState(function createMovingValue() {
-    return new Animated.Value(target)
-  })
+  const movingValue = useAnimatedValue(target)
 
   useEffect(
     function moveToTarget() {

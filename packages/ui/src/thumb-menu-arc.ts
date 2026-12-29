@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface Point {
   x: number
   y: number
@@ -119,7 +121,7 @@ function fitsOnScreen(places: Point[], screen: ScreenSize) {
 function clamp(position: number, length: number) {
   const room = DISC_SIZE / 2 + EDGE_ROOM
 
-  return Math.min(Math.max(position, room), length - room)
+  return keepBetween(position, room, length - room)
 }
 
 export const NAME_WIDTH = 160

@@ -1,6 +1,6 @@
 import { drawStickerEdge } from './figure-parts'
+import { keepBetween } from './keep-between'
 import {
-  clamp,
   drawLine,
   drawOval,
   type Limb,
@@ -306,7 +306,7 @@ function drawEye(
   }
 
   const height = Math.min(3.7 * eyesOpen, 4.3)
-  const glintSize = clamp((eyesOpen - 0.4) * 2.6, 0, 1.25)
+  const glintSize = keepBetween((eyesOpen - 0.4) * 2.6, 0, 1.25)
 
   const glint = {
     x: x + look.x * 1.2,

@@ -12,6 +12,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -140,11 +141,7 @@ export function Dialog({
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
-  function createFade() {
-    return new Animated.Value(0)
-  }
-
-  const [fade] = useState(createFade)
+  const fade = useAnimatedValue(0)
   const [isMounted, setIsMounted] = useState(false)
   const [cardLine, setCardLine] = useState(NOT_MEASURED)
   const [headingLine, setHeadingLine] = useState(NOT_MEASURED)

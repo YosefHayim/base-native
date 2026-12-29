@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import type { SocialButtonStatus } from './social-button'
@@ -84,9 +84,7 @@ export function useFade(
 ) {
   const timeScale = useTimeScale()
   const [isPresent, setIsPresent] = useState(isShown)
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(Number(isShown))
-  })
+  const opacity = useAnimatedValue(Number(isShown))
 
   if (isShown && isPresent == false) {
     setIsPresent(true)

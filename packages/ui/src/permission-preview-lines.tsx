@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -53,13 +53,13 @@ interface SightLineProps {
 function SightLine({ line, isSeen, settles }: SightLineProps) {
   const looks = useLooks(describeLooks)
   const isReducedMotion = useReducedMotion()
-  const [lift] = useState(function startLift() {
-    if (settles) {
-      return new Animated.Value(10)
-    }
+  let startLift = 0
 
-    return new Animated.Value(0)
-  })
+  if (settles) {
+    startLift = 10
+  }
+
+  const lift = useAnimatedValue(startLift)
 
   useEffect(
     function settleIntoPlace() {

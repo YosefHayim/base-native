@@ -4,7 +4,9 @@ import {
   type GestureResponderEvent,
   Platform,
   type PointerEvent,
+  useAnimatedValue,
 } from 'react-native'
+import { canUseNativeDriver } from './native-driver'
 
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
@@ -53,8 +55,8 @@ export function useSwipeAway({
   onSwipeAway,
   onTap,
 }: SwipeAwaySettings) {
-  const [across] = useState(createStillOffset)
-  const [down] = useState(createStillOffset)
+  const across = useAnimatedValue(0)
+  const down = useAnimatedValue(0)
   const [isTouched, setIsTouched] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [isSwiping, setIsSwiping] = useState(false)
@@ -185,7 +187,7 @@ export function useSwipeAway({
       toValue: 0,
       stiffness: 320,
       damping: 30,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     }).start()
   }
 
@@ -202,13 +204,13 @@ export function useSwipeAway({
     const flight = Animated.timing(offset, {
       toValue: distance + Math.sign(distance) * FLIGHT_DISTANCE,
       duration: FLIGHT_MILLISECONDS * timeScale,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     })
 
     const fade = Animated.timing(opacity, {
       toValue: 0,
       duration: FLIGHT_MILLISECONDS * timeScale,
-      useNativeDriver: IS_WEB == false,
+      useNativeDriver: canUseNativeDriver(),
     })
 
     Animated.parallel([flight, fade]).start(function leaveAfterFlight({
@@ -301,10 +303,6 @@ export const swipePlateLook =
 
 // The words can still be selected with a mouse, as before.
 export const swipeWordsLook = IS_WEB && ({ userSelect: 'text' } as const)
-
-function createStillOffset() {
-  return new Animated.Value(0)
-}
 
 function refuseToLetGo() {
   return false

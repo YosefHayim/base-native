@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Animated } from 'react-native'
+import { useEffect, useRef } from 'react'
+import { Animated, useAnimatedValue } from 'react-native'
 
 import { LIQUID_FEEL } from './liquid-body'
 import { canUseNativeDriver } from './native-driver'
@@ -15,11 +15,11 @@ interface Pull {
 export function usePilePlace(place: PilePlace | null) {
   const timeScale = useTimeScale()
   const isFirst = useRef(true)
-  const [shift] = useState(createValueAt(0))
-  const [across] = useState(createValueAt(1))
-  const [down] = useState(createValueAt(1))
-  const [seen] = useState(createValueAt(1))
-  const [words] = useState(createValueAt(1))
+  const shift = useAnimatedValue(0)
+  const across = useAnimatedValue(1)
+  const down = useAnimatedValue(1)
+  const seen = useAnimatedValue(1)
+  const words = useAnimatedValue(1)
 
   const wantedShift = place?.shift ?? 0
   const wantedAcross = place?.acrossScale ?? 1
@@ -86,11 +86,5 @@ export function usePilePlace(place: PilePlace | null) {
       transform: [{ translateY: shift }, { scaleX: across }, { scaleY: down }],
     },
     words: { opacity: words },
-  }
-}
-
-function createValueAt(first: number) {
-  return function createValue() {
-    return new Animated.Value(first)
   }
 }

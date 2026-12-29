@@ -1,10 +1,9 @@
 import { ScrollView, StyleSheet } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
-import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { Text } from 'touchmade/text'
-
 import type { KitPiece, KitScreen } from './kit-types'
 
 interface KitHomeProps {

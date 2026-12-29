@@ -2,12 +2,12 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
-  I18nManager,
   Platform,
   type PointerEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -19,7 +19,6 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
-import { useDirection } from './direction'
 import { Icon } from './icon'
 import { CloseMark } from './marks'
 import { Fold } from './swipe-reply-fold'
@@ -32,6 +31,7 @@ import {
 import { Text } from './text'
 import { watchHeldClicks } from './thumb-menu-page'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -78,7 +78,7 @@ export function SwipeReply({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const [isButtonShown, setIsButtonShown] = useState(false)
   const [isReady, setIsReady] = useState(false)
@@ -91,12 +91,8 @@ export function SwipeReply({
     return watchHeldClicks(place.current, wasPulled)
   }, [])
 
-  const [pull] = useState(function createPull() {
-    return new Animated.Value(0)
-  })
-  const [tick] = useState(function createTick() {
-    return new Animated.Value(0)
-  })
+  const pull = useAnimatedValue(0)
+  const tick = useAnimatedValue(0)
 
   let direction = 1
 
@@ -414,17 +410,6 @@ function describeTick(tick: Animated.Value) {
   })
 
   return { opacity: tick, transform: [{ scale }] }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

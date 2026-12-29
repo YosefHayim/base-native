@@ -14,6 +14,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -224,11 +225,7 @@ function useSlidingPanel(isOpen: boolean) {
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
-  function createFade() {
-    return new Animated.Value(0)
-  }
-
-  const [fade] = useState(createFade)
+  const fade = useAnimatedValue(0)
   const [isMounted, setIsMounted] = useState(false)
   const isOpenRef = useRef(isOpen)
   const isReadyToMount = shouldMountActionSheet(isOpen, isMounted)

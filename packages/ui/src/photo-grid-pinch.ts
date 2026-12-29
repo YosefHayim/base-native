@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -58,12 +58,8 @@ export function useGridPinch<Photo extends PhotoGridPhoto>({
   const timeScale = useTimeScale()
   const [zoom, setZoom] = useState<GridZoom | null>(null)
   const [stretchFocus, setStretchFocus] = useState<WindowPlace | null>(null)
-  const [share] = useState(function createShare() {
-    return new Animated.Value(0)
-  })
-  const [stretch] = useState(function createStretch() {
-    return new Animated.Value(1)
-  })
+  const share = useAnimatedValue(0)
+  const stretch = useAnimatedValue(1)
 
   const pinch = useRef<Pinch | null>(null)
   const shownColumns = useRef(columns)

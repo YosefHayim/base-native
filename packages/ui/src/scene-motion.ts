@@ -1,3 +1,4 @@
+import { keepBetween } from './keep-between'
 import type { Point } from './spread-outlines'
 
 type Pace = 'even' | 'speed-up' | 'slow-down' | 'smooth' | 'heavy' | 'overshoot'
@@ -40,10 +41,6 @@ export function mixPoints(start: Point, end: Point, share: number): Point {
   return { x: mix(start.x, end.x, share), y: mix(start.y, end.y, share) }
 }
 
-export function clamp(amount: number, lowest: number, highest: number): number {
-  return Math.min(Math.max(amount, lowest), highest)
-}
-
 export function smoothen(share: number): number {
   return share * share * (3 - 2 * share)
 }
@@ -54,7 +51,7 @@ export function slowDown(share: number): number {
 
 // How much of the time between two seconds has passed, from 0 to 1.
 export function readShare(seconds: number, start: number, end: number): number {
-  return clamp((seconds - start) / (end - start), 0, 1)
+  return keepBetween((seconds - start) / (end - start), 0, 1)
 }
 
 // Like Math.min, but the corner between the two is rounded.
@@ -63,7 +60,7 @@ export function softMin(
   second: number,
   roundness: number,
 ): number {
-  const share = clamp(0.5 + (second - first) / (2 * roundness), 0, 1)
+  const share = keepBetween(0.5 + (second - first) / (2 * roundness), 0, 1)
 
   return mix(second, first, share) - roundness * share * (1 - share)
 }

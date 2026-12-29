@@ -4,6 +4,7 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -139,9 +140,7 @@ interface DotsProps {
 function Dots({ isMoving }: DotsProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [round] = useState(function createRound() {
-    return new Animated.Value(0)
-  })
+  const round = useAnimatedValue(0)
 
   useEffect(
     function keepWriting() {

@@ -14,7 +14,8 @@ import { hasEmailShape } from './email-address'
 import { suggestEmail } from './email-typo'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
-import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenFrame } from './screen-frame'
+import { NO_INSETS, type ScreenInsets } from './screen-insets'
 import {
   describeLengthRule,
   isEveryRuleMet,
@@ -56,8 +57,6 @@ interface SignUpScreenProps {
   onApple?: (() => void) | undefined
   onGoogle?: (() => void) | undefined
 }
-
-const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function SignUpScreen({
   onSignUp,

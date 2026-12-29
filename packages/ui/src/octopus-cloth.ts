@@ -1,4 +1,5 @@
-import { clamp, mix, mixPoints, smoothen, writePoint } from './scene-motion'
+import { keepBetween } from './keep-between'
+import { mix, mixPoints, smoothen, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
 
@@ -87,7 +88,7 @@ function drawCrease(
     x: middle.x + (end.y - hem.y) * 0.16,
     y: middle.y - (end.x - hem.x) * 0.16,
   }
-  const fadingAway = smoothen(clamp(pageLeft * 5, 0, 1))
+  const fadingAway = smoothen(keepBetween(pageLeft * 5, 0, 1))
 
   return {
     path: `M${writePoint(hem)}Q${writePoint(bend)} ${writePoint(end)}`,
@@ -117,7 +118,7 @@ function listHemParts(pageLeftAtArms: readonly number[]): HemPart[] {
 
 // A flat page isn't crumpled, and one that is spread too far isn't either.
 function findCrumpled(pageLeft: number): number {
-  return smoothen(clamp((1 - pageLeft) * 3, 0, 1))
+  return smoothen(keepBetween((1 - pageLeft) * 3, 0, 1))
 }
 
 // While the page is flat, the hem is the edge of the screen. The more it's pulled
@@ -142,7 +143,7 @@ function findHem(
   // A straight line from arm to arm, seen from the button.
   const angleBetween = turnClockwise(end.angle - start.angle)
   const angleSoFar = turnClockwise(angle - start.angle)
-  const turned = clamp(angleSoFar / angleBetween, 0, 1)
+  const turned = keepBetween(angleSoFar / angleBetween, 0, 1)
   const lengthOnLine = 1 / mix(1 / start.length, 1 / end.length, turned)
 
   const armsApart = Math.min(angleBetween, 1)
@@ -177,7 +178,7 @@ function pullHem(step: number, pageLeft: number, screen: SceneScreen): Point {
   const edge = findOnScreenEdge(step, screen)
   const distance = Math.hypot(edge.x - button.x, edge.y - button.y)
   const bundleRadius = Math.hypot(width, height) * BUNDLE_RADIUS
-  const pulledIn = clamp(1 - pageLeft, 0, 1)
+  const pulledIn = keepBetween(1 - pageLeft, 0, 1)
   const squeezed = 1 + (pulledIn * distance) / bundleRadius
 
   return mixPoints(button, edge, pageLeft / squeezed)
@@ -216,7 +217,7 @@ function findBoxInside(
       (y - button.y) / roomBelow,
     )
   })
-  const share = clamp(Math.min(...shares), 0, 1)
+  const share = keepBetween(Math.min(...shares), 0, 1)
 
   return {
     left: button.x * (1 - share),

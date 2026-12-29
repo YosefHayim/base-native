@@ -9,13 +9,13 @@ import {
 import {
   Animated,
   Easing,
-  I18nManager,
   type LayoutChangeEvent,
   Modal,
   Platform,
   Pressable,
   type PressableInstance,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -23,7 +23,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import { type Direction, useDirection } from './direction'
+import type { Direction } from './direction'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -40,6 +40,7 @@ import {
 import { useModalSize } from './status-bar-height'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -148,14 +149,12 @@ export function SourcePeekCard({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const screen = useModalSize()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [pagesHeight, setPagesHeight] = useState(0)
 
-  const [growth] = useState(function createGrowth() {
-    return new Animated.Value(0)
-  })
+  const growth = useAnimatedValue(0)
 
   const isMeasured = pagesHeight > 0
   const cardHeight = pagesHeight + EDGE_WIDTH * 2
@@ -309,13 +308,11 @@ function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
 
 function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   const [shownPage, setShownPage] = useState(0)
 
-  const [turning] = useState(function createTurning() {
-    return new Animated.Value(0)
-  })
+  const turning = useAnimatedValue(0)
 
   function showPage(page: number) {
     setShownPage(page)
@@ -373,7 +370,7 @@ function PeekPage({
 }: PeekPageProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   function handleOpenPress() {
     onSourcePress(source)
@@ -486,7 +483,7 @@ function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
 
 function Pager({ pageCount, shownPage, words, onPageChange }: PagerProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   function showPrevious() {
     onPageChange(shownPage - 1)
@@ -664,17 +661,6 @@ function describeNativeDirection(direction: Direction): ViewStyle {
   }
 
   return { direction }
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

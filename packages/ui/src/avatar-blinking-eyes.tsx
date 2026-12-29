@@ -1,5 +1,5 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, StyleSheet } from 'react-native'
+import { type ReactNode, useEffect } from 'react'
+import { Animated, StyleSheet, useAnimatedValue } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -22,9 +22,7 @@ const OPEN_MILLISECONDS = 130
 export function BlinkingEyes({ eyeLine, blinks, children }: BlinkingEyesProps) {
   const isMotionReduced = useReducedMotion()
   const isStill = blinks == false || isMotionReduced
-  const [openness] = useState(function createOpenness() {
-    return new Animated.Value(1)
-  })
+  const openness = useAnimatedValue(1)
 
   useEffect(
     function blinkNowAndThen() {

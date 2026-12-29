@@ -7,9 +7,10 @@ import {
   type PhotoTool,
   writeAmount,
 } from './image-picker-amounts'
-import { MovingMarker, useIsRightToLeft } from './moving-marker'
+import { MovingMarker } from './moving-marker'
 import { Text } from './text'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -40,7 +41,7 @@ export function PhotoTools({
 }: PhotoToolsProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const canCarryMarker = useSelectionMotion() == 'liquid' && disabled == false
 
   function pressTool(name: string) {

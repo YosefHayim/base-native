@@ -15,11 +15,11 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -36,6 +36,7 @@ import { Text } from './text'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { PlanFeature, PlanValue } from './plan-comparison-rules'
@@ -153,7 +154,7 @@ export function PlanComparison({
   })
 
   const [startIndex] = useState(chosenIndex)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   let scrollSide = 1
 
   // A browser counts the other way when people read from the right.
@@ -375,9 +376,7 @@ export function PlanComparison({
 function FoldingRow({ children, open, height }: FoldingRowProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [openShare] = useState(function createOpenShare() {
-    return new Animated.Value(Number(open))
-  })
+  const openShare = useAnimatedValue(Number(open))
 
   useEffect(
     function foldOrUnfold() {
@@ -408,7 +407,7 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
 
 function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
   let shift = planIndex * planWidth
 
@@ -416,9 +415,7 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
     shift = -shift
   }
 
-  const [place] = useState(function createPlace() {
-    return new Animated.Value(shift)
-  })
+  const place = useAnimatedValue(shift)
 
   useEffect(
     function glideToPlan() {

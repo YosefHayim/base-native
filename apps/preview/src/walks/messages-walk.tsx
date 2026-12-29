@@ -11,7 +11,8 @@ import {
   type CallKind,
   IncomingCallScreen,
 } from 'touchmade/incoming-call-screen'
-import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import type { ScreenInsets } from 'touchmade/screen-insets'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import { silenceSounds } from '@/sound/one-at-a-time'

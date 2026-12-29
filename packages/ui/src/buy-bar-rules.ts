@@ -1,3 +1,5 @@
+import { keepBetween } from './keep-between'
+
 export interface BuyableStock {
   // How many the shop has. Without it there are enough.
   inStock?: number | undefined
@@ -49,7 +51,7 @@ export function isAtCustomerLimit(
 
 // The stock can shrink while somebody looks at the page.
 export function keepBuyableAmount(amount: number, mostAmount: number): number {
-  return Math.max(Math.min(amount, mostAmount), 1)
+  return keepBetween(amount, 1, Math.max(mostAmount, 1))
 }
 
 // An old price is only worth showing when it was higher.

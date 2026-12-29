@@ -1,8 +1,8 @@
 import { findDrawingSize } from './figure-parts'
+import { keepBetween } from './keep-between'
 import { makePlayable } from './playable-scene'
 import { changeSign, drawRoundButton } from './scene-button'
 import {
-  clamp,
   drawLine,
   followCurve,
   mix,
@@ -137,7 +137,7 @@ const STEEPEST_PULL = 58
 const FLATTEST_PULL = 37
 
 function findPullAngle(pulled: number): number {
-  const steepness = smoothen(clamp(pulled / 900, 0, 1))
+  const steepness = smoothen(keepBetween(pulled / 900, 0, 1))
 
   return (mix(FLATTEST_PULL, STEEPEST_PULL, steepness) * Math.PI) / 180
 }
@@ -468,7 +468,7 @@ function flyForDay(
     return {
       ...flyAlong(wayOut, flown),
       openWings: Math.min(flown * 4, flapWings(seconds, 6)),
-      scale: mix(0.2, size, slowDown(clamp(flown * 2.4, 0, 1))),
+      scale: mix(0.2, size, slowDown(keepBetween(flown * 2.4, 0, 1))),
       abovePage: 16,
     }
   }
@@ -478,7 +478,7 @@ function flyForDay(
   if (seconds < 0.96) {
     const grip = findGrip(pulled, width)
     const heading = findHeading(findGrip(pulled + 30, width), grip)
-    const landing = smoothen(clamp(1 - pulled / 190, 0, 1))
+    const landing = smoothen(keepBetween(1 - pulled / 190, 0, 1))
 
     return {
       ...mixPoints(flyAhead(grip, heading, size), besideCorner, landing),
@@ -556,7 +556,7 @@ function drawSwallow(bird: Swallow): SceneShape[] {
       transform,
       fill: PAPER,
       stroke: FEATHER,
-      strokeWidth: LINE / clamp(scale, 0.55, BIRD_SIZE_ON_PHONE),
+      strokeWidth: LINE / keepBetween(scale, 0.55, BIRD_SIZE_ON_PHONE),
     },
     { path: THROAT_PATCH, transform, fill: THROAT },
   ]

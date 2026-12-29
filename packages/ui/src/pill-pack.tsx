@@ -1,8 +1,6 @@
 import { type ComponentRef, useEffect, useRef, useState } from 'react'
 import {
-  I18nManager,
   type KeyDownEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -12,7 +10,6 @@ import {
 import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { useDirection } from './direction'
 import { Blister, DOME_GAP } from './pill-pack-blister'
 import { FoilSurface } from './pill-pack-drawing'
 import {
@@ -24,6 +21,7 @@ import {
   walkPack,
 } from './pill-pack-rules'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { PillDose, PillDoseState, PillShape } from './pill-pack-rules'
@@ -102,7 +100,7 @@ export function PillPack({
     taken: takenLabel,
     putBack: putBackLabel,
   })
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const [storedIds, setStoredIds] = useState(defaultValue)
   const [walkedId, setWalkedId] = useState<string>()
   const [justTakenId, setJustTakenId] = useState<string>()
@@ -301,17 +299,6 @@ export function PillPack({
       <Announcement words={status} />
     </View>
   )
-}
-
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
 }
 
 function describeLooks(design: Design) {

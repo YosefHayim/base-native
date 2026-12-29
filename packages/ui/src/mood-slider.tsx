@@ -4,22 +4,22 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
+  useAnimatedValue,
   View,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
-import { useDirection } from './direction'
+import { keepBetween } from './keep-between'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -97,7 +97,7 @@ export function MoodSlider({
 }: MoodSliderProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
   const usual = useWords('moodSlider', englishWords)
   const words = ownWords ?? [
     usual.awful,
@@ -320,9 +320,7 @@ export function MoodSlider({
 function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [movingPlace] = useState(function createPlace() {
-    return new Animated.Value(place)
-  })
+  const movingPlace = useAnimatedValue(place)
 
   useEffect(
     function moveRibbon() {
@@ -399,12 +397,8 @@ function useFaceMotion(chosenMood: number, isDragging: boolean) {
   const isMotionReduced = useReducedMotion()
   const [shownMood, setShownMood] = useState(chosenMood)
   const [slowMood, setSlowMood] = useState(chosenMood)
-  const [ball] = useState(function createBall() {
-    return new Animated.Value(chosenMood)
-  })
-  const [slowPoint] = useState(function createSlowPoint() {
-    return new Animated.Value(chosenMood)
-  })
+  const ball = useAnimatedValue(chosenMood)
+  const slowPoint = useAnimatedValue(chosenMood)
 
   useEffect(
     function drawEveryMove() {
@@ -633,19 +627,8 @@ function keepTouch() {
   return false
 }
 
-// A phone follows its own language, the web follows the DirectionProvider.
-function useIsRightToLeft(): boolean {
-  const direction = useDirection()
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
-
 function keepInRange(mood: number): number {
-  return Math.min(Math.max(mood, 0), 100)
+  return keepBetween(mood, 0, 100)
 }
 
 // Both ends can always be reached, also when the steps do not fit in 100.
