@@ -11,10 +11,12 @@ import { PickChips } from './pick-chips'
 
 interface EveryChoiceProps {
   picks: readonly string[]
+  // One line for each group, so the phone stays near on a narrow screen.
+  isShort: boolean
   onToggle: (name: string) => void
 }
 
-export function EveryChoice({ picks, onToggle }: EveryChoiceProps) {
+export function EveryChoice({ picks, isShort, onToggle }: EveryChoiceProps) {
   return (
     <>
       <KitSection title={copy.componentsTitle}>
@@ -28,6 +30,7 @@ export function EveryChoice({ picks, onToggle }: EveryChoiceProps) {
           return (
             <PickChips
               choices={componentsOfRole}
+              isShort={isShort}
               key={role}
               picks={picks}
               title={copy.roles[role]}
@@ -40,6 +43,7 @@ export function EveryChoice({ picks, onToggle }: EveryChoiceProps) {
       <KitSection title={copy.screensTitle}>
         <PickChips
           choices={kitScreens}
+          isShort={isShort}
           picks={picks}
           title={copy.screensLine}
           onToggle={onToggle}
