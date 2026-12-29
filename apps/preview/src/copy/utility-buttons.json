@@ -24,13 +24,13 @@
   "lightClose": "Light close",
   "darkClose": "Dark close",
   "actionsTitle": "Actions",
-  "actionsNote": "Each action has a bordered secondary version and a minimal ghost version. The label names the button for screen readers.",
+  "actionsNote": "Each action is gray and turns black, with a line around it, under the pointer or the finger. Secondary has a gray plate and ghost has none. The label names the button for screen readers.",
   "sizesTitle": "Sizes",
-  "sizesNote": "Four square plates. The icon grows with the plate.",
+  "sizesNote": "Four square plates. The icon grows with the plate, and its line stays as thin.",
   "statesTitle": "Disabled",
   "statesNote": "A disabled button keeps its shape and fades. Presses do nothing.",
   "closeTitle": "Close buttons",
-  "closeNote": "UtilityCloseButton is exported on its own. The light plate suits dark surfaces and the dark plate suits light surfaces.",
+  "closeNote": "UtilityCloseButton is exported on its own. It is made for pictures: a thin line keeps both plates visible on any of them.",
   "copyApi": "action=\"copy\"",
   "editApi": "action=\"edit\"",
   "expandApi": "action=\"expand\"",
@@ -62,7 +62,7 @@
     {
       "name": "variant",
       "kind": "secondary | ghost",
-      "notes": "Default secondary. Secondary has a border, ghost has none."
+      "notes": "Default secondary. Secondary has a gray plate, ghost has none."
     },
     {
       "name": "size",

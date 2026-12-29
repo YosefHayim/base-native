@@ -12,6 +12,7 @@ export function BeamsEffect({
   radius,
   paint,
   contentWidth,
+  contentMiddle,
 }: LoadingSceneProps) {
   const clock = useLoadingClock({ milliseconds: 3000, stillAt: 0.24 })
   const strokeStart = -height
@@ -27,7 +28,7 @@ export function BeamsEffect({
 
   // Behind the logo and the words the strokes are only a hint.
   function measureStrength(share: number) {
-    const fromMiddle = Math.abs(placeForward(share) - width / 2)
+    const fromMiddle = Math.abs(placeForward(share) - contentMiddle)
 
     const cleared = measurePassed({
       share: fromMiddle,

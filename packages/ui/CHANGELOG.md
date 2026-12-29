@@ -279,18 +279,89 @@ In a browser the kit now draws this ring around everything the keyboard reaches,
 - A wrong field keeps its red line and also shows the ring while somebody types in it
 - When signing in or signing up fails, the message stands under the last field and is shorter. No button moves
 - A command menu is a little taller, because its rows have air to the edge
-- Tabs have a design of their own, with the same names and props. The open tab is open towards its page, and `border` is one line that climbs over it. Every tab is as high as a button
-- Tabs in a row stay on one line. When they need more room they scroll, and the open one comes into view. `flexWrap` in the `style` of `TabsList` no longer makes a second row
-- The words of `line`, `underline` and `minimal` tabs start where the page starts, and these tabs no longer grow by themselves. `style={{ flex: 1 }}` on each `TabsTrigger` fills the row
-- A table has a design of its own, with the same names and props. A strong line opens the rows and a double line closes the total. Rows are taller, and headings are gray
+
+### Fourteen components with a design of their own
+
+They are drawn new, by ourselves. Your code stays as it is, apart from the words in the tables above.
+
+**Activity gauge**
+
+- Every ring starts beside its own name and amount, and a full ring is three quarters of a circle
+- The list below is gone, so the gauge is lower. With long names it is wider than its rings, and where there is no room for that, a name ends in dots
+
+**App store buttons**
+
+- They are close to the badges of the stores, and stay black or white with their own corners in every design, also in dark
+- `eyebrow` and `storeName` can be left out, and the button then says what the store writes on its badge. A name that is too long for its place goes on in a second line
+
+**Badge link**
+
+- It is one label in two parts, a filled start and an open rest. Long words take a second line
+- The arrow is only there with `onPress`
+
+**Date picker**
+
+- A small calendar leaf in the field names the weekday, and a screen reader says it too. A range is two leaves on one line
+- In a narrow place the time stands below the day, so neither is cut off
+- `presetCaption` and `noPreset` are only heard, because the chosen preset shows its own mark
+
+**Empty**
+
+- `variant="icon"` draws the open place of the first row around your icon
+- The dashed frame around everything is gone. `borderWidth`, `borderStyle` and `borderColor` in `style` bring one back
+
+**Featured icon**
+
+- The plate is round except at the corner towards its words. Its sizes stay the same
+
+**File upload**
+
+- The line under a file shows how far it has arrived, and is read out as progress
+- The place to add a file is a row, no longer a dashed box
+- Long file names take two lines, and a long reason for a failure wraps
+
+**Header navigation**
+
+- The current link and the smaller links below it are one sheet, and the header has less room around its content
+- The menu opens at its button without darkening the page, and the arrow keys walk through it. It is the panel of the other menus, so `touchmade add header-navigation` copies more files
+- `closeMenuLabel` is now the name of the menu button while the menu is open
+
+**Pagination**
+
+- Pages stand on a line, close together, and its ink runs as far as the person has come. Dots and segments before the current page are ink too
+- In a row that you build yourself, `passed` on `PaginationLink` and `PaginationEllipsis` runs the ink under the pages before the current one. Without it only the current page has ink
+- In the button group the current page is gray on ink instead of black. `PaginationAdvanced` goes on in a second row and shows only arrows on a phone
+
+**Sidebar**
+
+- The open page has an ink mark at the edge of the column, however deep it lies. Rows reach from edge to edge, and pages that aren't open are gray
+- `SidebarContent`, `SidebarGroup` and `SidebarMenu` no longer have room at their sides, and there is none between rows. Your own content in them needs `paddingHorizontal: 16`
+- A long name ends in dots before its badge or its button. A badge is a plain number without a frame
+- From right to left, a sidebar on a phone opens on the side where it stands on a wide screen
+
+**Social button**
+
+- The logo has its own place at the start and the words begin beside it, so buttons under each other line up. In a wide button the words are no longer in the middle
+- A button that is done shows the check in the place of the logo, and its words stay
+- The Google and Microsoft logos keep their own colors in every `variant`, as both companies ask. `variant="gray"` is now a gray plate with a black or white logo, no longer a gray logo
+
+**Table**
+
+- A strong line opens the rows and a double line closes the total. Rows are taller, and headings are gray
 - Rows of a `default` table have no lines between them. `variant="divided"` brings them back
 - A selected row has a mark at its start, so it looks different from a striped one
-- A `TableCaption` stays in place while a wide table scrolls
-- The date picker has a design of its own. A small calendar leaf in the field names the weekday, and a screen reader says it too. A range is two leaves on one line
-- In a narrow place the time stands below the day, so neither is cut off. `presetCaption` and `noPreset` are only heard, because the chosen preset shows its own mark
-- The file upload has a design of its own. The line under a file shows how far it has arrived, and is read out as progress. The place to add a file is a row, no longer a dashed box
-- Long file names take two lines, and a long reason for a failure wraps
-- Empty has a design of its own, with the same names and props. `variant="icon"` draws the open place of the first row around your icon. The dashed frame around everything is gone, and `borderWidth`, `borderStyle` and `borderColor` in `style` bring one back
+- A `TableCaption` stays in place while a wide table scrolls. There is no scroll bar under the rows, the column that is cut off at the edge shows that there is more
+
+**Tabs**
+
+- The open tab is open towards its page, and `border` is one line that climbs over it. Every tab is as high as a button
+- Tabs in a row stay on one line. When they need more room they scroll, and the open one comes into view. `flexWrap` in the `style` of `TabsList` no longer makes a second row
+- The words of `line`, `underline` and `minimal` tabs start where the page starts, and these tabs no longer grow by themselves. `style={{ flex: 1 }}` on each `TabsTrigger` fills the row
+
+**Utility buttons**
+
+- They are gray and turn black, with a line around them, under the pointer or the finger. `variant="secondary"` is a gray plate and has no border at rest
+- `UtilityCloseButton` has a thin line, so it can also be found on a picture of its own color
 
 ### New components
 

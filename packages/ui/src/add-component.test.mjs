@@ -293,26 +293,7 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
-const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
-  'activity-gauge',
-  'badge-link',
-  'featured-icon',
-  'header-navigation',
-  'mobile-app-store-buttons',
-  'pagination',
-  'sidebar',
-  'social-button',
-  'utility-buttons',
-]
-
 const FILES_WITH_WORK_OF_OTHERS = [
-  ...CONTROLS_THAT_FOLLOW_UNTITLED_UI.map(function describeFile(control) {
-    return {
-      control,
-      file: `${control}.tsx`,
-      authors: ['Copyright (c) 2025 Untitled UI'],
-    }
-  }),
   {
     control: 'flag',
     file: 'flag.tsx',

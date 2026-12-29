@@ -6,14 +6,6 @@ import { pickPlatformEffect } from './social-button-loading'
 import { placeOnOutline, wrapShare } from './social-button-path'
 import { planDaySquares, WORK_GREEN } from './social-button-squares'
 import { canPressAgain, pickShownStatus } from './social-button-status'
-import { planWordsShift } from './social-button-words'
-
-test('longer words keep the logo and the words in the middle', function staysCentered() {
-  const longerWords = { labelWidth: 100, shownWidth: 160 }
-
-  expect(planWordsShift({ ...longerWords, isRightToLeft: false })).toBe(-30)
-  expect(planWordsShift({ ...longerWords, isRightToLeft: true })).toBe(30)
-})
 
 describe('what the button shows', function describeShownStatus() {
   test('a fast answer never shows the waiting', function staysIdleAtFirst() {
@@ -120,6 +112,31 @@ describe('the squares behind the words', function describeSquares() {
     expect(squaresBehindWords).toEqual([])
     expect(clearSquares.length).toBeGreaterThan(20)
   })
+
+  test.each([
+    { side: 'left', contentMiddle: 90 },
+    { side: 'right', contentMiddle: 310 - 90 },
+  ])(
+    'words that begin on the $side stay free of squares',
+    function staysFree({ contentMiddle }) {
+      const squares = planDaySquares({
+        width: 310,
+        height: 40,
+        contentWidth: 180,
+        contentMiddle,
+      })
+
+      const squaresBehindWords = squares.filter(function isBehind(square) {
+        const middle = square.across + 3.25
+        const isBesideLogo = Math.abs(middle - contentMiddle) < 90
+        const isOnTheLine = square.down > 10 && square.down + 6.5 < 30
+
+        return isBesideLogo && isOnTheLine && square.visibility > 0
+      })
+
+      expect(squaresBehindWords).toEqual([])
+    },
+  )
 
   test('white and black words are both readable on the green', function staysReadable() {
     expect(readContrast('#ffffff', WORK_GREEN)).toBeGreaterThan(4.5)

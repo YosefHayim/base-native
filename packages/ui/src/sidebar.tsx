@@ -23,11 +23,12 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
-import { SharedDirection, useIsRightToLeft } from './shared-direction'
+import { SharedDirection } from './shared-direction'
 import { Text, TextInput } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 import { WindowTop } from './window-top'
 
@@ -322,7 +323,7 @@ function MarkedColumn({ children }: { children: ReactNode }) {
 // The mark travels in a lane that never turns around, so its ink needs a side.
 function useTravellingRowLook() {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
+  const isRightToLeft = useRightToLeft()
 
   if (isRightToLeft) {
     return looks.travellingRowRightToLeft
