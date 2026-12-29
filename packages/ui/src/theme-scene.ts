@@ -94,6 +94,31 @@ export interface PageSquare {
   lift: number
 }
 
+// A place { x, y } of a page is shown at
+// { x: acrossX * x + downX * y + startX, y: acrossY * x + downY * y + startY }.
+export interface TileMove {
+  acrossX: number
+  acrossY: number
+  downX: number
+  downY: number
+  startX: number
+  startY: number
+}
+
+// A piece of a page that is turned, folded or far from its place. Only a browser
+// can show a page like this.
+export interface PageTile {
+  page: PageName
+  // Where the piece lies on its page. Only what is inside of the outline is seen.
+  box: Box
+  outline?: Point[]
+  move: TileMove
+  // 'print' shows what is on the page there, and 'paper' only its plain color.
+  look: 'print' | 'paper' | CardLook
+  // 0 is full light, 1 is black.
+  shade: number
+}
+
 // One look at a page: whole, cut, moved, or first cut and then moved. A page can
 // be there several times, and is seen only from its front.
 export interface PagePiece {
@@ -109,6 +134,9 @@ export interface ScenePicture {
   pieces: PagePiece[]
   // Above both pages and below the drawings, from the back to the front.
   squares?: PageSquare[] | undefined
+  tiles?: PageTile[] | undefined
+  // How strong the tiles are, from 0 to 1. Without it they are solid.
+  tileStrength?: number
   art: SceneArt[]
   // Seen where no page is.
   backdrop?: { theme: SceneTheme; color: SceneColor }
@@ -193,8 +221,25 @@ export interface SceneScreen {
   width: number
   height: number
   button: Point
-  // True once squares of both pages can be shown in pixels.
+  // True once pieces of both pages can be painted.
   hasPagePixels?: boolean
+  // Only for a scene that takes a page apart, once it can be painted.
+  looseParts?: Record<PageName, readonly LoosePart[]> | undefined
+}
+
+// A letter, a sign, a picture or a card of a page, where the page shows it.
+export interface LoosePart {
+  box: Box
+  // A card is only a color and a border, without what lies on it.
+  card?: CardLook
+}
+
+export interface CardLook {
+  fill: string
+  border: string
+  borderWidth: number
+  corner: number
+  opacity: number
 }
 
 export interface SceneMoment extends SceneScreen {
@@ -232,20 +277,23 @@ export interface ThemeScene {
   // How often each page is there beyond the first time. Every further one costs a
   // whole page, so a phone should need very few.
   furtherCopies?: { old: number; new: number }
-  // Only for a scene with squares.
-  squarePainter?: SquarePainter
+  // Only for a scene with squares or tiles.
+  pagePainter?: PagePainter
+  // True when nothing in the scene has a left and a right side. Then it's never
+  // turned around for a button at the left.
+  isSameFromBothSides?: boolean
 }
 
-// Paints a page in squares. The scene that needs one brings it, so that an app
-// without this scene doesn't have to carry it.
-export interface SquarePainter {
+// Paints pieces of a page. The scene that needs a painter brings it, so that an
+// app without this scene doesn't have to carry it.
+export interface PagePainter {
+  // True when it paints with every pixel of the screen.
+  isSharp: boolean
   // Null where the browser can't paint.
-  readPage(page: PageToRead): PagePixels | null
-  drawSquares(
-    canvas: object,
-    squares: readonly PageSquare[],
-    pages: Record<PageName, PagePixels | null>,
-  ): void
+  readPage(page: PageToRead): PaintedPage | null
+  drawPicture(canvas: object, picture: ScenePicture, pages: PaintedPages): void
+  // Only for a scene that takes a page apart.
+  listLooseParts?(page: PaintedPage): readonly LoosePart[]
 }
 
 export interface PageToRead {
@@ -254,10 +302,14 @@ export interface PageToRead {
   width: number
   height: number
   background: string
+  // How many pixels the painting has for each one of the page.
+  sharpness: number
 }
 
-// One picture of the page for each size of pixels.
-export type PagePixels = ReadonlyMap<number, object>
+// Only its painter knows what is in it.
+export type PaintedPage = object
+
+export type PaintedPages = Record<PageName, PaintedPage | null>
 
 export interface PlacedScenePicture extends ScenePicture {
   // Every scene is written for a button at the right. This turns its drawings
@@ -280,7 +332,7 @@ export function drawScene(
   scene: ThemeScene,
   moment: SceneMoment,
 ): PlacedScenePicture {
-  if (isButtonAtTheLeft(moment) == false) {
+  if (scene.isSameFromBothSides || isButtonAtTheLeft(moment) == false) {
     const picture = scene.draw({ ...moment, isMirrored: false })
 
     return { ...picture, artTransform: null }

@@ -32,6 +32,7 @@ export const SCENE_NAMES: readonly SceneName[] = [
   'fishing',
   'astronaut',
   'pixels',
+  'magnet',
 ]
 
 // The scenes are heavy, and only the page of the theme button shows them. So

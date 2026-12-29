@@ -326,6 +326,7 @@
     "./fishing-scene": "./src/fishing-scene.ts",
     "./astronaut-scene": "./src/astronaut-scene.ts",
     "./pixels-scene": "./src/pixels-scene.ts",
+    "./magnet-scene": "./src/magnet-scene.ts",
     "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",

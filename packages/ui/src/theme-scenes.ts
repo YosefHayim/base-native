@@ -6,6 +6,7 @@ import { catScene } from './cat-scene'
 import { clapScene } from './clap-scene'
 import { fishingScene } from './fishing-scene'
 import { letterScene } from './letter-scene'
+import { magnetScene } from './magnet-scene'
 import { ninjaScene } from './ninja-scene'
 import { octopusScene } from './octopus-scene'
 import { penguinScene } from './penguin-scene'
@@ -45,4 +46,5 @@ export const THEME_SCENES: readonly PlayableScene[] = [
   fishingScene,
   astronautScene,
   pixelsScene,
+  magnetScene,
 ]
