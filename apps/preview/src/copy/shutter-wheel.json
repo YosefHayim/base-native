@@ -1,0 +1,155 @@
+{
+  "title": "Shutter wheel",
+  "description": "A wheel you turn to set a value, around the button that starts it, like on a camera.",
+  "showcase": {
+    "heading": "Quiet hour",
+    "task": "Chapter 3, second draft",
+    "label": "Quiet time",
+    "unit": "min",
+    "start": "Start the quiet time",
+    "stop": "Stop the quiet time",
+    "setHint": "Turn to set, press to start",
+    "runningHint": "Messages wait until you are done",
+    "doneToday": "Today",
+    "doneMinutes": "1 h 15 min"
+  },
+  "sizeTitle": "Sizes",
+  "sizeNote": "size is sm, md or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallLabel": "Self-timer",
+  "smallUnit": "s",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeLabel": "Intervals",
+  "largeUnit": "rounds",
+  "valueTitle": "Values",
+  "valueNote": "min, max and step set what the wheel offers, format how each value is written.",
+  "formatName": "Your own writing",
+  "formatApi": "format={writeClock}\nmax={600} step={15}",
+  "formatLabel": "Rest between sets",
+  "wideName": "Large numbers",
+  "wideApi": "max={24000} step={250}",
+  "wideLabel": "Steps to walk",
+  "wideUnit": "steps",
+  "stateTitle": "State",
+  "stateNote": "The wheel is locked while it runs. Your app counts, and passes runningText and progress.",
+  "runningName": "Running",
+  "runningApi": "running\nprogress={0.4}\nrunningText=\"5:24\"",
+  "runningLabel": "Sauna",
+  "runningText": "5:24",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Oven timer",
+  "disabledUnit": "min",
+  "ownName": "On its own",
+  "ownApi": "defaultValue={8}",
+  "ownLabel": "Tea",
+  "ownUnit": "min",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlLabel": "זמן שקט",
+  "rtlUnit": "דקות",
+  "rtlStart": "התחלה",
+  "rtlStop": "עצירה",
+  "installCommand": "npx touchmade add shutter-wheel",
+  "manualImport": "import { ShutterWheel } from 'touchmade/shutter-wheel'",
+  "codeSample": "import { useState } from 'react'\nimport { ShutterWheel } from 'touchmade/shutter-wheel'\n\nexport function QuietTimer() {\n  const [minutes, setMinutes] = useState(25)\n  const [isRunning, setIsRunning] = useState(false)\n\n  return (\n    <ShutterWheel\n      label=\"Quiet time\"\n      max={90}\n      min={5}\n      onRunningChange={setIsRunning}\n      onValueChange={setMinutes}\n      running={isRunning}\n      step={5}\n      unit=\"min\"\n      value={minutes}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the wheel sets, for a screen reader. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The chosen value, when your app keeps it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The value at the start, when the wheel keeps it. Default min."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number) => void",
+      "notes": "Runs for each value that is turned to. After a push it runs once more, with the value where the wheel stops."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The smallest value. Default 1."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The largest value. Default 60."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "From one value to the next. Default 1."
+    },
+    {
+      "name": "unit",
+      "kind": "string",
+      "notes": "A short word below the number on the button."
+    },
+    {
+      "name": "format",
+      "kind": "(value: number) => string",
+      "notes": "Writes each value your way, such as 90 as 1:30. On the wheel and on the button."
+    },
+    {
+      "name": "running",
+      "kind": "boolean",
+      "notes": "Whether it runs, when your app decides. The wheel is locked meanwhile."
+    },
+    {
+      "name": "defaultRunning",
+      "kind": "boolean",
+      "notes": "Whether it runs at the start, when the button decides. Off by default."
+    },
+    {
+      "name": "onRunningChange",
+      "kind": "(isRunning: boolean) => void",
+      "notes": "Runs when somebody presses the button, with true for start and false for stop."
+    },
+    {
+      "name": "runningText",
+      "kind": "string",
+      "notes": "What the button says while it runs, such as the time left. Default the chosen value."
+    },
+    {
+      "name": "progress",
+      "kind": "number",
+      "notes": "How much is done, from 0 to 1. It fills the ring around the button while it runs."
+    },
+    {
+      "name": "startLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the button before the start. The chosen value follows. Default Start."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the button while it runs. Default Stop."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "200, 248 or 296 wide. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Locks the wheel and the button. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

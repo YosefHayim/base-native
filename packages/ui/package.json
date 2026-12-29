@@ -212,6 +212,7 @@
     "./voice-note": "./src/voice-note.tsx",
     "./memory-shelf": "./src/memory-shelf.tsx",
     "./dial": "./src/dial.tsx",
+    "./shutter-wheel": "./src/shutter-wheel.tsx",
     "./mood-slider": "./src/mood-slider.tsx",
     "./bill-splitter": "./src/bill-splitter.tsx",
     "./time-zone-ribbon": "./src/time-zone-ribbon.tsx",

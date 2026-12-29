@@ -169,6 +169,7 @@ export type CatalogueHref =
   | '/components/voice-note'
   | '/components/memory-shelf'
   | '/components/dial'
+  | '/components/shutter-wheel'
   | '/components/mood-slider'
   | '/components/bill-splitter'
   | '/components/time-zone-ribbon'
@@ -539,6 +540,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Voice note', '/components/voice-note'),
   createLiveCard('Memory shelf', '/components/memory-shelf'),
   createLiveCard('Dial', '/components/dial'),
+  createLiveCard('Shutter wheel', '/components/shutter-wheel'),
   createLiveCard('Mood slider', '/components/mood-slider'),
   createLiveCard('Bill splitter', '/components/bill-splitter'),
   createLiveCard('Time zone ribbon', '/components/time-zone-ribbon'),

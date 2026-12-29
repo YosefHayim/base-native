@@ -256,6 +256,7 @@ import { shareSheetPlayground } from './playgrounds/share-sheet'
 import { sheetPlayground } from './playgrounds/sheet'
 import { shimmerTextPlayground } from './playgrounds/shimmer-text'
 import { showMorePlayground } from './playgrounds/show-more'
+import { shutterWheelPlayground } from './playgrounds/shutter-wheel'
 import { sidebarPlayground } from './playgrounds/sidebar'
 import { signInScreenPlayground } from './playgrounds/sign-in-screen'
 import { signUpScreenPlayground } from './playgrounds/sign-up-screen'
@@ -380,6 +381,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/departure-board': departureBoardPlayground,
   '/components/developing-photo': developingPhotoPlayground,
   '/components/dial': dialPlayground,
+  '/components/shutter-wheel': shutterWheelPlayground,
   '/components/dialog': dialogPlayground,
   '/components/direction': directionPlayground,
   '/components/dot': dotPlayground,

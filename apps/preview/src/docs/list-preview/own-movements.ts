@@ -179,6 +179,19 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2600 },
   ],
+  'shutter-wheel': [
+    { wait: 600 },
+    {
+      pull: 'Quiet time',
+      through: [
+        { x: 0.7, y: 0.12 },
+        { x: 0.3, y: 0.12 },
+      ],
+    },
+    { wait: 1200 },
+    { pressPart: '[role=button]' },
+    { wait: 2600 },
+  ],
   'ripple-code': [
     { wait: 500 },
     {

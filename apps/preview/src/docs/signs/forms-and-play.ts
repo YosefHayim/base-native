@@ -601,6 +601,17 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: shimmer,
   },
+  // A start button in the middle of a wheel with a grip.
+  'shutter-wheel': {
+    still: [line('M10.250 9.250l4.750 2.750-4.750 2.750z')],
+    moving: [
+      circle(12, 12, 6.75),
+      line(
+        'M12 2.500v1.500M12 20v1.500M2.500 12h1.500M20 12h1.500M5.300 5.300l1.050 1.050M17.650 17.650l1.050 1.050M18.700 5.300l-1.050 1.050M6.350 17.650l-1.050 1.050',
+      ),
+    ],
+    movement: turn(45, MIDDLE),
+  },
   // The corner of a code, and the rings of a drop that fell beside it.
   'ripple-code': {
     still: [

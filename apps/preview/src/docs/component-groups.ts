@@ -115,6 +115,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/questionnaire',
       '/components/text-editors',
       '/components/dial',
+      '/components/shutter-wheel',
       '/components/mood-slider',
       '/components/bill-splitter',
       '/components/time-zone-ribbon',

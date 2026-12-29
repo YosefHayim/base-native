@@ -258,6 +258,7 @@ import { ShareSheetSample } from './samples/share-sheet-sample'
 import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
 import { ShowMoreSample } from './samples/show-more-sample'
+import { ShutterWheelSample } from './samples/shutter-wheel-sample'
 import { SidebarSample } from './samples/sidebar-sample'
 import { SignInScreenSample } from './samples/sign-in-screen-sample'
 import { SignUpScreenSample } from './samples/sign-up-screen-sample'
@@ -501,6 +502,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/voice-note': VoiceNoteSample,
   '/components/memory-shelf': MemoryShelfSample,
   '/components/dial': DialSample,
+  '/components/shutter-wheel': ShutterWheelSample,
   '/components/mood-slider': MoodSliderSample,
   '/components/bill-splitter': BillSplitterSample,
   '/components/time-zone-ribbon': TimeZoneRibbonSample,

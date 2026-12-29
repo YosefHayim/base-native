@@ -552,6 +552,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/dial'() {
     return (await import('./samples/dial-sample')).DialSample
   },
+  async '/components/shutter-wheel'() {
+    return (await import('./samples/shutter-wheel-sample')).ShutterWheelSample
+  },
   async '/components/mood-slider'() {
     return (await import('./samples/mood-slider-sample')).MoodSliderSample
   },
