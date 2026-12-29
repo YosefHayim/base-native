@@ -26,7 +26,7 @@ const words = copy.assistants
 // A Link passes its own target to a child that drops it, so the child says it.
 const newTab = { hrefAttrs: { rel: 'noreferrer', target: 'blank' } }
 
-interface AssistantListProps {
+export interface AssistantListProps {
   question: string
 }
 

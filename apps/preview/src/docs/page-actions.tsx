@@ -3,16 +3,16 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
 import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
-import { QrCode } from 'touchmade/qr-code'
 
 import { statistics } from '@/statistics/statistics'
 
 import en from '../en.json'
-import { AssistantList } from './assistants/assistant-list'
 import { writeClipboardSample } from './copy-code-button'
 import { docsColors } from './docs-colors'
 import { siteUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
+import { assistantLists, phoneCodes } from './late-page-panels'
+import { usePartBehindButton } from './use-part-behind-button'
 import { PhoneSign } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
@@ -118,8 +118,17 @@ function useCopyState() {
 }
 
 function PhoneCode({ path }: PageProps) {
+  const [isCodeOpen, setIsCodeOpen] = useState(false)
+  const { Part: QrCode, openWithPart } = usePartBehindButton(phoneCodes, 'code')
+
+  function changeOpen(isOpen: boolean) {
+    openWithPart(function openOrClose() {
+      setIsCodeOpen(isOpen)
+    })
+  }
+
   return (
-    <Popover entrance="none">
+    <Popover entrance="none" open={isCodeOpen} onOpenChange={changeOpen}>
       <PopoverTrigger
         label={en.openOnPhone}
         style={[looks.button, looks.signButton]}
@@ -127,7 +136,9 @@ function PhoneCode({ path }: PageProps) {
         <PhoneSign />
       </PopoverTrigger>
       <PopoverContent align="end" style={looks.code}>
-        <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
+        {QrCode != null && (
+          <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
+        )}
         <Text style={looks.codeTitle}>{en.openOnPhone}</Text>
         <Text style={looks.codeLine}>{en.openOnPhoneLine}</Text>
       </PopoverContent>
@@ -139,9 +150,19 @@ function PhoneCode({ path }: PageProps) {
 function CopyPage({ path }: PageProps) {
   const [copyState, setCopyState] = useCopyState()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { Part: AssistantList, openWithPart } = usePartBehindButton(
+    assistantLists,
+    'list',
+  )
 
   const textUrl = `${siteUrl}${path}.md`
   const question = en.assistantQuestion.replace('{address}', textUrl)
+
+  function changeOpen(isOpen: boolean) {
+    openWithPart(function openOrClose() {
+      setIsMenuOpen(isOpen)
+    })
+  }
 
   async function copyPage() {
     setIsMenuOpen(false)
@@ -168,7 +189,7 @@ function CopyPage({ path }: PageProps) {
         </Text>
       </Pressable>
 
-      <Popover entrance="none" open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+      <Popover entrance="none" open={isMenuOpen} onOpenChange={changeOpen}>
         <PopoverTrigger label={en.copyPageMore} style={looks.splitMore}>
           <Icon height={16} name="chevron-down" width={16} />
         </PopoverTrigger>
@@ -186,7 +207,7 @@ function CopyPage({ path }: PageProps) {
             line={en.viewPlainTextLine}
             name={en.viewPlainText}
           />
-          <AssistantList question={question} />
+          {AssistantList != null && <AssistantList question={question} />}
         </PopoverContent>
       </Popover>
     </View>
