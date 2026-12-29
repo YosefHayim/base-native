@@ -1,8 +1,22 @@
-import { StyleSheet, View } from 'react-native'
+import { type Animated, StyleSheet, View } from 'react-native'
 
 import { useLoadingClock } from './social-button-clock'
-import { type LoadingSceneProps, PlateCover } from './social-button-light'
+import { pickShownGlow, type ShownGlow } from './social-button-glow'
+import {
+  type BrandLights,
+  type LoadingSceneProps,
+  PlateCover,
+} from './social-button-light'
 import { LightRibbon } from './social-button-ribbon'
+
+interface EdgeGlowProps {
+  clock: Animated.Value
+  width: number
+  height: number
+  radius: number
+  lights: BrandLights
+  shownGlow: ShownGlow
+}
 
 // One ribbon in the colors of the logo runs around the border.
 export function EdgeEffect({
@@ -10,15 +24,17 @@ export function EdgeEffect({
   height,
   radius,
   paint,
+  glow,
 }: LoadingSceneProps) {
   const clock = useLoadingClock({ milliseconds: 3600, stillAt: 0.3 })
+  const shownGlow = pickShownGlow(glow, USUAL_GLOW)
   const ribbon = { clock, width, height, lights: paint.lights }
 
   return (
     <>
-      <View style={looks.glow}>
-        <LightRibbon {...ribbon} spread={GLOW_SPREAD} />
-      </View>
+      {shownGlow != null && (
+        <EdgeGlow {...ribbon} radius={radius} shownGlow={shownGlow} />
+      )}
 
       <View
         style={[
@@ -34,13 +50,52 @@ export function EdgeEffect({
   )
 }
 
+// The spread is a band around the button with a clean edge, and the blur fades
+// out from there.
+function EdgeGlow({
+  clock,
+  width,
+  height,
+  radius,
+  lights,
+  shownGlow,
+}: EdgeGlowProps) {
+  const { opacity, blur, spread } = shownGlow
+
+  const ribbon = {
+    clock,
+    lights,
+    width: width + spread * 2,
+    height: height + spread * 2,
+  }
+
+  const place = {
+    top: -spread,
+    bottom: -spread,
+    left: -spread,
+    right: -spread,
+    opacity,
+  }
+
+  return (
+    <View style={[looks.glow, place]}>
+      {blur > 0 && <LightRibbon {...ribbon} spread={blur} />}
+
+      {spread > 0 && (
+        <View style={[looks.rim, { borderRadius: radius + spread }]}>
+          <LightRibbon {...ribbon} />
+        </View>
+      )}
+    </View>
+  )
+}
+
 const RIM_WIDTH = 2
-const GLOW_SPREAD = 13
+const USUAL_GLOW: ShownGlow = { opacity: 0.4, blur: 13, spread: 0 }
 
 const looks = StyleSheet.create({
   glow: {
-    ...StyleSheet.absoluteFill,
-    opacity: 0.4,
+    position: 'absolute',
   },
   rim: {
     ...StyleSheet.absoluteFill,

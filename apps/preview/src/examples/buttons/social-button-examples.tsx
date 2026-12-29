@@ -3,6 +3,7 @@ import { design } from 'touchmade/design'
 import {
   listSocialPlatforms,
   SocialButton,
+  type SocialButtonGlow,
   type SocialButtonVariant,
   type SocialPlatform,
 } from 'touchmade/social-button'
@@ -104,6 +105,54 @@ function showWaitingExample(platform: SocialPlatform) {
   )
 }
 
+interface GlowExample {
+  name: string
+  api: string
+  glow: 'none' | SocialButtonGlow
+}
+
+function showGlowExample({ name, api, glow }: GlowExample) {
+  return (
+    <ExampleCase api={api} key={name} name={name} span="half">
+      <View style={looks.glowPair}>
+        <SocialButton
+          entrance="none"
+          glow={glow}
+          label={copy.google}
+          platform="google"
+          status="loading"
+          style={looks.waiting}
+          variant="color"
+        />
+        <SocialButton
+          entrance="none"
+          glow={glow}
+          label={copy.discord}
+          platform="discord"
+          status="loading"
+          style={looks.waiting}
+          variant="color"
+        />
+      </View>
+    </ExampleCase>
+  )
+}
+
+const GLOW_EXAMPLES: readonly GlowExample[] = [
+  { name: copy.glowUsual, api: 'status="loading"', glow: {} },
+  {
+    name: copy.glowCalm,
+    api: 'glow={{ opacity: 0.25, blur: 6 }}',
+    glow: { opacity: 0.25, blur: 6 },
+  },
+  {
+    name: copy.glowSharp,
+    api: 'glow={{ opacity: 1, blur: 0, spread: 1 }}',
+    glow: { opacity: 1, blur: 0, spread: 1 },
+  },
+  { name: copy.glowNone, api: 'glow="none"', glow: 'none' },
+]
+
 const WAITING_PLATFORMS: readonly SocialPlatform[] = [
   'google',
   'apple',
@@ -127,6 +176,10 @@ export function SocialButtonExamples() {
       <ExampleGroup note={copy.waitingNote} title={copy.waitingTitle}>
         {WAITING_PLATFORMS.map(showWaitingExample)}
       </ExampleGroup>
+
+      <ExampleGroup note={copy.glowNote} title={copy.glowTitle}>
+        {GLOW_EXAMPLES.map(showGlowExample)}
+      </ExampleGroup>
     </ExampleBoard>
   )
 }
@@ -135,6 +188,11 @@ const looks = StyleSheet.create({
   waiting: {
     width: '100%',
     maxWidth: 280,
+  },
+  glowPair: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 28,
   },
   line: {
     width: '100%',

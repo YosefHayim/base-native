@@ -14,6 +14,12 @@
   "showcaseTryAgain": "Try again",
   "waitingTitle": "While you wait",
   "waitingNote": "status=\"loading\" plays the effect that suits the logo. loadingEffect picks another one.",
+  "glowTitle": "The light around it",
+  "glowNote": "While they wait, Google and Discord shine onto the page. glow changes that light, or turns it off. Keep one glow beside your buttons and give it to all of them, and they match.",
+  "glowUsual": "As it comes",
+  "glowCalm": "Calm",
+  "glowSharp": "A sharp line",
+  "glowNone": "No light",
   "description": "Buttons with a service's logo. Use them to sign in or share with Google, Apple and nineteen others. Each one has its own way to wait.",
   "google": "Google",
   "facebook": "Facebook",
@@ -79,6 +85,11 @@
       "name": "loadingEffect",
       "kind": "edge | glass | squares | bars | tiles | voice | cursor | relay | beams | quiet",
       "notes": "What plays while loading. By default the one that suits the platform."
+    },
+    {
+      "name": "glow",
+      "kind": "none | { opacity?, blur?, spread? }",
+      "notes": "The light around the button while it waits. opacity goes from 0 to 1, blur and spread from 0 to 24. What you leave out stays as it is. none turns it off, also behind the check mark. Of the loading effects, edge and voice have such a light."
     },
     {
       "name": "words",

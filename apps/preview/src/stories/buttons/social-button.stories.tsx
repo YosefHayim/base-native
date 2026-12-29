@@ -439,6 +439,59 @@ async function checkAppleRules({ canvas }: PlayStep) {
   await expect(words).toHaveStyle({ color: 'rgb(255, 255, 255)' })
 }
 
+function showWaitingWithoutLight() {
+  return (
+    <View style={looks.start}>
+      <SocialButton
+        entrance="none"
+        glow="none"
+        label={copy.discord}
+        platform="discord"
+        status="loading"
+      />
+      <SocialButton
+        entrance="none"
+        glow={{ opacity: 1, blur: 0, spread: 3 }}
+        label={copy.slack}
+        loadingEffect="voice"
+        platform="slack"
+        status="loading"
+      />
+    </View>
+  )
+}
+
+function readShadows(button: HTMLElement): string[] {
+  const parts = Array.from(button.querySelectorAll('*'))
+
+  const shadows = parts.map(function readShadow(part) {
+    return getComputedStyle(part).boxShadow
+  })
+
+  return shadows.filter(function isDrawn(shadow) {
+    return shadow != 'none'
+  })
+}
+
+async function waitWithoutLight({ canvas }: PlayStep) {
+  const buttonWithoutLight = await canvas.findByRole('button', {
+    name: `${copy.discord}, Loading`,
+  })
+
+  const movingLight = buttonWithoutLight.querySelector('svg:not([width="20"])')
+
+  await expect(readShadows(buttonWithoutLight)).toHaveLength(0)
+  await expect(movingLight).toBeInTheDocument()
+
+  const buttonWithSharpLight = await canvas.findByRole('button', {
+    name: `${copy.slack}, Loading`,
+  })
+
+  const [sharpLight] = readShadows(buttonWithSharpLight)
+
+  await expect(sharpLight).toContain('0px 0px 0px 3px')
+}
+
 const BLUE_WORDS = createDesign({ light: { foreground: '#1d4ed8' } })
 
 export const AppleFollowsItsRules: Story = {
@@ -449,6 +502,11 @@ export const AppleFollowsItsRules: Story = {
 export const WordsStayReadable: Story = {
   render: showEveryLogo,
   play: compareWordsContrast,
+}
+
+export const WaitsWithoutLight: Story = {
+  render: showWaitingWithoutLight,
+  play: waitWithoutLight,
 }
 
 export const LongerWords: Story = {

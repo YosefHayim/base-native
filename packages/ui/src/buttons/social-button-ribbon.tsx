@@ -38,7 +38,8 @@ export function LightRibbon({
 }: RibbonProps) {
   const outline = 2 * (width + height)
   const spotDistance = (outline * RIBBON_SHARE) / SPOT_COUNT
-  const reach = Math.max(SMALLEST_REACH, spotDistance * 1.9)
+  const roundReach = Math.max(SMALLEST_REACH, spotDistance * 1.9)
+  const reach = Math.max(roundReach, spread ?? 0)
   const shownSpread = spread ?? reach
 
   function showSpot({ id, color, lag, strength }: RibbonSpot) {
