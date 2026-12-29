@@ -17,6 +17,8 @@ import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { builtScreens } from '@/pricing/booking-app/built-screens'
 import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
+import { chosenFont } from '@/site-font/chosen-font'
+import type * as PageFont from '@/site-font/comparison/page-font'
 import { PROJECT_KEY_NAME } from '@/statistics/project-key'
 import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
@@ -27,6 +29,22 @@ loadedRowParts.addAll(builtRowParts)
 loadedScreens.addAll(builtScreens)
 
 const showNewsEarly = writeEarlyNewsScript(newsMessages)
+
+// Every page shows English letters at once, so their file starts to load first.
+const firstFontFile = chosenFont.letters?.files.find(function hasLatin(file) {
+  return file.script == 'latin'
+})
+
+const fontComparison = pickFontComparison()
+
+// Only while the website is being made: see pickFontSwitch in the root layout.
+function pickFontComparison(): typeof PageFont | null {
+  if (__DEV__) {
+    return require('@/site-font/comparison/page-font')
+  }
+
+  return null
+}
 
 interface BuiltPageProps {
   children: ReactNode
@@ -53,8 +71,23 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
+        {firstFontFile != null && (
+          <link
+            as="font"
+            crossOrigin="anonymous"
+            href={firstFontFile.address}
+            rel="preload"
+            type="font/woff2"
+          />
+        )}
         <script>{applyStoredThemeEarly}</script>
         <script>{showNewsEarly}</script>
+        {fontComparison != null && (
+          <>
+            <style>{fontComparison.comparisonStyleSheet}</style>
+            <script>{fontComparison.applySavedFontEarly}</script>
+          </>
+        )}
       </head>
       <body {...bodyAttributes}>
         {children}
