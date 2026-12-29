@@ -1,0 +1,88 @@
+{
+  "title": "Match score",
+  "description": "The score of one match, live or over. It knows extra time, penalties, sets, postponed games, and what to say when the connection is lost.",
+  "showcaseTitle": "Summer cup, semi-final",
+  "homeGoal": "Goal for Harbor",
+  "awayGoal": "Goal for Kestrels",
+  "takeBack": "Take back",
+  "endMatch": "End the match",
+  "playAgain": "Play again",
+  "clock": "67'",
+  "endsTitle": "How a match ends",
+  "endsNote": "The winner is only named at the end, and a draw has none. After penalties the score stays as it was.",
+  "penaltiesName": "After penalties",
+  "penaltiesApi": "shootout={{ home: [true, …] }}",
+  "setsName": "Sets with a tie-break",
+  "setsApi": "parts={[{ home: 7, away: 6, tieBreak }]}",
+  "quartersName": "Large scores",
+  "quartersApi": "parts={[{ label: 'Q1', … }]}",
+  "beforeTitle": "When there is no score",
+  "beforeNote": "A match that hasn't begun shows its time and never 0–0, even when a feed sends zeros.",
+  "scheduledName": "Scheduled",
+  "scheduledApi": "status: 'scheduled'",
+  "postponedName": "Postponed",
+  "postponedApi": "status: 'postponed'",
+  "unknownName": "An open place",
+  "unknownApi": "away: null",
+  "lostName": "Connection lost",
+  "lostApi": "connected={false}",
+  "rowTitle": "In a list",
+  "rowNote": "One line for each team. The sets take the place of the score, as long as they fit.",
+  "rowName": "Row",
+  "rowApi": "layout=\"row\"",
+  "installCommand": "npx touchmade add match-score",
+  "manualImport": "import { MatchScore } from 'touchmade/match-score'",
+  "codeSample": "import { MatchScore } from 'touchmade/match-score'\n\nexport function LiveMatch() {\n  return (\n    <MatchScore\n      title=\"Semi-final\"\n      match={{\n        id: 'semi-final-1',\n        home: { id: 'harbor', name: 'Harbor City', color: '#0f766e' },\n        away: { id: 'kestrels', name: 'Kestrels', color: '#b45309' },\n        status: 'live',\n        score: { home: 2, away: 1 },\n        clock: \"67'\",\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "match",
+      "kind": "Match",
+      "notes": "The two teams, the status and the score. Add startsAt, clock, parts for sets or quarters, shootout, ending or winner where you have them. A team that nobody knows yet is null. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "One line above the teams, such as Semi-final."
+    },
+    {
+      "name": "layout",
+      "kind": "'card' | 'row'",
+      "notes": "A card with a large score, or a row for a list. Default card."
+    },
+    {
+      "name": "connected",
+      "kind": "boolean",
+      "notes": "Default true. With false a live match says that this is the last known score."
+    },
+    {
+      "name": "announcesScore",
+      "kind": "boolean",
+      "notes": "Default true. A screen reader hears every new score. Turn it off for sports that score every few seconds."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Makes the whole score a button."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Such as de-DE. Default: the app's language, or else the phone's."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<MatchScoreWords>",
+      "notes": "Other words for live, finished, postponed and the rest."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}
