@@ -108,7 +108,7 @@
     {
       "name": "EmptyMedia variant",
       "kind": "default | icon",
-      "notes": "Default default."
+      "notes": "Default default. icon draws the open place of the first row, with your icon in it."
     },
     {
       "name": "EmptyTitle children",

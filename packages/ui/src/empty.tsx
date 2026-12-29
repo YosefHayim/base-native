@@ -1,7 +1,4 @@
-// Follows the open source component of Untitled UI under the MIT License.
-// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-import type { ReactElement, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -14,38 +11,10 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 
-type EmptyMediaVariant = 'default' | 'icon'
-
 interface EmptyProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-}
-
-interface EmptyHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface EmptyMediaProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  variant?: EmptyMediaVariant
-}
-
-interface EmptyTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface EmptyDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface EmptyContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
 }
 
 export function Empty({ children, style, entrance }: EmptyProps) {
@@ -58,106 +27,155 @@ export function Empty({ children, style, entrance }: EmptyProps) {
   )
 }
 
-export function EmptyHeader({ children, style }: EmptyHeaderProps) {
+interface EmptyPartProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function EmptyHeader({ children, style }: EmptyPartProps) {
   const looks = useLooks(describeLooks)
 
   return <View style={[looks.header, style]}>{children}</View>
+}
+
+type EmptyMediaVariant = 'default' | 'icon'
+
+interface EmptyMediaProps extends EmptyPartProps {
+  variant?: EmptyMediaVariant
 }
 
 export function EmptyMedia({
   children,
   style,
   variant = 'default',
-}: EmptyMediaProps): ReactElement {
+}: EmptyMediaProps) {
   const looks = useLooks(describeLooks)
 
-  switch (variant) {
-    case 'icon':
-      return <View style={[looks.mediaIcon, style]}>{children}</View>
-
-    case 'default': {
-      const isStyleMissing = style == null
-
-      if (isStyleMissing) {
-        return <View>{children}</View>
-      }
-
-      return <View style={style}>{children}</View>
-    }
+  if (variant == 'default') {
+    return <View style={[looks.picture, style]}>{children}</View>
   }
+
+  // The place of the first row, still open: a dashed line stands for what isn't
+  // there yet.
+  return (
+    <View style={looks.firstRow}>
+      <View style={[looks.plate, style]}>{children}</View>
+
+      <View style={looks.unwrittenLines}>
+        <View style={[looks.unwrittenLine, looks.unwrittenTitle]} />
+        <View style={[looks.unwrittenLine, looks.unwrittenDetail]} />
+      </View>
+    </View>
+  )
 }
 
-export function EmptyTitle({ children, style }: EmptyTitleProps) {
+interface EmptyWordsProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function EmptyTitle({ children, style }: EmptyWordsProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <Text accessibilityRole="header" style={[looks.title, style]}>
+    <Text aria-level={3} role="heading" style={[looks.title, style]}>
       {children}
     </Text>
   )
 }
 
-export function EmptyDescription({ children, style }: EmptyDescriptionProps) {
+export function EmptyDescription({ children, style }: EmptyWordsProps) {
   const looks = useLooks(describeLooks)
 
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
-export function EmptyContent({ children, style }: EmptyContentProps) {
+export function EmptyContent({ children, style }: EmptyPartProps) {
   const looks = useLooks(describeLooks)
 
   return <View style={[looks.content, style]}>{children}</View>
 }
 
-const emptyBorderWidth = 1
-const EMPTY_MEDIA_ICON_SIZE = 40
+const ROW_WIDTH = 208
+const ROW_EDGE = 8
+const LINE_HEIGHT = 8
+// About fifty letters, so a long line stays easy to read.
+const WORDS_WIDTH = 360
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     empty: {
-      flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
       gap: design.dialogGap,
       width: '100%',
       padding: design.dialogPadding,
-      borderWidth: emptyBorderWidth,
-      borderStyle: 'dashed',
-      borderColor: design.border,
-      borderRadius: design.radiusLarge,
     },
     header: {
-      flexDirection: 'column',
       alignItems: 'center',
-      gap: design.actionGap,
+      gap: design.captionGap,
       width: '100%',
+      maxWidth: WORDS_WIDTH,
     },
-    mediaIcon: {
-      width: EMPTY_MEDIA_ICON_SIZE,
-      height: EMPTY_MEDIA_ICON_SIZE,
+    picture: {
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: design.radiusMedium,
+      marginBottom: design.captionGap,
+    },
+    firstRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.dialogGap - design.captionGap,
+      width: ROW_WIDTH,
+      maxWidth: '100%',
+      marginBottom: design.actionGap,
+      padding: ROW_EDGE,
+      borderWidth: 1,
+      borderStyle: 'dashed',
+      borderColor: design.emptyControl,
+      borderRadius: design.radiusLarge,
+    },
+    plate: {
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
+      borderRadius: Math.max(design.radiusLarge - 4, 0),
       backgroundColor: design.secondary,
     },
+    unwrittenLines: {
+      flex: 1,
+      gap: design.actionGap,
+    },
+    unwrittenLine: {
+      height: LINE_HEIGHT,
+      borderRadius: Math.min(design.radiusMedium, LINE_HEIGHT / 2),
+      backgroundColor: design.secondary,
+    },
+    unwrittenTitle: {
+      width: '80%',
+    },
+    unwrittenDetail: {
+      width: '50%',
+    },
     title: {
-      alignSelf: 'stretch',
       color: design.foreground,
       fontSize: design.titleSize,
-      fontWeight: '500',
+      lineHeight: design.titleSize + 6,
+      fontWeight: '600',
       textAlign: 'center',
     },
     description: {
-      alignSelf: 'stretch',
       color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
       textAlign: 'center',
     },
     content: {
-      flexDirection: 'column',
       alignItems: 'center',
-      gap: design.dialogGap,
-      width: '100%',
+      gap: design.actionGap,
+      maxWidth: '100%',
     },
   })
 
