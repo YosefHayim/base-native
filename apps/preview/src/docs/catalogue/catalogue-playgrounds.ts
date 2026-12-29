@@ -263,6 +263,7 @@ import { shareSheetPlayground } from '@/docs/playgrounds/overlays/share-sheet'
 import { sheetPlayground } from '@/docs/playgrounds/overlays/sheet'
 import { stepTrayPlayground } from '@/docs/playgrounds/overlays/step-tray'
 import { tooltipPlayground } from '@/docs/playgrounds/overlays/tooltip'
+import { accountSwitcherPlayground } from '@/docs/playgrounds/people/account-switcher'
 import { avatarPlayground } from '@/docs/playgrounds/people/avatar'
 import { breathPacerPlayground } from '@/docs/playgrounds/play/breath-pacer'
 import { cardWalletPlayground } from '@/docs/playgrounds/play/card-wallet'
@@ -638,6 +639,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/shimmer-text': shimmerTextPlayground,
   '/components/show-more': showMorePlayground,
   '/components/sidebar': sidebarPlayground,
+  '/components/account-switcher': accountSwitcherPlayground,
   '/components/sign-in-screen': signInScreenPlayground,
   '/components/sign-up-screen': signUpScreenPlayground,
   '/components/forgot-password-screen': forgotPasswordScreenPlayground,

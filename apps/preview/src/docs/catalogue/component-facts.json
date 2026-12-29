@@ -7,6 +7,12 @@
       "needsSvg": true,
       "sourceFile": "layout/accordion.tsx"
     },
+    "npx touchmade add account-switcher": {
+      "files": 99,
+      "kilobytes": 418,
+      "needsSvg": true,
+      "sourceFile": "people/account-switcher.tsx"
+    },
     "npx touchmade add action-sheet": {
       "files": 30,
       "kilobytes": 93,

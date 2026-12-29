@@ -1,0 +1,148 @@
+{
+  "title": "Account switcher",
+  "description": "Change between accounts or workspaces. The old one stays open until the new one is ready, and a switch that fails says so.",
+  "personal": {
+    "name": "Noa Lindqvist",
+    "line": "noa@example.com"
+  },
+  "studio": {
+    "name": "Hanabi Studio",
+    "line": "12 members"
+  },
+  "club": {
+    "name": "Rowing club",
+    "line": "48 members"
+  },
+  "work": {
+    "name": "Noa Lindqvist",
+    "line": "noa@hanabi.example"
+  },
+  "longOne": {
+    "name": "The Society for Very Long Names and Even Longer Descriptions",
+    "line": "wilhelmina.bartholomew-longstreet@society-for-long-names.example"
+  },
+  "chooseTitle": "More than one account",
+  "chooseNote": "The number on the button counts what is unread in the other accounts. Press one to open it.",
+  "allName": "A person and two workspaces",
+  "allApi": "accounts={…}\nonAddPress={…}",
+  "failsName": "A switch that fails",
+  "failsApi": "onSwitch={…}",
+  "failsLine": "Open another account. The old one stays open.",
+  "signedOutName": "One is signed out",
+  "signedOutApi": "signedOut: true\nonSignInPress={…}",
+  "currentOutName": "The open one is signed out",
+  "currentOutApi": "signedOut: true",
+  "fewTitle": "One account, or none",
+  "fewNote": "With one account and nothing to add, there is nothing to press.",
+  "oneName": "Only one",
+  "oneApi": "accounts={[account]}",
+  "noneName": "None yet",
+  "noneApi": "accounts={[]}\nonAddPress={…}",
+  "goneName": "The open one was removed",
+  "goneApi": "value={null}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "wordsTitle": "Long names and other languages",
+  "wordsNote": "Two accounts can have the same name. The line under it tells them apart.",
+  "longName": "Very long words",
+  "longApi": "name: '…'",
+  "sameName": "The same name twice",
+  "sameApi": "line: '…'",
+  "hebrewName": "From right to left",
+  "hebrewApi": "words={{…}}",
+  "hebrewPersonal": {
+    "name": "נועה לוי",
+    "line": "noa@example.com"
+  },
+  "hebrewStudio": {
+    "name": "סטודיו הגפן",
+    "line": "12 חברים"
+  },
+  "hebrewWords": {
+    "add": "הוספת חשבון",
+    "signIn": "כניסה",
+    "signedOut": "החשבון מנותק",
+    "choose": "בחירת חשבון",
+    "empty": "אין עדיין חשבון",
+    "switchAccount": "החלפת חשבון"
+  },
+  "hebrewSwitchingTo": "פותחים את {name}",
+  "hebrewNotSwitched": "{name} לא נפתח. נסו שוב.",
+  "hebrewSwitchedTo": "החשבון הפתוח: {name}",
+  "hebrewUnread": "{count} שלא נקראו בחשבונות אחרים",
+  "installCommand": "npx touchmade add account-switcher",
+  "manualImport": "import { AccountSwitcher } from 'touchmade/account-switcher'",
+  "codeSample": "import { useState } from 'react'\nimport { AccountSwitcher, type SwitcherAccount } from 'touchmade/account-switcher'\n\nconst accounts: SwitcherAccount[] = [\n  { id: 'noa', name: 'Noa Lindqvist', line: 'noa@example.com' },\n  {\n    id: 'studio',\n    name: 'Hanabi Studio',\n    line: '12 members',\n    kind: 'workspace',\n    unreadCount: 3,\n  },\n]\n\nexport function Accounts() {\n  const [accountId, setAccountId] = useState('noa')\n\n  // The old account stays open until this is done. Throw, and it stays.\n  async function openAccount(nextId: string) {\n    const response = await fetch(`https://example.com/accounts/${nextId}/open`, {\n      method: 'POST',\n    })\n\n    if (response.ok == false) {\n      throw new Error('The account did not open')\n    }\n\n    setAccountId(nextId)\n  }\n\n  return (\n    <AccountSwitcher\n      accounts={accounts}\n      value={accountId}\n      onAddPress={openSignIn}\n      onSignInPress={openSignIn}\n      onSwitch={openAccount}\n    />\n  )\n}\n\nfunction openSignIn() {\n  // Show your sign-in screen here.\n}",
+  "api": [
+    {
+      "name": "accounts",
+      "kind": "SwitcherAccount[]",
+      "notes": "id and name, and if you like a line, a kind, a photo, a person, an unreadCount and signedOut. They keep your order. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the open account, when your app holds it. With null, or an id that is gone, nobody is guessed and the button asks to choose."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The account that is open at the start. None by default."
+    },
+    {
+      "name": "onSwitch",
+      "kind": "(accountId: string) => Promise<void> | void",
+      "notes": "Opens another account. Until it is done the old one stays, and no other can be pressed. If it throws, the old one stays open and the row says so."
+    },
+    {
+      "name": "onSignInPress",
+      "kind": "(accountId: string) => void",
+      "notes": "Runs for an account with signedOut. Without it, that account can't be pressed."
+    },
+    {
+      "name": "onAddPress",
+      "kind": "() => void",
+      "notes": "Shows a last row that adds an account. Without any account, the button does it at once."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the list is open, when your app holds that."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false. Open at the start."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when the list opens and closes."
+    },
+    {
+      "name": "side",
+      "kind": "'top' | 'right' | 'bottom' | 'left'",
+      "notes": "Default bottom. Where the list opens, unless there is no room."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The button can't be pressed."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<AccountSwitcherWords>",
+      "notes": "Other words for add, signIn, signedOut, choose, empty, switchingTo, notSwitched, switchedTo, switchAccount and unreadElsewhere."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

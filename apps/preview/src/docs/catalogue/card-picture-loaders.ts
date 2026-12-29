@@ -1484,6 +1484,11 @@ export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
       await import('@/docs/card-pictures/navigation/sidebar-card-picture')
     ).SidebarCardPicture
   },
+  async '/components/account-switcher'() {
+    return (
+      await import('@/docs/card-pictures/people/account-switcher-card-picture')
+    ).AccountSwitcherCardPicture
+  },
   async '/components/sign-in-screen'() {
     return (
       await import('@/docs/card-pictures/screens/sign-in-screen-card-picture')

@@ -931,6 +931,13 @@
     "page": "https://touchmade.dev/components/sidebar"
   },
   {
+    "name": "account-switcher",
+    "title": "Account switcher",
+    "group": "Navigation",
+    "description": "Change between accounts or workspaces. The old one stays open until the new one is ready, and a switch that fails says so.",
+    "page": "https://touchmade.dev/components/account-switcher"
+  },
+  {
     "name": "header-navigation",
     "title": "Header navigation",
     "group": "Navigation",

@@ -163,6 +163,7 @@ const writtenGroups = [
       { href: '/components/app-bar', name: 'App bar' },
       { href: '/components/menu-button', name: 'Menu button' },
       { href: '/components/sidebar', name: 'Sidebar' },
+      { href: '/components/account-switcher', name: 'Account switcher' },
       { href: '/components/header-navigation', name: 'Header navigation' },
       { href: '/components/navigation-menu', name: 'Navigation menu' },
       { href: '/components/menubar', name: 'Menubar' },

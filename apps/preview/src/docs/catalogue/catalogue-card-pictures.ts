@@ -264,6 +264,7 @@ import { ShareSheetCardPicture } from '@/docs/card-pictures/overlays/share-sheet
 import { SheetCardPicture } from '@/docs/card-pictures/overlays/sheet-card-picture'
 import { StepTrayCardPicture } from '@/docs/card-pictures/overlays/step-tray-card-picture'
 import { TooltipCardPicture } from '@/docs/card-pictures/overlays/tooltip-card-picture'
+import { AccountSwitcherCardPicture } from '@/docs/card-pictures/people/account-switcher-card-picture'
 import { AvatarCardPicture } from '@/docs/card-pictures/people/avatar-card-picture'
 import { BreathPacerCardPicture } from '@/docs/card-pictures/play/breath-pacer-card-picture'
 import { CardWalletCardPicture } from '@/docs/card-pictures/play/card-wallet-card-picture'
@@ -657,6 +658,7 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/show-more': ShowMoreCardPicture,
   '/components/shimmer-text': ShimmerTextCardPicture,
   '/components/sidebar': SidebarCardPicture,
+  '/components/account-switcher': AccountSwitcherCardPicture,
   '/components/sign-in-screen': SignInScreenCardPicture,
   '/components/sign-up-screen': SignUpScreenCardPicture,
   '/components/forgot-password-screen': ForgotPasswordScreenCardPicture,

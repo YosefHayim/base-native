@@ -28,6 +28,27 @@ export const language = createLanguage({
       tryAgain: 'Try again',
       undo: 'Undo',
     },
+    accountSwitcher: {
+      add: 'Add an account',
+      signIn: 'Sign in',
+      signedOut: 'Signed out',
+      choose: 'Choose an account',
+      empty: 'No account yet',
+      switchingTo(name: string) {
+        return `Opening ${name}`
+      },
+      notSwitched(name: string) {
+        return `${name} did not open. Try again.`
+      },
+      // Only heard, with a screen reader.
+      switchAccount: 'Switch account',
+      switchedTo(name: string) {
+        return `You are in ${name} now`
+      },
+      unreadElsewhere(count: number) {
+        return `${count} unread in other accounts`
+      },
+    },
     activityFeed: {
       earlier(count: number) {
         return `${count} earlier`

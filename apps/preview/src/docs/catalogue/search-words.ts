@@ -22,6 +22,10 @@ interface SearchedNames {
 // People look for these components under another name than ours. The titles, the
 // search of the site and the filter of the list all read it here.
 const searchedNames: Readonly<Record<string, SearchedNames>> = {
+  '/components/account-switcher': {
+    inTitle: 'Account switcher',
+    others: ['Team switcher', 'Workspace switcher'],
+  },
   '/components/body-map': { inTitle: 'Body map, body highlighter' },
   '/components/command': { inTitle: 'Command palette' },
   '/components/confirm-slider': {
