@@ -25,9 +25,20 @@ async function checkFocusMarks() {
   }
 }
 
+// A test run gives the window its size right before the story, and the window
+// tells React Native about it in the next frame. A story that draws sooner still
+// has the layout of the window before it.
+async function waitForTheNewWindowSize() {
+  if ('__vitest_browser__' in window) {
+    await new Promise(function waitForTheNextFrame(resolve) {
+      requestAnimationFrame(resolve)
+    })
+  }
+}
+
 const preview: Preview = {
   afterEach: checkFocusMarks,
-  beforeEach: startWithoutPlace,
+  beforeEach: [waitForTheNewWindowSize, startWithoutPlace],
   decorators: [padStory],
 }
 
