@@ -109,6 +109,7 @@ import { FloorPlanSample } from './samples/floor-plan-sample'
 import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { ForgotPasswordScreenSample } from './samples/forgot-password-screen-sample'
 import { FormSample } from './samples/form-sample'
+import { FrozenCardSample } from './samples/frozen-card-sample'
 import { FunnelChartSample } from './samples/funnel-chart-sample'
 import { GaugeSample } from './samples/gauge-sample'
 import { GlassSample } from './samples/glass-sample'
@@ -465,6 +466,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/model-selector': ModelSelectorSample,
   '/components/flashcards': FlashcardsSample,
   '/components/interval-timer': IntervalTimerSample,
+  '/components/frozen-card': FrozenCardSample,
   '/components/location-picker': LocationPickerSample,
   '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,

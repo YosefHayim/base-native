@@ -205,6 +205,23 @@ export const ownMovements: Partial<Record<string, readonly PlayStep[]>> = {
     },
     { wait: 2600 },
   ],
+  'frozen-card': [
+    { wait: 600 },
+    { press: 'Freeze card' },
+    { wait: 2600 },
+    {
+      pull: 'Card ending in 4821, Frozen',
+      through: [
+        { x: 0.05, y: 0.2 },
+        { x: 0.95, y: 0.2 },
+        { x: 0.05, y: 0.45 },
+        { x: 0.95, y: 0.5 },
+        { x: 0.05, y: 0.7 },
+        { x: 0.95, y: 0.8 },
+      ],
+    },
+    { wait: 2200 },
+  ],
   'scratch-card': [
     { wait: 600 },
     {

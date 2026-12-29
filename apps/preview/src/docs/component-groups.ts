@@ -241,6 +241,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/lesson-path',
       '/components/flashcards',
       '/components/interval-timer',
+      '/components/frozen-card',
     ],
   },
   {

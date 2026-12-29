@@ -643,6 +643,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M12 9.25v5.5M9.25 12h5.5')],
     movement: arriveFrom({ x: 7, y: 5 }),
   },
+  'frozen-card': {
+    still: [box({ x: 2.5, y: 5, width: 19, height: 14, corner: 3 })],
+    moving: [line('M12 8.25v7.5M8.75 10.125l6.5 3.75M15.25 10.125l-6.5 3.75')],
+    movement: draw,
+  },
 
   icon: {
     still: [line('M3.5 20.5l3-10 7-2 4.5 4.5-2 7z'), line('M3.5 20.5l6-6')],

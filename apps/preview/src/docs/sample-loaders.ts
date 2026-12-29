@@ -437,6 +437,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/interval-timer'() {
     return (await import('./samples/interval-timer-sample')).IntervalTimerSample
   },
+  async '/components/frozen-card'() {
+    return (await import('./samples/frozen-card-sample')).FrozenCardSample
+  },
   async '/components/location-picker'() {
     return (await import('./samples/location-picker-sample'))
       .LocationPickerSample

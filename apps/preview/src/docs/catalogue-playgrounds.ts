@@ -107,6 +107,7 @@ import { floorPlanPlayground } from './playgrounds/floor-plan'
 import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
+import { frozenCardPlayground } from './playgrounds/frozen-card'
 import { funnelChartPlayground } from './playgrounds/funnel-chart'
 import { gaugePlayground } from './playgrounds/gauge'
 import { glassPlayground } from './playgrounds/glass'
@@ -484,6 +485,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/model-selector': modelSelectorPlayground,
   '/components/flashcards': flashcardsPlayground,
   '/components/interval-timer': intervalTimerPlayground,
+  '/components/frozen-card': frozenCardPlayground,
   '/components/location-picker': locationPickerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,

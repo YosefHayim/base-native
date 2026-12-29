@@ -176,6 +176,7 @@
     "./model-selector": "./src/model-selector.tsx",
     "./flashcards": "./src/flashcards.tsx",
     "./interval-timer": "./src/interval-timer.tsx",
+    "./frozen-card": "./src/frozen-card.tsx",
     "./location-picker": "./src/location-picker.tsx",
     "./section-list": "./src/section-list.tsx",
     "./pill-pack": "./src/pill-pack.tsx",
