@@ -11,7 +11,7 @@ export const comparisonStyleSheet = fontStyleSheets.join('')
 
 // Runs before the first drawing, so a page opens in the font that was chosen on
 // the page before. A page inside this one, such as the preview of a component,
-// hears of a new choice and follows it.
+// hears of a new choice and follows it, but has no switch of its own.
 export const applySavedFontEarly = `
 {
   function applySavedFont() {
@@ -22,5 +22,9 @@ export const applySavedFontEarly = `
 
   applySavedFont()
   addEventListener('storage', applySavedFont)
+
+  if (window.parent != window) {
+    document.documentElement.setAttribute('data-inside-page', '')
+  }
 }
 `
