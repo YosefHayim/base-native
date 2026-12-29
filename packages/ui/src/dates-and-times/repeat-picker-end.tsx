@@ -164,10 +164,11 @@ const NARROWEST_DAY = 200
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    // A phone would squeeze a flexBasis into the rest of the line. With a minWidth
+    // the field goes to the next line, as it does in a browser.
     day: {
-      flexBasis: NARROWEST_DAY,
+      minWidth: NARROWEST_DAY,
       flexGrow: 1,
-      flexShrink: 1,
       maxWidth: NARROWEST_DAY * 1.2,
     },
     count: {
