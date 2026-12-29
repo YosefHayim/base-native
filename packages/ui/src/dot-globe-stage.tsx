@@ -43,9 +43,14 @@ interface DotGlobeStageProps {
   onLiftedChange: LiftedAnswer
 }
 
-interface Drag {
+// Where the finger is on the page, or the point between the first two.
+interface FingerSpot {
   pageX: number
   pageY: number
+  fingerCount: number
+}
+
+interface Drag extends FingerSpot {
   at: number
   hasMoved: boolean
   // Up and down is how the page around the globe scrolls.
@@ -205,11 +210,8 @@ export function DotGlobeStage({
   }
 
   function startDrag(event: GestureResponderEvent) {
-    const { pageX, pageY } = event.nativeEvent
-
     drag.current = {
-      pageX,
-      pageY,
+      ...readFingerSpot(event),
       at: event.timeStamp,
       hasMoved: false,
       isSideways: false,
@@ -224,9 +226,17 @@ export function DotGlobeStage({
       return
     }
 
-    const { pageX, pageY } = event.nativeEvent
-    const right = pageX - last.pageX
-    const down = pageY - last.pageY
+    const spot = readFingerSpot(event)
+
+    // A finger came or went, so the drag goes on from here.
+    if (spot.fingerCount != last.fingerCount) {
+      drag.current = { ...last, ...spot, at: event.timeStamp }
+      speed.current = STILL
+      return
+    }
+
+    const right = spot.pageX - last.pageX
+    const down = spot.pageY - last.pageY
 
     if (last.hasMoved == false && Math.hypot(right, down) < DRAG_START) {
       return
@@ -239,8 +249,7 @@ export function DotGlobeStage({
     const isSideways = last.isSideways || startsSideways
 
     drag.current = {
-      pageX,
-      pageY,
+      ...spot,
       at: event.timeStamp,
       hasMoved: true,
       isSideways,
@@ -360,6 +369,17 @@ export function DotGlobeStage({
       </View>
     </View>
   )
+}
+
+function readFingerSpot(event: GestureResponderEvent): FingerSpot {
+  const { touches, pageX, pageY } = event.nativeEvent
+  const [first = { pageX, pageY }, second = first] = touches
+
+  return {
+    pageX: (first.pageX + second.pageX) / 2,
+    pageY: (first.pageY + second.pageY) / 2,
+    fingerCount: touches.length,
+  }
 }
 
 function limitSpeed(degreesInSecond: number): number {
