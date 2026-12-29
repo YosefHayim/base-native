@@ -321,6 +321,7 @@ import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
 import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
+import { WeighingScaleSample } from './samples/weighing-scale-sample'
 import { WelcomeScreenSample } from './samples/welcome-screen-sample'
 import { WhatsNewScreenSample } from './samples/whats-new-screen-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -504,6 +505,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/bill-splitter': BillSplitterSample,
   '/components/time-zone-ribbon': TimeZoneRibbonSample,
   '/components/price-tug': PriceTugSample,
+  '/components/weighing-scale': WeighingScaleSample,
   '/components/undo-button': UndoButtonSample,
   '/components/live-pill': LivePillSample,
   '/components/card-wallet': CardWalletSample,

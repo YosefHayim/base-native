@@ -173,6 +173,7 @@ export type CatalogueHref =
   | '/components/bill-splitter'
   | '/components/time-zone-ribbon'
   | '/components/price-tug'
+  | '/components/weighing-scale'
   | '/components/undo-button'
   | '/components/live-pill'
   | '/components/card-wallet'
@@ -542,6 +543,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Bill splitter', '/components/bill-splitter'),
   createLiveCard('Time zone ribbon', '/components/time-zone-ribbon'),
   createLiveCard('Price tug', '/components/price-tug'),
+  createLiveCard('Weighing scale', '/components/weighing-scale'),
   createLiveCard('Undo button', '/components/undo-button'),
   createLiveCard('Live pill', '/components/live-pill'),
   createLiveCard('Card wallet', '/components/card-wallet'),

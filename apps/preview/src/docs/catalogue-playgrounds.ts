@@ -319,6 +319,7 @@ import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
+import { weighingScalePlayground } from './playgrounds/weighing-scale'
 import { welcomeScreenPlayground } from './playgrounds/welcome-screen'
 import { whatsNewScreenPlayground } from './playgrounds/whats-new-screen'
 import { wheelPickerPlayground } from './playgrounds/wheel-picker'
@@ -650,5 +651,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/voice-note': voiceNotePlayground,
   '/components/voice-orb': voiceOrbPlayground,
   '/components/week-strip': weekStripPlayground,
+  '/components/weighing-scale': weighingScalePlayground,
   '/components/wheel-picker': wheelPickerPlayground,
 }

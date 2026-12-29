@@ -238,6 +238,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     ],
     movement: slide({ x: 3 }),
   },
+  'weighing-scale': {
+    still: [line('M12 7v13.25'), line('M7.5 20.25h9')],
+    moving: [
+      line('M4.75 7h14.5'),
+      line('M4.75 7l-2.5 7h5z'),
+      line('M19.25 7l-2.5 7h5z'),
+    ],
+    movement: turn(9, { x: 12, y: 7 }),
+  },
   'pill-pack': {
     still: [line('M9 9l6 6')],
     moving: [

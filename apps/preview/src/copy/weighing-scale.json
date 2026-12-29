@@ -1,0 +1,107 @@
+{
+  "title": "Weighing scale",
+  "description": "Reasons with a weight, on two pans. Move one across and feel the beam tip.",
+  "showcase": {
+    "question": "Move to Lisbon",
+    "line": "Drag a reason to the other side, or press it.",
+    "stay": "Stay here",
+    "go": "Go",
+    "add": "Add a reason",
+    "clear": "Take all off"
+  },
+  "reasons": {
+    "friends": "Friends are here",
+    "job": "The better job",
+    "rent": "Low rent",
+    "sea": "The sea",
+    "language": "A new language",
+    "camera": "Camera",
+    "battery": "Battery",
+    "price": "Price",
+    "flour": "Flour",
+    "butter": "Butter",
+    "sugar": "Sugar",
+    "long": "Grandmother's house with the garden and the old walnut tree",
+    "word": "Unabhängigkeitserklärung"
+  },
+  "playgroundStart": "Keep it",
+  "playgroundEnd": "New one",
+  "levelTitle": "Level and empty",
+  "levelNote": "What counts is the sum of each side. Equal sides stand level, and so does an empty scale.",
+  "evenName": "Both sides the same",
+  "evenApi": "formatWeight={writeGrams}",
+  "evenStart": "Dry",
+  "evenEnd": "Rest",
+  "emptyName": "Nothing on it",
+  "emptyApi": "weights={[]}",
+  "emptyStart": "For",
+  "emptyEnd": "Against",
+  "limitsTitle": "Large amounts and quiet scales",
+  "limitsNote": "Long reasons take two lines. A screen reader always hears all of it.",
+  "longName": "Long words, a large number",
+  "longApi": "weight: 1250000",
+  "longStart": "Keep the house",
+  "longEnd": "Sell the house",
+  "disabledName": "Only to look at",
+  "disabledApi": "disabled",
+  "installCommand": "npx touchmade add weighing-scale",
+  "manualImport": "import { WeighingScale } from 'touchmade/weighing-scale'",
+  "codeSample": "import { useState } from 'react'\nimport { type ScaleWeight, WeighingScale } from 'touchmade/weighing-scale'\n\nconst reasons: ScaleWeight[] = [\n  { id: 'friends', label: 'Friends are here', weight: 3, side: 'start' },\n  { id: 'job', label: 'The better job', weight: 4, side: 'end' },\n  { id: 'rent', label: 'Low rent', weight: 2, side: 'start' },\n]\n\nexport function MoveToLisbon() {\n  const [weights, setWeights] = useState(reasons)\n\n  return (\n    <WeighingScale\n      endLabel=\"Go\"\n      onWeightsChange={setWeights}\n      startLabel=\"Stay here\"\n      weights={weights}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "startLabel",
+      "kind": "string",
+      "notes": "The name of the first side. Required."
+    },
+    {
+      "name": "endLabel",
+      "kind": "string",
+      "notes": "The name of the other side. Required."
+    },
+    {
+      "name": "weights",
+      "kind": "ScaleWeight[]",
+      "notes": "What lies on the scale, when your app holds it. Each one has id, label, weight and side: start or end. A weight that you add later falls onto its pan."
+    },
+    {
+      "name": "defaultWeights",
+      "kind": "ScaleWeight[]",
+      "notes": "The first weights, when the control holds them. Empty by default."
+    },
+    {
+      "name": "onWeightsChange",
+      "kind": "(weights: ScaleWeight[]) => void",
+      "notes": "Runs with the whole list when somebody moves a weight to the other side. The moved one is last, so it lies on top."
+    },
+    {
+      "name": "formatWeight",
+      "kind": "(weight: number) => string",
+      "notes": "Writes the amounts your own way, such as 250 g. By default the number in the app's language."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name a screen reader says for the scale. Default Scale."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "The line below an empty scale. Default Nothing on the scale."
+    },
+    {
+      "name": "levelLabel",
+      "kind": "string",
+      "notes": "The line below two equal sides. Default Both sides weigh the same."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Fades it and lets nobody move a weight. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
