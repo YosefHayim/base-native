@@ -601,6 +601,11 @@
       "kilobytes": 166,
       "needsSvg": false
     },
+    "npx touchmade add hundred-squares": {
+      "files": 40,
+      "kilobytes": 146,
+      "needsSvg": true
+    },
     "npx touchmade add icon": {
       "files": 23,
       "kilobytes": 90,
@@ -712,7 +717,7 @@
       "needsSvg": true
     },
     "npx touchmade add leaderboard": {
-      "files": 69,
+      "files": 70,
       "kilobytes": 327,
       "needsSvg": true
     },
@@ -855,6 +860,11 @@
       "files": 24,
       "kilobytes": 95,
       "needsSvg": false
+    },
+    "npx touchmade add money-flow": {
+      "files": 38,
+      "kilobytes": 147,
+      "needsSvg": true
     },
     "npx touchmade add month-picker": {
       "files": 60,
@@ -1119,6 +1129,11 @@
     "npx touchmade add radio-tuner": {
       "files": 23,
       "kilobytes": 102,
+      "needsSvg": true
+    },
+    "npx touchmade add ranked-list": {
+      "files": 72,
+      "kilobytes": 296,
       "needsSvg": true
     },
     "npx touchmade add rating-stars\nnpx touchmade add rating-badge": {

@@ -121,6 +121,7 @@ import { HelpScreenSample } from './samples/help-screen-sample'
 import { HighlightTextSample } from './samples/highlight-text-sample'
 import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
+import { HundredSquaresSample } from './samples/hundred-squares-sample'
 import { IconSample } from './samples/icon-sample'
 import { IdentityCheckScreenSample } from './samples/identity-check-screen-sample'
 import { IllustrationSample } from './samples/illustration-sample'
@@ -172,6 +173,7 @@ import { MiniPlayerSample } from './samples/mini-player-sample'
 import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
 import { ModelSelectorSample } from './samples/model-selector-sample'
 import { MoneyFieldSample } from './samples/money-field-sample'
+import { MoneyFlowSample } from './samples/money-flow-sample'
 import { MonthPickerSample } from './samples/month-picker-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
 import { MorphButtonSample } from './samples/morph-button-sample'
@@ -225,6 +227,7 @@ import { QuestionsScreenSample } from './samples/questions-screen-sample'
 import { RadarChartSample } from './samples/radar-chart-sample'
 import { RadioGroupSample } from './samples/radio-group-sample'
 import { RadioTunerSample } from './samples/radio-tuner-sample'
+import { RankedListSample } from './samples/ranked-list-sample'
 import { RatingSample } from './samples/rating-sample'
 import { ReactionPickerSample } from './samples/reaction-picker-sample'
 import { ReceiptPrinterSample } from './samples/receipt-printer-sample'
@@ -404,6 +407,9 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/price-range': PriceRangeSample,
   '/components/trend-line': TrendLineSample,
   '/components/funnel-chart': FunnelChartSample,
+  '/components/money-flow': MoneyFlowSample,
+  '/components/hundred-squares': HundredSquaresSample,
+  '/components/ranked-list': RankedListSample,
   '/components/plan-comparison': PlanComparisonSample,
   '/components/notification-stack': NotificationStackSample,
   '/components/glass': GlassSample,
