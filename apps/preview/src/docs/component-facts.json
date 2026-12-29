@@ -1492,8 +1492,8 @@
       "needsSvg": false
     },
     "npx touchmade add sticker-peel": {
-      "files": 34,
-      "kilobytes": 147,
+      "files": 33,
+      "kilobytes": 146,
       "needsSvg": true
     },
     "npx touchmade add story-viewer": {

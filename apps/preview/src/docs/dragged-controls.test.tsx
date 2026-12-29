@@ -86,12 +86,14 @@ const HELD_BEFORE_THE_DRAG = [
   '/components/reorder-list',
   '/components/day-agenda',
   '/components/task-to-hour',
-  '/components/sticker-peel',
 ]
 
-// A finger moves a map up and down too. Only in a browser it scrolls the page,
-// where two fingers move the map.
-const MOVES_EVERY_WAY_ON_A_PHONE = ['/components/places-map']
+// A finger pulls a map or a small sticker up and down too. Only in a browser it
+// scrolls the page, until a second finger comes or the first one has rested.
+const MOVES_EVERY_WAY_ON_A_PHONE = [
+  '/components/places-map',
+  '/components/sticker-peel',
+]
 
 const PRESSED_OR_HELD_STILL = [
   '/components/confirm-slider',

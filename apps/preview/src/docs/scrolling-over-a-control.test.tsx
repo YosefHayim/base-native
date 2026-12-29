@@ -109,8 +109,8 @@ function mayTakeFingerFrom(view: ViewProps) {
   return view.onResponderTerminationRequest?.(placeFinger(100, 20))
 }
 
-const FIFTH_STAR = 130
-const THIRD_STAR = 65
+const FIFTH_STAR = 88
+const THIRD_STAR = 48
 
 describe('a finger that scrolls the page from the stars', function describeStars() {
   test('changes no rating and clears none', function leavesRating() {

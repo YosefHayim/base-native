@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import { isScreenReaderClick } from './confirm-slider'
+import { KEEP_FINGER } from './keep-finger'
 import { StickerFigure } from './sticker-peel-figure'
 import {
   isPulledFree,
@@ -29,7 +30,6 @@ import {
   readLifted,
   turnPoint,
 } from './sticker-peel-rules'
-import { useHeldFinger } from './use-held-finger'
 import { useTimeScale } from './use-reduced-motion'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -231,12 +231,9 @@ export function LooseSticker({
   }
 
   // Until the finger has rested or moved sideways, it may belong to the page.
-  const { contentTouches, frameTouches } = useHeldFinger({
-    isHeldOpen: function isGripped() {
-      return grab.current.isHeld && grab.current.isGripped
-    },
-    onLose: giveBack,
-  })
+  function mayScrollInstead() {
+    return grab.current.isGripped == false
+  }
 
   function takeHold(event: GestureResponderEvent) {
     const { identifier, pageX, pageY } = event.nativeEvent
@@ -262,8 +259,7 @@ export function LooseSticker({
 
     onGrab()
 
-    // Caught while it flies, it never lets the page scroll.
-    return grab.current.isGripped
+    return KEEP_FINGER
   }
 
   function follow(event: GestureResponderEvent) {
@@ -411,57 +407,51 @@ export function LooseSticker({
 
   return (
     <View
-      {...frameTouches}
+      accessibilityActions={actions}
+      accessibilityHint={hint}
+      accessibilityLabel={spokenLabel}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: locked }}
+      accessible={true}
+      dir="ltr"
+      onAccessibilityAction={onAction}
+      onBlur={forgetTouch}
+      onFocus={noticeTouch}
+      onKeyDown={onKeyDown}
+      onResponderGrant={takeHold}
       onResponderMove={follow}
       onResponderRelease={letGo}
-      pointerEvents="box-none"
+      onResponderTerminate={giveBack}
+      onResponderTerminationRequest={mayScrollInstead}
+      onStartShouldSetResponder={canTake}
+      ref={view}
+      style={[
+        locked == false && looks.grabbable,
+        {
+          width: size,
+          height: size,
+          borderRadius: size * 0.22,
+          transform: [
+            { translateX: pull.x * raised.shown },
+            { translateY: pull.y * raised.shown },
+            { rotate: `${shownAngle}deg` },
+            { scale: 1 + raised.shown * CARRIED_GROWTH },
+          ],
+        },
+      ]}
+      tabIndex={0}
+      {...(Platform.OS == 'web' && webEvents)}
     >
-      <View
-        {...contentTouches}
-        accessibilityActions={actions}
-        accessibilityHint={hint}
-        accessibilityLabel={spokenLabel}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: locked }}
-        accessible={true}
-        dir="ltr"
-        onAccessibilityAction={onAction}
-        onBlur={forgetTouch}
-        onFocus={noticeTouch}
-        onKeyDown={onKeyDown}
-        onResponderGrant={takeHold}
-        onResponderMove={follow}
-        onResponderRelease={letGo}
-        onStartShouldSetResponder={canTake}
-        ref={view}
-        style={[
-          locked == false && looks.grabbable,
-          {
-            width: size,
-            height: size,
-            borderRadius: size * 0.22,
-            transform: [
-              { translateX: pull.x * raised.shown },
-              { translateY: pull.y * raised.shown },
-              { rotate: `${shownAngle}deg` },
-              { scale: 1 + raised.shown * CARRIED_GROWTH },
-            ],
-          },
-        ]}
-        tabIndex={0}
-        {...(Platform.OS == 'web' && webEvents)}
-      >
-        <View pointerEvents="none">
-          <StickerFigure
-            direction={direction}
-            height={raised.shown}
-            lifted={lifted.shown}
-            outline={outline}
-            size={size}
-          >
-            {children}
-          </StickerFigure>
-        </View>
+      <View pointerEvents="none">
+        <StickerFigure
+          direction={direction}
+          height={raised.shown}
+          lifted={lifted.shown}
+          outline={outline}
+          size={size}
+        >
+          {children}
+        </StickerFigure>
       </View>
     </View>
   )
