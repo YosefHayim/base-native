@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
   existsSync,
+  globSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -9,7 +10,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
@@ -21,6 +22,14 @@ import {
 } from './add-component.mjs'
 
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
+
+function listFileNames(controlName) {
+  return listComponentFiles(sourceDirectory, controlName).map(
+    function readFileName(filePath) {
+      return basename(filePath)
+    },
+  )
+}
 
 function rejectsAPath() {
   const picked = pickComponentFile('../design', sourceDirectory)
@@ -41,33 +50,18 @@ function findsTheButtonFile() {
 }
 
 function listsTheButtonAndItsLocalImports() {
-  const files = listComponentFiles(sourceDirectory, 'button')
-  const isMissing = files == null
+  const fileNames = listFileNames('button')
 
-  expect(isMissing).toBe(false)
-
-  if (isMissing) {
-    return
-  }
-
-  function pickName(filePath) {
-    const parts = filePath.split('/')
-
-    return parts.at(-1)
-  }
-
-  const names = files.map(pickName)
-
-  expect(names).toContain('button.tsx')
-  expect(names).toContain('design.ts')
-  expect(names).toContain('entrance.tsx')
+  expect(fileNames).toContain('button.tsx')
+  expect(fileNames).toContain('design.ts')
+  expect(fileNames).toContain('entrance.tsx')
 }
 
 function listsTheWebVersionOfAFile() {
-  const files = listComponentFiles(sourceDirectory, 'thumb-menu')
+  const fileNames = listFileNames('thumb-menu')
 
-  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.ts'))
-  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.web.ts'))
+  expect(fileNames).toContain('thumb-menu-page.ts')
+  expect(fileNames).toContain('thumb-menu-page.web.ts')
 }
 
 function copiesTheButtonIntoTheDestination() {
@@ -84,7 +78,7 @@ function copiesTheButtonIntoTheDestination() {
     expect(isMissing).toBe(false)
 
     const buttonCopy = readFileSync(
-      join(destinationDirectory, 'button.tsx'),
+      join(destinationDirectory, 'buttons', 'button.tsx'),
       'utf8',
     )
 
@@ -109,10 +103,10 @@ const scenesWithTheirOwnFile = Object.keys(packageDetails.exports)
   })
 
 function listCopiedScenes(controlName) {
-  const files = listComponentFiles(sourceDirectory, controlName)
+  const fileNames = listFileNames(controlName)
 
   return scenesWithTheirOwnFile.filter(function isCopied(sceneName) {
-    return files.includes(join(sourceDirectory, `${sceneName}.tsx`))
+    return fileNames.includes(`${sceneName}.tsx`)
   })
 }
 
@@ -120,28 +114,20 @@ function bringsNoOtherScene() {
   expect(scenesWithTheirOwnFile).toHaveLength(28)
 
   for (const sceneName of scenesWithTheirOwnFile) {
-    const files = listComponentFiles(sourceDirectory, sceneName)
-
     expect(listCopiedScenes(sceneName)).toEqual([sceneName])
-    expect(files).not.toContain(join(sourceDirectory, 'illustration.tsx'))
+    expect(listFileNames(sceneName)).not.toContain('illustration.tsx')
   }
 }
 
 function bringsOnlyTheTwelve() {
-  const files = listComponentFiles(sourceDirectory, 'illustration')
-
-  expect(files).toContain(join(sourceDirectory, 'illustration-box.tsx'))
+  expect(listFileNames('illustration')).toContain('illustration-box.tsx')
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
 function listFilesThatPlayScenes(controlName) {
-  return listComponentFiles(sourceDirectory, controlName)
-    .map(function readFileName(filePath) {
-      return basename(filePath)
-    })
-    .filter(function isPartOfScenes(fileName) {
-      return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
-    })
+  return listFileNames(controlName).filter(function isPartOfScenes(fileName) {
+    return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
+  })
 }
 
 function bringsOnlyTheThemeSceneYouPick() {
@@ -154,10 +140,10 @@ function bringsOnlyTheThemeSceneYouPick() {
     })
 
   function listCopiedThemeScenes(controlName) {
-    const files = listComponentFiles(sourceDirectory, controlName)
+    const fileNames = listFileNames(controlName)
 
     return themeScenes.filter(function isCopied(sceneName) {
-      return files.includes(join(sourceDirectory, `${sceneName}.ts`))
+      return fileNames.includes(`${sceneName}.ts`)
     })
   }
 
@@ -182,10 +168,8 @@ function bringsThePainterOnlyForPixels() {
       return controlName.endsWith('-scene')
     })
     .filter(function bringsPainter(sceneName) {
-      const files = listComponentFiles(sourceDirectory, sceneName)
-
-      return files.some(function isPartOfPainter(filePath) {
-        return basename(filePath).startsWith('page-p')
+      return listFileNames(sceneName).some(function isPartOfPainter(fileName) {
+        return fileName.startsWith('page-p')
       })
     })
 
@@ -193,13 +177,10 @@ function bringsThePainterOnlyForPixels() {
 }
 
 function listsTheFileThatOnlyTheWebUses() {
-  const files = listComponentFiles(sourceDirectory, 'cross-fade')
-  const names = files?.map(function readName(filePath) {
-    return filePath.split('/').at(-1)
-  })
+  const fileNames = listFileNames('cross-fade')
 
-  expect(names).toContain('cross-fade-focus.ts')
-  expect(names).toContain('cross-fade-focus.web.ts')
+  expect(fileNames).toContain('cross-fade-focus.ts')
+  expect(fileNames).toContain('cross-fade-focus.web.ts')
 }
 
 describe('listComponentFiles', function describeListComponentFiles() {
@@ -252,10 +233,11 @@ function copiesTheButtonAgainWhenTheCopyMatches() {
 
 function keepsAChangedCopyAndAddsTheRest() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
-  const designCopy = join(destinationDirectory, 'design.ts')
-  const switchCopy = join(destinationDirectory, 'switch.tsx')
+  const designCopy = join(destinationDirectory, 'design', 'design.ts')
+  const switchCopy = join(destinationDirectory, 'choices', 'switch.tsx')
 
   try {
+    mkdirSync(dirname(designCopy))
     writeFileSync(designCopy, '// my own brand\n')
 
     const added = copyComponentFiles({
@@ -274,9 +256,10 @@ function keepsAChangedCopyAndAddsTheRest() {
 
 function replacesAChangedCopyWhenAsked() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
-  const designCopy = join(destinationDirectory, 'design.ts')
+  const designCopy = join(destinationDirectory, 'design', 'design.ts')
 
   try {
+    mkdirSync(dirname(designCopy))
     writeFileSync(designCopy, '// my own brand\n')
 
     const added = copyComponentFiles({
@@ -346,7 +329,8 @@ function keepsTheLicenseNoteInACopy() {
         destinationDirectory,
       })
 
-      const copy = readFileSync(join(destinationDirectory, file), 'utf8')
+      const [copiedFile] = globSync(`${destinationDirectory}/*/${file}`)
+      const copy = readFileSync(copiedFile, 'utf8')
 
       for (const author of authors) {
         expect(copy).toContain(author)
@@ -451,7 +435,7 @@ function runsTheCliThroughASymlink() {
     execFileSync(process.execPath, [linkPath, 'add', 'button'], { cwd: root })
 
     const buttonCopy = readFileSync(
-      join(root, 'components', 'ui', 'button.tsx'),
+      join(root, 'components', 'ui', 'buttons', 'button.tsx'),
       'utf8',
     )
 
@@ -464,10 +448,10 @@ function runsTheCliThroughASymlink() {
 function saysWhichFilesItKept() {
   const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
-  const designCopy = join(root, 'components', 'ui', 'design.ts')
+  const designCopy = join(root, 'components', 'ui', 'design', 'design.ts')
 
   try {
-    mkdirSync(join(root, 'components', 'ui'), { recursive: true })
+    mkdirSync(dirname(designCopy), { recursive: true })
     writeFileSync(designCopy, '// my own brand\n')
 
     const addSwitch = [cliPath, 'add', 'switch']
@@ -490,9 +474,12 @@ function saysAKeptFileCanBeFromAnOlderVersion() {
   const copiedFolder = join(root, 'components', 'ui')
 
   try {
-    mkdirSync(copiedFolder, { recursive: true })
-    writeFileSync(join(copiedFolder, 'button.tsx'), '// from version 2\n')
-    writeFileSync(join(copiedFolder, 'design.ts'), '// from version 2\n')
+    for (const path of ['buttons/button.tsx', 'design/design.ts']) {
+      const copy = join(copiedFolder, path)
+
+      mkdirSync(dirname(copy), { recursive: true })
+      writeFileSync(copy, '// from version 4.0.0\n')
+    }
 
     const messages = execFileSync(process.execPath, [cliPath, 'add', 'alert'], {
       cwd: root,
@@ -530,11 +517,17 @@ function copiesEveryNameInOneCommand() {
   runCliInANewApp(cliWords, function hasAllThree(outcome, copiedFolder) {
     expect(outcome.status).toBe(0)
 
-    for (const fileName of ['button.tsx', 'card.tsx', 'day-ring.tsx']) {
-      const copy = join(copiedFolder, fileName)
+    const paths = [
+      'buttons/button.tsx',
+      'layout/card.tsx',
+      'dates-and-times/day-ring.tsx',
+    ]
+
+    for (const path of paths) {
+      const copy = join(copiedFolder, path)
       const printedLines = outcome.stdout.split('\n')
       const linesWithTheCopy = printedLines.filter(function namesTheCopy(line) {
-        return line.endsWith(join('components', 'ui', fileName))
+        return line.endsWith(join('components', 'ui', path))
       })
 
       expect(existsSync(copy)).toBe(true)
@@ -570,11 +563,11 @@ function replacesEveryNamedFileAndListsAKeptFileOnce() {
   const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
   const copiedFolder = join(root, 'components', 'ui')
-  const designCopy = join(copiedFolder, 'design.ts')
+  const designCopy = join(copiedFolder, 'design', 'design.ts')
   const addTwo = [cliPath, 'add', 'button', 'switch']
 
   try {
-    mkdirSync(copiedFolder, { recursive: true })
+    mkdirSync(dirname(designCopy), { recursive: true })
     writeFileSync(designCopy, '// my own brand\n')
 
     const messages = execFileSync(process.execPath, addTwo, {

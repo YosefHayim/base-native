@@ -22,5 +22,5 @@
     "verbatimModuleSyntax": true,
     "customConditions": ["react-native"]
   },
-  "include": ["src"]
+  "include": ["src", "whole-kit"]
 }

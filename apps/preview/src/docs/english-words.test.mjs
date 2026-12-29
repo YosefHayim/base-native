@@ -1,11 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const kitFolder = fileURLToPath(
-  new URL('../../../../packages/ui/src/', import.meta.url),
-)
+import {
+  declaresWords,
+  kitFiles,
+} from '../../../../packages/ui/whole-kit/kit-files.mjs'
 
 const INTRODUCTION = [
   '// Every English word of Touchmade, ready to translate.',
@@ -16,10 +14,6 @@ const INTRODUCTION = [
   '// - Did you copy the controls? Then import from your own folder, such as',
   "//   './components/ui/language'.",
 ]
-
-function readKitFile(fileName) {
-  return readFileSync(`${kitFolder}${fileName}`, 'utf8')
-}
 
 // The name in front of the colon, such as "    multiSelect: MultiSelectLabels".
 function readGroupName(fileName, source) {
@@ -34,8 +28,7 @@ function readGroupName(fileName, source) {
 }
 
 // The English words of one file, as they are written there.
-function writeGroup(fileName) {
-  const source = readKitFile(fileName)
+function writeGroup({ fileName, source }) {
   const groupName = readGroupName(fileName, source)
 
   // Some files export their words and others keep them.
@@ -66,13 +59,12 @@ function writeGroup(fileName) {
 }
 
 function writeEveryWord() {
-  const fileNames = readdirSync(kitFolder)
-    .filter(function isCode(fileName) {
-      return fileName.includes('.test.') == false
-    })
-    .filter(function declaresWords(fileName) {
-      return readKitFile(fileName).includes("declare module './language'")
-    })
+  const filesWithWords = kitFiles.filter(declaresWords)
+  const filesWithSharedWords = kitFiles.filter(function isLanguageFile({
+    fileName,
+  }) {
+    return fileName == 'language.ts'
+  })
 
   const code = [
     ...INTRODUCTION,
@@ -81,7 +73,7 @@ function writeEveryWord() {
     'export const language = createLanguage({',
     "  locale: 'en-US',",
     '  words: {',
-    ...['language.ts', ...fileNames].map(writeGroup),
+    ...[...filesWithSharedWords, ...filesWithWords].map(writeGroup),
     '  },',
     '})',
     '',

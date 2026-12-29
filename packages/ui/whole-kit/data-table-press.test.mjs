@@ -1,9 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import { expect, test } from 'vitest'
 
-const kitFolder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFiles } from './kit-files.mjs'
 
 function hasScrollerThatTakesPresses(source) {
   const [, ...scrollers] = source.split('ScrollView\n')
@@ -24,15 +21,19 @@ function hasScrollerThatTakesPresses(source) {
 // While the keyboard is open, a phone gives the first press to every scroller
 // around a button. The scroller then only closes the keyboard.
 test('a button in the table works with the first press while somebody types', function keepsFirstPress() {
-  const filesThatNeedTwoPresses = readdirSync(kitFolder)
-    .filter(function isPartOfTheTable(fileName) {
-      return fileName.startsWith('data-table') && fileName.endsWith('.tsx')
+  const filesOfTheTable = kitFiles.filter(function isPartOfTheTable({
+    fileName,
+  }) {
+    return fileName.startsWith('data-table') && fileName.endsWith('.tsx')
+  })
+  const filesThatNeedTwoPresses = filesOfTheTable
+    .filter(function needsTwoPresses({ source }) {
+      return hasScrollerThatTakesPresses(source)
     })
-    .filter(function needsTwoPresses(fileName) {
-      return hasScrollerThatTakesPresses(
-        readFileSync(`${kitFolder}${fileName}`, 'utf8'),
-      )
+    .map(function readFileName({ fileName }) {
+      return fileName
     })
 
+  expect(filesOfTheTable.length).toBeGreaterThan(5)
   expect(filesThatNeedTwoPresses).toEqual([])
 })

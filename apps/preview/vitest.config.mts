@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
@@ -6,12 +8,31 @@ import { defineConfig } from 'vitest/config'
 const storybookDir = fileURLToPath(new URL('./.storybook', import.meta.url))
 const sourceFolder = fileURLToPath(new URL('./src', import.meta.url))
 const soundFolder = fileURLToPath(new URL('./src/sound', import.meta.url))
-const controlsFolder = fileURLToPath(
+const kitFolder = fileURLToPath(
   new URL('../../packages/ui/src', import.meta.url),
 )
 const svgStub = fileURLToPath(
   new URL('../../packages/ui/react-native-svg-stub.ts', import.meta.url),
 )
+
+// The kit has a folder for each kind of component, and the website leaves the
+// folder out: "touchmade/button" is the file "buttons/button.tsx".
+function listKitAliases() {
+  const paths = readdirSync(kitFolder, { recursive: true, encoding: 'utf8' })
+
+  return paths
+    .filter(function isCode(path) {
+      return path.endsWith('.ts') || path.endsWith('.tsx')
+    })
+    .map(function addAlias(path) {
+      const pathWithoutEnding = path.slice(0, path.lastIndexOf('.'))
+
+      return {
+        find: `touchmade/${basename(pathWithoutEnding)}`,
+        replacement: join(kitFolder, pathWithoutEnding),
+      }
+    })
+}
 
 export default defineConfig({
   test: {
@@ -35,7 +56,7 @@ export default defineConfig({
             { find: 'react-native', replacement: 'react-native-web' },
             { find: 'react-native-svg', replacement: svgStub },
             { find: '@', replacement: sourceFolder },
-            { find: 'touchmade', replacement: controlsFolder },
+            ...listKitAliases(),
           ],
         },
         test: {

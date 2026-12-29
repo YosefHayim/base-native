@@ -1,11 +1,9 @@
-import { basename } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { basename, join } from 'node:path'
 import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
 import packageDetails from '../package.json'
-
-const sourceFolder = fileURLToPath(new URL('.', import.meta.url))
+import { kitFolder } from './kit-files.mjs'
 
 const wordsWithOneOtherName = [
   'alignment',
@@ -51,18 +49,18 @@ function listControlFiles() {
       return publishedPath.endsWith('.tsx')
     })
     .map(function toPath(publishedPath) {
-      return `${sourceFolder}${basename(publishedPath)}`
+      return join(kitFolder, '..', publishedPath)
     })
 }
 
 function readCompilerOptions() {
-  const configPath = `${sourceFolder}../tsconfig.json`
+  const configPath = `${kitFolder}../tsconfig.json`
   const configFile = ts.readConfigFile(configPath, ts.sys.readFile)
 
   return ts.parseJsonConfigFileContent(
     configFile.config,
     ts.sys,
-    `${sourceFolder}..`,
+    `${kitFolder}..`,
   ).options
 }
 
@@ -195,7 +193,7 @@ function listOwnProperties(propsType) {
     })
     .filter(function isWrittenHere(property) {
       return property.declarations?.some(function isInThisFolder(declaration) {
-        return declaration.getSourceFile().fileName.startsWith(sourceFolder)
+        return declaration.getSourceFile().fileName.startsWith(kitFolder)
       })
     })
 }

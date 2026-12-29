@@ -3,47 +3,46 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   realpathSync,
 } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { findOldFiles, moveOldFiles } from './move-old-files.mjs'
 
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
-function pickComponentFile(name, sourceDirectory) {
-  // Keeps names like button and context-menu, and rejects paths.
-  const isPlainName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)
+const OPTIONS = ['--replace', '--beside']
 
-  if (isPlainName == false) {
+// No two files of the kit share a name, so the name finds the folder.
+function pickComponentFile(name, sourceDirectory) {
+  // A dot is only in the names of tests, web versions and paths. A Mac would
+  // find "Button" too, and other computers would not.
+  if (name.includes('.') || name != name.toLowerCase()) {
     return null
   }
 
-  const tsxFile = join(sourceDirectory, `${name}.tsx`)
-  const isTsxThere = existsSync(tsxFile)
+  const folders = readdirSync(sourceDirectory)
+  const candidates = folders.flatMap(function listPlaces(folder) {
+    return [
+      join(sourceDirectory, folder, `${name}.tsx`),
+      join(sourceDirectory, folder, `${name}.ts`),
+    ]
+  })
 
-  if (isTsxThere) {
-    return tsxFile
-  }
-
-  const tsFile = join(sourceDirectory, `${name}.ts`)
-  const isTsThere = existsSync(tsFile)
-
-  if (isTsThere) {
-    return tsFile
-  }
-
-  return null
+  return candidates.find(existsSync) ?? null
 }
 
-function listSiblingFiles(directory, importName) {
+function listImportedFiles(directory, importPath) {
   const candidates = [
-    join(directory, `${importName}.tsx`),
-    join(directory, `${importName}.ts`),
-    join(directory, `${importName}.web.tsx`),
-    join(directory, `${importName}.web.ts`),
-    join(directory, `${importName}.native.tsx`),
+    join(directory, `${importPath}.tsx`),
+    join(directory, `${importPath}.ts`),
+    join(directory, `${importPath}.web.tsx`),
+    join(directory, `${importPath}.web.ts`),
+    join(directory, `${importPath}.native.tsx`),
   ]
 
   function keepExisting(filePath) {
@@ -54,23 +53,15 @@ function listSiblingFiles(directory, importName) {
 }
 
 function readRelativeImport(line) {
-  const marker = "from './"
-  const start = line.indexOf(marker)
-  const isMissing = start == -1
+  const [, afterFrom] = line.split("from '")
 
-  if (isMissing) {
+  if (afterFrom == null || afterFrom.startsWith('.') == false) {
     return null
   }
 
-  const nameStart = start + marker.length
-  const end = line.indexOf("'", nameStart)
-  const isOpen = end == -1
+  const [importPath] = afterFrom.split("'")
 
-  if (isOpen) {
-    return null
-  }
-
-  return line.slice(nameStart, end)
+  return importPath
 }
 
 function listRelativeImports(filePath) {
@@ -79,11 +70,10 @@ function listRelativeImports(filePath) {
   const imports = []
 
   for (const line of lines) {
-    const importName = readRelativeImport(line)
-    const isImport = importName != null
+    const importPath = readRelativeImport(line)
 
-    if (isImport) {
-      imports.push(importName)
+    if (importPath != null) {
+      imports.push(importPath)
     }
   }
 
@@ -117,14 +107,14 @@ function listComponentFiles(sourceDirectory, name) {
 
     seen.push(filePath)
 
-    const importNames = listRelativeImports(filePath)
+    const importPaths = listRelativeImports(filePath)
     const directory = dirname(filePath)
 
-    for (const importName of importNames) {
-      const siblings = listSiblingFiles(directory, importName)
+    for (const importPath of importPaths) {
+      const importedFiles = listImportedFiles(directory, importPath)
 
-      for (const sibling of siblings) {
-        pending.push(sibling)
+      for (const importedFile of importedFiles) {
+        pending.push(importedFile)
       }
     }
   }
@@ -143,15 +133,14 @@ function copyComponentFiles(copyRequest) {
     return null
   }
 
-  mkdirSync(copyRequest.destinationDirectory, { recursive: true })
-
   const written = []
   const kept = []
 
   for (const filePath of files) {
+    // The app gets the same folders as the kit, so the imports still fit.
     const destination = join(
       copyRequest.destinationDirectory,
-      basename(filePath),
+      relative(copyRequest.sourceDirectory, filePath),
     )
     const copyState = readCopyState(filePath, destination)
 
@@ -164,6 +153,7 @@ function copyComponentFiles(copyRequest) {
       continue
     }
 
+    mkdirSync(dirname(destination), { recursive: true })
     copyFileSync(filePath, destination)
     written.push(destination)
   }
@@ -187,11 +177,103 @@ function readCopyState(filePath, destination) {
 }
 
 function printUsage() {
-  console.error('usage: touchmade add <name> <name> … [--replace]')
+  console.error('usage: touchmade add <name> <name> … [--replace] [--beside]')
+  console.error('       touchmade move')
 }
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
+}
+
+function readDestinationDirectory() {
+  return join(process.cwd(), 'components', 'ui')
+}
+
+// What already lies directly in components/ui under the name of a file that
+// these components bring: files of an older version, and files of the app.
+function findSameNames(names) {
+  const sourceDirectory = readSourceDirectory()
+  const neededNames = names
+    .flatMap(function listFiles(name) {
+      return listComponentFiles(sourceDirectory, name)
+    })
+    .map(function readFileName(filePath) {
+      return basename(filePath)
+    })
+
+  function isNeeded(filePath) {
+    return neededNames.includes(basename(filePath))
+  }
+
+  const { newPlaces, filesOfTheApp } = findOldFiles(
+    sourceDirectory,
+    readDestinationDirectory(),
+  )
+
+  return {
+    oldCopies: [...newPlaces.keys()].filter(isNeeded),
+    filesOfTheApp: filesOfTheApp.filter(isNeeded),
+  }
+}
+
+function printFilesOfTheApp(filesOfTheApp) {
+  if (filesOfTheApp.length == 0) {
+    return
+  }
+
+  console.log('\nNot from Touchmade, so they stay, beside the new ones:')
+  filesOfTheApp.forEach(printFile)
+}
+
+function printOldCopies(names, oldCopies) {
+  const allNames = names.join(' ')
+
+  console.error(
+    'Nothing was copied. These files of an older version are already there:',
+  )
+  oldCopies.forEach(function printOldCopy(filePath) {
+    console.error(filePath)
+  })
+  console.error('\nSince version 4 the files lie in folders, such as buttons.')
+  console.error('To move yours, with your changes: npx touchmade move')
+  console.error('Then run this command again.')
+  console.error('\nThey have nothing to do with Touchmade? To leave them there')
+  console.error(
+    `and add the new ones too: npx touchmade add ${allNames} --beside`,
+  )
+}
+
+function runMove() {
+  const { moved, corrected, filesInBothPlaces } = moveOldFiles({
+    sourceDirectory: readSourceDirectory(),
+    appDirectory: process.cwd(),
+  })
+
+  if (filesInBothPlaces.length > 0) {
+    console.error('Nothing was moved. These files are in a folder too:')
+    filesInBothPlaces.forEach(function printOldPlace(filePath) {
+      console.error(filePath)
+    })
+    console.error('\nKeep the one with your changes, then run this again.')
+    process.exit(2)
+  }
+
+  if (moved.length == 0) {
+    console.log('No files of an older version lie directly in components/ui.')
+    return
+  }
+
+  moved.forEach(printFile)
+
+  if (corrected.length > 0) {
+    console.log('\nThe imports in these files lead to the new places:')
+    corrected.forEach(printFile)
+  }
+
+  console.log(
+    '\nYour changes are still in the files. To compare them with this',
+  )
+  console.log('version, add your components again: npx touchmade add <name>')
 }
 
 function copyEveryComponent(names, isReplacing) {
@@ -203,7 +285,7 @@ function copyEveryComponent(names, isReplacing) {
     const added = copyComponentFiles({
       sourceDirectory: readSourceDirectory(),
       name,
-      destinationDirectory: join(process.cwd(), 'components', 'ui'),
+      destinationDirectory: readDestinationDirectory(),
       isReplacing,
     })
 
@@ -308,13 +390,18 @@ function runCli() {
     return word != '' && word.startsWith('--') == false
   })
 
+  if (command == 'move' && wordsAfterCommand.length == 0) {
+    runMove()
+    return
+  }
+
   if (command != 'add' || names.length == 0) {
     printUsage()
     process.exit(2)
   }
 
   const unknownOption = wordsAfterCommand.find(function isUnknown(word) {
-    return word.startsWith('--') && word != '--replace'
+    return word.startsWith('--') && OPTIONS.includes(word) == false
   })
 
   if (unknownOption != null) {
@@ -334,12 +421,20 @@ function runCli() {
     process.exit(2)
   }
 
+  const { oldCopies, filesOfTheApp } = findSameNames(names)
+
+  if (oldCopies.length > 0 && wordsAfterCommand.includes('--beside') == false) {
+    printOldCopies(names, oldCopies)
+    process.exit(2)
+  }
+
   const isReplacing = wordsAfterCommand.includes('--replace')
 
   try {
     const { written, kept } = copyEveryComponent(names, isReplacing)
 
     written.forEach(printFile)
+    printFilesOfTheApp(filesOfTheApp)
     printKept(names, kept)
   } catch (error) {
     console.error({ error })

@@ -1,13 +1,15 @@
 import { execFileSync } from 'node:child_process'
 import { writeFile } from 'node:fs/promises'
+import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { pickComponentFile } from '../../../packages/ui/src/add-component.mjs'
 import { siteUrl } from '../src/docs/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.mjs'
+import { COMMIT_MARK, readChangeDays } from './change-days.mjs'
 import { builtFolder } from './open-built-site.mjs'
 
-const repositoryFolder = fileURLToPath(new URL('../../..', import.meta.url))
-const COMMIT_MARK = 'commit '
+const repositoryFolder = fileURLToPath(new URL('../../../', import.meta.url))
 
 function askGit(words) {
   return execFileSync('git', words, {
@@ -17,37 +19,38 @@ function askGit(words) {
   })
 }
 
-// The day each file last changed, by the name of the file.
-function readChangeDays() {
-  const changeDays = new Map()
+function askForChangeDays() {
   const isShallow = askGit(['rev-parse', '--is-shallow-repository']).trim()
 
   // Without the whole history every file seems to have changed today.
   if (isShallow == 'true') {
-    return changeDays
+    return new Map()
   }
 
   const history = askGit([
     'log',
-    '--name-only',
+    '--name-status',
+    '--find-renames',
+    // Git stops looking for renamed files in a commit with more files than this.
+    '-l5000',
     `--format=${COMMIT_MARK}%cs`,
     '--',
     'packages/ui/src',
     'apps/preview/src/copy',
     'apps/preview/src/pages',
   ])
-  let day = ''
 
-  // The newest commit comes first, so the first day of a file is its last change.
-  for (const line of history.split('\n')) {
-    if (line.startsWith(COMMIT_MARK)) {
-      day = line.replace(COMMIT_MARK, '')
-    } else if (changeDays.has(line) == false) {
-      changeDays.set(line, day)
-    }
+  return readChangeDays(history)
+}
+
+function findKitPath(name) {
+  const file = pickComponentFile(name, `${repositoryFolder}packages/ui/src`)
+
+  if (file == null) {
+    return null
   }
 
-  return changeDays
+  return relative(repositoryFolder, file)
 }
 
 // Only a component has files of its own: its code, its words and its page. The
@@ -60,7 +63,7 @@ function findLastChange(address, changeDays) {
   const name = address.replace('/components/', '')
 
   const ownDays = [
-    changeDays.get(`packages/ui/src/${name}.tsx`),
+    changeDays.get(findKitPath(name)),
     changeDays.get(`apps/preview/src/copy/${name}.json`),
     changeDays.get(`apps/preview/src/pages/${name}-page.tsx`),
   ]
@@ -74,7 +77,7 @@ function findLastChange(address, changeDays) {
 
 export async function saveSitemap() {
   const pages = await listPagesForSearch()
-  const changeDays = readChangeDays()
+  const changeDays = askForChangeDays()
 
   const entries = pages.map(function writeEntry({ address }) {
     const lastChange = findLastChange(address, changeDays)
