@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listBuiltPages } from './built-pages.mjs'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
+import { readPagesWithoutScripts } from './read-pages.mjs'
 
 const NOINDEX_START = '<meta name="robots" content="noindex"'
 
@@ -50,9 +51,6 @@ const SHORTEST_DESCRIPTION = 60
 // https://developers.google.com/search/docs/crawling-indexing/googlebot
 const GOOGLE_READS_BYTES = 2_000_000
 
-// Four windows read the pages at the same time.
-const WINDOW_NUMBERS = [0, 1, 2, 3]
-
 let site
 let builtPages
 let searchPages
@@ -63,6 +61,11 @@ function readPage() {
   const mainAddress = document.querySelector('link[rel="canonical"]')
   const mainHeadings = [...document.querySelectorAll('h1')]
   const links = [...document.querySelectorAll('a[href^="/"]')]
+  // What WhatsApp, Slack and X show of a shared link. A tag that is missing or
+  // there twice shows in this list.
+  const shareTags = document.querySelectorAll(
+    'meta[property="og:title"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:card"]',
+  )
 
   return {
     title: document.title,
@@ -74,57 +77,21 @@ function readPage() {
     linkedPaths: links.map(function readPath(link) {
       return link.pathname
     }),
+    sharedWords: [...shareTags].map(function readTag(tag) {
+      return tag.content
+    }),
   }
-}
-
-// The tests read words and links, so pictures, fonts and styles can stay away.
-async function loadOnlyThePage(route) {
-  if (route.request().resourceType() == 'document') {
-    await route.continue()
-    return
-  }
-
-  await route.abort()
-}
-
-async function readSomePages(context, addresses) {
-  const page = await context.newPage()
-  const readPages = []
-
-  for (const address of addresses) {
-    const answer = await page.goto(address.replace(siteUrl, site.address))
-    const words = await page.evaluate(readPage)
-
-    readPages.push({
-      ...words,
-      address,
-      status: answer.status(),
-      html: await answer.text(),
-    })
-  }
-
-  return readPages
 }
 
 async function readSearchPages() {
-  const context = await site.browser.newContext({ javaScriptEnabled: false })
-  await context.route('**/*', loadOnlyThePage)
-
-  const addresses = listSitemapAddresses()
-
-  const windows = WINDOW_NUMBERS.map(function readItsShare(windowNumber) {
-    const itsAddresses = addresses.filter(function isItsTurn(_address, place) {
-      return place % WINDOW_NUMBERS.length == windowNumber
-    })
-
-    return readSomePages(context, itsAddresses)
+  const paths = listSitemapAddresses().map(function readPath(address) {
+    return address.replace(siteUrl, '')
   })
+  const pages = await readPagesWithoutScripts({ site, paths, readPage })
 
-  const pagesOfEachWindow = await Promise.all(windows)
-
-  await context.close()
-
-  return pagesOfEachWindow.flat()
+  return pages.map(function addFullAddress(page) {
+    return { ...page, address: `${siteUrl}${page.path}` }
+  })
 }
 
 async function openSite() {
@@ -164,6 +131,15 @@ function isCopy(address) {
 
 function isWindowInsideTheSite(address) {
   return WINDOW_ADDRESSES.includes(address)
+}
+
+// Every component has a picture of its own, and the other pages share one.
+function namePicture(path) {
+  if (path.startsWith('/components/')) {
+    return path.replace('/components/', '')
+  }
+
+  return 'site'
 }
 
 function describeSearchEngines() {
@@ -225,6 +201,19 @@ function describeSearchEngines() {
     }
   })
 
+  test('every shared page shows its title, its full address and its own picture', function showsAPicture() {
+    for (const { address, path, sharedWords } of searchPages) {
+      const [title, ...otherWords] = sharedWords
+
+      expect(title, address).not.toBe('')
+      expect(otherWords, address).toEqual([
+        address,
+        `${siteUrl}/pictures/${namePicture(path)}.jpg`,
+        'summary_large_image',
+      ])
+    }
+  })
+
   test('another page links to every page', function linksToEveryPage() {
     for (const { address } of searchPages) {
       const path = address.replace(siteUrl, '')
@@ -271,22 +260,6 @@ function describeSearchEngines() {
     }
   })
 
-  test('the overview for assistants leads to every page', function leadsToEveryPage() {
-    const overview = readBuiltFile('llms.txt')
-
-    const otherPages = searchPages.filter(function isOtherPage({ address }) {
-      const path = address.replace(siteUrl, '')
-
-      return path != '/' && path.startsWith('/components') == false
-    })
-
-    expect(otherPages.length).toBeGreaterThan(0)
-
-    for (const { address, description } of otherPages) {
-      expect(overview).toContain(`](${address}): ${description}`)
-    }
-  })
-
   test('the windows inside the site stay out of search', function hidesWindows() {
     const windows = builtPages.filter(function isWindow({ address }) {
       return isWindowInsideTheSite(address)
@@ -316,4 +289,4 @@ function describeSearchEngines() {
   })
 }
 
-describe('what search engines and assistants may read', describeSearchEngines)
+describe('what search engines and shared links show', describeSearchEngines)

@@ -23,7 +23,8 @@
   "author": "YosefHayim",
   "main": "src/entry.ts",
   "scripts": {
-    "build:site": "pnpm facts && expo export -p web && node built-site/add-pictures-and-texts.mjs",
+    "build:pages": "pnpm facts && expo export -p web && node built-site/finish-build.mjs",
+    "build:site": "pnpm build:pages && node built-site/add-pictures-and-texts.mjs",
     "count:libraries": "node built-site/save-other-libraries.mjs",
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
@@ -32,7 +33,7 @@
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
     "test": "vitest run",
-    "test:built-site": "pnpm build:site && vitest run --config built-site/vitest.config.mts --project rules",
+    "test:built-site": "pnpm build:site && vitest run --config built-site/vitest.config.mts --project rules --project pictures-and-texts",
     "test:movement": "pnpm build:site && vitest run --config built-site/vitest.config.mts --project movement",
     "test:storybook": "vitest run --project=storybook",
     "typecheck": "tsc --noEmit"
