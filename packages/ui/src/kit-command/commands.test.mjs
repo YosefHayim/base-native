@@ -359,7 +359,9 @@ describe('looking before you add', function describeLooking() {
 
     const { stdout } = run(['add', 'button', '--diff'])
 
-    expect(stdout).toContain('Only the formatting is different (1)')
+    expect(stdout).toContain(
+      'Only spaces, quotes, commas or semicolons are different (1)',
+    )
     expect(stdout).not.toContain('\n- ')
   })
 })

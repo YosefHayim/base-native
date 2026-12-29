@@ -71,7 +71,7 @@ export function printDifferences(copies) {
 
   editedCopies.forEach(printChangedFile)
   printPlaces({
-    title: 'Only the formatting is different',
+    title: 'Only spaces, quotes, commas or semicolons are different',
     copies: formattedCopies,
     color: 'yellow',
   })
