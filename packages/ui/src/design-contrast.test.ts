@@ -2,16 +2,46 @@ import { describe, expect, test } from 'vitest'
 
 import { readContrast } from './brand-colors'
 import {
+  type ColorToken,
   createDesign,
   type Design,
   type DesignChoices,
   drawFocusRing,
 } from './design'
+import { pickUtilityCloseColors } from './utility-buttons'
 
 // What the web accessibility rules (WCAG AA) ask of a line that shows a control:
 // https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast
 const VISIBLE_LINE_CONTRAST = 3
 const READABLE_TEXT_CONTRAST = 4.5
+
+// Every color of words with the color they are written on.
+const WORDS_AND_THEIR_PLATES: { words: ColorToken; plate: ColorToken }[] = [
+  { words: 'foreground', plate: 'background' },
+  { words: 'foreground', plate: 'card' },
+  { words: 'foreground', plate: 'sidebar' },
+  { words: 'foreground', plate: 'secondary' },
+  { words: 'foreground', plate: 'accent' },
+  { words: 'mutedForeground', plate: 'background' },
+  { words: 'mutedForeground', plate: 'card' },
+  { words: 'mutedForeground', plate: 'sidebar' },
+  { words: 'mutedForeground', plate: 'secondary' },
+  { words: 'mutedForeground', plate: 'accent' },
+  { words: 'primaryForeground', plate: 'primary' },
+  { words: 'primarySoftForeground', plate: 'primary' },
+  { words: 'primaryInk', plate: 'background' },
+  { words: 'primaryInk', plate: 'card' },
+  { words: 'primaryInk', plate: 'sidebar' },
+  { words: 'secondaryForeground', plate: 'secondary' },
+  { words: 'secondaryForeground', plate: 'secondaryPressed' },
+  { words: 'destructiveForeground', plate: 'destructivePressed' },
+  { words: 'codePlain', plate: 'background' },
+  { words: 'codeKeyword', plate: 'background' },
+  { words: 'codeString', plate: 'background' },
+  { words: 'codeComponent', plate: 'background' },
+  { words: 'codeName', plate: 'background' },
+  { words: 'qrInk', plate: 'qrPlate' },
+]
 
 const designs: { name: string; choices: DesignChoices }[] = [
   { name: 'the default design', choices: {} },
@@ -90,6 +120,19 @@ describe.each(looks)('$look', function describeLook({ design }) {
     }
   })
 
+  test('words can be read on their background', function readsEveryWord() {
+    const hardToRead = WORDS_AND_THEIR_PLATES.filter(function isHardToRead({
+      words,
+      plate,
+    }) {
+      const contrast = readContrast(design[words], design[plate])
+
+      return contrast < READABLE_TEXT_CONTRAST
+    })
+
+    expect(hardToRead).toEqual([])
+  })
+
   test('words on a red button can be read', function readsTheRedButton() {
     const contrast = readContrast(
       design.destructiveForeground,
@@ -99,6 +142,18 @@ describe.each(looks)('$look', function describeLook({ design }) {
     expect(contrast).toBeGreaterThanOrEqual(READABLE_TEXT_CONTRAST)
   })
 })
+
+describe.each(['light', 'dark'] as const)(
+  'a %s close button',
+  function describeCloseButton(tone) {
+    test('has a mark that can be read', function readsTheMark() {
+      const { ink, plate } = pickUtilityCloseColors(tone)
+      const contrast = readContrast(ink, plate)
+
+      expect(contrast).toBeGreaterThanOrEqual(READABLE_TEXT_CONTRAST)
+    })
+  },
+)
 
 describe('an app that set its own colors before', function ownColors() {
   test('keeps its main color, switch, focus and red words', function keepsOwnColors() {

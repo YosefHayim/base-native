@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test'
 import { PaywallScreen } from 'touchmade/paywall-screen'
 
 import copy from '@/copy/paywall-screen.json'
+import { waitForever } from '@/stories/wait'
 
 const meta = {
   title: 'Paywall screen',
@@ -113,7 +114,7 @@ export const PayingByTheMonth: Story = {
 export const Waiting: Story = {
   args: {
     onSubscribe: fn(async function neverAnswer() {
-      await new Promise(function wait() {})
+      await waitForever()
     }),
   },
   play: pressTwiceWhileWaiting,

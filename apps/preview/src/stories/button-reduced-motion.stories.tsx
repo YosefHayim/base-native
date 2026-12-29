@@ -4,7 +4,7 @@ import { expect, fn, spyOn } from 'storybook/test'
 import { Button } from 'touchmade/button'
 
 import copy from '@/copy/button.json'
-import { waitMilliseconds } from '@/stories/drag'
+import { wait } from '@/stories/wait'
 
 const SETTING_ARRIVES_WITHIN = 100
 const recordPress = fn()
@@ -44,7 +44,7 @@ function CalmButtons() {
 
 // A moving body would take the place of the plate, and draw together.
 async function keepsItsPlate({ canvas }: PlayStep) {
-  await waitMilliseconds(SETTING_ARRIVES_WITHIN)
+  await wait(SETTING_ARRIVES_WITHIN)
   await expect(canvas.getByRole('button', { name: copy.payLabel })).toHaveStyle(
     { backgroundColor: 'rgb(0, 0, 0)' },
   )
@@ -53,12 +53,12 @@ async function keepsItsPlate({ canvas }: PlayStep) {
 export const WorkingButtonKeepsItsPlate: Story = { play: keepsItsPlate }
 
 async function askAndAnswer({ canvas, userEvent }: PlayStep) {
-  await waitMilliseconds(SETTING_ARRIVES_WITHIN)
+  await wait(SETTING_ARRIVES_WITHIN)
   await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
   await expect(recordPress).not.toHaveBeenCalled()
   await canvas.findByRole('button', { name: copy.deleteNo })
 
-  await waitMilliseconds(500)
+  await wait(500)
   await userEvent.click(canvas.getByRole('button', { name: copy.deleteYes }))
   await expect(recordPress).toHaveBeenCalledTimes(1)
 }

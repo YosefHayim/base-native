@@ -7,6 +7,7 @@ import { ImagePicker } from 'touchmade/image-picker'
 
 import copy from '@/copy/image-picker.json'
 import { ImagePickerShowcase } from '@/pages/image-picker-showcase'
+import { waitForFirstLayout } from '@/stories/wait'
 
 const meta = {
   title: 'Image picker',
@@ -49,15 +50,6 @@ function showFromTheRight() {
       </View>
     </DirectionProvider>
   )
-}
-
-async function waitForFirstLayout() {
-  function waitForFrame(finish: (time: number) => void) {
-    requestAnimationFrame(finish)
-  }
-
-  await new Promise(waitForFrame)
-  await new Promise(waitForFrame)
 }
 
 async function pickABandAndTune({ canvas, userEvent }: PlayStep) {

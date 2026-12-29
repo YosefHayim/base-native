@@ -3,6 +3,7 @@ import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/sticker-peel.json'
 import { StickerPeelShowcase } from '@/pages/sticker-peel-showcase'
+import { wait, waitForTwoFrames } from '@/stories/wait'
 
 const meta = {
   title: 'Sticker peel',
@@ -17,16 +18,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const { boat, bridge, tram } = copy.stickers
 
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
-
 async function dragSticker(sticker: HTMLElement, distanceUp: number) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const place = sticker.getBoundingClientRect()
   const clientX = place.left + place.width / 2
@@ -34,9 +27,9 @@ async function dragSticker(sticker: HTMLElement, distanceUp: number) {
   const endY = startY - distanceUp
 
   await fireEvent.mouseDown(sticker, { button: 0, clientX, clientY: startY })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseMove(sticker, { buttons: 1, clientX, clientY: endY })
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await fireEvent.mouseUp(sticker, { clientX, clientY: endY })
 }
 
@@ -63,7 +56,7 @@ interface FingerSwipe {
 }
 
 async function swipeUp({ sticker, restMilliseconds }: FingerSwipe) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
 
   const place = sticker.getBoundingClientRect()
   const pageX = place.left + place.width / 2
@@ -76,9 +69,7 @@ async function swipeUp({ sticker, restMilliseconds }: FingerSwipe) {
     touches: [start],
     changedTouches: [start],
   })
-  await new Promise(function rest(resolve) {
-    setTimeout(resolve, restMilliseconds)
-  })
+  await wait(restMilliseconds)
   await fireEvent.touchMove(sticker, { touches: [end], changedTouches: [end] })
   await fireEvent.touchEnd(sticker, { touches: [], changedTouches: [end] })
 }
@@ -96,7 +87,7 @@ async function swipeOverOrPickUp({ canvas }: PlayStep) {
 }
 
 async function pressBesideTheWords({ canvas, userEvent }: PlayStep) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
   await userEvent.click(canvas.getByRole('button', { name: boat }))
   await userEvent.click(canvas.getByRole('button', { name: tram }))
 
@@ -122,7 +113,7 @@ async function dropBesideThePage({ canvas }: PlayStep) {
 }
 
 async function useKeyboard({ canvas, userEvent }: PlayStep) {
-  await waitTwoFrames()
+  await waitForTwoFrames()
   canvas.getByRole('button', { name: tram }).focus()
 
   await userEvent.keyboard('{Enter}')

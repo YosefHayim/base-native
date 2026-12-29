@@ -6,7 +6,7 @@ import { Button } from 'touchmade/button'
 import { CrossFade } from 'touchmade/cross-fade'
 
 import { FormAndThanks } from '@/pages/cross-fade-preview'
-
+import { wait } from '@/stories/wait'
 import { holdMovements } from './held-movements'
 
 const meta = {
@@ -110,9 +110,7 @@ async function takeBackALateFocus({ canvas, userEvent }: PlayStep) {
 
 // The browser tells a height a moment later. No person presses that fast.
 async function waitUntilMeasured() {
-  await new Promise(function waitForHeight(resolve) {
-    setTimeout(resolve, 100)
-  })
+  await wait(100)
 }
 
 async function holdTheHeight({ canvas, userEvent }: PlayStep) {

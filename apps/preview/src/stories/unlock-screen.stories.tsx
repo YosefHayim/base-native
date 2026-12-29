@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test'
 import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
+import { wait } from '@/stories/wait'
 
 const meta: Meta<typeof UnlockScreen> = {
   title: 'Unlock screen',
@@ -97,9 +98,7 @@ async function keepTheNameInItsPlace(step: PlayStep) {
   const name = step.canvas.getByRole('heading')
 
   // Nobody presses before the first drawing is measured.
-  await new Promise(function waitForTheFirstLayout(goOn) {
-    setTimeout(goOn, 100)
-  })
+  await wait(100)
 
   const nameTop = name.getBoundingClientRect().top
 

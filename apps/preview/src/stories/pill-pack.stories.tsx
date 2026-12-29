@@ -5,6 +5,7 @@ import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 import { PillPackShowcase } from '@/pages/pill-pack-showcase'
+import { wait } from '@/stories/wait'
 
 const meta = {
   title: 'Pill pack',
@@ -20,12 +21,6 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const DUE = 'Thursday 14 January, due now, not taken'
 const TAKEN = 'Thursday 14 January, taken'
 const LONGER_THAN_A_HOLD = 700
-
-async function wait(milliseconds: number) {
-  await new Promise(function startWaiting(resolve) {
-    setTimeout(resolve, milliseconds)
-  })
-}
 
 async function holdAndPutBack({ canvas, userEvent }: PlayStep) {
   const today = await canvas.findByRole('button', { name: DUE })
