@@ -25,6 +25,7 @@ import {
 } from './social-button-colors'
 import { LoadingLayer, pickPlatformEffect } from './social-button-loading'
 import type { SocialPlatform } from './social-button-platforms'
+import { pickSocialSizes } from './social-button-sizes'
 import { canPressAgain, useFade, useShownStatus } from './social-button-status'
 import {
   pickShownWidth,
@@ -116,6 +117,7 @@ export function SocialButton({
   const spokenWords = useWords('socialButton', englishWords, ownWords)
   const colors = pickSocialColors({ platform, variant, design })
   const side = readControlSide(size, design)
+  const sizes = pickSocialSizes({ platform, height: side, design })
   const hasWords = label != null
   const words = {
     label: label ?? null,
@@ -125,12 +127,17 @@ export function SocialButton({
   }
   const shownWidth = pickShownWidth({ words, widths, shownStatus })
   let logoColumn = side
+  let plateSize: ViewStyle = { width: side }
 
   if (hasWords) {
     logoColumn = SPACE_BEFORE_LOGO + LOGO_SIDE + SPACE_AFTER_LOGO
+    plateSize = {
+      minWidth: sizes.smallestWidth,
+      paddingEnd: sizes.spaceAfterWords - LINE_WIDTH,
+    }
   }
 
-  const wordsRoom = plateWidth - logoColumn - design.buttonPaddingHorizontal
+  const wordsRoom = plateWidth - logoColumn - sizes.spaceAfterWords
   const name = label ?? readBrandIconDefinition(platform).title
   const statusWords = pickStatusWords(shownStatus, spokenWords)
 
@@ -157,11 +164,10 @@ export function SocialButton({
       phoneDirection,
       {
         height: side,
-        minWidth: side,
         borderColor: colors.border,
         backgroundColor: colors.plate,
       },
-      hasWords && looks.plateWithWords,
+      plateSize,
       pressed && canPressAgain(status) && looks.pressed,
       disabled && looks.disabled,
     ]
@@ -211,6 +217,7 @@ export function SocialButton({
             color={colors.ink}
             room={wordsRoom}
             shownStatus={shownStatus}
+            titleSize={sizes.title}
             words={words}
             onMeasure={rememberWidths}
           />
@@ -309,9 +316,6 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       borderWidth: LINE_WIDTH,
       borderRadius: design.radiusMedium,
-    },
-    plateWithWords: {
-      paddingEnd: design.buttonPaddingHorizontal - LINE_WIDTH,
     },
     pressed: {
       opacity: 0.85,

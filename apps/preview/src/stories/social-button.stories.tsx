@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 import { type Direction, DirectionProvider } from 'touchmade/direction'
 import {
   listSocialPlatforms,
@@ -246,6 +248,9 @@ const looks = StyleSheet.create({
   narrow: {
     width: 350,
   },
+  start: {
+    alignItems: 'flex-start',
+  },
 })
 
 function showLongWords() {
@@ -351,6 +356,23 @@ function showIconOnly() {
   return <SocialButton entrance="none" platform="google" />
 }
 
+function showIconsInAColumn() {
+  return (
+    <View style={looks.narrow}>
+      <SocialButton entrance="none" platform="google" />
+      <SocialButton entrance="none" platform="apple" size="md" />
+    </View>
+  )
+}
+
+async function measureSquares({ canvas }: PlayStep) {
+  for (const button of canvas.getAllByRole('button')) {
+    const { width, height } = button.getBoundingClientRect()
+
+    await expect(width).toBe(height)
+  }
+}
+
 function showEveryLogo() {
   return <EveryLogo />
 }
@@ -382,6 +404,46 @@ export const DoneIsSpoken: Story = {
 export const IconOnlyHasAName: Story = {
   render: showIconOnly,
   play: readIconOnlyName,
+}
+
+export const IconOnlyIsASquareInAColumn: Story = {
+  render: showIconsInAColumn,
+  play: measureSquares,
+}
+
+function showAppleInAColorfulApp() {
+  return (
+    <DesignProvider colorMode="light" design={BLUE_WORDS}>
+      <View style={looks.start}>
+        <SocialButton
+          entrance="none"
+          label={copy.showcaseApple}
+          platform="apple"
+        />
+      </View>
+    </DesignProvider>
+  )
+}
+
+async function checkAppleRules({ canvas }: PlayStep) {
+  const button = canvas.getByRole('button', { name: copy.showcaseApple })
+  const words = within(button).getByText(copy.showcaseApple)
+  const plate = button.getBoundingClientRect()
+  const wordsPlace = words.getBoundingClientRect()
+  const titleSize = Number.parseFloat(getComputedStyle(words).fontSize)
+  const roomAfterWords = plate.right - wordsPlace.right
+
+  await expect(titleSize / plate.height).toBeCloseTo(0.43)
+  await expect(roomAfterWords / plate.width).toBeGreaterThan(0.08)
+  await expect(button).toHaveStyle({ backgroundColor: 'rgb(0, 0, 0)' })
+  await expect(words).toHaveStyle({ color: 'rgb(255, 255, 255)' })
+}
+
+const BLUE_WORDS = createDesign({ light: { foreground: '#1d4ed8' } })
+
+export const AppleFollowsItsRules: Story = {
+  render: showAppleInAColorfulApp,
+  play: checkAppleRules,
 }
 
 export const WordsStayReadable: Story = {

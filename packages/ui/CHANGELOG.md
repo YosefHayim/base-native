@@ -344,6 +344,8 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The logo has its own place at the start and the words begin beside it, so buttons under each other line up. In a wide button the words are no longer in the middle
 - A button that is done shows the check in the place of the logo, and its words stay
 - The Google and Microsoft logos keep their own colors in every `variant`, as both companies ask. `variant="gray"` is now a gray plate with a black or white logo, no longer a gray logo
+- The Apple button follows Apple's rules for sign-in buttons. It is only black and white, whatever `foreground` your app has, and white in `variant="color"` and `"gray"`. Its words are 43% of its height, so they are larger than on the other buttons, and with words it is at least 140 wide. The two new colors in `design.ts` are `applePlate` and `appleInk`
+- A button without a `label` is a square everywhere, also inside a column
 
 **Table**
 
