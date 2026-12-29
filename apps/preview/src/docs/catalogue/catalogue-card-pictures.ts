@@ -332,8 +332,10 @@ import { CouponWalletCardPicture } from '@/docs/card-pictures/shop/coupon-wallet
 import { CreditCardCardPicture } from '@/docs/card-pictures/shop/credit-card-card-picture'
 import { GiftCardCardPicture } from '@/docs/card-pictures/shop/gift-card-card-picture'
 import { OrderSummaryCardPicture } from '@/docs/card-pictures/shop/order-summary-card-picture'
+import { PayInPartsCardPicture } from '@/docs/card-pictures/shop/pay-in-parts-card-picture'
 import { PlanComparisonCardPicture } from '@/docs/card-pictures/shop/plan-comparison-card-picture'
 import { ProductOptionsCardPicture } from '@/docs/card-pictures/shop/product-options-card-picture'
+import { ReturnItemsCardPicture } from '@/docs/card-pictures/shop/return-items-card-picture'
 import { ReviewSummaryCardPicture } from '@/docs/card-pictures/shop/review-summary-card-picture'
 import { SavedCardsCardPicture } from '@/docs/card-pictures/shop/saved-cards-card-picture'
 import { DialCardPicture } from '@/docs/card-pictures/sliders/dial-card-picture'
@@ -475,8 +477,10 @@ export const catalogueCardPictures: Record<CatalogueHref, ComponentType> = {
   '/components/buy-bar': BuyBarCardPicture,
   '/components/address-book': AddressBookCardPicture,
   '/components/coupon-wallet': CouponWalletCardPicture,
+  '/components/return-items': ReturnItemsCardPicture,
   '/components/gift-card': GiftCardCardPicture,
   '/components/order-summary': OrderSummaryCardPicture,
+  '/components/pay-in-parts': PayInPartsCardPicture,
   '/components/heat-map': HeatMapCardPicture,
   '/components/candlestick-chart': CandlestickChartCardPicture,
   '/components/grouped-bars': GroupedBarsCardPicture,

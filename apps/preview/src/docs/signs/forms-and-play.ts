@@ -460,6 +460,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     moving: [line('M5.500 11V5.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11M10 7h4')],
     movement: slide({ y: -2 }),
   },
+  'return-items': {
+    // A box, and the arrow back.
+    still: [
+      line('M3.500 9h17v9.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z'),
+      line('M3.500 9L6 3.500h12L20.500 9'),
+    ],
+    moving: [line('M10.500 12.250L8 14.750l2.500 2.500M8 14.750h8')],
+    movement: slide({ x: -2 }),
+  },
   'gift-card': {
     still: [
       box({ x: 2.75, y: 5, width: 18.5, height: 14, corner: 2.5 }),

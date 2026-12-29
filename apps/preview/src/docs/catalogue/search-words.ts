@@ -46,11 +46,19 @@ const searchedNames: Readonly<Record<string, SearchedNames>> = {
     inTitle: 'Animated number counter',
     others: ['Animated counter'],
   },
+  '/components/pay-in-parts': {
+    inTitle: 'Installment payment plan',
+    others: ['Buy now pay later', 'Payment schedule'],
+  },
   '/components/phone-field': { inTitle: 'Phone number input' },
   '/components/price-range': { inTitle: 'Price range slider' },
   '/components/reorder-list': {
     inTitle: 'Drag and drop reorder list',
     others: ['Drag and drop list'],
+  },
+  '/components/return-items': {
+    inTitle: 'Return and refund form',
+    others: ['Order return', 'Refund request'],
   },
   '/components/sheet': { inTitle: 'Sheet and bottom sheet' },
   '/components/sign-in-screen': {

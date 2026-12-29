@@ -488,4 +488,6 @@ export const kitChoices = [
   'station-board-scene',
   'paper-bird-scene',
   'falling-letters-scene',
+  'pay-in-parts',
+  'return-items',
 ]

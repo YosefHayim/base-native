@@ -833,6 +833,13 @@
     "page": "https://touchmade.dev/components/coupon-wallet"
   },
   {
+    "name": "return-items",
+    "title": "Return items",
+    "group": "Forms",
+    "description": "Pick what goes back, say why and choose the refund. It asks for a photo when a reason needs one, and says why an item has to stay.",
+    "page": "https://touchmade.dev/components/return-items"
+  },
+  {
     "name": "chip-group",
     "title": "Chip group",
     "group": "Forms",
@@ -1867,6 +1874,13 @@
     "group": "Data",
     "description": "What is in the order and what it costs. The total is always the sum of what stands above it, and says for a moment what changed it.",
     "page": "https://touchmade.dev/components/order-summary"
+  },
+  {
+    "name": "pay-in-parts",
+    "title": "Pay in parts",
+    "group": "Data",
+    "description": "A purchase in several payments: the date and the amount of each one, and what is left. It never takes money itself.",
+    "page": "https://touchmade.dev/components/pay-in-parts"
   },
   {
     "name": "heat-map",

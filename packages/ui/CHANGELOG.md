@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-67 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
+69 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -330,6 +330,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - The line under a file shows how far it has arrived, and is read out as progress
 - The place to add a file is a row, no longer a dashed box
 - Long file names take two lines, and a long reason for a failure wraps
+- `disabled` also stops Remove and Try again on the files
 
 **Header navigation**
 
@@ -382,7 +383,7 @@ They are drawn new, by ourselves. Your code stays as it is, apart from the words
 - Ideas of our own, to press, pull and turn: drop to add, step tray, frozen card, shredder, turning medal, toss bin, ripple code, waiting shutter, shutter wheel, tide chart, task to hour, flying progress, passport stamps, punch card, weighing scale, teleprompter, moon dial
 - For choosing: chip group, bubble choice, category tree, time slots, weekly hours, month picker, language picker, location picker, product options, model selector
 - For numbers: stacked meter, gauge, goal bar, hundred squares, ranked list, live chart, scatter chart, bars with a line, waterfall chart, money flow, treemap, review summary
-- For shops: buy bar, address book, coupon wallet, gift card
+- For shops: buy bar, address book, coupon wallet, gift card, pay in parts, return items
 - For pictures and video: picture, sortable grid, deep carousel, video trimmer, flying comments
 - For text: text link, compare changes
 - For getting around: menu button, floating toolbar, floating bubble, morph button, split view, scroll fade, scroll progress
