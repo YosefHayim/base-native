@@ -1,3 +1,4 @@
+import { useState, useSyncExternalStore } from 'react'
 import { BrandWord } from 'touchmade/brand-mark'
 
 import copy from '@/copy/thank-you.json'
@@ -6,58 +7,86 @@ import { beforeBuyingLinks } from '@/legal/link-addresses'
 import { LegalLinks } from '@/legal/links'
 import { AccessCard } from '@/sale/access-card'
 import { isOnSale } from '@/sale/checkout-link'
+import { ThankWall } from '@/sale/thank-wall'
 import { thankYouRules } from '@/sale/thank-you-rules'
+import { tidyName } from '@/sale/wall-words'
 
-// Anybody can open this address, so nothing here says that a payment worked.
+const LIBRARY = 'https://polar.sh/touchmade/portal'
+const NAME_KEY = 'touchmade-thanked-name'
+
+// Neither the day nor the kept name changes by itself, so nothing is watched.
+function watchNothing() {
+  return function stopWatching() {}
+}
+
+function readToday() {
+  return new Date().toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+function readKeptName() {
+  return localStorage.getItem(NAME_KEY) ?? ''
+}
+
+// The page is built ahead of time, before there is a visitor or a day.
+function readBeforeVisit() {
+  return ''
+}
+
 export function ThankYouScreen() {
-  let shortAnswer = copy.notOnSale
+  const [typedName, setTypedName] = useState<string | null>(null)
+  const date = useSyncExternalStore(watchNothing, readToday, readBeforeVisit)
+  const keptName = useSyncExternalStore(
+    watchNothing,
+    readKeptName,
+    readBeforeVisit,
+  )
+  const name = typedName ?? keptName
 
-  if (isOnSale) {
-    shortAnswer = copy.description
+  function handleNameChange(changedName: string) {
+    setTypedName(changedName)
+    localStorage.setItem(NAME_KEY, changedName)
   }
-
-  const help = writeFacts(copy.help.line)
 
   return (
     <main id="thank-you">
       <style>{thankYouRules}</style>
 
-      <div className="thank-stage">
-        <header>
-          <a aria-label="Touchmade" href="/">
-            <BrandWord label="Touchmade" />
-          </a>
-          <a href="/">{copy.back}</a>
-        </header>
+      <header>
+        <a aria-label="Touchmade" href="/">
+          <BrandWord label="Touchmade" />
+        </a>
+        <a href="/">{copy.back}</a>
+      </header>
 
-        <h1>{copy.title}</h1>
-        <AccessCard />
-        <p className="thank-words">{shortAnswer}</p>
+      <div className="thank-top">
+        <div className="thank-words">
+          <h1>{copy.title}</h1>
+          {isOnSale && <p>{copy.description}</p>}
+          {isOnSale == false && <p>{copy.notOnSale}</p>}
+          {isOnSale && (
+            <>
+              <a className="thank-open" href={LIBRARY}>
+                {copy.open}
+              </a>
+              <small>{copy.inbox}</small>
+            </>
+          )}
+        </div>
+        <AccessCard date={date} name={tidyName(name)} />
       </div>
 
-      <div className="thank-below">
-        <ol className="thank-steps">
-          {copy.steps.map(function showStep({ name, text, command }) {
-            return (
-              <li key={name}>
-                <h2>{name}</h2>
-                <p>{text}</p>
-                {command != null && <code>{command}</code>}
-              </li>
-            )
-          })}
-        </ol>
+      <ThankWall date={date} name={name} onNameChange={handleNameChange} />
 
-        <h2>{copy.help.title}</h2>
-        <p>{help}</p>
-        <p className="thank-note">{copy.nothingCharged}</p>
-
-        <footer id="docs-footer">
-          <nav aria-label={copy.legal}>
-            <LegalLinks links={beforeBuyingLinks} />
-          </nav>
-        </footer>
-      </div>
+      <footer id="docs-footer">
+        <p>{writeFacts(copy.help)}</p>
+        <nav aria-label={copy.legal}>
+          <LegalLinks links={beforeBuyingLinks} />
+        </nav>
+      </footer>
     </main>
   )
 }

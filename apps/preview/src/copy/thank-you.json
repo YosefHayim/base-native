@@ -1,48 +1,21 @@
 {
   "title": "Thank you",
-  "portal": "Open Polar’s customer portal",
   "searchDescription": "What happens after you buy lifetime access to Touchmade.",
-  "description": "We are grateful you are backing our work. If you have just bought lifetime access, everything you need arrives through Polar, and we are glad to help if anything is missing.",
-  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged. Once it is, this is how your access will reach you.",
-  "help": {
-    "title": "If something is missing",
-    "line": "Write to us at {email} from the address you bought with, and we will be glad to help you."
-  },
-  "steps": [
-    {
-      "name": "Your receipt",
-      "text": "Polar emails it to the address you entered at the checkout. If it hasn’t arrived after a few minutes, please look in your spam folder."
-    },
-    {
-      "name": "Your GitHub invitation",
-      "text": "Sign in to Polar’s customer portal with the same email address, and accept your invitation to our private repository from there."
-    },
-    {
-      "name": "Your download",
-      "text": "The same portal holds the files, so you can download whatever is ready, whenever you like."
-    },
-    {
-      "name": "Your first command",
-      "text": "The Booking app is still being made. In the meantime, add any free component to your own project.",
-      "command": "npx touchmade add button"
-    }
-  ],
-  "nothingCharged": "Opening this page does not charge you or confirm an order. Your receipt from Polar is the proof of your purchase.",
+  "description": "Every premium template and component is yours from today, including the ones we haven’t made yet.",
+  "notOnSale": "Lifetime access isn’t for sale yet, so nobody has been charged.",
+  "open": "Open your library",
+  "inbox": "Your receipt and a link back to your library are on their way to your inbox.",
+  "field": "Who are we thanking?",
+  "kept": "Your name stays in this browser.",
+  "save": "Save as a picture",
+  "help": "Need a hand? Write to {email}",
+  "wall": "A wall of switches that spells {words}",
   "back": "Back to touchmade.dev",
+  "legal": "Legal pages",
   "card": {
     "brand": "touchmade",
     "label": "Lifetime access",
-    "turn": "See your next steps",
-    "turnBack": "Turn it back",
-    "backTitle": "Your next steps",
-    "copy": "Copy",
-    "copied": "Copied",
-    "lines": [
-      "Polar emails it to you",
-      "Accept it in Polar’s portal",
-      "Take it from the same portal",
-      "Add a free component today"
-    ]
-  },
-  "legal": "Legal pages"
+    "turn": "Turn the card over",
+    "certificate": "Certificate of ownership"
+  }
 }
