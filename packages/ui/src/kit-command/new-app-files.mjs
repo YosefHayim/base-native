@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 // What a new app needs besides its kit. The versions belong together: they are
 // the ones that Expo 58 asks for, so change them together.
 const DEPENDENCIES = {
@@ -28,9 +30,16 @@ const DEV_DEPENDENCIES = {
   typescript: '~6.0.3',
 }
 
+const kitPackage = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+)
+
 export function listNewAppFiles({ appName, code, settings, packageManager }) {
   const slug = writeSlug(appName)
-  const dependencies = { ...DEPENDENCIES }
+  const dependencies = {
+    ...DEPENDENCIES,
+    touchmade: `^${kitPackage.version}`,
+  }
 
   if (settings.vibration == 'on') {
     dependencies['expo-haptics'] = HAPTICS_VERSION
