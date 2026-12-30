@@ -23,12 +23,14 @@ const rules = [
   '#next-bench::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(640px circle at var(--light-x) var(--light-y),color-mix(in srgb,var(--tm-primary) 55%,transparent),transparent 70%),radial-gradient(360px 420px at 50% 62%,color-mix(in srgb,var(--tm-primary) 75%,transparent),transparent 72%)}',
 
   '#next-sparks{position:absolute;inset:0;z-index:2;pointer-events:none}',
-  '#next-sparks>i{position:absolute;top:-9px;left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--tm-primary) 45%,transparent 72%);box-shadow:0 0 24px 8px color-mix(in srgb,var(--tm-primary) 70%,transparent)}',
+  '#next-sparks>i{position:absolute;top:-9px;left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tm-primary) 40%,#fff) 0 12%,var(--tm-primary) 42%,transparent 72%);box-shadow:0 0 24px 8px color-mix(in srgb,var(--tm-primary) 70%,transparent)}',
 
   '.next-side{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}',
   '.next-side p{font-size:13px;font-weight:500;color:var(--tm-mutedForeground)}',
   '.next-group{display:flex;flex-direction:column;align-items:stretch;gap:10px}',
   '#next-feels{gap:18px}',
+  // The five keys spread down the column, so the stage has no empty corner.
+  '@media (width >= 1000px){#next-feels{gap:34px}}',
   '#next-color{align-items:center;gap:14px}',
   '#next-color>p{align-self:flex-start}',
   '#next-finish{align-items:center;gap:12px}',

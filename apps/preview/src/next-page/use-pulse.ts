@@ -60,8 +60,8 @@ export function usePulse() {
     const flight = spark.animate(
       [
         { translate: `${from.x}px ${from.y}px`, scale: 1, opacity: 1 },
-        { translate: `${to.x}px ${to.y}px`, scale: 2.4, opacity: 1 },
-        { translate: `${to.x}px ${to.y}px`, scale: 14, opacity: 0 },
+        { translate: `${to.x}px ${to.y}px`, scale: 2.2, opacity: 0.8 },
+        { translate: `${to.x}px ${to.y}px`, scale: 9, opacity: 0 },
       ],
       { duration: FLIGHT_MILLISECONDS, easing: 'cubic-bezier(.45,0,.2,1)' },
     )
