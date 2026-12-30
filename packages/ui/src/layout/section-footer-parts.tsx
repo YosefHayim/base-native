@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 
 import type { ButtonStatus } from '../buttons/status-button'
-import type { SharedWords, SomeWords } from '../design/language'
+import type { SomeWords } from '../design/language'
 import { focusFirstButton } from '../device/undo-focus'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
@@ -21,42 +21,9 @@ import {
   pickFooterView,
   type SectionFooterChange,
 } from './section-footer-changes'
+import { englishWords, type SectionFooterWords } from './section-footer-words'
 
 export type { SectionFooterChange }
-
-interface SectionFooterWords extends Pick<SharedWords, 'undo' | 'tryAgain'> {
-  changes: (count: number) => string
-  save: string
-  saved: string
-  notSaved: string
-  undoAll: string
-  undoChange: (label: string) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    sectionFooter: SectionFooterWords
-  }
-}
-
-export const englishWords = {
-  changes(count: number) {
-    if (count == 1) {
-      return '1 change'
-    }
-
-    return `${count} changes`
-  },
-  save: 'Save',
-  saved: 'Saved',
-  notSaved: 'Not saved, please try again',
-  // Only heard, with a screen reader.
-  undoAll: 'Undo all changes',
-  undoChange(label: string) {
-    return `Undo ${label}`
-  },
-}
 
 export interface SectionFooterProps {
   changes: readonly SectionFooterChange[]

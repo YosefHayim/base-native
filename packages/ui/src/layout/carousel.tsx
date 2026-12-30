@@ -20,9 +20,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { nameWithChoice } from '../design/spoken-name'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'

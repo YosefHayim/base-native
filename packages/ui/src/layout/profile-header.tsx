@@ -31,11 +31,11 @@ import {
   useProfileHeader,
 } from './profile-header-parts'
 
-export {
-  englishWords,
-  type ProfileHeaderAction,
-  type ProfileHeaderState,
+export type {
+  ProfileHeaderAction,
+  ProfileHeaderState,
 } from './profile-header-parts'
+export { englishWords } from './profile-header-words'
 
 // The state leads. It stands above the title, one press moves it on, and the
 // same words open every other state and the rest of the actions.

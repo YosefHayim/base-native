@@ -29,23 +29,21 @@ import {
   useSectionFooterWords,
 } from './section-footer-parts'
 
-export {
-  englishWords,
-  type SectionFooterChange,
-} from './section-footer-parts'
+export type { SectionFooterChange } from './section-footer-parts'
+export { englishWords } from './section-footer-words'
 
 // Nobody has to remember what they touched: the bar rises with the first change,
 // shows it from old to new, and takes back any one of them.
 export function SectionFooter(settings: SectionFooterProps) {
   const { note, style, entrance } = settings
   const styles = useStyles(createStyles)
-  const footer = useSectionFooter(settings)
+  const { barRef, ...footer } = useSectionFooter(settings)
 
   return (
     <Entrance preset={entrance} style={styles.fill}>
       <View style={[styles.footer, style]}>
         <RisingWindow isOpen={footer.view != 'rest'}>
-          <View ref={footer.barRef} style={styles.bar}>
+          <View ref={barRef} style={styles.bar}>
             <CrossFade name={footer.sheetName}>
               {footer.view == 'saved' && (
                 <View style={styles.saved}>
