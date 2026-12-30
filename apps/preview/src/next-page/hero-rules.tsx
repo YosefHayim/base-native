@@ -23,6 +23,7 @@ const rules = [
   '.next-side{display:grid;gap:14px;width:100%;max-width:300px}',
   '#next-look{justify-self:end}',
   '.next-side p{font-size:13px;font-weight:500;color:var(--tm-mutedForeground)}',
+  '.next-group{display:grid;gap:14px}',
   '.next-feels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}',
   '#next-middle{display:grid;justify-items:center;gap:18px;perspective:1400px}',
   '#next-phone{transform:rotateY(var(--turn)) rotateX(var(--lean));transition:transform .25s ease-out;text-align:start}',
@@ -36,7 +37,9 @@ const rules = [
 
   '@media (width < 1000px){#next-bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px}#next-middle{grid-column:1/-1;grid-row:1}#next-look{justify-self:start}}',
   '@media (width < 860px){#next-assistants{flex-direction:column;gap:6px}#next-assistants-row{width:100%;flex:none}}',
-  '@media (width < 620px){#next-hero{padding:20px 12px 0}#next-introduction{font-size:16px;line-height:25px}#next-bench{grid-template-columns:minmax(0,1fr);padding:22px 16px;justify-items:center}#next-look{justify-self:center}}',
+  '@media (width < 620px){#next-hero{padding:72px 12px 0}#next-introduction{font-size:16px;line-height:25px}#next-bench{grid-template-columns:minmax(0,1fr);padding:22px 16px;justify-items:center}#next-look{justify-self:center}}',
+  // On a phone the colors stand right under the screen they change.
+  '@media (width < 620px){.next-side{display:contents}.next-side>*{width:100%;max-width:300px}#next-middle{order:-3}#next-screens{order:-2}#next-color{order:-1}}',
   '@media (prefers-reduced-motion:reduce){#next-phone{transform:none;transition:none}}',
 ]
 

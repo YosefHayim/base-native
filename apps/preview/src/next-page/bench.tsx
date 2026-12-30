@@ -116,31 +116,33 @@ export function Bench({ look, onLookChange }: BenchProps) {
       style={{ ['--strength' as string]: `${stageLight}%` }}
     >
       <div className="next-side" id="next-feel">
-        <p>{bench.screens}</p>
+        <div className="next-group" id="next-screens">
+          <p>{bench.screens}</p>
 
-        <ToggleGroup
-          label={bench.screens}
-          onValueChange={function chooseScreen(chosen) {
-            const chosenScreen = screens.find(function isName(name) {
-              return name == chosen
-            })
+          <ToggleGroup
+            label={bench.screens}
+            onValueChange={function chooseScreen(chosen) {
+              const chosenScreen = screens.find(function isName(name) {
+                return name == chosen
+              })
 
-            if (chosenScreen != null) {
-              setScreen(chosenScreen)
-            }
-          }}
-          type="single"
-          value={screen}
-          variant="outline"
-        >
-          {screens.map(function showScreenChoice(name) {
-            return (
-              <ToggleGroupItem key={name} label={bench[name]} value={name}>
-                {bench[name]}
-              </ToggleGroupItem>
-            )
-          })}
-        </ToggleGroup>
+              if (chosenScreen != null) {
+                setScreen(chosenScreen)
+              }
+            }}
+            type="single"
+            value={screen}
+            variant="outline"
+          >
+            {screens.map(function showScreenChoice(name) {
+              return (
+                <ToggleGroupItem key={name} label={bench[name]} value={name}>
+                  {bench[name]}
+                </ToggleGroupItem>
+              )
+            })}
+          </ToggleGroup>
+        </div>
 
         <p>{bench.feel}</p>
 
@@ -184,24 +186,26 @@ export function Bench({ look, onLookChange }: BenchProps) {
       </div>
 
       <div className="next-side" id="next-look">
-        <p>{bench.color}</p>
+        <div className="next-group" id="next-color">
+          <p>{bench.color}</p>
 
-        <div className="next-colors">
-          {words.colors.map(function showColor({ name, color }) {
-            return (
-              <button
-                aria-label={name}
-                aria-pressed={color == look.brand}
-                key={color}
-                onClick={function wearColor() {
-                  onLookChange({ ...look, brand: color })
-                }}
-                style={{ color }}
-                title={name}
-                type="button"
-              />
-            )
-          })}
+          <div className="next-colors">
+            {words.colors.map(function showColor({ name, color }) {
+              return (
+                <button
+                  aria-label={name}
+                  aria-pressed={color == look.brand}
+                  key={color}
+                  onClick={function wearColor() {
+                    onLookChange({ ...look, brand: color })
+                  }}
+                  style={{ color }}
+                  title={name}
+                  type="button"
+                />
+              )
+            })}
+          </div>
         </div>
 
         <p>{bench.corners}</p>
