@@ -250,8 +250,7 @@ export function ComboboxChipsInput({
 
 export function ComboboxTrigger({
   children,
-  label,
-  style,
+  ...settings
 }: ComboboxTriggerProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
@@ -259,10 +258,9 @@ export function ComboboxTrigger({
 
   return (
     <ComboboxOpener
-      label={label}
+      {...settings}
       boxStyle={styles.field}
       blockedStyle={styles.disabled}
-      style={style}
     >
       {children}
       <ChevronDownIcon
