@@ -126,12 +126,11 @@ export function FooterNews() {
           type="text"
         />
 
-        <Text
-          aria-live="polite"
-          style={[styles.answer, isProblem && styles.problem]}
-        >
-          {answer}
-        </Text>
+        <View aria-live="polite" style={styles.answerRoom}>
+          <Text style={[styles.answer, isProblem && styles.problem]}>
+            {answer}
+          </Text>
+        </View>
       </form>
     </View>
   )
@@ -196,10 +195,12 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexBasis: 200,
   },
-  // Every answer has this room, so the footer never grows.
-  answer: {
-    minHeight: 60,
+  // Four lines, the longest answer on a narrow phone, so the footer never grows.
+  answerRoom: {
+    minHeight: 80,
     marginTop: 8,
+  },
+  answer: {
     color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,

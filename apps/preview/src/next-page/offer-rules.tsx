@@ -7,7 +7,7 @@ const rules = [
   '#rows-below #next-access-terms{margin:4px 0 24px;font-size:15px;line-height:22px;color:var(--tm-foreground);max-width:520px}',
   '#rows-below #next-access-state{margin-top:14px;font-size:14px;line-height:21px;color:var(--tm-mutedForeground);max-width:420px}',
   '#next-access-first{margin-top:40px}',
-  '#rows-below #next-access-first h3{font-size:28px;font-weight:600;line-height:34px;letter-spacing:-.8px;color:var(--tm-foreground)}',
+  '#rows-below #next-access-first h3{font-size:28px;font-weight:400;line-height:34px;letter-spacing:-.8px;color:var(--tm-foreground)}',
 
   '#next-first{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:72px;align-items:center;justify-content:center;max-width:1136px;padding-bottom:128px}',
   '#next-first-words{display:grid;justify-items:start}',

@@ -97,7 +97,7 @@
     "empty": "Type your email first",
     "wrong-email": "That address isn’t complete. It should look like name@example.com",
     "sending": " ",
-    "check-inbox": "Check your inbox. If {email} is new here, we sent a link, press it to confirm. If not, you are on the list already",
+    "check-inbox": "Check your inbox and confirm with the link we sent to {email}. No email? You are on the list already",
     "too-many": "Too many tries. Wait a minute and try again",
     "full-today": "The list is full for today. Try again tomorrow",
     "offline": "No connection. Your address is still here, try again when you are back online",
