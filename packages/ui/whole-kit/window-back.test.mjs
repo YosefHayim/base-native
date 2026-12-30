@@ -11,7 +11,7 @@ const WINDOWS_WITHOUT_FIELDS = [
   'reaction-picker.tsx',
   'source-peek-card.tsx',
   'theme-spread-layer.tsx',
-  'thumb-menu.tsx',
+  'thumb-menu-parts.tsx',
 ]
 
 const windows = kitFiles.filter(function opensAWindow({ source }) {
