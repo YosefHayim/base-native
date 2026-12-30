@@ -26,7 +26,7 @@ function ButtonsInAColumn() {
   }
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <CountButton
         count={3}
         entrance="none"
@@ -132,7 +132,7 @@ export const DisabledButtonStillSaysThatItWorks: Story = {
 
 function showAReasonOverTheNextPart() {
   return (
-    <View style={looks.wholeWidth} testID={WHOLE_WIDTH}>
+    <View style={styles.wholeWidth} testID={WHOLE_WIDTH}>
       <ConfirmButton
         entrance="none"
         failedReason={copy.deleteFailedReason}
@@ -140,7 +140,7 @@ function showAReasonOverTheNextPart() {
         question={copy.deleteQuestion}
         status="failed"
       />
-      <View style={looks.nextPart} />
+      <View style={styles.nextPart} />
     </View>
   )
 }
@@ -165,7 +165,7 @@ export const ReasonIsNotCoveredByTheNextPart: Story = {
   play: liesOnTop,
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     width: COLUMN_WIDTH,
     gap: 40,

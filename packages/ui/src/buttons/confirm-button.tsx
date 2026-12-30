@@ -265,12 +265,12 @@ export function ConfirmButton({
   }
 
   return (
-    <View style={[style, (isApart || canSayWhy) && looks.aboveNeighbors]}>
+    <View style={[style, (isApart || canSayWhy) && styles.aboveNeighbors]}>
       <View
         aria-hidden={isAsking}
         pointerEvents={pickPointerEvents(isAsking)}
         ref={buttonNode}
-        style={[{ width: plate.width }, isApart && looks.unseen]}
+        style={[{ width: plate.width }, isApart && styles.unseen]}
       >
         <StatusButton
           {...button}
@@ -286,7 +286,7 @@ export function ConfirmButton({
       </View>
 
       {isApart && (
-        <View aria-hidden={true} pointerEvents="none" style={looks.whole}>
+        <View aria-hidden={true} pointerEvents="none" style={styles.whole}>
           <AnswerBodies
             box={box}
             plate={plate}
@@ -317,7 +317,7 @@ export function ConfirmButton({
             accessibilityLabel={words.yes}
             onPress={handleYes}
             style={[
-              looks.answer,
+              styles.answer,
               answerLook,
               ringLook,
               { start: places.start, width: places.firstEnd - places.start },
@@ -327,7 +327,7 @@ export function ConfirmButton({
           <View
             aria-hidden={true}
             style={[
-              looks.answer,
+              styles.answer,
               {
                 start: places.firstEnd,
                 width: places.secondStart - places.firstEnd,
@@ -341,7 +341,7 @@ export function ConfirmButton({
             onPress={handleNo}
             ref={safeAnswerNode}
             style={[
-              looks.answer,
+              styles.answer,
               answerLook,
               ringLook,
               {
@@ -381,7 +381,7 @@ function pickQuestion(isAsking: boolean, question: string): string {
   return ''
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   aboveNeighbors: {
     zIndex: 1,
   },

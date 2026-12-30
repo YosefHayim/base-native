@@ -147,7 +147,7 @@ export function LockedButton() {
   }
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <StatusButton
         disabled={isLocked}
         disabledReason={copy.lockedReason}
@@ -185,7 +185,7 @@ export function CartButtons() {
   }
 
   return (
-    <View style={looks.column}>
+    <View style={styles.column}>
       <CountButton
         count={count}
         entrance="none"
@@ -206,7 +206,7 @@ export function CartButtons() {
 
 const ANSWER_MILLISECONDS = 1600
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   column: {
     alignItems: 'center',
     gap: 24,

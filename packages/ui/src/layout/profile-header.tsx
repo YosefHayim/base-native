@@ -2,7 +2,7 @@ import { type ReactNode, useContext, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -123,7 +123,7 @@ export function ProfileHeader({
   entrance,
 }: ProfileHeaderProps) {
   const words = useWords('profileHeader', englishWords, passedWords)
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const [currentState, setCurrentState] = useOwnValue(value, defaultValue)
   const [hasMoved, setHasMoved] = useState(false)
   const [hasToWait, setHasToWait] = useState(false)
@@ -136,7 +136,7 @@ export function ProfileHeader({
   const shownDetail = detail != null && (
     <Text
       numberOfLines={1}
-      style={[looks.detail, state == null && looks.detailBesideTitle]}
+      style={[styles.detail, state == null && styles.detailBesideTitle]}
     >
       {detail}
     </Text>
@@ -188,10 +188,10 @@ export function ProfileHeader({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.header, style]}>
+    <Entrance preset={entrance} style={styles.fill}>
+      <View style={[styles.header, style]}>
         {state != null && (
-          <View style={looks.firstLine}>
+          <View style={styles.firstLine}>
             <StateMenu
               actions={actions}
               label={words.stateAt(state.label, place + 1, states.length)}
@@ -205,14 +205,14 @@ export function ProfileHeader({
           </View>
         )}
 
-        <View style={[looks.secondLine, state != null && looks.wrappingLine]}>
-          <View style={looks.words}>
-            <Text accessibilityRole="header" style={looks.title}>
+        <View style={[styles.secondLine, state != null && styles.wrappingLine]}>
+          <View style={styles.words}>
+            <Text accessibilityRole="header" style={styles.title}>
               {title}
             </Text>
 
             {description != null && (
-              <Text style={looks.description}>{description}</Text>
+              <Text style={styles.description}>{description}</Text>
             )}
           </View>
 
@@ -237,7 +237,7 @@ export function ProfileHeader({
         </View>
 
         {problem != null && (
-          <Text style={looks.problem}>{problem.message}</Text>
+          <Text style={styles.problem}>{problem.message}</Text>
         )}
 
         <Announcement words={spokenWords} />
@@ -254,15 +254,15 @@ function StateMenu({
   actions,
   onChoose,
 }: StateMenuProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <DropdownMenu entrance="none" style={looks.menu}>
-      <DropdownMenuTrigger label={label} style={looks.state}>
+    <DropdownMenu entrance="none" style={styles.menu}>
+      <DropdownMenuTrigger label={label} style={styles.state}>
         <Track place={place} stepCount={states.length} />
 
         <CrossFade name={state.id}>
-          <Text numberOfLines={1} style={looks.stateLabel}>
+          <Text numberOfLines={1} style={styles.stateLabel}>
             {state.label}
           </Text>
         </CrossFade>
@@ -275,7 +275,7 @@ function StateMenu({
         />
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent style={looks.panel}>
+      <DropdownMenuContent style={styles.panel}>
         {states.map(function toRow(otherState, stepPlace) {
           return (
             <StateRow
@@ -303,28 +303,28 @@ function NextStep({
   stateId: string
   children: ReactNode
 }) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <CrossFade name={stateId} style={looks.next}>
-      <View style={looks.nextPlace}>{children}</View>
+    <CrossFade name={stateId} style={styles.next}>
+      <View style={styles.nextPlace}>{children}</View>
     </CrossFade>
   )
 }
 
 function Track({ stepCount, place }: TrackProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const lineEnd = useSpring(readTrackEnd(place, TRACK), 'front')
   const steps = Array.from(Array.from({ length: stepCount }).keys())
 
   return (
-    <View aria-hidden={true} style={looks.track}>
+    <View aria-hidden={true} style={styles.track}>
       {steps.map(function toStep(stepPlace) {
         const width = readStepFill(lineEnd, stepPlace, TRACK)
 
         return (
-          <View key={stepPlace} style={looks.step}>
-            <View style={[looks.stepFill, { width }]} />
+          <View key={stepPlace} style={styles.step}>
+            <View style={[styles.stepFill, { width }]} />
           </View>
         )
       })}
@@ -333,7 +333,7 @@ function Track({ stepCount, place }: TrackProps) {
 }
 
 function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const closeMenu = useContext(SharedCloseMenu)
   const isNow = stepPlace == place
 
@@ -350,24 +350,24 @@ function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
       isChosen={isNow}
       onPress={chooseState}
       role="menuitemradio"
-      style={looks.stateRow}
+      style={styles.stateRow}
     >
       <View
         aria-hidden={true}
-        style={[looks.rowStep, stepPlace <= place && looks.rowStepReached]}
+        style={[styles.rowStep, stepPlace <= place && styles.rowStepReached]}
       />
 
-      <View style={looks.rowWords}>
-        <Text style={[looks.rowLabel, isNow && looks.rowLabelNow]}>
+      <View style={styles.rowWords}>
+        <Text style={[styles.rowLabel, isNow && styles.rowLabelNow]}>
           {state.label}
         </Text>
 
         {state.description != null && (
-          <Text style={looks.rowDescription}>{state.description}</Text>
+          <Text style={styles.rowDescription}>{state.description}</Text>
         )}
       </View>
 
-      <View style={looks.rowMark}>
+      <View style={styles.rowMark}>
         {isNow && <Icon height={16} name="check" width={16} />}
       </View>
     </PanelRow>
@@ -375,7 +375,7 @@ function StateRow({ state, stepPlace, place, onChoose }: StateRowProps) {
 }
 
 function ActionRows({ actions }: ActionRowsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
 
   return actions.map(function toRow(action) {
@@ -394,23 +394,23 @@ function ActionRows({ actions }: ActionRowsProps) {
 
     return (
       <DropdownMenuItem key={id} onPress={onPress}>
-        <View style={looks.actionMark}>
+        <View style={styles.actionMark}>
           {icon != null && (
             <Icon color={ink} height={16} name={icon} width={16} />
           )}
         </View>
-        <Text style={[looks.rowLabel, { color: ink }]}>{label}</Text>
+        <Text style={[styles.rowLabel, { color: ink }]}>{label}</Text>
       </DropdownMenuItem>
     )
   })
 }
 
 function MoreActions({ actions, label }: MoreActionsProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   return (
-    <DropdownMenu entrance="none" style={looks.menu}>
-      <DropdownMenuTrigger label={label} style={looks.more}>
+    <DropdownMenu entrance="none" style={styles.menu}>
+      <DropdownMenuTrigger label={label} style={styles.more}>
         <Icon height={20} name="ellipsis" width={20} />
       </DropdownMenuTrigger>
 
@@ -433,8 +433,8 @@ const DOUBLE_PRESS_WITHIN = 400
 const WORDS_COMFORT_WIDTH = 124
 const PANEL_WIDTH = 248
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     fill: {
       width: '100%',
     },
@@ -585,7 +585,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

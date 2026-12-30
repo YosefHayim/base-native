@@ -75,7 +75,7 @@ function showSize(example: SizeExample) {
       name={example.name}
       span="quarter"
     >
-      <View style={looks.pair}>
+      <View style={styles.pair}>
         <Button
           entrance="none"
           label={example.wordLabel}
@@ -232,7 +232,7 @@ export function ButtonExamples() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   pair: {
     flexDirection: 'row',
     alignItems: 'center',

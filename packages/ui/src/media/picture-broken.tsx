@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon } from '../icons/icon'
 import { Text } from '../words-and-labels/text'
 import type { PictureSize } from './picture-rules'
@@ -25,7 +25,7 @@ export function BrokenPicture({
   onTryAgain,
 }: BrokenPictureProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const spokenButton = words.tryAgainNamed.replace('{label}', label)
   const hasRoomForWords =
     box.width >= ROOM_FOR_WORDS.width && box.height >= ROOM_FOR_WORDS.height
@@ -40,7 +40,7 @@ export function BrokenPicture({
         disabled={retrying}
         hitSlop={readTouchMargin(box)}
         onPress={onTryAgain}
-        style={[looks.face, retrying && looks.retrying]}
+        style={[styles.face, retrying && styles.retrying]}
       >
         <Icon
           color={design.mutedForeground}
@@ -53,18 +53,18 @@ export function BrokenPicture({
   }
 
   return (
-    <View style={[looks.face, looks.roomyFace]}>
+    <View style={[styles.face, styles.roomyFace]}>
       {box.height >= ROOM_FOR_SIGN && (
         <BrokenSign ink={design.mutedForeground} />
       )}
 
-      <View style={looks.words}>
+      <View style={styles.words}>
         {label != '' && (
-          <Text numberOfLines={2} style={looks.label}>
+          <Text numberOfLines={2} style={styles.label}>
             {label}
           </Text>
         )}
-        <Text numberOfLines={1} style={looks.line}>
+        <Text numberOfLines={1} style={styles.line}>
           {words.broken}
         </Text>
       </View>
@@ -121,8 +121,8 @@ function readTouchMargin(box: PictureSize): number {
   return Math.max((LEAST_TOUCH_SIDE - shorterSide) / 2, 0)
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     face: {
       position: 'absolute',
       top: 0,
@@ -159,7 +159,7 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

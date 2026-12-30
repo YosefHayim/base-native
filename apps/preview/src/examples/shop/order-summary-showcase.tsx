@@ -84,8 +84,8 @@ export function OrderSummaryShowcase() {
         />
       </OrderSummary>
 
-      <View style={looks.delivery}>
-        <Text style={looks.question}>{copy.deliveryLabel}</Text>
+      <View style={styles.delivery}>
+        <Text style={styles.question}>{copy.deliveryLabel}</Text>
         <ToggleGroup
           entrance="none"
           size="sm"
@@ -112,7 +112,7 @@ export function OrderSummaryShowcase() {
   )
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   delivery: {
     flexDirection: 'row',
     flexWrap: 'wrap',

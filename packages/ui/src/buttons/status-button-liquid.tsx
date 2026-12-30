@@ -9,7 +9,7 @@ import {
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -114,7 +114,7 @@ export function StatusLiquid({ children, ...press }: PressMovementProps) {
       style={[plate.look, isMoving && emptyLook]}
     >
       {isMoving && (
-        <View aria-hidden={true} pointerEvents="none" style={looks.whole}>
+        <View aria-hidden={true} pointerEvents="none" style={styles.whole}>
           <LiquidPlate
             body={body}
             borderColor={plate.borderColor}
@@ -134,18 +134,18 @@ export function StatusLiquid({ children, ...press }: PressMovementProps) {
         </View>
       )}
 
-      <View style={[looks.label, isMoving && labelLook]}>{children}</View>
+      <View style={[styles.label, isMoving && labelLook]}>{children}</View>
 
       {showsStatus && (
         <View
           aria-hidden={true}
           pointerEvents="none"
-          style={[looks.whole, { transform: [{ translateX: sideways }] }]}
+          style={[styles.whole, { transform: [{ translateX: sideways }] }]}
         >
           {(status == 'loading' || statusPose.springs.ring.at > 0.01) && (
             <View
               style={[
-                looks.middle,
+                styles.middle,
                 { opacity: keepShare(statusPose.springs.ring.at) },
               ]}
             >
@@ -195,7 +195,7 @@ interface AnswerFaceProps {
 // The sign stands in the middle of the round body and moves aside as it opens.
 // A button too narrow for the word shows the sign alone.
 function AnswerFace({ answer, pose, body, box, ink, word }: AnswerFaceProps) {
-  const themedLooks = useLooks(describeLooks)
+  const themedLooks = useStyles(createStyles)
   const isRightToLeft = useRightToLeft()
   const wordNode = useRef<ComponentRef<typeof View>>(null)
   const [wordWidth, setWordWidth] = useState(0)
@@ -227,7 +227,7 @@ function AnswerFace({ answer, pose, body, box, ink, word }: AnswerFaceProps) {
   }
 
   return (
-    <View style={[looks.middle, { gap, opacity: keepShare(shown) }]}>
+    <View style={[styles.middle, { gap, opacity: keepShare(shown) }]}>
       <View style={{ transform: [{ translateX: wayFromMiddle }] }}>
         {answer == 'done' && (
           <CheckSign color={ink} drawnShare={springs.line.at} side={side} />
@@ -238,7 +238,7 @@ function AnswerFace({ answer, pose, body, box, ink, word }: AnswerFaceProps) {
       <View
         ref={wordNode}
         style={[
-          hasWord == false && looks.unseenWord,
+          hasWord == false && styles.unseenWord,
           hasWord && { opacity: readRoomForWords(body, box) },
         ]}
       >
@@ -344,7 +344,7 @@ const CHECK_LENGTH = 17
 const SMALLEST_SIGN = 14
 const WORD_MARGIN = 6
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     position: 'absolute',
     top: 0,
@@ -373,7 +373,7 @@ const looks = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const themedLooks = StyleSheet.create({
     word: {
       fontSize: design.labelSize,
@@ -384,4 +384,4 @@ function describeLooks(design: Design) {
   return themedLooks
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

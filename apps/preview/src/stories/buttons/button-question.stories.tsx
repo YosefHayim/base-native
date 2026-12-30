@@ -16,7 +16,7 @@ const recordPress = fn()
 
 const DELETE_WORDS = { yes: copy.deleteYes, no: copy.deleteNo }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   stage: {
     gap: 80,
     alignItems: 'flex-start',
@@ -162,7 +162,7 @@ function RecycledRow() {
   }
 
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <ConfirmButton
         disabled={change == 'disabled'}
         label={label}
@@ -220,7 +220,7 @@ export const QuestionEndsWhenTheButtonDoesSomethingElse: Story = {
 
 function AskBesideOtherThings() {
   return (
-    <View style={looks.stage}>
+    <View style={styles.stage}>
       <ConfirmButton
         label={copy.deleteLabel}
         onPress={recordPress}

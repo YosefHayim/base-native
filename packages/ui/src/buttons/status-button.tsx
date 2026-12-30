@@ -190,7 +190,7 @@ export function StatusButton({
   }
 
   return (
-    <View style={[style, note != null && looks.aboveNeighbors]}>
+    <View style={[style, note != null && styles.aboveNeighbors]}>
       <SharedButtonStatus
         value={{
           status: plateStatus,
@@ -250,7 +250,7 @@ function readStatusWords(
 
 const REFUSAL_MILLISECONDS = 2400
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   aboveNeighbors: {
     zIndex: 1,
   },

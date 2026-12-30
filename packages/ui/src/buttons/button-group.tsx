@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { type ButtonSize, readButtonHeight } from './button'
@@ -45,16 +45,16 @@ interface ButtonGroupSeparatorProps {
   style?: StyleProp<ViewStyle>
 }
 
-type ButtonGroupDirection = Looks['groupHorizontal'] | Looks['groupVertical']
+type ButtonGroupDirection = Styles['groupHorizontal'] | Styles['groupVertical']
 
 type ButtonGroupSeparatorAxis =
-  Looks['separatorVertical'] | Looks['separatorHorizontal']
+  Styles['separatorVertical'] | Styles['separatorHorizontal']
 
 function ButtonGroupTextChild({ children }: ButtonGroupTextChildProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
 
   if (typeof children == 'string') {
-    return <Text style={looks.label}>{children}</Text>
+    return <Text style={styles.label}>{children}</Text>
   }
 
   return children
@@ -66,9 +66,9 @@ export function ButtonGroup({
   style,
   entrance,
 }: ButtonGroupProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
-  const chosenDirection = pickButtonGroupDirection(orientation, looks)
+  const chosenDirection = pickButtonGroupDirection(orientation, styles)
   const childList = Children.toArray(children)
 
   // Any other control draws its own border, so it would sit inside a second one.
@@ -88,7 +88,7 @@ export function ButtonGroup({
 
     const previousChild = childList[position - 1]
     const needsOwnRule = position > 0 && isSeparator(previousChild) == false
-    const ruleLook = pickOwnRule(orientation, needsOwnRule, looks)
+    const ruleLook = pickOwnRule(orientation, needsOwnRule, styles)
     const childKey = readChildKey(child, position)
 
     const joint = {
@@ -99,7 +99,7 @@ export function ButtonGroup({
     }
 
     return (
-      <View key={childKey} style={[looks.cell, ruleLook]}>
+      <View key={childKey} style={[styles.cell, ruleLook]}>
         <SharedButtonJoint value={joint}>{child}</SharedButtonJoint>
       </View>
     )
@@ -107,7 +107,7 @@ export function ButtonGroup({
 
   return (
     <Entrance preset={entrance}>
-      <View style={[looks.group, chosenDirection, style]}>
+      <View style={[styles.group, chosenDirection, style]}>
         {joinedChildren}
       </View>
     </Entrance>
@@ -155,27 +155,27 @@ function readChildKey(child: ReactNode, position: number) {
 function pickOwnRule(
   orientation: ButtonGroupOrientation,
   needsOwnRule: boolean,
-  looks: Looks,
+  styles: Styles,
 ): StyleProp<ViewStyle> {
   if (needsOwnRule == false) {
     return null
   }
 
   if (orientation == 'vertical') {
-    return looks.ruleAbove
+    return styles.ruleAbove
   }
 
-  return looks.ruleBefore
+  return styles.ruleBefore
 }
 
 export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const joint = useContext(SharedButtonJoint)
-  const joinedLook = pickJoinedText(joint, looks, design)
+  const joinedLook = pickJoinedText(joint, styles, design)
 
   return (
-    <View style={[looks.row, joinedLook, style]}>
+    <View style={[styles.row, joinedLook, style]}>
       <ButtonGroupTextChild>{children}</ButtonGroupTextChild>
     </View>
   )
@@ -183,7 +183,7 @@ export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
 
 function pickJoinedText(
   joint: ButtonJoint | null,
-  looks: Looks,
+  styles: Styles,
   design: Design,
 ): StyleProp<ViewStyle> {
   if (joint == null) {
@@ -200,23 +200,23 @@ function pickJoinedText(
     return [partSize, joinedLook]
   }
 
-  return [looks.joinedRow, partSize, joinedLook]
+  return [styles.joinedRow, partSize, joinedLook]
 }
 
 export function ButtonGroupSeparator({
   orientation = 'vertical',
   style,
 }: ButtonGroupSeparatorProps) {
-  const looks = useLooks(describeLooks)
-  const chosenAxis = pickButtonGroupSeparatorAxis(orientation, looks)
+  const styles = useStyles(createStyles)
+  const chosenAxis = pickButtonGroupSeparatorAxis(orientation, styles)
 
-  return <View style={[looks.separator, chosenAxis, style]} />
+  return <View style={[styles.separator, chosenAxis, style]} />
 }
 
 const RULE_THICKNESS = 1
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     group: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
@@ -273,35 +273,35 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-type Looks = ReturnType<typeof describeLooks>
+type Styles = ReturnType<typeof createStyles>
 
 function pickButtonGroupDirection(
   orientation: ButtonGroupOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ButtonGroupDirection {
   switch (orientation) {
     case 'horizontal':
-      return looks.groupHorizontal
+      return styles.groupHorizontal
 
     case 'vertical':
-      return looks.groupVertical
+      return styles.groupVertical
   }
 }
 
 function pickButtonGroupSeparatorAxis(
   orientation: ButtonGroupOrientation,
-  looks: Looks,
+  styles: Styles,
 ): ButtonGroupSeparatorAxis {
   switch (orientation) {
     case 'horizontal':
-      return looks.separatorHorizontal
+      return styles.separatorHorizontal
 
     case 'vertical':
-      return looks.separatorVertical
+      return styles.separatorVertical
   }
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -82,7 +82,7 @@ export function News() {
             kind="email"
             label={news.field}
             placeholder={news.placeholder}
-            style={looks.field}
+            style={styles.field}
             value={email}
             onChangeText={changeEmail}
           />
@@ -120,7 +120,7 @@ function pickButtonStatus(newsState: NewsState) {
   return 'idle'
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   field: {
     flex: 1,
   },

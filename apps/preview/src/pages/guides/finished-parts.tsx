@@ -107,7 +107,7 @@ export function FinishedPaywall() {
   }
 
   return (
-    <Sheet style={looks.tall}>
+    <Sheet style={styles.tall}>
       <ChoiceCardGroup
         choices={plans}
         label={words.plan}
@@ -142,7 +142,7 @@ function Sheet({ style, children }: PropsWithChildren<SheetProps>) {
   return (
     <View
       style={[
-        looks.sheet,
+        styles.sheet,
         { backgroundColor: background, borderColor: border },
         style,
       ]}
@@ -155,10 +155,10 @@ function Sheet({ style, children }: PropsWithChildren<SheetProps>) {
 function SheetLabel({ children }: PropsWithChildren) {
   const { foreground } = useDesign()
 
-  return <Text style={[looks.label, { color: foreground }]}>{children}</Text>
+  return <Text style={[styles.label, { color: foreground }]}>{children}</Text>
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   sheet: {
     gap: 14,
     padding: 20,

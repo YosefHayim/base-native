@@ -21,7 +21,7 @@ const recordStatus = fn()
 
 const TURN_BACK_TIME = { timeout: 4000 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   start: {
     alignItems: 'flex-start',
   },
@@ -298,7 +298,7 @@ export const ClassicButtonKeepsItsPlateWhileItWorks: Story = {
 function askFromRightToLeft() {
   return (
     <DirectionProvider direction="rtl">
-      <View style={looks.start}>
+      <View style={styles.start}>
         <ConfirmButton
           label={copy.deleteLabel}
           question={copy.deleteQuestion}
@@ -387,7 +387,7 @@ export const EscapeTakesTheQuestionBack: Story = {
 
 function showInATightCard() {
   return (
-    <View style={looks.tightCard} testID="card">
+    <View style={styles.tightCard} testID="card">
       <StatusButton
         disabled
         disabledReason={copy.lockedReason}
@@ -523,7 +523,7 @@ export const FailureStaysWithItsReasonUntilTheNextTry: Story = {
 
 function showSameWidth() {
   return (
-    <View style={looks.start}>
+    <View style={styles.start}>
       <Button entrance="none" label={copy.payLabel} />
       <StatusButton entrance="none" label={copy.payLabel} status="loading" />
       <StatusButton entrance="none" label={copy.payLabel} status="failed" />
@@ -581,7 +581,7 @@ const Tilt: NonNullable<ButtonProps['movement']> = function Tilt({
     <View
       style={[
         plate.look,
-        isPressed && [plate.pressedLook, looks.tilted],
+        isPressed && [plate.pressedLook, styles.tilted],
         isDisabled && plate.disabledLook,
       ]}
       testID={TILT}

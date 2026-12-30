@@ -97,10 +97,10 @@ export function LiquidPlate({
         {isPlateSeen && (
           <View
             style={[
-              looks.part,
+              styles.part,
               place,
               { backgroundColor: plateColor },
-              borderColor != null && [looks.lined, { borderColor }],
+              borderColor != null && [styles.lined, { borderColor }],
             ]}
           >
             {isDraining && width > 0 && drain.fill > 0.005 && (
@@ -116,7 +116,7 @@ export function LiquidPlate({
         {isCoverSeen && (
           <View
             style={[
-              looks.part,
+              styles.part,
               place,
               { backgroundColor: cover.color, opacity: cover.opacity },
             ]}
@@ -208,7 +208,7 @@ export function LiquidPicture({
     // The box holds the place, because a drawing on the web always takes `start`
     // for the left side.
     <View
-      style={[looks.part, { top: -ROOM_AROUND, start: start - ROOM_AROUND }]}
+      style={[styles.part, { top: -ROOM_AROUND, start: start - ROOM_AROUND }]}
     >
       <Svg
         height={pictureHeight}
@@ -223,7 +223,7 @@ export function LiquidPicture({
 
 const ROOM_AROUND = 24
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   part: {
     position: 'absolute',
     overflow: 'hidden',

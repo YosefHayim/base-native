@@ -48,7 +48,7 @@ export function Liquid({ children, ...press }: PressMovementProps) {
       style={[plate.look, isMoving && emptyLook]}
     >
       {isMoving && (
-        <View aria-hidden={true} pointerEvents="none" style={looks.whole}>
+        <View aria-hidden={true} pointerEvents="none" style={styles.whole}>
           <LiquidPlate
             body={body}
             borderColor={plate.borderColor}
@@ -64,7 +64,7 @@ export function Liquid({ children, ...press }: PressMovementProps) {
         </View>
       )}
 
-      <View style={[looks.label, isMoving && labelLook]}>{children}</View>
+      <View style={[styles.label, isMoving && labelLook]}>{children}</View>
     </View>
   )
 }
@@ -175,7 +175,7 @@ export function findDent({
   })
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     position: 'absolute',
     top: 0,

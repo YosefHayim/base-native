@@ -8,7 +8,7 @@ import {
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import {
   drawNeck,
@@ -156,7 +156,7 @@ export function AnswerWords({
   onMeasure,
 }: AnswerWordsProps) {
   const design = useDesign()
-  const themedLooks = useLooks(describeLooks)
+  const themedLooks = useStyles(createStyles)
   const { width: screenWidth } = useWindowDimensions()
   const isRightToLeft = useRightToLeft()
   const yesNode = useRef<ComponentRef<typeof View>>(null)
@@ -227,11 +227,11 @@ export function AnswerWords({
     <View
       aria-hidden={true}
       pointerEvents="none"
-      style={[looks.whole, isMeasured == false && looks.roomToMeasure]}
+      style={[styles.whole, isMeasured == false && styles.roomToMeasure]}
     >
       <View
         ref={yesNode}
-        style={[looks.answer, row, yesPlace, { opacity: yesOpacity }]}
+        style={[styles.answer, row, yesPlace, { opacity: yesOpacity }]}
       >
         {icon}
         <Text numberOfLines={1} style={[themedLooks.words, { color: yesInk }]}>
@@ -241,7 +241,7 @@ export function AnswerWords({
 
       <View
         ref={noNode}
-        style={[looks.answer, row, noPlace, { opacity: noOpacity }]}
+        style={[styles.answer, row, noPlace, { opacity: noOpacity }]}
       >
         {icon != null && (
           <KeepSign color={design.secondaryForeground} side={signSide} />
@@ -301,7 +301,7 @@ const SMALLEST_ANSWER = 44
 const SMALLEST_SIGN = 14
 const SCREEN_MARGIN = 8
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   whole: {
     position: 'absolute',
     top: 0,
@@ -324,7 +324,7 @@ const looks = StyleSheet.create({
   },
 })
 
-function describeLooks(design: Design) {
+function createStyles(design: Design) {
   const themedLooks = StyleSheet.create({
     words: {
       fontSize: design.labelSize,
@@ -335,4 +335,4 @@ function describeLooks(design: Design) {
   return themedLooks
 }
 
-prepareLooks(describeLooks)
+prepareStyles(createStyles)

@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
-import { prepareLooks, useDesign, useLooks } from '../design/design-provider'
+import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -204,7 +204,7 @@ export function Button({
   onPressIn,
   ...pressableProps
 }: ButtonProps) {
-  const looks = useLooks(describeLooks)
+  const styles = useStyles(createStyles)
   const design = useDesign()
   const plate = useButtonPlate({ variant, size })
   const Movement = usePressMovement({ movement, variant })
@@ -276,11 +276,11 @@ export function Button({
   function pickStillLook(state: PressState): StyleProp<ViewStyle> {
     return [
       plate.look,
-      isGivingWay(state) && [plate.pressedLook, looks.pressed],
-      isDisabled && looks.disabled,
+      isGivingWay(state) && [plate.pressedLook, styles.pressed],
+      isDisabled && styles.disabled,
       joint != null && [
         readJoinedLook(joint, design),
-        looks.joined,
+        styles.joined,
         // The group's outline takes one pixel above and one below.
         { height: plate.height - 2, outlineColor: plate.labelColor },
       ],
@@ -297,19 +297,19 @@ export function Button({
     }
 
     return [
-      looks.outside,
+      styles.outside,
       { width: plate.width },
-      isDisabled && isIconOnly && looks.disabled,
+      isDisabled && isIconOnly && styles.disabled,
       ringLook,
     ]
   }
 
   function pickLabelLook({ pressed }: PressState): StyleProp<TextStyle> {
     return [
-      looks.label,
+      styles.label,
       { color: plate.labelColor },
-      losesItsColor && looks.drainedLabel,
-      pressed && variant == 'link' && looks.linkLabelPressed,
+      losesItsColor && styles.drainedLabel,
+      pressed && variant == 'link' && styles.linkLabelPressed,
     ]
   }
 
@@ -326,8 +326,8 @@ export function Button({
 
       return (
         <View>
-          <View style={looks.hiddenIcon}>{icon}</View>
-          <View style={looks.lock}>
+          <View style={styles.hiddenIcon}>{icon}</View>
+          <View style={styles.lock}>
             <LockSign color={lockColor} buttonHeight={plate.height} />
           </View>
         </View>
@@ -335,7 +335,7 @@ export function Button({
     }
 
     if (losesItsColor) {
-      return <View style={looks.disabled}>{icon}</View>
+      return <View style={styles.disabled}>{icon}</View>
     }
 
     return icon
@@ -357,7 +357,7 @@ export function Button({
     }
 
     return (
-      <View style={looks.iconAndLabel}>
+      <View style={styles.iconAndLabel}>
         {showIcon()}
         {shownLabel}
       </View>
@@ -473,9 +473,9 @@ export function useButtonPlate({
   size = 'md',
 }: PlateChoice): ButtonPlate {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
-  const colors = useLooks(describeVariants)[variant]
-  const numbers = useLooks(describeSizes)[size]
+  const styles = useStyles(createStyles)
+  const colors = useStyles(describeVariants)[variant]
+  const numbers = useStyles(describeSizes)[size]
   const { borderColor, color, disabledColor, pressedColor } = colors
 
   return {
@@ -483,10 +483,10 @@ export function useButtonPlate({
     ...numbers,
     corner: design.radiusMedium,
     look: [
-      looks.plate,
+      styles.plate,
       numbers,
       { backgroundColor: color },
-      borderColor != null && [looks.lined, { borderColor }],
+      borderColor != null && [styles.lined, { borderColor }],
     ],
     pressedLook: { backgroundColor: pressedColor },
     disabledLook: { backgroundColor: disabledColor },
@@ -547,8 +547,8 @@ export function readTouchMargin(buttonHeight: number) {
   return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
     plate: {
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
@@ -598,10 +598,10 @@ function describeLooks(design: Design) {
     },
   })
 
-  return looks
+  return styles
 }
 
-prepareLooks(describeLooks)
-prepareLooks(describeVariants)
-prepareLooks(describeSizes)
+prepareStyles(createStyles)
+prepareStyles(describeVariants)
+prepareStyles(describeSizes)
 joinableControls.add(Button)

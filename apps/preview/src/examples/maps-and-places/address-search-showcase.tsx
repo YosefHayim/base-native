@@ -51,7 +51,7 @@ export function AddressSearchShowcase() {
       <UseMyLocation reason={copy.placeReason} />
 
       <AddressSearch
-        attribution={<Text style={looks.quiet}>{copy.attribution}</Text>}
+        attribution={<Text style={styles.quiet}>{copy.attribution}</Text>}
         entrance="none"
         label={copy.sampleLabel}
         value={address}
@@ -59,7 +59,7 @@ export function AddressSearchShowcase() {
         onValueChange={setAddress}
       />
 
-      {address == null && <Text style={looks.quiet}>{copy.showcaseTry}</Text>}
+      {address == null && <Text style={styles.quiet}>{copy.showcaseTry}</Text>}
 
       {address != null && (
         <StatusButton
@@ -85,7 +85,7 @@ function isFinishedAddress(address: Address | null): boolean {
   return listMissingParts(address, AMERICAN_ADDRESS_FIELDS).length == 0
 }
 
-const looks = StyleSheet.create({
+const styles = StyleSheet.create({
   quiet: {
     marginTop: 8,
     color: design.mutedForeground,
