@@ -170,11 +170,11 @@ function Brand({ row }: { row: PriceRow }) {
 }
 
 const widths = {
-  name: { width: 230 },
-  price: { width: 100 },
-  pays: { width: 180 },
-  holds: { width: 220 },
-  later: { width: 180 },
-  openSource: { width: 130 },
+  name: { width: 228 },
+  price: { width: 92 },
+  pays: { width: 166 },
+  holds: { width: 206 },
+  later: { width: 166 },
+  openSource: { width: 136 },
   narrowName: { width: NAMES_WIDTH },
 }

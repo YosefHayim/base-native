@@ -68,17 +68,23 @@ export function Metal({
   const sheenMiddle = middle - light * radius * 1.6
   const pourId = `turning-medal-pour-${id}`
   const glintId = `turning-medal-glint-${id}`
-  const isPouring = pouredShare < 1
+  // The new metal runs in from one rim to past the other.
+  const pourPlace = pouredShare * 2.6 - 1.3
 
-  // The new metal runs in behind the band of light, and both lean the same way.
-  let bandPlace = readGlintPlace(degrees)
+  // The band of light leads the new metal, and both lean the same way.
+  let glintPlace = readGlintPlace(degrees)
+  let showsGlint = hasGlint && Math.abs(glintPlace) < 1.3
+  let coveredMetal = metal
 
-  if (isPouring) {
-    bandPlace = pouredShare * 2.6 - 1.3
+  if (pouredShare < 1) {
+    glintPlace = pourPlace
+    showsGlint = true
+    coveredMetal = underMetal
   }
 
-  const showsBand = isPouring || (hasGlint && Math.abs(bandPlace) < 1.3)
-  const bandOffset = bandPlace * radius
+  // Both layers are always drawn and only change how much is seen. A layer added
+  // later would ask for a paint name that a page built ahead of time lacks.
+  const glintOpacity = Number(showsGlint)
 
   return (
     <Svg height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
@@ -108,7 +114,7 @@ export function Metal({
         <LinearGradient
           gradientUnits="userSpaceOnUse"
           id={pourId}
-          {...readBand(middle, bandOffset, 1)}
+          {...readBand(middle, pourPlace * radius, 1)}
         >
           <Stop offset={0} stopColor={metal} stopOpacity={1} />
           <Stop offset={1} stopColor={metal} stopOpacity={0} />
@@ -117,7 +123,7 @@ export function Metal({
         <LinearGradient
           gradientUnits="userSpaceOnUse"
           id={glintId}
-          {...readBand(middle, bandOffset, radius * 0.32)}
+          {...readBand(middle, glintPlace * radius, radius * 0.32)}
         >
           <Stop offset={0} stopColor={LIGHT} stopOpacity={0} />
           <Stop offset={0.5} stopColor={LIGHT} stopOpacity={0.85} />
@@ -131,11 +137,8 @@ export function Metal({
       </Defs>
 
       <G clipPath={`url(#${bodyId})`}>
-        <Rect fill={underMetal} height={size} width={size} />
-        {isPouring && (
-          <Rect fill={`url(#${pourId})`} height={size} width={size} />
-        )}
-        {isPouring == false && <Rect fill={metal} height={size} width={size} />}
+        <Rect fill={coveredMetal} height={size} width={size} />
+        <Rect fill={`url(#${pourId})`} height={size} width={size} />
         <Rect fill={`url(#${edgeId})`} height={size} width={size} />
         <Path
           d={drawNotches(size)}
@@ -148,21 +151,18 @@ export function Metal({
       <G
         transform={`translate(${middle + shift} ${middle}) scale(${widthShare} 1)`}
       >
-        {isPouring && <Circle fill={underMetal} r={radius} />}
-        {isPouring && (
-          <G
-            transform={`scale(${1 / widthShare} 1) translate(${-middle - shift} ${-middle})`}
-          >
-            <Ellipse
-              cx={middle + shift}
-              cy={middle}
-              fill={`url(#${pourId})`}
-              rx={across}
-              ry={radius}
-            />
-          </G>
-        )}
-        {isPouring == false && <Circle fill={metal} r={radius} />}
+        <Circle fill={coveredMetal} r={radius} />
+        <G
+          transform={`scale(${1 / widthShare} 1) translate(${-middle - shift} ${-middle})`}
+        >
+          <Ellipse
+            cx={middle + shift}
+            cy={middle}
+            fill={`url(#${pourId})`}
+            rx={across}
+            ry={radius}
+          />
+        </G>
         {/* A face seen at a slant takes less light. */}
         <Circle fill={SHADE} fillOpacity={(1 - widthShare) * 0.35} r={radius} />
         <G
@@ -175,15 +175,14 @@ export function Metal({
             rx={across}
             ry={radius}
           />
-          {showsBand && (
-            <Ellipse
-              cx={middle + shift}
-              cy={middle}
-              fill={`url(#${glintId})`}
-              rx={across}
-              ry={radius}
-            />
-          )}
+          <Ellipse
+            cx={middle + shift}
+            cy={middle}
+            fill={`url(#${glintId})`}
+            fillOpacity={glintOpacity}
+            rx={across}
+            ry={radius}
+          />
         </G>
 
         <Circle
