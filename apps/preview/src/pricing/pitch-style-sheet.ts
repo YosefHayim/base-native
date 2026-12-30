@@ -3,7 +3,7 @@ const MOVE = 'cubic-bezier(.2,.85,.2,1)'
 // The sections under the row: words on one side, a working phone on the other.
 export const pitchStyleSheet = `
 .pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 88px;align-items:center;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:150px 40px 0}
-.pitch h2{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+.pitch-words>h2{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
 .pitch-words>p{max-width:480px;margin:18px 0 0;color:var(--tm-mutedForeground);font-size:19px;line-height:29px;text-wrap:pretty}
 .pitch-show{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
 .pitch-phone{width:300px;min-height:600px}
@@ -21,18 +21,18 @@ export const pitchStyleSheet = `
 #pricing-plain-inside>div{display:flex;justify-content:space-between;padding:20px 16px;border:1px solid #ddd;border-radius:8px;font-size:17px}
 #pricing-plain em{margin-top:14px;padding:16px;border-radius:8px;background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff;font-size:17px;font-style:normal;text-align:center}
 
-.pitch-choices fieldset{display:flex;flex-direction:column;gap:4px;margin:30px 0 0;padding:0;border:0}
-.pitch-choices button{display:block;min-height:52px;padding:12px 18px;border:0;border-radius:16px;background:none;color:var(--tm-foreground);font-family:inherit;text-align:start;cursor:pointer;transition:background .25s,box-shadow .25s,transform .25s ${MOVE}}
-.pitch-choices button:hover{transform:translateX(4px)}
-.pitch-choices button b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:26px}
-.pitch-choices button span{display:none;margin-top:2px;color:var(--tm-mutedForeground);font-size:15px;line-height:22px}
-.pitch-choices button[aria-pressed=true]{background:var(--tm-background);box-shadow:0 0 0 1px color-mix(in oklab,var(--tm-foreground) 8%,transparent),0 16px 34px -22px rgb(0 0 0/.35)}
-.pitch-choices button[aria-pressed=true] span{display:block}
+.pitch-words fieldset{display:flex;flex-direction:column;gap:4px;margin:30px 0 0;padding:0;border:0}
+.pitch-words fieldset button{display:block;min-height:52px;padding:12px 18px;border:0;border-radius:16px;background:none;color:var(--tm-foreground);font-family:inherit;text-align:start;cursor:pointer;transition:background .25s,box-shadow .25s,transform .25s ${MOVE}}
+.pitch-words fieldset button:hover{transform:translateX(4px)}
+.pitch-words fieldset b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:26px}
+.pitch-words fieldset span{display:none;margin-top:2px;color:var(--tm-mutedForeground);font-size:15px;line-height:22px}
+.pitch-words fieldset button[aria-pressed=true]{background:var(--tm-background);box-shadow:0 0 0 1px color-mix(in oklab,var(--tm-foreground) 8%,transparent),0 16px 34px -22px rgb(0 0 0/.35)}
+.pitch-words fieldset button[aria-pressed=true] span{display:block}
 .pitch-choices .pitch-screen{animation:pitch-arrive .45s ${MOVE}}
 @keyframes pitch-arrive{from{opacity:0;transform:translateY(14px)}}
 #pricing-hand>.pitch-show{order:-1}
 
-#pricing-assemble small{display:block;margin:34px 0 12px;color:var(--tm-mutedForeground);font-size:14px}
+#pricing-assemble .pitch-words>small{display:block;margin:34px 0 12px;color:var(--tm-mutedForeground);font-size:14px}
 #pricing-assemble .pitch-show>p{width:300px;margin:0;color:var(--tm-mutedForeground);font-size:14px;line-height:20px;text-align:center}
 #pricing-assistant{align-items:start}
 #pricing-amount{flex-wrap:wrap}
@@ -72,6 +72,6 @@ export const pitchStyleSheet = `
 }
 @media (prefers-reduced-motion: reduce){
 .pitch-choices .pitch-screen{animation:none}
-.pitch-choices button{transition:none}
+.pitch-words fieldset button{transition:none}
 }
 `
