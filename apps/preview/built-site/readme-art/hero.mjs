@@ -1,355 +1,350 @@
 import { createLettering } from './lettering.mjs'
 import {
   BRANDS,
+  INK,
   MARK_DOT,
   MARK_SHAPE,
-  THEMES,
+  SOFT,
   writeMovement,
   writePicture,
 } from './look.mjs'
-import { drawButton, drawCard, drawMarkArrow, drawSwitch } from './parts.mjs'
+import {
+  drawBall,
+  drawCoin,
+  drawDrop,
+  drawKey,
+  drawSlider,
+  drawTicket,
+  drawToggle,
+  KEY,
+  place,
+  SLIDER,
+  TOGGLE,
+} from './objects.mjs'
+import { drawShadow, drawStage, writeMaterials } from './stage.mjs'
 
 const LOOP_SECONDS = 14
+const BALL_RADIUS = 34
 
 export const HERO_LAYOUTS = {
   wide: {
     width: 1200,
-    height: 600,
-    mark: { x: 64, y: 60, size: 56 },
-    headline: {
-      x: 64,
-      y: 208,
-      size: 56,
-      lineHeight: 64,
-      lines: ['React Native', 'components made', 'to be touched'],
-    },
-    promise: { x: 64, y: 424, size: 21 },
-    command: { x: 64, y: 486, width: 330 },
-    button: { x: 590, y: 116, width: 262, height: 66 },
-    slider: { x: 590, y: 224, width: 262, height: 68 },
-    settings: { x: 590, y: 334, width: 262, height: 150 },
-    ticket: { x: 884, y: 76, width: 252 },
+    height: 680,
+    floor: 500,
+    mark: { x: 60, y: 54, size: 44 },
+    headline: { x: 60, y: 170, size: 46 },
+    coin: { x: 772, y: 112, radius: 146 },
+    key: { x: 456, y: 366, scale: 1.14 },
+    slider: { x: 340, y: 598, scale: 1.24 },
+    toggle: { x: 790, y: 564, scale: 1.08 },
+    ticket: { x: 1012, y: 356, scale: 1.2 },
   },
   phone: {
     width: 600,
-    height: 1110,
-    mark: { x: 40, y: 40, size: 60 },
-    headline: {
-      x: 40,
-      y: 180,
-      size: 60,
-      lineHeight: 68,
-      lines: ['React Native', 'components made', 'to be touched'],
-    },
-    promise: { x: 40, y: 376, size: 25 },
-    command: null,
-    button: { x: 40, y: 468, width: 520, height: 76 },
-    slider: { x: 40, y: 568, width: 520, height: 76 },
-    settings: { x: 40, y: 668, width: 244, height: 374 },
-    ticket: { x: 308, y: 668, width: 252 },
+    height: 1120,
+    floor: 900,
+    mark: { x: 40, y: 42, size: 52 },
+    headline: { x: 40, y: 178, size: 44 },
+    coin: { x: 540, y: 372, radius: 112 },
+    key: { x: 222, y: 448, scale: 1 },
+    slider: { x: 300, y: 1028, scale: 1.2 },
+    toggle: { x: 148, y: 720, scale: 1.02 },
+    ticket: { x: 430, y: 726, scale: 0.98 },
   },
 }
 
-function writeMark({ lettering, mark, theme }) {
+function writeWords({ lettering, layout, componentCount }) {
+  const { mark, headline } = layout
   const scale = mark.size / 72
-  const shape = `<path transform="translate(${mark.x - 14 * scale} ${mark.y - 14 * scale}) scale(${scale})" d="${MARK_SHAPE}" fill="${theme.ink}" stroke="${theme.ink}" stroke-width="12" stroke-linejoin="round"/>`
+  const shape = `<path transform="translate(${mark.x - 14 * scale} ${mark.y - 14 * scale}) scale(${scale})" d="${MARK_SHAPE}" fill="${INK}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>`
   const name = lettering.write('touchmade', {
-    x: mark.x + mark.size + 16,
-    y: mark.y + mark.size * 0.78,
-    size: mark.size * 0.72,
+    x: mark.x + mark.size + 14,
+    y: mark.y + mark.size * 0.8,
+    size: mark.size * 0.76,
     weight: 'bold',
-    fill: `fill="${theme.ink}"`,
+    fill: `fill="${INK}"`,
+  })
+  const lines = ['React Native components', 'made to be touched'].map(
+    function writeLine(line, position) {
+      return lettering.write(line, {
+        x: headline.x,
+        y: headline.y + position * headline.size * 1.16,
+        size: headline.size,
+        weight: 'bold',
+        fill: `fill="${INK}"`,
+      })
+    },
+  )
+  const count = lettering.write(`${componentCount} of them, free for Expo`, {
+    x: headline.x,
+    y: headline.y + headline.size * 2.2,
+    size: 22,
+    fill: `fill="${SOFT}"`,
   })
 
-  return shape + name
+  return shape + name + lines.join('') + count
 }
 
-function writeWords({ lettering, layout, theme, componentCount }) {
-  const { headline, promise, command } = layout
-  const lines = headline.lines.map(function writeLine(line, position) {
-    return lettering.write(line, {
-      x: headline.x,
-      y: headline.y + position * headline.lineHeight,
-      size: headline.size,
-      weight: 'bold',
-      fill: `fill="${theme.ink}"`,
-    })
-  })
-  const sentences = [
-    `${componentCount} components and screens for Expo,`,
-    'free and yours to change.',
-  ].map(function writeSentence(sentence, position) {
-    return lettering.write(sentence, {
-      x: promise.x,
-      y: promise.y + position * promise.size * 1.45,
-      size: promise.size,
-      fill: `fill="${theme.soft}"`,
-    })
-  })
-  let pill = ''
-
-  if (command != null) {
-    const text = lettering.write('npx touchmade@latest init', {
-      x: command.x + 22,
-      y: command.y + 33,
-      size: 19,
-      fill: `fill="${theme.ink}"`,
-    })
-    pill = drawCard({ ...command, height: 52, theme, radius: 12 }) + text
-  }
-
-  return lines.join('') + sentences.join('') + pill
-}
-
-function writeSlider({ lettering, slider, theme }) {
-  const { x, y, width, height } = slider
-  const knob = height - 12
-  const middle = x + width / 2 + knob / 2
-  const baseline = y + height / 2 + 7
-  const ask = lettering.write('Slide to pay €48', {
-    x: middle,
-    y: baseline,
-    size: 19,
-    weight: 'bold',
-    fill: `fill="${theme.ink}"`,
-    align: 'middle',
-  })
-  const paid = lettering.write('Paid, thank you', {
-    x: x + width / 2 - knob / 2,
-    y: baseline,
-    size: 19,
-    weight: 'bold',
-    fill: `fill="${theme.ink}"`,
-    align: 'middle',
-  })
-
-  return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="18" fill="${theme.track}"/><g class="ask">${ask}</g><g class="paid" opacity="0">${paid}</g><g class="knob"><rect class="brand" x="${x + 6}" y="${y + 6}" width="${knob}" height="${knob}" rx="13"/>${drawMarkArrow({ x: x + 6 + knob / 2, y: y + height / 2 })}</g>`
-}
-
-function writeSettings({ lettering, settings, theme }) {
-  const { x, y, width } = settings
-  const settingsRows = [
-    { label: 'Violet brand', isOn: false },
-    { label: 'Reminders', isOn: true },
-    { label: 'Face ID', isOn: true },
-    { label: 'Offline', isOn: false },
-    { label: 'Sounds', isOn: true },
-  ]
-  const rowsThatFit = settingsRows.slice(0, Math.floor(settings.height / 72))
-  const rows = rowsThatFit.map(function writeRow({ label, isOn }, position) {
-    const top = y + 26 + position * 68
-    const words = lettering.write(label, {
-      x: x + 22,
-      y: top + 21,
-      size: 19,
-      fill: `fill="${theme.ink}"`,
-    })
-    const divider = `<path d="M${x + 22} ${top - 19}H${x + width - 22}" stroke="${theme.edge}"/>`
-    const toggle = drawSwitch({ x: x + width - 70, y: top, theme, isOn })
-
-    if (position == 0) {
-      return words + toggle
-    }
-
-    return divider + words + toggle
-  })
-  const flicked = `<g class="flicked" opacity="0">${drawSwitch({ x: x + width - 70, y: y + 26, theme, isOn: true })}</g>`
-
-  return drawCard({ ...settings, theme }) + rows.join('') + flicked
-}
-
-function writeTicket({ lettering, ticket, theme }) {
-  const { x, y, width } = ticket
-  const ink = `fill="${theme.ink}"`
-  const soft = `fill="${theme.soft}"`
-  const curtains = [0, 1, 2].map(function drawCurtain(position) {
-    const left = x + 26 + position * 68
-
-    const folds = [8, 20, 32, 44, 56].map(function drawFold(offset) {
-      return `<path d="M${left + offset} ${y + 70}v96" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>`
-    })
-
-    return `<path class="brand" opacity="${0.95 - position * 0.2}" d="M${left} ${y + 62}q32 18 64 0v100q-32 22 -64 0z"/>${folds.join('')}`
-  })
-  const top =
-    drawCard({ x, y, width, height: 270, theme }) +
-    lettering.write('Cinema Aurora', {
-      x: x + 22,
-      y: y + 36,
-      size: 15,
-      weight: 'bold',
-      fill: ink,
-    }) +
-    curtains.join('') +
-    lettering.write('The Long Thaw', {
-      x: x + 22,
-      y: y + 222,
-      size: 24,
-      weight: 'bold',
-      fill: ink,
-    }) +
-    lettering.write('Fri 12 March, 20:30', {
-      x: x + 22,
-      y: y + 249,
-      size: 15,
-      fill: soft,
-    })
-  const stub =
-    drawCard({ x, y: y + 276, width, height: 98, theme }) +
-    `<path d="M${x + 16} ${y + 276}H${x + width - 16}" stroke="${theme.soft}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 10"/>` +
-    lettering.write('Seat', { x: x + 22, y: y + 308, size: 14, fill: soft }) +
-    lettering.write('F7', {
-      x: x + 22,
-      y: y + 352,
-      size: 40,
-      weight: 'bold',
-      fill: ink,
-    }) +
-    lettering.write('Screen 2', {
-      x: x + width - 22,
-      y: y + 348,
-      size: 15,
-      fill: soft,
-      align: 'end',
-    })
-
-  return `${top}<g class="stub">${stub}</g>`
-}
-
+// Where the ball touches each object, on the picture.
 function listTouchPoints(layout) {
-  const { mark, button, slider, settings, ticket } = layout
-  const scale = mark.size / 72
-  const knobX = slider.x + slider.height / 2
+  const { mark, key, slider, toggle, ticket } = layout
+  const markScale = mark.size / 72
+  const sliderStart = -SLIDER.width / 2 + SLIDER.height / 2
 
   return {
     home: {
-      x: mark.x + (MARK_DOT.x - 14) * scale,
-      y: mark.y + (MARK_DOT.y - 14) * scale,
-      radius: MARK_DOT.radius * scale,
+      x: mark.x + (MARK_DOT.x - 14) * markScale,
+      y: mark.y + (MARK_DOT.y - 14) * markScale,
+      scale: (MARK_DOT.radius * markScale) / BALL_RADIUS,
     },
-    button: {
-      x: button.x + button.width * 0.7,
-      y: button.y + button.height / 2,
+    key: { x: key.x + 118 * key.scale, y: key.y - 26 },
+    knob: { x: slider.x + sliderStart * slider.scale, y: slider.y - 12 },
+    end: { x: slider.x - sliderStart * slider.scale, y: slider.y - 12 },
+    stub: { x: ticket.x + 34, y: ticket.y + 108 * ticket.scale },
+    torn: { x: ticket.x + 60, y: ticket.y + 148 * ticket.scale },
+    toggle: {
+      x: toggle.x + (-TOGGLE.width / 2 + TOGGLE.height / 2) * toggle.scale,
+      y: toggle.y - 16,
     },
-    knob: { x: knobX, y: slider.y + slider.height / 2 },
-    end: {
-      x: slider.x + slider.width - slider.height / 2,
-      y: slider.y + slider.height / 2,
+    switched: {
+      x:
+        toggle.x +
+        (-TOGGLE.width / 2 + TOGGLE.height / 2 + TOGGLE.travel) * toggle.scale,
+      y: toggle.y - 16,
     },
-    stub: { x: ticket.x + ticket.width / 2, y: ticket.y + 325 },
-    torn: { x: ticket.x + ticket.width / 2 + 14, y: ticket.y + 385 },
-    toggle: { x: settings.x + settings.width - 46, y: settings.y + 40 },
   }
 }
 
-function writeMovements(layout) {
-  const points = listTouchPoints(layout)
+function writeFlight(points) {
   const { home } = points
-  const fingerSize = 23 / home.radius
 
-  function at(point, size = fingerSize) {
-    return `transform:translate(${point.x}px,${point.y}px) scale(${size})`
+  function at(point, scale = 1) {
+    return `transform:translate(${point.x}px,${point.y}px) scale(${scale})`
   }
 
-  const pressed = fingerSize * 0.72
-  const travel = layout.slider.width - layout.slider.height
-  const { button } = layout
-  const buttonMiddle = `${button.x + button.width / 2}px ${button.y + button.height / 2}px`
+  // The highest point of a hop between two places.
+  function over(from, to) {
+    const x = (from.x + to.x) / 2
+    const y = Math.max(60, Math.min(from.y, to.y) - 130)
+
+    return at({ x, y }, 1.18)
+  }
+
+  return [
+    [0, at(home, home.scale)],
+    [5, at(home, home.scale)],
+    [8, over(home, points.key)],
+    [12, at(points.key)],
+    [14, at({ x: points.key.x, y: points.key.y + 30 })],
+    [20, at({ x: points.key.x, y: points.key.y + 30 })],
+    [22, at(points.key)],
+    [25, over(points.key, points.knob)],
+    [29, at(points.knob)],
+    [31, at(points.knob)],
+    [43, at(points.end)],
+    [46, over(points.end, points.stub)],
+    [50, at(points.stub)],
+    [52, at(points.stub)],
+    [58, at(points.torn)],
+    [61, over(points.torn, points.toggle)],
+    [66, at(points.toggle)],
+    [68, at(points.toggle)],
+    [72, at(points.switched)],
+    [76, at(points.switched)],
+    [81, over(points.switched, home)],
+    [86, at(home, home.scale)],
+    [100, at(home, home.scale)],
+  ]
+}
+
+function writeSquash() {
+  const round = 'transform:scale(1,1)'
+  const flat = 'transform:scale(1.28,.72)'
+  const landings = [12, 29, 50, 66, 86]
+  const stops = [[0, round]]
+
+  for (const landing of landings) {
+    stops.push(
+      [landing - 2, 'transform:scale(.88,1.14)'],
+      [landing + 0.6, flat],
+      [landing + 2.4, round],
+    )
+  }
+
+  stops.push([100, round])
+
+  return stops
+}
+
+// The new color reaches the objects one after the other, from the switch.
+function writeColorChange(reachedAt) {
+  return [
+    [0, `fill:${BRANDS.blue}`],
+    [reachedAt, `fill:${BRANDS.blue}`],
+    [reachedAt + 3, `fill:${BRANDS.violet}`],
+    [93, `fill:${BRANDS.violet}`],
+    [98, `fill:${BRANDS.blue}`],
+    [100, `fill:${BRANDS.blue}`],
+  ]
+}
+
+// [percent, value] pairs, written into one css property.
+function writeSteps(property, steps) {
+  return steps.map(function writeStep([percent, value]) {
+    return [percent, `${property}:${value}`]
+  })
+}
+
+function writeDropMovements({ side, start, fall }) {
+  return {
+    [`drop${side}`]: [
+      [0, 'transform:translateY(0) scale(.2);opacity:0'],
+      [start, 'transform:translateY(0) scale(.2);opacity:0'],
+      [start + 6, 'transform:translateY(16px) scale(1.15,1.3);opacity:1'],
+      [start + 12, `transform:translateY(${fall - 8}px) scale(1);opacity:1`],
+      [start + 13, `transform:translateY(${fall}px) scale(1.5,.2);opacity:0`],
+      [100, `transform:translateY(${fall}px) scale(.2);opacity:0`],
+    ],
+    [`puddle${side}`]: writeSteps('opacity', [
+      [0, 0],
+      [start + 12, 0],
+      [start + 14, 0.85],
+      [86, 0.85],
+      [95, 0],
+      [100, 0],
+    ]),
+  }
+}
+
+function writeMovements({ layout, points, fall }) {
+  const { coin, toggle } = layout
+  const travel = SLIDER.width - SLIDER.height
   const movements = {
-    finger: [
-      [0, at(home, 1)],
-      [6, at(home, 1)],
-      [13, at(points.button)],
-      [15, at(points.button, pressed)],
-      [20, at(points.button, pressed)],
-      [22, at(points.button)],
-      [29, at(points.knob)],
-      [31, at(points.knob, pressed)],
-      [44, at(points.end, pressed)],
-      [46, at(points.end)],
-      [53, at(points.stub)],
-      [55, at(points.stub, pressed)],
-      [62, at(points.torn, pressed)],
-      [64, at(points.torn)],
-      [70, at(points.toggle)],
-      [72, at(points.toggle, pressed)],
-      [74, at(points.toggle)],
-      [84, at(home, 1)],
-      [100, at(home, 1)],
+    fly: writeFlight(points),
+    squash: writeSquash(),
+    ballShadow: writeSteps('opacity', [
+      [0, 0],
+      [8, 1],
+      [81, 1],
+      [86, 0],
+      [100, 0],
+    ]),
+    keyFace: writeSteps('transform', [
+      [0, 'translateY(0)'],
+      [12, 'translateY(0)'],
+      [14, 'translateY(30px)'],
+      [20, 'translateY(30px)'],
+      [22.5, 'translateY(-7px)'],
+      [24.5, 'translateY(3px)'],
+      [26, 'translateY(0)'],
+      [100, 'translateY(0)'],
+    ]),
+    ...writeDropMovements({ side: 'Left', start: 15, fall }),
+    ...writeDropMovements({ side: 'Right', start: 20, fall }),
+    knob: writeSteps('transform', [
+      [0, 'translateX(0)'],
+      [31, 'translateX(0)'],
+      [43, `translateX(${travel}px)`],
+      [91, `translateX(${travel}px)`],
+      [97, 'translateX(0)'],
+      [100, 'translateX(0)'],
+    ]),
+    ask: writeSteps('opacity', [
+      [0, 1],
+      [32, 1],
+      [37, 0],
+      [93, 0],
+      [96, 1],
+      [100, 1],
+    ]),
+    paid: writeSteps('opacity', [
+      [0, 0],
+      [40, 0],
+      [44, 1],
+      [91, 1],
+      [94, 0],
+      [100, 0],
+    ]),
+    stub: writeSteps('transform', [
+      [0, 'translate(0,0) rotate(0deg)'],
+      [52, 'translate(0,0) rotate(0deg)'],
+      [55, 'translate(8px,12px) rotate(5deg)'],
+      [60, 'translate(30px,48px) rotate(16deg)'],
+      [62, 'translate(30px,38px) rotate(11deg)'],
+      [64, 'translate(30px,44px) rotate(13deg)'],
+      [91, 'translate(30px,44px) rotate(13deg)'],
+      [98, 'translate(0,0) rotate(0deg)'],
+      [100, 'translate(0,0) rotate(0deg)'],
+    ]),
+    seam: writeSteps('opacity', [
+      [0, 1],
+      [52, 1],
+      [53, 0],
+      [97, 0],
+      [98, 1],
+      [100, 1],
+    ]),
+    stubShadow: writeSteps('opacity', [
+      [0, 0],
+      [53, 0],
+      [60, 1],
+      [91, 1],
+      [97, 0],
+      [100, 0],
+    ]),
+    thumb: writeSteps('transform', [
+      [0, 'translateX(0)'],
+      [68, 'translateX(0)'],
+      [72, `translateX(${TOGGLE.travel}px)`],
+      [92, `translateX(${TOGGLE.travel}px)`],
+      [97, 'translateX(0)'],
+      [100, 'translateX(0)'],
+    ]),
+    lit: writeSteps('opacity', [
+      [0, 0],
+      [68, 0],
+      [72, 1],
+      [92, 1],
+      [97, 0],
+      [100, 0],
+    ]),
+    wave: [
+      [0, 'transform:scale(0);opacity:0'],
+      [70, 'transform:scale(0);opacity:0'],
+      [72, 'transform:scale(.1);opacity:1'],
+      [84, 'transform:scale(1);opacity:0'],
+      [100, 'transform:scale(1);opacity:0'],
     ],
-    halo: [
-      [0, 'opacity:0'],
-      [6, 'opacity:0'],
-      [13, 'opacity:1'],
-      [76, 'opacity:1'],
-      [84, 'opacity:0'],
-      [100, 'opacity:0'],
-    ],
-    press: [
-      [0, 'transform:scale(1)'],
-      [13, 'transform:scale(1)'],
-      [15, 'transform:scale(.94)'],
-      [20, 'transform:scale(.94)'],
-      [23, 'transform:scale(1.02)'],
-      [26, 'transform:scale(1)'],
-      [100, 'transform:scale(1)'],
-    ],
-    surge: [
-      [0, 'transform:translateY(0)'],
-      [14, 'transform:translateY(0)'],
-      [19, `transform:translateY(-${button.height * 0.7}px)`],
-      [30, 'transform:translateY(0)'],
-      [100, 'transform:translateY(0)'],
-    ],
-    knob: [
-      [0, 'transform:translateX(0)'],
-      [31, 'transform:translateX(0)'],
-      [44, `transform:translateX(${travel}px)`],
-      [92, `transform:translateX(${travel}px)`],
-      [96, 'transform:translateX(0)'],
-      [100, 'transform:translateX(0)'],
-    ],
-    ask: [
-      [0, 'opacity:1'],
-      [32, 'opacity:1'],
-      [38, 'opacity:0'],
-      [95, 'opacity:0'],
-      [99, 'opacity:1'],
-      [100, 'opacity:1'],
-    ],
-    paid: [
-      [0, 'opacity:0'],
-      [43, 'opacity:0'],
-      [46, 'opacity:1'],
-      [91, 'opacity:1'],
-      [93, 'opacity:0'],
-      [100, 'opacity:0'],
-    ],
-    stub: [
-      [0, 'transform:translate(0,0) rotate(0deg)'],
-      [55, 'transform:translate(0,0) rotate(0deg)'],
-      [62, 'transform:translate(14px,60px) rotate(7deg)'],
-      [66, 'transform:translate(10px,44px) rotate(5deg)'],
-      [90, 'transform:translate(10px,44px) rotate(5deg)'],
-      [96, 'transform:translate(0,0) rotate(0deg)'],
-      [100, 'transform:translate(0,0) rotate(0deg)'],
-    ],
-    flicked: [
-      [0, 'opacity:0'],
-      [71, 'opacity:0'],
-      [73, 'opacity:1'],
-      [92, 'opacity:1'],
-      [95, 'opacity:0'],
-      [100, 'opacity:0'],
-    ],
-    brand: [
-      [0, `fill:${BRANDS.blue}`],
-      [71, `fill:${BRANDS.blue}`],
-      [76, `fill:${BRANDS.violet}`],
-      [92, `fill:${BRANDS.violet}`],
-      [97, `fill:${BRANDS.blue}`],
-      [100, `fill:${BRANDS.blue}`],
-    ],
+    relit: writeSteps('opacity', [
+      [0, 0],
+      [71, 0],
+      [80, 1],
+      [93, 1],
+      [98, 0],
+      [100, 0],
+    ]),
+    brandNear: writeColorChange(72),
+    brandMid: writeColorChange(75),
+    brandFar: writeColorChange(78),
+    coin: writeSteps('transform', [
+      [0, 'scaleX(1)'],
+      [34, 'scaleX(1)'],
+      [42, 'scaleX(.08)'],
+      [50, 'scaleX(1)'],
+      [76, 'scaleX(1)'],
+      [81, 'scaleX(.08)'],
+      [86, 'scaleX(1)'],
+      [100, 'scaleX(1)'],
+    ]),
+    glint: writeSteps('transform', [
+      [0, `translateX(${-coin.radius * 2.4}px)`],
+      [8, `translateX(${-coin.radius * 2.4}px)`],
+      [24, `translateX(${coin.radius * 2.4}px)`],
+      [73, `translateX(${coin.radius * 2.4}px)`],
+      [74, `translateX(${-coin.radius * 2.4}px)`],
+      [90, `translateX(${coin.radius * 2.4}px)`],
+      [100, `translateX(${coin.radius * 2.4}px)`],
+    ]),
   }
   const written = Object.entries(movements).map(function writeOne([
     name,
@@ -357,48 +352,60 @@ function writeMovements(layout) {
   ]) {
     return writeMovement(name, { seconds: LOOP_SECONDS, stops })
   })
-  const ticket = layout.ticket
-  const stubMiddle = `${ticket.x + ticket.width / 2}px ${ticket.y + 325}px`
+  const { home } = points
+  const styles = [
+    `.brandNear,.brandMid,.brandFar{fill:${BRANDS.blue}}`,
+    `.fly{transform:translate(${home.x}px,${home.y}px) scale(${home.scale})}`,
+    `.squash{transform-origin:0 ${BALL_RADIUS}px}`,
+    `.stub{transform-origin:0 70px}`,
+    `.wave{transform-origin:${toggle.x}px ${toggle.y}px;opacity:0}`,
+  ]
 
-  return {
-    points,
-    styles: `.brand{fill:${BRANDS.blue}}.finger{transform:translate(${home.x}px,${home.y}px)}.halo{opacity:0}.press{transform-origin:${buttonMiddle}}.stub{transform-origin:${stubMiddle}}`,
-    movements: `.waves{animation:roll 3s linear infinite}@keyframes roll{to{transform:translateX(120px)}}${written.join('')}`,
-  }
+  return { styles: styles.join(''), movements: written.join('') }
 }
 
-export function drawHero({ themeName, layoutName, componentCount }) {
-  const theme = THEMES[themeName]
+export function drawHero({ layoutName, componentCount }) {
   const layout = HERO_LAYOUTS[layoutName]
-  const { width, height, button, slider, settings, ticket } = layout
+  const { width, height, floor, coin, key, slider, toggle, ticket } = layout
   const lettering = createLettering()
-  const { points, styles, movements } = writeMovements(layout)
-  const buttonDrawing = drawButton({
-    lettering,
-    ...button,
-    label: 'Continue',
+  const points = listTouchPoints(layout)
+  const lip = (KEY.height / 2 + KEY.depth) * key.scale
+  const fall = 56
+  const { styles, movements } = writeMovements({ layout, points, fall })
+  const drops = [
+    { side: 'Left', x: -104 },
+    { side: 'Right', x: 76 },
+  ].map(function drawOneDrop({ side, x }) {
+    const drop = drawDrop({ brand: 'brandNear', fall, side })
+
+    return place({ x: key.x + x * key.scale, y: key.y + lip }, drop)
   })
-  const glowX = ticket.x + ticket.width / 4
-  const drawing = [
-    `<rect width="${width}" height="${height}" rx="28" fill="${theme.stage}"/>`,
-    `<radialGradient id="light"><stop offset="0" stop-color="${BRANDS.violet}" stop-opacity="${theme.glow}"/><stop offset="1" stop-color="${BRANDS.violet}" stop-opacity="0"/></radialGradient>`,
-    `<ellipse cx="${glowX - 60}" cy="${ticket.y + 160}" rx="${Math.min(420, width - glowX + 60)}" ry="${Math.min(320, ticket.y + 160)}" fill="url(#light)"/>`,
-    writeMark({ lettering, mark: layout.mark, theme }),
-    writeWords({ lettering, layout, theme, componentCount }),
-    `<g class="press">${buttonDrawing}</g>`,
-    writeSlider({ lettering, slider, theme }),
-    writeSettings({ lettering, settings, theme }),
-    writeTicket({ lettering, ticket, theme }),
-    `<g class="finger"><circle class="halo" r="${points.home.radius * 1.7}" fill="${theme.ink}" fill-opacity=".14" stroke="#fff" stroke-opacity=".7" stroke-width="${points.home.radius / 9}"/><circle r="${points.home.radius}" fill="${theme.ink}"/></g>`,
+  const ball = `<g class="fly"><g class="ballShadow" opacity="0">${drawShadow({ x: 18, y: 46, width: 46, height: 20 })}</g><g class="squash">${drawBall({ radius: BALL_RADIUS })}</g></g>`
+  const scene = [
+    drawStage({
+      width,
+      height,
+      floor,
+      otherLights: [{ light: 'violetLight', className: 'relit' }],
+    }),
+    place(coin, drawCoin({ brand: 'brandFar', radius: coin.radius })),
+    writeWords({ lettering, layout, componentCount }),
+    place(key, drawKey({ lettering, brand: 'brandNear', label: 'Continue' })),
+    drops.join(''),
+    place(slider, drawSlider({ lettering, brand: 'brandMid' })),
+    place(toggle, drawToggle({ brand: 'brandNear' })),
+    place(ticket, drawTicket({ lettering, brand: 'brandMid' })),
+    `<circle class="wave" cx="${toggle.x}" cy="${toggle.y}" r="${width * 0.8}" fill="url(#violetLight)"/>`,
+    ball,
   ].join('')
 
   return writePicture({
     width,
     height,
-    title: `Touchmade: ${componentCount} React Native components. The dot of its mark presses a button, slides to pay, tears a ticket and changes the brand color`,
+    title: `Touchmade: ${componentCount} React Native components. The dot of its mark presses a key, slides to pay, tears a ticket and flips the switch that changes the brand color`,
     styles,
     movements,
-    shapes: lettering.writeShapes(),
-    drawing,
+    shapes: writeMaterials() + lettering.writeShapes(),
+    drawing: `<g clip-path="url(#stage)">${scene}</g>`,
   })
 }

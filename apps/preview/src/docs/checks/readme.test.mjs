@@ -43,7 +43,7 @@ function describeReadme() {
     const pictures = readAddressesAfter('touchmade/touchmade/raw/main/')
     const files = readAddressesAfter('touchmade/touchmade/blob/main/')
 
-    expect(pictures).toHaveLength(12)
+    expect(pictures).toHaveLength(4)
 
     for (const path of [...pictures, ...files]) {
       expect(existsSync(new URL(path, repositoryFolder)), path).toBe(true)

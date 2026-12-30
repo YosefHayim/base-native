@@ -1,13 +1,11 @@
 <p><a href="https://touchmade.dev">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-wide-dark.svg">
-    <img alt="React Native components made to be touched: the dot of the Touchmade mark presses a button, slides to pay, tears a ticket and changes the brand color" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-wide-light.svg">
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-phone.svg">
+    <img alt="React Native components made to be touched: the dot of the Touchmade mark presses a key, slides to pay, tears a ticket and changes the brand color" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-wide.svg">
   </picture>
 </a></p>
 
-Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens. It is for the moment when your app already works and you want it to feel as good as it behaves. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots, so people notice the care you put in even if they never say so.
+Touchmade is a library of 371 components for React Native and Expo, and 36 of them are whole app screens. Use it when your app works and you now want it to feel good too. The buttons give way under a thumb, a payment asks to be slid across, and a ticket tears along its dots.
 
 You can [press every component in your browser](https://touchmade.dev/components) before you install anything. When one belongs in your app, run these two commands in your Expo project:
 
@@ -20,25 +18,14 @@ npx touchmade@latest add button
 
 The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes a single file, `components/ui/button.tsx`, which is yours to read and change like anything else you wrote. The shared code behind it stays in the npm package `touchmade`, which the command installs for you, so your project stays tidy as you add more.
 
-<p><a href="https://touchmade.dev">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-wide-dark.svg">
-    <img alt="The command npx touchmade add button brings one file, button.tsx, and the button works in your app" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-file-wide-light.svg">
-  </picture>
-</a></p>
-
 ## One design for the whole app
 
-Choose your brand color, your corners and your spacing once, and every component follows, in light and in dark. That is why a screen you build on Friday still looks like it belongs to the one you built on Monday. The components also work in languages that are read from right to left.
+Choose your brand color, your corners and your spacing once, and every component follows, in light and in dark. A screen you add later matches the ones you already have. The components also work in languages that are read from right to left.
 
 <p><a href="https://touchmade.dev">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide-dark.svg">
-    <img alt="Switches, a progress bar and a button change together when the brand color changes" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide-light.svg">
+    <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-phone.svg">
+    <img alt="A key, a coin, a switch and a slider change together when the brand color changes" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/one-design-wide.svg">
   </picture>
 </a></p>
 

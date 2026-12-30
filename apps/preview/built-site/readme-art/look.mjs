@@ -1,31 +1,14 @@
-export const THEMES = {
-  light: {
-    stage: '#f4f4f5',
-    edge: '#e4e4e7',
-    card: '#ffffff',
-    track: '#e9e9ec',
-    ink: '#0b0b0d',
-    soft: '#5f5f68',
-    glow: '0.16',
-  },
-  dark: {
-    stage: '#090b0f',
-    edge: '#24262e',
-    card: '#17181e',
-    track: '#262830',
-    ink: '#fafafa',
-    soft: '#a1a1aa',
-    glow: '0.42',
-  },
-}
+// The stage of touchmade.dev is dark in both themes of GitHub, so every
+// picture has one look.
+export const INK = '#fafafa'
+export const SOFT = '#a3a3b2'
 
-// The brand colors of the dial on touchmade.dev.
 export const BRANDS = {
   blue: '#2a4ee0',
-  violet: '#6d28e0',
-  green: '#0f8a5f',
-  orange: '#c94a1c',
-  pink: '#d01c70',
+  violet: '#7c2ee8',
+  green: '#12a374',
+  orange: '#e05a28',
+  pink: '#e02880',
 }
 
 // The mark of Touchmade on a square of 100: the shape, and the dot it holds.

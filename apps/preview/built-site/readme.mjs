@@ -37,15 +37,12 @@ function readJson(path) {
 const PICTURES =
   'https://github.com/touchmade/touchmade/raw/main/.github/readme'
 
-// GitHub picks the drawing for the width and the theme of its reader. npm
-// shows the last one, the wide light drawing.
+// GitHub picks the drawing for the width of its reader. npm shows the wide one.
 function writePicture(name, description) {
   return `<p><a href="${WEBSITE}">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="${PICTURES}/${name}-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="${PICTURES}/${name}-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="${PICTURES}/${name}-wide-dark.svg">
-    <img alt="${description}" width="100%" src="${PICTURES}/${name}-wide-light.svg">
+    <source media="(max-width: 600px)" srcset="${PICTURES}/${name}-phone.svg">
+    <img alt="${description}" width="100%" src="${PICTURES}/${name}-wide.svg">
   </picture>
 </a></p>`
 }
@@ -127,15 +124,11 @@ export function writeReadme() {
   const words = {
     heroPicture: writePicture(
       'hero',
-      'React Native components made to be touched: the dot of the Touchmade mark presses a button, slides to pay, tears a ticket and changes the brand color',
-    ),
-    oneFilePicture: writePicture(
-      'one-file',
-      'The command npx touchmade add button brings one file, button.tsx, and the button works in your app',
+      'React Native components made to be touched: the dot of the Touchmade mark presses a key, slides to pay, tears a ticket and changes the brand color',
     ),
     oneDesignPicture: writePicture(
       'one-design',
-      'Switches, a progress bar and a button change together when the brand color changes',
+      'A key, a coin, a switch and a slider change together when the brand color changes',
     ),
     components: componentCount,
     screens: screenGroup.components.length,
