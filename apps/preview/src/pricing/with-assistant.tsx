@@ -35,7 +35,7 @@ export function WithAssistant() {
 
         <h3>{copy.promptTitle}</h3>
         <small>{copy.promptLine}</small>
-        <Bubble align="end">
+        <Bubble align="start">
           <BubbleContent>{copy.prompt}</BubbleContent>
         </Bubble>
       </div>

@@ -16,7 +16,7 @@ export function Assemble({ business }: { business: Business }) {
         <p>{copy.line}</p>
 
         <small>{copy.promptLine}</small>
-        <Bubble align="end">
+        <Bubble align="start">
           <BubbleContent>{copy.prompt}</BubbleContent>
         </Bubble>
       </div>

@@ -120,7 +120,7 @@ export function Stage({ own }: StageProps) {
       <header id="pricing-claim">
         <h1 dir="auto">{words.claim.replace('{count}', count)}</h1>
         <p dir="auto">
-          <span>{words.claimLine}</span>
+          <span>{words.claimLine.replace('{count}', count)}</span>
           <strong>{writeFacts(words.claimPrice)}</strong>
         </p>
       </header>

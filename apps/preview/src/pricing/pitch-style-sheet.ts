@@ -35,6 +35,11 @@ export const pitchStyleSheet = `
 #pricing-assemble small{display:block;margin:34px 0 12px;color:var(--tm-mutedForeground);font-size:14px}
 #pricing-assemble .pitch-show>p{width:300px;margin:0;color:var(--tm-mutedForeground);font-size:14px;line-height:20px;text-align:center}
 #pricing-assistant{align-items:start}
+#pricing-amount{flex-wrap:wrap}
+#pricing-amount>div{flex:1 0 180px}
+@media (width < 760px){
+#pricing-claim h1{font-size:28px}
+}
 #pricing-numbers{display:flex;gap:30px;margin:34px 0 44px;padding:0;list-style:none}
 #pricing-numbers li{flex:1}
 #pricing-numbers b{display:block;color:var(--ink);font-size:clamp(48px,5.4vw,76px);font-weight:600;letter-spacing:-.06em;line-height:1}
