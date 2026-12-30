@@ -161,14 +161,20 @@ test('every copied file the skill names is in the same folder of the kit', funct
     return path != ''
   })
 
-  // An import leaves out the ending, and a command doesn't.
+  // An import leaves out the ending, and a command doesn't. An app has a copied
+  // file without its folder, and app-design.tsx is written by init.
   const missingPaths = copiedPaths.filter(function isMissing(path) {
-    return ['', '.ts', '.tsx'].every(function isNoFile(ending) {
-      return existsSync(`${kitFolder}${path}${ending}`) == false
+    const isInItsFolder = ['', '.ts', '.tsx'].some(function isFile(ending) {
+      return existsSync(`${kitFolder}${path}${ending}`)
     })
+    const [name] = path.split('.')
+
+    return (
+      isInItsFolder == false && name != 'app-design' && isMissingInKit(name)
+    )
   })
 
-  expect(copiedPaths).toContain('design/design-provider')
+  expect(copiedPaths).toContain('button')
   expect(missingPaths).toEqual([])
 })
 
@@ -221,13 +227,24 @@ function listCodeFiles() {
   )
 }
 
+function listKitFolders() {
+  return readdirSync(kitFolder, { withFileTypes: true })
+    .filter(function isFolder(entry) {
+      return entry.isDirectory()
+    })
+    .map(function writePattern(entry) {
+      return `${kitFolder}${entry.name}/*`
+    })
+}
+
 function findTypeMistakes(codeFiles) {
   const { options } = ts.parseJsonConfigFileContent(
     {
       extends: 'expo/tsconfig.base',
       compilerOptions: {
         strict: true,
-        paths: { '@/components/ui/*': [`${kitFolder}*`] },
+        // An app has every copied file in one folder, the kit in many.
+        paths: { '@/components/ui/*': listKitFolders() },
       },
       files: [],
     },

@@ -89,11 +89,7 @@ async function followGuideUntilTheAppStarts() {
     env: readerSettings,
   })
 
-  const lastFolder = typeCommands([
-    guide.newCommand,
-    guide.needsCommand,
-    guide.addCommand,
-  ])
+  const lastFolder = typeCommands([guide.newCommand, guide.addCommand])
 
   writeFileSync(join(appFolder, guide.useFile), guide.useCode)
   startExpo(lastFolder)

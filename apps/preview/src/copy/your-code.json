@@ -2,30 +2,24 @@
   "title": "Your code and updates",
   "searchTitle": "Change and update copied React Native components",
   "searchDescription": "What npx touchmade add copies into your React Native project, how to change a component, and what an update does with a file you edited.",
-  "lead": "Every component is copied into your project, so the code is yours. This page shows where the files are, how to change them and how to update them without losing your changes.",
+  "lead": "A component is one file in your project. The rest of what it needs comes from the `touchmade` package. This page shows where the file is, how to change it and how to update without losing your changes.",
   "lands": {
     "title": "Files in your project",
     "lines": [
-      "`npx touchmade add button` creates `components/ui` in the folder you're in and puts {files} files there. One is the button. The others are small files it needs, like the text and the animations. Your next component uses the same ones. They're sorted into folders by what they're for, so all buttons are together and all charts are together.",
-      "You get the TypeScript source, not compiled or minified. Commit it with the rest of your code.",
-      "To use another folder, run `npx touchmade init --path src/design/kit` once. It saves the folder in `touchmade.json`, so every command finds it from anywhere in your app."
+      "`npx touchmade add button` writes one file, `components/ui/button.tsx`, or `src/components/ui/button.tsx` in an app with a `src` folder. The file is yours. Its other imports come from the `touchmade` package, which the command installs. `--no-install` skips that.",
+      "The file is TypeScript source, not compiled or minified. Commit it with the rest of your code. The shared parts, like the text and the animations, stay in the package and are updated through npm.",
+      "`npx touchmade init` saves the folder in `touchmade.json` and writes `app-design.tsx` with your app's design. For another folder, run `npx touchmade init --path src/design/kit`."
     ],
     "folder": "components/ui",
-    "yourFiles": "Files you'll open",
-    "smallFiles": "Shared files",
-    "mainFiles": [
-      "buttons/button.tsx",
-      "design/design.ts",
-      "design/design-provider.tsx",
-      "design/language.ts"
-    ],
-    "helperFiles": [
-      "words-and-labels/text.tsx",
-      "motion/entrance.tsx",
-      "device/announcement.tsx",
-      "hooks/use-reduced-motion.ts"
-    ],
-    "moreFiles": "and {count} more"
+    "yourFiles": "In your project",
+    "packageFiles": "From the package",
+    "mainFiles": ["button.tsx", "app-design.tsx"],
+    "packageImports": [
+      "touchmade/text",
+      "touchmade/entrance",
+      "touchmade/design-provider",
+      "touchmade/use-reduced-motion"
+    ]
   },
   "change": {
     "title": "Change a component",
@@ -44,13 +38,13 @@
       "app": {
         "label": "The whole app",
         "line": "Use the design. It sets colors, corners and spacing, so the buttons and the switch change together.",
-        "file": "src/app/_layout.tsx",
+        "file": "src/components/ui/app-design.tsx",
         "code": "const design = createDesign({\n  brand: '#0a7a4a',\n  corners: 'square',\n})"
       },
       "component": {
         "label": "Every button",
         "line": "Edit the file. The button is now 56 high, so both buttons grew and the switch stayed the same.",
-        "file": "components/ui/buttons/button.tsx",
+        "file": "components/ui/button.tsx",
         "code": "sizeMedium: {\n  height: 56,\n  paddingHorizontal: design.buttonPaddingHorizontal,\n},"
       }
     }
@@ -58,7 +52,7 @@
   "update": {
     "title": "Update a component",
     "lines": [
-      "Nothing in your app changes until you run the command. To get the new button, commit your work and run the same command with `@latest`."
+      "The shared parts update with the package: `npm install touchmade@latest`. Your copied file changes only when you run the command. To get the new button, commit your work and run the same command with `@latest`."
     ],
     "command": "npx touchmade@latest add button",
     "chooseLabel": "What the command does with a file",
@@ -66,17 +60,17 @@
       "missing": {
         "label": "New",
         "line": "If you don't have the file yet, the command writes it and prints its name.",
-        "output": "src/components/ui/buttons/button-status.tsx"
+        "output": "src/components/ui/button.tsx"
       },
       "changed": {
         "label": "Different",
         "line": "The file stays as it is. The command only sees that it's different. It can't tell if you changed it or if it comes from an older version, so you decide.",
-        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/buttons/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --overwrite\nTo see what is different: npx touchmade add button --diff"
+        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --overwrite\nTo see what is different: npx touchmade add button --diff"
       },
       "difference": {
         "label": "--diff",
         "line": "This shows the lines and writes nothing. Your lines are red and the new ones are green, so you can see if it's your change or ours.",
-        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/buttons/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {",
+        "output": "$ npx touchmade@latest add button --diff\n- is your line, + is the line of this version.\n\nsrc/components/ui/button.tsx\nfrom line 969\n        paddingHorizontal: design.buttonPaddingSmall,\n      },\n      sizeMedium: {",
         "removedLine": {
           "start": "-       height: ",
           "changedWord": "56",
@@ -91,30 +85,30 @@
       },
       "replace": {
         "label": "--overwrite",
-        "line": "This takes the new version of every file the component uses, including the ones you changed. Your last commit still has your lines.",
-        "output": "$ npx touchmade@latest add button --overwrite\nsrc/components/ui/buttons/button.tsx"
+        "line": "This takes the new version of the component's file, also if you changed it. Your last commit still has your lines.",
+        "output": "$ npx touchmade@latest add button --overwrite\nsrc/components/ui/button.tsx"
       }
     },
     "after": [
       "Then check `git diff`. Lines you had changed show in red. Put them back, or leave them out if you don't need them any more.",
-      "Components share files. If you add a new screen but keep shared files from an older version, TypeScript can say that a setting like `placement` doesn't exist. Run the command with `--overwrite` to fix it.",
-      "In version 3, all files were directly in `components/ui`. If you still have that version, run `npx touchmade@latest move` once before you add anything. It sorts the files into folders, keeps your changes and corrects the imports in your app."
+      "If you add a new component and the package is older than it, TypeScript can say that something doesn't exist. Run `npm install touchmade@latest`.",
+      "An app from version 4, with folders in `components/ui`, keeps working and keeps getting whole folders. To change over, save your own changes, delete the folder and add the components again. From version 3, run `npx touchmade@latest move` first."
     ],
     "link": "See what changed in each version"
   },
   "remove": {
     "title": "Remove a component",
     "lines": [
-      "Delete its file, then run TypeScript to see where it's still used. You can keep the small files next to it. Other components may need them, and files that nothing imports don't end up in your app."
+      "Delete its file, then run TypeScript to see where it's still used. Keep the `touchmade` package: your other components import from it."
     ],
     "command": "npx tsc --noEmit",
-    "after": "If you installed the `touchmade` package at some point, you can remove it too. Your copies don't need it."
+    "after": "A component you don't import doesn't end up in your app."
   },
   "package": {
-    "title": "Use it as a package instead",
+    "title": "Import a component without copying it",
     "lines": [
-      "Install it and import from `touchmade/button`. Updates then come through npm, but you can't change the files.",
-      "Use one way for the whole app. A copied button doesn't read a design that comes from the package, so half of your app would keep the old color."
+      "Install the package and import from `touchmade/button`. Updates come through npm, and there's no file of your own to change.",
+      "Copied files and the package share one design. Other components you add use your own copy of a button if you have one."
     ],
     "command": "npm install touchmade",
     "code": "import { Button } from 'touchmade/button'\nimport { DesignProvider } from 'touchmade/design-provider'"

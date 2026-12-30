@@ -46,10 +46,9 @@ export function OwnCode() {
     }
   }
 
-  const openPath = `${code.folder}/${facts.sourceFile}`
+  const openPath = `${code.folder}/${OPEN_FILE}`
   const folderLine = code.facts
     .replace('{folder}', code.folder)
-    .replace('{files}', String(facts.files))
     .replace('{kilobytes}', String(facts.kilobytes))
 
   return (

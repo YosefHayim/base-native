@@ -14,7 +14,7 @@ npx touchmade@latest init
 npx touchmade@latest add button
 ```
 
-The first command finds the folder of your code. The second one copies the button there, and from then on it is your own code. You can [try every component](https://touchmade.dev/components) in the browser first.
+The first command finds the folder of your code and writes your app's design to `components/ui/app-design.tsx`. The second one writes one file, `components/ui/button.tsx`, and that file is yours to change. What it imports comes from the npm package `touchmade`, which the command installs. You can [try every component](https://touchmade.dev/components) in the browser first.
 
 ## What is in it
 
@@ -75,30 +75,28 @@ All of them follow one design. You choose the color, the corners and the spacing
 Run these next to the `package.json` of your app. `init` finds the folder of your code, which is `src` in a new Expo app, and saves it. You can name several components in one command.
 
 ```bash
-npx expo install react-native-svg
 npx touchmade@latest init
 npx touchmade@latest add button card
 ```
 
-Then use them like any other file of yours. The design belongs around the whole app.
+Each command installs what its components need: the `touchmade` package, and `react-native-svg` only when a component draws with it. `--no-install` skips that. Then use the components like any other file of yours. The design belongs around the whole app.
 
 ```tsx
-import { Button } from './components/ui/buttons/button'
-import { createDesign } from './components/ui/design/design'
-import { DesignProvider } from './components/ui/design/design-provider'
-
-const design = createDesign({ brand: '#b4532a', corners: 'round' })
+import { AppDesign } from './components/ui/app-design'
+import { Button } from './components/ui/button'
 
 export function App() {
   return (
-    <DesignProvider design={design} colorMode="system">
+    <AppDesign>
       <Button label="Save changes" />
-    </DesignProvider>
+    </AppDesign>
   )
 }
 ```
 
-The same command brings the new version later. It keeps every file that is different from the new one and tells you which. `--diff` shows you the lines, and `--overwrite` takes the new files instead. [Getting started](https://touchmade.dev/getting-started) goes through every step, and the [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
+The shared parts are updated through npm, with `npm install touchmade@latest`. A copied file is yours: the same `add` command keeps it when it differs from the new one, `--diff` shows you the lines, and `--overwrite` takes the new file. If your app has its own copy of a button, other components you add use that copy. [Getting started](https://touchmade.dev/getting-started) goes through every step.
+
+An app from version 4, with components in folders, keeps working and keeps getting whole folders. To change over, save your own changes, delete the folder and add the components again. The [list of changes](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what to do when you come from version 3.
 
 ### All commands
 
@@ -107,7 +105,7 @@ They have the names you may know from shadcn/ui.
 | Command | What it does |
 | --- | --- |
 | `npx touchmade init` | Saves where your components go, so the others work from any folder of your app |
-| `npx touchmade add button` | Copies a component. With `--dry-run` it only says which files would come |
+| `npx touchmade add button` | Copies a component as one file. With `--dry-run` it only says which files would come |
 | `npx touchmade add button --diff` | Shows what is different between your file and the new one |
 | `npx touchmade search chart` | Finds components by their name and what they are for |
 | `npx touchmade view button` | Shows the code before you add it |
@@ -132,7 +130,8 @@ Give it [touchmade.dev/llms.txt](https://touchmade.dev/llms.txt), the list of al
 
 - Expo 58 or 59, with React 19.3 and React Native 0.88 or 0.89.
 - iPhone, Android or the web.
-- `react-native-svg` for most components, because they draw icons or charts with it. 67 of the 371 work without it.
+- The `touchmade` package, for the parts that components share.
+- `react-native-svg` only for components that draw with it. 67 of the 371 work without it.
 
 There is no Babel plugin and nothing to set up. The components use the `StyleSheet` and `Animated` of React Native.
 

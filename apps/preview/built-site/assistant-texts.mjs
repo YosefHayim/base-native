@@ -227,7 +227,6 @@ function writeOverview(groups, otherPages) {
     copy.newLine,
     writeCode(copy.newCommand, 'sh'),
     copy.needsLine,
-    writeCode(copy.needsCommand, 'sh'),
     `### ${copy.addTitle}`,
     copy.addLine,
     writeCode(copy.addCommand, 'sh'),
