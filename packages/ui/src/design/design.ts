@@ -563,7 +563,9 @@ function nameWebColors(): DesignColors {
   const webColors = { ...lightColors }
 
   for (const token of COLOR_TOKENS) {
-    webColors[token] = `var(--tm-${token})`
+    // Without a DesignProvider there is no style sheet, and the second value
+    // shows, the same light color a phone shows then.
+    webColors[token] = `var(--tm-${token}, ${lightColors[token]})`
   }
 
   return webColors
