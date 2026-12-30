@@ -235,6 +235,29 @@ describe('the front page', function describeFrontPage() {
     await page.close()
   }, 30_000)
 
+  test('an address typed before the page works is kept and sent', async function keepsEarlyAddress() {
+    const page = await site.browser.newPage({ viewport: laptop })
+    const sentForms = await answerForms(page, 202)
+    let letScriptsCome
+
+    const scriptsMayCome = new Promise(function keepWaiting(resolve) {
+      letScriptsCome = resolve
+    })
+
+    await page.route('**/_expo/static/js/web/*', async function hold(route) {
+      await scriptsMayCome
+      await route.continue()
+    })
+    await page.goto(site.address, { waitUntil: 'commit' })
+
+    const news = await sendEmail(page, 'ada@example.com')
+
+    letScriptsCome()
+    await news.getByText('Check your inbox').waitFor()
+    expect(sentForms).toHaveLength(1)
+    await page.close()
+  }, 30_000)
+
   test('an address that is not complete never leaves the newsletter form', async function keepsWrongAddress() {
     const page = await openFrontPage(laptop)
     const sentForms = await answerForms(page, 202)

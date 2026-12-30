@@ -12,10 +12,24 @@ import { type JoinAnswer, waitingList } from '@/pricing/waiting-list/service'
 
 type NewsMoment = 'writing' | 'empty' | 'sending' | 'offline' | JoinAnswer
 
+// Someone can type before the page works. React would empty the field then, so
+// it starts with what is already there.
+function readTypedEmail() {
+  if (typeof document == 'undefined') {
+    return ''
+  }
+
+  const field = document.querySelector<HTMLInputElement>(
+    '#footer-news input[type=email]',
+  )
+
+  return field?.value ?? ''
+}
+
 // The newsletter at the end of every page. The server never tells whether an
 // address is on the list already, so the answer after sending covers both.
 export function FooterNews() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(readTypedEmail)
   const [newsMoment, setNewsMoment] = useState<NewsMoment>('writing')
   const robotTrapRef = useRef<HTMLInputElement>(null)
 
