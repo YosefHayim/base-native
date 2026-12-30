@@ -89,17 +89,15 @@ export function printDifferences(copies) {
   console.log('\nNothing was written.')
 }
 
-function isOnlyFormatted({ original, destination }) {
-  const kitCode = readFileSync(original, 'utf8')
+function isOnlyFormatted({ content, destination }) {
   const appCode = readFileSync(destination, 'utf8')
 
-  return isSameCode(appCode, kitCode)
+  return isSameCode(appCode, content)
 }
 
-function printChangedFile({ original, destination }) {
-  const kitCode = readFileSync(original, 'utf8')
+function printChangedFile({ content, destination }) {
   const appCode = readFileSync(destination, 'utf8')
-  const lines = compareLines(appCode, kitCode)
+  const lines = compareLines(appCode, content)
 
   console.log(`\n${styleText('bold', destination)}`)
 
@@ -144,10 +142,8 @@ function printLine({ change, text, parts }) {
 }
 
 export function printCode(copies) {
-  for (const { path, original } of copies) {
-    const code = readFileSync(original, 'utf8')
-
+  for (const { path, content } of copies) {
     console.log(`// ${path}`)
-    console.log(code)
+    console.log(content)
   }
 }

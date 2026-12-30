@@ -66,13 +66,7 @@ export function OwnCode() {
       <div id="rows-code-files">
         <p>{folderLine}</p>
         <ul>
-          {componentFacts.switchFiles.map(function showFile(fileName) {
-            return (
-              <li key={fileName} data-open={fileName == OPEN_FILE}>
-                {fileName}
-              </li>
-            )
-          })}
+          <li data-open>{OPEN_FILE}</li>
         </ul>
       </div>
 

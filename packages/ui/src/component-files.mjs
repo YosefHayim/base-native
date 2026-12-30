@@ -1,11 +1,6 @@
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-} from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+// Which files belong to a component, and where they lie in the kit.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
 
 // Here lie whole app starts and their command, not single components. The
 // pieces of a kit even have the names of the components they show.
@@ -43,7 +38,8 @@ export function pickComponentFile(name, sourceDirectory) {
   return candidates.find(existsSync) ?? null
 }
 
-function listImportedFiles(directory, importPath) {
+// A file and its versions for one platform.
+export function listVersions(directory, importPath) {
   const candidates = [
     join(directory, `${importPath}.tsx`),
     join(directory, `${importPath}.ts`),
@@ -52,190 +48,69 @@ function listImportedFiles(directory, importPath) {
     join(directory, `${importPath}.native.tsx`),
   ]
 
-  function keepExisting(filePath) {
-    return existsSync(filePath)
-  }
-
-  return candidates.filter(keepExisting)
+  return candidates.filter(existsSync)
 }
 
-function readRelativeImport(line) {
-  const [, afterFrom] = line.split("from '")
+// A component adds its words to the language with: declare module '…/language'
+const WORDS_BEFORE_A_PATH = ["from '", "declare module '"]
 
-  if (afterFrom == null || afterFrom.startsWith('.') == false) {
+// "import { Button } from '../buttons/button'" gives "../buttons/button", and a
+// line that names no other file of the kit gives null.
+export function readRelativeImport(line) {
+  const wordsBefore = WORDS_BEFORE_A_PATH.find(function isInLine(words) {
+    return line.includes(`${words}.`)
+  })
+
+  if (wordsBefore == null) {
     return null
   }
 
-  const [importPath] = afterFrom.split("'")
+  const [, afterWords] = line.split(wordsBefore)
+  const [importPath] = afterWords.split("'")
 
   return importPath
 }
 
-function listRelativeImports(filePath) {
-  const source = readFileSync(filePath, 'utf8')
-  const lines = source.split('\n')
-  const imports = []
+export function listRelativeImports(filePath) {
+  const lines = readFileSync(filePath, 'utf8').split('\n')
 
-  for (const line of lines) {
-    const importPath = readRelativeImport(line)
-
-    if (importPath != null) {
-      imports.push(importPath)
-    }
-  }
-
-  return imports
+  return lines.map(readRelativeImport).filter(function isImport(importPath) {
+    return importPath != null
+  })
 }
 
+// The file of a component and every file it needs. Null for an unknown name.
 export function listComponentFiles(sourceDirectory, name) {
   const firstFile = pickComponentFile(name, sourceDirectory)
-  const isUnknown = firstFile == null
 
-  if (isUnknown) {
+  if (firstFile == null) {
     return null
   }
 
-  const pending = [firstFile]
-  const seen = []
+  const files = new Set([firstFile])
 
-  while (pending.length > 0) {
-    const filePath = pending.pop()
-    const isGone = filePath == null
+  // Files that are added on the way are visited too.
+  for (const filePath of files) {
+    for (const importPath of listRelativeImports(filePath)) {
+      const versions = listVersions(dirname(filePath), importPath)
 
-    if (isGone) {
-      return seen
-    }
-
-    const isSeen = seen.includes(filePath)
-
-    if (isSeen) {
-      continue
-    }
-
-    seen.push(filePath)
-
-    const importPaths = listRelativeImports(filePath)
-    const directory = dirname(filePath)
-
-    for (const importPath of importPaths) {
-      const importedFiles = listImportedFiles(directory, importPath)
-
-      for (const importedFile of importedFiles) {
-        pending.push(importedFile)
+      for (const version of versions) {
+        files.add(version)
       }
     }
   }
 
-  return seen
+  return [...files]
 }
 
-export function copyComponentFiles(copyRequest) {
-  const files = listComponentFiles(
-    copyRequest.sourceDirectory,
-    copyRequest.name,
-  )
-  const isUnknown = files == null
+export function needsSvg(sourceDirectory, name) {
+  const files = listComponentFiles(sourceDirectory, name)
 
-  if (isUnknown) {
-    return null
-  }
-
-  const written = []
-  const kept = []
-
-  for (const filePath of files) {
-    // The app gets the same folders as the kit, so the imports still fit.
-    const destination = join(
-      copyRequest.destinationDirectory,
-      relative(copyRequest.sourceDirectory, filePath),
-    )
-    const copyState = readCopyState(destination, readFileSync(filePath))
-
-    if (copyState == 'same') {
-      continue
-    }
-
-    if (copyState == 'changed' && copyRequest.isReplacing != true) {
-      kept.push(destination)
-      continue
-    }
-
-    mkdirSync(dirname(destination), { recursive: true })
-    copyFileSync(filePath, destination)
-    written.push(destination)
-  }
-
-  return { written, kept }
-}
-
-function listOriginals({ names, sourceDirectory }) {
-  const files = names.flatMap(function listFiles(name) {
-    return listComponentFiles(sourceDirectory, name)
-  })
-
-  return [...new Set(files)]
-}
-
-// Where the files of these components go in the app.
-export function listDestinations({ destinationDirectory, ...components }) {
-  return listOriginals(components).map(function findDestination(original) {
-    const path = relative(components.sourceDirectory, original)
-
-    return join(destinationDirectory, path)
+  return files.some(function drawsWithSvg(filePath) {
+    return readFileSync(filePath, 'utf8').includes("from 'react-native-svg'")
   })
 }
 
-// Every file that these components bring, with its place in the app and how the
-// file there compares with it. Writes nothing.
-export function planComponentCopies({
-  names,
-  sourceDirectory,
-  destinationDirectory,
-}) {
-  const originals = listOriginals({ names, sourceDirectory })
-
-  return originals.map(function planCopy(original) {
-    const path = relative(sourceDirectory, original)
-    const destination = join(destinationDirectory, path)
-
-    return {
-      path,
-      original,
-      destination,
-      copyState: readCopyState(destination, readFileSync(original)),
-    }
-  })
-}
-
-// How a file in the app compares with the one that would be written there.
-export function readCopyState(destination, original) {
-  if (existsSync(destination) == false) {
-    return 'missing'
-  }
-
-  const copy = readFileSync(destination)
-
-  if (copy.equals(original)) {
-    return 'same'
-  }
-
-  return 'changed'
-}
-
-// Copies several components. A file that two of them share is listed once.
-export function copyEveryComponent({ names, ...copyRequest }) {
-  const written = []
-  const kept = new Set()
-
-  for (const name of names) {
-    const added = copyComponentFiles({ ...copyRequest, name })
-
-    written.push(...added.written)
-
-    for (const keptFile of added.kept) {
-      kept.add(keptFile)
-    }
-  }
-
-  return { written, kept: [...kept] }
+export function readComponentName(path) {
+  return basename(path).split('.')[0]
 }

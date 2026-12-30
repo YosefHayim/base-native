@@ -1,4 +1,3 @@
-import { Buffer } from 'node:buffer'
 import {
   existsSync,
   mkdirSync,
@@ -11,14 +10,16 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
-  copyEveryComponent,
-  listComponentFiles,
+  copyComponents,
+  hasEveryPart,
   listDestinations,
-  pickComponentFile,
+  planComponentCopies,
   readCopyState,
-} from '../component-files.mjs'
+} from '../component-copies.mjs'
+import { pickComponentFile } from '../component-files.mjs'
 import { findSameNames } from '../move-old-files.mjs'
 import { readNewNames } from '../renamed-components.mjs'
+import { hasInstalledPackages, readPackagesOfApp } from './app-packages.mjs'
 import { findWriteProblem } from './components-place.mjs'
 import { readKitCode } from './kit-code.mjs'
 import {
@@ -63,6 +64,7 @@ export function addKitToApp({
 
   const routesFolder = findRoutesFolder(appFolder, packages)
   const isKitTheApp = startsWithKit(appFolder, routesFolder)
+  const copiesEveryPart = hasEveryPart(destinationDirectory)
   const componentsFolder = relative(appFolder, destinationDirectory)
     .split(sep)
     .join('/')
@@ -71,6 +73,7 @@ export function addKitToApp({
     routesFolder,
     isNewApp: isKitTheApp,
     componentsFolder,
+    copiesEveryPart,
   })
   const { oldCopies, filesOfTheApp } = findSameNames({
     names: plan.componentNames,
@@ -103,7 +106,7 @@ export function addKitToApp({
   const keptDesign = readKeptDesign({
     plan,
     appFolder,
-    componentsFolder,
+    copies: { componentsFolder, copiesEveryPart },
     isReplacing,
   })
   const outcome = writeKit({
@@ -118,7 +121,12 @@ export function addKitToApp({
     isReplacing,
   })
 
+  // The kit draws icons too, whatever was picked.
   const neededPackages = ['react-native-svg']
+
+  if (copiesEveryPart == false) {
+    neededPackages.push('touchmade')
+  }
 
   if (kit.settings.vibration == 'on' && keptDesign == null) {
     neededPackages.push('expo-haptics')
@@ -145,7 +153,7 @@ export function addKitToApp({
 
 // Null when the design of the kit can be written. Otherwise the app keeps its
 // own: 'edited' by a person, or 'untouched' since an earlier kit.
-function readKeptDesign({ plan, appFolder, componentsFolder, isReplacing }) {
+function readKeptDesign({ plan, appFolder, copies, isReplacing }) {
   const designFile = join(appFolder, DESIGN_FILE)
 
   if (existsSync(designFile) == false) {
@@ -161,7 +169,7 @@ function readKeptDesign({ plan, appFolder, componentsFolder, isReplacing }) {
     return null
   }
 
-  if (isUntouchedDesign(earlierDesign, componentsFolder) == false) {
+  if (isUntouchedDesign(earlierDesign, copies) == false) {
     return 'edited'
   }
 
@@ -170,17 +178,6 @@ function readKeptDesign({ plan, appFolder, componentsFolder, isReplacing }) {
   }
 
   return 'untouched'
-}
-
-// An app in a bigger repository can have its packages in a folder above it.
-function hasInstalledPackages(appFolder) {
-  if (existsSync(join(appFolder, 'node_modules'))) {
-    return true
-  }
-
-  const folderAbove = dirname(appFolder)
-
-  return folderAbove != appFolder && hasInstalledPackages(folderAbove)
 }
 
 // An app shows what it had before and the new picks.
@@ -228,6 +225,7 @@ export function createAppWithKit({ code, appFolder, packageManager }) {
     routesFolder: 'app',
     isNewApp: true,
     componentsFolder: COMPONENTS_FOLDER,
+    copiesEveryPart: false,
   })
   const newAppFiles = listNewAppFiles({
     appName: basename(resolve(appFolder)),
@@ -279,21 +277,17 @@ function hasOtherFiles(appFolder, plan) {
 
   const plannedFiles = new Map(
     plan.files.map(function readContent({ path, content }) {
-      return [join(appFolder, path), Buffer.from(content)]
+      return [join(appFolder, path), content]
     }),
   )
+  const copies = planComponentCopies({
+    names: plan.componentNames,
+    sourceDirectory,
+    destinationDirectory: join(appFolder, 'components', 'ui'),
+  })
 
-  for (const name of plan.componentNames) {
-    for (const sourceFile of listComponentFiles(sourceDirectory, name)) {
-      const destination = join(
-        appFolder,
-        'components',
-        'ui',
-        relative(sourceDirectory, sourceFile),
-      )
-
-      plannedFiles.set(destination, readFileSync(sourceFile))
-    }
+  for (const { destination, content } of copies) {
+    plannedFiles.set(destination, content)
   }
 
   const topEntries = readdirSync(appFolder).filter(function counts(name) {
@@ -351,24 +345,6 @@ function readKitForThisVersion(code) {
   return { kit: { ...kit, picks }, problem: null }
 }
 
-function readPackagesOfApp(appFolder) {
-  const packageFile = join(appFolder, 'package.json')
-
-  if (existsSync(packageFile) == false) {
-    return null
-  }
-
-  try {
-    const { dependencies, devDependencies } = JSON.parse(
-      readFileSync(packageFile, 'utf8'),
-    )
-
-    return { ...devDependencies, ...dependencies }
-  } catch {
-    return null
-  }
-}
-
 // Null for an app without Expo Router.
 function findRoutesFolder(appFolder, packages) {
   if (packages['expo-router'] == null) {
@@ -403,7 +379,7 @@ function writeKit({ plan, appFolder, destinationDirectory, isReplacing }) {
 
   for (const { path, content, isJoined } of plan.files) {
     const destination = join(appFolder, ...path.split('/'))
-    const copyState = readCopyState(destination, Buffer.from(content))
+    const copyState = readCopyState(destination, content)
 
     if (copyState == 'same') {
       continue
@@ -426,7 +402,7 @@ function writeKit({ plan, appFolder, destinationDirectory, isReplacing }) {
     written.push(destination)
   }
 
-  const components = copyEveryComponent({
+  const components = copyComponents({
     names: plan.componentNames,
     sourceDirectory,
     destinationDirectory,
