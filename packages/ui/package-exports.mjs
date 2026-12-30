@@ -24,6 +24,9 @@ const packageFile = fileURLToPath(new URL('./package.json', import.meta.url))
 
 const PARTS = './parts/'
 
+// People add these too, so the files that they import have to be shared as well.
+const PARTS_PEOPLE_ADD = ['moving-number']
+
 const ICONS = {
   './icons/*': './src/icons/single/*-glyph.tsx',
   './moving-icons/*': './src/icons/moving/*-moving.tsx',
@@ -57,7 +60,7 @@ function describeFile(name) {
 export function listExports() {
   const names = listPublishedNames()
 
-  const importedParts = names
+  const importedParts = [...names, ...PARTS_PEOPLE_ADD]
     .flatMap(function listImported(name) {
       const file = pickComponentFile(name, sourceDirectory)
 
