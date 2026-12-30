@@ -5,15 +5,12 @@ import {
   type GestureResponderEvent,
   type KeyDownEvent,
   type PointerEvent,
+  type StyleProp,
   StyleSheet,
   View,
+  type ViewStyle,
 } from 'react-native'
-import type { Design } from '../design/design'
-import {
-  prepareStyles,
-  useStyles,
-  useVibration,
-} from '../design/design-provider'
+import { useVibration } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -40,6 +37,7 @@ interface RatingInputProps {
   starGap: number
   disabled: boolean
   isRightToLeft: boolean
+  style: StyleProp<ViewStyle>
 }
 
 interface RatingSlide {
@@ -69,8 +67,8 @@ export function RatingInput({
   starGap,
   disabled,
   isRightToLeft,
+  style,
 }: RatingInputProps) {
-  const styles = useStyles(createStyles)
   const vibrate = useVibration()
   const slide = useRef<RatingSlide | null>(null)
   const [slidRating, setSlidRating] = useState<number | null>(null)
@@ -214,7 +212,7 @@ export function RatingInput({
         onKeyDown={handleKeyDown}
         onPointerLeave={forgetMouse}
         onPointerMove={followMouse}
-        style={[styles.row, { gap: starGap }, disabled && styles.disabled]}
+        style={[styles.row, { gap: starGap }, style]}
         tabIndex={pickTabIndex(disabled)}
       >
         {STAR_INDEXES.map(function showStar(starIndex) {
@@ -305,24 +303,13 @@ function pickTabIndex(disabled: boolean) {
   return 0
 }
 
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    row: {
-      alignSelf: 'flex-start',
-      flexDirection: 'row',
-      alignItems: 'center',
-      height: design.controlHeight,
-      borderRadius: design.radiusMedium,
-      cursor: 'pointer',
-      ...scrollsUpAndDown,
-      userSelect: 'none',
-    },
-    disabled: {
-      opacity: design.disabledOpacity,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
+const styles = StyleSheet.create({
+  row: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    cursor: 'pointer',
+    ...scrollsUpAndDown,
+    userSelect: 'none',
+  },
+})

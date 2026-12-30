@@ -1,129 +1,44 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { useDesign } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useRightToLeft } from '../hooks/use-right-to-left'
-import { useWords } from '../hooks/use-words'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { RatingInput } from './rating-stars-input'
+import { StyleSheet } from 'react-native'
+
 import {
-  keepRatingInRange,
-  type RatingStep,
-  readStarFill,
-  STAR_INDEXES,
-} from './rating-stars-rules'
-import { RatingStar } from './rating-stars-star'
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../design/touchmade'
+import {
+  type RatingSize,
+  RatingStarsBox,
+  type RatingStarsProps,
+} from './rating-stars-parts'
 
-export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
-
-interface RatingStarsWords {
-  rating: string
-  starsGiven: (rating: number) => string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    ratingStars: RatingStarsWords
-  }
-}
-
-interface RatingStarsProps {
-  value?: number
-  defaultValue?: number
-  // With this the stars become an input.
-  onValueChange?: (rating: number) => void
-  step?: RatingStep
-  label?: string
-  words?: SomeWords<RatingStarsWords>
-  disabled?: boolean
-  color?: string
-  size?: RatingSize
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+export type { RatingSize } from './rating-stars-parts'
 
 export function RatingStars({
-  value,
-  defaultValue = 0,
-  onValueChange,
-  step = 1,
-  label,
-  words: passedWords,
-  disabled = false,
   color,
   size = 'md',
-  style,
-  entrance,
+  ...settings
 }: RatingStarsProps) {
-  const words = useWords('ratingStars', englishWords, {
-    ...passedWords,
-    rating: label ?? passedWords?.rating,
-  })
   const design = useDesign()
-  const isRightToLeft = useRightToLeft()
-  const [rating, rate] = useOwnValue(value, defaultValue, onValueChange)
-
-  const side = readRatingSide(size)
-  const ink = color ?? design.foreground
-
-  if (onValueChange != null) {
-    return (
-      <Entrance preset={entrance} style={style}>
-        <RatingInput
-          color={ink}
-          describeValue={words.starsGiven}
-          disabled={disabled}
-          isRightToLeft={isRightToLeft}
-          label={words.rating}
-          rating={keepRatingInRange(rating)}
-          starGap={side * INPUT_GAP_SHARE}
-          starSide={side}
-          step={step}
-          onRate={rate}
-        />
-      </Entrance>
-    )
-  }
+  const styles = useStyles(createStyles)
+  const side = readStarSide(size)
 
   return (
-    <Entrance preset={entrance} style={style}>
-      <View style={styles.row}>
-        {STAR_INDEXES.map(function showStar(starIndex) {
-          return (
-            <RatingStar
-              color={ink}
-              fill={readStarFill(rating, starIndex)}
-              isRightToLeft={isRightToLeft}
-              key={starIndex}
-              side={side}
-            />
-          )
-        })}
-      </View>
-    </Entrance>
+    <RatingStarsBox
+      {...settings}
+      color={color ?? design.foreground}
+      starSide={side}
+      inputGap={side * INPUT_GAP_SHARE}
+      rowStyle={styles.row}
+      inputStyle={[styles.input, settings.disabled && styles.disabled]}
+    />
   )
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: 2,
-  },
-})
 
 // Fingers need more room between the stars than eyes do.
 const INPUT_GAP_SHARE = 0.25
 
-const englishWords = {
-  // Only heard, with a screen reader.
-  rating: 'Rating',
-  starsGiven(rating: number) {
-    return `${rating} of 5 stars`
-  },
-}
-
-function readRatingSide(size: RatingSize): number {
+function readStarSide(size: RatingSize): number {
   switch (size) {
     case 'sm':
       return 12
@@ -138,3 +53,24 @@ function readRatingSide(size: RatingSize): number {
       return 24
   }
 }
+
+function createStyles(design: Design) {
+  const styles = StyleSheet.create({
+    // The stars that only show a rating.
+    row: {
+      gap: 2,
+    },
+    // The stars a person can rate with.
+    input: {
+      height: design.controlHeight,
+      borderRadius: design.radiusMedium,
+    },
+    disabled: {
+      opacity: design.disabledOpacity,
+    },
+  })
+
+  return styles
+}
+
+prepareStyles(createStyles)

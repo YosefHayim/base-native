@@ -10,14 +10,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-import type { Design } from '../design/design'
+import type { SomeWords } from '../design/language'
 import {
+  type Design,
   prepareStyles,
   useDesign,
   useStyles,
   useVibration,
-} from '../design/design-provider'
-import type { SomeWords } from '../design/language'
+} from '../design/touchmade'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useWords } from '../hooks/use-words'
 import { ArrowUpIcon } from '../icons/single/arrow-up-glyph'

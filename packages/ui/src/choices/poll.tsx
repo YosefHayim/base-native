@@ -1,166 +1,19 @@
-import { useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { StyleSheet, View } from 'react-native'
+
 import { Button } from '../buttons/button'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SomeWords } from '../design/language'
-import { useOwnValue } from '../hooks/use-own-value'
-import { useWords } from '../hooks/use-words'
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { MovingNumber } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
 import { PollAnswer } from './poll-answer'
-import { usePollClock } from './poll-clock'
-import {
-  chooseOption,
-  countVotes,
-  formatTimeLeft,
-  type PollOption,
-  sumVotes,
-} from './poll-rules'
-import { englishPollWords, type PollWords } from './poll-words'
+import { type PollProps, usePoll } from './poll-parts'
 
+export type { PollResults } from './poll-parts'
 export type { PollCount, PollOption } from './poll-rules'
 
-export type PollResults = 'after-vote' | 'always' | 'at-end'
-
-interface PollProps {
-  label: string
-  description?: string
-  options: readonly PollOption[]
-  value?: readonly string[]
-  defaultValue?: readonly string[]
-  onValueChange?: (value: string[]) => void
-  multiple?: boolean
-  results?: PollResults
-  changeable?: boolean
-  closed?: boolean
-  secondsLeft?: number
-  onFinish?: () => void
-  disabled?: boolean
-  words?: SomeWords<PollWords>
-  style?: StyleProp<ViewStyle>
-}
-
-export function Poll({
-  label,
-  description,
-  options,
-  value,
-  defaultValue = [],
-  onValueChange,
-  multiple = false,
-  results = 'after-vote',
-  changeable = true,
-  closed = false,
-  secondsLeft,
-  onFinish,
-  disabled = false,
-  words: passedWords,
-  style,
-}: PollProps) {
+export function Poll(settings: PollProps) {
+  const { label, description, disabled = false, style } = settings
   const styles = useStyles(createStyles)
-  const words = useWords('poll', englishPollWords, passedWords)
-  const [answer, changeAnswer] = useOwnValue(value, defaultValue, onValueChange)
-
-  // Several answers are collected first and given all at once.
-  const [draft, setDraft] = useState<readonly string[] | null>(null)
-  const shownSecondsLeft = usePollClock({ secondsLeft, onFinish })
-
-  const hasVoted = answer.length > 0
-  const isClosed = closed || shownSecondsLeft == 0
-  const isFinal = isClosed || (hasVoted && changeable == false)
-  const isCollecting =
-    multiple && isFinal == false && (hasVoted == false || draft != null)
-
-  const areResultsShown = pickResultsShown()
-  const counts = countVotes({ options, answer })
-
-  let chosenIds = answer
-
-  if (isCollecting && draft != null) {
-    chosenIds = draft
-  }
-
-  function pickResultsShown(): boolean {
-    if (isClosed || results == 'always') {
-      return true
-    }
-
-    return results == 'after-vote' && hasVoted && isCollecting == false
-  }
-
-  function giveAnswer(nextAnswer: string[]) {
-    setDraft(null)
-    changeAnswer(nextAnswer)
-  }
-
-  function pressOption(pressedId: string) {
-    const nextIds = chooseOption({ chosenIds, pressedId, multiple })
-
-    if (multiple) {
-      setDraft(nextIds)
-      return
-    }
-
-    giveAnswer(nextIds)
-  }
-
-  function sendDraft() {
-    giveAnswer([...chosenIds])
-  }
-
-  function changeDraft() {
-    setDraft(answer)
-  }
-
-  function drawOption(option: PollOption) {
-    const count = counts.find(function isOfOption(optionCount) {
-      return optionCount.id == option.id
-    })
-
-    if (count == null) {
-      return null
-    }
-
-    let spokenLabel = option.label
-
-    if (areResultsShown) {
-      spokenLabel = words.describeResult(option.label, count)
-    }
-
-    return (
-      <PollAnswer
-        chosen={chosenIds.includes(option.id)}
-        count={count}
-        disabled={disabled || isFinal || (multiple && isCollecting == false)}
-        final={isFinal}
-        key={option.id}
-        multiple={multiple}
-        onPress={function handlePress() {
-          pressOption(option.id)
-        }}
-        option={option}
-        resultsShown={areResultsShown}
-        spokenLabel={spokenLabel}
-      />
-    )
-  }
-
-  let timeWords = ''
-
-  if (shownSecondsLeft != null) {
-    timeWords = formatTimeLeft(shownSecondsLeft, words)
-  }
-
-  if (isClosed) {
-    timeWords = words.closed
-  }
-
-  let groupRole: 'radiogroup' | 'group' = 'radiogroup'
-
-  if (multiple) {
-    groupRole = 'group'
-  }
+  const poll = usePoll(settings)
 
   return (
     <View style={[styles.frame, disabled && styles.disabled, style]}>
@@ -169,35 +22,39 @@ export function Poll({
         {description != null && <Text style={styles.quiet}>{description}</Text>}
       </View>
 
-      <View aria-label={label} role={groupRole} style={styles.options}>
-        {options.map(drawOption)}
+      <View aria-label={label} role={poll.groupRole} style={styles.options}>
+        {poll.answers.map(function showAnswer({ id, ...answer }) {
+          return <PollAnswer {...answer} key={id} />
+        })}
       </View>
 
       <View style={styles.footer}>
         <View style={styles.facts}>
           <MovingNumber usualEffect="count" style={styles.quiet}>
-            {words.votes(sumVotes(counts))}
+            {poll.votesWords}
           </MovingNumber>
-          {timeWords != '' && <View style={styles.point} />}
-          {timeWords != '' && <Text style={styles.quiet}>{timeWords}</Text>}
+          {poll.timeWords != '' && <View style={styles.point} />}
+          {poll.timeWords != '' && (
+            <Text style={styles.quiet}>{poll.timeWords}</Text>
+          )}
         </View>
 
-        {isCollecting && (
+        {poll.hasVoteButton && (
           <Button
-            disabled={disabled || (chosenIds.length == 0 && hasVoted == false)}
+            disabled={poll.isVoteButtonDisabled}
             entrance="none"
-            label={words.vote}
-            onPress={sendDraft}
+            label={poll.words.vote}
+            onPress={poll.sendDraft}
             size="sm"
           />
         )}
 
-        {multiple && isCollecting == false && isFinal == false && (
+        {poll.hasChangeButton && (
           <Button
             disabled={disabled}
             entrance="none"
-            label={words.changeVote}
-            onPress={changeDraft}
+            label={poll.words.changeVote}
+            onPress={poll.changeDraft}
             size="sm"
             variant="outline"
           />

@@ -69,7 +69,7 @@ const FILES_THAT_ASK_THE_PHONE_FOR_ITS_LANGUAGE = [
   // A list of languages, and English (US) is one of them.
   'language-picker-names.ts',
   // Offers the language of the phone first.
-  'language-picker.tsx',
+  'language-picker-parts.tsx',
   // What a page is built with before a phone or a browser has answered.
   'locale.ts',
   // Only without a language of the app.
