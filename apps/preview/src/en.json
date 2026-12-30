@@ -146,7 +146,7 @@
   "footerLine": "Components for React Native and Expo",
   "componentsTitle": "Components",
   "componentsSearchTitle": "{count} components for React Native and Expo",
-  "componentsBody": "{count} components in twelve groups. Each one is a file you copy into your app and change as you like.",
+  "componentsBody": "{count} components in twelve groups. A command copies the code of the ones you choose into your app, and you can change it as you like.",
   "buttonLooks": "Looks",
   "buttonLooksNote": "The variant prop picks the look, and disabled turns the button off.",
   "buttonSizes": "Sizes",
