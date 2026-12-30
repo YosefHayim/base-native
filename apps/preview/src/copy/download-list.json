@@ -1,0 +1,87 @@
+{
+  "title": "Download list",
+  "description": "Files on their way to the phone. Pause one or all, try again, and see how much space they take before it runs out.",
+  "showcaseTitle": "A week on Madeira",
+  "showcaseConnection": "Internet",
+  "showcaseRestart": "Start again",
+  "showcaseOpened": "opens in your app",
+  "stateTitle": "What happened",
+  "stateNote": "Your app downloads the files and says what each one is doing.",
+  "pausedName": "Paused",
+  "pausedApi": "pausedBy: 'person' | 'no-connection' | 'no-wifi' | 'phone'",
+  "failedName": "Failed",
+  "failedApi": "failedBy: 'connection' | 'no-space' | 'gone-online'",
+  "missingName": "Gone from the phone",
+  "missingApi": "state: 'missing'",
+  "unknownName": "Unknown size",
+  "unknownApi": "totalBytes: null",
+  "spaceTitle": "Space",
+  "spaceNote": "With freeBytes the list says what won't fit before the phone is full.",
+  "fitsName": "All here",
+  "fitsApi": "state: 'done'",
+  "shortName": "Too little space",
+  "shortApi": "freeBytes={300_000_000}",
+  "edgeTitle": "Empty and long",
+  "edgeNote": "A long list shows thirty files first.",
+  "emptyName": "Empty",
+  "emptyApi": "downloads={[]}",
+  "longName": "Long names, 60 files",
+  "longApi": "downloads={chapters}",
+  "chapter": "Chapter",
+  "longTitle": "The very long story of the lighthouse keeper who counted every single ship",
+  "installCommand": "npx touchmade add download-list",
+  "manualImport": "import { DownloadList } from 'touchmade/download-list'",
+  "codeSample": "import { DownloadList } from 'touchmade/download-list'\n\nexport function Downloads() {\n  const { files, pause, resume, restart, remove } = useMyDownloads()\n\n  return (\n    <DownloadList\n      downloads={files}\n      onContinue={resume}\n      onPause={pause}\n      onRemove={remove}\n      onRetry={restart}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "downloads",
+      "kind": "Download[]",
+      "notes": "Each has id, title, state (waiting, downloading, paused, failed, done or missing), receivedBytes and totalBytes, which is null while nobody knows it. kind picks the file icon, pausedBy and failedBy say why it stands still. Pass a new object for each one that changed. Required."
+    },
+    {
+      "name": "onPause",
+      "kind": "(downloadId: string) => void",
+      "notes": "Stop one that runs or waits. Pause all calls it for each of them in one go, so change your list from the latest one: setFiles((files) => ...). Without it there is no such button."
+    },
+    {
+      "name": "onContinue",
+      "kind": "(downloadId: string) => void",
+      "notes": "Go on with a paused one. While it waits for a connection there is no button, because it would not help."
+    },
+    {
+      "name": "onRetry",
+      "kind": "(downloadId: string) => void",
+      "notes": "Start again one that failed, or one whose file is gone from the phone. Runs once until your app changes that download."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(downloadId: string) => void",
+      "notes": "Stop it if it still runs and delete its file. The list asks nothing first."
+    },
+    {
+      "name": "onOpen",
+      "kind": "(downloadId: string) => void",
+      "notes": "Open a file that is on the phone. The others can't be pressed."
+    },
+    {
+      "name": "freeBytes",
+      "kind": "number",
+      "notes": "Free space on the phone, read again as the files grow. With it the list says how much room is missing for the files still to come."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<DownloadListAllWords>",
+      "notes": "Replace only the words you want. formatBytes writes a size, which counts in steps of 1000 like the settings of a phone. The others stay English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default is the entrance of the design."
+    }
+  ]
+}

@@ -491,4 +491,6 @@ export const kitChoices = [
   'repeat-picker',
   'guest-picker',
   'add-to-calendar',
+  'download-list',
+  'rate-app',
 ]

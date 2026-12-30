@@ -517,6 +517,12 @@
       "needsSvg": true,
       "sourceFile": "media/double-tap-like.tsx"
     },
+    "npx touchmade add download-list": {
+      "files": 71,
+      "kilobytes": 300,
+      "needsSvg": true,
+      "sourceFile": "feedback/download-list.tsx"
+    },
     "npx touchmade add drop-to-add": {
       "files": 73,
       "kilobytes": 309,
@@ -1488,6 +1494,12 @@
       "kilobytes": 296,
       "needsSvg": true,
       "sourceFile": "charts/ranked-list.tsx"
+    },
+    "npx touchmade add rate-app": {
+      "files": 36,
+      "kilobytes": 187,
+      "needsSvg": true,
+      "sourceFile": "feedback/rate-app.tsx"
     },
     "npx touchmade add rating-stars\nnpx touchmade add rating-badge": {
       "files": 37,

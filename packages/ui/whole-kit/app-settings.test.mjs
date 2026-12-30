@@ -34,6 +34,7 @@ const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'chart-share.ts',
   'data-table-toolbar.tsx',
   'date-picker-rules.ts',
+  'download-list-rules.ts',
   'event-calendar-words.ts',
   'money-field-rules.ts',
   'money-text.ts',

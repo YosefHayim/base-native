@@ -953,6 +953,71 @@ export const language = createLanguage({
       like: 'Like',
       unlike: 'Unlike',
     },
+    downloadList: {
+      empty: 'No downloads yet',
+      emptyNote: 'What you download stays here, also without internet.',
+      downloadingCount: function countDownloading(count: number) {
+        return `${count} downloading`
+      },
+      waitingCount: function countWaiting(count: number) {
+        return `${count} waiting`
+      },
+      pausedCount: function countPaused(count: number) {
+        return `${count} paused`
+      },
+      problemCount: function countProblems(count: number) {
+        return `${count} not on this phone`
+      },
+      allDone: function countDone(count: number) {
+        if (count == 1) {
+          return '1 on this phone'
+        }
+
+        return `All ${count} on this phone`
+      },
+      pauseAll: 'Pause all',
+      continueAll: 'Continue all',
+      showMore: 'Show more',
+      waiting: 'Waiting',
+      paused: 'Paused',
+      noConnection: 'Waits for a connection',
+      noWifi: 'Waits for Wi-Fi',
+      pausedByPhone: 'Paused by the phone',
+      failed: 'Not downloaded',
+      connectionLost: 'The connection was lost',
+      noSpace: 'Not enough space on this phone',
+      goneOnline: 'No longer available',
+      missing: 'The file is no longer on this phone',
+      amountOf: function writeAmount(received: string, total: string) {
+        return `${received} of ${total}`
+      },
+      amountSoFar: function writeAmountSoFar(received: string) {
+        return `${received} so far`
+      },
+      used: function writeUsed(amount: string) {
+        return `${amount} used`
+      },
+      toCome: function writeToCome(amount: string) {
+        return `${amount} to come`
+      },
+      // When a file doesn't say its size.
+      moreToCome: function writeMoreToCome(amount: string) {
+        return `More than ${amount} to come`
+      },
+      // When none of them does.
+      unknownToCome: 'More to come',
+      free: function writeFree(amount: string) {
+        return `${amount} free`
+      },
+      tooLittleSpace: function writeTooLittle(amount: string) {
+        return `Make room for ${amount} more`
+      },
+      // Only heard, with a screen reader.
+      pause: 'Pause',
+      continue: 'Continue',
+      open: 'Open',
+      remove: 'Remove',
+    },
     dropToAdd: {
       hint: 'Drag the plus to where it belongs',
       placeHint: 'Above which row?',
@@ -2687,6 +2752,19 @@ export const language = createLanguage({
       place(place: number) {
         return `Place ${place}`
       },
+    },
+    rateApp: {
+      title: function writeTitle(appName: string) {
+        return `Rate ${appName} or write to us`
+      },
+      rateInAppStore: 'Rate in the App Store',
+      rateOnGooglePlay: 'Rate on Google Play',
+      rateInGalaxyStore: 'Rate in the Galaxy Store',
+      rateInAppGallery: 'Rate in AppGallery',
+      rateNote: 'Everybody can read it',
+      writeToUs: 'Write to us',
+      writeNote: 'Only our team reads it',
+      storeFailed: 'The store didn’t open. Check your connection and try again.',
     },
     ratingBadge: {
       // Only heard, with a screen reader.

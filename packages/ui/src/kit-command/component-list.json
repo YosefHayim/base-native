@@ -1211,6 +1211,20 @@
     "page": "https://touchmade.dev/components/offline-outbox"
   },
   {
+    "name": "download-list",
+    "title": "Download list",
+    "group": "Feedback",
+    "description": "Files on their way to the phone. Pause one or all, try again, and see how much space they take before it runs out.",
+    "page": "https://touchmade.dev/components/download-list"
+  },
+  {
+    "name": "rate-app",
+    "title": "Rate app",
+    "group": "Feedback",
+    "description": "Two equal ways to talk about your app: a review in the store and a message to your team. With it comes a hook that asks the store for its own rating window at a good moment.",
+    "page": "https://touchmade.dev/components/rate-app"
+  },
+  {
     "name": "permission-preview",
     "title": "Permission preview",
     "group": "Feedback",
