@@ -461,10 +461,19 @@ interface PagePicking {
   hasHiddenPages: boolean
 }
 
-export function pickNeighborPage(
-  picking: PagePicking,
-  direction: PageDirection,
-) {
+// What a press on the arrow before the pages and on the one after them does.
+export function readStepPresses(picking: PagePicking) {
+  return {
+    pickPreviousPage() {
+      pickNeighborPage(picking, 'previous')
+    },
+    pickNextPage() {
+      pickNeighborPage(picking, 'next')
+    },
+  }
+}
+
+function pickNeighborPage(picking: PagePicking, direction: PageDirection) {
   const neighborLabel = readNeighborLabel(picking, direction)
 
   if (neighborLabel != null) {
