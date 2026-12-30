@@ -19,6 +19,38 @@ An app with components in folders keeps working and keeps getting whole folders.
 2. Delete the folder.
 3. Add your components again, then put your changes back.
 
+### The button does one job
+
+A button with a label, an icon, a look, a size and `onPress` or `disabled` needs no change. What it did besides a press is now a component of its own, so you add it only when you need it.
+
+| In version 4                                                                         | Now                                                                      |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `<Button status onStatusChange failedReason>`                                        | `<StatusButton status onStatusChange failedReason>`                      |
+| `<Button disabled disabledReason>`                                                   | `<StatusButton disabled disabledReason>`                                 |
+| `<Button confirm={{ question: 'Sure?', yes: 'Delete', no: 'Keep' }}>`                | `<ConfirmButton question="Sure?" words={{ yes: 'Delete', no: 'Keep' }}>` |
+| `<Button count hasDot>`                                                              | `<CountButton count hasDot>`                                             |
+| The words `button.finished`, `button.failed`, `button.loading` and `button.tryAgain` | `statusButton.finished` and so on                                        |
+| The words `button.yes` and `button.no`                                               | `confirmButton.yes` and `confirmButton.no`                               |
+
+A button can't count and show a status at the same time any more.
+
+### New
+
+- **Five ways a button moves:** Liquid, as before, and Jelly, Key, Ink and Magnet. Change `usualMovement` in your `button.tsx`, and import the movement from `touchmade/press-movements/jelly`.
+- **`gliding-list`:** rows glide to their new place when one is added, removed or moved.
+- **`entrance-group` and `entrance-words`:** parts or words appear one after another when you reach them.
+- **`glass-drop`:** a clear drop in front of the tabs. Pass it to a tab bar or tabs with `drop`.
+- **`skeleton-group`:** one light over all loading plates, and the content fades in.
+- **`crossed-out-text`:** a line runs through a finished task.
+- **Icons one by one:** `touchmade/icons/bell` brings only that icon. Nine of them can move, such as `touchmade/moving-icons/bell`.
+
+### Better in the components you know
+
+- **Checkbox:** the check is drawn line by line.
+- **Slider:** it gives way a little past its end, and springs back.
+- **Swipe action:** it takes any content, answers a quick flick, and can press one action with a full pull.
+- **Toast:** it no longer covers the buttons of an open sheet, and it keeps its time when a dialog opens.
+
 ## 4.1.0
 
 12 new components, and nothing to change in your app.

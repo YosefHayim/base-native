@@ -394,6 +394,7 @@ export const language = createLanguage({
       failedLine: 'Nothing in it is lost.',
       // Only heard, with a screen reader.
       cartLoading: 'Your cart is loading',
+      cartLoaded: 'Your cart is here',
       less: 'One less: {title}',
       more: 'One more: {title}',
       removeCoupon: 'Remove {code}',
