@@ -1,24 +1,15 @@
-import { type ReactNode, useContext, useRef } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import {
-  type KeyDownEvent,
-  Platform,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useStyles } from '../design/design-provider'
-import { useControlledOpen } from '../hooks/use-controlled-open'
-import { Entrance, type EntrancePreset } from '../motion/entrance'
-import { type MenuOpen, SharedMenuOpen } from './dropdown-menu-open'
-import { FloatingPanel } from './floating-panel'
-import { PANEL_GAP } from './floating-panel-rules'
-import { opensPanel } from './panel-keys'
-import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
-import { SharedCloseMenu } from './panel-menu'
+  type DropdownMenuContentProps,
+  DropdownMenuOpener,
+  DropdownMenuPanel,
+  type DropdownMenuProps,
+  DropdownMenuState,
+  type DropdownMenuTriggerProps,
+} from './dropdown-menu-parts'
+import { describePanelLooks } from './panel-looks'
 import { PanelWords } from './panel-row'
 
 export {
@@ -35,121 +26,41 @@ export {
   MenuSubTrigger as DropdownMenuSubTrigger,
 } from './panel-menu'
 
-interface DropdownMenuProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface DropdownMenuTriggerProps {
-  children: ReactNode
-  label?: string
-  style?: StyleProp<ViewStyle>
-}
-
-interface DropdownMenuContentProps {
-  children: ReactNode
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
 export function DropdownMenu({
-  open,
-  defaultOpen = false,
-  onOpenChange,
   children,
   style,
-  entrance,
+  ...settings
 }: DropdownMenuProps) {
   const styles = useStyles(createStyles)
-  const triggerRef = useRef<ViewInstance | null>(null)
-  const { isOpen, changeOpen } = useControlledOpen(
-    open,
-    defaultOpen,
-    onOpenChange,
-  )
 
   return (
-    <Entrance preset={entrance}>
-      <SharedMenuOpen value={{ isOpen, changeOpen, triggerRef }}>
-        <View style={[styles.root, style]}>{children}</View>
-      </SharedMenuOpen>
-    </Entrance>
+    <DropdownMenuState {...settings}>
+      <View style={[styles.root, style]}>{children}</View>
+    </DropdownMenuState>
   )
 }
 
 export function DropdownMenuTrigger({
   children,
-  label,
   style,
+  ...settings
 }: DropdownMenuTriggerProps) {
   const styles = useStyles(createStyles)
-  const { isOpen, changeOpen, triggerRef } = useMenuOpen()
-
-  function openWithArrows(event: KeyDownEvent) {
-    if (opensPanel(event.nativeEvent.key)) {
-      event.preventDefault()
-      changeOpen(true)
-    }
-  }
 
   return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      aria-expanded={isOpen}
-      aria-haspopup={pickMenuPopup()}
-      onKeyDown={openWithArrows}
-      onPress={function toggleMenu() {
-        changeOpen(isOpen == false)
-      }}
-      ref={triggerRef}
-      style={[styles.trigger, style]}
-    >
+    <DropdownMenuOpener {...settings} style={[styles.trigger, style]}>
       <PanelWords>{children}</PanelWords>
-    </Pressable>
+    </DropdownMenuOpener>
   )
-}
-
-function pickMenuPopup() {
-  if (Platform.OS == 'web') {
-    return 'menu'
-  }
-
-  return undefined
 }
 
 export function DropdownMenuContent({
-  children,
-  sideOffset = PANEL_GAP,
   style,
+  ...settings
 }: DropdownMenuContentProps) {
   const { rows } = useStyles(describePanelLooks)
-  const { isOpen, changeOpen, triggerRef } = useMenuOpen()
 
-  function closeMenu() {
-    changeOpen(false)
-  }
-
-  return (
-    <FloatingPanel
-      anchorRef={triggerRef}
-      canShrink
-      gap={sideOffset}
-      isOpen={isOpen}
-      keys="menu"
-      leastWidth={LEAST_MENU_WIDTH}
-      onClose={closeMenu}
-      role="menu"
-      scrolls
-      style={[rows, style]}
-    >
-      <SharedCloseMenu value={closeMenu}>{children}</SharedCloseMenu>
-    </FloatingPanel>
-  )
+  return <DropdownMenuPanel {...settings} style={[rows, style]} />
 }
 
 function createStyles(design: Design) {
@@ -166,16 +77,6 @@ function createStyles(design: Design) {
   })
 
   return styles
-}
-
-function useMenuOpen(): MenuOpen {
-  const menuOpen = useContext(SharedMenuOpen)
-
-  if (menuOpen == null) {
-    throw new Error('Dropdown menu parts must sit inside DropdownMenu')
-  }
-
-  return menuOpen
 }
 
 prepareStyles(createStyles)
