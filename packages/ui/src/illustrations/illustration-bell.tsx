@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BODY,
   COLLAR,
@@ -9,7 +10,7 @@ import {
   LIP,
   SHADOW,
 } from './illustration-bell-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import { type Moves, readSwing } from './illustration-motion'
 import {
   Drawing,

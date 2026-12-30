@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useGlide } from '../hooks/use-glide'
 import {
@@ -191,7 +192,6 @@ function describeWidth(share: number) {
 }
 
 const BAR_HEIGHTS = { sm: 10, md: 20, lg: 32 }
-const TOUCH_HEIGHT = 44
 const LOW_HEIGHT = 0.6
 const LOW_STRENGTH = 0.45
 const LEAST_WIDTH = 5
@@ -206,7 +206,7 @@ function createStyles(design: Design) {
   const styles = StyleSheet.create({
     bar: {
       width: '100%',
-      height: TOUCH_HEIGHT,
+      height: TOUCH_SIDE,
     },
     pieces: {
       flexDirection: 'row',
@@ -215,7 +215,7 @@ function createStyles(design: Design) {
     piece: {
       flexBasis: 0,
       flexShrink: 1,
-      height: TOUCH_HEIGHT,
+      height: TOUCH_SIDE,
       justifyContent: 'center',
     },
     fill: {

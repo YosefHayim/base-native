@@ -11,6 +11,7 @@ import Svg, {
 } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { Text } from '../words-and-labels/text'
 import {
   listNearLines,
@@ -246,10 +247,6 @@ export function NoisyName({
     </View>
   )
 }
-
-// Lamp, shadow and shine are light itself, so they do not follow the design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const STRIP_HEIGHT = 84
 const AXIS = 46

@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { BellOffIcon } from '../icons/single/bell-off-glyph'
@@ -384,7 +385,6 @@ export const INBOX_FACE_SIDE = 52
 
 const IS_WEB = Platform.OS == 'web'
 const GAP_AFTER_FACE = 14
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

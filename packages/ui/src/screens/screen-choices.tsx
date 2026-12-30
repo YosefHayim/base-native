@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { useMarkerChoices } from '../hooks/use-marker-choices'
@@ -102,7 +103,6 @@ export function ScreenChoices({
   )
 }
 
-const TOUCH_SIDE = 44
 const PLATE_HEIGHT = 34
 const SIDE_GAP = 24
 

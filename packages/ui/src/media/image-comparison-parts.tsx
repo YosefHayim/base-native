@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { type Direction, useDirection } from '../design/direction'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { keepBetween } from '../device/keep-between'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSidewaysDrag } from '../hooks/use-sideways-drag'
@@ -206,8 +207,6 @@ export function ComparisonFrame({
 }
 
 const SHORTEST_DRAG = 4
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function pickTabIndex(isDisabled: boolean): 0 | -1 {
   if (isDisabled) {

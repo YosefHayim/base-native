@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'vitest'
-
+import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
 import {
   dragSun,
   keepInDay,
-  MINUTES_IN_DAY,
   measureMoonOpacity,
   measureSpotOpacity,
   measureSunHeight,

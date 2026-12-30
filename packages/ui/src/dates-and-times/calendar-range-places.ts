@@ -1,10 +1,10 @@
 import { moveSpring, type Spring } from '../motion/moving-marker-shape'
 import {
   type CalendarSpan,
-  DAYS_IN_WEEK,
   isSameCalendarDay,
   type MonthCell,
 } from './calendar-days'
+import { DAYS_IN_WEEK, MILLISECONDS_IN_DAY } from './time-units'
 
 // Counted in days from the first day of the grid. One day has the length 1.
 export interface RangeStretch {
@@ -181,5 +181,3 @@ function countDaysBetween(firstDay: Date, day: Date): number {
 
   return (dayNoon - firstNoon) / MILLISECONDS_IN_DAY
 }
-
-const MILLISECONDS_IN_DAY = 24 * 60 * 60 * 1000

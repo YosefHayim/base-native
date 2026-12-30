@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { MovingNumber, type NumberEffect } from '../motion/moving-number'
 import { Text } from '../words-and-labels/text'
@@ -93,8 +93,6 @@ function NumberPlace({ number, effect }: NumberPlaceProps) {
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

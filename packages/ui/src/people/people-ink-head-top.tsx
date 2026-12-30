@@ -1,7 +1,7 @@
 import { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg'
-
+import { LIGHT } from '../design/light-and-shade'
 import { COVERINGS, GLASSES } from './people-ink-clothes'
-import { EARRING_COLOR, FRAME_COLOR, LIGHT } from './people-ink-colors'
+import { EARRING_COLOR, FRAME_COLOR } from './people-ink-colors'
 import { BUN_WISPS, FLYAWAYS, HAIR_SHAPES, HAIRLINES } from './people-ink-hair'
 import { type PartProps, useSafeId } from './people-ink-parts'
 import { drawCircle, drawPenLines, type PenLine } from './people-ink-pen'

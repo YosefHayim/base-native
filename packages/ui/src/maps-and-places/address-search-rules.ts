@@ -1,3 +1,5 @@
+import { DIGITS } from '../words-and-labels/characters'
+
 export interface Address {
   street: string
   // Apartment, floor or company.
@@ -154,8 +156,6 @@ export function readNextRow(
 
   return Math.min(row + step, lastRow)
 }
-
-const DIGITS = '0123456789'
 
 function hasDigit(word: string): boolean {
   return Array.from(word).some(function isDigit(character) {

@@ -1,3 +1,4 @@
+import { DIGITS } from '../words-and-labels/characters'
 import { groupDigits, keepDigits, type NumberSigns } from './number-field-rules'
 
 export interface CurrencyLook {
@@ -6,7 +7,6 @@ export interface CurrencyLook {
   decimals: number
 }
 
-const DIGITS = '0123456789'
 const NOT_IN_SYMBOL = [
   '-',
   '−',

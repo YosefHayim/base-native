@@ -1,4 +1,8 @@
 // A time is counted in minutes since midnight: 14:30 is 870.
+
+import { DIGITS } from '../words-and-labels/characters'
+import { MINUTES_IN_DAY, MINUTES_IN_HOUR } from './time-units'
+
 export interface TimeLimits {
   minuteStep: number
   earliest: number | null
@@ -14,11 +18,8 @@ interface TypedTime {
   chosenTime: number | null
 }
 
-const MINUTES_IN_HOUR = 60
-const MINUTES_IN_DAY = 24 * MINUTES_IN_HOUR
 const MINUTES_IN_HALF_DAY = MINUTES_IN_DAY / 2
 const FIRST_MORNING_HOUR = 7
-const DIGITS = '0123456789'
 
 // '14:30' becomes 870. Anything that isn't a time of the day becomes null.
 export function readClockTime(clockTime: string): number | null {

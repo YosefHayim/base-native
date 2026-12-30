@@ -14,6 +14,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ToastFloor } from '../feedback/toast-window'
@@ -419,7 +420,6 @@ function writePercent(share: number): `${number}%` {
   return `${share * 100}%`
 }
 
-const TOUCH_SIDE = 44
 // The dim area needs a way to fade before the size of the sheet is known.
 const SMALLEST_SHARE = 0.01
 

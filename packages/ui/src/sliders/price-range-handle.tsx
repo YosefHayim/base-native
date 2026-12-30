@@ -9,7 +9,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -33,7 +33,6 @@ interface RangeHandleProps {
   children: ReactNode
 }
 
-const HANDLE_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const HELD_SIZE = 1.14
 const MANY_STEPS = 10
 
@@ -122,7 +121,7 @@ export function RangeHandle({
 
   return (
     <Animated.View
-      accessibilityActions={HANDLE_ACTIONS}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={label}
       aria-disabled={disabled}
       {...describeForScreenReader()}

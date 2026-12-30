@@ -1,3 +1,5 @@
+import { FULL_TURN_DEGREES } from '../motion/angles'
+
 export interface MapPoint {
   latitude: number
   longitude: number
@@ -11,7 +13,6 @@ interface Meters {
 const METERS_PER_DEGREE = 111_320
 const NORTHERNMOST = 85
 const HALF_TURN = 180
-const FULL_TURN = 360
 const SHOWN_DIGITS = 5
 
 // Closer than this it is the same front door, so the address isn't asked again.
@@ -62,11 +63,11 @@ function measureDegreeEast(latitude: number): number {
 // East of 180 degrees the map goes on in the west.
 function keepOnGlobe(longitude: number): number {
   if (longitude > HALF_TURN) {
-    return longitude - FULL_TURN
+    return longitude - FULL_TURN_DEGREES
   }
 
   if (longitude < -HALF_TURN) {
-    return longitude + FULL_TURN
+    return longitude + FULL_TURN_DEGREES
   }
 
   return longitude

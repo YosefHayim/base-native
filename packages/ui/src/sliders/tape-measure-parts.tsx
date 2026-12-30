@@ -25,6 +25,7 @@ import {
 
 import { useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -571,8 +572,6 @@ export function TapeMeasureTape({
     </View>
   )
 }
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function glide({ tape, target, timeScale, whenThere }: Glide) {
   const movement = Animated.timing(tape, {

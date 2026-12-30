@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AppState } from 'react-native'
 import { writeDuration } from '../dates-and-times/duration-text'
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
 
 interface ResendWait {
   startedAt: number
   now: number
 }
-
-const SECOND = 1000
 
 // Counts from the clock and not from the ticks, because a phone stops the ticks
 // of an app in the background.
@@ -28,7 +27,7 @@ export function useResendWait(waitSeconds: number) {
         })
       }
 
-      const ticking = setInterval(readClock, SECOND)
+      const ticking = setInterval(readClock, MILLISECONDS_IN_SECOND)
       const appChanges = AppState.addEventListener('change', readClock)
 
       return function stopFollowing() {
@@ -53,7 +52,9 @@ function startWait(): ResendWait {
 }
 
 export function readSecondsLeft(wait: ResendWait, waitSeconds: number) {
-  const secondsPassed = Math.floor((wait.now - wait.startedAt) / SECOND)
+  const secondsPassed = Math.floor(
+    (wait.now - wait.startedAt) / MILLISECONDS_IN_SECOND,
+  )
 
   // Someone can set the clock of the phone back, and that must not make it longer.
   if (secondsPassed < 0) {

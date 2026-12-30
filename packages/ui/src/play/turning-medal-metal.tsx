@@ -11,6 +11,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { readGlintPlace } from './turning-medal-rules'
 
 interface MetalProps {
@@ -273,6 +274,3 @@ const THICKNESS = 0.1
 // The direction that 120 degrees points to, as CSS counts them.
 const ACROSS_BAND = { x: 0.866, y: 0.5 }
 const BEAD_COUNT = 56
-// Light and shade on the metal. The metal itself is a color of the design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'

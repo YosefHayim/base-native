@@ -1,4 +1,4 @@
-export const DAYS_IN_WEEK = 7
+import { DAYS_IN_WEEK } from './time-units'
 
 export interface DayLimits {
   minDate?: Date | undefined

@@ -1,9 +1,9 @@
 import type { WeekStart } from '../design/language'
 import { readWeekdayNumber } from './calendar-days'
-import { MONTHS_IN_YEAR, readDayStamp } from './calendar-periods'
+import { readDayStamp } from './calendar-periods'
+import { DAYS_IN_WEEK, MONTHS_IN_YEAR } from './time-units'
 import {
   addDays,
-  DAYS_IN_WEEK,
   listWeekDays,
   readDayKey,
   startOfWeek,

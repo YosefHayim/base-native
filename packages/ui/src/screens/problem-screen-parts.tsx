@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo } from 'react-native'
-
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { pickSecondsUntilNextTry } from './problem-screen-waits'
 import type {
@@ -128,8 +128,6 @@ interface NextTry {
   onTime: () => void
 }
 
-const ONE_SECOND = 1000
-
 function useNextTry({ isOn, isTrying, onTime }: NextTry): number {
   const [failedTries, setFailedTries] = useState(0)
 
@@ -161,7 +159,7 @@ function useNextTry({ isOn, isTrying, onTime }: NextTry): number {
         setFailedTries(nextFailedTries)
         setSecondsLeft(pickSecondsUntilNextTry(nextFailedTries))
         latestOnTime.current()
-      }, ONE_SECOND)
+      }, MILLISECONDS_IN_SECOND)
 
       return function stopWaiting() {
         clearTimeout(timer)
