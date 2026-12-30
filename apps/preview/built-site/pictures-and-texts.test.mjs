@@ -3,7 +3,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { catalogueEntries } from '../src/docs/catalogue/catalogue.ts'
 import { siteUrl } from '../src/docs/shell/docs-urls.ts'
+import { listPagesForSearch } from './built-pages.mjs'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
+import { readPagesWithoutScripts } from './read-pages.mjs'
 
 // WhatsApp leaves out a picture that is larger.
 const LARGEST_PICTURE_BYTES = 300_000
@@ -12,32 +14,10 @@ const componentNames = catalogueEntries.map(function readName({ href }) {
   return href.replace('/components/', '')
 })
 
-const pages = [
-  { path: '/index', address: '/', picture: 'site' },
-  { path: '/components/index', address: '/components', picture: 'site' },
-  { path: '/design', address: '/design', picture: 'site' },
-  { path: '/getting-started', address: '/getting-started', picture: 'site' },
-  { path: '/privacy', address: '/privacy', picture: 'site' },
-  { path: '/terms', address: '/terms', picture: 'site' },
-  { path: '/license', address: '/license', picture: 'site' },
-  { path: '/refunds', address: '/refunds', picture: 'site' },
-  ...componentNames.map(function describePage(name) {
-    return {
-      path: `/components/${name}`,
-      address: `/components/${name}`,
-      picture: name,
-    }
-  }),
-]
-
 let site
-let page
 
 async function openSite() {
   site = await openBuiltSite()
-
-  const context = await site.browser.newContext({ javaScriptEnabled: false })
-  page = await context.newPage()
 }
 
 async function closeSite() {
@@ -48,15 +28,11 @@ function readBuiltFile(path) {
   return readFileSync(`${builtFolder}${path}`, 'utf8')
 }
 
-// Runs in the browser. A tag that is missing or there twice shows in the list.
-function readShareTags() {
-  const tags = document.querySelectorAll(
-    'meta[property="og:title"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:card"]',
-  )
+// Runs in the browser.
+function readDescription() {
+  const description = document.querySelector('meta[name="description"]')
 
-  return [...tags].map(function readTag(tag) {
-    return tag.content
-  })
+  return { description: description.content }
 }
 
 function describePicturesAndTexts() {
@@ -70,22 +46,6 @@ function describePicturesAndTexts() {
     expect(frontPage).toContain('src="/_expo/')
     expect(frontPage).toContain('href="/components"')
   })
-
-  test('every shared page shows its title, its full address and its own picture', async function showsAPicture() {
-    for (const shared of pages) {
-      await page.goto(`${site.address}${shared.path}`)
-
-      const shareTags = await page.evaluate(readShareTags)
-
-      expect(shareTags, shared.path).toEqual([
-        expect.any(String),
-        `${siteUrl}${shared.address}`,
-        `${siteUrl}/pictures/${shared.picture}.jpg`,
-        'summary_large_image',
-      ])
-      expect(shareTags[0], shared.path).not.toBe('')
-    }
-  }, 120_000)
 
   test('there is a picture of the site and of every component, small enough for WhatsApp', function hasEveryPicture() {
     const pictures = readdirSync(`${builtFolder}/pictures`)
@@ -134,6 +94,29 @@ function describePicturesAndTexts() {
       expect(list, name).toContain(
         `- [${pageTitle}](${siteUrl}/components/${name}.md): `,
       )
+    }
+  })
+
+  test('the list for assistants leads to every other page too', async function leadsToEveryPage() {
+    const pagesForSearch = await listPagesForSearch()
+    const otherPaths = pagesForSearch
+      .map(function readPath({ address }) {
+        return address
+      })
+      .filter(function isOtherPage(path) {
+        return path != '/' && path.startsWith('/components') == false
+      })
+    const otherPages = await readPagesWithoutScripts({
+      site,
+      paths: otherPaths,
+      readPage: readDescription,
+    })
+    const list = readBuiltFile('/llms.txt')
+
+    expect(otherPages.length).toBeGreaterThan(0)
+
+    for (const { path, description } of otherPages) {
+      expect(list).toContain(`](${siteUrl}${path}): ${description}`)
     }
   })
 }

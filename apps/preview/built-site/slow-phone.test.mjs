@@ -47,6 +47,22 @@ async function openWithoutScripts(path, viewport = phone) {
   return { page, letScriptsCome }
 }
 
+// The page works, and the ones on its phones still wait for their scripts.
+async function openWithSleepingPhones(path) {
+  const page = await site.browser.newPage({ viewport: phone })
+
+  await page.route(SCRIPT_FILES, async function holdBackOnPhones(route) {
+    const isForPage = route.request().frame() == page.mainFrame()
+
+    if (isForPage) {
+      await route.continue()
+    }
+  })
+  await page.goto(`${site.address}${path}`, { waitUntil: 'commit' })
+
+  return page
+}
+
 // Runs in the page. The browser adds up what moves while nobody touches it. A
 // test that fails names what moved, from where to where.
 function addUpJumps() {
@@ -197,6 +213,34 @@ function describeSlowPhone() {
 
     await page.getByRole('link', { name: 'View as plain text' }).waitFor()
     await page.getByText("The rest didn't load.").waitFor()
+    await page.close()
+  }, 30000)
+
+  test('a page that is left before its phones are awake takes no copy of the website along', async function copiesOnlyWhatIsSeen() {
+    const page = await openWithSleepingPhones('/components/button')
+
+    await page.waitForFunction(function isWebsiteOnEachPhone() {
+      const windows = [...document.querySelectorAll('#stage-object iframe')]
+
+      return (
+        windows.length > 0 &&
+        windows.every(function holdsWebsite({ contentDocument }) {
+          return contentDocument?.getElementById('docs-footer') != null
+        })
+      )
+    })
+
+    const copiedWebsites = await page.evaluate(async function leavePage() {
+      document.querySelector('a[href="/components/slider"]').click()
+
+      while (document.querySelector('#page-turn .page-picture') == null) {
+        await new Promise(requestAnimationFrame)
+      }
+
+      return document.querySelectorAll('#page-turn #docs-scroller').length
+    })
+
+    expect(copiedWebsites).toBe(0)
     await page.close()
   }, 30000)
 
