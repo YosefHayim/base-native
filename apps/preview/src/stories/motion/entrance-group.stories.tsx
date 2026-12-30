@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
-import { useDesign } from 'touchmade/design-provider'
+import { DesignProvider, useDesign } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 import { EntranceGroup } from 'touchmade/entrance-group'
 import { EntranceWords } from 'touchmade/entrance-words'
@@ -103,6 +103,18 @@ function showRightToLeft() {
 
 export const RightToLeft: Story = {
   render: showRightToLeft,
+}
+
+function showInTheDark() {
+  return (
+    <DesignProvider colorMode="dark">
+      <ClassPage />
+    </DesignProvider>
+  )
+}
+
+export const Dark: Story = {
+  render: showInTheDark,
 }
 
 const styles = StyleSheet.create({

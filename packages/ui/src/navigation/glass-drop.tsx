@@ -68,12 +68,9 @@ export function GlassDrop({
       >
         {/* The row again, moved the other way, so it stays where it was. */}
         <View
-          dir={direction}
           style={[
-            rowStyle,
             styles.copy,
             {
-              direction,
               width: row.width,
               height: row.height,
               transformOrigin: [center, row.height / 2, 0],
@@ -85,7 +82,16 @@ export function GlassDrop({
             },
           ]}
         >
-          {children}
+          {/* Its own direction, inside a frame that counts from the left. */}
+          <View
+            dir={direction}
+            style={[
+              rowStyle,
+              { direction, width: row.width, height: row.height },
+            ]}
+          >
+            {children}
+          </View>
         </View>
         <View style={styles.glass} />
       </View>
