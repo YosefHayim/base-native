@@ -30,7 +30,7 @@
     "otherEmail": "Use another address"
   },
   "claim": "Give your AI finished screens to build with",
-  "claimLine": "We are still making it. Try its {count} screens",
+  "claimLine": "First comes a booking app. We are still making it, but you can try its {count} screens",
   "claimPrice": "{launchPrice} launch price",
   "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
   "clientSide": "What clients see",
@@ -425,7 +425,7 @@
   },
   "compare": {
     "title": "AI apps tend to look alike",
-    "line": "People notice when an app looks made in one prompt, and it reads as cheap. Drag between a plain example we made and a screen of the Booking app.",
+    "line": "Your app can work well and still look like the next one, because nobody decided how it should look. Drag between a plain example we made and a screen of the Booking app.",
     "label": "Move between the plain draft and the designed screen",
     "plainSide": "Our plain example",
     "designedSide": "Booking app",

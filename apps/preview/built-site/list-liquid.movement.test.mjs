@@ -23,6 +23,10 @@ async function openList(browserSettings = {}) {
 
   await page.goto(`${site.address}/components/button`, { waitUntil: 'load' })
   await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+  // The list doesn't follow the mouse before its highlight has woken up.
+  await page.waitForSelector('#docs-list-mark[data-shown=true]', {
+    state: 'attached',
+  })
   await page.evaluate(installWatch)
 
   return page
