@@ -28,7 +28,7 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useFadeScale, useTimeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
-import { useModalRoom } from '../overlays/modal-room'
+import { useViewerRoom } from '../overlays/viewer-room'
 import {
   clampPicturePlace,
   clampPictureShift,
@@ -464,7 +464,7 @@ export function ViewerShell({
   children,
 }: ViewerShellProps) {
   const stageFade = { opacity: fade }
-  const room = useModalRoom()
+  const room = useViewerRoom()
 
   switch (stage) {
     case 'screen':

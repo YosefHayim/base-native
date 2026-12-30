@@ -1,5 +1,11 @@
 // How a slider works. How it looks is in slider.tsx.
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useRef,
+  useState,
+} from 'react'
 import {
   type AccessibilityActionEvent,
   Animated,
@@ -7,10 +13,12 @@ import {
   Platform,
   type StyleProp,
   View,
+  type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
 
+import { BackSwipeHolder } from '../device/back-swipe-holder'
 import { useSpokenLabel } from '../fields/field-words'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
@@ -120,7 +128,9 @@ export function SliderRoot({
   const [ownThumbs, setOwnThumbs] = useState(createOwnThumbs)
   const shownThumbs = value ?? ownThumbs
 
+  const controlRef = useRef<ViewInstance>(null)
   const drag = useSliderDrag({
+    controlRef,
     isRightToLeft,
     shownThumbs,
     min,
@@ -153,11 +163,13 @@ export function SliderRoot({
     <Entrance preset={entrance} style={entranceStyle}>
       <View
         hitSlop={thumbSize / 2}
+        ref={controlRef}
         {...drag.panHandlers}
         onLayout={drag.rememberLayout}
         style={[rootStyle, style]}
       >
         <SharedSlider value={slider}>{children}</SharedSlider>
+        <BackSwipeHolder {...drag.panHandlers} />
       </View>
     </Entrance>
   )

@@ -25,6 +25,8 @@ interface StoryFaceProps {
   progress?: Animated.Value | undefined
   wordsOpacity?: Animated.Value
   onReady?: (() => void) | undefined
+  // How far down the clock and the camera reach into the card.
+  topRoom?: number
 }
 
 interface StoryLinesProps {
@@ -62,6 +64,7 @@ export function StoryFace({
   progress,
   wordsOpacity,
   onReady,
+  topRoom = 0,
 }: StoryFaceProps) {
   const styles = useStyles(createStyles)
   const isNeighbor = progress == null
@@ -87,7 +90,7 @@ export function StoryFace({
           wordsOpacity != null && { opacity: wordsOpacity },
         ]}
       >
-        <View style={styles.top}>
+        <View style={[styles.top, { paddingTop: EDGE_DISTANCE + topRoom }]}>
           <Shade edge="top" />
 
           <StoryLines

@@ -1092,6 +1092,7 @@
     "./parts/keep-between": "./src/device/keep-between.ts",
     "./parts/keep-finger": "./src/device/keep-finger.ts",
     "./parts/keeps-left-on-left": "./src/device/keeps-left-on-left.ts",
+    "./parts/keyboard-fit": "./src/screens/keyboard-fit.ts",
     "./parts/keyboard-form-parts": "./src/fields/keyboard-form-parts.tsx",
     "./parts/kid-stance": "./src/theme/kid-stance.ts",
     "./parts/language-picker-list": "./src/choices/language-picker-list.tsx",

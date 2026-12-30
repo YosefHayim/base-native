@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- On Android, an open keyboard no longer squashes a screen that has a field and a button under it.
+- On iPhone, the buttons of the story and image viewers stand below the clock.
+- On iPhone, dragging a slider sideways no longer goes back to the last screen.
 - On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
 - The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.
 - `TextField` takes `onSubmitEditing` and `autoFocus`.
