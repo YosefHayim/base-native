@@ -1,5 +1,4 @@
 import { type GestureResponderEvent, Platform } from 'react-native'
-import { keepShare } from '../motion/liquid-body'
 
 // Where a finger touches a button, from the side where reading starts, and how
 // far down as a share of its height.
@@ -35,7 +34,8 @@ export function readButtonTouch({
 
   const left = pageX - readPageOffset('scrollX')
   const top = pageY - readPageOffset('scrollY')
-  const down = keepShare((top - frame.top) / Math.max(frame.height, 1))
+  const fromTop = (top - frame.top) / Math.max(frame.height, 1)
+  const down = Math.min(Math.max(fromTop, 0), 1)
 
   if (isRightToLeft) {
     return { across: frame.right - left, down }
