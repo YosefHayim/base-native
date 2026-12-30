@@ -1,7 +1,8 @@
 export interface LeaveTimer {
   pause: () => void
   resume: () => void
-  stop: () => void
+  // Answers how much of its time was left.
+  stop: () => number
 }
 
 export function startLeaveTimer(
@@ -34,5 +35,11 @@ export function startLeaveTimer(
     runningTimer = setTimeout(leave, millisecondsLeft)
   }
 
-  return { pause, resume, stop: pause }
+  function stop() {
+    pause()
+
+    return millisecondsLeft
+  }
+
+  return { pause, resume, stop }
 }
