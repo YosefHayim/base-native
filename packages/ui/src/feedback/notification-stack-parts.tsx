@@ -45,31 +45,10 @@ import {
   flyAway,
   useCardSwipe,
 } from './notification-stack-swipe'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    notificationStack: NotificationStackWords
-  }
-}
-
-interface NotificationStackWords {
-  showLess: string
-  clearAll: string
-  remove: string
-  countNotifications: (count: number) => string
-}
-
-const englishWords = {
-  showLess: 'Show less',
-  clearAll: 'Clear all',
-  // Only heard, with a screen reader.
-  remove: 'Remove',
-  // How many are in the closed pile, which holds two or more.
-  countNotifications(count: number) {
-    return `${count} notifications`
-  },
-}
+import {
+  englishWords,
+  type NotificationStackWords,
+} from './notification-stack-words'
 
 export interface StackedNotification {
   // Its own name in the list, such as the id from your server.

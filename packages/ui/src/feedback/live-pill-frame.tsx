@@ -43,6 +43,7 @@ import {
   readPillWidth,
   readWordsRoom,
 } from './live-pill-size'
+import { englishWords, type LivePillSpokenWords } from './live-pill-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -64,27 +65,9 @@ export interface LivePillProps {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
-  words?: SomeWords<LivePillWords>
+  words?: SomeWords<LivePillSpokenWords>
   numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
-}
-
-interface LivePillWords {
-  details: string
-  progress: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    livePill: LivePillWords
-  }
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  details: 'Details',
-  progress: 'Progress',
 }
 
 // The measures of the look that the size of the pill is counted from.

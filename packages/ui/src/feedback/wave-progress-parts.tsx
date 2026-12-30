@@ -29,21 +29,9 @@ import {
   listOffsetsOfOneWave,
   pickWaveShare,
 } from './wave-progress-line'
+import { englishWords } from './wave-progress-words'
 
 export type WaveProgressSize = 'sm' | 'md' | 'lg'
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  progress: 'Progress',
-  paused: 'Paused',
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    waveProgress: typeof englishWords
-  }
-}
 
 export interface WaveProgressProps {
   value: number | null

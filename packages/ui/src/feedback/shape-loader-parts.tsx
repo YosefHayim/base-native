@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { prepareStyles, useStyles } from '../design/design-provider'
-import type { SharedWords, SomeWords } from '../design/language'
+import type { SomeWords } from '../design/language'
 import { mixNumbers, useGlide } from '../hooks/use-glide'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
@@ -26,24 +26,10 @@ import {
   readLoaderMoment,
   readOutline,
 } from './shape-loader-outlines'
+import { englishWords, type ShapeLoaderWords } from './shape-loader-words'
 
 export type { LoaderShape } from './shape-loader-outlines'
 export type ShapeLoaderSize = 'sm' | 'md' | 'lg'
-
-interface ShapeLoaderWords extends Pick<SharedWords, 'loading'> {
-  finished: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    shapeLoader: ShapeLoaderWords
-  }
-}
-
-const englishWords = {
-  finished: 'Done',
-}
 
 export interface ShapeLoaderProps {
   done?: boolean
