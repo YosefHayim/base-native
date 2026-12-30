@@ -1,13 +1,12 @@
 import { type ComponentRef, type Ref, useState } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
-import type { Design } from '../design/design'
-import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { Pressable, View } from 'react-native'
 import { useLocale } from '../design/locale'
 import { ChevronDownIcon } from '../icons/single/chevron-down-glyph'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { ChevronUpIcon } from '../icons/single/chevron-up-glyph'
 import { Text } from '../words-and-labels/text'
+import { useCalendarLooks } from './calendar-looks'
 import {
   type CalendarLimits,
   type CalendarPage,
@@ -63,13 +62,13 @@ export function CalendarCaption({
   onTitlePress,
   onTurn,
 }: CalendarCaptionProps) {
-  const styles = useStyles(createStyles)
+  const looks = useCalendarLooks()
   const pageWords = readPageWords(page.view, words)
   const canGoBack = canTurnPage({ page, step: -1, limits })
   const canGoOn = canTurnPage({ page, step: 1, limits })
 
   return (
-    <View style={styles.caption}>
+    <View style={looks.caption}>
       <TurnButton
         isDisabled={canGoBack == false}
         label={pageWords.previousLabel}
@@ -104,8 +103,7 @@ function CalendarTitle({
   titleRef,
   onPress,
 }: CalendarTitleProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
+  const looks = useCalendarLooks()
   const [isHovered, setIsHovered] = useState(false)
   const locale = useLocale()
   const title = writePageTitle(page, locale)
@@ -121,10 +119,10 @@ function CalendarTitle({
 
   function pickTitleLook({ pressed }: { pressed: boolean }) {
     return [
-      styles.title,
-      isDropdown && styles.framedTitle,
-      isHovered && styles.hoveredTitle,
-      pressed && styles.pressedTitle,
+      looks.title,
+      isDropdown && looks.framedTitle,
+      isHovered && looks.hoveredTitle,
+      pressed && looks.pressedTitle,
     ]
   }
 
@@ -138,14 +136,14 @@ function CalendarTitle({
       ref={titleRef}
       style={pickTitleLook}
     >
-      <Text numberOfLines={1} style={styles.titleLabel}>
+      <Text numberOfLines={1} style={looks.titleLabel}>
         {title}
       </Text>
       {isDropdown && page.view == 'years' && (
-        <ChevronUpIcon color={design.mutedForeground} width={16} />
+        <ChevronUpIcon color={looks.titleArrow.color} width={16} />
       )}
       {isDropdown && page.view != 'years' && (
-        <ChevronDownIcon color={design.mutedForeground} width={16} />
+        <ChevronDownIcon color={looks.titleArrow.color} width={16} />
       )}
     </Pressable>
   )
@@ -158,12 +156,11 @@ function TurnButton({
   variant,
   onTurn,
 }: TurnButtonProps) {
-  const styles = useStyles(createStyles)
-  const design = useDesign()
-  let arrowColor = design.foreground
+  const looks = useCalendarLooks()
+  let arrowColor = looks.turnArrow.color
 
   if (variant == 'default') {
-    arrowColor = design.primaryForeground
+    arrowColor = looks.filledTurnArrow.color
   }
 
   function turn() {
@@ -178,9 +175,9 @@ function TurnButton({
       disabled={isDisabled}
       onPress={turn}
       style={[
-        styles.turnButton,
-        variant == 'default' && styles.filledTurnButton,
-        isDisabled && styles.disabledTurnButton,
+        looks.turnButton,
+        variant == 'default' && looks.filledTurnButton,
+        isDisabled && looks.disabledTurnButton,
       ]}
     >
       {step == -1 && <ChevronLeftIcon color={arrowColor} width={16} />}
@@ -188,56 +185,3 @@ function TurnButton({
     </Pressable>
   )
 }
-
-function createStyles(design: Design) {
-  const styles = StyleSheet.create({
-    caption: {
-      alignItems: 'center',
-      flexDirection: 'row',
-      height: design.controlHeight,
-      justifyContent: 'space-between',
-    },
-    title: {
-      alignItems: 'center',
-      borderRadius: design.radiusMedium,
-      flexDirection: 'row',
-      flexShrink: 1,
-      gap: design.captionGap,
-      height: design.controlHeightSmall,
-      paddingHorizontal: design.buttonPaddingExtraSmall,
-    },
-    framedTitle: {
-      borderColor: design.border,
-      borderWidth: 1,
-    },
-    hoveredTitle: {
-      backgroundColor: design.accent,
-    },
-    pressedTitle: {
-      backgroundColor: design.secondaryPressed,
-    },
-    titleLabel: {
-      color: design.foreground,
-      flexShrink: 1,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    turnButton: {
-      alignItems: 'center',
-      borderRadius: design.radiusMedium,
-      height: design.controlHeight,
-      justifyContent: 'center',
-      width: design.controlHeight,
-    },
-    filledTurnButton: {
-      backgroundColor: design.primary,
-    },
-    disabledTurnButton: {
-      opacity: design.disabledOpacity,
-    },
-  })
-
-  return styles
-}
-
-prepareStyles(createStyles)
