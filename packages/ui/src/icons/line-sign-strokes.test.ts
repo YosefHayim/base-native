@@ -4,6 +4,11 @@ import { listStrokes } from './line-sign-strokes'
 
 const look = { color: 'black', size: 16, thickness: 2 }
 
+const flatLine = [
+  { x: 3, y: 8 },
+  { x: 13, y: 8 },
+]
+
 describe('A sign made of lines', () => {
   test('draws one line between each corner and the next one', () => {
     const corners = [
@@ -12,15 +17,11 @@ describe('A sign made of lines', () => {
       { x: 14, y: 4 },
     ]
 
-    expect(listStrokes(corners, look)).toHaveLength(2)
+    expect(listStrokes({ ...look, corners })).toHaveLength(2)
   })
 
   test('puts the line on its two corners, with a round end past each', () => {
-    const corners = [
-      { x: 3, y: 8 },
-      { x: 13, y: 8 },
-    ]
-    const [stroke] = listStrokes(corners, look)
+    const [stroke] = listStrokes({ ...look, corners: flatLine })
 
     expect(stroke?.look).toMatchObject({
       left: 2,
@@ -35,18 +36,14 @@ describe('A sign made of lines', () => {
       { x: 0, y: 0 },
       { x: 8, y: 8 },
     ]
-    const [stroke] = listStrokes(corners, look)
+    const [stroke] = listStrokes({ ...look, corners })
 
     expect(stroke?.look.transform).toEqual([{ rotate: `${Math.PI / 4}rad` }])
   })
 
-  test('grows with the size of the sign', () => {
-    const corners = [
-      { x: 3, y: 8 },
-      { x: 13, y: 8 },
-    ]
-    const [stroke] = listStrokes(corners, { ...look, size: 32 })
+  test('a sign of twice the size has lines twice as long and thick', () => {
+    const [stroke] = listStrokes({ ...look, size: 32, corners: flatLine })
 
-    expect(stroke?.look.width).toBe(22)
+    expect(stroke?.look).toMatchObject({ width: 24, height: 4 })
   })
 })

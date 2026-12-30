@@ -15,7 +15,7 @@ import {
 } from '../design/design-provider'
 import { writeLabelId } from '../design/spoken-name'
 import { FingerRoom, readFingerMargin } from '../device/finger-room'
-import { CheckSign, MinusSign } from '../icons/line-sign'
+import { CheckSign, MinusSign } from '../icons/signs'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 

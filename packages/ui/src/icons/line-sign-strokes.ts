@@ -5,10 +5,13 @@ export interface Point {
   y: number
 }
 
-export interface SignLook {
+export interface LineSignProps {
+  // The line goes from corner to corner, on a square of 16 by 16.
+  corners: readonly Point[]
+  // Measured on the same square, so it grows with the size.
+  thickness: number
+  size: number
   color: string
-  size?: number
-  thickness?: number
 }
 
 interface Stroke {
@@ -19,34 +22,28 @@ interface Stroke {
 const SQUARE_SIDE = 16
 
 // One stroke between each corner and the next one.
-export function listStrokes(
-  corners: readonly Point[],
-  signLook: Required<SignLook>,
-): Stroke[] {
-  const starts = corners.slice(0, -1)
-  const ends = corners.slice(1)
+export function listStrokes(sign: LineSignProps): Stroke[] {
+  const starts = sign.corners.slice(0, -1)
+  const ends = sign.corners.slice(1)
 
   return starts.map(function connectWithNext(start, position) {
     const end = ends[position] ?? start
 
     return {
       key: `${start.x} ${start.y} ${end.x} ${end.y}`,
-      look: placeStroke(start, end, signLook),
+      look: placeStroke(start, end, sign),
     }
   })
 }
 
 // The view lies flat with its middle halfway between the two corners, and is
 // then turned around its middle.
-function placeStroke(
-  start: Point,
-  end: Point,
-  { color, size, thickness }: Required<SignLook>,
-): ViewStyle {
-  const scale = size / SQUARE_SIDE
+function placeStroke(start: Point, end: Point, sign: LineSignProps): ViewStyle {
+  const scale = sign.size / SQUARE_SIDE
+  const thickness = sign.thickness * scale
+
   const width = (end.x - start.x) * scale
   const height = (end.y - start.y) * scale
-
   const middleX = start.x * scale + width / 2
   const middleY = start.y * scale + height / 2
 
@@ -61,7 +58,7 @@ function placeStroke(
     width: length,
     height: thickness,
     borderRadius: thickness / 2,
-    backgroundColor: color,
+    backgroundColor: sign.color,
     transform: [{ rotate: `${angle}rad` }],
   }
 }
