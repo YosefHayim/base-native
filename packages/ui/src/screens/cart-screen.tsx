@@ -4,6 +4,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Announcement } from '../device/announcement'
+import { SkeletonGroup } from '../feedback/skeleton-group'
 import { useOwnValue } from '../hooks/use-own-value'
 import { type ScreenAnswer, useScreenSend } from '../hooks/use-screen-send'
 import { useWords } from '../hooks/use-words'
@@ -273,10 +274,19 @@ export function CartScreen({
 
   const frame = { backLabel: words.back, insets, onBack, style }
 
+  // The same group in both, so the content comes out of the plates.
+  const loading = {
+    arrivedLabel: words.cartLoaded,
+    label: words.cartLoading,
+    plates: <LoadingCartRows />,
+  }
+
   if (status == 'loading') {
     return (
       <ScreenFrame {...frame} title={words.title}>
-        <LoadingCartRows label={words.cartLoading} />
+        <SkeletonGroup {...loading} busy>
+          {null}
+        </SkeletonGroup>
       </ScreenFrame>
     )
   }
@@ -380,43 +390,47 @@ export function CartScreen({
       line={offlineLine}
       title={words.title}
     >
-      {cartRows.length > 0 && (
-        <View style={styles.rows}>{cartRows.map(showRow)}</View>
-      )}
-
-      {lines.length > 0 && (
-        <CartSums
-          delivery={cartDelivery}
-          freeDeliveryFrom={freeDeliveryFrom}
-          linesCents={linesCents}
-          parts={parts}
-          words={words}
-          writeAmount={writeAmount}
-        >
-          {onCheckCoupon != null && (
-            <CouponField
-              {...couponSettings}
-              currency={currency}
-              defaultOpen={defaultCoupon != null}
-              entrance="none"
-              label={words.coupon}
-              words={couponLabels}
-              value={coupon}
-              onCheck={checkCode}
-              onValueChange={changeCoupon}
-            />
+      <SkeletonGroup {...loading} busy={false}>
+        <View style={styles.content}>
+          {cartRows.length > 0 && (
+            <View style={styles.rows}>{cartRows.map(showRow)}</View>
           )}
-        </CartSums>
-      )}
 
-      {savedRows.length > 0 && (
-        <View style={styles.saved}>
-          <Text accessibilityRole="header" style={styles.savedTitle}>
-            {words.savedTitle}
-          </Text>
-          {savedRows.map(showRow)}
+          {lines.length > 0 && (
+            <CartSums
+              delivery={cartDelivery}
+              freeDeliveryFrom={freeDeliveryFrom}
+              linesCents={linesCents}
+              parts={parts}
+              words={words}
+              writeAmount={writeAmount}
+            >
+              {onCheckCoupon != null && (
+                <CouponField
+                  {...couponSettings}
+                  currency={currency}
+                  defaultOpen={defaultCoupon != null}
+                  entrance="none"
+                  label={words.coupon}
+                  words={couponLabels}
+                  value={coupon}
+                  onCheck={checkCode}
+                  onValueChange={changeCoupon}
+                />
+              )}
+            </CartSums>
+          )}
+
+          {savedRows.length > 0 && (
+            <View style={styles.saved}>
+              <Text accessibilityRole="header" style={styles.savedTitle}>
+                {words.savedTitle}
+              </Text>
+              {savedRows.map(showRow)}
+            </View>
+          )}
         </View>
-      )}
+      </SkeletonGroup>
 
       <Announcement words={spokenWords} />
     </ScreenFrame>
@@ -452,6 +466,10 @@ function readDeliveryCents(delivery: CartDelivery): number | null {
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
+    // The same room between the parts as the frame of the screen gives.
+    content: {
+      gap: 28,
+    },
     // The first row has its own room above it.
     rows: {
       marginTop: -14,

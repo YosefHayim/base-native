@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -18,6 +18,7 @@ import { FingerRoom, readFingerMargin } from '../device/finger-room'
 import { CheckSign, MinusSign } from '../icons/signs'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { CheckboxFill } from './checkbox-fill'
 
 type CheckboxChecked = boolean | 'indeterminate'
 
@@ -49,7 +50,6 @@ export function Checkbox({
   const styles = useStyles(createStyles)
   const vibrate = useVibration()
 
-  const isFilled = checked != false
   const fingerMargin = readFingerMargin(design.switchThumb)
 
   function handlePress() {
@@ -77,11 +77,7 @@ export function Checkbox({
         // Android would fade the two lines of the check one by one, and show
         // where they meet.
         needsOffscreenAlphaCompositing={disabled}
-        style={[
-          styles.box,
-          isFilled && styles.boxFilled,
-          disabled && styles.disabled,
-        ]}
+        style={[styles.box, disabled && styles.disabled]}
         onPress={handlePress}
       >
         <CheckboxSign checked={checked}>{children}</CheckboxSign>
@@ -99,28 +95,46 @@ interface CheckboxSignProps {
 function CheckboxSign({ checked, children }: CheckboxSignProps) {
   const design = useDesign()
   const styles = useStyles(createStyles)
+  const [firstChecked] = useState(checked)
+  const [hasChanged, setHasChanged] = useState(false)
+  // The sign stays while the box empties.
+  const [shownChecked, setShownChecked] = useState(checked)
 
-  if (checked == false) {
-    return null
+  if (checked != firstChecked && hasChanged == false) {
+    setHasChanged(true)
   }
 
-  if (typeof children == 'string') {
-    return (
-      <Text accessible={false} style={styles.writtenSign}>
-        {children}
-      </Text>
-    )
+  if (checked != false && checked != shownChecked) {
+    setShownChecked(checked)
   }
 
-  if (children != null) {
-    return children
-  }
+  // It stays on the screen while the box is empty, so it knows what changed.
+  return (
+    <CheckboxFill isShown={checked != false} style={styles.filling}>
+      {drawSign()}
+    </CheckboxFill>
+  )
 
-  if (checked == 'indeterminate') {
-    return <MinusSign color={design.primaryForeground} />
-  }
+  function drawSign() {
+    if (typeof children == 'string') {
+      return (
+        <Text accessible={false} style={styles.writtenSign}>
+          {children}
+        </Text>
+      )
+    }
 
-  return <CheckSign color={design.primaryForeground} />
+    if (children != null) {
+      return children
+    }
+
+    if (shownChecked == 'indeterminate') {
+      return <MinusSign color={design.primaryForeground} />
+    }
+
+    // A box that opens ticked doesn't move.
+    return <CheckSign color={design.primaryForeground} isDrawnIn={hasChanged} />
+  }
 }
 
 // A press checks everything that is not fully checked yet.
@@ -159,7 +173,17 @@ function createStyles(design: Design) {
       borderColor: design.emptyControl,
       backgroundColor: design.background,
     },
-    boxFilled: {
+    // Lies on top of the empty box, its line included.
+    filling: {
+      position: 'absolute',
+      top: -BOX_LINE_WIDTH,
+      left: -BOX_LINE_WIDTH,
+      width: boxSize,
+      height: boxSize,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: BOX_LINE_WIDTH,
+      borderRadius: Math.min(design.radiusMedium / 2, ROUNDEST_CORNER),
       borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },

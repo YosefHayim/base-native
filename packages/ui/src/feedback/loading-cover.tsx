@@ -1,10 +1,4 @@
-import {
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type ReactNode, useEffect, useLayoutEffect } from 'react'
 import {
   Animated,
   Easing,
@@ -21,8 +15,8 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useTimeScale } from '../hooks/use-reduced-motion'
 import { Text } from '../words-and-labels/text'
-import { planCoverStep } from './loading-cover-time'
 import { Spinner } from './spinner'
+import { useCoverVisible } from './use-cover-visible'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -165,38 +159,6 @@ function CoverPlate({ label }: CoverPlateProps) {
       </Text>
     </Animated.View>
   )
-}
-
-function useCoverVisible(busy: boolean, delay: number): boolean {
-  const [isVisible, setIsVisible] = useState(false)
-  const visibleSince = useRef(0)
-
-  useEffect(
-    function followWork() {
-      const step = planCoverStep({
-        busy,
-        visible: isVisible,
-        delay,
-        visibleMilliseconds: Date.now() - visibleSince.current,
-      })
-
-      if (step == null) {
-        return
-      }
-
-      const stepTimer = setTimeout(function takeStep() {
-        visibleSince.current = Date.now()
-        setIsVisible(step.visible)
-      }, step.afterMilliseconds)
-
-      return function stopWaiting() {
-        clearTimeout(stepTimer)
-      }
-    },
-    [busy, delay, isVisible],
-  )
-
-  return isVisible
 }
 
 // The content fills a place with a height, such as a whole screen. Without one

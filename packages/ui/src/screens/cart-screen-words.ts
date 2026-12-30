@@ -12,6 +12,7 @@ export interface CartWords
   extends Pick<SharedWords, 'back' | 'tryAgain' | 'undo'> {
   title: string
   cartLoading: string
+  cartLoaded: string
   // Buttons on a thing. A screen reader says them with {title}.
   less: string
   more: string
@@ -100,6 +101,7 @@ export const englishCartScreenWords = {
   failedLine: 'Nothing in it is lost.',
   // Only heard, with a screen reader.
   cartLoading: 'Your cart is loading',
+  cartLoaded: 'Your cart is here',
   less: 'One less: {title}',
   more: 'One more: {title}',
   removeCoupon: 'Remove {code}',

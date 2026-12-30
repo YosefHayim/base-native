@@ -5,16 +5,12 @@ import { Skeleton } from '../feedback/skeleton'
 
 const WAITING_ROWS = ['first', 'second', 'third']
 
-interface LoadingCartRowsProps {
-  label: string
-}
-
 // The shape of what comes, so nothing jumps when it is here.
-export function LoadingCartRows({ label }: LoadingCartRowsProps) {
+export function LoadingCartRows() {
   const styles = useStyles(createStyles)
 
   return (
-    <View accessibilityLabel={label} accessible role="status">
+    <View>
       {WAITING_ROWS.map(function showWaitingRow(row) {
         return (
           <View key={row} style={styles.row}>

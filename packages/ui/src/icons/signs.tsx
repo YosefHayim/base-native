@@ -1,3 +1,4 @@
+import { DrawingLineSign } from './drawing-line-sign'
 import { LineSign } from './line-sign'
 
 interface SignProps {
@@ -24,7 +25,23 @@ const CHEVRON_DOWN_CORNERS = [
 
 const THICKNESS = 1.5
 
-export function CheckSign({ color, size = 16 }: SignProps) {
+interface CheckSignProps extends SignProps {
+  // Draws itself when it appears.
+  isDrawnIn?: boolean
+}
+
+export function CheckSign({ color, size = 16, isDrawnIn }: CheckSignProps) {
+  if (isDrawnIn) {
+    return (
+      <DrawingLineSign
+        color={color}
+        corners={CHECK_CORNERS}
+        size={size}
+        thickness={THICKNESS}
+      />
+    )
+  }
+
   return (
     <LineSign
       color={color}
