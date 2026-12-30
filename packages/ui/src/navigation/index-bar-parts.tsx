@@ -25,26 +25,11 @@ import { useOwnValue } from '../hooks/use-own-value'
 import { useFadeScale } from '../hooks/use-reduced-motion'
 import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
+import { englishIndexBarWords, type IndexBarWords } from './index-bar-words'
 
 export interface IndexBarGroup {
   letter: string
   names: readonly string[]
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    indexBar: IndexBarWords
-  }
-}
-
-interface IndexBarWords {
-  letters: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  letters: 'Letters',
 }
 
 export interface IndexBarProps {
@@ -78,7 +63,7 @@ export function useIndexBar({
   onValueChange,
   words: passedWords,
 }: IndexBarProps) {
-  const words = useWords('indexBar', englishWords, {
+  const words = useWords('indexBar', englishIndexBarWords, {
     ...passedWords,
     letters: label ?? passedWords?.letters,
   })

@@ -21,26 +21,7 @@ import {
   useNumberEffect,
 } from '../motion/moving-number'
 import { Text, TextInput } from '../words-and-labels/text'
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    stepper: StepperWords
-  }
-}
-
-interface StepperWords {
-  decrease: string
-  increase: string
-  amount: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  decrease: 'Decrease',
-  increase: 'Increase',
-  amount: 'Amount',
-}
+import { englishStepperWords, type StepperWords } from './stepper-words'
 
 const MOST_AMOUNT = 10
 const DEFAULT_AMOUNT = 1
@@ -86,7 +67,7 @@ function useStepper({
   words: passedWords,
 }: StepperProps) {
   const numberEffect = useNumberEffect(passedNumberEffect)
-  const words = useWords('stepper', englishWords, passedWords)
+  const words = useWords('stepper', englishStepperWords, passedWords)
 
   function readStartingAmount() {
     if (defaultValue == null) {

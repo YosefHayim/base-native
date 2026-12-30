@@ -11,32 +11,7 @@ import { useWords } from '../hooks/use-words'
 import type { EntrancePreset } from '../motion/entrance'
 import { useMarkBarrier, useMarkStop } from '../motion/travelling-mark'
 import { Text } from '../words-and-labels/text'
-
-interface PaginationWords {
-  previous: string
-  next: string
-  pagination: string
-  goToPreviousPage: string
-  goToNextPage: string
-  morePages: string
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module '../design/language' {
-  interface WordsOfControls {
-    pagination: PaginationWords
-  }
-}
-
-const englishWords = {
-  previous: 'Previous',
-  next: 'Next',
-  // Only heard, with a screen reader.
-  pagination: 'pagination',
-  goToPreviousPage: 'Go to previous page',
-  goToNextPage: 'Go to next page',
-  morePages: 'More pages',
-}
+import { englishPaginationWords } from './pagination-words'
 
 export type PaginationLinkSize = 'icon' | 'md'
 export type PaginationAlign = 'start' | 'center' | 'end'
@@ -138,7 +113,7 @@ export interface PaginationLineProps {
 
 // The part of the screen that a screen reader knows as the pages.
 export function PaginationLandmark({ children, style }: PaginationPartProps) {
-  const words = useWords('pagination', englishWords)
+  const words = useWords('pagination', englishPaginationWords)
 
   return (
     <View accessibilityLabel={words.pagination} role="navigation" style={style}>
@@ -174,7 +149,7 @@ export function PaginationControl({
   style,
   direction,
 }: PaginationControlProps) {
-  const words = useWords('pagination', englishWords)
+  const words = useWords('pagination', englishPaginationWords)
   const { stopRef, hasOwnMark } = useMarkStop(isSelected)
   let spokenLabel: string | undefined
 
@@ -222,7 +197,7 @@ export function StepWords({
   size,
   style,
 }: StepWordsProps) {
-  const words = useWords('pagination', englishWords)
+  const words = useWords('pagination', englishPaginationWords)
 
   if (size == 'icon') {
     return null
@@ -281,7 +256,7 @@ interface PaginationGapProps {
 
 // The pages that are not shown. The gliding mark does not cross them.
 export function PaginationGap({ children, style }: PaginationGapProps) {
-  const words = useWords('pagination', englishWords)
+  const words = useWords('pagination', englishPaginationWords)
   const barrierRef = useMarkBarrier()
 
   return (
@@ -354,7 +329,7 @@ export function GroupStepButton({
   pressedStyle,
   onPress,
 }: GroupStepButtonProps) {
-  const words = useWords('pagination', englishWords)
+  const words = useWords('pagination', englishPaginationWords)
   let spokenLabel = label
 
   if (label == '') {
