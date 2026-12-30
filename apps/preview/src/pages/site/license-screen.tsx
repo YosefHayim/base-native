@@ -1,4 +1,3 @@
-import copy from '@/copy/license.json'
 import {
   bookingLicenseLinks,
   componentLicenseLinks,
@@ -10,8 +9,13 @@ import { LegalSection } from '@/legal/section'
 import { Seller } from '@/legal/seller'
 import { UsesTable } from '@/legal/uses-table'
 
+import { isOnSale } from '@/sale/checkout-link'
+import { readLicenseCopy } from '@/sale/legal-copy'
+
+const copy = readLicenseCopy(isOnSale)
+
 export function LicenseScreen() {
-  const { uses, components, booking, seller } = copy
+  const { uses, components, booking, assistants, seller } = copy
 
   return (
     <LegalPage copy={copy}>
@@ -27,6 +31,10 @@ export function LicenseScreen() {
       <LegalSection line={booking.line} title={booking.title}>
         <LegalPoints points={booking.points} />
         <LegalLinks links={bookingLicenseLinks} />
+      </LegalSection>
+
+      <LegalSection line={assistants.line} title={assistants.title}>
+        <LegalPoints points={assistants.points} />
       </LegalSection>
 
       <LegalSection line={seller.line} title={seller.title}>

@@ -1,4 +1,3 @@
-import copy from '@/copy/terms.json'
 import {
   buyingLinks,
   olderTermsLinks,
@@ -9,6 +8,11 @@ import { LegalPage } from '@/legal/page'
 import { LegalPoints } from '@/legal/points'
 import { LegalSection } from '@/legal/section'
 import { Seller } from '@/legal/seller'
+
+import { isOnSale } from '@/sale/checkout-link'
+import { readTermsCopy } from '@/sale/legal-copy'
+
+const copy = readTermsCopy(isOnSale)
 
 export function TermsScreen() {
   const { seller, website, buying, problems, law, changes } = copy

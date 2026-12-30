@@ -3,6 +3,9 @@ import { Icon, type IconName } from 'touchmade/icon'
 
 import { ActionLink } from '@/docs/shell/action-link'
 import { writeFacts } from '@/legal/facts'
+import { BuyButton } from '@/sale/buy-button'
+import { isOnSale } from '@/sale/checkout-link'
+import saleWords from '@/sale/words.json'
 
 import { OfferRules } from './offer-rules'
 import { OtherPrices } from './other-prices'
@@ -22,7 +25,14 @@ const BookingPhone = lazy(async function loadPhone() {
 export function LifetimeAccess() {
   const price = writeFacts(access.price)
   const priceLine = writeFacts(access.priceLine)
-  const stateLine = `${access.state}. ${access.promise}`
+
+  let state = access.state
+
+  if (isOnSale) {
+    state = saleWords.frontState
+  }
+
+  const stateLine = `${state}. ${access.promise}`
 
   return (
     <section className="front-section" id="front-access">
@@ -57,7 +67,10 @@ export function LifetimeAccess() {
             })}
           </ul>
 
-          <ActionLink href="/pricing" label={access.button} size="lg" />
+          {isOnSale && <BuyButton />}
+          {isOnSale == false && (
+            <ActionLink href="/pricing" label={access.button} size="lg" />
+          )}
           <p id="front-access-state">{stateLine}</p>
           <p id="front-access-terms">{access.terms}</p>
         </div>

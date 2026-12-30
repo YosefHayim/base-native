@@ -5,6 +5,13 @@ export const countingLinks: readonly LegalLink[] = [
   { label: "PostHog's privacy page", href: 'https://posthog.com/privacy' },
 ]
 
+export const buyingLinks: readonly LegalLink[] = [
+  {
+    label: "Polar's privacy page",
+    href: 'https://polar.sh/legal/privacy-policy',
+  },
+]
+
 export const assistantLinks: readonly LegalLink[] = [
   {
     label: 'How long Anthropic keeps it',
