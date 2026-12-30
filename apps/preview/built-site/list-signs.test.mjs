@@ -129,9 +129,16 @@ describe('the cursors', { timeout: 30_000 }, () => {
     const page = await openPage({ viewport: { width: 1440, height: 900 } })
 
     async function readCursorOf(selector) {
-      const cursor = await page.locator(selector).first().evaluate(readCursor)
+      const place = page.locator(selector).first()
 
-      expect(cursor).toContain('image-set(')
+      // A part that wakes up is drawn once more, and the old one has no cursor.
+      await expect
+        .poll(function readCursorNow() {
+          return place.evaluate(readCursor)
+        })
+        .toContain('image-set(')
+
+      const cursor = await place.evaluate(readCursor)
 
       return cursor.split(', ').at(-1)
     }
