@@ -21,7 +21,7 @@ Five everyday controls work better too. What you wrote with them stays the same:
 - **Checkbox:** it reacts to a finger on 44 × 44 points and looks the same.
 - **Toast:** the `Toaster` of your app shows its toasts in front of an open sheet, dialog, alert dialog or command dialog. You no longer need a second one inside them.
 
-If you take the new `toast`, take the new files of your dialogs and sheets with it.
+Take `toast` and your dialogs and sheets together, whichever of them you update. They share a file, and a mix of old and new ones doesn't build.
 
 ## 4.0.0
 
