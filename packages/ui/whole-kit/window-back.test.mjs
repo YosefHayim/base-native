@@ -6,7 +6,7 @@ import { kitFiles } from './kit-files.mjs'
 // open a list in them, so going back may close them at once.
 const WINDOWS_WITHOUT_FIELDS = [
   'feature-tour.tsx',
-  'hint.tsx',
+  'hint-parts.tsx',
   'image-viewer.tsx',
   'reaction-picker.tsx',
   'source-peek-card.tsx',
