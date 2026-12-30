@@ -1,12 +1,5 @@
+import { type ReactNode, useContext } from 'react'
 import {
-  type ComponentRef,
-  type ReactNode,
-  useContext,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type GestureResponderEvent,
   Pressable,
   type PressableProps,
   type StyleProp,
@@ -15,26 +8,25 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
-import { useRightToLeft } from '../hooks/use-right-to-left'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
+import { ButtonIcon } from './button-icon'
 import {
   joinableControls,
-  readJoinedLook,
+  readJoinedButtonLook,
   SharedButtonJoint,
 } from './button-joint'
-import { type ButtonTouch, readButtonTouch } from './button-touch'
+import { readTouchMargin } from './button-touch'
 import { Liquid } from './press-movements/liquid'
 import type {
-  ButtonNudge,
   ButtonPlate,
   PressMovement,
 } from './press-movements/press-movement'
-import { pressedButton } from './pressed-button'
+import { useButtonPress } from './use-button-press'
+import { useMovementOfButton } from './use-press-movement'
 
 // How every button of the app moves when it is pressed. For another movement in
 // the whole app, change this one word.
@@ -209,64 +201,25 @@ export function Button({
   const plate = useButtonPlate({ variant, size })
   const Movement = usePressMovement({ movement, variant })
   const joint = useContext(SharedButtonJoint)
-  const isRightToLeft = useRightToLeft()
-  const node = useRef<ComponentRef<typeof View>>(null)
-  const [touch, setTouch] = useState<ButtonTouch | null>(null)
-  const [nudge, setNudge] = useState(NO_NUDGE)
+  const isMotionReduced = useReducedMotion()
   const isIconOnly = icon != null && plate.width != null
   const saysWhyDisabled = isDisabled && onRefusedPress != null
-
   // The color of an icon can't change with the plate. It only gets paler.
   const losesItsColor = isDisabled && Movement != null && isIconOnly == false
 
-  function nudgePlate(kind: ButtonNudge['kind']) {
-    setNudge(function pushAgain(lastNudge) {
-      return { number: lastNudge.number + 1, kind }
-    })
-  }
+  // A button that says why it is disabled still takes the press. A false here
+  // would tell a phone that it is not disabled, so it says nothing instead.
+  const locksPress = (isDisabled && saysWhyDisabled == false) || undefined
 
-  // A press that nobody takes still belongs to what is behind the button.
-  function refuseAndPassOn() {
-    nudgePlate('refusal')
-
-    return false
-  }
-
-  function handlePressIn(event: GestureResponderEvent) {
-    onPressIn?.(event)
-
-    if (Movement == null) {
-      return
-    }
-
-    const frame = node.current?.getBoundingClientRect()
-
-    setTouch(readButtonTouch({ event, frame, isRightToLeft }))
-  }
-
-  function handlePress(event: GestureResponderEvent) {
-    if (isDisabled) {
-      nudgePlate('refusal')
-      onRefusedPress?.()
-      return
-    }
-
-    if (isBlocked || onPress == null) {
-      return
-    }
-
-    // A toast that this press calls for comes out of this button.
-    pressedButton.remember({
-      node: event?.currentTarget,
-      color: readToastColor(plate),
-      radius: plate.corner,
-      onDrop: function moveWithDrop(way) {
-        nudgePlate(`drop-${way}`)
-      },
-    })
-
-    onPress()
-  }
+  const press = useButtonPress({
+    plate,
+    isDisabled,
+    isBlocked,
+    followsFinger: Movement != null,
+    onPress,
+    onPressIn,
+    onRefusedPress,
+  })
 
   function isGivingWay({ pressed }: PressState): boolean {
     return pressed && isDisabled == false && isBlocked == false
@@ -274,16 +227,22 @@ export function Button({
 
   // Without a movement the button wears the plate itself.
   function pickStillLook(state: PressState): StyleProp<ViewStyle> {
+    const isPushed = isGivingWay(state)
+    const joinedLook =
+      joint != null &&
+      readJoinedButtonLook({
+        joint,
+        design,
+        height: plate.height,
+        labelColor: plate.labelColor,
+      })
+
     return [
       plate.look,
-      isGivingWay(state) && [plate.pressedLook, styles.pressed],
+      isPushed && plate.pressedLook,
+      isPushed && isMotionReduced == false && styles.pressed,
       isDisabled && styles.disabled,
-      joint != null && [
-        readJoinedLook(joint, design),
-        styles.joined,
-        // The group's outline takes one pixel above and one below.
-        { height: plate.height - 2, outlineColor: plate.labelColor },
-      ],
+      joinedLook,
     ]
   }
 
@@ -313,34 +272,6 @@ export function Button({
     ]
   }
 
-  function showIcon() {
-    const hasColoredPlate = variant == 'primary' || variant == 'destructive'
-
-    // An icon made for the colored plate can't be seen on the empty one.
-    if (saysWhyDisabled || (losesItsColor && hasColoredPlate)) {
-      let lockColor = plate.labelColor
-
-      if (losesItsColor) {
-        lockColor = design.mutedForeground
-      }
-
-      return (
-        <View>
-          <View style={styles.hiddenIcon}>{icon}</View>
-          <View style={styles.lock}>
-            <LockSign color={lockColor} buttonHeight={plate.height} />
-          </View>
-        </View>
-      )
-    }
-
-    if (losesItsColor) {
-      return <View style={styles.disabled}>{icon}</View>
-    }
-
-    return icon
-  }
-
   function showIconAndLabel(state: PressState) {
     if (isIconOnly) {
       return icon
@@ -358,18 +289,21 @@ export function Button({
 
     return (
       <View style={styles.iconAndLabel}>
-        {showIcon()}
+        <ButtonIcon
+          icon={icon}
+          isDrained={losesItsColor}
+          isOnColoredPlate={variant == 'primary' || variant == 'destructive'}
+          plate={plate}
+          saysWhyDisabled={saysWhyDisabled}
+        />
         {shownLabel}
       </View>
     )
   }
 
-  function renderFaceOnPlate(state: PressState) {
-    let face: ReactNode = showIconAndLabel(state)
-
-    if (renderFace != null) {
-      face = renderFace(face)
-    }
+  function showFace(state: PressState) {
+    const iconAndLabel = showIconAndLabel(state)
+    const face = renderFace?.(iconAndLabel) ?? iconAndLabel
 
     if (Movement == null) {
       return face
@@ -379,9 +313,9 @@ export function Button({
       <Movement
         isDisabled={losesItsColor}
         isPressed={isGivingWay(state)}
-        nudge={nudge}
+        nudge={press.nudge}
         plate={plate}
-        touch={touch}
+        touch={press.touch}
       >
         {face}
       </Movement>
@@ -393,7 +327,7 @@ export function Button({
     return (
       <>
         {mark}
-        {renderFaceOnPlate(state)}
+        {showFace(state)}
       </>
     )
   }
@@ -409,11 +343,12 @@ export function Button({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="button"
-        {...describeDisabled(isDisabled, saysWhyDisabled)}
+        aria-disabled={isDisabled}
+        disabled={locksPress}
         hitSlop={readTouchMargin(plate.height)}
-        onPress={handlePress}
-        onPressIn={handlePressIn}
-        ref={node}
+        onPress={press.handlePress}
+        onPressIn={press.handlePressIn}
+        ref={press.node}
         style={pickPressableLook}
         {...pressableProps}
       >
@@ -423,7 +358,7 @@ export function Button({
       {Movement != null && isDisabled && saysWhyDisabled == false && (
         <View
           aria-hidden={true}
-          onStartShouldSetResponder={refuseAndPassOn}
+          onStartShouldSetResponder={press.refuseAndPassOn}
           style={StyleSheet.absoluteFill}
         />
       )}
@@ -431,47 +366,19 @@ export function Button({
   )
 }
 
-interface MovementChoice {
-  movement?: PressMovement | null | undefined
-  variant?: ButtonVariant | undefined
-}
-
-// The movement a button really has. Null means that it stays still: with less
-// motion, as a part of a group with one shared outline, and as a link, which has
-// no plate. An app with classic motion moves only where it asks for it.
+// The movement this button really has, or null when it stays still.
 export function usePressMovement({
   movement,
   variant,
-}: MovementChoice): PressMovement | null {
-  const { motion } = useDesign()
-  const isMotionReduced = useReducedMotion()
-  const isJoined = useContext(SharedButtonJoint) != null
-
-  if (isMotionReduced || isJoined || variant == 'link') {
-    return null
-  }
-
-  if (movement !== undefined) {
-    return movement
-  }
-
-  if (motion.selection == 'classic') {
-    return null
-  }
-
-  return usualMovement
-}
-
-interface PlateChoice {
-  variant?: ButtonVariant | undefined
-  size?: ButtonSize | undefined
+}: Pick<ButtonProps, 'movement' | 'variant'>): PressMovement | null {
+  return useMovementOfButton({ movement, variant, usualMovement })
 }
 
 // The plate of a button, for whatever is drawn on it or beside it.
 export function useButtonPlate({
   variant = 'primary',
   size = 'md',
-}: PlateChoice): ButtonPlate {
+}: Pick<ButtonProps, 'variant' | 'size'>): ButtonPlate {
   const design = useDesign()
   const styles = useStyles(createStyles)
   const colors = useStyles(describeVariants)[variant]
@@ -493,58 +400,8 @@ export function useButtonPlate({
   }
 }
 
-// A button that says why it is disabled still takes the press.
-function describeDisabled(isDisabled: boolean, saysWhyDisabled: boolean) {
-  if (saysWhyDisabled) {
-    return { 'aria-disabled': true }
-  }
-
-  return { 'aria-disabled': isDisabled, disabled: isDisabled }
-}
-
-function readToastColor(plate: ButtonPlate): string | null {
-  if (plate.hasPlate) {
-    return plate.color
-  }
-
-  return null
-}
-
-interface LockSignProps {
-  color: string
-  buttonHeight: number
-}
-
-function LockSign({ color, buttonHeight }: LockSignProps) {
-  const side = Math.max(Math.round(buttonHeight * 0.41), 14)
-
-  return (
-    <Svg fill="none" height={side} viewBox="0 0 18 18" width={side}>
-      <Path
-        d="M6 8V5.8a3 3 0 0 1 6 0V8M5.8 8h6.4a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"
-        stroke={color}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-      />
-    </Svg>
-  )
-}
-
-const NO_NUDGE: ButtonNudge = { number: 0, kind: 'refusal' }
-
 export function readButtonHeight(design: Design, size: ButtonSize = 'md') {
   return describeSizes(design)[size].height
-}
-
-const COMFORTABLE_TOUCH_HEIGHT = 44
-
-export function readTouchMargin(buttonHeight: number) {
-  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
-    return 0
-  }
-
-  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
 function createStyles(design: Design) {
@@ -563,23 +420,11 @@ function createStyles(design: Design) {
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
-    // The focus ring is drawn inward, so a neighbour can't hide it.
-    joined: {
-      outlineOffset: -3,
-    },
     pressed: {
       transform: [{ scale: 0.98 }],
     },
     disabled: {
       opacity: design.disabledOpacity,
-    },
-    hiddenIcon: {
-      opacity: 0,
-    },
-    lock: {
-      ...StyleSheet.absoluteFill,
-      alignItems: 'center',
-      justifyContent: 'center',
     },
     label: {
       fontSize: design.labelSize,
@@ -604,4 +449,4 @@ function createStyles(design: Design) {
 prepareStyles(createStyles)
 prepareStyles(describeVariants)
 prepareStyles(describeSizes)
-joinableControls.add(Button)
+joinableControls.set(Button, readButtonHeight)

@@ -6,6 +6,7 @@ import { useWords } from '../hooks/use-words'
 import {
   Button,
   type ButtonProps,
+  readButtonHeight,
   useButtonPlate,
   usePressMovement,
 } from './button'
@@ -256,4 +257,4 @@ const styles = StyleSheet.create({
   },
 })
 
-joinableControls.add(StatusButton)
+joinableControls.set(StatusButton, readButtonHeight)

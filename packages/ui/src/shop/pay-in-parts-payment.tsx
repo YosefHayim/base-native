@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { CheckMark } from '../icons/check-mark'
@@ -75,7 +75,7 @@ export function PaymentRow({
         )}
 
         {payLabel != null && (
-          <Button
+          <StatusButton
             entrance="none"
             label={payLabel}
             size="sm"

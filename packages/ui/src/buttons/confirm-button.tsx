@@ -18,10 +18,14 @@ import { Announcement } from '../device/announcement'
 import { useMovingPose } from '../hooks/use-moving-pose'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { readTouchMargin, useButtonPlate, usePressMovement } from './button'
+import { readButtonHeight, useButtonPlate, usePressMovement } from './button'
 import { joinableControls } from './button-joint'
 import { ButtonNote } from './button-note'
-import { type ButtonTouch, readButtonTouch } from './button-touch'
+import {
+  type ButtonTouch,
+  readButtonTouch,
+  readTouchMargin,
+} from './button-touch'
 import { AnswerBodies, AnswerWords } from './confirm-button-answers'
 import {
   type AnswerPlaces,
@@ -401,4 +405,4 @@ const styles = StyleSheet.create({
   },
 })
 
-joinableControls.add(ConfirmButton)
+joinableControls.set(ConfirmButton, readButtonHeight)

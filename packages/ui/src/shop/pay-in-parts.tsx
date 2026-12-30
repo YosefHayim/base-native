@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { Button } from '../buttons/button'
+import type { ButtonStatus } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import type { SomeWords } from '../design/language'

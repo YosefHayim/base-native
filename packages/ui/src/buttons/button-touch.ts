@@ -59,3 +59,14 @@ function readPageOffset(name: 'scrollX' | 'scrollY'): number {
 
   return 0
 }
+
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+// How far around a low button a finger still counts.
+export function readTouchMargin(buttonHeight: number) {
+  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
+    return 0
+  }
+
+  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
+}

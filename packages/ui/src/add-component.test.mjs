@@ -105,7 +105,7 @@ function bringsOnlyWhatAPlainButtonNeeds() {
   expect(fileNames).not.toContain('status-button.tsx')
   expect(fileNames).not.toContain('confirm-button.tsx')
   expect(fileNames).not.toContain('button-unread-count.tsx')
-  expect(fileNames.length).toBeLessThanOrEqual(31)
+  expect(fileNames.length).toBeLessThanOrEqual(35)
 }
 
 describe('pickComponentFile', function describePickComponentFile() {

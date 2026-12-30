@@ -5,6 +5,7 @@ import { useWords } from '../hooks/use-words'
 import {
   Button,
   type ButtonProps,
+  readButtonHeight,
   useButtonPlate,
   usePressMovement,
 } from './button'
@@ -76,4 +77,4 @@ export function CountButton({
   )
 }
 
-joinableControls.add(CountButton)
+joinableControls.set(CountButton, readButtonHeight)

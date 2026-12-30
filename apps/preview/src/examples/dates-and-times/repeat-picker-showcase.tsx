@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import {
   hasRepeatProblem,
   RepeatPicker,
   type RepeatRule,
 } from 'touchmade/repeat-picker'
+import { type ButtonStatus, StatusButton } from 'touchmade/status-button'
 
 import copy from '@/copy/repeat-picker.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
@@ -41,7 +41,7 @@ export function RepeatPickerShowcase() {
         onValueChange={handleRuleChange}
       />
 
-      <Button
+      <StatusButton
         disabled={rule != null && hasRepeatProblem(rule, MONDAY)}
         disabledReason={copy.fixFirst}
         words={{ finished: copy.saved }}

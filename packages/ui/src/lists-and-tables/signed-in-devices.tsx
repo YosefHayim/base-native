@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import { Button, type ButtonStatus } from '../buttons/button'
+import { Button } from '../buttons/button'
+import { type ButtonStatus, StatusButton } from '../buttons/status-button'
 import type { Design } from '../design/design'
 import {
   prepareStyles,
@@ -263,7 +264,7 @@ export function SignedInDevices({
     }
 
     return (
-      <Button
+      <StatusButton
         disabled={isSomeoneLeaving && isLeavingAll == false}
         entrance="none"
         label={words.signOutOthers}
