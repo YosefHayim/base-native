@@ -235,6 +235,13 @@ describe('a new app', function describeNewApp() {
     expect(stdout).toContain('add touchmade react-native-svg')
     expect(existsSync(join(app, 'node_modules'))).toBe(false)
   })
+
+  test('installs no drawing library for icons of plain lines', function plainLines() {
+    const { stdout } = runTouchmade('add', 'accordion', '--no-install')
+
+    expect(stdout).toContain('add touchmade')
+    expect(stdout).not.toContain('react-native-svg')
+  })
 })
 
 describe('an app from version 4', function describeVersion4() {
