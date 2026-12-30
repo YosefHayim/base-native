@@ -1173,7 +1173,7 @@
     },
     "npx touchmade add morph-button": {
       "files": 1,
-      "kilobytes": 11,
+      "kilobytes": 5,
       "needsSvg": true,
       "sourceFile": "buttons/morph-button.tsx"
     },
@@ -1281,7 +1281,7 @@
     },
     "npx touchmade add pagination": {
       "files": 1,
-      "kilobytes": 20,
+      "kilobytes": 19,
       "needsSvg": true,
       "sourceFile": "navigation/pagination.tsx"
     },
@@ -1317,7 +1317,7 @@
     },
     "npx touchmade add peek": {
       "files": 1,
-      "kilobytes": 16,
+      "kilobytes": 1,
       "needsSvg": true,
       "sourceFile": "overlays/peek.tsx"
     },
