@@ -57,6 +57,9 @@ interface ChartShapeProps {
   // The small drawing of a metric: a rounded line from edge to edge.
   isSmall?: boolean
   isMirrored?: boolean
+  lineWidth?: number
+  // How strong the fill under an area is at its top, from 0 to 1.
+  areaFillStrength?: number
 }
 
 interface ShapePartProps {
@@ -64,6 +67,14 @@ interface ShapePartProps {
   colors: SeriesColors
   size: PlotSize
   isSmall: boolean
+}
+
+interface ShapeLinePartProps extends ShapePartProps {
+  lineWidth: number
+}
+
+interface ShapeFillsProps extends ShapePartProps {
+  areaFillStrength: number
 }
 
 interface ShapeBarsProps extends ShapePartProps {
@@ -109,6 +120,8 @@ export function ChartShape({
   drawsIn,
   isSmall = false,
   isMirrored = false,
+  lineWidth = LINE_THICKNESS,
+  areaFillStrength = FILL_STRENGTH,
 }: ChartShapeProps) {
   const target = describeMoment({ amounts, type, isSmall })
   let start = target
@@ -123,10 +136,10 @@ export function ChartShape({
   return (
     <View aria-hidden={true} style={isMirrored && styles.mirrored}>
       <Svg height={size.height} width={size.width}>
-        <ShapeFills {...part} />
+        <ShapeFills {...part} areaFillStrength={areaFillStrength} />
         <ShapeBars {...part} axis={axis} />
-        <ShapeLines {...part} />
-        <ShapeSteps {...part} />
+        <ShapeLines {...part} lineWidth={lineWidth} />
+        <ShapeSteps {...part} lineWidth={lineWidth} />
         <ShapeDots {...part} />
       </Svg>
     </View>
@@ -163,7 +176,13 @@ function Uncovered({ children, part, size }: UncoveredProps) {
   )
 }
 
-function ShapeFills({ moment, colors, size, isSmall }: ShapePartProps) {
+function ShapeFills({
+  moment,
+  colors,
+  size,
+  isSmall,
+  areaFillStrength,
+}: ShapeFillsProps) {
   const design = useDesign()
   const fillId = `chart-fill-${useId().replaceAll(':', '')}`
   const zeroLine = readAmountY(0, size)
@@ -190,7 +209,7 @@ function ShapeFills({ moment, colors, size, isSmall }: ShapePartProps) {
                 <Stop
                   offset={0}
                   stopColor={color}
-                  stopOpacity={FILL_STRENGTH}
+                  stopOpacity={areaFillStrength}
                 />
                 <Stop offset={1} stopColor={color} stopOpacity={0} />
               </LinearGradient>
@@ -207,7 +226,13 @@ function ShapeFills({ moment, colors, size, isSmall }: ShapePartProps) {
   )
 }
 
-function ShapeLines({ moment, colors, size, isSmall }: ShapePartProps) {
+function ShapeLines({
+  moment,
+  colors,
+  size,
+  isSmall,
+  lineWidth,
+}: ShapeLinePartProps) {
   const design = useDesign()
 
   return (
@@ -225,7 +250,7 @@ function ShapeLines({ moment, colors, size, isSmall }: ShapePartProps) {
             strokeDasharray={readLineDash(seriesIndex)}
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={LINE_THICKNESS}
+            strokeWidth={lineWidth}
           />
         )
       })}
@@ -243,7 +268,7 @@ function writeSeriesLine({ amounts, size, isSmall }: LineRequest): string {
   return writeLinePath(points)
 }
 
-function ShapeSteps({ moment, colors, size }: ShapePartProps) {
+function ShapeSteps({ moment, colors, size, lineWidth }: ShapeLinePartProps) {
   const design = useDesign()
 
   return (
@@ -261,7 +286,7 @@ function ShapeSteps({ moment, colors, size }: ShapePartProps) {
             strokeDasharray={readLineDash(seriesIndex)}
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={LINE_THICKNESS}
+            strokeWidth={lineWidth}
           />
         )
       })}
