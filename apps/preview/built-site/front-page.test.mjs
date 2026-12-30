@@ -126,6 +126,19 @@ describe('the front page', function describeFrontPage() {
     60_000,
   )
 
+  test('whoever comes from another page gets the whole front page', async function arrivesComplete() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await page.goto(`${site.address}/components/button`)
+    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
+    await page.locator('#docs-top-bar a[href="/"]').click()
+    await page.locator('#front-hero').waitFor()
+    await page.locator('#front-wall-tabs').waitFor()
+    await page.locator('#front-access-price').waitFor()
+    await page.locator('#footer-news').waitFor()
+    await page.close()
+  }, 30_000)
+
   test('nothing in the page has the same id as something else', async function namesEachPartOnce() {
     const page = await openFrontPage(laptop)
 
