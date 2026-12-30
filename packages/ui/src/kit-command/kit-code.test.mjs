@@ -36,6 +36,10 @@ function keepsThePlaces() {
 
 function hasAPlaceForEveryComponent() {
   const namesWithoutPlace = Object.keys(packageDetails.exports)
+    // Parts belong to a component, and nobody picks them.
+    .filter(function isNoPart(path) {
+      return path.startsWith('./parts/') == false
+    })
     .map(function readName(path) {
       return path.replace('./', '')
     })

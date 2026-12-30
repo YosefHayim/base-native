@@ -30,7 +30,16 @@ test('every file lies in a folder, and no two files share a name', function isSo
 })
 
 test('every published name leads to a file', function leadsToAFile() {
-  const publishedPaths = Object.values(packageDetails.exports)
+  // Some names have one file for each platform.
+  const publishedPaths = Object.values(packageDetails.exports).flatMap(
+    function listTargets(target) {
+      if (typeof target == 'string') {
+        return [target]
+      }
+
+      return Object.values(target)
+    },
+  )
   const lostPaths = publishedPaths.filter(function isLost(path) {
     return existsSync(join(kitFolder, '..', path)) == false
   })
