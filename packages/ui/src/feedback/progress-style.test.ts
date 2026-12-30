@@ -3,6 +3,7 @@ import { isValidElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { Progress } from './progress'
+import { ProgressBar } from './progress-parts'
 
 // Runs the component as a plain function, without a renderer.
 vi.mock('react', async function replaceHooks(importOriginal) {
@@ -54,6 +55,20 @@ function appliesTheStyleOnce() {
   expect(countElementsStyledWith(progress, userStyle)).toBe(1)
 }
 
+function keepsTheStyleOnOneElement() {
+  const userStyle = { marginTop: 12 }
+
+  const bar = ProgressBar({
+    value: 40,
+    style: userStyle,
+    measureStyle: {},
+    fillStyle: {},
+  })
+
+  expect(countElementsStyledWith(bar, userStyle)).toBe(1)
+}
+
 describe('Progress style', function describeProgressStyle() {
   test('applies the caller style to one element only', appliesTheStyleOnce)
+  test('draws that style on one element only', keepsTheStyleOnOneElement)
 })
